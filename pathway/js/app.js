@@ -636,7 +636,8 @@ quiz:[
 review:[
 {q:"Which question asks about someone's job?",opts:["What do you do?","Where do you live?","How old are you?"],a:0,why:"What do you do? mesleği/işi sormak için kullanılır."},
 {q:"My birthday is ___ Friday.",opts:["at","in","on"],a:2,why:"Gün adlarıyla on kullanılır."},
-{q:"Which is a polite response to Nice to meet you?",opts:["Nice to meet you too.","I am meet you.","Meet nice."],a:0,why:"Nice to meet you too doğal karşılıktır."}]},
+{q:"Which is a polite response to Nice to meet you?",opts:["Nice to meet you too.","I am meet you.","Meet nice."],a:0,why:"Nice to meet you too doğal karşılıktır."},
+{q:"Which date follows the standard U.S. month-day order?",opts:["May 14","14 May","14/May"],a:0,why:"Amerikan İngilizcesinde tarih yazarken ay önce, gün sonra gelir: May 14."}]},
 {id:"a2-09",level:"A2",title:"Travel English: airport, hotel & restaurant",category:"speaking",minutes:45,goal:"Seyahat sırasında havaalanı, pasaport kontrolü, otel ve restoranda ihtiyaçlarını anlaşılır biçimde ifade etmek.",topics:["Airport & passport control","Hotel check-in & solving problems","Restaurant orders & requests"],units:[
 {e:"Havaalanında check in, boarding pass, gate, luggage ve destination gibi temel kelimeleri tanı. Sorulara kısa ama tam cevap ver; görevli anlamadığında tekrar istemeyi öğren.",f:"I'd like to check in. · Here's my passport. · Which gate is it?",x:["I'm travelling to London for five days. — Londra'ya beş günlüğüne seyahat ediyorum.","Could you tell me where gate 12 is? — 12 numaralı kapının nerede olduğunu söyler misiniz?"],c:"Pasaport kontrolünde soruya doğrudan cevap ver; gereksiz ayrıntı ekleme. Anlamadığında Could you repeat that, please? de.",m:"I'm go to London yanlıştır; I'm going to London veya I'm travelling to London denir.",t:"Görevli ve yolcu rollerini değiştirerek beş soruluk pasaport kontrolü diyaloğu yap."},
 {e:"Otele girişte rezervasyon adını, kalış süresini ve oda tercihini belirt. Sorun bildirirken There seems to be a problem..., The air conditioning isn't working gibi açık cümleler kullan.",f:"I have a reservation under ... · We're staying for ... nights. · Could you ...?",x:["I have a reservation under the name Yılmaz. — Yılmaz adına rezervasyonum var.","The key card isn't working. Could you help me? — Oda kartı çalışmıyor. Yardımcı olabilir misiniz?"],c:"Sorunu belirt, etkisini açıkla ve nazik bir çözüm iste. Could you ile rica daha yumuşak olur.",m:"I have reservation eksiktir; tekil sayılabilen reservation öncesinde a gerekir.",t:"Otel resepsiyonunda giriş ve oda kartı sorunu içeren bir diyalog yaz."},
@@ -946,7 +947,10 @@ function closeLesson(){
 }
 function getLessonQuiz(lesson){
  const reviewQuestions=Array.isArray(lesson?.review)?lesson.review:[];
- return [...(Array.isArray(lesson?.quiz)?lesson.quiz:[]),...(Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson.id]:[]),...reviewQuestions];
+ const extension=Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson.id]:[];
+ // Expanded curriculum review questions are also registered in quizExtension.
+ // Include that same array once, while preserving separate legacy extensions.
+ return [...(Array.isArray(lesson?.quiz)?lesson.quiz:[]),...extension,...(extension===reviewQuestions?[]:reviewQuestions)];
 }
 function buildSupplementalQuiz(lesson,currentCount){
  // Otomatik formül/cümle eşleştirmeleri konu dışı veya birden fazla doğruya açık
