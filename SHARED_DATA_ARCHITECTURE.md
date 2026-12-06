@@ -60,13 +60,19 @@ Lexis now obtains its decks through the facade. Context obtains its stories thro
 7. Preserve the legacy globals until all modules have been migrated and regression-tested.
 8. **Mandatory Lexis synchronization:** whenever Pathway, Context, Coach, stories, lessons, assessments or any other module adds or changes a teachable word, phrase, collocation or sentence, reconcile it against the canonical Lexis collections in the same change. Reuse existing records where appropriate; add only genuinely new, quality-checked items; update the relevant usage ordering; and validate Lexis and Context against the shared source. Do not leave lesson vocabulary isolated in a module.
 
-## Next steps
+## Next steps — agreed nine-stage quality programme
 
-- Stage 1: complete canonical IDs/schema validation, duplicate/sense reconciliation rules, and module-by-module migration tests.
-- Stage 2: audit Lexis cards for naturalness, frequency evidence, sense accuracy, Turkish meaning and CEFR level.
-- Stage 3: audit all 100 Context stories, translations, story vocabulary and the question bank (targeting 1,000 questions), checking answer uniqueness and level alignment.
+1. **Completed:** shared data architecture, deterministic runtime record IDs, collection registration, duplicate/sense safeguards and shared-store migration checks.
+2. Final A1–B2 curriculum coverage and teaching-sequence audit.
+3. Lexis learning-system improvements and deeper card-level quality work, including the outstanding CEFR, category and frequency metadata gaps.
+4. Context real-life scenario and story-quality expansion, including reconciliation of the 485 vocabulary records without their own example/translation.
+5. Listening and speaking practice.
+6. Skill-balanced assessment and evaluation.
+7. Learning-coach improvements using the shared vocabulary source.
+8. Automated application and regression tests.
+9. Learner progress analytics.
 
-A shared facade is now implemented, but the content has not yet been fully normalized into one record format. No claim of complete deduplication or full editorial certification is made.
+The shared facade is implemented, but the source collections still retain their legacy record shapes rather than one fully normalized schema. No claim of complete linguistic proofread, automatic semantic deduplication or independent CEFR certification is made.
 
 
 ## Stage 1 verification — 6 December 2026
