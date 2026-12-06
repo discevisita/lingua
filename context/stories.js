@@ -15074,7 +15074,7 @@ window.A2_STORIES = [
     "unit": "City tour · Getting lost",
     "type": "Hikâye",
     "title": "Lost in the City",
-    "text": "After lunch, Olivia left the main square to visit a famous bookstore. She took a narrow street and soon realized that she did not recognize the buildings. Her phone battery was almost empty, so she asked a shopkeeper for directions. He drew a simple map and pointed to a church at the end of the road. Olivia followed the directions and found the bookstore. She decided to keep a paper map in her bag in the future.",
+    "text": "After lunch, Olivia left the main square to visit a famous bookstore. She took a narrow street and soon realized that she did not recognize the buildings. Her phone battery was almost empty, so she asked a store clerk for directions. He drew a simple map and pointed to a church at the end of the road. Olivia followed the directions and found the bookstore. She decided to keep a paper map in her bag in the future.",
     "tr": "Öğle yemeğinden sonra Olivia ünlü bir kitapçıyı ziyaret etmek için ana meydandan ayrıldı. Dar bir sokağa girdi ve kısa süre sonra binaları tanımadığını fark etti. Telefonunun şarjı neredeyse bitmişti, bu yüzden bir dükkân sahibinden yol tarifi istedi. Adam basit bir harita çizdi ve yolun sonundaki kiliseyi işaret etti. Olivia tarifi takip ederek kitapçıyı buldu. Gelecekte çantasında kâğıt harita taşımaya karar verdi.",
     "words": [
       [
@@ -15090,8 +15090,8 @@ window.A2_STORIES = [
         "tanımak; fark etmek"
       ],
       [
-        "shopkeeper",
-        "dükkân sahibi"
+        "store clerk",
+        "mağaza görevlisi"
       ],
       [
         "directions",
@@ -15244,7 +15244,7 @@ window.A2_STORIES = [
     "unit": "Neighbours · New beginnings",
     "type": "Hikâye",
     "title": "A New Neighbor",
-    "text": "When a new family moved into the apartment upstairs, Peter decided to welcome them. He knocked on their door with a small box of biscuits. The parents introduced themselves and explained that they had moved from another town because of a new job. Their daughter was the same age as Peter's child. A few days later, the children played together in the garden. Soon, the families began sharing useful local information and helping each other.",
+    "text": "When a new family moved into the apartment upstairs, Peter decided to welcome them. He knocked on their door with a small box of cookies. The parents introduced themselves and explained that they had moved from another town because of a new job. Their daughter was the same age as Peter's child. A few days later, the children played together in the garden. Soon, the families began sharing useful local information and helping each other.",
     "tr": "Üst kattaki daireye yeni bir aile taşınınca Peter onları karşılamaya karar verdi. Küçük bir kutu bisküviyle kapılarını çaldı. Anne baba kendilerini tanıttı ve yeni bir iş nedeniyle başka bir şehirden taşındıklarını açıkladı. Kızları Peter'ın çocuğuyla aynı yaştaydı. Birkaç gün sonra çocuklar bahçede birlikte oynadı. Kısa süre içinde aileler yerel bilgiler paylaşmaya ve birbirlerine yardım etmeye başladı.",
     "words": [
       [
@@ -15612,7 +15612,7 @@ window.A2_STORIES = [
     "unit": "Kindness · Community",
     "type": "Hikâye",
     "title": "A Small Act of Kindness",
-    "text": "Every morning, Mr Lewis waited at the same bus stop with a heavy shopping bag. One cold day, a teenager noticed that he was struggling to carry it. She offered to help and walked with him to his building. During the short walk, they discovered that they lived on the same street. The next week, Mr Lewis brought her a small thank-you card. The teenager realized that a few minutes of help could create a meaningful connection.",
+    "text": "Every morning, Mr. Lewis waited at the same bus stop with a heavy shopping bag. One cold day, a teenager noticed that he was struggling to carry it. She offered to help and walked with him to his building. During the short walk, they discovered that they lived on the same street. The next week, Mr Lewis brought her a small thank-you card. The teenager realized that a few minutes of help could create a meaningful connection.",
     "tr": "Bay Lewis her sabah ağır bir alışveriş çantasıyla aynı otobüs durağında beklerdi. Soğuk bir gün, bir genç onun çantayı taşımakta zorlandığını fark etti. Yardım etmeyi teklif etti ve onunla binasına kadar yürüdü. Kısa yürüyüş sırasında aynı sokakta yaşadıklarını öğrendiler. Ertesi hafta Bay Lewis ona küçük bir teşekkür kartı getirdi. Genç kız birkaç dakikalık yardımın anlamlı bir bağ kurabileceğini fark etti.",
     "words": [
       [
@@ -16320,7 +16320,7 @@ window.A2_STORIES = [
     "unit": "Learning · Personal growth",
     "type": "Hikâye",
     "title": "Learning Something New",
-    "text": "For years, Maria had wanted to learn how to cook traditional dishes from her family. She finally joined a weekend cooking class at a local community center. At first, she found the instructions difficult to follow, especially when the teacher used unfamiliar words. She began writing each step in a notebook and practising at home. After a few weeks, she could prepare two dishes without help. She felt proud because steady practice had made a real difference.",
+    "text": "For years, Maria had wanted to learn how to cook traditional dishes from her family. She finally joined a weekend cooking class at a local community center. At first, she found the instructions difficult to follow, especially when the teacher used unfamiliar words. She began writing each step in a notebook and practicing at home. After a few weeks, she could prepare two dishes without help. She felt proud because steady practice had made a real difference.",
     "tr": "Maria yıllardır ailesinin geleneksel yemeklerini yapmayı öğrenmek istiyordu. Sonunda yerel bir toplum merkezinde hafta sonu yemek kursuna katıldı. Başta talimatları takip etmekte zorlandı; özellikle öğretmen bilmediği kelimeleri kullandığında. Her adımı deftere yazmaya ve evde pratik yapmaya başladı. Birkaç hafta sonra yardım almadan iki yemek hazırlayabiliyordu. Düzenli çalışmanın gerçek bir fark yarattığını gördüğü için gurur duydu.",
     "words": [
       [
@@ -16498,7 +16498,7 @@ window.A2_STORIES = [
     "unit": "Hotel · Reception",
     "type": "Hikâye",
     "title": "The Hotel Receptionist",
-    "text": "Late one evening, a tired traveler arrived at a hotel and discovered that his reservation was missing from the computer. The receptionist listened carefully, checked the booking reference and searched the system again. She found that the reservation had been entered under a slightly different spelling of his surname. She apologized and prepared the room key. The traveler thanked her for remaining patient and professional, even though the hotel was busy.",
+    "text": "Late one evening, a tired traveler arrived at a hotel and discovered that his reservation was missing from the computer. The receptionist listened carefully, checked the reservation number and searched the system again. She found that the reservation had been entered under a slightly different spelling of his last name. She apologized and prepared the room key. The traveler thanked her for remaining patient and professional, even though the hotel was busy.",
     "tr": "Geç bir akşam yorgun bir yolcu otele geldi ve rezervasyonunun bilgisayarda görünmediğini fark etti. Resepsiyon görevlisi dikkatle dinledi, rezervasyon numarasını kontrol etti ve sistemi yeniden aradı. Rezervasyonun soyadının biraz farklı yazılışıyla girildiğini buldu. Özür diledi ve oda anahtarını hazırladı. Otel yoğun olmasına rağmen sabırlı ve profesyonel davrandığı için yolcu ona teşekkür etti.",
     "words": [
       [
@@ -16554,7 +16554,7 @@ window.A2_STORIES = [
         "dikkatle dinledi"
       ],
       [
-        "Booking reference",
+        "reservation number",
         "rezervasyon referansı"
       ],
       [
@@ -16582,7 +16582,7 @@ window.A2_STORIES = [
         "farklı yazılış"
       ],
       [
-        "Surname",
+        "Last name",
         "soyadı"
       ],
       [
