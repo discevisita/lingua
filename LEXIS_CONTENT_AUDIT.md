@@ -25,9 +25,9 @@ A missing field means the field is absent from that shared record; for Context v
 
 ## Frequency ordering
 
-The original audit snapshot found 1,768 entries in `WORD_DISPLAY_PRIORITY`; it matched 1,132 of the original 1,141 word cards. Nine original cards had no priority entry: `after`, `because`, `before`, `once`, `since`, `until`, `while`, `TV program` and `unless`. After the B1–B2 synchronization on 6 December, the list contains 1,804 entries. All 30 new single-word cards and all 6 genuinely new multi-word cards have a priority-list entry. Twelve course expressions were already represented in the existing verb-pattern collection and were reused rather than duplicated.
+The word deck now uses a 2,123-entry, unique `WORD_DISPLAY_PRIORITY` order derived from SUBTLEX-US American film/TV subtitle frequency. Of the 1,141 original `DECKS.words` records, 1,136 have an entry; five remain unranked: `after`, `because`, `once`, `since` and `unless`. All 30 newly added B1–B2 single-word records are included in the subtitle-frequency order. The priority array stores ordering, not the underlying numeric frequency values.
 
-The priority list is an existing curated display order. Its source corpus, date, tokenization and ranking method are not documented. Therefore it must not be described as a verified corpus-frequency ranking until provenance is recorded.
+`WORD_DISPLAY_PRIORITY` is a single-word frequency order. The six new B1–B2 multi-word collocations are not included in that single-word list; they remain in `DAILY_PATTERNS`, where Lexis orders phrase cards by CEFR level and preserves their existing array order within a level. Multi-word expressions need a separate phrase-frequency reference before they can be assigned evidence-based relative ranks.
 
 ## B1–B2 vocabulary synchronization — 6 December 2026
 
