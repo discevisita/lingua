@@ -174,3 +174,78 @@ test("Pathway four-skill lesson interactions remain in source", () => {
   assert.match(app, /getUserMedia/);
   assert.match(app, /data-skill-writing/);
 });
+
+
+test("Pathway lesson assessments have valid, unambiguous questions and answer keys", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0, "lesson data boundary should exist");
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__ASSESSMENT_DATA__ = { lessons, quizExtension };";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const { lessons, quizExtension } = window.__ASSESSMENT_DATA__;
+  assert.ok(Array.isArray(lessons) && lessons.length >= 30, "the A1–B2 lesson bank should be present");
+  const failures = [];
+  for (const lesson of lessons) {
+    const review = lesson.level === "A2" && Array.isArray(lesson.review) ? lesson.review : [];
+    const questions = [
+      ...(Array.isArray(lesson.quiz) ? lesson.quiz : []),
+      ...(Array.isArray(quizExtension[lesson.id]) ? quizExtension[lesson.id] : []),
+      ...review
+    ];
+    if (questions.length < 3) failures.push(lesson.id + ": fewer than 3 questions");
+    questions.forEach((q, index) => {
+      const options = q && q.opts;
+      if (!q || typeof q.q !== "string" || !q.q.trim()) failures.push(lesson.id + " Q" + (index + 1) + ": missing prompt");
+      if (!Array.isArray(options) || options.length < 2 || options.some(x => typeof x !== "string" || !x.trim())) failures.push(lesson.id + " Q" + (index + 1) + ": invalid options");
+      else {
+        const normalized = options.map(x => x.trim().toLocaleLowerCase("en-US"));
+        if (new Set(normalized).size !== normalized.length) failures.push(lesson.id + " Q" + (index + 1) + ": duplicate options");
+        if (!Number.isInteger(q.a) || q.a < 0 || q.a >= options.length) failures.push(lesson.id + " Q" + (index + 1) + ": answer index out of range");
+      }
+      if (typeof q.why !== "string" || !q.why.trim()) failures.push(lesson.id + " Q" + (index + 1) + ": missing answer explanation");
+    });
+  }
+  assert.deepEqual(failures, [], failures.slice(0, 30).join("\n"));
+});
+
+test("Context story-comprehension questions have valid answer indexes and explanations", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
+  const stories = window.A2_STORIES;
+  assert.ok(Array.isArray(stories) && stories.length === 100);
+  const failures = [];
+  for (const [storyIndex, story] of stories.entries()) {
+    const questions = story.questions;
+    if (!Array.isArray(questions) || questions.length < 3) {
+      failures.push("Story " + (storyIndex + 1) + ": fewer than 3 questions");
+      continue;
+    }
+    questions.forEach((q, questionIndex) => {
+      const options = q && q.a;
+      if (!q || typeof q.q !== "string" || !q.q.trim()) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": missing prompt");
+      if (!Array.isArray(options) || options.length < 2 || options.some(x => typeof x !== "string" || !x.trim())) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": invalid options");
+      else {
+        const normalized = options.map(x => x.trim().toLocaleLowerCase("en-US"));
+        if (new Set(normalized).size !== normalized.length) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": duplicate options");
+        if (!Number.isInteger(Number(q.c)) || Number(q.c) < 0 || Number(q.c) >= options.length) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": answer index out of range");
+      }
+      if (typeof q.why !== "string" || !q.why.trim()) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": missing explanation");
+    });
+  }
+  assert.deepEqual(failures, [], failures.slice(0, 30).join("\n"));
+});
+
+test("assessment submission locks passed Pathway answers and guards malformed Context questions", () => {
+  const pathway = read("pathway/js/app.js");
+  const context = read("context/js/app.js");
+  assert.match(pathway, /if\(passed\)\{root\.querySelectorAll\("\.quiz \.option"\)\.forEach\(button=>button\.disabled=true\)/);
+  assert.match(pathway, /isValidAssessmentQuestion/);
+  assert.match(context, /getValidStoryQuestions/);
+  assert.match(context, /if\(\$\("storyCheck"\)\.disabled\)return/);
+});
