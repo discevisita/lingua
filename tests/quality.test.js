@@ -420,7 +420,7 @@ test("Context bus and Boston train stories keep US wording and grounded answers"
   assert.equal(stories[73].questions[1].a[stories[73].questions[1].c], "Track four");
   assert.equal(stories[73].questions[6].a[stories[73].questions[6].c], "His sister");
   assert.match(stories[73].questions[6].why, /kız kardeşini/);
-  assert.deepEqual(stories[73].words.filter(w => /track/i.test(w[0])).map(w => w[1]), ["dördüncü hat", "hat; ray hattı"]);
+  assert.equal(stories[73].words.filter(w => /track/i.test(w[0])).map(w => w[1]).join("|"), "dördüncü hat|hat; ray hattı");
 });
 test("Context stories 61-70 follow American English conventions", () => {
   const window = {};
