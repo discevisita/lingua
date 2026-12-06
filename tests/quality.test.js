@@ -276,6 +276,18 @@ test("Context travel dialogue uses consistent US place names and avoids invented
   assert.match(stories[33].text, /Times Square/);
   assert.doesNotMatch(stories[33].text, /Piccadilly Circus/);
 });
+test("Context batch 3 preserves allergy uncertainty, US floor wording, and unique car-rental questions", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.match(stories[40].questions[9].a[stories[40].questions[9].c], /chef will confirm/);
+  assert.match(stories[41].text, /I'll give you my number now/);
+  assert.equal(stories[42].questions[7].why, "Yazıcı birinci kattaki iş merkezinin yakınında.");
+  assert.equal(stories[46].questions[0].why, "Kahvaltı birinci kattaki otel restoranında servis ediliyor.");
+  const carRentalPrompts = stories[49].questions.map(q => q.q.toLowerCase());
+  assert.equal(new Set(carRentalPrompts).size, carRentalPrompts.length);
+  assert.equal(stories[49].questions[8].q, "What does 'built-in' mean in this context?");
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
