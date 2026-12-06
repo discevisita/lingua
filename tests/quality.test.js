@@ -448,6 +448,16 @@ test("Context stories 41-60 keep answer details accurate and avoid repeated prom
   assert.match(stories[44].text, /driver's license/);
   assert.match(stories[49].text, /driver's license/);
 });
+test("American English Context vocabulary is synchronized with Lexis", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
+  const phrases = new Set(window.CONTEXT_VOCABULARY.map(item => item.front.toLowerCase()));
+  for (const phrase of ["newsstand", "tap-to-pay", "driver's license", "accessible restroom", "audio guide"]) {
+    assert.ok(phrases.has(phrase), "Missing Context phrase in Lexis: " + phrase);
+  }
+  assert.ok(window.WORD_DISPLAY_PRIORITY.includes("newsstand"));
+  assert.ok(window.WORD_DISPLAY_PRIORITY.includes("boarding"));
+});
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
