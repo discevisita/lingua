@@ -363,6 +363,19 @@ test("Context stories 61-80 keep translations, answers, and questions aligned", 
   assert.equal(stories[79].questions[8].a[stories[79].questions[8].c], "It made his morning much easier");
   assert.equal(stories[60].questions[3].q, "What does the passenger say about the bus?");
 });
+test("Context stories 81-100 use natural, answerable questions and correct grammar", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.match(stories[93].text, /A few weeks earlier, Daniel had received a job offer/);
+  assert.doesNotMatch(stories[93].text, /had been offered a job/);
+  assert.match(stories[93].tr, /Birkaç hafta önce/);
+  assert.equal(stories[82].questions[9].q, "What does 'local information' mean?");
+  assert.equal(stories[86].questions[9].q, "What does 'inconvenient' mean in this story?");
+  assert.equal(stories[89].questions[9].q, "What does 'slightly different spelling' mean?");
+  assert.equal(stories[90].questions[9].q, "What does 'familiar' mean in this story?");
+  assert.equal(stories[99].questions[5].q, "Who did she want to spend more time with?");
+});
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
