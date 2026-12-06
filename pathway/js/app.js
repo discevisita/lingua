@@ -1439,7 +1439,7 @@ function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
  const levelLessons=lessons.filter(x=>x.level===l.level);
  const lessonCode=l.level+"-"+(levelLessons.findIndex(x=>x.id===l.id)+1);
- $("courseGrid").style.display="none";if($("assessmentHub"))$("assessmentHub").style.display="none";if($("placementHub"))$("placementHub").style.display="none";
+ $("courseGrid").style.display="none";if($("assessmentHub"))$("assessmentHub").style.display="none";
  const lessonPanel=$("lessonDetail");
  lessonPanel.style.display="block";
  activeLesson=id;syncGlobalBack();progress[id]=progress[id]||{};progress[id].started=true;save();
