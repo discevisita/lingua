@@ -5645,8 +5645,8 @@ window.A2_STORIES = [
         "paylaşmak için"
       ],
       [
-        "Waiter",
-        "garson"
+        "Server",
+        "servis görevlisi"
       ],
       [
         "Reservation",
@@ -7359,8 +7359,8 @@ window.A2_STORIES = [
         "özellikle"
       ],
       [
-        "Assistant",
-        "Asistan; yardımcı"
+        "Staff Member",
+        "görevli"
       ],
       [
         "Indoors",
@@ -7525,8 +7525,8 @@ window.A2_STORIES = [
         "Geri dönmek; iade etmek"
       ],
       [
-        "Assistant",
-        "Asistan; yardımcı"
+        "Sales Associate",
+        "satış görevlisi"
       ],
       [
         "Too small",
@@ -11087,7 +11087,7 @@ window.A2_STORIES = [
         "üç saat"
       ],
       [
-        "pick up",
+        "pick it up",
         "alıp götürmek; teslim almak"
       ],
       [
@@ -12039,8 +12039,8 @@ window.A2_STORIES = [
         "Müşteri"
       ],
       [
-        "Assistant",
-        "Asistan; yardımcı"
+        "Sales Associate",
+        "satış görevlisi"
       ],
       [
         "Key",
