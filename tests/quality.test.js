@@ -460,7 +460,8 @@ test("Context stories 71-80 include corrected US settings and clearer questions"
   assert.match(stories[73].text, /Boston/);
   assert.match(stories[70].questions[6].q, /relieved/);
   assert.match(stories[77].questions[5].q, /recognized/);
-  assert.equal(stories[79].questions[6].a[stories[79].questions[6].c], "He could not read the small signs.");
+  assert.equal(stories[79].questions[5].a[stories[79].questions[5].c], "He could not read the small signs.");
+  assert.equal(stories[79].questions[6].a[stories[79].questions[6].c], "Before the bus arrived");
 });
 test("Context stories 72-90 use US city and rail terms and correct language", () => {
   const window = {};
