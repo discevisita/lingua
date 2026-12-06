@@ -17,13 +17,13 @@ Lexis and Context must consume the same canonical language-content source. A wor
 |---|---:|
 | Lexis words | 1,141 |
 | Verb cards | 570 |
-| Spoken supplement | 204 |
-| Daily patterns | 474 |
+| Spoken supplement | 234 |
+| Daily patterns | 492 |
 | Basic structures | 52 |
 | Pronoun cards | 35 |
 | Context vocabulary | 1,260 |
 
-The current term index spans 3,736 records and 3,387 normalized headword keys. There are 321 keys with more than one record across collections. These repetitions are not automatically errors: a headword can have different grammatical roles, examples, senses or learning contexts. The API therefore retains the legacy first-match lookup and adds `getVocabularyAll(term)` so editors and modules can inspect every matching record.
+The current term index spans 3,784 records and 3,420 normalized headword keys. There are 332 keys with more than one record across collections. These repetitions are not automatically errors: a headword can have different grammatical roles, examples, senses or learning contexts. The API therefore retains the legacy first-match lookup and adds `getVocabularyAll(term)` so editors and modules can inspect every matching record.
 
 ### Context stories
 
