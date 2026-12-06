@@ -226,7 +226,7 @@ window.A2_STORIES = [
         "masa oyunu"
       ],
       [
-        "cupboard",
+        "cabinet",
         "dolap"
       ],
       [
@@ -2020,7 +2020,7 @@ window.A2_STORIES = [
         "Tür: Temel fiil. Toplamak; biriktirmek"
       ],
       [
-        "Cupboard",
+        "cabinet",
         "dolap"
       ],
       [
@@ -4171,7 +4171,7 @@ window.A2_STORIES = [
     "unit": "Kindness",
     "type": "Hikâye",
     "title": "A Cup of Tea for Mr. Harris",
-    "text": "Mr. Harris had lived at the end of Willow Road for nearly forty years. Most neighbors knew him only as the quiet man who waved as they passed. One winter afternoon, a power cut left several houses in darkness. Amira, who lived next door, noticed that his usual reading lamp was off and went to check on him. He opened the door wearing his coat and insisted he was managing perfectly well. Yet the rooms behind him were cold, and his cell phone was almost out of battery. Amira invited him to wait in her kitchen until the electricity came back. He hesitated, then accepted when he smelled the bread she had just taken from the oven. Over tea, he began describing the old town: the farmers market that used to fill the town square, the movie theater that had closed, and the river path before the new road went in. Amira listened carefully. By the time the lights came on, Mr Harris had promised to show her some photographs the following weekend.",
+    "text": "Mr. Harris had lived at the end of Willow Road for nearly forty years. Most neighbors knew him only as the quiet man who waved as they passed. One winter afternoon, a power outage left several houses in darkness. Amira, who lived next door, noticed that his usual reading lamp was off and went to check on him. He opened the door wearing his coat and insisted he was managing perfectly well. Yet the rooms behind him were cold, and his cell phone was almost out of battery. Amira invited him to wait in her kitchen until the electricity came back. He hesitated, then accepted when he smelled the bread she had just taken from the oven. Over tea, he began describing the old town: the farmers market that used to fill the town square, the movie theater that had closed, and the river path before the new road went in. Amira listened carefully. By the time the lights came on, Mr. Harris had promised to show her some photographs the following weekend.",
     "tr": "Mr. Harris yaklaşık kırk yıldır Willow Road'un sonundaki evde yaşıyordu. Komşuların çoğu onu yalnızca yanlarından geçerken el sallayan sessiz adam olarak tanıyordu. Kışın bir öğleden sonra elektrik kesintisi birkaç evi karanlıkta bıraktı. Yan komşusu Amira, onun her zamanki okuma lambasının yanmadığını fark edip kontrol etmeye gitti. Adam paltosuyla kapıyı açtı ve gayet iyi idare ettiğinde ısrar etti. Ancak arkasındaki odalar soğuktu ve cep telefonunun şarjı bitmek üzereydi. Amira elektrik gelene kadar mutfağında beklemesini teklif etti. Önce tereddüt etti ama Amira'nın fırından yeni çıkardığı ekmeğin kokusunu alınca kabul etti. Çay içerken eski kasabayı anlatmaya başladı: kasaba meydanını dolduran çiftçi pazarını, kapanan sinema salonunu ve yeni yol yapılmadan önceki nehir yolunu. Amira dikkatle dinledi. Elektrik geldiğinde Mr. Harris, ertesi hafta sonu ona birkaç fotoğraf göstereceğine söz vermişti.",
     "words": [
       [
@@ -4183,7 +4183,7 @@ window.A2_STORIES = [
         "el salladı"
       ],
       [
-        "power cut",
+        "power outage",
         "elektrik kesintisi"
       ],
       [
@@ -4203,8 +4203,8 @@ window.A2_STORIES = [
         "gayet iyi idare etmek"
       ],
       [
-        "be almost out of battery",
-        "şarjı bitmek üzere olmak"
+        "almost out of battery",
+        "şarjı bitmek üzere"
       ],
       [
         "hesitated",
@@ -4913,7 +4913,7 @@ window.A2_STORIES = [
     "unit": "Honesty",
     "type": "Hikâye",
     "title": "The Extra Change",
-    "text": "Sam bought a newspaper from the corner store and hurried toward the bus stop. When he reached the sidewalk, he counted his change and realized he had two extra coins. The amount was small, and the bus was already turning into the street. For a moment, he thought about keeping the money. Then he remembered the store clerk patiently helping an older customer count her coins. Sam looked at the bus, then back at the store. He decided to return the money, even if it meant waiting for the next bus. When he went inside, the store clerk checked the cash register and let out a quiet breath. She was worried that the day's sales wouldn't add up. She thanked him and offered him a fresh newspaper for the ride. Sam declined the offer but left feeling better than he expected. The delay cost him ten minutes, but returning the money made him feel good about himself.",
+    "text": "Sam bought a newspaper from the corner store and hurried toward the bus stop. When he reached the sidewalk, he counted his change and realized he had two extra coins. The amount was small, and the bus was already turning into the street. For a moment, he thought about keeping the money. Then he remembered the store clerk patiently helping an older customer who was having trouble counting her coins. Sam looked at the bus, then back at the store. He decided to return the money, even if it meant waiting for the next bus. When he went inside, the store clerk checked the cash register and let out a quiet breath. She was worried that the day's sales wouldn't add up. She thanked him and offered him a fresh newspaper for the ride. Sam declined the offer but left feeling better than he expected. The delay cost him ten minutes, but returning the money made him feel good about himself.",
     "tr": "Sam mahalle bakkalından bir gazete alıp otobüs durağına doğru aceleyle yürüdü. Kaldırıma vardığında para üstünü saydı ve iki bozuk paranın fazla verildiğini gördü. Miktar küçüktü ve otobüs çoktan sokağa dönüyordu. Bir an parayı alıkoymayı düşündü. Sonra mağaza görevlisinin bozuk paralarını saymakta zorlanan yaşlı bir müşteriye sabırla yardım ettiğini hatırladı. Sam önce otobüse, sonra dükkâna baktı. Bir sonraki otobüsü beklemesi gerekse bile parayı geri vermeye karar verdi. İçeri girdiğinde görevli kasayı kontrol edip sessizce rahat bir nefes aldı. Günlük satışların tutmamasından endişeleniyordu. Sam'e teşekkür etti ve yolculuk için yeni bir gazete teklif etti. Sam teklifi reddetti ama beklediğinden daha iyi hissederek dükkândan ayrıldı. Gecikme ona on dakikaya mal oldu ama parayı geri vermek kendini iyi hissetmesini sağladı.",
     "words": [
       [
@@ -4945,7 +4945,7 @@ window.A2_STORIES = [
         "sabırla"
       ],
       [
-        "had trouble counting",
+        "having trouble counting",
         "saymakta zorlanıyordu"
       ],
       [
@@ -4961,7 +4961,7 @@ window.A2_STORIES = [
         "sessizce rahat bir nefes aldı"
       ],
       [
-        "daily sales",
+        "day's sales",
         "günlük satışlar"
       ],
       [
@@ -5592,7 +5592,7 @@ window.A2_STORIES = [
     "unit": "Restaurant · Ordering food",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Server: Good evening. Do you have a reservation?\nGuest: Yes, a table for two under the name Demir.\nWaiter: Certainly. Your table is ready. Would you prefer to sit by the window or near the entrance?\nGuest: By the window, if possible.\nWaiter: Of course. Here are the menus. Can I bring you something to drink?\nGuest: Water, please. And could you tell us which dishes are suitable for someone who doesn't eat meat?\nWaiter: The grilled vegetable plate is vegetarian. The fish is also available, but it isn't vegetarian.\nGuest: Thank you. Is the vegetable plate served with rice?\nWaiter: It comes with rice and a side salad.\nGuest: That sounds good. I'll have that. My wife would like the grilled fish, but could she have it without the sauce?\nWaiter: Certainly. I'll make a note of that. Would you like an appetizer?\nGuest: Just one tomato soup to share, please.\nWaiter: No problem. I'll bring your drinks first.",
+    "text": "Server: Good evening. Do you have a reservation?\nGuest: Yes, a table for two under the name Demir.\nServer: Certainly. Your table is ready. Would you prefer to sit by the window or near the entrance?\nGuest: By the window, if possible.\nServer: Of course. Here are the menus. Can I bring you something to drink?\nGuest: Water, please. And could you tell us which dishes are suitable for someone who doesn't eat meat?\nServer: The grilled vegetable plate is vegetarian. The fish is also available, but it isn't vegetarian.\nGuest: Thank you. Is the vegetable plate served with rice?\nServer: It comes with rice and a side salad.\nGuest: That sounds good. I'll have that. My wife would like the grilled fish, but could she have it without the sauce?\nServer: Certainly. I'll make a note of that. Would you like an appetizer?\nGuest: Just one tomato soup to share, please.\nServer: No problem. I'll bring your drinks first.",
     "tr": "Servis görevlisi: İyi akşamlar. Rezervasyonunuz var mı?\nMüşteri: Evet, Demir adına iki kişilik masa.\nGarson: Elbette. Masanız hazır. Pencere kenarında mı yoksa girişe yakın mı oturmak istersiniz?\nMüşteri: Mümkünse pencere kenarında.\nGarson: Tabii. Menüleriniz burada. İçmeniz için bir şey getireyim mi?\nMüşteri: Su lütfen. Ayrıca et yemeyen biri için hangi yemeklerin uygun olduğunu söyleyebilir misiniz?\nGarson: Izgara sebze tabağı vejetaryen. Balık da var ama vejetaryen değil.\nMüşteri: Teşekkürler. Sebze tabağı pilavla mı servis ediliyor?\nGarson: Pilav ve yanında salatayla geliyor.\nMüşteri: Kulağa güzel geliyor. Ben onu alayım. Eşim ızgara balık istiyor ama sos olmadan alabilir mi?\nGarson: Elbette. Bunu not edeceğim. Bir aperatif ister misiniz?\nMüşteri: Paylaşmak için yalnızca bir domates çorbası lütfen.\nGarson: Sorun değil. Önce içeceklerinizi getireyim.",
     "focus": "Would like · Could I...? · food and restaurant requests",
     "words": [
@@ -6658,8 +6658,8 @@ window.A2_STORIES = [
     "unit": "Hotel · Check-out",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Guest: Good morning. Could I have a late check-out today?\nReceptionist: I'll check. What time would you need?\nGuest: Around two o'clock, if possible. My flight is in the evening.\nReceptionist: We can offer you a late check-out until one thirty.\nGuest: That would be very helpful. Is there an extra charge?\nReceptionist: There is a small fee of twenty pounds.\nGuest: That's fine. Can I leave my luggage here after check-out?\nReceptionist: Of course. We can keep it in our luggage storage area.\nGuest: Excellent. Where should I return the room key?\nReceptionist: You can leave it at the front desk.\nGuest: Thank you for your help.",
-    "tr": "Misafir: Günaydın. Bugün geç çıkış yapabilir miyim?\nResepsiyonist: Kontrol edeyim. Saat kaçta çıkmanız gerekiyor?\nMisafir: Mümkünse saat iki civarında. Uçağım akşam.\nResepsiyonist: Saat 13.30'a kadar geç çıkış sunabiliriz.\nMisafir: Çok yardımcı olur. Ek ücret var mı?\nResepsiyonist: Yirmi sterlinlik küçük bir ücret var.\nMisafir: Sorun değil. Çıkış yaptıktan sonra bagajımı burada bırakabilir miyim?\nResepsiyonist: Elbette. Bagaj depolama alanında saklayabiliriz.\nMisafir: Harika. Oda anahtarını nereye bırakmalıyım?\nResepsiyonist: Resepsiyona bırakabilirsiniz.\nMisafir: Yardımınız için teşekkür ederim.",
+    "text": "Guest: Good morning. Could I have a late check-out today?\nReceptionist: I'll check. What time would you need?\nGuest: Around two o'clock, if possible. My flight is in the evening.\nReceptionist: We can offer you a late check-out until one thirty.\nGuest: That would be very helpful. Is there an extra charge?\nReceptionist: There is a small fee of twenty dollars.\nGuest: That's fine. Can I leave my luggage here after check-out?\nReceptionist: Of course. We can keep it in our luggage storage area.\nGuest: Excellent. Where should I return the room key?\nReceptionist: You can leave it at the front desk.\nGuest: Thank you for your help.",
+    "tr": "Misafir: Günaydın. Bugün geç çıkış yapabilir miyim?\nResepsiyonist: Kontrol edeyim. Saat kaçta çıkmanız gerekiyor?\nMisafir: Mümkünse saat iki civarında. Uçağım akşam.\nResepsiyonist: Saat 13.30'a kadar geç çıkış sunabiliriz.\nMisafir: Çok yardımcı olur. Ek ücret var mı?\nResepsiyonist: Yirmi dolarlık küçük bir ücret var.\nMisafir: Sorun değil. Çıkış yaptıktan sonra bagajımı burada bırakabilir miyim?\nResepsiyonist: Elbette. Bagaj depolama alanında saklayabiliriz.\nMisafir: Harika. Oda anahtarını nereye bırakmalıyım?\nResepsiyonist: Resepsiyona bırakabilirsiniz.\nMisafir: Yardımınız için teşekkür ederim.",
     "focus": "Hotel requests · Could I...? · if possible",
     "words": [
       [
@@ -7342,7 +7342,7 @@ window.A2_STORIES = [
     "unit": "City tour · Tourist information",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Visitor: Hello. I'm here for the weekend. What would you recommend seeing?\nStaff Member: There are many places to visit. Do you enjoy history or art?\nVisitor: I like both, but I don't want to spend all day indoors.\nAssistant: You could visit the old town in the morning and take a river cruise in the afternoon.\nVisitor: That sounds lovely. How much is the boat trip?\nAssistant: It's twenty dollars per person.\nVisitor: Is there a walking tour as well?\nAssistant: Yes. It starts outside this building at ten.\nVisitor: Do I need to book in advance?\nAssistant: It's better to book online, especially on weekends.\nVisitor: Thank you. I'll think about it.",
+    "text": "Visitor: Hello. I'm here for the weekend. What would you recommend seeing?\nStaff Member: There are many places to visit. Do you enjoy history or art?\nVisitor: I like both, but I don't want to spend all day indoors.\nStaff Member: You could visit the old town in the morning and take a river cruise in the afternoon.\nVisitor: That sounds lovely. How much is the boat trip?\nStaff Member: It's twenty dollars per person.\nVisitor: Is there a walking tour as well?\nStaff Member: Yes. It starts outside this building at ten.\nVisitor: Do I need to book in advance?\nStaff Member: It's better to book online, especially on weekends.\nVisitor: Thank you. I'll think about it.",
     "tr": "Ziyaretçi: Merhaba. Hafta sonu için buradayım. Neleri görmemi önerirsiniz?\nGörevli: Gezilecek çok yer var. Tarihle mi yoksa sanatla mı ilgilenirsiniz?\nZiyaretçi: İkisini de severim ama bütün günü kapalı alanda geçirmek istemiyorum.\nGörevli: Sabah eski şehri ziyaret edip öğleden sonra nehir turuna çıkabilirsiniz.\nZiyaretçi: Kulağa hoş geliyor. Tekne turu ne kadar?\nGörevli: Kişi başı yirmi dolar.\nZiyaretçi: Yürüyüş turu da var mı?\nGörevli: Evet. Saat onda bu binanın önünde başlıyor.\nZiyaretçi: Önceden rezervasyon yapmam gerekiyor mu?\nGörevli: Özellikle hafta sonları internetten rezervasyon yapmak daha iyi.\nZiyaretçi: Teşekkür ederim. Bir düşüneyim.",
     "focus": "Suggestions · Could / would recommend · prefer",
     "words": [
@@ -7504,7 +7504,7 @@ window.A2_STORIES = [
     "unit": "Shopping · Returns",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Customer: Hello. I'd like to return this shirt, please.\nSales Associate: Of course. Is there a problem with it?\nCustomer: No, it's just too small. I need a larger size.\nAssistant: Do you have the receipt?\nCustomer: Yes, here it is.\nAssistant: Thank you. We have the same shirt in large.\nCustomer: Could I exchange it, please?\nAssistant: Certainly. Would you like to try it on first?\nCustomer: Yes, where are the fitting rooms?\nAssistant: At the back, next to the mirrors.\nCustomer: This size is much better. Thank you.\nAssistant: You're welcome.",
+    "text": "Customer: Hello. I'd like to return this shirt, please.\nSales Associate: Of course. Is there a problem with it?\nCustomer: No, it's just too small. I need a larger size.\nSales Associate: Do you have the receipt?\nCustomer: Yes, here it is.\nSales Associate: Thank you. We have the same shirt in large.\nCustomer: Could I exchange it, please?\nSales Associate: Certainly. Would you like to try it on first?\nCustomer: Yes, where are the fitting rooms?\nSales Associate: At the back, next to the mirrors.\nCustomer: This size is much better. Thank you.\nSales Associate: You're welcome.",
     "tr": "Müşteri: Merhaba. Bu gömleği iade etmek istiyorum lütfen.\nSatış görevlisi: Elbette. Bir sorunu mu var?\nMüşteri: Hayır, sadece çok küçük. Daha büyük bedene ihtiyacım var.\nGörevli: Fişiniz var mı?\nMüşteri: Evet, buyurun.\nGörevli: Teşekkürler. Aynı gömleğin büyük bedeni var.\nMüşteri: Değişim yapabilir miyim lütfen?\nGörevli: Elbette. Önce denemek ister misiniz?\nMüşteri: Evet, soyunma kabinleri nerede?\nGörevli: Arkada, aynaların yanında.\nMüşteri: Bu beden çok daha iyi. Teşekkür ederim.\nGörevli: Rica ederim.",
     "focus": "Shopping · Would like · Comparatives · Can I exchange?",
     "words": [
@@ -9699,7 +9699,7 @@ window.A2_STORIES = [
         "Sigorta"
       ],
       [
-        "Full cover",
+        "full coverage",
         "tam kapsamlı sigorta"
       ],
       [
@@ -10722,7 +10722,7 @@ window.A2_STORIES = [
     "unit": "Hotel · Breakfast",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Guest: Good morning. Is breakfast included in my room?\nServer: May I have your room number, please?\nGuest: Room 214.\nWaiter: Thank you. Yes, breakfast is included.\nGuest: Great. Is this the breakfast buffet?\nWaiter: Yes. You can help yourself to bread, fruit and eggs.\nGuest: Are there any vegetarian options?\nWaiter: Certainly. We have yogurt, cheese and oatmeal.\nGuest: Could I have some tea as well?\nWaiter: Of course. Would you like milk?\nGuest: Yes, a little milk, please.\nWaiter: I'll bring it to your table. Enjoy your breakfast.",
+    "text": "Guest: Good morning. Is breakfast included in my room?\nServer: May I have your room number, please?\nGuest: Room 214.\nServer: Thank you. Yes, breakfast is included.\nGuest: Great. Is this the breakfast buffet?\nServer: Yes. You can help yourself to bread, fruit and eggs.\nGuest: Are there any vegetarian options?\nServer: Certainly. We have yogurt, cheese and oatmeal.\nGuest: Could I have some tea as well?\nServer: Of course. Would you like milk?\nGuest: Yes, a little milk, please.\nServer: I'll bring it to your table. Enjoy your breakfast.",
     "tr": "Misafir: Günaydın. Kahvaltı oda ücretime dâhil mi?\nServis görevlisi: Oda numaranızı alabilir miyim lütfen?\nMisafir: 214 numaralı oda.\nGarson: Teşekkürler. Evet, kahvaltı dâhil.\nMisafir: Harika. Bu kahvaltı büfesi mi?\nGarson: Evet. Ekmek, meyve ve yumurtadan kendiniz alabilirsiniz.\nMisafir: Vejetaryen seçenekler var mı?\nGarson: Elbette. Yoğurt, peynir ve yulaf ezmemiz var.\nMisafir: Biraz çay da alabilir miyim?\nGarson: Elbette. Süt ister misiniz?\nMisafir: Evet, biraz süt lütfen.\nGarson: Masanıza getireceğim. Afiyet olsun.",
     "focus": "Hotel breakfast · Is it included? · help yourself",
     "words": [
@@ -10747,8 +10747,8 @@ window.A2_STORIES = [
         "Kahvaltı"
       ],
       [
-        "Waiter",
-        "garson"
+        "Server",
+        "servis görevlisi"
       ],
       [
         "Buffet",
@@ -11205,7 +11205,7 @@ window.A2_STORIES = [
     "level": "A2",
     "type": "Seyahat diyaloğu",
     "text": "Guest: Hello. I'm afraid my room is very noisy.\nReceptionist: I'm sorry. Is the noise coming from outside?\nGuest: Yes, there is a lot of traffic outside my window.\nReceptionist: I understand. Would you like to move to another room?\nGuest: Yes, please. Do you have a quieter room?\nReceptionist: We have one on the sixth floor, away from the road.\nGuest: That sounds much better. Is it the same price?\nReceptionist: Yes, there is no extra charge.\nGuest: Thank you. Could someone help me with my bags?\nReceptionist: Certainly. I'll send a bellhop up.\nGuest: I appreciate it.",
-    "tr": "Misafir: Merhaba. Korkarım odam çok gürültülü.\nResepsiyonist: Üzgünüm. Gürültü dışarıdan mı geliyor?\nMisafir: Evet, penceremin dışında çok fazla trafik var.\nResepsiyonist: Anlıyorum. Başka bir odaya geçmek ister misiniz?\nMisafir: Evet lütfen. Daha sessiz bir odanız var mı?\nResepsiyonist: Yolun uzağında, altıncı katta bir odamız var.\nMisafir: Kulağa çok daha iyi geliyor. Fiyatı aynı mı?\nResepsiyonist: Evet, ek ücret yok.\nMisafir: Teşekkür ederim. Birisi çantalarıma yardım edebilir mi?\nResepsiyonist: Elbette. Bir bellhop göndereceğim.\nMisafir: Minnettarım.",
+    "tr": "Misafir: Merhaba. Korkarım odam çok gürültülü.\nResepsiyonist: Üzgünüm. Gürültü dışarıdan mı geliyor?\nMisafir: Evet, penceremin dışında çok fazla trafik var.\nResepsiyonist: Anlıyorum. Başka bir odaya geçmek ister misiniz?\nMisafir: Evet lütfen. Daha sessiz bir odanız var mı?\nResepsiyonist: Yolun uzağında, altıncı katta bir odamız var.\nMisafir: Kulağa çok daha iyi geliyor. Fiyatı aynı mı?\nResepsiyonist: Evet, ek ücret yok.\nMisafir: Teşekkür ederim. Birisi çantalarıma yardım edebilir mi?\nResepsiyonist: Elbette. Bir bagaj görevlisi göndereceğim.\nMisafir: Minnettarım.",
     "focus": "Hotel complaints · Comparatives · Would you like...?",
     "words": [
       [
@@ -11682,8 +11682,8 @@ window.A2_STORIES = [
     "unit": "City tour · Guided tour",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Visitor: Hello. I'd like to book a walking tour for tomorrow.\nGuide: Certainly. There is a tour at ten in the morning.\nVisitor: How long does it last?\nGuide: About two and a half hours.\nVisitor: Where does it start?\nGuide: Outside the main entrance of the cathedral.\nVisitor: Is the tour suitable for children?\nGuide: Yes, children are welcome.\nVisitor: How much does it cost?\nGuide: It's fifteen pounds per person.\nVisitor: Do I need to pay now?\nGuide: You can pay online or here at the desk.\nVisitor: I'll pay here, please.",
-    "tr": "Ziyaretçi: Merhaba. Yarın için yürüyüş turu ayırtmak istiyorum.\nRehber: Elbette. Sabah saat onda bir tur var.\nZiyaretçi: Ne kadar sürüyor?\nRehber: Yaklaşık iki buçuk saat.\nZiyaretçi: Nerede başlıyor?\nRehber: Katedralin ana girişinin dışında.\nZiyaretçi: Tur çocuklar için uygun mu?\nRehber: Evet, çocuklar da katılabilir.\nZiyaretçi: Ücreti ne kadar?\nRehber: Kişi başı on beş sterlin.\nZiyaretçi: Şimdi ödeme yapmam gerekiyor mu?\nRehber: İnternetten veya burada bankoda ödeyebilirsiniz.\nZiyaretçi: Burada ödeyeceğim lütfen.",
+    "text": "Visitor: Hello. I'd like to book a walking tour for tomorrow.\nGuide: Certainly. There is a tour at ten in the morning.\nVisitor: How long does it last?\nGuide: About two and a half hours.\nVisitor: Where does it start?\nGuide: Outside the main entrance of the cathedral.\nVisitor: Is the tour suitable for children?\nGuide: Yes, children are welcome.\nVisitor: How much does it cost?\nGuide: It's fifteen dollars per person.\nVisitor: Do I need to pay now?\nGuide: You can pay online or here at the desk.\nVisitor: I'll pay here, please.",
+    "tr": "Ziyaretçi: Merhaba. Yarın için yürüyüş turu ayırtmak istiyorum.\nRehber: Elbette. Sabah saat onda bir tur var.\nZiyaretçi: Ne kadar sürüyor?\nRehber: Yaklaşık iki buçuk saat.\nZiyaretçi: Nerede başlıyor?\nRehber: Katedralin ana girişinin dışında.\nZiyaretçi: Tur çocuklar için uygun mu?\nRehber: Evet, çocuklar da katılabilir.\nZiyaretçi: Ücreti ne kadar?\nRehber: Kişi başı on beş dolar.\nZiyaretçi: Şimdi ödeme yapmam gerekiyor mu?\nRehber: İnternetten veya burada bankoda ödeyebilirsiniz.\nZiyaretçi: Burada ödeyeceğim lütfen.",
     "focus": "Tours · Would like to book · How long does it last?",
     "words": [
       [
@@ -12018,8 +12018,8 @@ window.A2_STORIES = [
     "unit": "Shopping · Souvenirs",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Customer: Hello. I'm looking for a small gift for my family.\nAssistant: We have postcards, mugs and key rings.\nCustomer: How much is this mug?\nAssistant: It's six pounds.\nCustomer: Do you have it in a different color?\nAssistant: Yes, we have blue and green.\nCustomer: I'll take the blue one. Could you wrap it, please?\nAssistant: Certainly. Would you like a gift bag?\nCustomer: Yes, please. Can I pay in cash?\nAssistant: Of course.\nCustomer: Here are ten pounds.\nAssistant: Thank you. Here's your change and your receipt.\nCustomer: Thanks.",
-    "tr": "Müşteri: Merhaba. Ailem için küçük bir hediye arıyorum.\nGörevli: Kartpostallarımız, kupalarımız ve anahtarlıklarımız var.\nMüşteri: Bu kupa ne kadar?\nGörevli: Altı sterlin.\nMüşteri: Farklı bir rengi var mı?\nGörevli: Evet, mavi ve yeşil var.\nMüşteri: Mavi olanı alacağım. Paketleyebilir misiniz lütfen?\nGörevli: Elbette. Hediye poşeti ister misiniz?\nMüşteri: Evet lütfen. Nakit ödeyebilir miyim?\nGörevli: Elbette.\nMüşteri: Buyurun, on sterlin.\nGörevli: Teşekkürler. Para üstünüz ve fişiniz burada.\nMüşteri: Teşekkürler.",
+    "text": "Customer: Hello. I'm looking for a small gift for my family.\nSales Associate: We have postcards, mugs and key rings.\nCustomer: How much is this mug?\nSales Associate: It's six dollars.\nCustomer: Do you have it in a different color?\nSales Associate: Yes, we have blue and green.\nCustomer: I'll take the blue one. Could you wrap it, please?\nSales Associate: Certainly. Would you like a gift bag?\nCustomer: Yes, please. Can I pay in cash?\nSales Associate: Of course.\nCustomer: Here are ten dollars.\nSales Associate: Thank you. Here's your change and your receipt.\nCustomer: Thanks.",
+    "tr": "Müşteri: Merhaba. Ailem için küçük bir hediye arıyorum.\nGörevli: Kartpostallarımız, kupalarımız ve anahtarlıklarımız var.\nMüşteri: Bu kupa ne kadar?\nGörevli: Altı sterlin.\nMüşteri: Farklı bir rengi var mı?\nGörevli: Evet, mavi ve yeşil var.\nMüşteri: Mavi olanı alacağım. Paketleyebilir misiniz lütfen?\nGörevli: Elbette. Hediye poşeti ister misiniz?\nMüşteri: Evet lütfen. Nakit ödeyebilir miyim?\nGörevli: Elbette.\nMüşteri: Buyurun, on dolar.\nGörevli: Teşekkürler. Para üstünüz ve fişiniz burada.\nMüşteri: Teşekkürler.",
     "focus": "Shopping · How much is...? · this/that/one",
     "words": [
       [
@@ -12181,7 +12181,7 @@ window.A2_STORIES = [
     "level": "A2",
     "type": "Seyahat diyaloğu",
     "text": "Tourist: Excuse me. Do you have any boat trips on the river?\nStaff: Yes. The next one leaves at half past two.\nTourist: How long is the trip?\nStaff: It takes about one hour.\nTourist: Does it go past the old bridge?\nStaff: Yes, and you can see the castle from the river.\nTourist: That sounds wonderful. Are there seats inside?\nStaff: Yes, and there is an open deck upstairs.\nTourist: How much are two adult tickets?\nStaff: Twenty-four pounds in total.\nTourist: Great. Can I buy them here?\nStaff: Certainly.",
-    "tr": "Turist: Affedersiniz. Nehirde tekne turlarınız var mı?\nGörevli: Evet. Bir sonraki tur saat ik buçukta kalkıyor.\nTurist: Gezi ne kadar sürüyor?\nGörevli: Yaklaşık bir saat sürüyor.\nTurist: Eski köprünün önünden geçiyor mu?\nGörevli: Evet, ayrıca nehirden kaleyi görebilirsiniz.\nTurist: Kulağa harika geliyor. İçeride koltuk var mı?\nGörevli: Evet, üst katta açık bir güverte de var.\nTurist: İki yetişkin bileti ne kadar?\nGörevli: Toplam yirmi dört sterlin.\nTurist: Harika. Buradan satın alabilir miyim?\nGörevli: Elbette.",
+    "tr": "Turist: Affedersiniz. Nehirde tekne turlarınız var mı?\nGörevli: Evet. Bir sonraki tur saat ik buçukta kalkıyor.\nTurist: Gezi ne kadar sürüyor?\nGörevli: Yaklaşık bir saat sürüyor.\nTurist: Eski köprünün önünden geçiyor mu?\nGörevli: Evet, ayrıca nehirden kaleyi görebilirsiniz.\nTurist: Kulağa harika geliyor. İçeride koltuk var mı?\nGörevli: Evet, üst katta açık bir güverte de var.\nTurist: İki yetişkin bileti ne kadar?\nGörevli: Toplam yirmi dört dolar.\nTurist: Harika. Buradan satın alabilir miyim?\nGörevli: Elbette.",
     "focus": "Boat trips · Present Simple schedules · How much are...?",
     "words": [
       [
