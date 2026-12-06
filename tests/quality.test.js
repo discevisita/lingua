@@ -176,6 +176,15 @@ test("Pathway four-skill lesson interactions remain in source", () => {
 });
 
 
+test("Pathway airport check-in phrase has an exact shared Lexis translation", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const card = window.LINGUA_DATA.getVocabulary("I'm here to check in.");
+  assert.ok(card, "the Pathway phrase must resolve through the shared Lexis dictionary");
+  assert.match(card.meaning, /check-in işlemi yaptırmak/);
+  assert.match(card.example, /check in for my flight/);
+});
+
 test("Lexis shared vocabulary includes the Pathway phrasal verb carry out", () => {
   const window = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
