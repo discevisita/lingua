@@ -639,3 +639,8 @@ button.module-name-button{cursor:pointer}
  .placement-test-head{top:-12px;margin:-12px -12px 10px;padding:10px 12px}
  .placement-intro h2{font-size:19px}
 }
+
+
+/* A1 four-skill self-review checklists */
+.skill-checklist{margin:10px 0 12px;padding:10px 12px 10px 30px;border:1px solid var(--line);border-radius:10px;background:rgba(143,169,211,.07);color:var(--muted);font-size:.88rem;line-height:1.55}
+.skill-checklist li{padding:2px 0}
