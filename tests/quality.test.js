@@ -140,3 +140,37 @@ test("coach renders a safe empty-state plan without learner records", () => {
   assert.equal(root.children.length, 6);
   assert.match(root.children[0].children[1].textContent, /Akıllı Öğrenme Koçu/);
 });
+
+
+test("obsolete voice and speaking-speed settings are absent while American playback remains", () => {
+  for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
+    const html = read(file);
+    assert.doesNotMatch(html, /speech-practice\.js|linguaSpeechControls|linguaSpeechVoice|linguaSpeechRate/);
+  }
+
+  const voices = [
+    { name: "US English", lang: "en-US" },
+    { name: "UK English", lang: "en-GB" }
+  ];
+  const window = {
+    speechSynthesis: { getVoices: () => voices, cancel() {}, speak() {} }
+  };
+  class SpeechSynthesisUtterance {
+    constructor(text) { this.text = text; }
+  }
+  vm.runInNewContext(read("shared/core/american-speech.js"), { window, SpeechSynthesisUtterance });
+  assert.equal(window.LINGUA_SPEECH.americanVoice().name, "US English");
+  assert.equal(window.LINGUA_SPEECH.create("Hello").lang, "en-US");
+});
+
+test("Pathway four-skill lesson interactions remain in source", () => {
+  const html = read("pathway/index.html");
+  const app = read("pathway/js/app.js");
+  assert.match(html, /american-speech\.js/);
+  assert.match(app, /data-skill-transcript/);
+  assert.match(app, /data-skill-listen/);
+  assert.match(app, /data-speaking-record/);
+  assert.match(app, /data-speaking-playback/);
+  assert.match(app, /getUserMedia/);
+  assert.match(app, /data-skill-writing/);
+});
