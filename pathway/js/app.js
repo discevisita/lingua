@@ -704,7 +704,7 @@ const extraB2=expandedCourse.filter(x=>x.level==="B2");
 // topics in units and their quiz questions inside each unit.
 for(const l of expandedCourse){
  if(!Array.isArray(l.topics)) l.topics=(Array.isArray(l.units)?l.units.map((u,i)=>u.topic||("Konu "+(i+1))):[]);
- if(!Array.isArray(l.examples)) l.examples=[];
+ if(!Array.isArray(l.examples)||!l.examples.length) l.examples=(Array.isArray(l.units)?l.units.flatMap(u=>Array.isArray(u.x)?u.x:[]).slice(0,6):[]);
  if(!Array.isArray(l.quiz)) l.quiz=[];
 }
 lessons.splice(4,0,...extraA1);
