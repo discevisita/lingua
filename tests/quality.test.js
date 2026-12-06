@@ -333,6 +333,15 @@ test("Context stories 41-50 use American English and grounded non-duplicate chec
   assert.equal(stories[40].questions[9].a[stories[40].questions[9].c], "The risotto is vegetarian, and the chef will confirm the nut information.");
   assert.equal(stories[43].questions[4].a[stories[43].questions[4].c], "Willingness to help");
 });
+test("Context stories 47 and 49 retain corrected unique questions", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.equal(stories[46].questions[2].a[stories[46].questions[2].c], "Whole-wheat toast");
+  assert.match(stories[46].questions[8].q, /served/);
+  assert.equal(stories[48].questions[5].a[stories[48].questions[5].c], "As many times as they like");
+  assert.equal(stories[48].questions[9].a[stories[48].questions[9].c], "Two");
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
