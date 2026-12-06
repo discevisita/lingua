@@ -880,6 +880,101 @@ for(const l of expandedCourse){
   : (Array.isArray(l.units)?l.units.filter(u=>u.q&&Array.isArray(u.opts)).map(u=>({q:u.q,opts:u.opts,a:u.a,why:u.why||""})):[]);
 }
 
+
+const a2SkillReviews={
+"a2-int-01":[
+{q:"An announcement says, 'The flight will now leave from Gate 12.' What changed?",opts:["The departure gate","The destination","The ticket price"],a:0,why:"Now leave from Gate 12 kapı değişikliğini bildirir."},
+{q:"You read a hotel notice to find breakfast hours. Which skill are you using?",opts:["Scanning for specific information","Guessing the ending","Writing a story"],a:0,why:"Belirli bir ayrıntıyı hızlıca bulmak scanning'dir."},
+{q:"The train is delayed by 20 minutes. When will it leave if it was due at 10:00?",opts:["9:40","10:20","10:00"],a:1,why:"Twenty minutes delay, kalkışın 10:20 olacağını gösterir."},
+{q:"Which word signals a result?",opts:["because","so","although"],a:1,why:"So sonuç bildirir."},
+{q:"A short email says, 'Could you send me the address?' What is its purpose?",opts:["To request information","To complain about a room","To invite someone"],a:0,why:"Could you...? bilgi veya yardım rica eder."}],
+"a2-int-02":[
+{q:"Which is a suitable email opening to a hotel?",opts:["Dear Sir or Madam,","Hey you!","What's up, hotel?"],a:0,why:"Resmî/yarı resmî bilgi talebinde bu açılış uygundur."},
+{q:"You need to explain a room problem and request help. Which is best?",opts:["The shower isn't working. Could someone take a look?","The shower is blue.","I like the shower yesterday."],a:0,why:"Sorun ve çözüm talebi açıkça belirtilir."},
+{q:"Which phrase gives a clear booking detail?",opts:["I have a booking for three nights.","I booking night three.","I have booking three."],a:0,why:"Have a booking for + süre doğal kalıptır."},
+{q:"Which connector introduces a reason?",opts:["because","then","finally"],a:0,why:"Because neden bildirir."},
+{q:"Which closing is suitable for a polite request email?",opts:["Best regards,","See ya loser,","No more."],a:0,why:"Best regards yarı resmî yazışmada uygun kapanıştır."}],
+"a2-focus-grammar":[
+{q:"I usually ___ coffee, but today I'm drinking tea.",opts:["drink","am drinking","drank"],a:0,why:"Usually rutin belirtir; Present Simple kullanılır."},
+{q:"Look! The children ___ in the garden.",opts:["play","played","are playing"],a:2,why:"Look! şu an gerçekleşen eylemi işaret eder."},
+{q:"We ___ to Miami last summer.",opts:["have gone","went","go"],a:1,why:"Last summer bitmiş geçmiş zamandır."},
+{q:"___ your brother work here?",opts:["Do","Does","Is"],a:1,why:"He/she/it ile Present Simple sorusunda does kullanılır."},
+{q:"You ___ wear a seat belt. It's the law.",opts:["have to","don't have to","might"],a:0,why:"Yasal zorunluluk have to ile ifade edilir."}],
+"a2-focus-vocab":[
+{q:"You collect your bags after a flight. You ___ your luggage.",opts:["check in","collect","miss"],a:1,why:"Collect your luggage bagajı teslim alma alanından almak demektir."},
+{q:"The flight is late. It has been ___.",opts:["delayed","boarded","landed"],a:0,why:"Delayed gecikmiş anlamındadır."},
+{q:"I'm ___ my keys. Have you seen them?",opts:["looking for","finding out","turning off"],a:0,why:"Look for aramak anlamındadır."},
+{q:"You enter a bus. You ___ the bus.",opts:["get off","get on","get out"],a:1,why:"Get on toplu taşıta binmektir."},
+{q:"The hotel price includes breakfast. Breakfast is ___.",opts:["included","crowded","cancelled"],a:0,why:"Included fiyata dâhil demektir."}],
+"a2-plus-01":[
+{q:"How long ___ the journey take?",opts:["do","does","is"],a:1,why:"Journey tekil; Present Simple soru yardımcı fiili does."},
+{q:"___ did you go last weekend?",opts:["Where","How many","Who much"],a:0,why:"Yer sormak için where kullanılır."},
+{q:"___ you tell me the way to the station?",opts:["Could","Are","Have"],a:0,why:"Could you...? nazik rica kalıbıdır."},
+{q:"___ your parents live nearby?",opts:["Does","Do","Are"],a:1,why:"Parents çoğul; do kullanılır."},
+{q:"How ___ water do we need?",opts:["many","much","often"],a:1,why:"Water sayılamayan isimdir."}],
+"a2-plus-02":[
+{q:"Sarah called ___.",opts:["I","me","my"],a:1,why:"Fiilin nesnesi object pronoun me olur."},
+{q:"This isn't your coat. It's ___.",opts:["my","mine","me"],a:1,why:"Mine iyelik zamiridir ve isim yerine geçer."},
+{q:"Look at ___ shoes here.",opts:["these","this","that"],a:0,why:"Yakındaki çoğul nesneler için these kullanılır."},
+{q:"There isn't ___ milk left.",opts:["some","any","many"],a:1,why:"Olumsuz cümlede any kullanılır."},
+{q:"___ is a good place to sit.",opts:["Those","These","This"],a:2,why:"Tekil ve yakın nesne için this kullanılır."}],
+"a2-plus-03":[
+{q:"The meeting starts ___ 8:30.",opts:["in","on","at"],a:2,why:"Saatlerden önce at gelir."},
+{q:"The pharmacy is ___ the bank and the café.",opts:["between","during","into"],a:0,why:"İki yerin arasında between kullanılır."},
+{q:"She walked ___ the room.",opts:["into","at","on"],a:0,why:"İçeriye doğru hareket into ile anlatılır."},
+{q:"We usually travel ___ the summer.",opts:["at","on","in"],a:2,why:"Mevsimlerle in kullanılır."},
+{q:"He goes to work ___ bus.",opts:["by","with","at"],a:0,why:"Ulaşım aracını belirtirken by bus denir."}],
+"a2-plus-04":[
+{q:"I have a ___ throat.",opts:["sore","pain","ill"],a:0,why:"A sore throat yaygın bir sağlık kalıbıdır."},
+{q:"I'd like to ___ an appointment.",opts:["do","make","take"],a:1,why:"Make an appointment randevu almak demektir."},
+{q:"You ___ get some rest.",opts:["should","mustn't","don't"],a:0,why:"Should tavsiye verir."},
+{q:"A doctor gives you a ___.",opts:["recipe","prescription","receipt"],a:1,why:"Prescription reçetedir; receipt fiştir."},
+{q:"How long have you ___ this pain?",opts:["had","have","having"],a:0,why:"Present Perfect'te have fiilinin V3 biçimi had'dir."}],
+"a2-plus-05":[
+{q:"There is a ___ next to the bed where you can hang clothes.",opts:["wardrobe","sink","oven"],a:0,why:"Wardrobe giysi dolabıdır."},
+{q:"I usually ___ the bed in the morning.",opts:["make","do","take"],a:0,why:"Make the bed yatak toplamak demektir."},
+{q:"The room is noisy. Could I ___ rooms?",opts:["change","exchange","return"],a:0,why:"Oda değiştirmek için change rooms denir."},
+{q:"There is a problem ___ the shower.",opts:["at","with","by"],a:1,why:"There is a problem with... kalıbı kullanılır."},
+{q:"Furniture is usually ___.",opts:["countable","uncountable","a plural verb"],a:1,why:"Furniture sayılamayan isimdir."}],
+"a2-plus-06":[
+{q:"Can I ___ this jacket on?",opts:["try","wear","put"],a:0,why:"Try on giysiyi denemektir."},
+{q:"These shoes are too ___. I need a bigger size.",opts:["tight","wide","cheap"],a:0,why:"Tight dar anlamındadır."},
+{q:"Can I pay ___ card?",opts:["by","on","at"],a:0,why:"Pay by card doğal kalıptır."},
+{q:"I'd like to ___ this shirt for a larger one.",opts:["exchange","borrow","spend"],a:0,why:"Exchange ürün değiştirmek demektir."},
+{q:"The store gave me a ___.",opts:["refund","receipt","size"],a:0,why:"Refund para iadesidir."}],
+"a2-plus-07":[
+{q:"My ___ is a nurse. She works at a hospital.",opts:["job","work","working"],a:0,why:"Job meslek/iş sayılabilir isimdir."},
+{q:"I ___ a meeting at 10 a.m.",opts:["have","make","do"],a:0,why:"Have a meeting doğal kalıptır."},
+{q:"I'm writing ___ ask about the course.",opts:["for","to","at"],a:1,why:"I'm writing to + verb amaç bildirir."},
+{q:"She is good ___ explaining things.",opts:["at","in","on"],a:0,why:"Be good at + noun/-ing kalıbı kullanılır."},
+{q:"I can't attend because I ___ ill.",opts:["am","have","do"],a:0,why:"Be ill doğal ve doğru kalıptır."}],
+"a2-plus-08":[
+{q:"Go straight on and turn ___ at the lights.",opts:["left","along","between"],a:0,why:"Turn left yön tarifidir."},
+{q:"Which word means 'peron'?",opts:["platform","fare","ticket"],a:0,why:"Platform tren peronudur."},
+{q:"What time does the next train ___?",opts:["leave","arrive to","go out from"],a:0,why:"Leave kalkmak/ayrılmak anlamında kullanılır."},
+{q:"We ___ the bus, so we took a taxi.",opts:["missed","caught","boarded"],a:0,why:"Miss the bus otobüsü kaçırmaktır."},
+{q:"Where should I get ___ for the airport?",opts:["off","on","in"],a:0,why:"Get off taşıttan inmektir."}],
+"a2-plus-09":[
+{q:"It's ___ today. Take an umbrella.",opts:["rainy","sunny","dry"],a:0,why:"Rainy yağmurlu demektir."},
+{q:"I enjoy ___ by the sea.",opts:["walk","walking","to walking"],a:1,why:"Enjoy sonrasında -ing gelir."},
+{q:"Would you like ___ dinner with us?",opts:["have","having","to have"],a:2,why:"Would like sonrasında to-infinitive kullanılır."},
+{q:"How about ___ at six?",opts:["meet","meeting","to meet"],a:1,why:"How about sonrasında -ing gelir."},
+{q:"The forecast says it ___ rain tomorrow.",opts:["will","is","does"],a:0,why:"Will tahmin bildirmek için kullanılabilir."}],
+"a2-plus-10":[
+{q:"I was tired, ___ I went to bed early.",opts:["so","because","but"],a:0,why:"So sonuç bildirir."},
+{q:"I stayed home ___ I felt ill.",opts:["because","so","or"],a:0,why:"Because neden bildirir."},
+{q:"Call me when you ___.",opts:["will arrive","arrive","arriving"],a:1,why:"Gelecek anlamlı when yan cümlesinde Present Simple kullanılır."},
+{q:"First we checked in. ___, we went to our room.",opts:["Then","Because","Although"],a:0,why:"Then olay sırasını sürdürür."},
+{q:"Would you like tea ___ coffee?",opts:["or","because","so"],a:0,why:"Or seçenek sunar."}],
+"a2-plus-11":[
+{q:"A sign says 'No parking'. What does it mean?",opts:["You can park here.","You mustn't park here.","Parking is free."],a:1,why:"No parking park etmenin yasak olduğunu belirtir."},
+{q:"Which phrase means tickets must be bought before the event?",opts:["booked in advance","sold out","free of charge"],a:0,why:"Booked in advance önceden rezerve edilmiş demektir."},
+{q:"Which is a suitable email request?",opts:["Could you send me the details?","Send details now.","You details me."],a:0,why:"Could you...? nazik bilgi talebidir."},
+{q:"Which connector shows contrast?",opts:["but","so","because"],a:0,why:"But karşıtlık bildirir."},
+{q:"Which is a natural apology?",opts:["I'm sorry I missed your call.","I sorry miss call.","I am apology call."],a:0,why:"I'm sorry I missed your call doğal özür kalıbıdır."}]
+};
+for(const [id,items] of Object.entries(a2SkillReviews)){quizExtension[id]=[...(quizExtension[id]||[]),...items];}
+
 const listeningPractice={"a2-int-01":[{"title":"Tren duyurusu","text":"Attention, please. The ten thirty train to York is delayed by fifteen minutes. It will now leave from platform six.","question":"Tren kaç dakika gecikiyor?","answer":"15 dakika"},{"title":"Otel bilgisi","text":"Good evening. Breakfast is included in your room price. It is served from seven until ten in the restaurant on the first floor.","question":"Kahvaltı nerede servis ediliyor?","answer":"Birinci kattaki restoranda"},{"title":"Rezervasyon değişikliği","text":"Dear Mr Kaya, your check-in time has changed to three p.m. Your booking is still confirmed. Please contact reception if you need any assistance.","question":"Giriş saati kaça değişti?","answer":"15.00"}],"b1-int-01":[{"title":"İş deneyimi","text":"At first, I found the new job quite stressful because everything was unfamiliar. After a few weeks, however, I got used to the routine and became more confident.","question":"Kişi neden başlangıçta zorlandı?","answer":"Her şey yabancı olduğu için"},{"title":"Uzaktan çalışma","text":"I enjoy working from home because I can organise my day more easily. However, I sometimes miss informal conversations with my colleagues. For instance, quick discussions often help us solve problems.","question":"Konuşmacının uzaktan çalışmayla ilgili çekincesi nedir?","answer":"İş arkadaşlarıyla gündelik sohbetleri özlemesi"},{"title":"Şehir ulaşımı","text":"The city plans to improve public transport. The main aim is to reduce traffic, although some residents are concerned about the cost of the project.","question":"Bazı sakinler ne hakkında endişeli?","answer":"Projenin maliyeti"}]};
 
 // Konuşma dersleri için yüksek frekanslı, doğrudan kullanılabilir ifade kalıpları.
