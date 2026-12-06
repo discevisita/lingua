@@ -4,8 +4,8 @@ window.A2_STORIES = [
     "unit": "Daily life",
     "type": "Hikâye",
     "title": "The Wrong Bus",
-    "text": "Emma planned to visit the city museum on Saturday, so she checked the bus map before leaving home. At the station, she was in a hurry and got on the number 16 bus by mistake. After a few minutes, she noticed that the streets looked unfamiliar and that the bus was travelling in the opposite direction. She asked the driver for help. He explained that she needed to get off at the next stop and wait for bus 18. Emma followed his advice and arrived at the museum twenty minutes later than planned. She was glad she'd asked for help instead of guessing what to do.",
-    "tr": "Emma cumartesi günü şehir müzesini ziyaret etmeyi planlıyordu; bu yüzden evden çıkmadan önce otobüs haritasını kontrol etti. Durakta acele ediyordu ve yanlışlıkla 16 numaralı otobüse bindi. Birkaç dakika sonra sokakların tanıdık görünmediğini ve otobüsün ters yönde ilerlediğini fark etti. Şoförden yardım istedi. Şoför, bir sonraki durakta inip 18 numaralı otobüsü beklemesi gerektiğini açıkladı. Emma onun tavsiyesine uydu ve müzeye planladığından yirmi dakika geç vardı. Biraz zaman kaybetmiş olsa da ne yapacağını tahmin etmeye çalışmak yerine yardım istediği için sevindi.",
+    "text": "Emma planned to visit the city museum on Saturday, so she checked the bus map before leaving home. At the station, she was in a hurry and got on the number 16 bus by mistake. After a few minutes, she noticed that the streets looked unfamiliar and that the bus was travelling in the opposite direction. She asked the driver for help. He explained that she needed to get off at the next stop and wait for bus 18. Emma followed his advice and arrived at the museum twenty minutes later than planned. Although she was a little confused, she was glad she'd asked for help instead of guessing what to do.",
+    "tr": "Emma cumartesi günü şehir müzesini ziyaret etmeyi planlıyordu; bu yüzden evden çıkmadan önce otobüs haritasını kontrol etti. Durakta acele ediyordu ve yanlışlıkla 16 numaralı otobüse bindi. Birkaç dakika sonra sokakların tanıdık görünmediğini ve otobüsün ters yönde ilerlediğini fark etti. Şoförden yardım istedi. Şoför, bir sonraki durakta inip 18 numaralı otobüsü beklemesi gerektiğini açıkladı. Emma onun tavsiyesine uydu ve müzeye planladığından yirmi dakika geç vardı. Kafası biraz karışmış olsa da ne yapacağını tahmin etmeye çalışmak yerine yardım istediği için sevindi.",
     "words": [
       [
         "in a hurry",
@@ -29,7 +29,7 @@ window.A2_STORIES = [
       ],
       [
         "opposite",
-        "karşısında"
+        "ters; zıt"
       ],
       [
         "get off",
@@ -274,7 +274,7 @@ window.A2_STORIES = [
         "söz verdi"
       ],
       [
-        "Friendship",
+        "friends",
         "Arkadaşlık"
       ]
     ],
@@ -432,12 +432,8 @@ window.A2_STORIES = [
         "yaşlı"
       ],
       [
-        "realised",
-        "farkına vardı"
-      ],
-      [
-        "no longer",
-        "artık ... değil"
+        "remember",
+        "hatırlamak"
       ],
       [
         "Arrived at",
@@ -462,6 +458,10 @@ window.A2_STORIES = [
       [
         "Tune",
         "ezgi"
+      ],
+      [
+        "at home",
+        "kendini rahat; evinde hissetmek"
       ]
     ],
     "focus": "A2 · Simple Past · hotel and memories",
@@ -11657,7 +11657,7 @@ window.A2_STORIES = [
         "why": "Bilet, otobüs durağındaki makineden alınabiliyor."
       },
       {
-        "q": "Which bus goes to the city centre?",
+        "q": "What does the driver say about the bus’s route into town?",
         "a": [
           "This bus, number not stated",
           "A train",
