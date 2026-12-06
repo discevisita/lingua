@@ -7035,10 +7035,10 @@ window.A2_STORIES = [
   },
   {
     "title": "Finding the subway",
-    "unit": "City travel · Underground",
+    "unit": "City travel · Subway",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Tourist: Excuse me. I'm looking for the nearest Underground station.\nLocal: The nearest one is Piccadilly Circus.\nTourist: How do I get there?\nLocal: Walk to the end of this street and turn right.\nTourist: Is it far?\nLocal: No, it's only five minutes on foot.\nTourist: Can I buy a travel card at the station?\nLocal: Yes. There are ticket machines near the entrance.\nTourist: Do the machines accept cards?\nLocal: Yes, they accept contactless cards too.\nTourist: Thank you. Is the station easy to find?\nLocal: Yes. You can't miss it.",
+    "text": "Tourist: Excuse me. I'm looking for the nearest subway station.\nLocal: The nearest one is Piccadilly Circus.\nTourist: How do I get there?\nLocal: Walk to the end of this street and turn right.\nTourist: Is it far?\nLocal: No, it's only five minutes on foot.\nTourist: Can I buy a travel card at the station?\nLocal: Yes. There are ticket machines near the entrance.\nTourist: Do the machines accept cards?\nLocal: Yes, they accept contactless cards too.\nTourist: Thank you. Is the station easy to find?\nLocal: Yes. You can't miss it.",
     "tr": "Turist: Affedersiniz. En yakın metro istasyonunu arıyorum.\nYerel kişi: En yakını Piccadilly Circus.\nTurist: Oraya nasıl gidebilirim?\nYerel kişi: Bu sokağın sonuna kadar yürüyün ve sağa dönün.\nTurist: Uzak mı?\nYerel kişi: Hayır, yürüyerek sadece beş dakika.\nTurist: İstasyondan ulaşım kartı alabilir miyim?\nYerel kişi: Evet. Girişin yakınında bilet makineleri var.\nTurist: Makineler kart kabul ediyor mu?\nYerel kişi: Evet, temassız kartları da kabul ediyorlar.\nTurist: Teşekkürler. İstasyonu bulmak kolay mı?\nYerel kişi: Evet. Gözden kaçırmanız mümkün değil.",
     "focus": "Directions · How do I get...? · can questions",
     "words": [
@@ -7135,7 +7135,7 @@ window.A2_STORIES = [
         "why": "Görevli temassız kartların da kabul edildiğini belirtiyor."
       },
       {
-        "q": "Which Underground station does the local recommend?",
+        "q": "Which subway station does the local recommend?",
         "a": [
           "Piccadilly Circus",
           "Waterloo",
