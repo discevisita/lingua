@@ -383,6 +383,20 @@ test("Context stories 51-60 use American English and clearer question targets", 
   assert.match(stories[58].questions[2].a[1], /\$10/);
   assert.match(stories[59].text, /full-size bottle of water/);
 });
+test("Context bus and Boston train stories keep US wording and grounded answers", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.match(stories[60].text, /Does this bus go downtown\\?/);
+  assert.doesNotMatch(stories[60].text, /go to the downtown/);
+  assert.match(stories[73].title, /Boston/);
+  assert.match(stories[73].tr, /Boston'a tren bileti/);
+  assert.equal(stories[73].questions[0].a[stories[73].questions[0].c], "Boston");
+  assert.equal(stories[73].questions[1].a[stories[73].questions[1].c], "Track four");
+  assert.equal(stories[73].questions[6].a[stories[73].questions[6].c], "His sister");
+  assert.match(stories[73].questions[6].why, /kız kardeşini/);
+  assert.deepEqual(stories[73].words.filter(w => /track/i.test(w[0])).map(w => w[1]), ["dördüncü hat", "hat; ray hattı"]);
+});
 test("Context stories 61-70 follow American English conventions", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
