@@ -258,6 +258,36 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   assert.equal(data.lessons.length, 97, "unexpected total lesson count; review all CEFR levels");
 });
 
+test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__TOPIC_DATA__ = { lessons, topicDetails, topicClarity, topicCoaching };";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const data = window.__TOPIC_DATA__;
+  const failures = [];
+  for (const lesson of data.lessons) {
+    const details = data.topicDetails[lesson.id] || [];
+    const clarity = data.topicClarity[lesson.id] || [];
+    const coaching = data.topicCoaching[lesson.id] || [];
+    if (details.length !== lesson.topics.length) failures.push(lesson.id + ": topic details " + details.length + "/" + lesson.topics.length);
+    if (clarity.length !== lesson.topics.length) failures.push(lesson.id + ": clarity notes " + clarity.length + "/" + lesson.topics.length);
+    if (coaching.length !== lesson.topics.length) failures.push(lesson.id + ": coaching notes " + coaching.length + "/" + lesson.topics.length);
+    details.forEach((detail, index) => {
+      if (!Array.isArray(detail) || !detail[0]?.trim() || !detail[1]?.trim() || !Array.isArray(detail[2]) || !detail[2].length) {
+        failures.push(lesson.id + " topic " + (index + 1) + ": missing explanation, formula, or examples");
+      }
+    });
+  }
+  assert.deepEqual(failures, [], failures.join("\n"));
+});
+
 test("Context story-comprehension questions have valid answer indexes and explanations", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
