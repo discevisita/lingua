@@ -1004,8 +1004,31 @@ const phraseBankHtml=phraseBank.length
    return split>=0?[item.slice(0,split).trim(),item.slice(split+3).trim()]:[item,"Çeviri kontrol edilmeli"];
   });
   // Genel ders örneklerini yalnızca ilk alt konuda göster; her konuda tekrar etme.
-  const sharedExamples=(Array.isArray(l.examples)?l.examples:[]).filter((_,exampleIndex)=>exampleIndex%Math.max(1,l.topics.length)===index);
-  const examples=[...topicExamples,...sharedExamples];
+  const sharedExamples=(Array.isArray(l.examples)?l.examples:[])
+   .filter((_,exampleIndex)=>exampleIndex%Math.max(1,l.topics.length)===index)
+   .map(item=>{
+    if(Array.isArray(item))return item;
+    if(item&&typeof item==="object"){
+     const english=item.english||item.en||item.front||"";
+     const turkish=item.turkish||item.tr||item.translation||"";
+     return english&&turkish?[String(english),String(turkish)]:null;
+    }
+    if(typeof item==="string"){
+     const split=item.indexOf(" — ");
+     return split>=0?[item.slice(0,split).trim(),item.slice(split+3).trim()]:null;
+    }
+    return null;
+   }).filter(Boolean);
+  // Unit examples are the source of truth for expanded lessons; avoid rendering
+  // the same example twice when the normalized lesson.examples mirrors units.
+  const exampleKey=value=>String(value[0]||"").trim().toLocaleLowerCase("en");
+  const seenExamples=new Set();
+  const examples=[...topicExamples,...sharedExamples].filter(value=>{
+   const key=exampleKey(value);
+   if(!key||seenExamples.has(key))return false;
+   seenExamples.add(key);
+   return true;
+  });
   const clarity=topicClarity[l.id]?.[index]||"Önce cümlenin ne anlatmak istediğini belirle; sonra bu anlamı veren yapıyı seç.";
   $("lessonTopicContent").innerHTML=
    '<div class="example"><div class="eyebrow">KONU '+(index+1)+' / '+l.topics.length+' · ÖĞRENME HEDEFİ</div><h3>'+topic+'</h3><p>'+detail[0]+'</p><p>'+clarity+'</p></div>'+
