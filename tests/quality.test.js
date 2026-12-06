@@ -467,7 +467,7 @@ test("Context stories 41-60 keep answer details accurate and avoid repeated prom
   assert.equal(stories[48].questions[3].q, "What does 'audio guide' refer to?");
   assert.equal(stories[50].questions[7].a[stories[50].questions[7].c], "The hotel address");
   assert.equal(stories[51].questions[7].a[stories[51].questions[7].c], "Whether the guest wants dressing");
-  assert.equal(stories[52].questions[9].q, "What can the guest do while waiting?");
+  assert.equal(stories[52].questions[9].q, "What does the receptionist suggest while the guest waits?");
   assert.equal(stories[54].questions[4].q, "What does 'accessible restroom' mean?");
   assert.equal(stories[55].questions[8].q, "What does 'vegetarian options' mean?");
   assert.equal(stories[57].questions[5].q, "What does the receptionist say about the express service price?");
