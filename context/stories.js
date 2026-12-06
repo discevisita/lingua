@@ -3045,8 +3045,8 @@ window.A2_STORIES = [
     "unit": "Travel",
     "type": "Hikâye",
     "title": "A Room with a View",
-    "text": "Maya booked a small hotel on the coast because she wanted to wake up to the sound of the sea. In her reservation, she specifically asked for a room overlooking the water. When she opened the door, however, the only view was a blank wall barely a meter from the window. She went back to the front desk with her booking confirmation. The receptionist checked the system and apologized: the room change was entered incorrectly that morning. The hotel was nearly full, but he called the manager and found a solution. A guest on the top floor agreed to move to a quieter room facing the garden. Half an hour later, Maya carried her bag upstairs. The new room was smaller, but the sea stretched across the whole window. She thanked the receptionist, who was glad they could make things right.",
-    "tr": "Maya, denizin sesini duyarak uyanmak istediği için sahil kenarında küçük bir otel ayırttı. Rezervasyonunda özellikle denize bakan bir oda istedi. Ancak kapıyı açtığında gördüğü tek şey, pencereden bir metre bile uzakta olmayan boş bir duvardı. Rezervasyon onayıyla resepsiyona geri döndü. Görevli sistemi kontrol edip özür diledi: O sabah oda değişikliği sisteme yanlış girilmişti. Otel neredeyse tamamen doluydu ama müdürü arayıp bir çözüm buldu. Üst kattaki bir konuk, bahçeye bakan daha sessiz bir odaya geçmeyi kabul etti. Yarım saat sonra Maya çantasını alıp yukarı çıktı. Yeni oda daha küçüktü ama penceresinin tamamından deniz görünüyordu. Resepsiyon görevlisine teşekkür etti; görevli de sorunu çözebildikleri için memnundu.",
+    "text": "Maya booked a room at a small hotel on the coast because she wanted to wake up to the sound of the sea. When she made the reservation, she specifically asked for a room overlooking the water. When she opened the door, however, the only view was a blank wall barely a meter from the window. She went back to the front desk with her booking confirmation. The receptionist checked the system and apologized: someone entered the room change incorrectly that morning. The hotel was nearly full, but he called the manager and found a solution. A guest on the top floor agreed to move to a quieter room facing the garden. Half an hour later, Maya carried her bag upstairs. The new room was smaller, but the window looked out over the sea. She thanked the receptionist, who was glad they could make things right.",
+    "tr": "Maya, denizin sesini duyarak uyanmak istediği için sahil kenarındaki küçük bir otelde oda ayırttı. Rezervasyon yaparken özellikle denize bakan bir oda istedi. Ancak kapıyı açtığında gördüğü tek şey, pencereden bir metre bile uzakta olmayan boş bir duvardı. Rezervasyon onayıyla resepsiyona geri döndü. Görevli sistemi kontrol edip özür diledi: O sabah bir çalışan oda değişikliğini sisteme yanlış girmişti. Otel neredeyse tamamen doluydu ama müdürü arayıp bir çözüm buldu. Üst kattaki bir konuk, bahçeye bakan daha sessiz bir odaya geçmeyi kabul etti. Yarım saat sonra Maya çantasını alıp yukarı çıktı. Yeni oda daha küçüktü ama penceresi denize bakıyordu. Resepsiyon görevlisine teşekkür etti; görevli de sorunu çözebildikleri için memnundu.",
     "words": [
       [
         "on the coast",
@@ -3271,8 +3271,8 @@ window.A2_STORIES = [
     "unit": "Courage",
     "type": "Hikâye",
     "title": "The First Question",
-    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in London, he found a used bookstore and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the store clerk was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the assistant turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The assistant checked the label on the back and gave him the price. Leo understood the answer the first time. The exchange lasted less than a minute, yet he walked out feeling as if he had crossed a bridge. He had not spoken perfectly; he had simply made himself understood.",
-    "tr": "Leo iki yıldır İngilizce öğreniyordu ama fırsat buldukça konuşmaktan kaçınıyordu. Londra'da geçirdiği bir hafta sonunda ikinci el bir kitapçı buldu ve aylardır okumak istediği bir romanı fark etti. Kapağında fiyat yoktu; bu yüzden birine sorması gerekiyordu. Kasada mağaza görevlisi başka bir müşteriye yardım ediyordu. Leo soruyu sessizce prova etti, sonra telaffuzunun kulağa tuhaf geleceğinden endişelendi. Görevli ona dönünce neredeyse vazgeçiyordu. Bunun yerine derin bir nefes alıp, “Bu kitabın fiyatını söyleyebilir misiniz?” diye sordu. Görevli arka kapaktaki etiketi kontrol edip fiyatı söyledi. Leo cevabı ilk seferde anladı. Konuşma bir dakikadan kısa sürdü ama Leo oradan sanki bir eşiği aşmış gibi çıktı. Kusursuz konuşmamıştı; yalnızca kendini anlatmayı başarmıştı.",
+    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in Chicago, he found a used bookstore and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the store clerk was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the assistant turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The assistant checked the label on the back and gave him the price. Leo understood the answer the first time. The exchange lasted less than a minute, yet he walked out feeling as if he had crossed a bridge. He had not spoken perfectly; he had simply made himself understood.",
+    "tr": "Leo iki yıldır İngilizce öğreniyordu ama fırsat buldukça konuşmaktan kaçınıyordu. Chicago'da geçirdiği bir hafta sonunda ikinci el bir kitapçı buldu ve aylardır okumak istediği bir romanı fark etti. Kapağında fiyat yoktu; bu yüzden birine sorması gerekiyordu. Kasada mağaza görevlisi başka bir müşteriye yardım ediyordu. Leo soruyu sessizce prova etti, sonra telaffuzunun kulağa tuhaf geleceğinden endişelendi. Görevli ona dönünce neredeyse vazgeçiyordu. Bunun yerine derin bir nefes alıp, “Bu kitabın fiyatını söyleyebilir misiniz?” diye sordu. Görevli arka kapaktaki etiketi kontrol edip fiyatı söyledi. Leo cevabı ilk seferde anladı. Konuşma bir dakikadan kısa sürdü ama Leo oradan sanki bir eşiği aşmış gibi çıktı. Kusursuz konuşmamıştı; yalnızca kendini anlatmayı başarmıştı.",
     "words": [
       [
         "avoided speaking",
@@ -10560,11 +10560,11 @@ window.A2_STORIES = [
     "prompt": "Otelde Wi-Fi'ye bağlanamadığını ve spor salonunun saatini sor."
   },
   {
-    "title": "Finding a Public Toilet",
+    "title": "Finding a Public Restroom",
     "unit": "City tour · Facilities",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Tourist: Excuse me. Is there a public toilet nearby?\nLocal: Yes. There is one inside the shopping center.\nTourist: Is it free to use?\nLocal: Yes, it is free on the first floor.\nTourist: How do I get there?\nLocal: Cross the road and use the main entrance.\nTourist: Should I turn left or right inside?\nLocal: Turn right. The toilets are next to the information desk.\nTourist: Thank you. Are there accessible toilets as well?\nLocal: Yes, there are. They are clearly marked.\nTourist: That's good to know. Thanks for your help.",
+    "text": "Tourist: Excuse me. Is there a public restroom nearby?\nLocal: Yes. There is one inside the shopping center.\nTourist: Is it free to use?\nLocal: Yes, it is free on the first floor.\nTourist: How do I get there?\nLocal: Cross the road and use the main entrance.\nTourist: Should I turn left or right inside?\nLocal: Turn right. The restrooms are next to the information desk.\nTourist: Thank you. Are there accessible restrooms as well?\nLocal: Yes, there are. They are clearly marked.\nTourist: That's good to know. Thanks for your help.",
     "tr": "Turist: Affedersiniz. Yakınlarda umumi tuvalet var mı?\nYerel kişi: Evet. Alışveriş merkezinin içinde bir tane var.\nTurist: Kullanmak ücretsiz mi?\nYerel kişi: Evet, zemin katta ücretsiz.\nTurist: Oraya nasıl gidebilirim?\nYerel kişi: Yolu geçin ve ana girişi kullanın.\nTurist: İçeride sola mı sağa mı dönmeliyim?\nYerel kişi: Sağa dönün. Tuvaletler danışma masasının yanında.\nTurist: Teşekkürler. Engelli tuvaleti de var mı?\nYerel kişi: Evet, var. Açıkça işaretlenmişler.\nTurist: Bunu bilmek güzel. Yardımınız için teşekkürler.",
     "focus": "City facilities · Is there...? · Directions",
     "words": [
@@ -10581,7 +10581,7 @@ window.A2_STORIES = [
         "açıkça"
       ],
       [
-        "Public toilet",
+        "Public restroom",
         "umumi tuvalet"
       ],
       [
@@ -10629,7 +10629,7 @@ window.A2_STORIES = [
         "danışma masası"
       ],
       [
-        "Accessible toilets",
+        "Accessible restrooms",
         "engelli tuvaletleri"
       ],
       [
@@ -10643,7 +10643,7 @@ window.A2_STORIES = [
     ],
     "questions": [
       {
-        "q": "Where is the public toilet?",
+        "q": "Where is the public restroom?",
         "a": [
           "Inside the shopping center",
           "At the bus stop",
@@ -10663,7 +10663,7 @@ window.A2_STORIES = [
         "why": "Zemin kattaki tuvaletin ücretsiz olduğu söyleniyor."
       },
       {
-        "q": "Where are the toilets inside?",
+        "q": "Where are the restrooms inside?",
         "a": [
           "Next to the information desk",
           "Near the café",
@@ -10683,7 +10683,7 @@ window.A2_STORIES = [
         "why": "Yerel kişi, alışveriş merkezine gitmeden önce karşıya geçmesini söylüyor."
       },
       {
-        "q": "Is the toilet free to use?",
+        "q": "Is the restroom free to use?",
         "a": [
           "Yes, on the first floor",
           "No, it costs two pounds",
@@ -10713,7 +10713,7 @@ window.A2_STORIES = [
         "why": "İçeride sağa dönmesi gerekiyor."
       },
       {
-        "q": "What is next to the toilets?",
+        "q": "What is next to the restrooms?",
         "a": [
           "The information desk",
           "The café",
@@ -10723,7 +10723,7 @@ window.A2_STORIES = [
         "why": "Tuvaletler danışma masasının yanında."
       },
       {
-        "q": "Are accessible toilets available?",
+        "q": "Are accessible restrooms available?",
         "a": [
           "Yes",
           "No",
@@ -10733,7 +10733,7 @@ window.A2_STORIES = [
         "why": "Yerel kişi erişilebilir tuvaletlerin de bulunduğunu doğruluyor."
       },
       {
-        "q": "How can the tourist identify the accessible toilets?",
+        "q": "How can the tourist identify the accessible restrooms?",
         "a": [
           "They are clearly marked.",
           "They are behind a locked door.",
