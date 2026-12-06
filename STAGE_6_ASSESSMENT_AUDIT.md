@@ -36,4 +36,7 @@ Tarih: 2026-12-07
 - Öğrenme kayıtları tarayıcı/cihaz yerelindedir; hesaplar veya cihazlar arasında bulut eşitlemesi sağlamaz.
 
 ## Aşama durumu
-Kod ve otomatik test güncellemeleri hazırlandı. Aşama, otomatik kalite testleri ve dağıtım doğrulanmadan tamamlandı sayılmayacaktır.
+- Kod değişiklikleri ana dala alındı.
+- Yeni otomatik kalite testlerinin tamamı başarılı oldu.
+- GitHub Pages build ve deployment işlemi başarılı tamamlandı.
+- Tüm soru/cevapların metin ve kazanımla anlamsal uyumunun tek tek editoryal kontrolü ve gerçek tarayıcıda uçtan uca cevaplama/kayıt denemesi henüz tamamlanmadı. Bu iki kontrol yapılmadan Aşama 6 tamamen kapatılmayacak ve Aşama 7'ye geçilmeyecektir.
