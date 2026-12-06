@@ -538,50 +538,41 @@ button.module-name-button{cursor:pointer}
 }
 
 
-/* Match the left module button to the centered LINGUA button; no level badge on module home screens. */
+/* Three-part header: identical side-button geometry, fixed centered LINGUA anchor. */
 .module-top-grid{
  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+ column-gap:16px!important;
 }
-.module-slot-right{visibility:hidden!important;pointer-events:none!important}
-.module-name-button,
-.module-center-home{
- width:132px!important;
- min-width:132px!important;
- max-width:132px!important;
- height:54px!important;
- min-height:54px!important;
- box-sizing:border-box!important;
- display:inline-flex!important;
- align-items:center!important;
- justify-content:center!important;
-}
+.module-slot-left{display:flex!important;justify-content:flex-start!important;min-width:0!important}
+.module-slot-right{display:flex!important;justify-content:flex-end!important;min-width:0!important}
 .module-name-button{
- padding:7px 10px!important;
- font-size:13px!important;
- letter-spacing:.1em!important;
+ width:140px!important;min-width:140px!important;max-width:140px!important;
+ height:42px!important;min-height:42px!important;
+ box-sizing:border-box!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;
+ padding:6px 8px!important;
+ border:1px solid #8fa9d3!important;border-radius:14px!important;
+ background:#293c58!important;color:#f5f8ff!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.2)!important;
+ font-size:12px!important;letter-spacing:.07em!important;
 }
 .module-center-home{
- padding:7px 10px!important;
- gap:8px!important;
+ justify-self:center!important;
+ width:210px!important;min-width:210px!important;max-width:210px!important;
+ height:54px!important;min-height:54px!important;
+ box-sizing:border-box!important;padding:6px 8px!important;gap:7px!important;
 }
 .module-center-home>span:last-child{align-items:center!important}
-.module-center-home .platform-home-mark{
- width:30px!important;height:30px!important;flex:0 0 30px!important;
-}
+.module-center-home .platform-home-mark{width:30px!important;height:30px!important;flex:0 0 30px!important}
 .module-center-home strong{font-size:11px!important}
 .module-center-home small{font-size:10px!important}
 .module-level-button{display:none!important}
 @media(max-width:700px){
- .module-top-grid{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;column-gap:5px!important}
- .module-name-button,.module-center-home{
-  width:132px!important;min-width:132px!important;max-width:132px!important;
-  height:54px!important;min-height:54px!important;
- }
- .module-name-button{font-size:12px!important;padding:6px 8px!important}
- .module-center-home{padding:6px 8px!important;gap:7px!important}
+ .module-top-grid{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;column-gap:16px!important}
+ .module-name-button{width:140px!important;min-width:140px!important;max-width:140px!important;height:42px!important;min-height:42px!important}
+ .module-center-home{width:210px!important;min-width:210px!important;max-width:210px!important;height:54px!important;min-height:54px!important}
 }
-
-
+ 
 /* Aktif ders kodu: ders ekranında üst çubuğun sağında görünür. */
 .module-slot-right{visibility:visible!important;pointer-events:auto!important}
 .active-lesson-badge{
