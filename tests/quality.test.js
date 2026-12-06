@@ -251,6 +251,7 @@ test("Context story-comprehension questions have valid answer indexes and explan
 
 test("Context editorial fixes stay grounded in story text", () => {
   const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.LINGUA_DATA.getCollection("stories");
   assert.equal(stories[2].questions[8].a[stories[2].questions[8].c], "Every evening");
@@ -260,6 +261,7 @@ test("Context editorial fixes stay grounded in story text", () => {
 });
 test("Context batch 2 editorial fixes avoid unsupported inference and grammar errors", () => {
   const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.LINGUA_DATA.getCollection("stories");
   assert.equal(stories[10].questions[6].q, "What had the manager always said about the apartment?");
@@ -269,6 +271,7 @@ test("Context batch 2 editorial fixes avoid unsupported inference and grammar er
 });
 test("Context travel dialogue uses consistent US place names and avoids invented gender", () => {
   const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.LINGUA_DATA.getCollection("stories");
   assert.equal(stories[32].questions[9].a[stories[32].questions[9].c], "The host agrees to bring two menus.");
@@ -278,6 +281,7 @@ test("Context travel dialogue uses consistent US place names and avoids invented
 });
 test("Context batch 3 preserves allergy uncertainty, US floor wording, and unique car-rental questions", () => {
   const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.LINGUA_DATA.getCollection("stories");
   assert.match(stories[40].questions[9].a[stories[40].questions[9].c], /chef will confirm/);
@@ -290,6 +294,7 @@ test("Context batch 3 preserves allergy uncertainty, US floor wording, and uniqu
 });
 test("Context batch 4 resolves dietary ambiguity, privacy, duplicate prompts and US wording", () => {
   const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.LINGUA_DATA.getCollection("stories");
   assert.match(stories[51].text, /doesn't contain cheese/);
@@ -303,6 +308,7 @@ test("Context batch 4 resolves dietary ambiguity, privacy, duplicate prompts and
 });
 test("Context batch 5 removes repeated details and tests added dialogue accurately", () => {
   const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.LINGUA_DATA.getCollection("stories");
   assert.equal(stories[50].questions[7].q, "What information does the traveler give for possible delivery?");
