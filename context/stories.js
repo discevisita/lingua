@@ -128,7 +128,7 @@ window.A2_STORIES = [
         "q": "What did Emma check before traveling?",
         "a": [
           "A bus map",
-          "A train timetable",
+          "A train schedule",
           "A museum website"
         ],
         "c": 0,
@@ -392,7 +392,7 @@ window.A2_STORIES = [
     "unit": "Travel",
     "type": "Hikâye",
     "title": "The Room at the End of the Hall",
-    "text": "Maya arrived at the old hotel just before sunset. The receptionist gave her a key and showed her a narrow staircase. Her room was at the end of a long hallway, with a small window overlooking the harbour. Later that evening, she heard someone playing the piano downstairs. The melody sounded familiar, although she could not remember where she had heard it before. The next morning, she asked the receptionist about the music. He explained that an elderly guest played the same tune every evening because it had been his wife’s favorite. Maya found the man sitting alone in the dining room and listened to his story. After thanking him, she realized that the hotel no longer felt like a strange place.",
+    "text": "Maya arrived at the old hotel just before sunset. The receptionist gave her a key and showed her a narrow staircase. Her room was at the end of a long hallway, with a small window overlooking the harbor. Later that evening, she heard someone playing the piano downstairs. The melody sounded familiar, although she could not remember where she had heard it before. The next morning, she asked the receptionist about the music. He explained that an elderly guest played the same tune every evening because it had been his wife’s favorite. Maya found the man sitting alone in the dining room and listened to his story. After thanking him, she realized that the hotel no longer felt like a strange place.",
     "tr": "Maya eski otele gün batımından hemen önce vardı. Resepsiyon görevlisi ona bir anahtar verdi ve dar bir merdiveni gösterdi. Odası uzun bir koridorun sonundaydı; küçük penceresinden liman görünüyordu. O akşam daha sonra aşağı katta birinin piyano çaldığını duydu. Melodi tanıdık geliyordu ama daha önce nerede duyduğunu hatırlayamıyordu. Ertesi sabah resepsiyon görevlisine müziği sordu. Görevli, yaşlı bir misafirin aynı ezgiyi her akşam çaldığını, çünkü bunun eşinin en sevdiği melodi olduğunu açıkladı. Maya adamı yemek salonunda yalnız otururken buldu ve hikâyesini dinledi. Ona teşekkür ettikten sonra otelin artık yabancı bir yer gibi gelmediğini fark etti.",
     "words": [
       [
@@ -416,7 +416,7 @@ window.A2_STORIES = [
         "bakan; manzaralı"
       ],
       [
-        "harbour",
+        "harbor",
         "liman"
       ],
       [
@@ -473,7 +473,7 @@ window.A2_STORIES = [
       {
         "q": "What could Maya see from her room?",
         "a": [
-          "The harbour",
+          "The harbor",
           "A garden",
           "The hotel parking lot"
         ],
@@ -533,7 +533,7 @@ window.A2_STORIES = [
       {
         "q": "What could she see through the window?",
         "a": [
-          "The harbour",
+          "The harbor",
           "A garden",
           "The mountains"
         ],
@@ -887,7 +887,7 @@ window.A2_STORIES = [
         "a": [
           "The old woman's husband",
           "Lena's father",
-          "The shop assistant"
+          "The store clerk"
         ],
         "c": 0,
         "why": "Yaşlı kadın, paltonun yıllar önce ölen kocasına ait olduğunu söyledi."
@@ -1544,7 +1544,7 @@ window.A2_STORIES = [
     "unit": "Travel",
     "type": "Hikâye",
     "title": "The Street Musician's Map",
-    "text": "On her first morning in Edinburgh, Clara took a wrong turning and found herself in a quiet street behind the castle. A violinist was playing beside an old stone wall. When he finished, Clara asked him for directions to the museum. Instead of simply pointing the way, he unfolded a small hand-drawn map. It showed three narrow streets, a bookshop and a garden that did not appear in her guidebook. He suggested that she take the longer route. Clara followed the map and discovered a second-hand bookshop filled with old travel diaries. She spent an hour reading about journeys made by strangers many years earlier. When she returned to thank the violinist, the street was empty.",
+    "text": "On her first morning in Edinburgh, Clara took a wrong turn and found herself in a quiet street behind the castle. A violinist was playing beside an old stone wall. When he finished, Clara asked him for directions to the museum. Instead of simply pointing the way, he unfolded a small hand-drawn map. It showed three narrow streets, a bookstore and a garden that did not appear in her guidebook. He suggested that she take the longer route. Clara followed the map and discovered a second-hand bookstore filled with old travel diaries. She spent an hour reading about journeys made by strangers many years earlier. When she returned to thank the violinist, the street was empty.",
     "tr": "Edinburgh'daki ilk sabahında Clara yanlış bir sokağa saptı ve kendini kalenin arkasındaki sessiz bir sokakta buldu. Eski taş duvarın yanında bir kemancı çalıyordu. Adam bitirince Clara ona müzeye nasıl gideceğini sordu. Kemancı yalnızca yönü göstermek yerine el çizimi küçük bir harita açtı. Haritada üç dar sokak, bir kitapçı ve gezi rehberinde bulunmayan bir bahçe vardı. Daha uzun olan yolu seçmesini önerdi. Clara haritayı takip etti ve eski seyahat günlükleriyle dolu ikinci el bir kitapçı keşfetti. Yıllar önce yabancıların yaptığı yolculukları okuyarak bir saat geçirdi. Kemancıya teşekkür etmek için döndüğünde sokak boştu.",
     "words": [
       [
@@ -1600,7 +1600,7 @@ window.A2_STORIES = [
         "ikinci el"
       ],
       [
-        "Wrong turning",
+        "wrong turn",
         "yanlış dönüş"
       ],
       [
@@ -1644,7 +1644,7 @@ window.A2_STORIES = [
         "keşfetti"
       ],
       [
-        "Second-hand bookshop",
+        "Second-hand bookstore",
         "ikinci el kitapçı"
       ],
       [
@@ -1685,7 +1685,7 @@ window.A2_STORIES = [
       {
         "q": "What did Clara discover by following the map?",
         "a": [
-          "A second-hand bookshop",
+          "A second-hand bookstore",
           "A beach",
           "A large shopping center"
         ],
@@ -1705,7 +1705,7 @@ window.A2_STORIES = [
       {
         "q": "Why did Clara find herself behind the castle?",
         "a": [
-          "She took the wrong turning",
+          "She took the wrong turn",
           "She followed a tour group",
           "She got off the wrong bus"
         ],
@@ -2314,7 +2314,7 @@ window.A2_STORIES = [
         "q": "Why had the man's daughter been searching for the wallet?",
         "a": [
           "It contained the only photograph she had of her grandmother.",
-          "It contained her school timetable.",
+          "It contained her school schedule.",
           "She needed the cash to buy a ticket."
         ],
         "c": 0,
@@ -2355,7 +2355,7 @@ window.A2_STORIES = [
         "a": [
           "A reward.",
           "A new wallet.",
-          "A lift to the park."
+          "A ride to the park."
         ],
         "c": 0,
         "why": "Cüzdanı geri getirdiği için ona ödül teklif etti."
@@ -2609,7 +2609,7 @@ window.A2_STORIES = [
     "unit": "Family",
     "type": "Hikâye",
     "title": "A Recipe from Grandmother",
-    "text": "Ella had recently moved into her first apartment and wanted to cook something that reminded her of home. She chose her grandmother’s vegetable soup, carefully following the recipe. But when she tasted it, the flavour was strangely weak. She called her grandmother and described each step, from chopping the vegetables to adding the water. Her grandmother listened without interrupting. Then she asked one question: “Did you put in the garlic?” Ella checked the counter and realized she had left it beside the chopping board. She had also added far too much water. The next evening, she tried again, this time measuring the ingredients more carefully. The soup tasted just as she remembered, and she finally understood why her grandmother never rushed the preparation.",
+    "text": "Ella had recently moved into her first apartment and wanted to cook something that reminded her of home. She chose her grandmother’s vegetable soup, carefully following the recipe. But when she tasted it, the flavor was strangely weak. She called her grandmother and described each step, from chopping the vegetables to adding the water. Her grandmother listened without interrupting. Then she asked one question: “Did you put in the garlic?” Ella checked the counter and realized she had left it beside the cutting board. She had also added far too much water. The next evening, she tried again, this time measuring the ingredients more carefully. The soup tasted just as she remembered, and she finally understood why her grandmother never rushed the preparation.",
     "tr": "Ella kısa süre önce ilk dairesine taşınmıştı ve ona evini hatırlatacak bir yemek yapmak istiyordu. Büyükannesinin sebze çorbasını seçti ve tarifi dikkatle takip etti. Ancak tadına baktığında lezzetinin tuhaf biçimde zayıf olduğunu fark etti. Sebzeleri doğramaktan suyu eklemeye kadar her aşamayı büyükannesine anlattı. Büyükannesi sözünü kesmeden dinledi. Sonra tek bir soru sordu: “Sarımsağı koydun mu?” Ella tezgâhı kontrol etti ve sarımsağı kesme tahtasının yanında bıraktığını fark etti. Ayrıca gereğinden çok fazla su eklemişti. Ertesi akşam yeniden denedi; bu kez malzemeleri daha dikkatli ölçtü. Çorbanın tadı hatırladığı gibiydi. Sonunda büyükannesinin hazırlık aşamasında neden hiç acele etmediğini anladı.",
     "words": [
       [
@@ -2633,7 +2633,7 @@ window.A2_STORIES = [
         "yemek tarifi"
       ],
       [
-        "flavour",
+        "flavor",
         "lezzet"
       ],
       [
@@ -2653,7 +2653,7 @@ window.A2_STORIES = [
         "fark etti"
       ],
       [
-        "chopping board",
+        "cutting board",
         "kesme tahtası"
       ],
       [
@@ -2732,7 +2732,7 @@ window.A2_STORIES = [
       {
         "q": "What was wrong with the first soup?",
         "a": [
-          "Its flavour was strangely weak.",
+          "Its flavor was strangely weak.",
           "It was too spicy.",
           "The vegetables were still frozen."
         ],
@@ -2750,7 +2750,7 @@ window.A2_STORIES = [
         "why": "Hatanın hangi aşamada yapıldığını anlamak istiyordu."
       },
       {
-        "q": "Which ingredient had Ella left beside the chopping board?",
+        "q": "Which ingredient had Ella left beside the cutting board?",
         "a": [
           "Garlic.",
           "Carrots.",
@@ -2770,14 +2770,14 @@ window.A2_STORIES = [
         "why": "Tarifte gerekenden çok daha fazla su kullanmıştı."
       },
       {
-        "q": "What does 'flavour' refer to here?",
+        "q": "What does 'flavor' refer to here?",
         "a": [
           "The taste of the soup.",
           "The color of the vegetables.",
           "The smell of the kitchen."
         ],
         "c": 0,
-        "why": "Flavour bu bağlamda yemeğin tadı/lezzetidir."
+        "why": "flavor bu bağlamda yemeğin tadı/lezzetidir."
       },
       {
         "q": "How did Ella change her approach the next evening?",
@@ -3000,7 +3000,7 @@ window.A2_STORIES = [
         "a": [
           "A teacher.",
           "A train driver.",
-          "A shop assistant."
+          "A store clerk."
         ],
         "c": 0,
         "why": "Okuldaki bir öğretmen şemsiyeyi hemen tanıdı."
@@ -3186,7 +3186,7 @@ window.A2_STORIES = [
         "a": [
           "A blank wall",
           "A garden",
-          "The harbour"
+          "The harbor"
         ],
         "c": 0,
         "why": "İlk odanın penceresinin hemen önünde boş bir duvar vardı."
@@ -3195,7 +3195,7 @@ window.A2_STORIES = [
         "q": "What had she requested?",
         "a": [
           "A room overlooking the water",
-          "A room beside the lift",
+          "A room beside the elevator",
           "A room with two beds"
         ],
         "c": 0,
@@ -3216,7 +3216,7 @@ window.A2_STORIES = [
         "a": [
           "The hotel was nearly full",
           "The manager was away",
-          "The lift was broken"
+          "The elevator was broken"
         ],
         "c": 0,
         "why": "Otel neredeyse tamamen doluydu."
@@ -3279,7 +3279,7 @@ window.A2_STORIES = [
     "unit": "Courage",
     "type": "Hikâye",
     "title": "The First Question",
-    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in London, he found a second-hand bookshop and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the shop assistant was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the assistant turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The assistant checked the label on the back and gave him the price. Leo understood the answer first time. The exchange lasted less than a minute, yet he walked out feeling as if he had crossed a bridge. He had not spoken perfectly; he had simply made himself understood.",
+    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in London, he found a second-hand bookstore and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the store clerk was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the clerk turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The clerk checked the label on the back and gave him the price. Leo understood the answer the first time. The exchange lasted less than a minute, yet he walked out feeling as if he had crossed a bridge. He had not spoken perfectly; he had simply made himself understood.",
     "tr": "Leo iki yıldır İngilizce öğreniyordu ama fırsat buldukça konuşmaktan kaçınıyordu. Londra'da geçirdiği bir hafta sonunda ikinci el bir kitapçı buldu ve aylardır okumak istediği bir romanı fark etti. Kapağında fiyat yoktu; bu yüzden birine sorması gerekiyordu. Kasada mağaza görevlisi başka bir müşteriye yardım ediyordu. Leo soruyu sessizce prova etti, sonra telaffuzunun kulağa tuhaf geleceğinden endişelendi. Görevli ona dönünce neredeyse vazgeçiyordu. Bunun yerine derin bir nefes alıp, “Bu kitabın fiyatını söyleyebilir misiniz?” diye sordu. Görevli arka kapaktaki etiketi kontrol edip fiyatı söyledi. Leo cevabı ilk seferde anladı. Konuşma bir dakikadan kısa sürdü ama Leo oradan sanki bir eşiği aşmış gibi çıktı. Kusursuz konuşmamıştı; yalnızca kendini anlatmayı başarmıştı.",
     "words": [
       [
@@ -3287,7 +3287,7 @@ window.A2_STORIES = [
         "konuşmaktan kaçındı"
       ],
       [
-        "second-hand bookshop",
+        "second-hand bookstore",
         "ikinci el kitapçı"
       ],
       [
@@ -3347,7 +3347,7 @@ window.A2_STORIES = [
         "ikinci el"
       ],
       [
-        "Shop assistant",
+        "store clerk",
         "mağaza görevlisi"
       ],
       [
@@ -3392,7 +3392,7 @@ window.A2_STORIES = [
       {
         "q": "Where did Leo find the novel?",
         "a": [
-          "In a second-hand bookshop",
+          "In a second-hand bookstore",
           "At a library",
           "In a supermarket"
         ],
@@ -3440,7 +3440,7 @@ window.A2_STORIES = [
         "why": "Kibarca fiyat sormak için bu kalıbı kullandı."
       },
       {
-        "q": "Where did the assistant check the price?",
+        "q": "Where did the clerk check the price?",
         "a": [
           "On the label at the back",
           "In a computer elsewhere",
@@ -3497,8 +3497,8 @@ window.A2_STORIES = [
     "unit": "Community",
     "type": "Hikâye",
     "title": "The Garden Behind the Wall",
-    "text": "For years, the narrow strip of land behind the wall on Green Street had been used as an unofficial dumping place. Broken chairs, cardboard boxes and plastic bags collected there, while neighbors hurried past without looking. One spring, Mrs Green, a retired teacher who had lived on the street for thirty years, decided to ask the council what could be done. She learned that the land belonged to the local community but had simply been neglected. Rather than wait for a formal clean-up, she put a notice in the corner shop and invited residents to meet on Saturday. Only three people came at first. They cleared the trash and uncovered a patch of good soil. The following weekend, more neighbors joined them, bringing seeds, tools and two wooden benches. By early summer, the neglected strip had become a small shared garden. People who had barely exchanged greetings began watering the plants together and stopping for a chat.",
-    "tr": "Green Street'teki duvarın arkasında kalan dar arazi şeridi yıllardır izinsiz çöp bırakılan bir yer olarak kullanılıyordu. Kırık sandalyeler, karton kutular ve plastik poşetler orada birikiyor, komşular ise bakmadan yanından geçip gidiyordu. Bir ilkbahar günü, otuz yıldır bu sokakta yaşayan emekli öğretmen Mrs Green, belediyeye ne yapılabileceğini sormaya karar verdi. Arazinin mahalleye ait olduğunu ama ihmal edildiğini öğrendi. Resmî bir temizlik çalışmasını beklemek yerine köşe dükkânına bir duyuru astı ve sakinleri cumartesi günü buluşmaya çağırdı. İlk başta yalnızca üç kişi geldi. Çöpleri temizleyip verimli bir toprak parçasını ortaya çıkardılar. Ertesi hafta sonu daha fazla komşu onlara katıldı; tohumlar, aletler ve iki ahşap bank getirdiler. Yaz başında bakımsız arazi küçük bir ortak bahçeye dönüşmüştü. Daha önce zar zor selamlaşan insanlar birlikte bitkileri sulamaya ve sohbet etmek için durmaya başladı.",
+    "text": "For years, the narrow strip of land behind the wall on Green Street had been used as an unofficial dumping place. Broken chairs, cardboard boxes and plastic bags collected there, while neighbors hurried past without looking. One spring, Mrs. Green, a retired teacher who had lived on the street for thirty years, decided to ask the city council what could be done. She learned that the land belonged to the local community but had simply been neglected. Rather than wait for a formal clean-up, she put a notice in the convenience store and invited residents to meet on Saturday. Only three people came at first. They cleared the trash and uncovered a patch of good soil. The following weekend, more neighbors joined them, bringing seeds, tools and two wooden benches. By early summer, the neglected strip had become a small shared garden. People who had barely exchanged greetings began watering the plants together and stopping for a chat.",
+    "tr": "Green Street'teki duvarın arkasında kalan dar arazi şeridi yıllardır izinsiz çöp bırakılan bir yer olarak kullanılıyordu. Kırık sandalyeler, karton kutular ve plastik poşetler orada birikiyor, komşular ise bakmadan yanından geçip gidiyordu. Bir ilkbahar günü, otuz yıldır bu sokakta yaşayan emekli öğretmen Mrs. Green, belediyeye ne yapılabileceğini sormaya karar verdi. Arazinin mahalleye ait olduğunu ama ihmal edildiğini öğrendi. Resmî bir temizlik çalışmasını beklemek yerine köşe dükkânına bir duyuru astı ve sakinleri cumartesi günü buluşmaya çağırdı. İlk başta yalnızca üç kişi geldi. Çöpleri temizleyip verimli bir toprak parçasını ortaya çıkardılar. Ertesi hafta sonu daha fazla komşu onlara katıldı; tohumlar, aletler ve iki ahşap bank getirdiler. Yaz başında bakımsız arazi küçük bir ortak bahçeye dönüşmüştü. Daha önce zar zor selamlaşan insanlar birlikte bitkileri sulamaya ve sohbet etmek için durmaya başladı.",
     "words": [
       [
         "strip of land",
@@ -3521,7 +3521,7 @@ window.A2_STORIES = [
         "emekli öğretmen"
       ],
       [
-        "the council",
+        "the city council",
         "belediye"
       ],
       [
@@ -3634,7 +3634,7 @@ window.A2_STORIES = [
         "why": "Arazi izinsiz çöp bırakılan bir yer olmuştu."
       },
       {
-        "q": "How long had Mrs Green lived there?",
+        "q": "How long had Mrs. Green lived there?",
         "a": [
           "Thirty years",
           "Three years",
@@ -3644,7 +3644,7 @@ window.A2_STORIES = [
         "why": "Sokakta otuz yıldır yaşıyordu."
       },
       {
-        "q": "What did she ask the council?",
+        "q": "What did she ask the city council?",
         "a": [
           "What could be done with the land",
           "How to build a road",
@@ -3657,7 +3657,7 @@ window.A2_STORIES = [
         "q": "Who owned the land?",
         "a": [
           "The local community",
-          "Mrs Green",
+          "Mrs. Green",
           "The shop owner"
         ],
         "c": 0,
@@ -3668,7 +3668,7 @@ window.A2_STORIES = [
         "a": [
           "She did not want to wait for official action",
           "She wanted to sell it",
-          "The council ordered her"
+          "The city council ordered her"
         ],
         "c": 0,
         "why": "Resmî temizlik çalışmasını beklemek istemedi."
@@ -3855,7 +3855,7 @@ window.A2_STORIES = [
         "q": "What did the assistant ask him to do?",
         "a": [
           "Confirm the spelling",
-          "Choose another flavour",
+          "Choose another flavor",
           "Pay for delivery"
         ],
         "c": 0,
@@ -4198,9 +4198,9 @@ window.A2_STORIES = [
   {
     "unit": "Kindness",
     "type": "Hikâye",
-    "title": "A Cup of Tea for Mr Harris",
-    "text": "Mr Harris had lived at the end of Willow Road for nearly forty years. Most neighbors knew him only as the quiet man who raised a hand when they passed. One winter afternoon, a power outage left several houses in darkness. Amira, who lived next door, noticed that his usual reading lamp was off and went to check on him. He opened the door wearing his coat and insisted he was managing perfectly well. Yet the rooms behind him were cold, and his cell phone had almost run out of battery. Amira invited him to wait in her kitchen until the electricity came back. He hesitated, then accepted when he smelled the bread she had just taken from the oven. Over tea, he began describing the old town: the market that used to fill the square, the cinema that had closed, and the river path before the new road was built. Amira listened carefully. By the time the lights came on, Mr Harris had promised to show her some photographs the following weekend.",
-    "tr": "Mr Harris yaklaşık kırk yıldır Willow Road'un sonundaki evde yaşıyordu. Komşuların çoğu onu yalnızca yanlarından geçerken elini kaldıran sessiz adam olarak tanıyordu. Kışın bir öğleden sonra elektrik kesintisi birkaç evi karanlıkta bıraktı. Yan komşusu Amira, onun her zamanki okuma lambasının yanmadığını fark edip kontrol etmeye gitti. Adam paltosuyla kapıyı açtı ve gayet iyi idare ettiğinde ısrar etti. Ancak arkasındaki odalar soğuktu ve cep telefonunun şarjı bitmek üzereydi. Amira elektrik gelene kadar mutfağında beklemesini teklif etti. Önce tereddüt etti ama Amira'nın fırından yeni çıkardığı ekmeğin kokusunu alınca kabul etti. Çay içerken eski kasabayı anlatmaya başladı: meydanı dolduran pazarı, kapanan sinemayı ve yeni yol yapılmadan önceki nehir yolunu. Amira dikkatle dinledi. Elektrik geldiğinde Mr Harris, ertesi hafta sonu ona birkaç fotoğraf göstereceğine söz vermişti.",
+    "title": "A Cup of Tea for Mr. Harris",
+    "text": "Mr. Harris had lived at the end of Willow Road for nearly forty years. Most neighbors knew him only as the quiet man who raised a hand when they passed. One winter afternoon, a power outage left several houses in darkness. Amira, who lived next door, noticed that his usual reading lamp was off and went to check on him. He opened the door wearing his coat and insisted he was managing perfectly well. Yet the rooms behind him were cold, and his cell phone had almost run out of battery. Amira invited him to wait in her kitchen until the electricity came back. He hesitated, then accepted when he smelled the bread she had just taken from the oven. Over tea, he began describing the old town: the market that used to fill the square, the cinema that had closed, and the river path before the new road was built. Amira listened carefully. By the time the lights came on, Mr. Harris had promised to show her some photographs the following weekend.",
+    "tr": "Mr. Harris yaklaşık kırk yıldır Willow Road'un sonundaki evde yaşıyordu. Komşuların çoğu onu yalnızca yanlarından geçerken elini kaldıran sessiz adam olarak tanıyordu. Kışın bir öğleden sonra elektrik kesintisi birkaç evi karanlıkta bıraktı. Yan komşusu Amira, onun her zamanki okuma lambasının yanmadığını fark edip kontrol etmeye gitti. Adam paltosuyla kapıyı açtı ve gayet iyi idare ettiğinde ısrar etti. Ancak arkasındaki odalar soğuktu ve cep telefonunun şarjı bitmek üzereydi. Amira elektrik gelene kadar mutfağında beklemesini teklif etti. Önce tereddüt etti ama Amira'nın fırından yeni çıkardığı ekmeğin kokusunu alınca kabul etti. Çay içerken eski kasabayı anlatmaya başladı: meydanı dolduran pazarı, kapanan sinemayı ve yeni yol yapılmadan önceki nehir yolunu. Amira dikkatle dinledi. Elektrik geldiğinde Mr. Harris, ertesi hafta sonu ona birkaç fotoğraf göstereceğine söz vermişti.",
     "words": [
       [
         "for nearly forty years",
@@ -4338,7 +4338,7 @@ window.A2_STORIES = [
     "focus": "Simple Past · although / while · nazik davet",
     "questions": [
       {
-        "q": "How long had Mr Harris lived on Willow Road?",
+        "q": "How long had Mr. Harris lived on Willow Road?",
         "a": [
           "Nearly forty years",
           "Four months",
@@ -4428,7 +4428,7 @@ window.A2_STORIES = [
         "why": "Amira onu dikkatle dinledi."
       },
       {
-        "q": "What did Mr Harris promise?",
+        "q": "What did Mr. Harris promise?",
         "a": [
           "To show her some photographs the next weekend",
           "To repair her kitchen light",
@@ -4945,15 +4945,15 @@ window.A2_STORIES = [
     "unit": "Honesty",
     "type": "Hikâye",
     "title": "The Extra Change",
-    "text": "Sam bought a newspaper from the corner shop and hurried towards the bus stop. As he reached the pavement, he counted his change and realized the shopkeeper had given him two extra coins. The amount was small, and the bus was already turning into the street. For a moment, he considered keeping the money. Then he remembered the shopkeeper patiently helping an elderly customer who had struggled to count her coins. Sam looked at the bus, then back at the shop. He decided to return the money, even if it meant waiting for the next bus. When he went inside, the shopkeeper checked the till and let out a quiet breath. She had been worried that the day's takings would not balance. She thanked him and offered him a fresh newspaper for the journey. Sam declined the offer but left with a lighter feeling than he had expected. The delay had cost him ten minutes; keeping the coins might have cost him his trust in himself.",
+    "text": "Sam bought a newspaper from the convenience store and hurried toward the bus stop. As he reached the sidewalk, he counted his change and realized the store owner had given him two extra coins. The amount was small, and the bus was already turning into the street. For a moment, he considered keeping the money. Then he remembered the store owner patiently helping an elderly customer who had struggled to count her coins. Sam looked at the bus, then back at the shop. He decided to return the money, even if it meant waiting for the next bus. When he went inside, the store owner checked the till and let out a quiet breath. She had been worried that the day's takings would not balance. She thanked him and offered him a fresh newspaper for the journey. Sam declined the offer but left with a lighter feeling than he had expected. The delay had cost him ten minutes; keeping the coins might have cost him his trust in himself.",
     "tr": "Sam köşe dükkânından bir gazete alıp otobüs durağına doğru aceleyle yürüdü. Kaldırıma vardığında para üstünü saydı ve dükkân sahibinin kendisine iki bozuk para fazla verdiğini fark etti. Miktar küçüktü ve otobüs çoktan sokağa dönüyordu. Bir an parayı alıkoymayı düşündü. Sonra dükkân sahibinin bozuk paralarını saymakta zorlanan yaşlı bir müşteriye sabırla yardım ettiğini hatırladı. Sam önce otobüse, sonra dükkâna baktı. Bir sonraki otobüsü beklemesi gerekse bile parayı geri vermeye karar verdi. İçeri girdiğinde dükkân sahibi kasayı kontrol edip sessizce rahat bir nefes aldı. Günlük hasılatın tutmayacağından endişelenmişti. Sam'e teşekkür etti ve yolculuk için yeni bir gazete teklif etti. Sam teklifi kibarca reddetti ama beklediğinden daha huzurlu bir hisle dükkândan ayrıldı. Gecikme ona on dakikaya mal olmuştu; parayı alıkoymak ise kendine duyduğu güvene mal olabilirdi.",
     "words": [
       [
-        "hurried towards",
+        "hurried toward",
         "...e doğru aceleyle ilerledi"
       ],
       [
-        "pavement",
+        "sidewalk",
         "kaldırım"
       ],
       [
@@ -5013,7 +5013,7 @@ window.A2_STORIES = [
         "Değiştirmek; değişim"
       ],
       [
-        "Shopkeeper",
+        "store owner",
         "dükkân sahibi"
       ],
       [
@@ -5096,7 +5096,7 @@ window.A2_STORIES = [
       {
         "q": "Where did he notice the mistake?",
         "a": [
-          "On the pavement",
+          "On the sidewalk",
           "On the bus",
           "At home"
         ],
@@ -5118,13 +5118,13 @@ window.A2_STORIES = [
         "a": [
           "The amount was small and the bus was arriving",
           "He needed money for lunch",
-          "The shopkeeper had told him to keep it"
+          "The store owner had told him to keep it"
         ],
         "c": 0,
         "why": "Miktar küçüktü ve otobüs geliyordu."
       },
       {
-        "q": "What reminded him of the shopkeeper's patience?",
+        "q": "What reminded him of the store owner's patience?",
         "a": [
           "Her helping an elderly customer count coins",
           "Her giving him a discount",
@@ -5144,7 +5144,7 @@ window.A2_STORIES = [
         "why": "Bir sonraki otobüsü bekleme pahasına parayı geri vermeye karar verdi."
       },
       {
-        "q": "Why did the shopkeeper check the till?",
+        "q": "Why did the store owner check the till?",
         "a": [
           "She wanted to see whether the takings balanced",
           "She was looking for a receipt",
@@ -5438,11 +5438,11 @@ window.A2_STORIES = [
     "level": "A2"
   },
   {
-    "title": "At Passport Control",
-    "unit": "Airport · Passport control",
+    "title": "At immigration",
+    "unit": "Airport · immigration",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Border Officer: Good morning. May I see your passport, please?\nTraveler: Of course. Here you are.\nBorder Officer: What is the purpose of your visit?\nTraveler: I'm here on vacation. My wife and I are planning to spend ten days in London.\nBorder Officer: Where will you be staying?\nTraveler: At a hotel near King's Cross. I have the booking confirmation here.\nBorder Officer: Do you have a return ticket?\nTraveler: Yes. We fly home next Sunday.\nBorder Officer: What do you plan to do during your stay?\nTraveler: We'd like to visit a few museums, see the main sights and meet some friends who live in the city.\nBorder Officer: Are you carrying anything for someone else?\nTraveler: No, just our own luggage.\nBorder Officer: How will you pay for your expenses?\nTraveler: We have credit cards and some cash.\nBorder Officer: Thank you. Enjoy your stay.\nTraveler: Thank you. Have a good day.",
+    "text": "Immigration Officer: Good morning. May I see your passport, please?\nTraveler: Of course. Here you are.\nImmigration Officer: What is the purpose of your visit?\nTraveler: I'm here on vacation. My wife and I are planning to spend ten days in London.\nImmigration Officer: Where will you be staying?\nTraveler: At a hotel near King's Cross. I have the booking confirmation here.\nImmigration Officer: Do you have a round-trip ticket?\nTraveler: Yes. We fly home next Sunday.\nImmigration Officer: What do you plan to do during your stay?\nTraveler: We'd like to visit a few museums, see the main sights and meet some friends who live in the city.\nImmigration Officer: Are you carrying anything for someone else?\nTraveler: No, just our own luggage.\nImmigration Officer: How will you pay for your expenses?\nTraveler: We have credit cards and some cash.\nImmigration Officer: Thank you. Enjoy your stay.\nTraveler: Thank you. Have a good day.",
     "tr": "Pasaport Polisi: Günaydın. Pasaportunuzu görebilir miyim lütfen?\nYolcu: Elbette. Buyurun.\nPasaport Polisi: Ziyaretinizin amacı nedir?\nYolcu: Tatil için geldim. Eşimle Londra'da on gün geçirmeyi planlıyoruz.\nPasaport Polisi: Nerede kalacaksınız?\nYolcu: King's Cross yakınlarında bir otelde. Rezervasyon onayı burada.\nPasaport Polisi: Dönüş biletiniz var mı?\nYolcu: Evet. Gelecek pazar eve uçacağız.\nPasaport Polisi: Konaklamanız sırasında ne yapmayı planlıyorsunuz?\nYolcu: Birkaç müzeyi ziyaret etmek, başlıca turistik yerleri görmek ve şehirde yaşayan arkadaşlarımızla buluşmak istiyoruz.\nPasaport Polisi: Başka biri için yanınızda herhangi bir şey taşıyor musunuz?\nYolcu: Hayır, yalnızca kendi valizlerimiz var.\nPasaport Polisi: Masraflarınızı nasıl karşılayacaksınız?\nYolcu: Kredi kartlarımız ve biraz nakit paramız var.\nPasaport Polisi: Teşekkür ederim. İyi tatiller.\nYolcu: Teşekkür ederim. İyi günler.",
     "focus": "Polite requests · Present Continuous · going to · travel purpose",
     "words": [
@@ -5459,7 +5459,7 @@ window.A2_STORIES = [
         "rezervasyon onayı"
       ],
       [
-        "return ticket",
+        "round-trip ticket",
         "dönüş bileti"
       ],
       [
@@ -5604,7 +5604,7 @@ window.A2_STORIES = [
         "q": "How will they pay for their expenses?",
         "a": [
           "With credit cards and some cash",
-          "Only with travel cheques",
+          "Only with travel checks",
           "Their friends will pay"
         ],
         "c": 0,
@@ -5615,7 +5615,7 @@ window.A2_STORIES = [
         "a": [
           "The time they are in the country",
           "The flight home",
-          "The time at passport control"
+          "The time at immigration"
         ],
         "c": 0,
         "why": "Ülkede konakladıkları süreyi ifade eder."
@@ -6039,7 +6039,7 @@ window.A2_STORIES = [
         "a": [
           "On the key card holder",
           "On the room door",
-          "In the lift"
+          "In the elevator"
         ],
         "c": 0,
         "why": "Şifre oda kartı kılıfının üzerine basılmış."
@@ -6055,7 +6055,7 @@ window.A2_STORIES = [
         "why": "Burada odaları hazırlayan ve temizleyen otel personelini ifade eder."
       },
       {
-        "q": "Where is the lift?",
+        "q": "Where is the elevator?",
         "a": [
           "Around the corner on the left",
           "At the end of the street",
@@ -6072,12 +6072,12 @@ window.A2_STORIES = [
     "unit": "City tour · Directions",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Tourist: Excuse me. Could you help me find the British Museum?\nLocal: Of course. Are you walking, or are you looking for public transport?\nTourist: I'd prefer to walk if it isn't too far.\nLocal: It's about ten minutes on foot. Go straight along this road until you reach the traffic lights.\nTourist: Do I turn left there?\nLocal: Yes. Cross at the lights and turn left. Then walk past the small park.\nTourist: Is the museum easy to recognize?\nLocal: Yes. It's opposite the large library, and there are usually signs near the entrance.\nTourist: Is there anywhere to get a coffee nearby?\nLocal: There's a café beside the main entrance, but it can get busy around lunchtime.\nTourist: Thanks. Would you recommend booking a museum ticket in advance?\nLocal: It's worth checking the museum's official website before you go.\nTourist: That's very helpful. Thank you.\nLocal: You're welcome. Enjoy your visit!",
+    "text": "Tourist: Excuse me. Could you help me find the British Museum?\nLocal: Of course. Are you walking, or are you looking for public transportation?\nTourist: I'd prefer to walk if it isn't too far.\nLocal: It's about ten minutes on foot. Go straight along this road until you reach the traffic lights.\nTourist: Do I turn left there?\nLocal: Yes. Cross at the lights and turn left. Then walk past the small park.\nTourist: Is the museum easy to recognize?\nLocal: Yes. It's opposite the large library, and there are usually signs near the entrance.\nTourist: Is there anywhere to get a coffee nearby?\nLocal: There's a café beside the main entrance, but it can get busy around lunchtime.\nTourist: Thanks. Would you recommend booking a museum ticket in advance?\nLocal: It's worth checking the museum's official website before you go.\nTourist: That's very helpful. Thank you.\nLocal: You're welcome. Enjoy your visit!",
     "tr": "Turist: Affedersiniz. British Museum'u bulmama yardım edebilir misiniz?\nYerel kişi: Elbette. Yürüyerek mi gidiyorsunuz, yoksa toplu taşıma mı arıyorsunuz?\nTurist: Çok uzak değilse yürümeyi tercih ederim.\nYerel kişi: Yürüyerek yaklaşık on dakika. Trafik ışıklarına ulaşana kadar bu yol boyunca dümdüz gidin.\nTurist: Orada sola mı döneyim?\nYerel kişi: Evet. Işıklardan karşıya geçip sola dönün. Sonra küçük parkı geçin.\nTurist: Müzeyi kolayca tanıyabilir miyim?\nYerel kişi: Evet. Büyük kütüphanenin karşısında ve girişin yakınında genellikle tabelalar bulunur.\nTurist: Yakınlarda kahve içebileceğim bir yer var mı?\nYerel kişi: Ana girişin yanında bir kafe var ama öğle saatlerinde kalabalık olabilir.\nTurist: Teşekkürler. Müze biletini önceden ayırtmamı önerir misiniz?\nYerel kişi: Gitmeden önce müzenin resmî internet sitesini kontrol etmekte fayda var.\nTurist: Çok yardımcı oldunuz. Teşekkür ederim.\nYerel kişi: Rica ederim. İyi gezmeler!",
     "focus": "Polite questions · Directions · Prepositions of place",
     "words": [
       [
-        "public transport",
+        "public transportation",
         "toplu taşıma"
       ],
       [
@@ -6283,7 +6283,7 @@ window.A2_STORIES = [
         "a": [
           "The museum's official website",
           "A restaurant review",
-          "The bus timetable"
+          "The bus schedule"
         ],
         "c": 0,
         "why": "Müzenin resmî internet sitesini kontrol etmeyi öneriyor."
@@ -6303,7 +6303,7 @@ window.A2_STORIES = [
   },
   {
     "title": "Buying a City Transport Ticket",
-    "unit": "City tour · Public transport",
+    "unit": "City tour · public transportation",
     "level": "A2",
     "type": "Seyahat diyaloğu",
     "text": "Passenger: Hello. I'd like a day travel pass, please.\nTicket Clerk: Certainly. Will you be traveling only in the city center, or further out as well?\nPassenger: Mostly in the center. I want to visit the main sights and perhaps go to the market.\nTicket Clerk: Then this pass covers the central travel zones. You can use it on the buses and the subway.\nPassenger: Is there a limit to how many journeys I can make?\nTicket Clerk: No. You can make as many journeys as you need during the day shown on the pass.\nPassenger: Does it start working as soon as I buy it?\nTicket Clerk: It becomes valid on the date you select. Please check that date before you pay.\nPassenger: Thanks. How do I use it at the station?\nTicket Clerk: Touch the card on the yellow reader when you enter and again when you leave. Follow the signs to the subway platforms.\nPassenger: And if the gate doesn't open?\nTicket Clerk: Try once more, and if it still doesn't work, speak to a member of staff.\nPassenger: That's clear. I'll take one, please.\nTicket Clerk: Certainly. Have a good journey.",
@@ -6516,7 +6516,7 @@ window.A2_STORIES = [
     "unit": "Airport · Information",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "traveler: Excuse me. My flight has been delayed. Could you give me some information?\nStaff: Certainly. What's your flight number?\ntraveler: BA276 to London.\nStaff: Let me check. It is now expected to leave at 4:45.\ntraveler: How long is the delay?\nStaff: About two hours.\ntraveler: Will I miss my connecting flight?\nStaff: Please speak to your airline. They can help you change your connection.\ntraveler: Where is the airline desk?\nStaff: It's opposite the coffee shop, near Gate 12.\ntraveler: Thank you. Is there a place to charge my phone?\nStaff: Yes, there are charging points beside the windows.\ntraveler: That's helpful. Thank you very much.",
+    "text": "Traveler: Excuse me. My flight has been delayed. Could you give me some information?\nStaff: Certainly. What's your flight number?\nTraveler: BA276 to London.\nStaff: Let me check. It is now expected to leave at 4:45.\nTraveler: How long is the delay?\nStaff: About two hours.\nTraveler: Will I miss my connecting flight?\nStaff: Please speak to your airline. They can help you change your connection.\nTraveler: Where is the airline desk?\nStaff: It's opposite the coffee shop, near Gate 12.\nTraveler: Thank you. Is there a place to charge my phone?\nStaff: Yes, there are charging points beside the windows.\nTraveler: That's helpful. Thank you very much.",
     "tr": "Yolcu: Affedersiniz. Uçağım ertelendi. Bana bilgi verebilir misiniz?\nGörevli: Elbette. Uçuş numaranız nedir?\nYolcu: Londra'ya BA276.\nGörevli: Kontrol edeyim. Şu anda saat 16.45'te kalkması bekleniyor.\nYolcu: Gecikme ne kadar?\nGörevli: Yaklaşık iki saat.\nYolcu: Aktarmalı uçuşumu kaçıracak mıyım?\nGörevli: Lütfen havayolu şirketinizle konuşun. Aktarmanızı değiştirmenize yardımcı olabilirler.\nYolcu: Havayolu masası nerede?\nGörevli: Kahve dükkânının karşısında, 12 numaralı kapının yakınında.\nYolcu: Teşekkür ederim. Telefonumu şarj edebileceğim bir yer var mı?\nGörevli: Evet, pencerelerin yanında şarj noktaları var.\nYolcu: Çok yardımcı oldunuz. Çok teşekkür ederim.",
     "focus": "Airport problems · Could you...? · will / expected to",
     "words": [
@@ -7188,7 +7188,7 @@ window.A2_STORIES = [
         "q": "What type of payment do the machines accept besides ordinary cards?",
         "a": [
           "Contactless cards",
-          "Cheques",
+          "checks",
           "Foreign coins only"
         ],
         "c": 0,
@@ -7487,7 +7487,7 @@ window.A2_STORIES = [
         "a": [
           "Visiting the old town",
           "Taking a river cruise",
-          "Going to the theatre"
+          "Going to the theater"
         ],
         "c": 0,
         "why": "Asistan sabah eski şehri ziyaret etmeyi öneriyor."
@@ -8153,7 +8153,7 @@ window.A2_STORIES = [
         "a": [
           "Go straight and take the escalator up one floor",
           "Turn left and go downstairs",
-          "Take a lift to the first floor"
+          "Take an elevator to the first floor"
         ],
         "c": 0,
         "why": "Düz gidip yürüyen merdivenle bir kat yukarı çıkması gerekiyor."
@@ -8653,7 +8653,7 @@ window.A2_STORIES = [
         "a": [
           "On the room card",
           "On the hotel website",
-          "On the lift door"
+          "On the elevator door"
         ],
         "c": 0,
         "why": "Resepsiyonist şifrenin oda kartında yazdığını belirtiyor."
@@ -9036,7 +9036,7 @@ window.A2_STORIES = [
         "q": "What does the agent offer to show?",
         "a": [
           "The parking lot location on a map",
-          "The nearest petrol station",
+          "The nearest gas station",
           "A list of restaurants"
         ],
         "c": 0,
@@ -9183,7 +9183,7 @@ window.A2_STORIES = [
         "a": [
           "By contactless card",
           "Only with cash",
-          "By cheque"
+          "By check"
         ],
         "c": 0,
         "why": "Temassız kartla ödeme yapabilir."
@@ -9452,7 +9452,7 @@ window.A2_STORIES = [
         "q": "What is the guest's room preference?",
         "a": [
           "A room with a sea view",
-          "A room near the lift",
+          "A room near the elevator",
           "A room on the first floor"
         ],
         "c": 0,
@@ -9493,7 +9493,7 @@ window.A2_STORIES = [
         "a": [
           "A sea-view room on the fifth floor",
           "A room on the first floor",
-          "A room beside the lift"
+          "A room beside the elevator"
         ],
         "c": 0,
         "why": "Beşinci katta deniz manzaralı bir oda müsait."
@@ -9720,7 +9720,7 @@ window.A2_STORIES = [
     "type": "Seyahat diyaloğu",
     "text": "Customer: Hello. I have a reservation for a small car.\nAgent: Certainly. Could I see your driving license and passport?\nCustomer: Of course. Here you are.\nAgent: Thank you. Would you like insurance?\nCustomer: Is basic insurance included in the price?\nAgent: Yes, but full cover costs extra.\nCustomer: How much is the extra cover?\nAgent: It's twelve pounds per day.\nCustomer: Does the car have a built-in navigation system?\nAgent: Yes. The keys are here, and the car is in space 24.\nCustomer: Great. What time should I return it?\nAgent: By six o'clock on Friday.\nCustomer: Thank you.",
     "tr": "Müşteri: Merhaba. Küçük bir araba için rezervasyonum var.\nGörevli: Elbette. Ehliyetinizi ve pasaportunuzu görebilir miyim?\nMüşteri: Tabii. Buyurun.\nGörevli: Teşekkürler. Sigorta ister misiniz?\nMüşteri: Temel sigorta fiyata dâhil mi?\nGörevli: Evet ama tam kapsamlı sigorta ekstra ücrete tabi.\nMüşteri: Ek sigorta ne kadar?\nGörevli: Günlük on iki sterlin.\nMüşteri: Arabada yerleşik navigasyon sistemi var mı?\nGörevli: Evet. Anahtarlar burada ve araba 24 numaralı yerde.\nMüşteri: Harika. Arabayı saat kaçta iade etmeliyim?\nGörevli: Cuma günü saat altıya kadar.\nMüşteri: Teşekkür ederim.",
-    "focus": "Car hire · Have to / should · Insurance questions",
+    "focus": "Car rental · Have to / should · Insurance questions",
     "words": [
       [
         "reservation",
@@ -9888,7 +9888,7 @@ window.A2_STORIES = [
     "unit": "Airport · Lost property",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "traveler: Excuse me. My suitcase hasn't arrived.\nStaff: I'm sorry about that. Could you describe it?\ntraveler: It's a medium-sized blue suitcase with a red tag.\nStaff: Do you have your baggage receipt?\ntraveler: Yes. Here is the number.\nStaff: Thank you. I'll make a report.\ntraveler: When will I hear from you?\nStaff: We will contact you as soon as we find it.\ntraveler: Can you deliver it to my hotel?\nStaff: Yes, if we locate it today.\ntraveler: Thank you. This is my hotel address.\nStaff: That's fine. Please keep this reference number.\ntraveler: I will.",
+    "text": "Traveler: Excuse me. My suitcase hasn't arrived.\nStaff: I'm sorry about that. Could you describe it?\nTraveler: It's a medium-sized blue suitcase with a red tag.\nStaff: Do you have your baggage receipt?\nTraveler: Yes. Here is the number.\nStaff: Thank you. I'll make a report.\nTraveler: When will I hear from you?\nStaff: We will contact you as soon as we find it.\nTraveler: Can you deliver it to my hotel?\nStaff: Yes, if we locate it today.\nTraveler: Thank you. This is my hotel address.\nStaff: That's fine. Please keep this reference number.\nTraveler: I will.",
     "tr": "Yolcu: Affedersiniz. Bavulum gelmedi.\nGörevli: Buna üzüldüm. Onu tarif edebilir misiniz?\nYolcu: Kırmızı etiketli, orta boy mavi bir bavul.\nGörevli: Bagaj fişiniz var mı?\nYolcu: Evet. Numarası burada.\nGörevli: Teşekkürler. Bir rapor oluşturacağım.\nYolcu: Sizden ne zaman haber alırım?\nGörevli: Onu bulur bulmaz sizinle iletişime geçeceğiz.\nYolcu: Otelime teslim edebilir misiniz?\nGörevli: Evet, bugün bulursak.\nYolcu: Teşekkürler. Otel adresim bu.\nGörevli: Tamam. Lütfen bu referans numarasını saklayın.\nYolcu: Saklayacağım.",
     "focus": "Lost luggage · Present Perfect · will / as soon as",
     "words": [
@@ -10480,7 +10480,7 @@ window.A2_STORIES = [
         "q": "Where is the Wi-Fi password written?",
         "a": [
           "On the room card",
-          "On the lift",
+          "On the elevator",
           "On the menu"
         ],
         "c": 0,
@@ -10584,7 +10584,7 @@ window.A2_STORIES = [
     "unit": "City tour · Facilities",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Tourist: Excuse me. Is there a public restroom nearby?\nLocal: Yes. There is one inside the shopping center.\nTourist: Is it free to use?\nLocal: Yes, it is free on the first floor.\nTourist: How do I get there?\nLocal: Cross the road and use the main entrance.\nTourist: Should I turn left or right inside?\nLocal: Turn right. The toilets are next to the information desk.\nTourist: Thank you. Are there accessible toilets as well?\nLocal: Yes, there are. They are clearly marked.\nTourist: That's good to know. Thanks for your help.",
+    "text": "Tourist: Excuse me. Is there a public restroom nearby?\nLocal: Yes. There is one inside the shopping center.\nTourist: Is it free to use?\nLocal: Yes, it is free on the first floor.\nTourist: How do I get there?\nLocal: Cross the road and use the main entrance.\nTourist: Should I turn left or right inside?\nLocal: Turn right. The restrooms are next to the information desk.\nTourist: Thank you. Are there accessible restrooms as well?\nLocal: Yes, there are. They are clearly marked.\nTourist: That's good to know. Thanks for your help.",
     "tr": "Turist: Affedersiniz. Yakınlarda umumi tuvalet var mı?\nYerel kişi: Evet. Alışveriş merkezinin içinde bir tane var.\nTurist: Kullanmak ücretsiz mi?\nYerel kişi: Evet, zemin katta ücretsiz.\nTurist: Oraya nasıl gidebilirim?\nYerel kişi: Yolu geçin ve ana girişi kullanın.\nTurist: İçeride sola mı sağa mı dönmeliyim?\nYerel kişi: Sağa dönün. Tuvaletler danışma masasının yanında.\nTurist: Teşekkürler. Engelli tuvaleti de var mı?\nYerel kişi: Evet, var. Açıkça işaretlenmişler.\nTurist: Bunu bilmek güzel. Yardımınız için teşekkürler.",
     "focus": "City facilities · Is there...? · Directions",
     "words": [
@@ -10653,7 +10653,7 @@ window.A2_STORIES = [
         "danışma masası"
       ],
       [
-        "Accessible toilets",
+        "Accessible restrooms",
         "engelli tuvaletleri"
       ],
       [
@@ -10687,7 +10687,7 @@ window.A2_STORIES = [
         "why": "Zemin kattaki tuvaletin ücretsiz olduğu söyleniyor."
       },
       {
-        "q": "Where are the toilets inside?",
+        "q": "Where are the restrooms inside?",
         "a": [
           "Next to the information desk",
           "Near the café",
@@ -10737,17 +10737,17 @@ window.A2_STORIES = [
         "why": "İçeride sağa dönmesi gerekiyor."
       },
       {
-        "q": "What is next to the toilets?",
+        "q": "What is next to the restrooms?",
         "a": [
           "The information desk",
           "The café",
-          "The lift"
+          "The elevator"
         ],
         "c": 0,
         "why": "Tuvaletler danışma masasının yanında."
       },
       {
-        "q": "Are accessible toilets available?",
+        "q": "Are accessible restrooms available?",
         "a": [
           "Yes",
           "No",
@@ -10757,7 +10757,7 @@ window.A2_STORIES = [
         "why": "Yerel kişi erişilebilir tuvaletlerin de bulunduğunu doğruluyor."
       },
       {
-        "q": "How can the tourist identify the accessible toilets?",
+        "q": "How can the tourist identify the accessible restrooms?",
         "a": [
           "They are clearly marked.",
           "They are behind a locked door.",
@@ -11345,7 +11345,7 @@ window.A2_STORIES = [
         "a": [
           "On the second floor",
           "On the sixth floor",
-          "Next to the lift"
+          "Next to the elevator"
         ],
         "c": 1,
         "why": "Resepsiyon görevlisi yoldan uzakta, altıncı katta daha sessiz bir oda öneriyor."
@@ -11438,7 +11438,7 @@ window.A2_STORIES = [
     "unit": "Airport · Security",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Officer: Good morning. Please place your bag on the belt.\ntraveler: Certainly. Do I need to take my laptop out?\nOfficer: Yes, please put it in a separate tray.\ntraveler: What about my phone and keys?\nOfficer: Put them in the tray too.\ntraveler: Should I remove my jacket?\nOfficer: Yes, and please take off your belt.\ntraveler: All right. Can I take this bottle of water through?\nOfficer: I'm afraid not. You need to leave it here.\ntraveler: I understand. Is this the right line for international flights?\nOfficer: Yes, it is. Please walk through the scanner when I tell you.\ntraveler: Thank you.",
+    "text": "Officer: Good morning. Please place your bag on the belt.\nTraveler: Certainly. Do I need to take my laptop out?\nOfficer: Yes, please put it in a separate tray.\nTraveler: What about my phone and keys?\nOfficer: Put them in the tray too.\nTraveler: Should I remove my jacket?\nOfficer: Yes, and please take off your belt.\nTraveler: All right. Can I take this bottle of water through?\nOfficer: I'm afraid not. You need to leave it here.\nTraveler: I understand. Is this the right line for international flights?\nOfficer: Yes, it is. Please walk through the scanner when I tell you.\nTraveler: Thank you.",
     "tr": "Görevli: Günaydın. Lütfen çantanızı banda koyun.\nYolcu: Elbette. Dizüstü bilgisayarımı çıkarmam gerekiyor mu?\nGörevli: Evet, lütfen ayrı bir tepsiye koyun.\nYolcu: Telefonum ve anahtarlarım ne olacak?\nGörevli: Onları da tepsiye koyun.\nYolcu: Ceketimi çıkarmalı mıyım?\nGörevli: Evet ve lütfen kemerinizi de çıkarın.\nYolcu: Tamam. Bu su şişesini geçirebilir miyim?\nGörevli: Korkarım hayır. Onu burada bırakmanız gerekiyor.\nYolcu: Anlıyorum. Uluslararası uçuşlar için doğru kuyruk bu mu?\nGörevli: Evet. Size söylediğimde tarayıcıdan geçin.\nYolcu: Teşekkür ederim.",
     "focus": "Airport security · Need to / should · Imperatives",
     "words": [
@@ -12055,7 +12055,7 @@ window.A2_STORIES = [
         "a": [
           "The restaurant's address on the map",
           "The menu online",
-          "The nearest bus timetable"
+          "The nearest bus schedule"
         ],
         "c": 0,
         "why": "Misafir, restoranın adresinin haritada gösterilmesini istiyor."
@@ -12065,7 +12065,7 @@ window.A2_STORIES = [
         "a": [
           "The address on a map",
           "The restaurant menu",
-          "A bus timetable"
+          "A bus schedule"
         ],
         "c": 0,
         "why": "Yerel kişi adresi haritada göstermeyi teklif ediyor."
@@ -12708,7 +12708,7 @@ window.A2_STORIES = [
         "q": "Where can the tourist check the opening hours?",
         "a": [
           "On the door",
-          "On a bus timetable",
+          "On a bus schedule",
           "At the hotel restaurant"
         ],
         "c": 0,
@@ -13011,7 +13011,7 @@ window.A2_STORIES = [
         "a": [
           "The air conditioner",
           "The television",
-          "The lift"
+          "The elevator"
         ],
         "c": 0,
         "why": "Odadaki klima çalışmıyordu."
@@ -13867,7 +13867,7 @@ window.A2_STORIES = [
         "a": [
           "The departure board",
           "The weather report",
-          "The bus timetable"
+          "The bus schedule"
         ],
         "c": 0,
         "why": "Kalkış panosuna bakarak peronu kontrol etti."
@@ -14458,7 +14458,7 @@ window.A2_STORIES = [
     "unit": "Friendship · Reunion",
     "type": "Hikâye",
     "title": "Meeting an Old Friend",
-    "text": "While waiting for a bus, Helen heard someone say her name. She turned around and recognized Tom, a friend from university whom she had not seen for twelve years. They laughed and talked about their old teachers, shared apartment and first jobs. Tom had recently moved back to the city, so they exchanged phone numbers and arranged to meet for lunch. Helen went home smiling, surprised by how quickly old friendships could feel familiar again.",
+    "text": "While waiting for a bus, Helen heard someone say her name. She turned around and recognized Tom, a friend from university whom she had not seen for twelve years. They laughed and talked about their old teachers, the apartment they shared, and their first jobs. Tom had recently moved back to the city, so they exchanged phone numbers and arranged to meet for lunch. Helen went home smiling, surprised by how quickly old friendships could feel familiar again.",
     "tr": "Helen otobüs beklerken birinin adını söylediğini duydu. Döndü ve üniversiteden on iki yıldır görmediği arkadaşı Tom'u tanıdı. Gülüp eski öğretmenleri, paylaştıkları evi ve ilk işlerini konuştular. Tom yakın zamanda şehre geri taşınmıştı, bu yüzden telefon numaralarını değiştirdiler ve öğle yemeğinde buluşmak için anlaştılar. Helen eski dostlukların ne kadar çabuk yeniden tanıdık hissettirebildiğine şaşırarak gülümseyerek eve gitti.",
     "words": [
       [
@@ -15101,7 +15101,7 @@ window.A2_STORIES = [
         "a": [
           "A guide",
           "Ben's grandfather",
-          "A shopkeeper"
+          "A store owner"
         ],
         "c": 0,
         "why": "Gruba müze turunda bir rehber eşlik etti."
@@ -15134,7 +15134,7 @@ window.A2_STORIES = [
     "unit": "City tour · Getting lost",
     "type": "Hikâye",
     "title": "Lost in the City",
-    "text": "After lunch, Olivia left the main square to visit a famous bookshop. She took a narrow street and soon realized that she did not recognize the buildings. Her phone battery was almost empty, so she asked a shopkeeper for directions. He drew a simple map and pointed to a church at the end of the road. Olivia followed the directions and found the bookshop. She decided to keep a paper map in her bag in the future.",
+    "text": "After lunch, Olivia left the main square to visit a famous bookstore. She took a narrow street and soon realized that she did not recognize the buildings. Her phone battery was almost empty, so she asked a store owner for directions. He drew a simple map and pointed to a church at the end of the road. Olivia followed the directions and found the bookstore. She decided to keep a paper map in her bag in the future.",
     "tr": "Öğle yemeğinden sonra Olivia ünlü bir kitapçıyı ziyaret etmek için ana meydandan ayrıldı. Dar bir sokağa girdi ve kısa süre sonra binaları tanımadığını fark etti. Telefonunun şarjı neredeyse bitmişti, bu yüzden bir dükkân sahibinden yol tarifi istedi. Adam basit bir harita çizdi ve yolun sonundaki kiliseyi işaret etti. Olivia tarifi takip ederek kitapçıyı buldu. Gelecekte çantasında kâğıt harita taşımaya karar verdi.",
     "words": [
       [
@@ -15150,7 +15150,7 @@ window.A2_STORIES = [
         "tanımak; fark etmek"
       ],
       [
-        "shopkeeper",
+        "store owner",
         "dükkân sahibi"
       ],
       [
@@ -15199,7 +15199,7 @@ window.A2_STORIES = [
       {
         "q": "Where was Olivia trying to go?",
         "a": [
-          "A famous bookshop",
+          "A famous bookstore",
           "A railway museum",
           "A restaurant"
         ],
@@ -15229,7 +15229,7 @@ window.A2_STORIES = [
       {
         "q": "Who did she ask for directions?",
         "a": [
-          "A shopkeeper",
+          "A store owner",
           "A police officer",
           "A bus driver"
         ],
@@ -15237,11 +15237,11 @@ window.A2_STORIES = [
         "why": "Yol tarifi için bir dükkân sahibine sordu."
       },
       {
-        "q": "What did the shopkeeper draw?",
+        "q": "What did the store owner draw?",
         "a": [
           "A simple map",
-          "A picture of the bookshop",
-          "A bus timetable"
+          "A picture of the bookstore",
+          "A bus schedule"
         ],
         "c": 0,
         "why": "Dükkân sahibi ona basit bir harita çizdi."
@@ -15257,7 +15257,7 @@ window.A2_STORIES = [
         "why": "Yolun sonundaki kiliseyi işaret etti."
       },
       {
-        "q": "How did Olivia reach the bookshop?",
+        "q": "How did Olivia reach the bookstore?",
         "a": [
           "She followed the directions.",
           "She used her phone's map.",
@@ -15290,8 +15290,8 @@ window.A2_STORIES = [
         "q": "Why was asking a local person useful?",
         "a": [
           "She could get directions without relying on her phone.",
-          "The shopkeeper had a car.",
-          "The bookshop was inside the shop."
+          "The store owner had a car.",
+          "The bookstore was inside the shop."
         ],
         "c": 0,
         "why": "Telefonunun şarjı az olduğu için yerel birinden yol tarifi almak işe yaradı."
@@ -15304,7 +15304,7 @@ window.A2_STORIES = [
     "unit": "Neighbor · New beginnings",
     "type": "Hikâye",
     "title": "A New Neighbor",
-    "text": "When a new family moved into the apartment upstairs, Peter decided to welcome them. He knocked on their door with a small box of biscuits. The parents introduced themselves and explained that they had moved from another town because of a new job. Their daughter was the same age as Peter's child. A few days later, the children played together in the garden. Soon, the families began sharing useful local information and helping each other.",
+    "text": "When a new family moved into the apartment upstairs, Peter decided to welcome them. He knocked on their door with a small box of cookies. The parents introduced themselves and explained that they had moved from another town because of a new job. Their daughter was the same age as Peter's child. A few days later, the children played together in the garden. Soon, the families began sharing useful local information and helping each other.",
     "tr": "Üst kattaki daireye yeni bir aile taşınınca Peter onları karşılamaya karar verdi. Küçük bir kutu bisküviyle kapılarını çaldı. Anne baba kendilerini tanıttı ve yeni bir iş nedeniyle başka bir şehirden taşındıklarını açıkladı. Kızları Peter'ın çocuğuyla aynı yaştaydı. Birkaç gün sonra çocuklar bahçede birlikte oynadı. Kısa süre içinde aileler yerel bilgiler paylaşmaya ve birbirlerine yardım etmeye başladı.",
     "words": [
       [
@@ -15369,9 +15369,9 @@ window.A2_STORIES = [
       {
         "q": "What did Peter do to welcome the new family?",
         "a": [
-          "He brought them a box of biscuits.",
+          "He brought them a box of cookies.",
           "He invited them to a restaurant.",
-          "He offered them a lift."
+          "He offered them a ride."
         ],
         "c": 0,
         "why": "Peter hoş geldin demek için onlara bir kutu bisküvi götürdü."
@@ -15457,7 +15457,7 @@ window.A2_STORIES = [
         "why": "Zamanla birbirlerine yardım etmeye başladılar."
       },
       {
-        "q": "What was Peter's first action towards the new neighbor?",
+        "q": "What was Peter's first action toward the new neighbor?",
         "a": [
           "He introduced himself with a small gift.",
           "He asked them to be quiet.",
@@ -15672,7 +15672,7 @@ window.A2_STORIES = [
     "unit": "Kindness · Community",
     "type": "Hikâye",
     "title": "A Small Act of Kindness",
-    "text": "Every morning, Mr Lewis waited at the same bus stop with a heavy shopping bag. One cold day, a teenager noticed that he was struggling to carry it. She offered to help and walked with him to his building. During the short walk, they discovered that they lived on the same street. The next week, Mr Lewis brought her a small thank-you card. The teenager realized that a few minutes of help could create a meaningful connection.",
+    "text": "Every morning, Mr. Lewis waited at the same bus stop with a heavy shopping bag. One cold day, a teenager noticed that he was struggling to carry it. She offered to help and walked with him to his building. During the short walk, they discovered that they lived on the same street. The next week, Mr. Lewis brought her a small thank-you card. The teenager realized that a few minutes of help could create a meaningful connection.",
     "tr": "Bay Lewis her sabah ağır bir alışveriş çantasıyla aynı otobüs durağında beklerdi. Soğuk bir gün, bir genç onun çantayı taşımakta zorlandığını fark etti. Yardım etmeyi teklif etti ve onunla binasına kadar yürüdü. Kısa yürüyüş sırasında aynı sokakta yaşadıklarını öğrendiler. Ertesi hafta Bay Lewis ona küçük bir teşekkür kartı getirdi. Genç kız birkaç dakikalık yardımın anlamlı bir bağ kurabileceğini fark etti.",
     "words": [
       [
@@ -15731,14 +15731,14 @@ window.A2_STORIES = [
     "focus": "Past Simple · cause and effect",
     "questions": [
       {
-        "q": "What did Mr Lewis usually carry?",
+        "q": "What did Mr. Lewis usually carry?",
         "a": [
           "A heavy shopping bag",
           "A small suitcase",
           "A box of tools"
         ],
         "c": 0,
-        "why": "Mr Lewis her sabah ağır bir alışveriş çantası taşıyordu."
+        "why": "Mr. Lewis her sabah ağır bir alışveriş çantası taşıyordu."
       },
       {
         "q": "Where did the teenager see him?",
@@ -15773,12 +15773,12 @@ window.A2_STORIES = [
       {
         "q": "Where did they walk together?",
         "a": [
-          "To Mr Lewis's building",
+          "To Mr. Lewis's building",
           "To the nearest shop",
           "To the bus station"
         ],
         "c": 0,
-        "why": "Birlikte Mr Lewis'in binasına kadar yürüdüler."
+        "why": "Birlikte Mr. Lewis'in binasına kadar yürüdüler."
       },
       {
         "q": "What did they discover during the walk?",
@@ -15791,7 +15791,7 @@ window.A2_STORIES = [
         "why": "Aynı sokakta yaşadıklarını fark ettiler."
       },
       {
-        "q": "What did Mr Lewis bring the following week?",
+        "q": "What did Mr. Lewis bring the following week?",
         "a": [
           "A thank-you card",
           "A bunch of flowers",
@@ -15918,7 +15918,7 @@ window.A2_STORIES = [
         "q": "What did she see through the train window?",
         "a": [
           "Green hills, quiet villages and distant mountains",
-          "Busy motorways and factories",
+          "Busy highways and factories",
           "Only the coastline"
         ],
         "c": 0,
@@ -16505,7 +16505,7 @@ window.A2_STORIES = [
         "a": [
           "Each step",
           "The names of the other students",
-          "Her weekly timetable"
+          "Her weekly schedule"
         ],
         "c": 0,
         "why": "Her adımı defterine yazmaya başladı."
@@ -17037,7 +17037,7 @@ window.A2_STORIES = [
         "a": [
           "Every new word",
           "The teacher's name",
-          "His daily timetable"
+          "His daily schedule"
         ],
         "c": 0,
         "why": "Her yeni kelimeyi hatırlayamaması onu zorladı."
@@ -17216,7 +17216,7 @@ window.A2_STORIES = [
         "q": "Where was the walking path?",
         "a": [
           "Beside a river",
-          "Along a motorway",
+          "Along a highway",
           "Behind a shopping center"
         ],
         "c": 0,
@@ -17778,7 +17778,7 @@ window.A2_STORIES = [
         "q": "What did she create to show her work?",
         "a": [
           "A simple website",
-          "A printed catalogue",
+          "A printed catalog",
           "A shop in the city center"
         ],
         "c": 0,
@@ -18185,7 +18185,7 @@ window.A2_STORIES = [
   },
   {
     "level": "B1",
-    "unit": "Travel · Best holiday",
+    "unit": "Travel · Best vacation",
     "type": "Hikâye",
     "title": "The Best Vacation",
     "text": "At the end of the year, a magazine asked readers to describe their best vacation. For Julia, it was not the most expensive trip or the one with the best hotel. She remembered a week spent in a small village where she stayed with a local family. They invited her to cook, showed her walking paths and explained their traditions. Julia had traveled to many famous places, but that simple vacation had taught her more about everyday life and hospitality than any guidebook.",
