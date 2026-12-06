@@ -13,6 +13,7 @@ Tarih: 2026-12-07
 - Pathway test akışında soru biçimi ve cevap indeksleri için çalışma anında doğrulama sınırlıydı.
 - Context soru çiziminde bazı alanlar filtrelenirken test değerlendirmesi ham soru listesini kullanıyordu. Bozuk soru verisi, çizilen soru sayısıyla değerlendirilen soru sayısını farklılaştırabilir veya hatalı sonuca yol açabilirdi.
 - Mevcut testler soru varlığını denetliyor, ancak seçeneklerin tekilliğini, cevap indeksinin aralığını ve açıklama alanlarının bütünlüğünü kapsamlı biçimde doğrulamıyordu.
+- Otomatik denetim, Context 43. öykünün 7. sorusunda aynı doğru seçeneğin iki kez yazıldığını buldu. İkinci seçenek farklı ve makul bir çeldiriciyle değiştirildi; Türkçe açıklama birinci kat bilgisini netleştirecek şekilde düzeltildi.
 
 ## Yapılan değişiklikler
 - Pathway için soru metni, seçenekler, yinelenen seçenekler, cevap indeksi ve açıklama alanlarını kontrol eden ortak doğrulama eklendi.
