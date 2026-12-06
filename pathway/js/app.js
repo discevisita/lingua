@@ -1401,7 +1401,7 @@ function renderCourses(){
 }
 function closeLesson(){
  const panel=$("lessonDetail");
- $("courseGrid").style.display="";if($("assessmentHub"))$("assessmentHub").style.display="";
+ $("courseGrid").style.display="";
  panel.classList.remove("open");
  panel.style.display="none";
  panel.innerHTML="";
