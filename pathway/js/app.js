@@ -1412,6 +1412,9 @@ function getLessonQuiz(lesson){
  const reviewQuestions=lesson?.level==="A2"&&Array.isArray(lesson.review)?lesson.review:[];
  return [...(Array.isArray(lesson?.quiz)?lesson.quiz:[]),...(Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson.id]:[]),...reviewQuestions];
 }
+function isValidAssessmentQuestion(q){
+ return !!q&&typeof q.q==="string"&&q.q.trim().length>0&&Array.isArray(q.opts)&&q.opts.length>=2&&q.opts.every(option=>typeof option==="string"&&option.trim().length>0)&&new Set(q.opts.map(option=>option.trim().toLocaleLowerCase("en-US"))).size===q.opts.length&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length&&typeof q.why==="string"&&q.why.trim().length>0;
+}
 function buildSupplementalQuiz(lesson,currentCount){
  // Otomatik formül/cümle eşleştirmeleri konu dışı veya birden fazla doğruya açık
  // seçenek üretebildiğinden kullanılmaz. Her dersin 10 sorusu editoryal soru bankasından gelir.
@@ -1459,7 +1462,7 @@ const phraseBankHtml=phraseBank.length
 
  const topicButtons=l.topics.map((t,i)=>'<button type="button" class="topic-button '+(i===0?"active":"")+'" data-lesson-topic="'+i+'">'+(i+1)+'. '+t+'</button>').join("");
  $("lessonDetail").classList.add("open");
- $("lessonDetail").innerHTML='<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2>'+l.title+'</h2><p><b>Ders hedefi:</b> '+l.goal+'</p>'+'<div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div><h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div><div id="lessonTopicContent"></div>'+phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml+'<div class="quiz"><h3>Ders sonu testi</h3><p>'+lessonQuiz.length+' çoktan seçmeli soru. Her soru eşit puan değerindedir; 70/100 başarı puanına ulaştığında ders tamamlanır.</p><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'"><p>'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option" data-answer="'+j+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><div id="quizResult" class="feedback"></div></div><button type="button" class="lesson-return bottom lesson-bottom-back" data-return-level><span class="return-corner return-corner-left"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span><span class="bottom-back-label">'+l.level+' derslerine dön</span><span class="return-corner return-corner-right"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span></button>';
+ $("lessonDetail").innerHTML='<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2>'+l.title+'</h2><p><b>Ders hedefi:</b> '+l.goal+'</p>'+'<div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div><h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div><div id="lessonTopicContent"></div>'+phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml+'<div class="quiz"><h3>Ders sonu testi</h3><p>'+lessonQuiz.length+' çoktan seçmeli soru. Her soru eşit puan değerindedir; 70/100 başarı puanına ulaştığında ders tamamlanır.</p><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'"><p>'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option" data-answer="'+j+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><div id="quizResult" class="feedback" aria-live="polite"></div></div><button type="button" class="lesson-return bottom lesson-bottom-back" data-return-level><span class="return-corner return-corner-left"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span><span class="bottom-back-label">'+l.level+' derslerine dön</span><span class="return-corner return-corner-right"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span></button>';
  lessonPanel.scrollTop=0;
  function showTopic(index){
   const topic=l.topics[index], unit=Array.isArray(l.units)?l.units[index]:null;
@@ -1513,6 +1516,7 @@ const phraseBankHtml=phraseBank.length
    "";
  } showTopic(0);
  $("lessonTopicFilters").onclick=e=>{const btn=e.target.closest("[data-lesson-topic]");if(btn)showTopic(Number(btn.dataset.lessonTopic));};
+ if(lessonQuiz.some(q=>!isValidAssessmentQuestion(q))){$("quizResult").textContent="Bu dersin testinde eksik veya hatalı soru verisi var. İçerik denetimi gerekiyor.";$("quizResult").style.color="var(--gold)";$("checkQuiz").disabled=true;}
  $("checkQuiz").onclick=()=>checkQuiz(l);
 }
 function checkQuiz(l){
@@ -1521,13 +1525,16 @@ function checkQuiz(l){
  const baseQuiz=getLessonQuiz(l);
  const quiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
  if(!quiz.length){result.textContent="Bu dersin test soruları yüklenemedi. Dersi yeniden açmayı dene.";return;}
+ if(quiz.some(q=>!isValidAssessmentQuestion(q))){result.textContent="Test içeriğinde eksik veya hatalı soru verisi var. Sonuç kaydedilmedi.";result.style.color="var(--gold)";return;}
  let correct=0,answered=0,missing=false;
  quiz.forEach((q,i)=>{const box=root.querySelector('[data-q="'+i+'"]'),selected=box?.querySelector(".option.selected"),feedback=$("feedback"+i);if(!box||!feedback){missing=true;return;}if(selected){answered++;const ok=Number(selected.dataset.answer)===Number(q.a);if(ok)correct++;feedback.textContent=ok?("Doğru. "+(q.why||"")):("Doğru cevap: "+q.opts[q.a]+". "+(q.why||""));feedback.style.color=ok?"var(--green)":"var(--gold)";}else{feedback.textContent="Bu soruyu henüz yanıtlamadın.";feedback.style.color="var(--gold)";}});
  if(missing){result.textContent="Test içeriğinde eksik soru alanı var. Dersi yeniden aç.";return;}
  if(answered<quiz.length){result.textContent="Bilgi testi tamamlanmadı: "+answered+"/"+quiz.length+" soru yanıtlandı.";result.style.color="var(--gold)";return;}
  const totalScore=Math.round(correct/quiz.length*100),passed=totalScore>=70;
   progress[l.id]={...progress[l.id],started:true,score:totalScore,knowledgeScore:totalScore,completed:passed,skills:l.skills||[l.category||"grammar"]};
-  save();result.textContent="Doğru cevap: "+correct+"/"+quiz.length+" · Başarı: "+totalScore+"/100. "+(passed?"Ders tamamlandı. Tebrikler!":"70 puana ulaşmak için yanlış yaptığın konuları tekrar çalışıp testi yeniden yap.");result.style.color=passed?"var(--green)":"var(--gold)";renderCourses();
+  save();result.textContent="Doğru cevap: "+correct+"/"+quiz.length+" · Başarı: "+totalScore+"/100. "+(passed?"Ders tamamlandı. Tebrikler!":"70 puana ulaşmak için yanlış yaptığın konuları tekrar çalışıp testi yeniden yap.");result.style.color=passed?"var(--green)":"var(--gold)";
+  if(passed){root.querySelectorAll(".quiz .option").forEach(button=>button.disabled=true);$("checkQuiz").disabled=true;}
+  renderCourses();
 }
 $("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
 
