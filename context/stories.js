@@ -15894,7 +15894,7 @@ window.A2_STORIES = [
         "q": "What did she see through the train window?",
         "a": [
           "Green hills, quiet villages and distant mountains",
-          "Busy motorways and factories",
+          "Busy highways and factories",
           "Only the coastline"
         ],
         "c": 0,
