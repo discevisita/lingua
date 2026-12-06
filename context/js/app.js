@@ -44,6 +44,7 @@ const $=id=>document.getElementById(id);function save(){if(window.LEARNING_PLATF
 function today(){return new Date().toISOString().slice(0,10)}function touch(){if(!state.days.includes(today()))state.days.push(today());save()}
 function level(){const t=state.levelTrack,reads=t.reads.length,answered=t.answered,accuracy=answered?t.correct/answered:0;if(reads>=20&&answered>=35&&accuracy>=.80)return "B1+";if(reads>=12&&answered>=20&&accuracy>=.75)return "B1";if(reads>=5&&answered>=8&&accuracy>=.65)return "A2+";return "A2 Başlangıç"}
 function levelProgress(){const t=state.levelTrack,reads=t.reads.length,answered=t.answered,accuracy=answered?t.correct/answered:0;const current=level();if(current==="B1+")return {pct:100,detail:"B1+ düzeyine ulaştın."};let r,a,p,next;if(current==="A2 Başlangıç"){r=5;a=8;p=.65;next="A2+"}else if(current==="A2+"){r=12;a=20;p=.75;next="B1"}else{r=20;a=35;p=.80;next="B1+"}const pct=Math.round(Math.min(reads/r,answered/a,accuracy/p)*100);return {pct:Math.max(0,Math.min(99,pct)),detail:next+" için "+reads+"/"+r+" yeni okuma, "+answered+"/"+a+" yeni test sorusu ve %"+Math.round(accuracy*100)+" başarı (hedef %"+Math.round(p*100)+")"} }
+function renderAssessmentSummary(){const root=$("assessmentSummary");if(!root)return;const results=Object.values(state.storyResults||{}).filter(x=>x&&x.complete);const completed=results.length;const totalQuestions=results.reduce((n,x)=>n+(Number(x.total)||0),0);const correct=results.reduce((n,x)=>n+(Number(x.correct)||0),0);const average=completed?Math.round(results.reduce((n,x)=>n+(Number(x.score)||0),0)/completed):0;const accuracy=totalQuestions?Math.round(correct/totalQuestions*100):0;const rows=[["Tamamlanan okuma testi",completed+" / "+lessons.length],["Okuma metni ilerlemesi",(state.readDone||[]).length+" / "+lessons.length],["Test sorularında doğruluk",totalQuestions?accuracy+"% ("+correct+"/"+totalQuestions+")":"Henüz ölçülmedi"],["Tamamlanan testlerin ortalama puanı",completed?average+"/100":"Henüz ölçülmedi"],["Mevcut çalışma göstergesi",level()]];root.replaceChildren();const heading=document.createElement("h3");heading.textContent="Okuma ve anlama değerlendirmesi";root.appendChild(heading);const list=document.createElement("div");list.className="assessment-metrics";rows.forEach(([label,value])=>{const item=document.createElement("p");const strong=document.createElement("strong");strong.textContent=label+": ";item.append(strong,document.createTextNode(value));list.appendChild(item)});const note=document.createElement("p");note.className="muted";note.textContent="Bu göstergeler tamamlanan Context okuma testlerini özetler; dinleme, konuşma ve yazma becerilerini ölçmez. Seviye etiketi yalnızca mevcut okuma ilerleme eşiklerini gösterir.";list.appendChild(note);root.appendChild(list);}
 function page(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==p));document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));}
 function markTask(k){const key=today()+":"+k;if(!state.doneToday.includes(key))state.doneToday.push(key);save()}
 function speakVocabWord(word){if(!("speechSynthesis" in window))return;storySpeechRun++;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang="en-US";u.rate=0.89;u.pitch=1.0;const voice=chooseEnglishVoice();if(voice)u.voice=voice;window.speechSynthesis.speak(u)}
@@ -110,6 +111,7 @@ function renderStory(){
  }catch(error){console.error("Kelime listesi çizilemedi:",error);vocab.textContent="Kelime listesi yüklenirken hata oluştu."}
  try{renderQuestion()}catch(error){console.error("Sorular çizilemedi:",error);$("storyQuestions").textContent="Sorular yüklenirken hata oluştu."}
  $("nextRead").textContent=state.read===lessons.length-1?"İlk öyküye dön":"Sonraki öykü →";
+ renderAssessmentSummary();
 }
 function renderQuestion(){
  const rawQuestions=lessons[state.read].questions;
@@ -141,7 +143,7 @@ $("storyCheck").onclick=()=>{
  state.levelTrack.answered=completedResults.reduce((n,x)=>n+(Number(x.total)||0),0);
  state.levelTrack.correct=completedResults.reduce((n,x)=>n+(Number.isFinite(Number(x.correct))?Number(x.correct):Math.round((Number(x.score)||0)*(Number(x.total)||0)/100)),0);
  state.answered=state.levelTrack.answered;state.correct=state.levelTrack.correct;
- markTask("read");touch();save();
+ markTask("read");touch();save();renderAssessmentSummary();
  $("storyFeedback").textContent="Sonuç: "+correct+"/"+questions.length+" doğru · Başarı: "+score+"/100. "+(score>=70?"Çok iyi!":"Yanlış cevaplarını ve açıklamaları tekrar incele.");
  $("storyFeedback").style.color=score>=70?"var(--good)":"var(--gold)";
  $("storyCheck").disabled=true;$("storyCheck").textContent="Test tamamlandı";
