@@ -37,7 +37,7 @@
       ...raw,
       id: "lingua:" + type + ":" + encodeId(front),
       registryType: type,
-      source: type,
+      registrySource: type,
       front,
       meaning: String(raw.meaning || ""),
       example: String(raw.example || ""),
