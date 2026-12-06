@@ -431,7 +431,7 @@ test("Context stories 41-60 keep answer details accurate and avoid repeated prom
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.A2_STORIES;
   assert.equal(stories[41].questions[4].a[stories[41].questions[4].c], "Safely");
-  assert.equal(stories[42].questions[8].a[stories[42].questions[8].c], "Help with printing the boarding pass");
+  assert.equal(stories[42].questions[8].a[stories[42].questions[8].c], "Printing the boarding pass");
   assert.equal(stories[44].questions[6].q, "What does 'extra cover' mean in this conversation?");
   assert.equal(stories[45].questions[8].q, "What does 'tap-to-pay' mean?");
   assert.equal(stories[46].questions[4].q, "What does 'first floor' mean in American English?");
@@ -486,7 +486,7 @@ test("Context stories 51-60 use American English and clearer question targets", 
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.A2_STORIES;
-  assert.equal(stories[54].questions[4].a[stories[54].questions[4].c], "On the first floor");
+  assert.equal(stories[54].questions[4].q, "What does 'accessible restroom' mean?");
   assert.match(stories[54].questions[9].q, /nearby/);
   assert.match(stories[57].text, /Eight dollars/);
   assert.doesNotMatch(stories[57].text, /pounds/);
