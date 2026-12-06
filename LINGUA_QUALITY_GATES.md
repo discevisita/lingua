@@ -82,13 +82,6 @@ Her aşama için yapılacak işler, bulunan sorunlar, değişiklikler ve doğrul
 - [ ] Ön koşul niteliğindeki konular atlanmıyor; tekrarlar bilinçli, seviyeye uygun ve ilerlemeyi destekleyecek şekilde düzenleniyor.
 - [ ] Yeni öğretilen uygun kelime ve kalıplar merkezi veri tabanına ve Lexis'e ekleniyor; sıklık sıralaması güncelleniyor.
 - [ ] Ders içerikleri doğruluk, kapsam, doğallık, seviye uygunluğu ve öğretim sırası bakımından son kontrolden geçiriliyor.
-- [ ] A1, A2, B1 ve B2 seviyelerinin gerekli konu ve kazanımları kapsamlı biçimde tarandı.
-- [ ] Eksik temel konular tespit edilerek uygun derslere dönüştürüldü.
-- [ ] Konular pedagojik olarak doğru sıraya yerleştirildi.
-- [ ] Her dersin hedefi, açıklaması, örnekleri ve alıştırmaları birbiriyle uyumlu.
-- [ ] Dilbilgisi açıklamaları ve İngilizce örneklerde anlam/biçim hatası bulunmadığı doğrulandı.
-- [ ] Ön koşul niteliğindeki konuların atlanmadığı, tekrarların bilinçli ve yararlı olduğu kontrol edildi.
-- [ ] Yeni öğretilen uygun kelime ve kalıplar merkezi veri tabanına ve Lexis'e eklendi.
 
 ### Aşama 5 — Dört beceri uygulamaları ve etkileşimler
 - [ ] Reading–Listening tek bölüm olarak sunuluyor.
