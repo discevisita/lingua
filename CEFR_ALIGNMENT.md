@@ -47,7 +47,7 @@ Do not infer a learner's overall CEFR level from a single grammar quiz or vocabu
 
 ## Verified baseline findings — 6 December 2026
 
-- PATHWAY contains **43 active lesson records** when the core `lessons` array and `expandedCourse` records are combined: 16 A1, 11 A2, 9 B1 and 7 B2. The earlier 11-lesson baseline counted only the core array and omitted 25 expanded records that are inserted into the active course at runtime. This earlier statement was incomplete and is corrected here.
+- PATHWAY contains **62 active lesson records** when the core `lessons` array and `expandedCourse` records are combined: 16 A1, 26 A2, 13 B1 and 7 B2. The earlier 11-lesson baseline counted only the core array and omitted 25 expanded records that are inserted into the active course at runtime. This earlier statement was incomplete and is corrected here.
 - The course now supplies a CEFR communicative outcome for each implemented lesson ID. These are editorial can-do summaries, not official Council of Europe descriptor quotations or independent certification.
 - PATHWAY's four-skill assessment remains incomplete. Listening practice is present for selected lessons only; speaking/writing production and receptive skills are not yet measured systematically for every level.
 - CONTEXT currently has 100 level-tagged story records in the A2/B1 bands: 74 A2 and 26 B1. A1 and B2 coverage remains a gap for full-pathway alignment.
