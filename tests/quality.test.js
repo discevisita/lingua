@@ -353,6 +353,21 @@ test("Context stories 51-60 use American English and clearer question targets", 
   assert.match(stories[58].questions[2].a[1], /\$10/);
   assert.match(stories[59].text, /full-size bottle of water/);
 });
+test("Context stories 61-70 follow American English conventions", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.match(stories[60].title, /Downtown/);
+  assert.match(stories[60].text, /tap-to-pay cards/);
+  assert.match(stories[61].text, /fifteen dollars/);
+  assert.doesNotMatch(stories[61].text, /pounds/);
+  assert.match(stories[63].text, /keychains/);
+  assert.match(stories[63].text, /six dollars/);
+  assert.match(stories[64].text, /Twenty-four dollars/);
+  assert.match(stories[66].title, /Drugstore/);
+  assert.doesNotMatch(stories[66].text, /pharmacy/);
+  assert.match(stories[69].questions[9].q, /take the rest home/);
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
