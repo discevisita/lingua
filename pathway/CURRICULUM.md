@@ -156,3 +156,31 @@ A1 now has explicit practice across all four skill areas, but the platform still
 - A2 includes deliberate spiral review (for example, quantifiers, modals, future forms and Present Perfect return in later applied lessons). These revisits should deepen use rather than repeat the same explanation; lesson-level overlap still needs editorial review.
 - A2 lessons introducing relative clauses, reported statements and passive voice should remain task-limited at this stage and be revisited with greater complexity in B1. CEFR level is determined by the communicative demand, not by the grammar label alone.
 - Remaining limitation: practice modules and browser text-to-speech/recording controls do not provide validated independent skill scores. Four-skill assessment design remains a later programme stage.
+
+
+## Stage 4 — Pathway curriculum completion and skill-practice audit (6 December 2026)
+
+### Curriculum structure verified
+- The active teaching-order arrays contain 97 lesson slots: A1 18, A2 39, B1 22 and B2 18.
+- Each level's teaching-order array contains unique lesson IDs; no repeated IDs were found within the four arrays.
+- The teaching sequence covers all four levels and deliberately places integrated skill modules within the progression.
+- Existing lesson-level outcomes, topic explanations, natural example sentences, Turkish support, common-error guidance and formative questions remain in place.
+
+### Four-skill practice improvement
+- Every lesson's four-skill practice panel now separates Reading, Listening, Speaking and Writing instead of grouping Reading and Listening into one generic activity.
+- Reading practice asks learners to identify the target language and explain the communicative purpose of example sentences.
+- Listening practice instructs learners to hide the transcript, listen for key information and state the gist.
+- The interface now explicitly identifies browser text-to-speech as synthetic speech, not authentic speaker audio or a validated listening test.
+- Speaking practice includes a level-labelled, lesson-goal-based 30–60 second production task, with local recording and playback for learner self-review.
+- Writing practice includes a goal-based 4–6 sentence task, a four-point self-check and draft persistence through the existing progress store.
+- The interface clearly states that recordings and writing drafts are not automatically scored and that no teacher assessment or pronunciation score is supplied.
+
+### Quality and scope limits
+- Lesson quizzes remain formative knowledge checks; they do not independently establish CEFR proficiency.
+- Speaking recordings support replay and self-review only; they are not automatically transcribed, scored or assessed for pronunciation.
+- Writing drafts are saved but are not automatically corrected or assigned a proficiency score.
+- Browser text-to-speech is useful for controlled practice but does not replace authentic US-English recordings with varied natural speakers.
+- A full four-skill level checkpoint with separately scored, validated rubrics remains a distinct assessment-development task; the platform must not claim a certified or independently validated CEFR result.
+
+### Stage 4 outcome
+The Pathway curriculum sequence and lesson-level four-skill practice have been strengthened and documented. The remaining assessment-validity limits are explicit in the learner experience and must be retained in future releases.
