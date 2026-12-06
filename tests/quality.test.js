@@ -407,6 +407,19 @@ test("Early Context stories use distinct questions and natural American English"
   assert.match(stories[16].text, /used bookstore/);
   assert.match(stories[18].text, /wished he could disappear/);
 });
+test("Early Context stories use US units, retail terms, and rail terminology", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.match(stories[8].text, /used bookstore/);
+  assert.match(stories[22].text, /several miles to school/);
+  assert.match(stories[23].text, /register would come up short/);
+  assert.equal(stories[23].questions[7].q, "What does 'come up short' mean here?");
+  assert.match(stories[34].text, /Boston/);
+  assert.match(stories[34].text, /Providence/);
+  assert.match(stories[34].text, /Track three/);
+  assert.doesNotMatch(stories[34].text, /Windsor|Reading|platform/i);
+});
 test("Context stories 31-40 avoid repeated questions and preserve dialogue details", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
@@ -452,7 +465,7 @@ test("American English Context vocabulary is synchronized with Lexis", () => {
   const window = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
   const phrases = new Set(window.CONTEXT_VOCABULARY.map(item => item.front.toLowerCase()));
-  for (const phrase of ["newsstand", "tap-to-pay", "driver's license", "accessible restroom", "audio guide"]) {
+  for (const phrase of ["newsstand", "tap-to-pay", "driver's license", "accessible restroom", "audio guide", "used bookstore", "come up short"]) {
     assert.ok(phrases.has(phrase), "Missing Context phrase in Lexis: " + phrase);
   }
   assert.ok(window.WORD_DISPLAY_PRIORITY.includes("newsstand"));
