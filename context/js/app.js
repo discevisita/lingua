@@ -51,13 +51,7 @@ function renderRead(){const l=lessons[state.read%lessons.length];$("readMeta").t
  $("readText").textContent=l.text;
  $("readMeta").textContent="Metin "+(state.read+1)+" · "+l.text.split(" ").length+" kelime";$("readText").textContent=l.text;$("readTranslation").textContent=l.tr;$("readTranslation").style.display="none";$("showTranslation").textContent="Türkçe çeviriyi göster";const vocab=$("vocab");vocab.innerHTML="";l.words.forEach(w=>{const word=window.getSharedStoryTerm(w);const button=document.createElement("button");button.type="button";button.className="word vocab-word";button.setAttribute("aria-label",word+" kelimesini İngilizce dinle");const term=document.createElement("b");term.textContent=word;const meaning=document.createElement("span");meaning.textContent=window.getSharedStoryMeaning(w);button.append(term,meaning);button.addEventListener("click",()=>speakVocabWord(word));vocab.appendChild(button)})}
 function chooseEnglishVoice(){
- const voices=window.speechSynthesis.getVoices();
- const english=voices.filter(v=>/^en(-|$)/i.test(v.lang));
- if(!english.length)return null;
- const samantha=english.find(v=>/^samantha$/i.test(v.name)&&/^en-us$/i.test(v.lang));
- if(samantha)return samantha;
- const alternatives=english.filter(v=>!/^karen$/i.test(v.name));
- return alternatives.find(v=>/^en-us$/i.test(v.lang))||alternatives[0]||english[0];
+ return window.LINGUA_SPEECH?window.LINGUA_SPEECH.americanVoice():null;
 }
 let storySpeechRun=0;
 function speakEnglishWithPauses(text,pauseMs=650){const run=++storySpeechRun;window.speechSynthesis.cancel();const parts=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];const voice=chooseEnglishVoice();let i=0;function next(){if(run!==storySpeechRun||i>=parts.length)return;const part=parts[i++].trim();if(!part){next();return;}const u=new SpeechSynthesisUtterance(part);u.lang="en-US";u.rate=0.89;u.pitch=1.0;if(voice)u.voice=voice;u.onend=()=>{if(run===storySpeechRun){if(i<parts.length)setTimeout(next,pauseMs);else if(storySpeechButton){storySpeechButton.textContent="Öyküyü dinle";storySpeechButton=null;}}};u.onerror=()=>{if(run===storySpeechRun&&storySpeechButton){storySpeechButton.textContent="Öyküyü dinle";storySpeechButton=null;}};window.speechSynthesis.speak(u)}next()}
