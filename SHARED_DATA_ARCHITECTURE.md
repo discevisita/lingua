@@ -86,7 +86,7 @@ A shared facade is now implemented, but the content has not yet been fully norma
 - The shared learner-progress store remains separate from editorial content and preserves legacy keys during migration. It is browser/device-local storage, not cloud account synchronization.
 
 ### Known limitations carried forward
-- Word, verb and sentence source records still lack explicit CEFR tags (1,141, 570 and 1,356 records respectively). Sense-level CEFR assignment belongs to the Lexis/m curriculum audit and must not be guessed from frequency.
+- Word, verb and sentence source records still lack explicit CEFR tags (1,141, 570 and 1,356 records respectively). Sense-level CEFR assignment belongs to the Lexis content audit and must not be guessed from frequency.
 - Context vocabulary still has 485 records without their own example/translation and 1,019 without a level tag. Some may be supported by story context; each needs story-level reconciliation before being classified as incomplete.
 - Structural validation does not prove semantic accuracy or naturalness. Bilingual editorial review remains a later-stage task.
 - IDs are deterministic runtime IDs rather than IDs written into every source object. If a record's identity fields (such as its headword or grammatical role) change, its generated ID can change; explicit IDs should be retained for records whose identity must survive editorial renaming.
