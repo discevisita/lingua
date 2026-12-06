@@ -249,6 +249,15 @@ test("Context story-comprehension questions have valid answer indexes and explan
   assert.equal(stories[3].questions[0].a[Number(stories[3].questions[0].c)], "He felt too unwell to travel.");
 });
 
+test("Context editorial fixes stay grounded in story text", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.equal(stories[2].questions[8].a[stories[2].questions[8].c], "Every evening");
+  assert.equal(stories[7].questions[9].a[stories[7].questions[9].c], "Sunday lunches from their childhood");
+  assert.equal(stories[8].questions[9].a[stories[8].questions[9].c], "An hour");
+  assert.equal(stories[9].questions[7].why, "Evde buluşmayı Mia önerdi.");
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
