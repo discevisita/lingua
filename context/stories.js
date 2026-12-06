@@ -4,7 +4,7 @@ window.A2_STORIES = [
     "unit": "Daily life",
     "type": "Hikâye",
     "title": "The Wrong Bus",
-    "text": "Emma planned to visit the city museum on Saturday, so she checked the bus map before leaving home. At the station, she was in a hurry and got on the number 16 bus by mistake. After a few minutes, she noticed that the streets looked unfamiliar and that the bus was traveling in the opposite direction. She asked the driver for help. He explained that she needed to get off at the next stop and wait for bus 18. Emma followed his advice and arrived at the museum twenty minutes later than planned. Although she was a little confused, she was glad she'd asked for help instead of guessing what to do.",
+    "text": "Emma planned to visit the city museum on Saturday, so she checked the bus map before leaving home. At the station, she was in a hurry and got on the number 16 bus by mistake. After a few minutes, she noticed that the streets looked unfamiliar and that the bus was traveling in the opposite direction. She asked the driver for help. He explained that she needed to get off at the next stop and wait for bus 18. Emma followed his advice and arrived at the museum twenty minutes later than planned. Although she was a little confused, she was glad she asked for help instead of guessing what to do.",
     "tr": "Emma cumartesi günü şehir müzesini ziyaret etmeyi planlıyordu; bu yüzden evden çıkmadan önce otobüs haritasını kontrol etti. Durakta acele ediyordu ve yanlışlıkla 16 numaralı otobüse bindi. Birkaç dakika sonra sokakların tanıdık görünmediğini ve otobüsün ters yönde ilerlediğini fark etti. Şoförden yardım istedi. Şoför, bir sonraki durakta inip 18 numaralı otobüsü beklemesi gerektiğini açıkladı. Emma onun tavsiyesine uydu ve müzeye planladığından yirmi dakika geç vardı. Kafası biraz karışmış olsa da ne yapacağını tahmin etmeye çalışmak yerine yardım istediği için sevindi.",
     "words": [
       [
@@ -198,8 +198,8 @@ window.A2_STORIES = [
     "unit": "Friendship",
     "type": "Hikâye",
     "title": "The Sunday Promise",
-    "text": "When Sam invited Alex to lunch, he did not realize how much the invitation would mean to him. Alex moved to the city only a few weeks earlier and still did not know many people. On Sunday, he arrived at Sam’s house with a small box of cakes from a bakery near his apartment. Sam’s parents welcomed him warmly, although Alex was quiet at first. After lunch, Sam found an old board game in a cupboard, and the two friends began to play. They laughed and disagreed about the rules until the rain stopped. By then, Alex seemed much more relaxed. Before leaving, he promised to visit again. Sam was glad they'd become friends.",
-    "tr": "Sam, Alex'i öğle yemeğine davet ettiğinde bu davetin onun için ne kadar önemli olacağını fark etmemişti. Alex yalnızca birkaç hafta önce şehre taşınmıştı ve hâlâ çok fazla insan tanımıyordu. Pazar günü dairesinin yakınındaki bir fırından aldığı küçük bir kutu kekle Sam'in evine geldi. Alex başlangıçta sessiz olsa da Sam'in ailesi onu sıcak karşıladı. Öğle yemeğinden sonra Sam dolapta eski bir kutu oyunu buldu ve iki arkadaş oynamaya başladı. Yağmur durana kadar gülüp kurallar konusunda tartıştılar. O zamana gelindiğinde Alex çok daha rahat görünüyordu. Ayrılmadan önce yeniden geleceğine söz verdi. Sam, Alex'le arkadaş olduklarına sevindi.",
+    "text": "When Sam invited Alex to lunch, he did not realize how much the invitation would mean to him. Alex was new to the city and still did not know many people. On Sunday, he arrived at Sam’s house with a small box of cakes from a bakery near his apartment. Sam’s parents welcomed him warmly, although Alex was quiet at first. After lunch, Sam found an old board game in a cupboard, and the two friends began to play. They laughed and disagreed about the rules until the rain stopped. By then, Alex seemed much more relaxed. Before leaving, he promised to visit again. Sam was glad they were friends now.",
+    "tr": "Sam, Alex'i öğle yemeğine davet ettiğinde bu davetin onun için ne kadar önemli olacağını fark etmemişti. Alex şehre yeni taşınmıştı ve henüz çok fazla insan tanımıyordu. Pazar günü dairesinin yakınındaki bir fırından aldığı küçük bir kutu kekle Sam'in evine geldi. Alex başlangıçta sessiz olsa da Sam'in ailesi onu sıcak karşıladı. Öğle yemeğinden sonra Sam dolapta eski bir kutu oyunu buldu ve iki arkadaş oynamaya başladı. Yağmur durana kadar gülüp kurallar konusunda tartıştılar. O zamana gelindiğinde Alex çok daha rahat görünüyordu. Ayrılmadan önce yeniden geleceğine söz verdi. Sam artık arkadaş oldukları için sevindi.",
     "words": [
       [
         "realize",
@@ -388,8 +388,8 @@ window.A2_STORIES = [
     "unit": "Travel",
     "type": "Hikâye",
     "title": "The Room at the End of the Hall",
-    "text": "Maya arrived at the old hotel just before sunset. The receptionist gave her a key and showed her a narrow staircase. Her room was at the end of a long hallway, with a small window overlooking the harbor. Later that evening, she heard someone playing the piano downstairs. The melody sounded familiar, although she could not remember where she heard it before. The next morning, she asked the receptionist about the music. He explained that an elderly guest played the same tune every evening because it was his wife’s favorite. Maya found the man sitting alone in the dining room and listened to his story. After hearing his story, Maya felt more at home in the hotel.",
-    "tr": "Maya eski otele gün batımından hemen önce vardı. Resepsiyon görevlisi ona bir anahtar verdi ve dar bir merdiveni gösterdi. Odası uzun bir koridorun sonundaydı; küçük penceresinden liman görünüyordu. O akşam daha sonra aşağı katta birinin piyano çaldığını duydu. Melodi tanıdık geliyordu ama daha önce nerede duyduğunu hatırlayamıyordu. Ertesi sabah resepsiyon görevlisine müziği sordu. Görevli, yaşlı bir misafirin aynı ezgiyi her akşam çaldığını, çünkü bunun eşinin en sevdiği melodi olduğunu açıkladı. Maya adamı yemek salonunda yalnız otururken buldu ve hikâyesini dinledi. Adamın hikâyesini dinledikten sonra Maya otelde kendini daha rahat hissetti.",
+    "text": "Maya arrived at the old hotel just before sunset. The receptionist gave her a key and showed her a narrow staircase. Her room was at the end of a long hallway, with a small window overlooking the harbor. Later that evening, she heard someone playing the piano downstairs. The melody sounded familiar, but she could not remember it. The next morning, she asked the receptionist about the music. He explained that an elderly guest played the same tune every evening because it was his wife’s favorite. Maya found the man sitting alone in the dining room and listened to his story. After hearing his story, Maya felt more at home in the hotel.",
+    "tr": "Maya eski otele gün batımından hemen önce vardı. Resepsiyon görevlisi ona bir anahtar verdi ve dar bir merdiveni gösterdi. Odası uzun bir koridorun sonundaydı; küçük penceresinden liman görünüyordu. O akşam daha sonra aşağı katta birinin piyano çaldığını duydu. Melodi tanıdık geliyordu ama nereden hatırladığını çıkaramıyordu. Ertesi sabah resepsiyon görevlisine müziği sordu. Görevli, yaşlı bir misafirin aynı ezgiyi her akşam çaldığını, çünkü bunun eşinin en sevdiği melodi olduğunu açıkladı. Maya adamı yemek salonunda yalnız otururken buldu ve hikâyesini dinledi. Adamın hikâyesini dinledikten sonra Maya otelde kendini daha rahat hissetti.",
     "words": [
       [
         "sunset",
@@ -574,8 +574,8 @@ window.A2_STORIES = [
     "unit": "Health",
     "type": "Hikâye",
     "title": "A Visit to the Pharmacy",
-    "text": "David woke up with a headache, a sore throat and a persistent cough. He had an important meeting at the office, but he felt too unwell to travel. Before leaving home, he called his manager and explained why he could not come in. He then visited a pharmacy near his apartment. The pharmacist asked whether he had a fever and how long he felt ill. After listening carefully, the pharmacist advised him to drink plenty of water and get some rest. David bought the medicine and returned home. He worked on a few simple tasks later that day, but he canceled his meetings and went to bed early.",
-    "tr": "David baş ağrısı, boğaz ağrısı ve geçmeyen bir öksürükle uyandı. Ofiste önemli bir toplantısı vardı ama yolculuk yapamayacak kadar kötü hissediyordu. Evden çıkmadan önce yöneticisini aradı ve neden işe gelemeyeceğini açıkladı. Ardından dairesinin yakınındaki bir eczaneye gitti. Eczacı ateşi olup olmadığını ve ne kadar süredir hasta hissettiğini sordu. Dikkatle dinledikten sonra bol su içmesini ve biraz dinlenmesini tavsiye etti. David ilacı alıp eve döndü. O gün daha sonra birkaç basit iş yaptı ama toplantılarını iptal edip erkenden yattı.",
+    "text": "David woke up with a headache, a sore throat and a persistent cough. He had an important meeting at the office, but he felt too unwell to travel. Before leaving home, he called his manager and explained why he could not come in. He then visited a pharmacy near his apartment. The pharmacist asked if he had a fever and when he started feeling ill. After listening carefully, the pharmacist advised him to drink plenty of water and get some rest. David bought the medicine and returned home. He worked on a few simple tasks later that day, but he canceled his meetings and went to bed early.",
+    "tr": "David baş ağrısı, boğaz ağrısı ve geçmeyen bir öksürükle uyandı. Ofiste önemli bir toplantısı vardı ama yolculuk yapamayacak kadar kötü hissediyordu. Evden çıkmadan önce yöneticisini aradı ve neden işe gelemeyeceğini açıkladı. Ardından dairesinin yakınındaki bir eczaneye gitti. Eczacı ateşi olup olmadığını ve ne zaman kendini kötü hissetmeye başladığını sordu. Dikkatle dinledikten sonra bol su içmesini ve biraz dinlenmesini tavsiye etti. David ilacı alıp eve döndü. O gün daha sonra birkaç basit iş yaptı ama toplantılarını iptal edip erkenden yattı.",
     "words": [
       [
         "headache",
@@ -1350,8 +1350,8 @@ window.A2_STORIES = [
     "unit": "Family",
     "type": "Hikâye",
     "title": "The Soup That Brought Them Together",
-    "text": "After their grandmother moved to a smaller apartment, the family gathered to clear her old kitchen. Everyone wanted to take something home, but nobody knew what to do with the large wooden spoon beside the stove. Grandmother laughed and explained that she had used it every Sunday to make vegetable soup for the whole family. Her grandson Oliver had always refused to eat carrots, so she used to cut them into very small pieces. Oliver looked embarrassed because he had actually loved the soup. They decided to cook it together one more time. As the familiar smell filled the kitchen, everyone remembered Sunday lunches from their childhood. When they sat down to eat, nobody mentioned the carrots.",
-    "tr": "Büyükanneleri daha küçük bir daireye taşındıktan sonra aile eski mutfağı boşaltmak için toplandı. Herkes eve bir eşya götürmek istiyordu ama kimse ocağın yanındaki büyük tahta kaşığa ne yapacağını bilmiyordu. Büyükanneleri gülerek bu kaşığı bütün aile için her pazar sebze çorbası yapmakta kullandığını açıkladı. Torunu Oliver havuç yemeyi hep reddederdi; bu yüzden büyükannesi havuçları çok küçük parçalara bölerdi. Oliver aslında çorbayı çok sevdiği için mahcup göründü. Bir kez daha birlikte pişirmeye karar verdiler. Tanıdık koku mutfağı doldururken herkes çocukluğundaki pazar öğle yemeklerini hatırladı. Yemek için oturduklarında kimse havuçlardan söz etmedi.",
+    "text": "After their grandmother moved to a smaller apartment, the family gathered to clear her old kitchen. Everyone wanted to take something home, but nobody knew what to do with the large wooden spoon beside the stove. Grandmother laughed and explained that she used it every Sunday to make vegetable soup for the whole family. Her grandson Oliver never ate carrots, so she cut them into very small pieces. Oliver looked embarrassed because he actually loved the soup. They decided to cook it together one more time. As the familiar smell filled the kitchen, everyone remembered Sunday lunches from their childhood. When they sat down to eat, nobody mentioned the carrots.",
+    "tr": "Büyükanneleri daha küçük bir daireye taşındıktan sonra aile eski mutfağı boşaltmak için toplandı. Herkes eve bir eşya götürmek istiyordu ama kimse ocağın yanındaki büyük tahta kaşığa ne yapacağını bilmiyordu. Büyükanneleri gülerek bu kaşığı bütün aile için her pazar sebze çorbası yapmakta kullandığını açıkladı. Torunu Oliver havuç yemezdi; bu yüzden büyükannesi havuçları çok küçük parçalara bölerdi. Oliver aslında çorbayı çok sevdiği için mahcup göründü. Bir kez daha birlikte pişirmeye karar verdiler. Tanıdık koku mutfağı doldururken herkes çocukluğundaki pazar öğle yemeklerini hatırladı. Yemek için oturduklarında kimse havuçlardan söz etmedi.",
     "words": [
       [
         "gathered",
@@ -2383,8 +2383,8 @@ window.A2_STORIES = [
     "unit": "Friendship",
     "type": "Hikâye",
     "title": "The Seat by the Window",
-    "text": "Nora caught the same bus every morning, and she began to recognize the elderly man who always sat by the window. One rainy Tuesday, he was holding a letter when the bus stopped suddenly. The letter slipped from his hand and fell onto the floor. Nora picked it up and noticed that his hands were shaking. He explained that it was from his daughter, who lived abroad; they did not speak for nearly three years. Nora asked whether he had ever tried a video call. He admitted he was unsure how to use one, so she patiently showed him on her phone. When his daughter answered, his face brightened. Nora got off at her usual stop feeling that a small offer of help had changed someone's day.",
-    "tr": "Nora her sabah aynı otobüse biniyordu ve pencere kenarında oturan yaşlı adamı tanımaya başladı. Yağmurlu bir salı günü otobüs aniden durduğunda adam elinde bir mektup tutuyordu. Mektup elinden kayıp yere düştü. Nora mektubu yerden aldı ve adamın ellerinin titrediğini fark etti. Adam mektubun yurt dışında yaşayan kızından geldiğini açıkladı; neredeyse üç yıl konuşmadılar. Nora daha önce görüntülü arama yapmayı deneyip denemediğini sordu. Adam bunu nasıl kullanacağından emin olmadığını kabul etti. Nora da telefonunda ona sabırla gösterdi. Kızı aramayı cevapladığında adamın yüzü aydınlandı. Nora her zamanki durağında inerken küçük bir yardım teklifinin birinin gününü değiştirdiğini düşünüyordu.",
+    "text": "Nora caught the same bus every morning, and she began to recognize the elderly man who always sat by the window. One rainy Tuesday, he was holding a letter when the bus stopped suddenly. The letter slipped from his hand and fell onto the floor. Nora picked it up and noticed that his hands were shaking. He explained that it was from his daughter, who lived abroad; they had not spoken in nearly three years. Nora asked whether he had ever tried a video call. He admitted he was unsure how to use one, so she patiently showed him on her phone. When his daughter answered, his face brightened. Nora got off at her usual stop feeling that a small offer of help had changed someone's day.",
+    "tr": "Nora her sabah aynı otobüse biniyordu ve pencere kenarında oturan yaşlı adamı tanımaya başladı. Yağmurlu bir salı günü otobüs aniden durduğunda adam elinde bir mektup tutuyordu. Mektup elinden kayıp yere düştü. Nora mektubu yerden aldı ve adamın ellerinin titrediğini fark etti. Adam mektubun yurt dışında yaşayan kızından geldiğini açıkladı; neredeyse üç yıldır konuşmamışlardı. Nora daha önce görüntülü arama yapmayı deneyip denemediğini sordu. Adam bunu nasıl kullanacağından emin olmadığını kabul etti. Nora da telefonunda ona sabırla gösterdi. Kızı aramayı cevapladığında adamın yüzü aydınlandı. Nora her zamanki durağında inerken küçük bir yardım teklifinin birinin gününü değiştirdiğini düşünüyordu.",
     "words": [
       [
         "caught the same bus",
@@ -2423,8 +2423,8 @@ window.A2_STORIES = [
         "yurt dışında yaşıyordu"
       ],
       [
-        "did not speak",
-        "konuşmadılar"
+        "had not spoken",
+        "neredeyse üç yıldır konuşmamışlardı"
       ],
       [
         "video call",
@@ -2599,14 +2599,14 @@ window.A2_STORIES = [
       }
     ],
     "prompt": "Bir yabancıya yardım ettiğin veya yardım teklif ettiğin bir anı İngilizce anlat.",
-    "level": "A2"
+    "level": "B1"
   },
   {
     "unit": "Family",
     "type": "Hikâye",
     "title": "A Recipe from Grandmother",
-    "text": "Ella recently moved into her first apartment and wanted to cook something that reminded her of home. She chose her grandmother’s vegetable soup, carefully following the recipe. But when she tasted it, the flavour was strangely weak. She called her grandmother and described each step, from chopping the vegetables to adding the water. Her grandmother listened without interrupting. Then she asked one question: “Did you put in the garlic?” Ella checked the counter and realized she left it beside the chopping board. She also added far too much water. The next evening, she tried again, this time measuring the ingredients more carefully. The soup tasted just as she remembered, and she finally understood why her grandmother never rushed the preparation.",
-    "tr": "Ella kısa süre önce ilk dairesine taşındı ve ona evini hatırlatacak bir yemek yapmak istiyordu. Büyükannesinin sebze çorbasını seçti ve tarifi dikkatle takip etti. Ancak tadına baktığında lezzetinin tuhaf biçimde zayıf olduğunu fark etti. Sebzeleri doğramaktan suyu eklemeye kadar her aşamayı büyükannesine anlattı. Büyükannesi sözünü kesmeden dinledi. Sonra tek bir soru sordu: “Sarımsağı koydun mu?” Ella tezgâhı kontrol etti ve sarımsağı kesme tahtasının yanında bıraktığını fark etti. Ayrıca gereğinden çok fazla su eklemişti. Ertesi akşam yeniden denedi; bu kez malzemeleri daha dikkatli ölçtü. Çorbanın tadı hatırladığı gibiydi. Sonunda büyükannesinin hazırlık aşamasında neden hiç acele etmediğini anladı.",
+    "text": "Ella recently moved into her first apartment and wanted to cook something that reminded her of home. She chose her grandmother’s vegetable soup, carefully following the recipe. But when she tasted it, the flavour was strangely weak. She called her grandmother and described each step, from chopping the vegetables to adding the water. Her grandmother listened without interrupting. Then she asked one question: “Did you put in the garlic?” Ella checked the counter and saw the garlic still beside the chopping board. She also added far too much water. The next evening, she tried again, this time measuring the ingredients more carefully. The soup tasted just as she remembered, and she finally understood why her grandmother never rushed the preparation.",
+    "tr": "Ella kısa süre önce ilk dairesine taşındı ve ona evini hatırlatacak bir yemek yapmak istiyordu. Büyükannesinin sebze çorbasını seçti ve tarifi dikkatle takip etti. Ancak tadına baktığında lezzetinin tuhaf biçimde zayıf olduğunu fark etti. Sebzeleri doğramaktan suyu eklemeye kadar her aşamayı büyükannesine anlattı. Büyükannesi sözünü kesmeden dinledi. Sonra tek bir soru sordu: “Sarımsağı koydun mu?” Ella tezgâhı kontrol etti ve sarımsağın hâlâ kesme tahtasının yanında durduğunu gördü. Ayrıca gereğinden çok fazla su eklemişti. Ertesi akşam yeniden denedi; bu kez malzemeleri daha dikkatli ölçtü. Çorbanın tadı hatırladığı gibiydi. Sonunda büyükannesinin hazırlık aşamasında neden hiç acele etmediğini anladı.",
     "words": [
       [
         "moved into",
@@ -3045,8 +3045,8 @@ window.A2_STORIES = [
     "unit": "Travel",
     "type": "Hikâye",
     "title": "A Room with a View",
-    "text": "Maya booked a room at a small hotel on the coast because she wanted to wake up to the sound of the sea. When she made the reservation, she specifically asked for a room overlooking the water. When she opened the door, however, the only view was a blank wall barely a meter from the window. She went back to the front desk with her booking confirmation. The receptionist checked the system and apologized: someone entered the room change incorrectly that morning. The hotel was nearly full, but he called the manager and found a solution. A guest on the top floor agreed to move to a quieter room facing the garden. Half an hour later, Maya carried her bag upstairs. The new room was smaller, but the window looked out over the sea. She thanked the receptionist, who was glad they could make things right.",
-    "tr": "Maya, denizin sesini duyarak uyanmak istediği için sahil kenarındaki küçük bir otelde oda ayırttı. Rezervasyon yaparken özellikle denize bakan bir oda istedi. Ancak kapıyı açtığında gördüğü tek şey, pencereden bir metre bile uzakta olmayan boş bir duvardı. Rezervasyon onayıyla resepsiyona geri döndü. Görevli sistemi kontrol edip özür diledi: O sabah bir çalışan oda değişikliğini sisteme yanlış girmişti. Otel neredeyse tamamen doluydu ama müdürü arayıp bir çözüm buldu. Üst kattaki bir konuk, bahçeye bakan daha sessiz bir odaya geçmeyi kabul etti. Yarım saat sonra Maya çantasını alıp yukarı çıktı. Yeni oda daha küçüktü ama penceresi denize bakıyordu. Resepsiyon görevlisine teşekkür etti; görevli de sorunu çözebildikleri için memnundu.",
+    "text": "Maya booked a room at a small hotel on the coast because she wanted to wake up to the sound of the sea. When she made the reservation, she specifically asked for a room overlooking the water. When she opened the door, however, the only view was a blank wall barely a meter from the window. She went back to the front desk with her booking confirmation. The receptionist checked the system and apologized. The wrong room was listed in the system. The hotel was nearly full, but he called the manager and found a solution. A guest on the top floor agreed to move to a quieter room facing the garden. Half an hour later, Maya carried her bag upstairs. The new room was smaller, but the window looked out over the sea. She thanked the receptionist, who was glad they could make things right.",
+    "tr": "Maya, denizin sesini duyarak uyanmak istediği için sahil kenarındaki küçük bir otelde oda ayırttı. Rezervasyon yaparken özellikle denize bakan bir oda istedi. Ancak kapıyı açtığında gördüğü tek şey, pencereden bir metre bile uzakta olmayan boş bir duvardı. Rezervasyon onayıyla resepsiyona geri döndü. Görevli sistemi kontrol edip özür diledi. Sistemde yanlış oda görünüyordu. Otel neredeyse tamamen doluydu ama müdürü arayıp bir çözüm buldu. Üst kattaki bir konuk, bahçeye bakan daha sessiz bir odaya geçmeyi kabul etti. Yarım saat sonra Maya çantasını alıp yukarı çıktı. Yeni oda daha küçüktü ama penceresi denize bakıyordu. Resepsiyon görevlisine teşekkür etti; görevli de sorunu çözebildikleri için memnundu.",
     "words": [
       [
         "on the coast",
@@ -3077,8 +3077,8 @@ window.A2_STORIES = [
         "özür diledi"
       ],
       [
-        "entered the room change incorrectly",
-        "oda değişikliğini sisteme yanlış girdi"
+        "wrong room",
+        "yanlış oda"
       ],
       [
         "nearly full",
@@ -3271,8 +3271,8 @@ window.A2_STORIES = [
     "unit": "Courage",
     "type": "Hikâye",
     "title": "The First Question",
-    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in Chicago, he found a used bookstore and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the store clerk was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the assistant turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The assistant checked the label on the back and gave him the price. Leo understood the answer the first time. The exchange lasted less than a minute, yet he walked out feeling as if he had crossed a bridge. He had not spoken perfectly; he had simply made himself understood.",
-    "tr": "Leo iki yıldır İngilizce öğreniyordu ama fırsat buldukça konuşmaktan kaçınıyordu. Chicago'da geçirdiği bir hafta sonunda ikinci el bir kitapçı buldu ve aylardır okumak istediği bir romanı fark etti. Kapağında fiyat yoktu; bu yüzden birine sorması gerekiyordu. Kasada mağaza görevlisi başka bir müşteriye yardım ediyordu. Leo soruyu sessizce prova etti, sonra telaffuzunun kulağa tuhaf geleceğinden endişelendi. Görevli ona dönünce neredeyse vazgeçiyordu. Bunun yerine derin bir nefes alıp, “Bu kitabın fiyatını söyleyebilir misiniz?” diye sordu. Görevli arka kapaktaki etiketi kontrol edip fiyatı söyledi. Leo cevabı ilk seferde anladı. Konuşma bir dakikadan kısa sürdü ama Leo oradan sanki bir eşiği aşmış gibi çıktı. Kusursuz konuşmamıştı; yalnızca kendini anlatmayı başarmıştı.",
+    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in Chicago, he found a used bookstore and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the store clerk was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the store clerk turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The store clerk checked the label on the back and gave him the price. Leo understood the answer the first time. The exchange lasted less than a minute, yet he walked out feeling as if he had overcome a big fear. He had not spoken perfectly; he had simply made himself understood.",
+    "tr": "Leo iki yıldır İngilizce öğreniyordu ama fırsat buldukça konuşmaktan kaçınıyordu. Chicago'da geçirdiği bir hafta sonunda ikinci el bir kitapçı buldu ve aylardır okumak istediği bir romanı fark etti. Kapağında fiyat yoktu; bu yüzden birine sorması gerekiyordu. Kasada mağaza görevlisi başka bir müşteriye yardım ediyordu. Leo soruyu sessizce prova etti, sonra telaffuzunun kulağa tuhaf geleceğinden endişelendi. Görevli ona dönünce neredeyse vazgeçiyordu. Bunun yerine derin bir nefes alıp, “Bu kitabın fiyatını söyleyebilir misiniz?” diye sordu. Görevli arka kapaktaki etiketi kontrol edip fiyatı söyledi. Leo cevabı ilk seferde anladı. Konuşma bir dakikadan kısa sürdü ama Leo oradan büyük bir korkuyu aşmış gibi çıktı. Kusursuz konuşmamıştı; yalnızca kendini anlatmayı başarmıştı.",
     "words": [
       [
         "avoided speaking",
@@ -3343,8 +3343,8 @@ window.A2_STORIES = [
         "mağaza görevlisi"
       ],
       [
-        "Assistant",
-        "Asistan; yardımcı"
+        "store clerk",
+        "mağaza görevlisi"
       ],
       [
         "Customer",
@@ -3489,16 +3489,16 @@ window.A2_STORIES = [
     "unit": "Community",
     "type": "Hikâye",
     "title": "The Garden Behind the Wall",
-    "text": "For years, the narrow strip of land behind the wall on Green Street had been used as an unofficial dumping place. Broken chairs, cardboard boxes and plastic bags collected there, while neighbors hurried past without looking. One spring, Mrs Green, a retired teacher who had lived on the street for thirty years, decided to ask the council what could be done. She learned that the land belonged to the local community but had simply been neglected. Rather than wait for a formal clean-up, she put a notice in the corner shop and invited residents to meet on Saturday. Only three people came at first. They cleared the trash and uncovered a patch of good soil. The following weekend, more neighbors joined them, bringing seeds, tools and two wooden benches. By early summer, the neglected strip had become a small shared garden. People who had barely exchanged greetings began watering the plants together and stopping for a chat.",
-    "tr": "Green Street'teki duvarın arkasında kalan dar arazi şeridi yıllardır izinsiz çöp bırakılan bir yer olarak kullanılıyordu. Kırık sandalyeler, karton kutular ve plastik poşetler orada birikiyor, komşular ise bakmadan yanından geçip gidiyordu. Bir ilkbahar günü, otuz yıldır bu sokakta yaşayan emekli öğretmen Mrs Green, belediyeye ne yapılabileceğini sormaya karar verdi. Arazinin mahalleye ait olduğunu ama ihmal edildiğini öğrendi. Resmî bir temizlik çalışmasını beklemek yerine köşe dükkânına bir duyuru astı ve sakinleri cumartesi günü buluşmaya çağırdı. İlk başta yalnızca üç kişi geldi. Çöpleri temizleyip verimli bir toprak parçasını ortaya çıkardılar. Ertesi hafta sonu daha fazla komşu onlara katıldı; tohumlar, aletler ve iki ahşap bank getirdiler. Yaz başında bakımsız arazi küçük bir ortak bahçeye dönüşmüştü. Daha önce zar zor selamlaşan insanlar birlikte bitkileri sulamaya ve sohbet etmek için durmaya başladı.",
+    "text": "For years, the narrow strip of land behind the wall on Green Street had been used as an unofficial dumping ground. Broken chairs, cardboard boxes and plastic bags collected there, while neighbors hurried past without looking. One spring, Mrs Green, a retired teacher who had lived on the street for thirty years, decided to ask the city council what could be done. She learned that the land belonged to the local community but had simply been neglected. Rather than wait for a formal clean-up, she put a notice in the corner store and invited residents to meet on Saturday. Only three people came at first. They cleared the trash and uncovered a patch of good soil. The following weekend, more neighbors joined them, bringing seeds, tools and two wooden benches. By early summer, the neglected strip had become a small community garden. People who had barely exchanged greetings began watering the plants together and stopping for a chat.",
+    "tr": "Green Street'teki duvarın arkasında kalan dar arazi şeridi yıllardır izinsiz çöp dökülen bir alan olarak kullanılıyordu. Kırık sandalyeler, karton kutular ve plastik poşetler orada birikiyor, komşular ise bakmadan yanından geçip gidiyordu. Bir ilkbahar günü, otuz yıldır bu sokakta yaşayan emekli öğretmen Mrs Green, belediye meclisine ne yapılabileceğini sormaya karar verdi. Arazinin mahalleye ait olduğunu ama ihmal edildiğini öğrendi. Resmî bir temizlik çalışmasını beklemek yerine mahalledeki bakkala bir duyuru astı ve sakinleri cumartesi günü buluşmaya çağırdı. İlk başta yalnızca üç kişi geldi. Çöpleri temizleyip verimli bir toprak parçasını ortaya çıkardılar. Ertesi hafta sonu daha fazla komşu onlara katıldı; tohumlar, aletler ve iki ahşap bank getirdiler. Yaz başında bakımsız arazi küçük bir mahalle bahçesine dönüşmüştü. Daha önce zar zor selamlaşan insanlar birlikte bitkileri sulamaya ve sohbet etmek için durmaya başladı.",
     "words": [
       [
         "strip of land",
         "arazi şeridi"
       ],
       [
-        "unofficial dumping place",
-        "izinsiz çöplük"
+        "unofficial dumping ground",
+        "izinsiz çöp dökülen alan"
       ],
       [
         "collected",
@@ -3513,8 +3513,8 @@ window.A2_STORIES = [
         "emekli öğretmen"
       ],
       [
-        "the council",
-        "belediye"
+        "the city council",
+        "belediye meclisi"
       ],
       [
         "belonged to",
@@ -3545,8 +3545,8 @@ window.A2_STORIES = [
         "ortaya çıkardı"
       ],
       [
-        "shared garden",
-        "ortak bahçe"
+        "community garden",
+        "mahalle bahçesi"
       ],
       [
         "barely exchanged greetings",
