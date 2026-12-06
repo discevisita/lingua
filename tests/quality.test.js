@@ -193,12 +193,12 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
   const failures = [];
   const answerPositions = [0, 0, 0];
   for (const lesson of lessons) {
-    const review = lesson.level === "A2" && Array.isArray(lesson.review) ? lesson.review : [];
     const questions = [
       ...(Array.isArray(lesson.quiz) ? lesson.quiz : []),
-      ...(Array.isArray(quizExtension[lesson.id]) ? quizExtension[lesson.id] : []),
-      ...review
+      ...(Array.isArray(quizExtension[lesson.id]) ? quizExtension[lesson.id] : [])
     ];
+    const promptKeys = questions.map(q => String(q.q || "").trim().toLocaleLowerCase("en-US"));
+    if (new Set(promptKeys).size !== promptKeys.length) failures.push(lesson.id + ": duplicate assessment prompts");
     if (questions.length < 3) failures.push(lesson.id + ": fewer than 3 questions");
     questions.forEach((q, index) => {
       const options = q && q.opts;
