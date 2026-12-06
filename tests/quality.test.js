@@ -335,8 +335,10 @@ test("Context travel and service stories use consistent US dollar amounts", () =
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.A2_STORIES;
   assert.match(stories[31].text, /twenty dollars/);
+  assert.doesNotMatch(stories[31].questions.flatMap(q => q.a).join(" "), /pounds?/i);
   assert.equal(stories[31].questions[5].a[stories[31].questions[5].c], "Twenty dollars");
   assert.match(stories[35].text, /twenty dollars per person/);
+  assert.doesNotMatch(stories[35].questions.flatMap(q => q.a).join(" "), /pounds?/i);
   assert.equal(stories[35].questions[2].a[stories[35].questions[2].c], "$20 per person");
   assert.match(stories[37].text, /eight dollars and fifty cents/);
   assert.equal(stories[37].questions[9].a[stories[37].questions[9].c], "Eight dollars and fifty cents");
