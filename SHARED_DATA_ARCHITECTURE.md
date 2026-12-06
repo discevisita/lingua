@@ -1,6 +1,6 @@
 # LINGUA Shared Content Architecture
 
-**Status:** Stage 1 implementation in progress  
+**Status:** Stage 1 architecture and structural validation complete; editorial metadata gaps carried into later stages  
 **Date:** 6 December 2026
 
 ## Goals
@@ -67,3 +67,28 @@ Lexis now obtains its decks through the facade. Context obtains its stories thro
 - Stage 3: audit all 100 Context stories, translations, story vocabulary and the question bank (targeting 1,000 questions), checking answer uniqueness and level alignment.
 
 A shared facade is now implemented, but the content has not yet been fully normalized into one record format. No claim of complete deduplication or full editorial certification is made.
+
+
+## Stage 1 verification — 6 December 2026
+
+### Changes completed
+- Added deterministic runtime IDs in `registerCollection()` for records that do not yet have an explicit ID. IDs are namespaced by collection and derived from normalized record identity (front/title/name, role metadata and level); existing explicit IDs are preserved. Collision handling uses record detail fields and only falls back to a collection position for otherwise identical records.
+- Confirmed that `context/stories.js` registers all Context stories in the shared content API before `context/js/app.js` initializes. The stories remain a separate content collection, while their vocabulary resolves through the shared vocabulary index.
+- Confirmed Lexis, Context and Pathway load the shared content source and the shared learner-progress store.
+- Bumped the shared data script references in all three module entry pages and refreshed the service-worker cache version to avoid retaining the prior shared-data payload.
+
+### Structural verification
+- Parsed the current source payloads as JSON-compatible JavaScript data and checked required structural fields.
+- Primary teaching collections contain 5,228 records: 1,141 words, 570 verbs/patterns, 1,356 sentences, 234 spoken-supplement records, 480 daily patterns, 52 basic structures, 35 pronoun cards, 1,260 Context vocabulary records and 100 Context stories.
+- Deterministic ID generation produces unique IDs within each registered collection in the current dataset. Existing records had no explicit IDs before this change; IDs are added when each collection is registered.
+- Context contains 100 stories with unique titles, non-empty English and Turkish texts, and 1,000 questions. All questions have at least two answer options and a valid correct-answer index.
+- No normalized duplicate fronts were found in the word, verb, sentence, spoken-supplement, daily-pattern or basic-structure collections. Four repeated pronoun fronts represent different grammatical functions; one repeated Context vocabulary front remains for sense-level editorial review and was not automatically merged.
+- The shared learner-progress store remains separate from editorial content and preserves legacy keys during migration. It is browser/device-local storage, not cloud account synchronization.
+
+### Known limitations carried forward
+- Word, verb and sentence source records still lack explicit CEFR tags (1,141, 570 and 1,356 records respectively). Sense-level CEFR assignment belongs to the Lexis/m curriculum audit and must not be guessed from frequency.
+- Context vocabulary still has 485 records without their own example/translation and 1,019 without a level tag. Some may be supported by story context; each needs story-level reconciliation before being classified as incomplete.
+- Structural validation does not prove semantic accuracy or naturalness. Bilingual editorial review remains a later-stage task.
+- IDs are deterministic runtime IDs rather than IDs written into every source object. If a record's identity fields (such as its headword or grammatical role) change, its generated ID can change; explicit IDs should be retained for records whose identity must survive editorial renaming.
+
+**Stage 1 result:** shared collection registration, deterministic record identity, script loading, progress-store separation and structural checks are in place. Editorial completeness and language-quality issues remain explicitly assigned to the relevant later stages.
