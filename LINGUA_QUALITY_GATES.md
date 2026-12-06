@@ -32,6 +32,7 @@ Bu liste ürün kapsamı kararlarını kaydeder; dokuz aşamalı kalite planınd
 ## 2. İÇERİK KALİTESİ VE VERİ İLKELERİ
 
 - Lexis ve Context aynı merkezi kelime/veri kaynağını kullanır.
+- **Zorunlu tüm-modüller Lexis eşleştirmesi:** Pathway, Context ve uygulamanın diğer tüm modüllerinde öğretilen veya öğrenme amacıyla kullanılan her uygun İngilizce kelime, ifade, fiil kalıbı ve collocation Lexis'in merkezi veri tabanında bulunmalıdır. Yeni içerik eklenirken aynı değişiklikte Lexis ile eşleştirilir; mevcut kayıtlar anlam/gramer işlevi/CEFR düzeyine göre yeniden kullanılır, yalnızca gerçekten yeni ve kalite kontrolünden geçmiş kayıtlar eklenir. Yinelenen anlam kayıtları körlemesine birleştirilmez. İlgili kullanım sıklığı sıralaması ve örnek/çeviri desteği güncellenir. Hiçbir modülün kelime havuzu Lexis dışında izole bırakılmaz.
 - Yeni ders veya içerik çalışmasında eklenen uygun kelime ve kalıplar Lexis veri tabanına eklenmeli; kullanım sıklığı sıralaması güncellenmelidir.
 - İngilizce içerik doğal, gerçek günlük Amerikan İngilizcesini yansıtmalı; günlük kullanım sıklığı, film/dizi kullanımı, bağlam ve anlam doğruluğu gözetilmelidir.
 - Örnek cümleler gerçekçi ve ana dili İngilizce olan kişiler için doğal olmalıdır.
@@ -48,6 +49,7 @@ Her aşama için yapılacak işler, bulunan sorunlar, değişiklikler ve doğrul
 - [ ] Kelime, kalıp, çeviri ve örnek cümle kayıtlarında eksik/bozuk veri tarandı.
 - [ ] Yinelenen kayıtlar, hatalı referanslar ve veri eşleşmeleri kontrol edildi.
 - [ ] Yeni eklenen uygun kelime ve kalıplar Lexis'e aktarıldı.
+- [ ] Pathway, Context ve diğer modüllerdeki öğretilebilir tüm kelime/kalıplar Lexis ile karşılaştırıldı; eksikler eklendi, anlam/gramer işlevi farkları korundu ve sıklık sıralaması güncellendi.
 - [ ] Kullanım sıklığı sıralaması yeni içerikle tutarlı biçimde güncellendi.
 - [ ] Modüller arası ilerleme ve kayıt verilerinin bütünlüğü doğrulandı.
 
