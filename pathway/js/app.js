@@ -708,7 +708,7 @@ for(const l of expandedCourse){
  if(!Array.isArray(l.quiz)) l.quiz=[];
 }
 lessons.splice(4,0,...extraA1);
-lessons.splice(19,0,...extraA2);
+lessons.splice(16,0,...extraA2);
 lessons.push(...extraB1,...extraB2);
  // A1 teaching sequence: establish core sentence patterns before tense contrasts; stable IDs preserve learner progress.
  const a1TeachingOrder=["a1-10","a1-06","a1-05","a1-11","a1-07","a1-12","a1-08","a1-01","a1-09","a1-13","a1-14","a1-15","a1-16","a1-02","a1-03","a1-04"];
@@ -874,7 +874,7 @@ let topicFilter="all",activeLesson=null;
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
 function renderBars(){const skills=["grammar","vocabulary","reading","listening","speaking","writing"];const vals=skills.map(s=>{const done=Object.values(progress).filter(p=>p.completed&&p.skills&&p.skills.includes(s)).length;return Math.min(100,done*25)});$("skillBars").innerHTML=skills.map((s,i)=>'<div class="barline"><span>'+labels[s]+'</span><div class="track"><i style="width:'+vals[i]+'%"></i></div><b>'+vals[i]+'%</b></div>').join("");const levels=["A1","A2","B1","B2"];$("levelBars").innerHTML=levels.map(l=>{const total=lessons.filter(x=>x.level===l).length,done=lessons.filter(x=>x.level===l&&progress[x.id]?.completed).length;return '<div class="barline"><span>'+l+'</span><div class="track"><i style="width:'+(total?done/total*100:0)+'%"></i></div><b>'+done+'/'+total+'</b></div>'}).join("");const completed=lessons.filter(x=>progress[x.id]?.completed).length,pct=Math.round(completed/lessons.length*100),scores=Object.values(progress).filter(p=>typeof p.score==="number").map(p=>p.score);$("doneCount").textContent=completed;$("totalCount").textContent=lessons.length;$("overallScore").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—";$("statusText").textContent=completed===0?"Başlangıç":completed===lessons.length?"Tamamlandı":"Devam ediyor";$("progressPct").textContent=pct+"%";$("progressRing").style.background="conic-gradient(var(--green) "+pct*3.6+"deg,#33445d 0deg)";$("progressCaption").textContent=completed+" / "+lessons.length+" ders tamamlandı. Küçük ama düzenli adımlarla ilerle."}
-let selectedLevel=null;
+let selectedLevel="A1";
 function syncGlobalBack(){
  const button=$("globalBackButton"),label=$("globalBackLabel");
  const badge=$("activeLessonBadge");
@@ -891,7 +891,7 @@ function syncGlobalBack(){
  $("courseGrid").classList.toggle("level-view",!!selectedLevel&&!activeLesson);
 }
 $("homeNav").addEventListener("click",()=>{
- selectedLevel=null;
+ selectedLevel="A1";
  activeLesson=null;
  renderPlacementTest();
  const panel=$("lessonDetail");
