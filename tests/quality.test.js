@@ -318,6 +318,18 @@ test("Context batch 5 removes repeated details and tests added dialogue accurate
   assert.match(stories[53].text, /it's free for hotel guests/);
   assert.equal(stories[53].questions[5].a[stories[53].questions[5].c], "No, it's free for hotel guests");
 });
+test("Context stories 46 and 48 use natural American English and consistent details", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.match(stories[45].text, /Does this bus go downtown\\?/);
+  assert.doesNotMatch(stories[45].text, /go to the downtown/);
+  assert.equal(stories[45].questions[6].a[stories[45].questions[6].c], "Two dollars");
+  assert.match(stories[45].questions[6].why, /dolar/);
+  assert.match(stories[47].text, /an ocean view/);
+  assert.match(stories[47].text, /an ocean-view room/);
+  assert.doesNotMatch(stories[47].text, /a ocean/);
+});
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
