@@ -163,8 +163,20 @@
    }
    const migrated=Object.fromEntries(keys.map(k=>[k,[...done[k]]]));save(migrated);return migrated;
   }
-  function save(p){try{if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule('lexis',p);else localStorage.setItem('ik-progress-six-section',JSON.stringify(p))}catch(e){}}
+  function save(p){try{if(window.LEARNING_PLATFORM_DB){const current=window.LEARNING_PLATFORM_DB.getModule('lexis')||{};window.LEARNING_PLATFORM_DB.setModule('lexis',{...current,...p,recall:current.recall||recallState});}else localStorage.setItem('ik-progress-six-section',JSON.stringify(p))}catch(e){}}
   function norm(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  // Aktif hatırlama: Türkçe ipucundan İngilizce karşılığı üret; aralıklı tekrar verisini eski kart ilerlemesinden ayrı sakla.
+  const recallState=(()=>{try{const stored=window.LEARNING_PLATFORM_DB&&window.LEARNING_PLATFORM_DB.getModule('lexis');return stored&&stored.recall&&typeof stored.recall==='object'?stored.recall:{items:{}}}catch(e){return {items:{}}}})();
+  if(!recallState.items||typeof recallState.items!=='object')recallState.items={};
+  let recallCurrent=null;
+  function persistRecall(){try{const current=window.LEARNING_PLATFORM_DB?window.LEARNING_PLATFORM_DB.getModule('lexis')||{}:{};if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule('lexis',{...current,recall:recallState});else localStorage.setItem('lexis-recall-v1',JSON.stringify(recallState));}catch(e){}}
+  function recallCards(){const rows=[];['words','pronouns','structures','tenses','phrases','sentences'].forEach(key=>(decks[key]||[]).forEach((card,index)=>{const prompt=String(card.meaning||card.translation||'').trim();const answer=String(card.front||'').trim();if(prompt&&answer)rows.push({id:key+':'+normalize(answer),deck:key,index,prompt,answer});}));return rows;}
+  function recallDueRows(){const now=Date.now();return recallCards().filter(row=>!recallState.items[row.id]||!Number.isFinite(recallState.items[row.id].due)||recallState.items[row.id].due<=now).sort((a,b)=>(recallState.items[a.id]?.due||0)-(recallState.items[b.id]?.due||0));}
+  function recallMessage(message){const el=$('recallFeedback');if(el)el.textContent=message;}
+  function renderRecallCount(){const el=$('recallCount');if(el)el.textContent=recallDueRows().length.toLocaleString('tr-TR')+' kart tekrar için hazır';}
+  function startRecall(){const rows=recallDueRows();if(!rows.length){recallCurrent=null;$('recallPrompt').textContent='Şu anda tekrar zamanı gelen kart yok. Daha sonra yeniden kontrol et.';$('recallAnswer').disabled=true;$('recallCheck').disabled=true;recallMessage('Planlı tekrarların tamamlandı.');renderRecallCount();return;}recallCurrent=rows[0];$('recallPrompt').textContent=recallCurrent.prompt;$('recallAnswer').value='';$('recallAnswer').disabled=false;$('recallCheck').disabled=false;$('recallAnswer').focus();recallMessage('İngilizce karşılığı kendin yaz. Büyük/küçük harf ve sondaki noktalama işaretleri sonucu etkilemez.');}
+  function checkRecall(){if(!recallCurrent)return;const typed=normalize($('recallAnswer').value),expected=normalize(recallCurrent.answer);if(!typed){recallMessage('Önce cevabını yaz.');return;}const correct=typed===expected;const prior=recallState.items[recallCurrent.id]||{reps:0,lapses:0};const now=Date.now();if(correct){const intervals=[1,3,7,14,30];const reps=Math.min((prior.reps||0)+1,intervals.length);recallState.items[recallCurrent.id]={reps,lapses:prior.lapses||0,last:now,due:now+intervals[reps-1]*86400000};recallMessage('Doğru: '+recallCurrent.answer+'. Sonraki tekrar '+intervals[reps-1]+' gün sonra.');}else{recallState.items[recallCurrent.id]={reps:0,lapses:(prior.lapses||0)+1,last:now,due:now+10*60*1000};recallMessage('Henüz oturmamış. Doğru cevap: '+recallCurrent.answer+'. Bu kart 10 dakika sonra yeniden gelecek.');}persistRecall();$('recallAnswer').disabled=true;$('recallCheck').disabled=true;$('recallNext').disabled=false;renderRecallCount();}
+  function nextRecall(){startRecall();$('recallNext').disabled=true;}
   // Kelime kartları, fiil destesindeki aynı kelime yüzünden gizlenmez. İki deste ayrı çalışma hedefidir.
   function setup(){
    document.body.classList.add('card-style-standard');
@@ -324,6 +336,7 @@
    startX=null;startY=null;
    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){suppressCardClickUntil=Date.now()+500;move(dx<0?1:-1)}
   },{passive:true});
+  renderRecallCount();const recallStart=$('recallStart'),recallCheckButton=$('recallCheck'),recallNextButton=$('recallNext');if(recallStart)recallStart.addEventListener('click',startRecall);if(recallCheckButton)recallCheckButton.addEventListener('click',checkRecall);if(recallNextButton)recallNextButton.addEventListener('click',nextRecall);if($('recallAnswer'))$('recallAnswer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('recallCheck').disabled)checkRecall();});
   try {
    setup();
    render();
