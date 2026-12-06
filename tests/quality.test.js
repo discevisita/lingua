@@ -125,7 +125,7 @@ test("smart coach prioritizes due Lexis reviews and uses shared module records",
   const metrics = root.children.find((node) => node.className === "coach-metrics");
   assert.equal(metrics.children[1].children[1].textContent, "1 tekrar");
   assert.equal(metrics.children[0].children[1].textContent, "2 / 10");
-  assert.equal(metrics.children[3].children[1].textContent, "100%");
+  assert.equal(metrics.children[3].children[1].textContent, "%100");
   const tasks = root.children.find((node) => node.className === "coach-task-list").children;
   assert.match(tasks[0].children[1].children[0].textContent, /Lexis/);
   assert.match(tasks[1].children[1].children[0].textContent, /Pathway/);
