@@ -1004,7 +1004,7 @@ const phraseBankHtml=phraseBank.length
    return split>=0?[item.slice(0,split).trim(),item.slice(split+3).trim()]:[item,"Çeviri kontrol edilmeli"];
   });
   // Genel ders örneklerini yalnızca ilk alt konuda göster; her konuda tekrar etme.
-  const sharedExamples=(Array.isArray(l.examples)?l.examples:[])
+  const sharedExamples=(unit?[]:(Array.isArray(l.examples)?l.examples:[]))
    .filter((_,exampleIndex)=>exampleIndex%Math.max(1,l.topics.length)===index)
    .map(item=>{
     if(Array.isArray(item))return item;
