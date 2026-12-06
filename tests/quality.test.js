@@ -267,6 +267,15 @@ test("Context batch 2 editorial fixes avoid unsupported inference and grammar er
   assert.equal(stories[12].questions[2].a[stories[12].questions[2].c], "He was unsure how to use one.");
   assert.equal(stories[17].questions[7].q, "What did the neighbors bring the following weekend?");
 });
+test("Context travel dialogue uses consistent US place names and avoids invented gender", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.equal(stories[32].questions[9].a[stories[32].questions[9].c], "The host agrees to bring two menus.");
+  assert.match(stories[33].title, /New York/);
+  assert.match(stories[33].text, /Times Square/);
+  assert.doesNotMatch(stories[33].text, /Piccadilly Circus/);
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
