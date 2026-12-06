@@ -6072,12 +6072,12 @@ window.A2_STORIES = [
     "unit": "City tour · Directions",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Tourist: Excuse me. Could you help me find the British Museum?\nLocal: Of course. Are you walking, or are you looking for public transportationation?\nTourist: I'd prefer to walk if it isn't too far.\nLocal: It's about ten minutes on foot. Go straight along this road until you reach the traffic lights.\nTourist: Do I turn left there?\nLocal: Yes. Cross at the lights and turn left. Then walk past the small park.\nTourist: Is the museum easy to recognize?\nLocal: Yes. It's opposite the large library, and there are usually signs near the entrance.\nTourist: Is there anywhere to get a coffee nearby?\nLocal: There's a café beside the main entrance, but it can get busy around lunchtime.\nTourist: Thanks. Would you recommend booking a museum ticket in advance?\nLocal: It's worth checking the museum's official website before you go.\nTourist: That's very helpful. Thank you.\nLocal: You're welcome. Enjoy your visit!",
+    "text": "Tourist: Excuse me. Could you help me find the British Museum?\nLocal: Of course. Are you walking, or are you looking for public transportation?\nTourist: I'd prefer to walk if it isn't too far.\nLocal: It's about ten minutes on foot. Go straight along this road until you reach the traffic lights.\nTourist: Do I turn left there?\nLocal: Yes. Cross at the lights and turn left. Then walk past the small park.\nTourist: Is the museum easy to recognize?\nLocal: Yes. It's opposite the large library, and there are usually signs near the entrance.\nTourist: Is there anywhere to get a coffee nearby?\nLocal: There's a café beside the main entrance, but it can get busy around lunchtime.\nTourist: Thanks. Would you recommend booking a museum ticket in advance?\nLocal: It's worth checking the museum's official website before you go.\nTourist: That's very helpful. Thank you.\nLocal: You're welcome. Enjoy your visit!",
     "tr": "Turist: Affedersiniz. British Museum'u bulmama yardım edebilir misiniz?\nYerel kişi: Elbette. Yürüyerek mi gidiyorsunuz, yoksa toplu taşıma mı arıyorsunuz?\nTurist: Çok uzak değilse yürümeyi tercih ederim.\nYerel kişi: Yürüyerek yaklaşık on dakika. Trafik ışıklarına ulaşana kadar bu yol boyunca dümdüz gidin.\nTurist: Orada sola mı döneyim?\nYerel kişi: Evet. Işıklardan karşıya geçip sola dönün. Sonra küçük parkı geçin.\nTurist: Müzeyi kolayca tanıyabilir miyim?\nYerel kişi: Evet. Büyük kütüphanenin karşısında ve girişin yakınında genellikle tabelalar bulunur.\nTurist: Yakınlarda kahve içebileceğim bir yer var mı?\nYerel kişi: Ana girişin yanında bir kafe var ama öğle saatlerinde kalabalık olabilir.\nTurist: Teşekkürler. Müze biletini önceden ayırtmamı önerir misiniz?\nYerel kişi: Gitmeden önce müzenin resmî internet sitesini kontrol etmekte fayda var.\nTurist: Çok yardımcı oldunuz. Teşekkür ederim.\nYerel kişi: Rica ederim. İyi gezmeler!",
     "focus": "Polite questions · Directions · Prepositions of place",
     "words": [
       [
-        "public transportationation",
+        "public transportation",
         "toplu taşıma"
       ],
       [
@@ -6303,7 +6303,7 @@ window.A2_STORIES = [
   },
   {
     "title": "Buying a City Transport Ticket",
-    "unit": "City tour · public transportationation",
+    "unit": "City tour · public transportation",
     "level": "A2",
     "type": "Seyahat diyaloğu",
     "text": "Passenger: Hello. I'd like a day travel pass, please.\nTicket Clerk: Certainly. Will you be traveling only in the city center, or further out as well?\nPassenger: Mostly in the center. I want to visit the main sights and perhaps go to the market.\nTicket Clerk: Then this pass covers the central travel zones. You can use it on the buses and the subway.\nPassenger: Is there a limit to how many journeys I can make?\nTicket Clerk: No. You can make as many journeys as you need during the day shown on the pass.\nPassenger: Does it start working as soon as I buy it?\nTicket Clerk: It becomes valid on the date you select. Please check that date before you pay.\nPassenger: Thanks. How do I use it at the station?\nTicket Clerk: Touch the card on the yellow reader when you enter and again when you leave. Follow the signs to the subway platforms.\nPassenger: And if the gate doesn't open?\nTicket Clerk: Try once more, and if it still doesn't work, speak to a member of staff.\nPassenger: That's clear. I'll take one, please.\nTicket Clerk: Certainly. Have a good journey.",
