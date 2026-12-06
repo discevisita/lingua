@@ -58,20 +58,51 @@ function evaluatePlacementTest(){
  const selected=placementItems.map((q,i)=>document.querySelector('[data-placement-question="'+i+'"] .placement-option.selected'));
  const answered=selected.filter(Boolean).length;
  const skipped=placementItems.length-answered;
- const scores={A1:{correct:0,total:0,answered:0},A2:{correct:0,total:0,answered:0},B1:{correct:0,total:0,answered:0},B2:{correct:0,total:0,answered:0}};
+ const levels=["A1","A2","B1","B2"];
+ const scores=Object.fromEntries(levels.map(level=>[level,{correct:0,total:0,answered:0}]));
+ const areas={};
  placementItems.forEach((q,i)=>{
-  const score=scores[q.level];score.total++;
-  if(selected[i]){score.answered++;if(Number(selected[i].dataset.placementA)===q.a)score.correct++;}
+  const levelScore=scores[q.level];levelScore.total++;
+  const area=q.area||"Diğer";
+  if(!areas[area])areas[area]={correct:0,total:0,answered:0};
+  areas[area].total++;
+  if(selected[i]){
+   const isCorrect=Number(selected[i].dataset.placementA)===q.a;
+   levelScore.answered++;areas[area].answered++;
+   if(isCorrect){levelScore.correct++;areas[area].correct++;}
+  }
  });
+ // Atlanan sorular yanlış sayılmaz; ancak ilgili seviyede tüm sorular yanıtlanmadan
+ // o seviyeyi geçme önerisi verilmez. Böylece eksik veriyle seviye atlatılmaz.
  let recommendation="A1";
- if(scores.A1.total&&scores.A1.correct/scores.A1.total>=0.7)recommendation="A2";
- if(scores.A2.total&&scores.A2.correct/scores.A2.total>=0.7)recommendation="B1";
- if(scores.B1.total&&scores.B1.correct/scores.B1.total>=0.7)recommendation="B2";
- const detail=Object.entries(scores).map(([level,x])=>level+": "+x.correct+"/"+x.total+" doğru ("+x.answered+" yanıtlandı)").join(" · ");
+ let blockedAt=null;
+ for(let i=0;i<levels.length;i++){
+  const level=levels[i],score=scores[level];
+  if(!score.total)continue;
+  if(score.answered<score.total){blockedAt=level;break;}
+  if(score.correct/score.total>=0.7){
+   recommendation=level==="A1"?"A2":level==="A2"?"B1":level==="B1"?"B2":"B2";
+  }else{blockedAt=level;break;}
+ }
+ const levelDetails=levels.map(level=>{
+  const x=scores[level],pct=x.answered?Math.round(x.correct/x.answered*100):0;
+  const status=x.answered<x.total?"eksik yanıt":pct>=70?"hedef karşılandı":"tekrar gerekli";
+  return '<li><strong>'+level+'</strong>: '+x.correct+'/'+x.total+' doğru · '+x.answered+'/'+x.total+' yanıt · '+status+'</li>';
+ }).join("");
+ const areaDetails=Object.entries(areas).map(([area,x])=>{
+  const pct=x.answered?Math.round(x.correct/x.answered*100):0;
+  const status=x.answered<x.total?"Veri eksik":pct>=70?"İyi":"Tekrar önerilir";
+  return '<li><strong>'+area+'</strong>: '+x.correct+'/'+x.answered+' doğru ('+pct+'%) · '+status+'</li>';
+ }).join("");
  const coverage=Math.round(answered/placementItems.length*100);
- result.innerHTML='<h3>Önerilen başlangıç: '+recommendation+'</h3><p>'+detail+'</p><p>Yanıtlanan: '+answered+'/'+placementItems.length+' · Boş bırakılan: '+skipped+' · Yanıt kapsamı: %'+coverage+'</p><p>Boş bırakılan sorular değerlendirmeyi engellemez; ancak doğru sayısına eklenmez ve toplam soru sayısı üzerinden puanlanır.</p><p>Bu sonuç mevcut soru havuzuna dayalı yazılı bir ön değerlendirmedir; resmî CEFR seviye tespiti değildir. Özellikle üst seviyelerde güvenilir karar için her beceride daha fazla ve dengeli görev gerekir.</p>';
+ const accuracy=answered?Math.round(placementItems.reduce((n,q,i)=>n+(selected[i]&&Number(selected[i].dataset.placementA)===q.a?1:0),0)/answered*100):0;
+ result.innerHTML='<h3>Önerilen başlangıç: '+recommendation+'</h3>'+
+  '<p>Yanıtlanan: '+answered+'/'+placementItems.length+' · Boş: '+skipped+' · Yanıt kapsamı: %'+coverage+' · Yanıtlanan sorularda doğruluk: %'+accuracy+'</p>'+
+  '<h4>Seviyelere göre sonuç</h4><ul>'+levelDetails+'</ul>'+
+  '<h4>Güçlü ve geliştirilmesi gereken alanlar</h4><ul>'+areaDetails+'</ul>'+
+  (blockedAt?'<p><strong>'+blockedAt+' düzeyinde</strong> tüm sorular yanıtlanmadığı veya başarı hedefi karşılanmadığı için daha üst düzey önerilmedi.</p>':'')+
+  '<p>Bu sınav şu anda dilbilgisi, kelime ve okuma becerilerini örnekler. Dinleme, konuşma ve yazma performansını ölçmez. Sonuç yalnızca yazılı ön değerlendirme niteliğindedir; resmî CEFR seviye tespiti değildir.</p>';
 }
-
 const key="pathway_progress_v1";let progress={};try{progress=(window.LEARNING_PLATFORM_DB&&window.LEARNING_PLATFORM_DB.getModule("pathway"))||JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
  // Önceki test sürümlerinden kalan hatalı tamamlandı işaretini bir kez temizle.
  const progressFixKey="pathway_progress_fix_a1_01_v1";
