@@ -18524,3 +18524,9 @@ window.A2_STORIES = [
     "prompt": "Gelecek yıl yapmak istediğin üç şeyi İngilizce anlat."
   }
 ];
+
+
+// Register Context story records in the canonical LINGUA content store.
+if (window.LINGUA_DATA && typeof window.LINGUA_DATA.registerCollection === "function") {
+  window.LINGUA_DATA.registerCollection("stories", window.A2_STORIES);
+}
