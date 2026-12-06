@@ -342,6 +342,17 @@ test("Context stories 47 and 49 retain corrected unique questions", () => {
   assert.equal(stories[48].questions[5].a[stories[48].questions[5].c], "As many times as they like");
   assert.equal(stories[48].questions[9].a[stories[48].questions[9].c], "Two");
 });
+test("Context stories 51-60 use American English and clearer question targets", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.equal(stories[54].questions[4].a[stories[54].questions[4].c], "On the first floor");
+  assert.match(stories[54].questions[9].q, /nearby/);
+  assert.match(stories[57].text, /Eight dollars/);
+  assert.doesNotMatch(stories[57].text, /pounds/);
+  assert.match(stories[58].questions[2].a[1], /\$10/);
+  assert.match(stories[59].text, /full-size bottle of water/);
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
