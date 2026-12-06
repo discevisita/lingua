@@ -198,7 +198,7 @@ window.A2_STORIES = [
     "unit": "Friendship",
     "type": "Hikâye",
     "title": "The Sunday Promise",
-    "text": "When Sam invited Alex to lunch, he did not realize how much the invitation would mean to him. Alex was new to the city and still did not know many people. On Sunday, he arrived at Sam’s house with a small box of cakes from a bakery near his apartment. Sam’s parents welcomed him warmly, although Alex was quiet at first. After lunch, Sam found an old board game in a cupboard, and the two friends began to play. They laughed and disagreed about the rules until the rain stopped. By then, Alex seemed much more relaxed. Before leaving, he promised to visit again. Sam was glad they were friends now.",
+    "text": "When Sam invited Alex to lunch, he did not realize how much the invitation would mean to him. Alex was new to the city and still did not know many people. On Sunday, he arrived at Sam’s house with a small box of cakes from a bakery near his apartment. Sam’s parents welcomed him warmly, although Alex was quiet at first. After lunch, Sam found an old board game in a cabinet, and the two friends began to play. They laughed and disagreed about the rules until the rain stopped. By then, Alex seemed much more relaxed. Before leaving, he promised to visit again. Sam was glad they were friends now.",
     "tr": "Sam, Alex'i öğle yemeğine davet ettiğinde bu davetin onun için ne kadar önemli olacağını fark etmemişti. Alex şehre yeni taşınmıştı ve henüz çok fazla insan tanımıyordu. Pazar günü dairesinin yakınındaki bir fırından aldığı küçük bir kutu kekle Sam'in evine geldi. Alex başlangıçta sessiz olsa da Sam'in ailesi onu sıcak karşıladı. Öğle yemeğinden sonra Sam dolapta eski bir kutu oyunu buldu ve iki arkadaş oynamaya başladı. Yağmur durana kadar gülüp kurallar konusunda tartıştılar. O zamana gelindiğinde Alex çok daha rahat görünüyordu. Ayrılmadan önce yeniden geleceğine söz verdi. Sam artık arkadaş oldukları için sevindi.",
     "words": [
       [
@@ -1928,7 +1928,7 @@ window.A2_STORIES = [
     "unit": "Community",
     "type": "Hikâye",
     "title": "The Light in Apartment Seven",
-    "text": "For several nights, Daniel had noticed a light in the apartment across the courtyard. The building manager had always insisted that it was empty, so Daniel found it strange. One evening, he saw a shadow move behind the curtain and decided to tell the manager. They knocked, and an elderly woman opened the door. She explained that she had returned to collect a bundle of letters from a cupboard. She had been away for months and was too tired to manage the stairs without help. The manager called her daughter while Daniel made her a cup of tea. As they waited, the woman showed them the letters: they were the last messages her late husband had sent. She smiled sadly. Daniel understood why she had risked the journey back.",
+    "text": "For several nights, Daniel had noticed a light in the apartment across the courtyard. The building manager had always insisted that it was empty, so Daniel found it strange. One evening, he saw a shadow move behind the curtain and decided to tell the manager. They knocked, and an elderly woman opened the door. She explained that she had returned to collect a bundle of letters from a cabinet. She had been away for months and was too tired to manage the stairs without help. The manager called her daughter while Daniel made her a cup of tea. As they waited, the woman showed them the letters: they were the last messages her late husband had sent. She smiled sadly. Daniel understood why she had risked the journey back.",
     "tr": "Daniel birkaç gecedir avlunun karşısındaki dairede bir ışık fark ediyordu. Bina yöneticisi dairenin boş olduğunda hep ısrar etmişti; bu yüzden Daniel durumu tuhaf buluyordu. Bir akşam perdenin arkasında hareket eden bir gölge gördü ve yöneticiye haber vermeye karar verdi. Kapıyı çaldılar; kapıyı yaşlı bir kadın açtı. Bir dolaptan bir tomar mektup almak için geri döndüğünü açıkladı. Aylardır uzaktaydı ve yardım almadan merdivenleri çıkamayacak kadar yorgundu. Daniel ona bir fincan çay hazırlarken yönetici kızını aradı. Beklerken kadın mektupları gösterdi: Bunlar vefat eden eşinin gönderdiği son mesajlardı. Kadın hüzünle gülümsedi. Daniel, neden geri dönme zahmetine katlandığını anladı.",
     "words": [
       [
@@ -4179,8 +4179,8 @@ window.A2_STORIES = [
         "yaklaşık kırk yıldır"
       ],
       [
-        "raised a hand",
-        "elini kaldırdı"
+        "waved",
+        "el salladı"
       ],
       [
         "power cut",
@@ -4203,8 +4203,8 @@ window.A2_STORIES = [
         "gayet iyi idare etmek"
       ],
       [
-        "run out of battery",
-        "şarjı bitmek"
+        "be almost out of battery",
+        "şarjı bitmek üzere olmak"
       ],
       [
         "hesitated",
@@ -4731,8 +4731,8 @@ window.A2_STORIES = [
         "gençlik yılları"
       ],
       [
-        "Cupboard",
-        "dolap"
+        "dresser",
+        "şifonyer"
       ],
       [
         "At the back",
@@ -4769,10 +4769,6 @@ window.A2_STORIES = [
       [
         "Saved",
         "biriktirdi"
-      ],
-      [
-        "Pocket",
-        "cep"
       ],
       [
         "Several",
@@ -4917,7 +4913,7 @@ window.A2_STORIES = [
     "unit": "Honesty",
     "type": "Hikâye",
     "title": "The Extra Change",
-    "text": "Sam bought a newspaper from the corner store and hurried toward the bus stop. When he reached the sidewalk, he counted his change and saw that he had two extra coins. The amount was small, and the bus was already turning into the street. For a moment, he thought about keeping the money. Then he remembered the store clerk patiently helping an older customer count her coins. Sam looked at the bus, then back at the store. He decided to return the money, even if it meant waiting for the next bus. When he went inside, the store clerk checked the cash register and let out a quiet breath. She was worried that the day's sales would not add up. She thanked him and offered him a fresh newspaper for the ride. Sam declined the offer but left feeling better than he expected. The delay cost him ten minutes, but returning the money made him feel good about himself.",
+    "text": "Sam bought a newspaper from the corner store and hurried toward the bus stop. When he reached the sidewalk, he counted his change and realized he had two extra coins. The amount was small, and the bus was already turning into the street. For a moment, he thought about keeping the money. Then he remembered the store clerk patiently helping an older customer count her coins. Sam looked at the bus, then back at the store. He decided to return the money, even if it meant waiting for the next bus. When he went inside, the store clerk checked the cash register and let out a quiet breath. She was worried that the day's sales wouldn't add up. She thanked him and offered him a fresh newspaper for the ride. Sam declined the offer but left feeling better than he expected. The delay cost him ten minutes, but returning the money made him feel good about himself.",
     "tr": "Sam mahalle bakkalından bir gazete alıp otobüs durağına doğru aceleyle yürüdü. Kaldırıma vardığında para üstünü saydı ve iki bozuk paranın fazla verildiğini gördü. Miktar küçüktü ve otobüs çoktan sokağa dönüyordu. Bir an parayı alıkoymayı düşündü. Sonra mağaza görevlisinin bozuk paralarını saymakta zorlanan yaşlı bir müşteriye sabırla yardım ettiğini hatırladı. Sam önce otobüse, sonra dükkâna baktı. Bir sonraki otobüsü beklemesi gerekse bile parayı geri vermeye karar verdi. İçeri girdiğinde görevli kasayı kontrol edip sessizce rahat bir nefes aldı. Günlük satışların tutmamasından endişeleniyordu. Sam'e teşekkür etti ve yolculuk için yeni bir gazete teklif etti. Sam teklifi reddetti ama beklediğinden daha iyi hissederek dükkândan ayrıldı. Gecikme ona on dakikaya mal oldu ama parayı geri vermek kendini iyi hissetmesini sağladı.",
     "words": [
       [
@@ -4925,7 +4921,7 @@ window.A2_STORIES = [
         "...e doğru aceleyle ilerledi"
       ],
       [
-        "pavement",
+        "sidewalk",
         "kaldırım"
       ],
       [
@@ -4941,23 +4937,23 @@ window.A2_STORIES = [
         "sokağa dönüyordu"
       ],
       [
-        "considered keeping",
-        "alıkoymayı düşündü"
+        "thought about keeping",
+        "parayı alıkoymayı düşündü"
       ],
       [
         "patiently",
         "sabırla"
       ],
       [
-        "struggled to count",
-        "saymakta zorlandı"
+        "had trouble counting",
+        "saymakta zorlanıyordu"
       ],
       [
         "return the money",
         "parayı geri vermek"
       ],
       [
-        "checked the till",
+        "checked the cash register",
         "kasayı kontrol etti"
       ],
       [
@@ -4965,12 +4961,12 @@ window.A2_STORIES = [
         "sessizce rahat bir nefes aldı"
       ],
       [
-        "takings",
-        "günlük hasılat"
+        "daily sales",
+        "günlük satışlar"
       ],
       [
-        "balance",
-        "denk gelmek; tutmak"
+        "add up",
+        "tutmak; denk gelmek"
       ],
       [
         "declined the offer",
@@ -5001,16 +4997,12 @@ window.A2_STORIES = [
         "sapak"
       ],
       [
-        "Considered",
-        "değerlendirdi; düşündü"
+        "thought about",
+        "düşündü"
       ],
       [
-        "Elderly customer",
+        "older customer",
         "yaşlı müşteri"
-      ],
-      [
-        "Elderly",
-        "yaşlı"
       ],
       [
         "Customer",
@@ -5033,7 +5025,7 @@ window.A2_STORIES = [
         "Taze"
       ],
       [
-        "Journey",
+        "ride",
         "yolculuk"
       ],
       [
@@ -5199,8 +5191,8 @@ window.A2_STORIES = [
         "neredeyse döküyordu"
       ],
       [
-        "experienced waiter",
-        "deneyimli garson"
+        "experienced server",
+        "deneyimli servis görevlisi"
       ],
       [
         "hands trembling",
@@ -5223,8 +5215,8 @@ window.A2_STORIES = [
         "takip etmek"
       ],
       [
-        "checked it back",
-        "tekrar ederek doğruladı"
+        "repeated the order",
+        "siparişi tekrar etti"
       ],
       [
         "fewer pauses",
@@ -5267,8 +5259,8 @@ window.A2_STORIES = [
         "Müşteri"
       ],
       [
-        "Waiter",
-        "garson"
+        "Server",
+        "servis görevlisi"
       ],
       [
         "Noticed",
@@ -5617,8 +5609,8 @@ window.A2_STORIES = [
         "pencere kenarında"
       ],
       [
-        "still water",
-        "gazsız su"
+        "water",
+        "su"
       ],
       [
         "suitable for",
@@ -5645,8 +5637,8 @@ window.A2_STORIES = [
         "not almak"
       ],
       [
-        "starter",
-        "başlangıç yemeği"
+        "appetizer",
+        "aperatif"
       ],
       [
         "to share",
@@ -5859,8 +5851,8 @@ window.A2_STORIES = [
         "otele giriş işlemi"
       ],
       [
-        "store your luggage",
-        "valizlerinizi muhafaza etmek"
+        "store your bags",
+        "çantalarınızı muhafaza etmek"
       ],
       [
         "departure",
@@ -5875,7 +5867,7 @@ window.A2_STORIES = [
         "üzerine basılmış"
       ],
       [
-        "key card holder",
+        "key card sleeve",
         "oda kartı kılıfı"
       ],
       [
@@ -5911,8 +5903,8 @@ window.A2_STORIES = [
         "saklamak"
       ],
       [
-        "Luggage",
-        "bagaj"
+        "bags",
+        "çantalar"
       ],
       [
         "Helpful",
@@ -6065,7 +6057,7 @@ window.A2_STORIES = [
         "boyunca dümdüz gitmek"
       ],
       [
-        "traffic lights",
+        "traffic signals",
         "trafik ışıkları"
       ],
       [
@@ -6283,7 +6275,7 @@ window.A2_STORIES = [
     "focus": "Would like · can/can't · travel vocabulary · instructions",
     "words": [
       [
-        "day travel pass",
+        "day pass",
         "günlük ulaşım kartı"
       ],
       [
@@ -6367,8 +6359,8 @@ window.A2_STORIES = [
         "istasyon"
       ],
       [
-        "Touch",
-        "Tür: Temel fiil. Dokunmak"
+        "tap",
+        "dokundurmak"
       ],
       [
         "Reader",
@@ -6545,8 +6537,8 @@ window.A2_STORIES = [
         "Değiştirmek; değişim"
       ],
       [
-        "Desk",
-        "danışma masası"
+        "counter",
+        "banko; gişe"
       ],
       [
         "Gate",
@@ -6731,8 +6723,8 @@ window.A2_STORIES = [
         "onu muhafaza etmek"
       ],
       [
-        "Luggage room",
-        "bagaj odası"
+        "luggage storage area",
+        "bagaj depolama alanı"
       ],
       [
         "Return",
@@ -7557,8 +7549,8 @@ window.A2_STORIES = [
         "denemek"
       ],
       [
-        "Changing rooms",
-        "deneme kabinleri"
+        "fitting rooms",
+        "soyunma kabinleri"
       ],
       [
         "At the back",
@@ -7695,8 +7687,8 @@ window.A2_STORIES = [
         "kızartılmış"
       ],
       [
-        "terrace",
-        "teras"
+        "patio",
+        "veranda; açık oturma alanı"
       ],
       [
         "order",
@@ -8893,12 +8885,12 @@ window.A2_STORIES = [
         "Sigorta"
       ],
       [
-        "Extra cover",
-        "ek güvence"
+        "additional coverage",
+        "ek sigorta kapsamı"
       ],
       [
-        "Extra",
-        "ekstra"
+        "additional",
+        "ek; ilave"
       ],
       [
         "Collect",
@@ -9039,12 +9031,12 @@ window.A2_STORIES = [
         "tek yön bilet"
       ],
       [
-        "contactless card",
-        "temassız kart"
+        "tap-to-pay card",
+        "temassız ödeme özelliği olan kart"
       ],
       [
-        "contactless",
-        "temassız"
+        "tap-to-pay",
+        "temassız ödeme"
       ],
       [
         "press the button",
@@ -9711,12 +9703,12 @@ window.A2_STORIES = [
         "tam kapsamlı sigorta"
       ],
       [
-        "Extra",
-        "ekstra"
+        "additional",
+        "ek; ilave"
       ],
       [
-        "Extra cover",
-        "ek güvence"
+        "additional coverage",
+        "ek sigorta kapsamı"
       ],
       [
         "Built-in",
@@ -9877,12 +9869,8 @@ window.A2_STORIES = [
         "orta boy"
       ],
       [
-        "Baggage receipt",
-        "bagaj fişi"
-      ],
-      [
-        "Receipt",
-        "fiş"
+        "baggage claim tag",
+        "bagaj teslim etiketi"
       ],
       [
         "Make a report",
@@ -10787,16 +10775,8 @@ window.A2_STORIES = [
         "peynir"
       ],
       [
-        "Cooked vegetables",
-        "pişmiş sebzeler"
-      ],
-      [
-        "Cooked",
-        "pişmiş"
-      ],
-      [
-        "Vegetables",
-        "sebzeler"
+        "Oatmeal",
+        "yulaf ezmesi"
       ]
     ],
     "questions": [
@@ -11095,8 +11075,8 @@ window.A2_STORIES = [
         "ütülemek"
       ],
       [
-        "Normal service",
-        "normal hizmet"
+        "regular service",
+        "standart hizmet"
       ],
       [
         "Express service",
@@ -11107,8 +11087,8 @@ window.A2_STORIES = [
         "üç saat"
       ],
       [
-        "Collect",
-        "Tür: Temel fiil. Toplamak; biriktirmek"
+        "pick up",
+        "alıp götürmek; teslim almak"
       ],
       [
         "Laundry bag",
@@ -11285,8 +11265,8 @@ window.A2_STORIES = [
         "ekstra"
       ],
       [
-        "Porter",
-        "bellboy / bagaj görevlisi"
+        "bellhop",
+        "otel bagaj görevlisi"
       ]
     ],
     "questions": [
