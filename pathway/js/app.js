@@ -708,7 +708,7 @@ for(const l of expandedCourse){
  if(!Array.isArray(l.quiz)) l.quiz=[];
 }
 lessons.splice(4,0,...extraA1);
-lessons.splice(12,0,...extraA2);
+lessons.splice(19,0,...extraA2);
 lessons.push(...extraB1,...extraB2);
  // A1 teaching sequence: establish core sentence patterns before tense contrasts; stable IDs preserve learner progress.
  const a1TeachingOrder=["a1-10","a1-06","a1-05","a1-11","a1-07","a1-12","a1-08","a1-01","a1-09","a1-13","a1-14","a1-15","a1-16","a1-02","a1-03","a1-04"];
