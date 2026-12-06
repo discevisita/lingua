@@ -793,6 +793,30 @@ window.LEXIS_SHARED_DB = {
   },
   registerCollection(name, items) {
     if (typeof name !== "string" || !name.trim() || !Array.isArray(items)) return false;
+    const seenIds = new Set();
+    const hash = value => {
+      let h = 2166136261;
+      for (let i = 0; i < value.length; i++) {
+        h ^= value.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    };
+    items.forEach((item, index) => {
+      if (!item || typeof item !== "object" || item.id) return;
+      const label = item.front || item.title || item.name || ("record-" + (index + 1));
+      const role = [item.category, item.pronounType, item.source, item.type]
+        .filter(Boolean).join("|");
+      const identity = name + "|" + this.normalizeTerm(label) + "|" + role + "|" + (item.level || "");
+      const base = "lingua-" + name + "-" + hash(identity);
+      let id = base;
+      if (seenIds.has(id)) {
+        id = base + "-" + hash([item.meaning, item.example, item.translation].join("|"));
+        if (seenIds.has(id)) id += "-" + (index + 1);
+      }
+      seenIds.add(id);
+      item.id = id;
+    });
     this.collections[name] = items;
     return true;
   },
