@@ -1544,7 +1544,7 @@ window.A2_STORIES = [
     "unit": "Travel",
     "type": "Hikâye",
     "title": "The Street Musician's Map",
-    "text": "On her first morning in Edinburgh, Clara took a wrong turning and found herself in a quiet street behind the castle. A violinist was playing beside an old stone wall. When he finished, Clara asked him for directions to the museum. Instead of simply pointing the way, he unfolded a small hand-drawn map. It showed three narrow streets, a bookstore and a garden that did not appear in her guidebook. He suggested that she take the longer route. Clara followed the map and discovered a second-hand bookstore filled with old travel diaries. She spent an hour reading about journeys made by strangers many years earlier. When she returned to thank the violinist, the street was empty.",
+    "text": "On her first morning in Edinburgh, Clara took a wrong turn and found herself in a quiet street behind the castle. A violinist was playing beside an old stone wall. When he finished, Clara asked him for directions to the museum. Instead of simply pointing the way, he unfolded a small hand-drawn map. It showed three narrow streets, a bookstore and a garden that did not appear in her guidebook. He suggested that she take the longer route. Clara followed the map and discovered a second-hand bookstore filled with old travel diaries. She spent an hour reading about journeys made by strangers many years earlier. When she returned to thank the violinist, the street was empty.",
     "tr": "Edinburgh'daki ilk sabahında Clara yanlış bir sokağa saptı ve kendini kalenin arkasındaki sessiz bir sokakta buldu. Eski taş duvarın yanında bir kemancı çalıyordu. Adam bitirince Clara ona müzeye nasıl gideceğini sordu. Kemancı yalnızca yönü göstermek yerine el çizimi küçük bir harita açtı. Haritada üç dar sokak, bir kitapçı ve gezi rehberinde bulunmayan bir bahçe vardı. Daha uzun olan yolu seçmesini önerdi. Clara haritayı takip etti ve eski seyahat günlükleriyle dolu ikinci el bir kitapçı keşfetti. Yıllar önce yabancıların yaptığı yolculukları okuyarak bir saat geçirdi. Kemancıya teşekkür etmek için döndüğünde sokak boştu.",
     "words": [
       [
@@ -1600,7 +1600,7 @@ window.A2_STORIES = [
         "ikinci el"
       ],
       [
-        "Wrong turning",
+        "wrong turn",
         "yanlış dönüş"
       ],
       [
@@ -1705,7 +1705,7 @@ window.A2_STORIES = [
       {
         "q": "Why did Clara find herself behind the castle?",
         "a": [
-          "She took the wrong turning",
+          "She took the wrong turn",
           "She followed a tour group",
           "She got off the wrong bus"
         ],
@@ -2609,7 +2609,7 @@ window.A2_STORIES = [
     "unit": "Family",
     "type": "Hikâye",
     "title": "A Recipe from Grandmother",
-    "text": "Ella had recently moved into her first apartment and wanted to cook something that reminded her of home. She chose her grandmother’s vegetable soup, carefully following the recipe. But when she tasted it, the flavor was strangely weak. She called her grandmother and described each step, from chopping the vegetables to adding the water. Her grandmother listened without interrupting. Then she asked one question: “Did you put in the garlic?” Ella checked the counter and realized she had left it beside the chopping board. She had also added far too much water. The next evening, she tried again, this time measuring the ingredients more carefully. The soup tasted just as she remembered, and she finally understood why her grandmother never rushed the preparation.",
+    "text": "Ella had recently moved into her first apartment and wanted to cook something that reminded her of home. She chose her grandmother’s vegetable soup, carefully following the recipe. But when she tasted it, the flavor was strangely weak. She called her grandmother and described each step, from chopping the vegetables to adding the water. Her grandmother listened without interrupting. Then she asked one question: “Did you put in the garlic?” Ella checked the counter and realized she had left it beside the cutting board. She had also added far too much water. The next evening, she tried again, this time measuring the ingredients more carefully. The soup tasted just as she remembered, and she finally understood why her grandmother never rushed the preparation.",
     "tr": "Ella kısa süre önce ilk dairesine taşınmıştı ve ona evini hatırlatacak bir yemek yapmak istiyordu. Büyükannesinin sebze çorbasını seçti ve tarifi dikkatle takip etti. Ancak tadına baktığında lezzetinin tuhaf biçimde zayıf olduğunu fark etti. Sebzeleri doğramaktan suyu eklemeye kadar her aşamayı büyükannesine anlattı. Büyükannesi sözünü kesmeden dinledi. Sonra tek bir soru sordu: “Sarımsağı koydun mu?” Ella tezgâhı kontrol etti ve sarımsağı kesme tahtasının yanında bıraktığını fark etti. Ayrıca gereğinden çok fazla su eklemişti. Ertesi akşam yeniden denedi; bu kez malzemeleri daha dikkatli ölçtü. Çorbanın tadı hatırladığı gibiydi. Sonunda büyükannesinin hazırlık aşamasında neden hiç acele etmediğini anladı.",
     "words": [
       [
@@ -2653,7 +2653,7 @@ window.A2_STORIES = [
         "fark etti"
       ],
       [
-        "chopping board",
+        "cutting board",
         "kesme tahtası"
       ],
       [
@@ -2750,7 +2750,7 @@ window.A2_STORIES = [
         "why": "Hatanın hangi aşamada yapıldığını anlamak istiyordu."
       },
       {
-        "q": "Which ingredient had Ella left beside the chopping board?",
+        "q": "Which ingredient had Ella left beside the cutting board?",
         "a": [
           "Garlic.",
           "Carrots.",
@@ -3279,7 +3279,7 @@ window.A2_STORIES = [
     "unit": "Courage",
     "type": "Hikâye",
     "title": "The First Question",
-    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in London, he found a second-hand bookstore and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the store clerk was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the assistant turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The assistant checked the label on the back and gave him the price. Leo understood the answer first time. The exchange lasted less than a minute, yet he walked out feeling as if he had crossed a bridge. He had not spoken perfectly; he had simply made himself understood.",
+    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in London, he found a second-hand bookstore and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the store clerk was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the clerk turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The clerk checked the label on the back and gave him the price. Leo understood the answer the first time. The exchange lasted less than a minute, yet he walked out feeling as if he had crossed a bridge. He had not spoken perfectly; he had simply made himself understood.",
     "tr": "Leo iki yıldır İngilizce öğreniyordu ama fırsat buldukça konuşmaktan kaçınıyordu. Londra'da geçirdiği bir hafta sonunda ikinci el bir kitapçı buldu ve aylardır okumak istediği bir romanı fark etti. Kapağında fiyat yoktu; bu yüzden birine sorması gerekiyordu. Kasada mağaza görevlisi başka bir müşteriye yardım ediyordu. Leo soruyu sessizce prova etti, sonra telaffuzunun kulağa tuhaf geleceğinden endişelendi. Görevli ona dönünce neredeyse vazgeçiyordu. Bunun yerine derin bir nefes alıp, “Bu kitabın fiyatını söyleyebilir misiniz?” diye sordu. Görevli arka kapaktaki etiketi kontrol edip fiyatı söyledi. Leo cevabı ilk seferde anladı. Konuşma bir dakikadan kısa sürdü ama Leo oradan sanki bir eşiği aşmış gibi çıktı. Kusursuz konuşmamıştı; yalnızca kendini anlatmayı başarmıştı.",
     "words": [
       [
@@ -3440,7 +3440,7 @@ window.A2_STORIES = [
         "why": "Kibarca fiyat sormak için bu kalıbı kullandı."
       },
       {
-        "q": "Where did the assistant check the price?",
+        "q": "Where did the clerk check the price?",
         "a": [
           "On the label at the back",
           "In a computer elsewhere",
@@ -3497,8 +3497,8 @@ window.A2_STORIES = [
     "unit": "Community",
     "type": "Hikâye",
     "title": "The Garden Behind the Wall",
-    "text": "For years, the narrow strip of land behind the wall on Green Street had been used as an unofficial dumping place. Broken chairs, cardboard boxes and plastic bags collected there, while neighbors hurried past without looking. One spring, Mrs Green, a retired teacher who had lived on the street for thirty years, decided to ask the council what could be done. She learned that the land belonged to the local community but had simply been neglected. Rather than wait for a formal clean-up, she put a notice in the convenience store and invited residents to meet on Saturday. Only three people came at first. They cleared the trash and uncovered a patch of good soil. The following weekend, more neighbors joined them, bringing seeds, tools and two wooden benches. By early summer, the neglected strip had become a small shared garden. People who had barely exchanged greetings began watering the plants together and stopping for a chat.",
-    "tr": "Green Street'teki duvarın arkasında kalan dar arazi şeridi yıllardır izinsiz çöp bırakılan bir yer olarak kullanılıyordu. Kırık sandalyeler, karton kutular ve plastik poşetler orada birikiyor, komşular ise bakmadan yanından geçip gidiyordu. Bir ilkbahar günü, otuz yıldır bu sokakta yaşayan emekli öğretmen Mrs Green, belediyeye ne yapılabileceğini sormaya karar verdi. Arazinin mahalleye ait olduğunu ama ihmal edildiğini öğrendi. Resmî bir temizlik çalışmasını beklemek yerine köşe dükkânına bir duyuru astı ve sakinleri cumartesi günü buluşmaya çağırdı. İlk başta yalnızca üç kişi geldi. Çöpleri temizleyip verimli bir toprak parçasını ortaya çıkardılar. Ertesi hafta sonu daha fazla komşu onlara katıldı; tohumlar, aletler ve iki ahşap bank getirdiler. Yaz başında bakımsız arazi küçük bir ortak bahçeye dönüşmüştü. Daha önce zar zor selamlaşan insanlar birlikte bitkileri sulamaya ve sohbet etmek için durmaya başladı.",
+    "text": "For years, the narrow strip of land behind the wall on Green Street had been used as an unofficial dumping place. Broken chairs, cardboard boxes and plastic bags collected there, while neighbors hurried past without looking. One spring, Mrs. Green, a retired teacher who had lived on the street for thirty years, decided to ask the city council what could be done. She learned that the land belonged to the local community but had simply been neglected. Rather than wait for a formal clean-up, she put a notice in the convenience store and invited residents to meet on Saturday. Only three people came at first. They cleared the trash and uncovered a patch of good soil. The following weekend, more neighbors joined them, bringing seeds, tools and two wooden benches. By early summer, the neglected strip had become a small shared garden. People who had barely exchanged greetings began watering the plants together and stopping for a chat.",
+    "tr": "Green Street'teki duvarın arkasında kalan dar arazi şeridi yıllardır izinsiz çöp bırakılan bir yer olarak kullanılıyordu. Kırık sandalyeler, karton kutular ve plastik poşetler orada birikiyor, komşular ise bakmadan yanından geçip gidiyordu. Bir ilkbahar günü, otuz yıldır bu sokakta yaşayan emekli öğretmen Mrs. Green, belediyeye ne yapılabileceğini sormaya karar verdi. Arazinin mahalleye ait olduğunu ama ihmal edildiğini öğrendi. Resmî bir temizlik çalışmasını beklemek yerine köşe dükkânına bir duyuru astı ve sakinleri cumartesi günü buluşmaya çağırdı. İlk başta yalnızca üç kişi geldi. Çöpleri temizleyip verimli bir toprak parçasını ortaya çıkardılar. Ertesi hafta sonu daha fazla komşu onlara katıldı; tohumlar, aletler ve iki ahşap bank getirdiler. Yaz başında bakımsız arazi küçük bir ortak bahçeye dönüşmüştü. Daha önce zar zor selamlaşan insanlar birlikte bitkileri sulamaya ve sohbet etmek için durmaya başladı.",
     "words": [
       [
         "strip of land",
@@ -3521,7 +3521,7 @@ window.A2_STORIES = [
         "emekli öğretmen"
       ],
       [
-        "the council",
+        "the city council",
         "belediye"
       ],
       [
@@ -3634,7 +3634,7 @@ window.A2_STORIES = [
         "why": "Arazi izinsiz çöp bırakılan bir yer olmuştu."
       },
       {
-        "q": "How long had Mrs Green lived there?",
+        "q": "How long had Mrs. Green lived there?",
         "a": [
           "Thirty years",
           "Three years",
@@ -3644,7 +3644,7 @@ window.A2_STORIES = [
         "why": "Sokakta otuz yıldır yaşıyordu."
       },
       {
-        "q": "What did she ask the council?",
+        "q": "What did she ask the city council?",
         "a": [
           "What could be done with the land",
           "How to build a road",
@@ -3657,7 +3657,7 @@ window.A2_STORIES = [
         "q": "Who owned the land?",
         "a": [
           "The local community",
-          "Mrs Green",
+          "Mrs. Green",
           "The shop owner"
         ],
         "c": 0,
@@ -3668,7 +3668,7 @@ window.A2_STORIES = [
         "a": [
           "She did not want to wait for official action",
           "She wanted to sell it",
-          "The council ordered her"
+          "The city council ordered her"
         ],
         "c": 0,
         "why": "Resmî temizlik çalışmasını beklemek istemedi."
@@ -4198,9 +4198,9 @@ window.A2_STORIES = [
   {
     "unit": "Kindness",
     "type": "Hikâye",
-    "title": "A Cup of Tea for Mr Harris",
-    "text": "Mr Harris had lived at the end of Willow Road for nearly forty years. Most neighbors knew him only as the quiet man who raised a hand when they passed. One winter afternoon, a power outage left several houses in darkness. Amira, who lived next door, noticed that his usual reading lamp was off and went to check on him. He opened the door wearing his coat and insisted he was managing perfectly well. Yet the rooms behind him were cold, and his cell phone had almost run out of battery. Amira invited him to wait in her kitchen until the electricity came back. He hesitated, then accepted when he smelled the bread she had just taken from the oven. Over tea, he began describing the old town: the market that used to fill the square, the cinema that had closed, and the river path before the new road was built. Amira listened carefully. By the time the lights came on, Mr Harris had promised to show her some photographs the following weekend.",
-    "tr": "Mr Harris yaklaşık kırk yıldır Willow Road'un sonundaki evde yaşıyordu. Komşuların çoğu onu yalnızca yanlarından geçerken elini kaldıran sessiz adam olarak tanıyordu. Kışın bir öğleden sonra elektrik kesintisi birkaç evi karanlıkta bıraktı. Yan komşusu Amira, onun her zamanki okuma lambasının yanmadığını fark edip kontrol etmeye gitti. Adam paltosuyla kapıyı açtı ve gayet iyi idare ettiğinde ısrar etti. Ancak arkasındaki odalar soğuktu ve cep telefonunun şarjı bitmek üzereydi. Amira elektrik gelene kadar mutfağında beklemesini teklif etti. Önce tereddüt etti ama Amira'nın fırından yeni çıkardığı ekmeğin kokusunu alınca kabul etti. Çay içerken eski kasabayı anlatmaya başladı: meydanı dolduran pazarı, kapanan sinemayı ve yeni yol yapılmadan önceki nehir yolunu. Amira dikkatle dinledi. Elektrik geldiğinde Mr Harris, ertesi hafta sonu ona birkaç fotoğraf göstereceğine söz vermişti.",
+    "title": "A Cup of Tea for Mr. Harris",
+    "text": "Mr. Harris had lived at the end of Willow Road for nearly forty years. Most neighbors knew him only as the quiet man who raised a hand when they passed. One winter afternoon, a power outage left several houses in darkness. Amira, who lived next door, noticed that his usual reading lamp was off and went to check on him. He opened the door wearing his coat and insisted he was managing perfectly well. Yet the rooms behind him were cold, and his cell phone had almost run out of battery. Amira invited him to wait in her kitchen until the electricity came back. He hesitated, then accepted when he smelled the bread she had just taken from the oven. Over tea, he began describing the old town: the market that used to fill the square, the cinema that had closed, and the river path before the new road was built. Amira listened carefully. By the time the lights came on, Mr. Harris had promised to show her some photographs the following weekend.",
+    "tr": "Mr. Harris yaklaşık kırk yıldır Willow Road'un sonundaki evde yaşıyordu. Komşuların çoğu onu yalnızca yanlarından geçerken elini kaldıran sessiz adam olarak tanıyordu. Kışın bir öğleden sonra elektrik kesintisi birkaç evi karanlıkta bıraktı. Yan komşusu Amira, onun her zamanki okuma lambasının yanmadığını fark edip kontrol etmeye gitti. Adam paltosuyla kapıyı açtı ve gayet iyi idare ettiğinde ısrar etti. Ancak arkasındaki odalar soğuktu ve cep telefonunun şarjı bitmek üzereydi. Amira elektrik gelene kadar mutfağında beklemesini teklif etti. Önce tereddüt etti ama Amira'nın fırından yeni çıkardığı ekmeğin kokusunu alınca kabul etti. Çay içerken eski kasabayı anlatmaya başladı: meydanı dolduran pazarı, kapanan sinemayı ve yeni yol yapılmadan önceki nehir yolunu. Amira dikkatle dinledi. Elektrik geldiğinde Mr. Harris, ertesi hafta sonu ona birkaç fotoğraf göstereceğine söz vermişti.",
     "words": [
       [
         "for nearly forty years",
@@ -4338,7 +4338,7 @@ window.A2_STORIES = [
     "focus": "Simple Past · although / while · nazik davet",
     "questions": [
       {
-        "q": "How long had Mr Harris lived on Willow Road?",
+        "q": "How long had Mr. Harris lived on Willow Road?",
         "a": [
           "Nearly forty years",
           "Four months",
@@ -4428,7 +4428,7 @@ window.A2_STORIES = [
         "why": "Amira onu dikkatle dinledi."
       },
       {
-        "q": "What did Mr Harris promise?",
+        "q": "What did Mr. Harris promise?",
         "a": [
           "To show her some photographs the next weekend",
           "To repair her kitchen light",
@@ -8153,7 +8153,7 @@ window.A2_STORIES = [
         "a": [
           "Go straight and take the escalator up one floor",
           "Turn left and go downstairs",
-          "Take a elevator to the first floor"
+          "Take an elevator to the first floor"
         ],
         "c": 0,
         "why": "Düz gidip yürüyen merdivenle bir kat yukarı çıkması gerekiyor."
@@ -9720,7 +9720,7 @@ window.A2_STORIES = [
     "type": "Seyahat diyaloğu",
     "text": "Customer: Hello. I have a reservation for a small car.\nAgent: Certainly. Could I see your driving license and passport?\nCustomer: Of course. Here you are.\nAgent: Thank you. Would you like insurance?\nCustomer: Is basic insurance included in the price?\nAgent: Yes, but full cover costs extra.\nCustomer: How much is the extra cover?\nAgent: It's twelve pounds per day.\nCustomer: Does the car have a built-in navigation system?\nAgent: Yes. The keys are here, and the car is in space 24.\nCustomer: Great. What time should I return it?\nAgent: By six o'clock on Friday.\nCustomer: Thank you.",
     "tr": "Müşteri: Merhaba. Küçük bir araba için rezervasyonum var.\nGörevli: Elbette. Ehliyetinizi ve pasaportunuzu görebilir miyim?\nMüşteri: Tabii. Buyurun.\nGörevli: Teşekkürler. Sigorta ister misiniz?\nMüşteri: Temel sigorta fiyata dâhil mi?\nGörevli: Evet ama tam kapsamlı sigorta ekstra ücrete tabi.\nMüşteri: Ek sigorta ne kadar?\nGörevli: Günlük on iki sterlin.\nMüşteri: Arabada yerleşik navigasyon sistemi var mı?\nGörevli: Evet. Anahtarlar burada ve araba 24 numaralı yerde.\nMüşteri: Harika. Arabayı saat kaçta iade etmeliyim?\nGörevli: Cuma günü saat altıya kadar.\nMüşteri: Teşekkür ederim.",
-    "focus": "Car hire · Have to / should · Insurance questions",
+    "focus": "Car rental · Have to / should · Insurance questions",
     "words": [
       [
         "reservation",
@@ -15371,7 +15371,7 @@ window.A2_STORIES = [
         "a": [
           "He brought them a box of cookies.",
           "He invited them to a restaurant.",
-          "He offered them a elevator."
+          "He offered them a ride."
         ],
         "c": 0,
         "why": "Peter hoş geldin demek için onlara bir kutu bisküvi götürdü."
@@ -15672,7 +15672,7 @@ window.A2_STORIES = [
     "unit": "Kindness · Community",
     "type": "Hikâye",
     "title": "A Small Act of Kindness",
-    "text": "Every morning, Mr Lewis waited at the same bus stop with a heavy shopping bag. One cold day, a teenager noticed that he was struggling to carry it. She offered to help and walked with him to his building. During the short walk, they discovered that they lived on the same street. The next week, Mr Lewis brought her a small thank-you card. The teenager realized that a few minutes of help could create a meaningful connection.",
+    "text": "Every morning, Mr. Lewis waited at the same bus stop with a heavy shopping bag. One cold day, a teenager noticed that he was struggling to carry it. She offered to help and walked with him to his building. During the short walk, they discovered that they lived on the same street. The next week, Mr. Lewis brought her a small thank-you card. The teenager realized that a few minutes of help could create a meaningful connection.",
     "tr": "Bay Lewis her sabah ağır bir alışveriş çantasıyla aynı otobüs durağında beklerdi. Soğuk bir gün, bir genç onun çantayı taşımakta zorlandığını fark etti. Yardım etmeyi teklif etti ve onunla binasına kadar yürüdü. Kısa yürüyüş sırasında aynı sokakta yaşadıklarını öğrendiler. Ertesi hafta Bay Lewis ona küçük bir teşekkür kartı getirdi. Genç kız birkaç dakikalık yardımın anlamlı bir bağ kurabileceğini fark etti.",
     "words": [
       [
@@ -15731,14 +15731,14 @@ window.A2_STORIES = [
     "focus": "Past Simple · cause and effect",
     "questions": [
       {
-        "q": "What did Mr Lewis usually carry?",
+        "q": "What did Mr. Lewis usually carry?",
         "a": [
           "A heavy shopping bag",
           "A small suitcase",
           "A box of tools"
         ],
         "c": 0,
-        "why": "Mr Lewis her sabah ağır bir alışveriş çantası taşıyordu."
+        "why": "Mr. Lewis her sabah ağır bir alışveriş çantası taşıyordu."
       },
       {
         "q": "Where did the teenager see him?",
@@ -15773,12 +15773,12 @@ window.A2_STORIES = [
       {
         "q": "Where did they walk together?",
         "a": [
-          "To Mr Lewis's building",
+          "To Mr. Lewis's building",
           "To the nearest shop",
           "To the bus station"
         ],
         "c": 0,
-        "why": "Birlikte Mr Lewis'in binasına kadar yürüdüler."
+        "why": "Birlikte Mr. Lewis'in binasına kadar yürüdüler."
       },
       {
         "q": "What did they discover during the walk?",
@@ -15791,7 +15791,7 @@ window.A2_STORIES = [
         "why": "Aynı sokakta yaşadıklarını fark ettiler."
       },
       {
-        "q": "What did Mr Lewis bring the following week?",
+        "q": "What did Mr. Lewis bring the following week?",
         "a": [
           "A thank-you card",
           "A bunch of flowers",
@@ -15918,7 +15918,7 @@ window.A2_STORIES = [
         "q": "What did she see through the train window?",
         "a": [
           "Green hills, quiet villages and distant mountains",
-          "Busy motorways and factories",
+          "Busy highways and factories",
           "Only the coastline"
         ],
         "c": 0,
@@ -17216,7 +17216,7 @@ window.A2_STORIES = [
         "q": "Where was the walking path?",
         "a": [
           "Beside a river",
-          "Along a motorway",
+          "Along a highway",
           "Behind a shopping center"
         ],
         "c": 0,
