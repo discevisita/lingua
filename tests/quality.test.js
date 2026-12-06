@@ -407,6 +407,21 @@ test("Early Context stories use distinct questions and natural American English"
   assert.match(stories[16].text, /used bookstore/);
   assert.match(stories[18].text, /wished he could disappear/);
 });
+test("Early Context story questions test distinct facts and corrected details", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.equal(stories[9].questions[6].q, "Why did they decide not to cancel the plan?");
+  assert.equal(stories[9].questions[8].q, "When did everyone arrive at Mia's house?");
+  assert.equal(stories[31].questions[4].q, "What does 'late check-out' mean?");
+  assert.equal(stories[31].questions[6].q, "How does the guest respond to the 1:30 check-out offer?");
+  assert.equal(stories[40].questions[8].q, "What is the mushroom risotto made with?");
+  assert.equal(stories[48].questions[9].q, "What does 'one-day ticket' mean?");
+  assert.equal(stories[51].questions[7].q, "What does the waiter ask about the side salad?");
+  assert.equal(stories[57].questions[8].a[stories[57].questions[8].c], "On the bed");
+  assert.equal(stories[58].questions[5].a[stories[58].questions[5].c], "Away from the road");
+  assert.equal(stories[59].questions[6].q, "What does 'take off' mean in this conversation?");
+});
 test("Early Context stories use US units, retail terms, and rail terminology", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
@@ -493,7 +508,7 @@ test("Context stories 47 and 49 retain corrected unique questions", () => {
   assert.equal(stories[46].questions[2].a[stories[46].questions[2].c], "Whole-wheat toast");
   assert.match(stories[46].questions[8].q, /served/);
   assert.equal(stories[48].questions[5].a[stories[48].questions[5].c], "As many times as they like");
-  assert.equal(stories[48].questions[9].a[stories[48].questions[9].c], "Two");
+  assert.equal(stories[48].questions[9].q, "What does 'one-day ticket' mean?");
 });
 test("Context stories 51-60 use American English and clearer question targets", () => {
   const window = {};
