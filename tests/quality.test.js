@@ -407,6 +407,25 @@ test("Early Context stories use distinct questions and natural American English"
   assert.match(stories[16].text, /used bookstore/);
   assert.match(stories[18].text, /wished he could disappear/);
 });
+test("Context stories 31-40 avoid repeated questions and preserve dialogue details", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.equal(stories[30].questions[7].a[stories[30].questions[7].c], "Change the connecting flight");
+  assert.equal(stories[30].questions[8].q, "What does 'connecting flight' mean?");
+  assert.equal(stories[31].questions[6].q, "Does the guest accept the hotel's late check out offer?");
+  assert.equal(stories[32].questions[5].a[stories[32].questions[5].c], "Near the back, by the window");
+  assert.match(stories[32].text, /quieter table near the back, by the window/);
+  assert.equal(stories[33].questions[2].a[stories[33].questions[2].c], "A newsstand");
+  assert.match(stories[33].text, /next to the newsstand/);
+  assert.equal(stories[34].questions[3].q, "What does 'get off' mean in this conversation?");
+  assert.equal(stories[35].questions[7].a[stories[35].questions[7].c], "A walking tour");
+  assert.equal(stories[36].questions[4].q, "What does 'receipt' mean?");
+  assert.equal(stories[37].questions[4].q, "What does 'oat milk' refer to?");
+  assert.equal(stories[37].questions[8].q, "What does the barista say after the customer pays?");
+  assert.equal(stories[38].questions[8].q, "What does 'make you sleepy' mean?");
+  assert.equal(stories[39].questions[5].q, "What does 'boarding' mean?");
+});
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
