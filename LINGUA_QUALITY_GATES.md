@@ -29,7 +29,7 @@ Aşağıdaki özellikler kullanıcı açıkça yeniden istemedikçe hiçbir mod�
 
 Bu liste ürün kapsamı kararlarını kaydeder; dokuz aşamalı kalite planında bu özellikleri geliştirmek, test etmek veya yeniden tasarlamak için görev oluşturulmaz.
 
-## 2. İçerik ve veri kalitesi ilkeleri
+## 2. İÇERİK KALİTESİ VE VERİ İLKELERİ
 
 - Lexis ve Context aynı merkezi kelime/veri kaynağını kullanır.
 - Yeni ders veya içerik çalışmasında eklenen uygun kelime ve kalıplar Lexis veri tabanına eklenmeli; kullanım sıklığı sıralaması güncellenmelidir.
