@@ -321,7 +321,7 @@ test("Context batch 5 removes repeated details and tests added dialogue accurate
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
-  const stories = window.LINGUA_DATA.getCollection("stories");
+  const stories = window.A2_STORIES;
   assert.match(stories[45].title, /Downtown/);
   assert.match(stories[45].text, /Two dollars/);
   assert.match(stories[45].text, /tap-to-pay card/);
