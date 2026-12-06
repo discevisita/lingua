@@ -258,6 +258,15 @@ test("Context editorial fixes stay grounded in story text", () => {
   assert.equal(stories[8].questions[9].a[stories[8].questions[9].c], "An hour");
   assert.equal(stories[9].questions[7].why, "Evde buluşmayı Mia önerdi.");
 });
+test("Context batch 2 editorial fixes avoid unsupported inference and grammar errors", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.equal(stories[10].questions[6].q, "What had the manager always said about the apartment?");
+  assert.equal(stories[10].questions[6].a[stories[10].questions[6].c], "It was empty.");
+  assert.equal(stories[12].questions[2].a[stories[12].questions[2].c], "He was unsure how to use one.");
+  assert.equal(stories[17].questions[7].q, "What did the neighbors bring the following weekend?");
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
