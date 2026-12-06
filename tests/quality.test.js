@@ -276,3 +276,9 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   assert.match(theme, /body\s*\{[^}]*min-height:\s*100dvh/s);
   assert.match(theme, /body\s*\{[^}]*background-image:\s*radial-gradient\(circle at top,#263653,#10131b 58%\)!important/s);
 });
+
+test("Pathway level badge shows selected level and lesson code", () => {
+  const source = read("pathway/js/app.js");
+  assert.ok(source.includes('badge.textContent=current?current.level+"-"+String(lessons.filter(x=>x.level===current.level).findIndex(x=>x.id===current.id)+1).padStart(2,"0"):selectedLevel||""'));
+  assert.ok(source.includes("badge.hidden=!(current||selectedLevel)"));
+});

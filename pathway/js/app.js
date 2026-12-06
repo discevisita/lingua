@@ -1367,7 +1367,7 @@ let selectedLevel=null;
 function syncGlobalBack(){
  const button=$("globalBackButton"),label=$("globalBackLabel");
  const badge=$("activeLessonBadge");
- if(badge){const current=lessons.find(x=>x.id===activeLesson);badge.textContent=current?current.level+"-"+(lessons.filter(x=>x.level===current.level).findIndex(x=>x.id===current.id)+1):"";badge.hidden=!current;}
+ if(badge){const current=lessons.find(x=>x.id===activeLesson);badge.textContent=current?current.level+"-"+String(lessons.filter(x=>x.level===current.level).findIndex(x=>x.id===current.id)+1).padStart(2,"0"):selectedLevel||"";badge.hidden=!(current||selectedLevel);}
  if(!button||!label)return;
  if(activeLesson){
   const lesson=lessons.find(x=>x.id===activeLesson);
