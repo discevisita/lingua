@@ -264,6 +264,11 @@ test("assessment results show only correct count, blank count, and wrong questio
   assert.match(context, /if\(blank>0\)return/);
 });
 
+test("Pathway header badge shows Seviyeler, selected level, and active lesson code", () => {
+  const app = read("pathway/js/app.js");
+  assert.match(app, /badge\.textContent=current\?current\.level\+"-"+String\(lessons\.filter\(x=>x\.level===current\.level\)\.findIndex\(x=>x\.id===current\.id\)\+1\)\.padStart\(2,"0"\):selectedLevel\|\|"Seviyeler"/);
+  assert.match(app, /badge\.hidden=false/);
+});
 test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
