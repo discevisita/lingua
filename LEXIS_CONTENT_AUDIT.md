@@ -15,8 +15,8 @@ Reviewed the shared content payload used by Lexis and Context, including words, 
 | Words | 1,141 | 1,141 | 0 | 0 |
 | Verbs / verb patterns | 570 | 570 | 0 | 0 |
 | Full sentences | 1,356 | 1,356 | 0 | 0 |
-| Spoken supplement | 204 | 204 | 0 | 0 |
-| Daily patterns | 474 | 0 | 0 | 0 |
+| Spoken supplement | 234 | 204 | 0 | 0 |
+| Daily patterns | 480 | 0 | 0 | 0 |
 | Basic structures | 52 | 0 | 0 | 0 |
 | Pronoun cards | 35 | 0 | 0 | 0 |
 | Context vocabulary | 1,260 | 1,019 | 485 | 485 |
@@ -25,9 +25,17 @@ A missing field means the field is absent from that shared record; for Context v
 
 ## Frequency ordering
 
-The shared data contains a `WORD_DISPLAY_PRIORITY` list with 1,768 entries. It currently matches 1,132 of the 1,141 word cards. Nine cards do not have a priority entry: `after`, `because`, `before`, `once`, `since`, `until`, `while`, `TV program` and `unless`.
+The word deck now uses a 2,123-entry, unique `WORD_DISPLAY_PRIORITY` order derived from SUBTLEX-US American film/TV subtitle frequency. Of the 1,141 original `DECKS.words` records, 1,136 have an entry; five remain unranked: `after`, `because`, `once`, `since` and `unless`. All 30 newly added B1–B2 single-word records are included in the subtitle-frequency order. The priority array stores ordering, not the underlying numeric frequency values.
 
-The priority list is an existing curated display order. Its source corpus, date, tokenization and ranking method are not documented. Therefore it must not be described as a verified corpus-frequency ranking until provenance is recorded.
+`WORD_DISPLAY_PRIORITY` is a single-word frequency order. The six new B1–B2 multi-word collocations are not included in that single-word list; they remain in `DAILY_PATTERNS`, where Lexis orders phrase cards by CEFR level and preserves their existing array order within a level. Multi-word expressions need a separate phrase-frequency reference before they can be assigned evidence-based relative ranks.
+
+## B1–B2 vocabulary synchronization — 6 December 2026
+
+- Added 30 previously missing single-word records drawn from B1–B2 course content to `SPOKEN_SUPPLEMENT`. Each record includes a concise Turkish meaning, a natural American-English example, its Turkish translation, a part-of-speech category and a CEFR level.
+- Added 6 genuinely new multi-word records to `DAILY_PATTERNS`, covering useful collocations from the B1–B2 course content. Twelve additional course expressions were already present in the existing verb-pattern collection, so those records were reused instead of creating duplicates.
+- Updated the word priority order to 2,123 unique entries using SUBTLEX-US American film/TV subtitle-frequency ordering. All 30 new single-word records are covered. Five older word cards remain without a priority entry; they are listed above for editorial follow-up.
+- Post-edit counts: 234 spoken-supplement records, 480 daily-pattern records and 2,123 priority entries. No duplicate fronts were found for the 36 new B1–B2 records across the indexed content collections; all 36 have an English example and Turkish support.
+- **Frequency limitation:** the ordering is based on SUBTLEX-US American film/TV subtitles (51 million words), but the local array stores order only, not numeric frequency values. The six new multi-word phrases are not ranked against single words; their separate ordering remains CEFR-based pending a suitable phrase-frequency source. Source: [SUBTLEX-US](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus).
 
 ## Duplicate and sense handling
 
