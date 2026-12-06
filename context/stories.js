@@ -3077,8 +3077,8 @@ window.A2_STORIES = [
         "özür diledi"
       ],
       [
-        "entered incorrectly",
-        "yanlış girildi"
+        "entered the room change incorrectly",
+        "oda değişikliğini sisteme yanlış girdi"
       ],
       [
         "nearly full",
@@ -3097,8 +3097,8 @@ window.A2_STORIES = [
         "bahçeye bakan"
       ],
       [
-        "stretched across",
-        "boydan boya uzanıyordu"
+        "looked out over",
+        "...e bakıyordu; ... manzarasına bakıyordu"
       ],
       [
         "make things right",
