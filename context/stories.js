@@ -202,7 +202,7 @@ window.A2_STORIES = [
     "unit": "Friendship",
     "type": "Hikâye",
     "title": "The Sunday Promise",
-    "text": "When Sam invited Alex to lunch, he did not realize how much the invitation would mean to him. Alex had moved to the city only a few weeks earlier and still did not know many people. On Sunday, he arrived at Sam’s house with a small box of cakes from a bakery near his flat. Sam’s parents welcomed him warmly, although Alex was quiet at first. After lunch, Sam found an old board game in a cupboard, and the two friends began to play. They laughed and disagreed about the rules until the rain stopped. By then, Alex seemed much more relaxed. Before leaving, he promised to visit again. Sam was glad that a simple lunch had helped a new friendship begin.",
+    "text": "When Sam invited Alex to lunch, he did not realize how much the invitation would mean to him. Alex had moved to the city only a few weeks earlier and still did not know many people. On Sunday, he arrived at Sam’s house with a small box of cakes from a bakery near his apartment. Sam’s parents welcomed him warmly, although Alex was quiet at first. After lunch, Sam found an old board game in a cupboard, and the two friends began to play. They laughed and disagreed about the rules until the rain stopped. By then, Alex seemed much more relaxed. Before leaving, he promised to visit again. Sam was glad that a simple lunch had helped a new friendship begin.",
     "tr": "Sam, Alex'i öğle yemeğine davet ettiğinde bu davetin onun için ne kadar önemli olacağını fark etmemişti. Alex yalnızca birkaç hafta önce şehre taşınmıştı ve hâlâ çok fazla insan tanımıyordu. Pazar günü dairesinin yakınındaki bir fırından aldığı küçük bir kutu kekle Sam'in evine geldi. Alex başlangıçta sessiz olsa da Sam'in ailesi onu sıcak karşıladı. Öğle yemeğinden sonra Sam dolapta eski bir kutu oyunu buldu ve iki arkadaş oynamaya başladı. Yağmur durana kadar gülüp kurallar konusunda tartıştılar. O zamana gelindiğinde Alex çok daha rahat görünüyordu. Ayrılmadan önce yeniden geleceğine söz verdi. Sam, basit bir öğle yemeğinin yeni bir dostluğun başlamasına yardımcı olmasına sevindi.",
     "words": [
       [
@@ -337,7 +337,7 @@ window.A2_STORIES = [
       {
         "q": "Where was the bakery?",
         "a": [
-          "Near Alex's flat",
+          "Near Alex's apartment",
           "Next to Sam's office",
           "By the station"
         ],
@@ -475,7 +475,7 @@ window.A2_STORIES = [
         "a": [
           "The harbour",
           "A garden",
-          "The hotel car park"
+          "The hotel parking lot"
         ],
         "c": 0,
         "why": "Odasındaki küçük pencereden liman görünüyordu."
@@ -578,7 +578,7 @@ window.A2_STORIES = [
     "unit": "Health",
     "type": "Hikâye",
     "title": "A Visit to the Pharmacy",
-    "text": "David woke up with a headache, a sore throat and a persistent cough. He had an important meeting at the office, but he felt too unwell to travel. Before leaving home, he called his manager and explained why he could not come in. He then visited a pharmacy near his flat. The pharmacist asked whether he had a fever and how long he had felt ill. After listening carefully, the pharmacist advised him to drink plenty of water and get some rest. David bought the medicine and returned home. He worked on a few simple tasks later that day, but he canceled his meetings and went to bed early.",
+    "text": "David woke up with a headache, a sore throat and a persistent cough. He had an important meeting at the office, but he felt too unwell to travel. Before leaving home, he called his manager and explained why he could not come in. He then visited a pharmacy near his apartment. The pharmacist asked whether he had a fever and how long he had felt ill. After listening carefully, the pharmacist advised him to drink plenty of water and get some rest. David bought the medicine and returned home. He worked on a few simple tasks later that day, but he canceled his meetings and went to bed early.",
     "tr": "David baş ağrısı, boğaz ağrısı ve geçmeyen bir öksürükle uyandı. Ofiste önemli bir toplantısı vardı ama yolculuk yapamayacak kadar kötü hissediyordu. Evden çıkmadan önce yöneticisini aradı ve neden işe gelemeyeceğini açıkladı. Ardından dairesinin yakınındaki bir eczaneye gitti. Eczacı ateşi olup olmadığını ve ne kadar süredir hasta hissettiğini sordu. Dikkatle dinledikten sonra bol su içmesini ve biraz dinlenmesini tavsiye etti. David ilacı alıp eve döndü. O gün daha sonra birkaç basit iş yaptı ama toplantılarını iptal edip erkenden yattı.",
     "words": [
       [
@@ -682,7 +682,7 @@ window.A2_STORIES = [
         "q": "Why did David call his manager?",
         "a": [
           "To explain that he was unwell",
-          "To ask for a holiday",
+          "To ask for a vacation",
           "To change his meeting time"
         ],
         "c": 0,
@@ -691,7 +691,7 @@ window.A2_STORIES = [
       {
         "q": "Where was the pharmacy?",
         "a": [
-          "Near his flat",
+          "Near his apartment",
           "Near his office",
           "Inside the hospital"
         ],
@@ -1168,7 +1168,7 @@ window.A2_STORIES = [
     "unit": "Neighbor",
     "type": "Hikâye",
     "title": "The New Neighbor",
-    "text": "A new family moved into the flat next door last week. Yesterday, I met their daughter Lily in the entrance hall. She was carrying two heavy bags up the stairs, so I offered to carry one of them. We talked while walking to her flat. Lily explained that her family had moved from Spain because her father had started a new job. She was hoping to find an English course and meet people in the neighbourhood. I recommended the community center near the library, where evening classes were available. She thanked me and said she would visit it on the weekend. I was pleased that a small offer of help had made her first week easier.",
+    "text": "A new family moved into the apartment next door last week. Yesterday, I met their daughter Lily in the entrance hall. She was carrying two heavy bags up the stairs, so I offered to carry one of them. We talked while walking to her apartment. Lily explained that her family had moved from Spain because her father had started a new job. She was hoping to find an English course and meet people in the neighborhood. I recommended the community center near the library, where evening classes were available. She thanked me and said she would visit it on the weekend. I was pleased that a small offer of help had made her first week easier.",
     "tr": "Geçen hafta yan daireye yeni bir aile taşındı. Dün girişte kızları Lily ile tanıştım. Merdivenlerden iki ağır çanta çıkarıyordu, ben de çantalardan birini taşımayı teklif ettim. Dairesine doğru yürürken sohbet ettik. Lily, babası yeni bir işe başladığı için ailesinin İspanya'dan taşındığını açıkladı. Bir İngilizce kursu bulmayı ve mahallede insanlarla tanışmayı umuyordu. Ona kütüphanenin yakınındaki toplum merkezini önerdim; orada akşam dersleri vardı. Bana teşekkür etti ve hafta sonunda orayı ziyaret edeceğini söyledi. Küçük bir yardım teklifinin ilk haftasını kolaylaştırmasına sevindim.",
     "words": [
       [
@@ -1188,7 +1188,7 @@ window.A2_STORIES = [
         "teklif etmek"
       ],
       [
-        "neighbourhood",
+        "neighborhood",
         "mahalle"
       ],
       [
@@ -1309,7 +1309,7 @@ window.A2_STORIES = [
       {
         "q": "Where did they talk?",
         "a": [
-          "On the way to Lily's flat",
+          "On the way to Lily's apartment",
           "At a bus stop",
           "In a café"
         ],
@@ -1330,7 +1330,7 @@ window.A2_STORIES = [
         "q": "What was Lily looking for?",
         "a": [
           "A language course",
-          "A new flat",
+          "A new apartment",
           "A job at the library"
         ],
         "c": 0,
@@ -1354,7 +1354,7 @@ window.A2_STORIES = [
     "unit": "Family",
     "type": "Hikâye",
     "title": "The Soup That Brought Them Together",
-    "text": "After their grandmother moved to a smaller flat, the family gathered to clear her old kitchen. Everyone wanted to take something home, but nobody knew what to do with the large wooden spoon beside the stove. Grandmother laughed and explained that she had used it every Sunday to make vegetable soup for the whole family. Her grandson Oliver had always refused to eat carrots, so she used to cut them into very small pieces. Oliver looked embarrassed because he had actually loved the soup. They decided to cook it together one more time. As the familiar smell filled the kitchen, everyone remembered Sunday lunches from their childhood. When they sat down to eat, nobody mentioned the carrots.",
+    "text": "After their grandmother moved to a smaller apartment, the family gathered to clear her old kitchen. Everyone wanted to take something home, but nobody knew what to do with the large wooden spoon beside the stove. Grandmother laughed and explained that she had used it every Sunday to make vegetable soup for the whole family. Her grandson Oliver had always refused to eat carrots, so she used to cut them into very small pieces. Oliver looked embarrassed because he had actually loved the soup. They decided to cook it together one more time. As the familiar smell filled the kitchen, everyone remembered Sunday lunches from their childhood. When they sat down to eat, nobody mentioned the carrots.",
     "tr": "Büyükanneleri daha küçük bir daireye taşındıktan sonra aile eski mutfağı boşaltmak için toplandı. Herkes eve bir eşya götürmek istiyordu ama kimse ocağın yanındaki büyük tahta kaşığa ne yapacağını bilmiyordu. Büyükanneleri gülerek bu kaşığı bütün aile için her pazar sebze çorbası yapmakta kullandığını açıkladı. Torunu Oliver havuç yemeyi hep reddederdi; bu yüzden büyükannesi havuçları çok küçük parçalara bölerdi. Oliver aslında çorbayı çok sevdiği için mahcup göründü. Bir kez daha birlikte pişirmeye karar verdiler. Tanıdık koku mutfağı doldururken herkes çocukluğundaki pazar öğle yemeklerini hatırladı. Yemek için oturduklarında kimse havuçlardan söz etmedi.",
     "words": [
       [
@@ -1394,7 +1394,7 @@ window.A2_STORIES = [
         "çocukluk"
       ],
       [
-        "Smaller flat",
+        "Smaller apartment",
         "daha küçük daire"
       ],
       [
@@ -1469,7 +1469,7 @@ window.A2_STORIES = [
       {
         "q": "Why was the family clearing the kitchen?",
         "a": [
-          "Their grandmother had moved to a smaller flat",
+          "Their grandmother had moved to a smaller apartment",
           "They were selling the house",
           "They were preparing a party"
         ],
@@ -1940,7 +1940,7 @@ window.A2_STORIES = [
     "unit": "Community",
     "type": "Hikâye",
     "title": "The Light in Apartment Seven",
-    "text": "For several nights, Daniel had noticed a light in the flat across the courtyard. The building manager had always insisted that it was empty, so Daniel found it strange. One evening, he saw a shadow move behind the curtain and decided to tell the manager. They knocked, and an elderly woman opened the door. She explained that she had returned to collect a bundle of letters from a cupboard. She had been away for months and was too tired to manage the stairs without help. The manager called her daughter while Daniel made her a cup of tea. As they waited, the woman showed them the letters: they were the last messages her late husband had sent. She smiled sadly. Daniel understood why she had risked the journey back.",
+    "text": "For several nights, Daniel had noticed a light in the apartment across the courtyard. The building manager had always insisted that it was empty, so Daniel found it strange. One evening, he saw a shadow move behind the curtain and decided to tell the manager. They knocked, and an elderly woman opened the door. She explained that she had returned to collect a bundle of letters from a cupboard. She had been away for months and was too tired to manage the stairs without help. The manager called her daughter while Daniel made her a cup of tea. As they waited, the woman showed them the letters: they were the last messages her late husband had sent. She smiled sadly. Daniel understood why she had risked the journey back.",
     "tr": "Daniel birkaç gecedir avlunun karşısındaki dairede bir ışık fark ediyordu. Bina yöneticisi dairenin boş olduğunda hep ısrar etmişti; bu yüzden Daniel durumu tuhaf buluyordu. Bir akşam perdenin arkasında hareket eden bir gölge gördü ve yöneticiye haber vermeye karar verdi. Kapıyı çaldılar; kapıyı yaşlı bir kadın açtı. Bir dolaptan bir tomar mektup almak için geri döndüğünü açıkladı. Aylardır uzaktaydı ve yardım almadan merdivenleri çıkamayacak kadar yorgundu. Daniel ona bir fincan çay hazırlarken yönetici kızını aradı. Beklerken kadın mektupları gösterdi: Bunlar vefat eden eşinin gönderdiği son mesajlardı. Kadın hüzünle gülümsedi. Daniel, neden geri dönme zahmetine katlandığını anladı.",
     "words": [
       [
@@ -2051,7 +2051,7 @@ window.A2_STORIES = [
     "focus": "Simple Past · home and family",
     "questions": [
       {
-        "q": "What made Daniel question whether the flat was really empty?",
+        "q": "What made Daniel question whether the apartment was really empty?",
         "a": [
           "He saw a shadow moving behind the curtain.",
           "He heard someone playing music.",
@@ -2061,7 +2061,7 @@ window.A2_STORIES = [
         "why": "Perdenin arkasında hareket eden bir gölge gördü."
       },
       {
-        "q": "Why had the woman returned to the flat?",
+        "q": "Why had the woman returned to the apartment?",
         "a": [
           "To collect a bundle of letters.",
           "To speak to the building manager.",
@@ -2111,7 +2111,7 @@ window.A2_STORIES = [
         "why": "Bundle burada bir arada tutulan tomar anlamındadır."
       },
       {
-        "q": "Why had the manager believed the flat was empty?",
+        "q": "Why had the manager believed the apartment was empty?",
         "a": [
           "He had been told that nobody lived there.",
           "He had rented it to Daniel.",
@@ -2609,7 +2609,7 @@ window.A2_STORIES = [
     "unit": "Family",
     "type": "Hikâye",
     "title": "A Recipe from Grandmother",
-    "text": "Ella had recently moved into her first flat and wanted to cook something that reminded her of home. She chose her grandmother’s vegetable soup, carefully following the recipe. But when she tasted it, the flavour was strangely weak. She called her grandmother and described each step, from chopping the vegetables to adding the water. Her grandmother listened without interrupting. Then she asked one question: “Did you put in the garlic?” Ella checked the counter and realized she had left it beside the chopping board. She had also added far too much water. The next evening, she tried again, this time measuring the ingredients more carefully. The soup tasted just as she remembered, and she finally understood why her grandmother never rushed the preparation.",
+    "text": "Ella had recently moved into her first apartment and wanted to cook something that reminded her of home. She chose her grandmother’s vegetable soup, carefully following the recipe. But when she tasted it, the flavour was strangely weak. She called her grandmother and described each step, from chopping the vegetables to adding the water. Her grandmother listened without interrupting. Then she asked one question: “Did you put in the garlic?” Ella checked the counter and realized she had left it beside the chopping board. She had also added far too much water. The next evening, she tried again, this time measuring the ingredients more carefully. The soup tasted just as she remembered, and she finally understood why her grandmother never rushed the preparation.",
     "tr": "Ella kısa süre önce ilk dairesine taşınmıştı ve ona evini hatırlatacak bir yemek yapmak istiyordu. Büyükannesinin sebze çorbasını seçti ve tarifi dikkatle takip etti. Ancak tadına baktığında lezzetinin tuhaf biçimde zayıf olduğunu fark etti. Sebzeleri doğramaktan suyu eklemeye kadar her aşamayı büyükannesine anlattı. Büyükannesi sözünü kesmeden dinledi. Sonra tek bir soru sordu: “Sarımsağı koydun mu?” Ella tezgâhı kontrol etti ve sarımsağı kesme tahtasının yanında bıraktığını fark etti. Ayrıca gereğinden çok fazla su eklemişti. Ertesi akşam yeniden denedi; bu kez malzemeleri daha dikkatli ölçtü. Çorbanın tadı hatırladığı gibiydi. Sonunda büyükannesinin hazırlık aşamasında neden hiç acele etmediğini anladı.",
     "words": [
       [
@@ -3053,8 +3053,8 @@ window.A2_STORIES = [
     "unit": "Travel",
     "type": "Hikâye",
     "title": "A Room with a View",
-    "text": "Maya had booked a small hotel on the coast because she wanted to wake up to the sound of the sea. In her reservation, she had specifically requested a room overlooking the water. When she opened the door, however, the only view was a blank wall barely a metre from the window. She returned to reception with her booking confirmation. The receptionist checked the system and apologised: a room change had been entered incorrectly that morning. The hotel was nearly full, but he called the manager and found a solution. A guest on the top floor had agreed to move to a quieter room facing the garden. Half an hour later, Maya carried her bag upstairs. The new room was smaller, but the sea stretched across the whole window. She thanked the receptionist, who was glad they had been able to put things right.",
-    "tr": "Maya, denizin sesini duyarak uyanmak istediği için sahil kenarında küçük bir otel ayırtmıştı. Rezervasyonunda özellikle denize bakan bir oda istemişti. Ancak kapıyı açtığında gördüğü tek şey, pencereden bir metre bile uzakta olmayan boş bir duvardı. Rezervasyon onayıyla resepsiyona geri döndü. Görevli sistemi kontrol edip özür diledi: O sabah oda değişikliği yanlış girilmişti. Otel neredeyse tamamen doluydu ama müdürü arayıp bir çözüm buldu. Üst kattaki bir konuk, bahçeye bakan daha sessiz bir odaya geçmeyi kabul etmişti. Yarım saat sonra Maya çantasını alıp yukarı çıktı. Yeni oda daha küçüktü ama penceresinin tamamından deniz görünüyordu. Resepsiyon görevlisine teşekkür etti; görevli de sorunu çözebildikleri için memnundu.",
+    "text": "Maya had booked a small hotel on the coast because she wanted to wake up to the sound of the sea. In her reservation, she had specifically requested a room overlooking the water. When she opened the door, however, the only view was a blank wall barely a meter from the window. She returned to reception with her booking confirmation. The receptionist checked the system and apologized: a room change had been entered incorrectly that morning. The hotel was nearly full, but he called the manager and found a solution. A guest on the top floor had agreed to move to a quieter room facing the garden. Half an hour later, Maya carried her bag upstairs. The new room was smaller, but the sea stretched across the whole window. She thanked the receptionist, who was glad they had been able to put things right.",
+    "tr": "Maya, denizin sesini duyarak uyanmak istediği için sahil kenarında küçük bir otel ayırtmıştı. Rezervasyonunda özellikle denize bakan bir oda istemişti. Ancak kapıyı açtığında gördüğü tek şey, pencereden bir meter bile uzakta olmayan boş bir duvardı. Rezervasyon onayıyla resepsiyona geri döndü. Görevli sistemi kontrol edip özür diledi: O sabah oda değişikliği yanlış girilmişti. Otel neredeyse tamamen doluydu ama müdürü arayıp bir çözüm buldu. Üst kattaki bir konuk, bahçeye bakan daha sessiz bir odaya geçmeyi kabul etmişti. Yarım saat sonra Maya çantasını alıp yukarı çıktı. Yeni oda daha küçüktü ama penceresinin tamamından deniz görünüyordu. Resepsiyon görevlisine teşekkür etti; görevli de sorunu çözebildikleri için memnundu.",
     "words": [
       [
         "on the coast",
@@ -3081,7 +3081,7 @@ window.A2_STORIES = [
         "zar zor; ancak"
       ],
       [
-        "apologised",
+        "apologized",
         "özür diledi"
       ],
       [
@@ -3236,7 +3236,7 @@ window.A2_STORIES = [
         "a": [
           "The garden",
           "The sea",
-          "The car park"
+          "The parking lot"
         ],
         "c": 0,
         "why": "Diğer konuk bahçeye bakan odaya geçmeyi kabul etti."
@@ -3497,7 +3497,7 @@ window.A2_STORIES = [
     "unit": "Community",
     "type": "Hikâye",
     "title": "The Garden Behind the Wall",
-    "text": "For years, the narrow strip of land behind the wall on Green Street had been used as an unofficial dumping place. Broken chairs, cardboard boxes and plastic bags collected there, while neighbor hurried past without looking. One spring, Mrs Green, a retired teacher who had lived on the street for thirty years, decided to ask the council what could be done. She learned that the land belonged to the local community but had simply been neglected. Rather than wait for a formal clean-up, she put a notice in the corner shop and invited residents to meet on Saturday. Only three people came at first. They cleared the rubbish and uncovered a patch of good soil. The following weekend, more neighbor joined them, bringing seeds, tools and two wooden benches. By early summer, the neglected strip had become a small shared garden. People who had barely exchanged greetings began watering the plants together and stopping for a chat.",
+    "text": "For years, the narrow strip of land behind the wall on Green Street had been used as an unofficial dumping place. Broken chairs, cardboard boxes and plastic bags collected there, while neighbors hurried past without looking. One spring, Mrs Green, a retired teacher who had lived on the street for thirty years, decided to ask the council what could be done. She learned that the land belonged to the local community but had simply been neglected. Rather than wait for a formal clean-up, she put a notice in the corner shop and invited residents to meet on Saturday. Only three people came at first. They cleared the trash and uncovered a patch of good soil. The following weekend, more neighbors joined them, bringing seeds, tools and two wooden benches. By early summer, the neglected strip had become a small shared garden. People who had barely exchanged greetings began watering the plants together and stopping for a chat.",
     "tr": "Green Street'teki duvarın arkasında kalan dar arazi şeridi yıllardır izinsiz çöp bırakılan bir yer olarak kullanılıyordu. Kırık sandalyeler, karton kutular ve plastik poşetler orada birikiyor, komşular ise bakmadan yanından geçip gidiyordu. Bir ilkbahar günü, otuz yıldır bu sokakta yaşayan emekli öğretmen Mrs Green, belediyeye ne yapılabileceğini sormaya karar verdi. Arazinin mahalleye ait olduğunu ama ihmal edildiğini öğrendi. Resmî bir temizlik çalışmasını beklemek yerine köşe dükkânına bir duyuru astı ve sakinleri cumartesi günü buluşmaya çağırdı. İlk başta yalnızca üç kişi geldi. Çöpleri temizleyip verimli bir toprak parçasını ortaya çıkardılar. Ertesi hafta sonu daha fazla komşu onlara katıldı; tohumlar, aletler ve iki ahşap bank getirdiler. Yaz başında bakımsız arazi küçük bir ortak bahçeye dönüşmüştü. Daha önce zar zor selamlaşan insanlar birlikte bitkileri sulamaya ve sohbet etmek için durmaya başladı.",
     "words": [
       [
@@ -3545,7 +3545,7 @@ window.A2_STORIES = [
         "mahalle sakinleri"
       ],
       [
-        "cleared the rubbish",
+        "cleared the trash",
         "çöpleri temizledi"
       ],
       [
@@ -3573,7 +3573,7 @@ window.A2_STORIES = [
         "Arkasında"
       ],
       [
-        "Neighbor",
+        "neighbors",
         "komşular"
       ],
       [
@@ -3628,7 +3628,7 @@ window.A2_STORIES = [
         "a": [
           "An unofficial dumping place",
           "A playground",
-          "A car park"
+          "A parking lot"
         ],
         "c": 0,
         "why": "Arazi izinsiz çöp bırakılan bir yer olmuştu."
@@ -3731,7 +3731,7 @@ window.A2_STORIES = [
     "unit": "Mistakes",
     "type": "Hikâye",
     "title": "The Wrong Birthday Cake",
-    "text": "Oliver ordered a chocolate cake for his sister Sophie from a bakery near his office. The assistant asked him to confirm the spelling of the name, and Oliver replied to the message while walking into a meeting. He thought he had typed “Sophie”, but the message had corrected it to “Olivia”. On Saturday, he collected the cake without checking the writing. At home, Sophie lifted the lid and stared at the words on the icing. For a moment Oliver wished the floor would open beneath him. Then Sophie burst out laughing. “Who is Olivia, and why is she getting my cake?” she asked. Oliver rang the bakery and explained what had happened. The baker apologised and offered to prepare a replacement that evening. Sophie insisted they keep the first cake too. By the end of the night, the family had eaten both cakes and turned the mistake into a running joke.",
+    "text": "Oliver ordered a chocolate cake for his sister Sophie from a bakery near his office. The assistant asked him to confirm the spelling of the name, and Oliver replied to the message while walking into a meeting. He thought he had typed “Sophie”, but the message had corrected it to “Olivia”. On Saturday, he collected the cake without checking the writing. At home, Sophie lifted the lid and stared at the words on the icing. For a moment Oliver wished the floor would open beneath him. Then Sophie burst out laughing. “Who is Olivia, and why is she getting my cake?” she asked. Oliver called the bakery and explained what had happened. The baker apologized and offered to prepare a replacement that evening. Sophie insisted they keep the first cake too. By the end of the night, the family had eaten both cakes and turned the mistake into a running joke.",
     "tr": "Oliver, ofisinin yakınındaki bir pastaneden kız kardeşi Sophie için çikolatalı pasta sipariş etti. Görevli, ismin yazılışını doğrulamasını istedi. Oliver bir toplantıya girerken mesaja cevap verdi. “Sophie” yazdığını sanıyordu ama telefon mesajı “Olivia” olarak düzeltmişti. Cumartesi günü pastayı üzerindeki yazıyı kontrol etmeden aldı. Evde Sophie kutunun kapağını kaldırıp kremanın üzerindeki yazıya baktı. Oliver bir an yerin yarılmasını istedi. Sonra Sophie kahkahaya boğuldu. “Olivia kim ve benim pastamı neden o alıyor?” diye sordu. Oliver pastaneyi arayıp ne olduğunu açıkladı. Pastacı özür diledi ve akşam için yenisini hazırlamayı teklif etti. Sophie ilk pastayı da saklamaları konusunda ısrar etti. Gecenin sonunda aile iki pastayı da yemiş, hatayı sürekli anlatılan bir şakaya dönüştürmüştü.",
     "words": [
       [
@@ -3775,7 +3775,7 @@ window.A2_STORIES = [
         "kahkahaya boğuldu"
       ],
       [
-        "rang the bakery",
+        "called the bakery",
         "pastaneyi aradı"
       ],
       [
@@ -3915,7 +3915,7 @@ window.A2_STORIES = [
         "q": "What did the baker offer?",
         "a": [
           "A replacement that evening",
-          "A free holiday",
+          "A free vacation",
           "No refund"
         ],
         "c": 0,
@@ -4199,7 +4199,7 @@ window.A2_STORIES = [
     "unit": "Kindness",
     "type": "Hikâye",
     "title": "A Cup of Tea for Mr Harris",
-    "text": "Mr Harris had lived at the end of Willow Road for nearly forty years. Most neighbor knew him only as the quiet man who raised a hand when they passed. One winter afternoon, a power cut left several houses in darkness. Amira, who lived next door, noticed that his usual reading lamp was off and went to check on him. He opened the door wearing his coat and insisted he was managing perfectly well. Yet the rooms behind him were cold, and his mobile phone had almost run out of battery. Amira invited him to wait in her kitchen until the electricity came back. He hesitated, then accepted when he smelled the bread she had just taken from the oven. Over tea, he began describing the old town: the market that used to fill the square, the cinema that had closed, and the river path before the new road was built. Amira listened carefully. By the time the lights came on, Mr Harris had promised to show her some photographs the following weekend.",
+    "text": "Mr Harris had lived at the end of Willow Road for nearly forty years. Most neighbors knew him only as the quiet man who raised a hand when they passed. One winter afternoon, a power outage left several houses in darkness. Amira, who lived next door, noticed that his usual reading lamp was off and went to check on him. He opened the door wearing his coat and insisted he was managing perfectly well. Yet the rooms behind him were cold, and his cell phone had almost run out of battery. Amira invited him to wait in her kitchen until the electricity came back. He hesitated, then accepted when he smelled the bread she had just taken from the oven. Over tea, he began describing the old town: the market that used to fill the square, the cinema that had closed, and the river path before the new road was built. Amira listened carefully. By the time the lights came on, Mr Harris had promised to show her some photographs the following weekend.",
     "tr": "Mr Harris yaklaşık kırk yıldır Willow Road'un sonundaki evde yaşıyordu. Komşuların çoğu onu yalnızca yanlarından geçerken elini kaldıran sessiz adam olarak tanıyordu. Kışın bir öğleden sonra elektrik kesintisi birkaç evi karanlıkta bıraktı. Yan komşusu Amira, onun her zamanki okuma lambasının yanmadığını fark edip kontrol etmeye gitti. Adam paltosuyla kapıyı açtı ve gayet iyi idare ettiğinde ısrar etti. Ancak arkasındaki odalar soğuktu ve cep telefonunun şarjı bitmek üzereydi. Amira elektrik gelene kadar mutfağında beklemesini teklif etti. Önce tereddüt etti ama Amira'nın fırından yeni çıkardığı ekmeğin kokusunu alınca kabul etti. Çay içerken eski kasabayı anlatmaya başladı: meydanı dolduran pazarı, kapanan sinemayı ve yeni yol yapılmadan önceki nehir yolunu. Amira dikkatle dinledi. Elektrik geldiğinde Mr Harris, ertesi hafta sonu ona birkaç fotoğraf göstereceğine söz vermişti.",
     "words": [
       [
@@ -4211,7 +4211,7 @@ window.A2_STORIES = [
         "elini kaldırdı"
       ],
       [
-        "power cut",
+        "power outage",
         "elektrik kesintisi"
       ],
       [
@@ -4263,7 +4263,7 @@ window.A2_STORIES = [
         "neredeyse"
       ],
       [
-        "Neighbor",
+        "neighbors",
         "komşular"
       ],
       [
@@ -4350,7 +4350,7 @@ window.A2_STORIES = [
       {
         "q": "What happened one winter afternoon?",
         "a": [
-          "A power cut affected several houses",
+          "A power outage affected several houses",
           "A storm flooded the road",
           "The heating was replaced"
         ],
@@ -4695,15 +4695,15 @@ window.A2_STORIES = [
     "unit": "Growing up",
     "type": "Hikâye",
     "title": "The Photograph in the Drawer",
-    "text": "Anna was helping her parents clear a cupboard before they moved to a smaller flat. At the back of a wooden drawer, she found a photograph that had slipped behind a stack of old envelopes. It showed her father as a teenager, standing beside a bicycle with a smile she hardly recognized. When she asked about it, he laughed and said it was the first bicycle he had ever owned. He had saved his pocket money for almost a year to buy it second-hand. Every morning, he rode it several kilometres to school, even through the winter rain. Anna was surprised. She had always assumed he disliked cycling because he never joined her on weekend rides. Her father explained that he had stopped after an accident on a wet road, not because he had lost his interest. They spent the rest of the afternoon sorting through the photographs. By the time the cupboard was empty, Anna had learned more about her father's younger years than she had in many long conversations.",
-    "tr": "Anna, ailesi daha küçük bir daireye taşınmadan önce dolabı boşaltmalarına yardım ediyordu. Ahşap çekmecenin arkasında, eski zarfların arasına kaymış bir fotoğraf buldu. Fotoğrafta babası ergenlik çağındaydı; yanında, Anna'nın neredeyse tanıyamadığı bir gülümsemeyle bisikletinin önünde duruyordu. Anna fotoğrafı sorunca babası güldü ve bunun sahip olduğu ilk bisiklet olduğunu söyledi. İkinci el bisikleti alabilmek için harçlığını neredeyse bir yıl biriktirmişti. Kış yağmurunda bile her sabah bisikletle okula birkaç kilometre giderdi. Anna şaşırmıştı. Babasının hafta sonu gezilerine hiç katılmadığı için bisiklete binmekten hoşlanmadığını sanıyordu. Babası ilgisini kaybettiği için değil, ıslak bir yolda kaza geçirdikten sonra bisikleti bıraktığını açıkladı. Öğleden sonranın geri kalanını fotoğrafları ayırarak geçirdiler. Dolap boşaldığında Anna, babasının gençlik yılları hakkında uzun sohbetlerde öğrendiğinden çok daha fazlasını öğrenmişti.",
+    "text": "Anna was helping her parents clear a cupboard before they moved to a smaller apartment. At the back of a wooden drawer, she found a photograph that had slipped behind a stack of old envelopes. It showed her father as a teenager, standing beside a bicycle with a smile she hardly recognized. When she asked about it, he laughed and said it was the first bicycle he had ever owned. He had saved his pocket money for almost a year to buy it second-hand. Every morning, he rode it several kilometers to school, even through the winter rain. Anna was surprised. She had always assumed he disliked cycling because he never joined her on weekend rides. Her father explained that he had stopped after an accident on a wet road, not because he had lost his interest. They spent the rest of the afternoon sorting through the photographs. By the time the cupboard was empty, Anna had learned more about her father's younger years than she had in many long conversations.",
+    "tr": "Anna, ailesi daha küçük bir daireye taşınmadan önce dolabı boşaltmalarına yardım ediyordu. Ahşap çekmecenin arkasında, eski zarfların arasına kaymış bir fotoğraf buldu. Fotoğrafta babası ergenlik çağındaydı; yanında, Anna'nın neredeyse tanıyamadığı bir gülümsemeyle bisikletinin önünde duruyordu. Anna fotoğrafı sorunca babası güldü ve bunun sahip olduğu ilk bisiklet olduğunu söyledi. İkinci el bisikleti alabilmek için harçlığını neredeyse bir yıl biriktirmişti. Kış yağmurunda bile her sabah bisikletle okula birkaç kilometer giderdi. Anna şaşırmıştı. Babasının hafta sonu gezilerine hiç katılmadığı için bisiklete binmekten hoşlanmadığını sanıyordu. Babası ilgisini kaybettiği için değil, ıslak bir yolda kaza geçirdikten sonra bisikleti bıraktığını açıkladı. Öğleden sonranın geri kalanını fotoğrafları ayırarak geçirdiler. Dolap boşaldığında Anna, babasının gençlik yılları hakkında uzun sohbetlerde öğrendiğinden çok daha fazlasını öğrenmişti.",
     "words": [
       [
         "clear a cupboard",
         "dolabı boşaltmak"
       ],
       [
-        "smaller flat",
+        "smaller apartment",
         "daha küçük daire"
       ],
       [
@@ -4727,8 +4727,8 @@ window.A2_STORIES = [
         "ikinci el"
       ],
       [
-        "several kilometres",
-        "birkaç kilometre"
+        "several kilometers",
+        "birkaç kilometer"
       ],
       [
         "winter rain",
@@ -4840,7 +4840,7 @@ window.A2_STORIES = [
       {
         "q": "Why were Anna and her parents clearing the cupboard?",
         "a": [
-          "They were moving to a smaller flat",
+          "They were moving to a smaller apartment",
           "They were selling the house",
           "They were looking for a new bicycle"
         ],
@@ -4861,7 +4861,7 @@ window.A2_STORIES = [
         "q": "What did the photograph show?",
         "a": [
           "Her father as a teenager with a bicycle",
-          "Her parents on holiday",
+          "Her parents on vacation",
           "Anna at school"
         ],
         "c": 0,
@@ -4880,12 +4880,12 @@ window.A2_STORIES = [
       {
         "q": "How far did he ride to school?",
         "a": [
-          "Several kilometres",
-          "A few metres",
-          "More than fifty kilometres"
+          "Several kilometers",
+          "A few meters",
+          "More than fifty kilometers"
         ],
         "c": 0,
-        "why": "Her sabah okula birkaç kilometre bisiklet sürerdi."
+        "why": "Her sabah okula birkaç kilometer bisiklet sürerdi."
       },
       {
         "q": "Why was Anna surprised?",
@@ -5442,7 +5442,7 @@ window.A2_STORIES = [
     "unit": "Airport · Passport control",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Border Officer: Good morning. May I see your passport, please?\nTraveller: Of course. Here you are.\nBorder Officer: What is the purpose of your visit?\nTraveller: I'm here on holiday. My wife and I are planning to spend ten days in London.\nBorder Officer: Where will you be staying?\nTraveller: At a hotel near King's Cross. I have the booking confirmation here.\nBorder Officer: Do you have a return ticket?\nTraveller: Yes. We fly home next Sunday.\nBorder Officer: What do you plan to do during your stay?\nTraveller: We'd like to visit a few museums, see the main sights and meet some friends who live in the city.\nBorder Officer: Are you carrying anything for someone else?\nTraveller: No, just our own luggage.\nBorder Officer: How will you pay for your expenses?\nTraveller: We have credit cards and some cash.\nBorder Officer: Thank you. Enjoy your stay.\nTraveller: Thank you. Have a good day.",
+    "text": "Border Officer: Good morning. May I see your passport, please?\nTraveler: Of course. Here you are.\nBorder Officer: What is the purpose of your visit?\nTraveler: I'm here on vacation. My wife and I are planning to spend ten days in London.\nBorder Officer: Where will you be staying?\nTraveler: At a hotel near King's Cross. I have the booking confirmation here.\nBorder Officer: Do you have a return ticket?\nTraveler: Yes. We fly home next Sunday.\nBorder Officer: What do you plan to do during your stay?\nTraveler: We'd like to visit a few museums, see the main sights and meet some friends who live in the city.\nBorder Officer: Are you carrying anything for someone else?\nTraveler: No, just our own luggage.\nBorder Officer: How will you pay for your expenses?\nTraveler: We have credit cards and some cash.\nBorder Officer: Thank you. Enjoy your stay.\nTraveler: Thank you. Have a good day.",
     "tr": "Pasaport Polisi: Günaydın. Pasaportunuzu görebilir miyim lütfen?\nYolcu: Elbette. Buyurun.\nPasaport Polisi: Ziyaretinizin amacı nedir?\nYolcu: Tatil için geldim. Eşimle Londra'da on gün geçirmeyi planlıyoruz.\nPasaport Polisi: Nerede kalacaksınız?\nYolcu: King's Cross yakınlarında bir otelde. Rezervasyon onayı burada.\nPasaport Polisi: Dönüş biletiniz var mı?\nYolcu: Evet. Gelecek pazar eve uçacağız.\nPasaport Polisi: Konaklamanız sırasında ne yapmayı planlıyorsunuz?\nYolcu: Birkaç müzeyi ziyaret etmek, başlıca turistik yerleri görmek ve şehirde yaşayan arkadaşlarımızla buluşmak istiyoruz.\nPasaport Polisi: Başka biri için yanınızda herhangi bir şey taşıyor musunuz?\nYolcu: Hayır, yalnızca kendi valizlerimiz var.\nPasaport Polisi: Masraflarınızı nasıl karşılayacaksınız?\nYolcu: Kredi kartlarımız ve biraz nakit paramız var.\nPasaport Polisi: Teşekkür ederim. İyi tatiller.\nYolcu: Teşekkür ederim. İyi günler.",
     "focus": "Polite requests · Present Continuous · going to · travel purpose",
     "words": [
@@ -5451,7 +5451,7 @@ window.A2_STORIES = [
         "ziyaretinizin amacı"
       ],
       [
-        "on holiday",
+        "on vacation",
         "tatilde"
       ],
       [
@@ -5491,7 +5491,7 @@ window.A2_STORIES = [
         "Amaç; maksat"
       ],
       [
-        "I'm here on holiday",
+        "I'm here on vacation",
         "Tatil için buradayım."
       ],
       [
@@ -5523,7 +5523,7 @@ window.A2_STORIES = [
       {
         "q": "Why are the visitors traveling to London?",
         "a": [
-          "For a holiday",
+          "For a vacation",
           "To start a new job",
           "To attend a course"
         ],
@@ -5858,7 +5858,7 @@ window.A2_STORIES = [
     "unit": "Hotel · Check-in",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Receptionist: Good afternoon. Welcome to the Riverside Hotel. How can I help you?\nGuest: Hello. I have a reservation for three nights under the name Demir.\nReceptionist: Let me check. Yes, I have found it. Could I see your passport, please?\nGuest: Certainly. Here you are.\nReceptionist: Thank you. You have booked a double room with breakfast included.\nGuest: That's right. Is the room ready now?\nReceptionist: I'm afraid housekeeping is still preparing it. Check-in normally begins at two, but I can store your luggage if you would like to go out.\nGuest: That's helpful. Could you tell me what time breakfast is served?\nReceptionist: From seven until ten on the first floor.\nGuest: And what time should we check out?\nReceptionist: By eleven on the morning of your departure.\nGuest: Is Wi-Fi available in the room?\nReceptionist: Yes. The password is printed on your key card holder.\nGuest: Great. Could you also show me where the lift is?\nReceptionist: Certainly. It's around the corner on your left. Enjoy your stay.\nGuest: Thank you for your help.",
+    "text": "Receptionist: Good afternoon. Welcome to the Riverside Hotel. How can I help you?\nGuest: Hello. I have a reservation for three nights under the name Demir.\nReceptionist: Let me check. Yes, I have found it. Could I see your passport, please?\nGuest: Certainly. Here you are.\nReceptionist: Thank you. You have booked a double room with breakfast included.\nGuest: That's right. Is the room ready now?\nReceptionist: I'm afraid housekeeping is still preparing it. Check-in normally begins at two, but I can store your luggage if you would like to go out.\nGuest: That's helpful. Could you tell me what time breakfast is served?\nReceptionist: From seven until ten on the first floor.\nGuest: And what time should we check out?\nReceptionist: By eleven on the morning of your departure.\nGuest: Is Wi-Fi available in the room?\nReceptionist: Yes. The password is printed on your key card holder.\nGuest: Great. Could you also show me where the elevator is?\nReceptionist: Certainly. It's around the corner on your left. Enjoy your stay.\nGuest: Thank you for your help.",
     "tr": "Resepsiyonist: İyi günler. Riverside Otel'e hoş geldiniz. Size nasıl yardımcı olabilirim?\nMisafir: Merhaba. Demir adına üç gecelik rezervasyonum var.\nResepsiyonist: Kontrol edeyim. Evet, buldum. Pasaportunuzu görebilir miyim lütfen?\nMisafir: Elbette. Buyurun.\nResepsiyonist: Teşekkürler. Kahvaltı dâhil çift kişilik oda ayırtmışsınız.\nMisafir: Doğru. Oda şu anda hazır mı?\nResepsiyonist: Maalesef kat hizmetleri hâlâ odayı hazırlıyor. Giriş normalde saat ikide başlıyor ama dışarı çıkmak isterseniz valizlerinizi muhafaza edebilirim.\nMisafir: Çok iyi olur. Kahvaltının saat kaçta servis edildiğini söyleyebilir misiniz?\nResepsiyonist: Birinci katta sabah yediden ona kadar.\nMisafir: Peki ayrılacağımız gün saat kaçta çıkış yapmalıyız?\nResepsiyonist: Ayrılacağınız gün sabah saat on bire kadar.\nMisafir: Odada Wi-Fi var mı?\nResepsiyonist: Evet. Şifre oda kartı kılıfınızın üzerine basılmış.\nMisafir: Harika. Asansörün nerede olduğunu da gösterebilir misiniz?\nResepsiyonist: Elbette. Köşeyi dönünce solunuzda. İyi konaklamalar.\nMisafir: Yardımınız için teşekkür ederim.",
     "focus": "Hotel vocabulary · Past Simple reservation · polite questions",
     "words": [
@@ -6516,7 +6516,7 @@ window.A2_STORIES = [
     "unit": "Airport · Information",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Traveller: Excuse me. My flight has been delayed. Could you give me some information?\nStaff: Certainly. What's your flight number?\nTraveller: BA276 to London.\nStaff: Let me check. It is now expected to leave at 4:45.\nTraveller: How long is the delay?\nStaff: About two hours.\nTraveller: Will I miss my connecting flight?\nStaff: Please speak to your airline. They can help you change your connection.\nTraveller: Where is the airline desk?\nStaff: It's opposite the coffee shop, near Gate 12.\nTraveller: Thank you. Is there a place to charge my phone?\nStaff: Yes, there are charging points beside the windows.\nTraveller: That's helpful. Thank you very much.",
+    "text": "traveler: Excuse me. My flight has been delayed. Could you give me some information?\nStaff: Certainly. What's your flight number?\ntraveler: BA276 to London.\nStaff: Let me check. It is now expected to leave at 4:45.\ntraveler: How long is the delay?\nStaff: About two hours.\ntraveler: Will I miss my connecting flight?\nStaff: Please speak to your airline. They can help you change your connection.\ntraveler: Where is the airline desk?\nStaff: It's opposite the coffee shop, near Gate 12.\ntraveler: Thank you. Is there a place to charge my phone?\nStaff: Yes, there are charging points beside the windows.\ntraveler: That's helpful. Thank you very much.",
     "tr": "Yolcu: Affedersiniz. Uçağım ertelendi. Bana bilgi verebilir misiniz?\nGörevli: Elbette. Uçuş numaranız nedir?\nYolcu: Londra'ya BA276.\nGörevli: Kontrol edeyim. Şu anda saat 16.45'te kalkması bekleniyor.\nYolcu: Gecikme ne kadar?\nGörevli: Yaklaşık iki saat.\nYolcu: Aktarmalı uçuşumu kaçıracak mıyım?\nGörevli: Lütfen havayolu şirketinizle konuşun. Aktarmanızı değiştirmenize yardımcı olabilirler.\nYolcu: Havayolu masası nerede?\nGörevli: Kahve dükkânının karşısında, 12 numaralı kapının yakınında.\nYolcu: Teşekkür ederim. Telefonumu şarj edebileceğim bir yer var mı?\nGörevli: Evet, pencerelerin yanında şarj noktaları var.\nYolcu: Çok yardımcı oldunuz. Çok teşekkür ederim.",
     "focus": "Airport problems · Could you...? · will / expected to",
     "words": [
@@ -6597,7 +6597,7 @@ window.A2_STORIES = [
         "why": "Görevli gecikmenin yaklaşık iki saat olduğunu söylüyor."
       },
       {
-        "q": "Who should the traveller speak to about the connection?",
+        "q": "Who should the traveler speak to about the connection?",
         "a": [
           "The hotel",
           "The airline",
@@ -6607,7 +6607,7 @@ window.A2_STORIES = [
         "why": "Aktarma için havayolu şirketiyle konuşması isteniyor."
       },
       {
-        "q": "Where can the traveller charge a phone?",
+        "q": "Where can the traveler charge a phone?",
         "a": [
           "Beside the windows",
           "At Gate 2",
@@ -6637,7 +6637,7 @@ window.A2_STORIES = [
         "why": "Görevli yeni kalkış saatinin 4.45 olduğunu belirtiyor."
       },
       {
-        "q": "Why is the traveller worried about the connecting flight?",
+        "q": "Why is the traveler worried about the connecting flight?",
         "a": [
           "The first flight is delayed.",
           "The gate is closed.",
@@ -6657,7 +6657,7 @@ window.A2_STORIES = [
         "why": "Havayolu bankosu kahve dükkânının karşısında."
       },
       {
-        "q": "What should the traveller do to change the connection?",
+        "q": "What should the traveler do to change the connection?",
         "a": [
           "Speak to the airline",
           "Buy a new phone",
@@ -6677,7 +6677,7 @@ window.A2_STORIES = [
         "why": "Görevli şarj noktalarının pencerelerin yanında olduğunu söylüyor."
       },
       {
-        "q": "What does the traveller ask about after the delay?",
+        "q": "What does the traveler ask about after the delay?",
         "a": [
           "A place to charge a phone",
           "A hotel room",
@@ -8153,7 +8153,7 @@ window.A2_STORIES = [
         "a": [
           "Go straight and take the escalator up one floor",
           "Turn left and go downstairs",
-          "Take a lift to the ground floor"
+          "Take a lift to the first floor"
         ],
         "c": 0,
         "why": "Düz gidip yürüyen merdivenle bir kat yukarı çıkması gerekiyor."
@@ -8382,7 +8382,7 @@ window.A2_STORIES = [
     "unit": "Hotel · Waiting for a room",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Guest: Hello. I'm here to check in. The reservation is under Kaya.\nReceptionist: Welcome. I'm afraid your room isn't ready yet.\nGuest: Oh, I see. What time will it be ready?\nReceptionist: In about thirty minutes.\nGuest: Could I leave my bags here while I wait?\nReceptionist: Certainly. We can store them safely.\nGuest: Is there somewhere I can sit and have a coffee?\nReceptionist: Yes, the lounge is just behind you.\nGuest: Thank you. Could you call me when the room is ready?\nReceptionist: Of course. May I have your mobile number?\nGuest: Certainly. It's 07...",
+    "text": "Guest: Hello. I'm here to check in. The reservation is under Kaya.\nReceptionist: Welcome. I'm afraid your room isn't ready yet.\nGuest: Oh, I see. What time will it be ready?\nReceptionist: In about thirty minutes.\nGuest: Could I leave my bags here while I wait?\nReceptionist: Certainly. We can store them safely.\nGuest: Is there somewhere I can sit and have a coffee?\nReceptionist: Yes, the lounge is just behind you.\nGuest: Thank you. Could you call me when the room is ready?\nReceptionist: Of course. May I have your cell phone number?\nGuest: Certainly. It's 07...",
     "tr": "Misafir: Merhaba. Giriş yapmak için geldim. Rezervasyon Kaya adına.\nResepsiyonist: Hoş geldiniz. Korkarım odanız henüz hazır değil.\nMisafir: Anladım. Saat kaçta hazır olur?\nResepsiyonist: Yaklaşık otuz dakika içinde.\nMisafir: Beklerken çantalarımı burada bırakabilir miyim?\nResepsiyonist: Elbette. Onları güvenli bir şekilde saklayabiliriz.\nMisafir: Oturup kahve içebileceğim bir yer var mı?\nResepsiyonist: Evet, salon hemen arkanızda.\nMisafir: Teşekkürler. Oda hazır olduğunda beni arayabilir misiniz?\nResepsiyonist: Elbette. Cep telefonu numaranızı alabilir miyim?\nMisafir: Tabii. 07...",
     "focus": "Hotel · yet / when · polite requests",
     "words": [
@@ -8407,7 +8407,7 @@ window.A2_STORIES = [
         "bekleme salonu"
       ],
       [
-        "mobile number",
+        "cell phone number",
         "cep telefonu numarası"
       ],
       [
@@ -8522,7 +8522,7 @@ window.A2_STORIES = [
         "q": "Where is the lounge?",
         "a": [
           "Just behind the guest",
-          "Next to the car park",
+          "Next to the parking lot",
           "On the top floor"
         ],
         "c": 0,
@@ -8531,7 +8531,7 @@ window.A2_STORIES = [
       {
         "q": "What does the receptionist ask for?",
         "a": [
-          "The guest's mobile number",
+          "The guest's cell phone number",
           "The guest's home address",
           "A second payment"
         ],
@@ -8556,7 +8556,7 @@ window.A2_STORIES = [
     "unit": "Hotel · Hotel facilities",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Guest: Excuse me. Could you tell me the Wi-Fi password?\nReceptionist: Certainly. It's written on your room card.\nGuest: I can't see it. Could you write it down for me?\nReceptionist: Of course. Here you are.\nGuest: Thank you. Is the Wi-Fi free throughout the hotel?\nReceptionist: Yes, it is. You can use it in your room and in the lobby.\nGuest: Great. Is there a printer I can use?\nReceptionist: Yes, near the business center on the ground floor.\nGuest: Perfect. I need to print my boarding pass.\nReceptionist: No problem. We can help you with that.",
+    "text": "Guest: Excuse me. Could you tell me the Wi-Fi password?\nReceptionist: Certainly. It's written on your room card.\nGuest: I can't see it. Could you write it down for me?\nReceptionist: Of course. Here you are.\nGuest: Thank you. Is the Wi-Fi free throughout the hotel?\nReceptionist: Yes, it is. You can use it in your room and in the lobby.\nGuest: Great. Is there a printer I can use?\nReceptionist: Yes, near the business center on the first floor.\nGuest: Perfect. I need to print my boarding pass.\nReceptionist: No problem. We can help you with that.",
     "tr": "Misafir: Affedersiniz. Wi-Fi şifresini söyleyebilir misiniz?\nResepsiyonist: Elbette. Oda kartınızın üzerine yazılmış.\nMisafir: Göremiyorum. Benim için yazabilir misiniz?\nResepsiyonist: Elbette. Buyurun.\nMisafir: Teşekkürler. Otelin her yerinde Wi-Fi ücretsiz mi?\nResepsiyonist: Evet. Odanızda ve lobide kullanabilirsiniz.\nMisafir: Harika. Kullanabileceğim bir yazıcı var mı?\nResepsiyonist: Evet, zemin kattaki iş merkezinin yakınında.\nMisafir: Harika. Biniş kartımı yazdırmam gerekiyor.\nResepsiyonist: Sorun değil. Size bu konuda yardımcı olabiliriz.",
     "focus": "Hotel facilities · Could you tell me...? · can",
     "words": [
@@ -8581,7 +8581,7 @@ window.A2_STORIES = [
         "iş merkezi"
       ],
       [
-        "ground floor",
+        "first floor",
         "zemin kat"
       ],
       [
@@ -8681,7 +8681,7 @@ window.A2_STORIES = [
       {
         "q": "On which floor is the business center?",
         "a": [
-          "On the ground floor",
+          "On the first floor",
           "On the first floor",
           "On the top floor"
         ],
@@ -8691,7 +8691,7 @@ window.A2_STORIES = [
       {
         "q": "Where is the printer?",
         "a": [
-          "Near the business center on the ground floor",
+          "Near the business center on the first floor",
           "In the restaurant",
           "On the top floor"
         ],
@@ -8876,7 +8876,7 @@ window.A2_STORIES = [
     "unit": "Airport · Car rental",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Customer: Hello. I have a car reservation under the name Yilmaz.\nAgent: Welcome. Could I see your driving license and passport?\nCustomer: Certainly. Here they are.\nAgent: Thank you. You booked a small automatic car for four days.\nCustomer: That's right. Is insurance included?\nAgent: Basic insurance is included, but extra cover is available.\nCustomer: What does the extra cover include?\nAgent: It reduces the amount you pay if the car is damaged.\nCustomer: I see. Where do I collect the car?\nAgent: In the car park outside. I'll show you on the map.\nCustomer: Thank you.",
+    "text": "Customer: Hello. I have a car reservation under the name Yilmaz.\nAgent: Welcome. Could I see your driving license and passport?\nCustomer: Certainly. Here they are.\nAgent: Thank you. You booked a small automatic car for four days.\nCustomer: That's right. Is insurance included?\nAgent: Basic insurance is included, but extra cover is available.\nCustomer: What does the extra cover include?\nAgent: It reduces the amount you pay if the car is damaged.\nCustomer: I see. Where do I collect the car?\nAgent: In the parking lot outside. I'll show you on the map.\nCustomer: Thank you.",
     "tr": "Müşteri: Merhaba. Yılmaz adına araç rezervasyonum var.\nGörevli: Hoş geldiniz. Ehliyetinizi ve pasaportunuzu görebilir miyim?\nMüşteri: Elbette. Buyurun.\nGörevli: Teşekkürler. Dört günlüğüne küçük otomatik bir araç ayırtmışsınız.\nMüşteri: Doğru. Sigorta dâhil mi?\nGörevli: Temel sigorta dâhil ama ek güvence mevcut.\nMüşteri: Ek güvence neleri kapsıyor?\nGörevli: Araç hasar görürse ödeyeceğiniz tutarı azaltır.\nMüşteri: Anladım. Arabayı nereden teslim alacağım?\nGörevli: Dışarıdaki otoparktan. Haritada göstereyim.\nMüşteri: Teşekkür ederim.",
     "focus": "Car rental · Past booking · included / available",
     "words": [
@@ -8966,7 +8966,7 @@ window.A2_STORIES = [
         "q": "Where can the customer collect the car?",
         "a": [
           "At the hotel",
-          "In the car park outside",
+          "In the parking lot outside",
           "At the train station"
         ],
         "c": 1,
@@ -9025,7 +9025,7 @@ window.A2_STORIES = [
       {
         "q": "Where will the customer collect the car?",
         "a": [
-          "In the outside car park",
+          "In the outside parking lot",
           "At the hotel reception",
           "Inside the airport terminal"
         ],
@@ -9035,7 +9035,7 @@ window.A2_STORIES = [
       {
         "q": "What does the agent offer to show?",
         "a": [
-          "The car park location on a map",
+          "The parking lot location on a map",
           "The nearest petrol station",
           "A list of restaurants"
         ],
@@ -9216,7 +9216,7 @@ window.A2_STORIES = [
     "unit": "Hotel · Breakfast",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Guest: Good morning. Is breakfast included with my room?\nStaff: Yes, it is. Breakfast is served in the restaurant on the ground floor.\nGuest: What time does it finish?\nStaff: At ten thirty on weekdays and eleven on weekends.\nGuest: Do you have vegetarian options?\nStaff: Yes. We have fruit, cereal, eggs and hot dishes.\nGuest: Could I have some coffee and toast, please?\nStaff: Certainly. Would you like white or brown toast?\nGuest: Brown, please. Is there a table outside?\nStaff: Yes, but it may be a little cold this morning.\nGuest: That's fine. Thank you.",
+    "text": "Guest: Good morning. Is breakfast included with my room?\nStaff: Yes, it is. Breakfast is served in the restaurant on the first floor.\nGuest: What time does it finish?\nStaff: At ten thirty on weekdays and eleven on weekends.\nGuest: Do you have vegetarian options?\nStaff: Yes. We have fruit, cereal, eggs and hot dishes.\nGuest: Could I have some coffee and toast, please?\nStaff: Certainly. Would you like white or brown toast?\nGuest: Brown, please. Is there a table outside?\nStaff: Yes, but it may be a little cold this morning.\nGuest: That's fine. Thank you.",
     "tr": "Misafir: Günaydın. Kahvaltı oda ücretine dâhil mi?\nGörevli: Evet. Kahvaltı zemin kattaki restoranda servis edilir.\nMisafir: Saat kaçta bitiyor?\nGörevli: Hafta içi 10.30'da, hafta sonları 11'de.\nMisafir: Vejetaryen seçenekleriniz var mı?\nGörevli: Evet. Meyve, gevrek, yumurta ve sıcak yemeklerimiz var.\nMisafir: Biraz kahve ve kızarmış ekmek alabilir miyim lütfen?\nGörevli: Elbette. Beyaz mı kepekli mi istersiniz?\nMisafir: Kepekli lütfen. Dışarıda masa var mı?\nGörevli: Evet ama bu sabah biraz soğuk olabilir.\nMisafir: Sorun değil. Teşekkürler.",
     "focus": "Hotel breakfast · Is breakfast included? · would like",
     "words": [
@@ -9229,7 +9229,7 @@ window.A2_STORIES = [
         "servis edilir"
       ],
       [
-        "ground floor",
+        "first floor",
         "zemin kat"
       ],
       [
@@ -9281,7 +9281,7 @@ window.A2_STORIES = [
       {
         "q": "Where is breakfast served?",
         "a": [
-          "In the hotel restaurant on the ground floor",
+          "In the hotel restaurant on the first floor",
           "In the guest's room",
           "Outside the hotel"
         ],
@@ -9321,7 +9321,7 @@ window.A2_STORIES = [
       {
         "q": "Where is the breakfast restaurant?",
         "a": [
-          "On the ground floor",
+          "On the first floor",
           "On the fifth floor",
           "Outside the hotel"
         ],
@@ -9453,7 +9453,7 @@ window.A2_STORIES = [
         "a": [
           "A room with a sea view",
           "A room near the lift",
-          "A room on the ground floor"
+          "A room on the first floor"
         ],
         "c": 0,
         "why": "Misafir deniz manzaralı oda istiyor."
@@ -9492,7 +9492,7 @@ window.A2_STORIES = [
         "q": "Which room is available?",
         "a": [
           "A sea-view room on the fifth floor",
-          "A room on the ground floor",
+          "A room on the first floor",
           "A room beside the lift"
         ],
         "c": 0,
@@ -9861,7 +9861,7 @@ window.A2_STORIES = [
         "why": "Araçta yerleşik navigasyon sistemi bulunuyor."
       },
       {
-        "q": "Where is the car parked?",
+        "q": "Where is the parking loted?",
         "a": [
           "In space 24",
           "In space 12",
@@ -9888,7 +9888,7 @@ window.A2_STORIES = [
     "unit": "Airport · Lost property",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Traveller: Excuse me. My suitcase hasn't arrived.\nStaff: I'm sorry about that. Could you describe it?\nTraveller: It's a medium-sized blue suitcase with a red tag.\nStaff: Do you have your baggage receipt?\nTraveller: Yes. Here is the number.\nStaff: Thank you. I'll make a report.\nTraveller: When will I hear from you?\nStaff: We will contact you as soon as we find it.\nTraveller: Can you deliver it to my hotel?\nStaff: Yes, if we locate it today.\nTraveller: Thank you. This is my hotel address.\nStaff: That's fine. Please keep this reference number.\nTraveller: I will.",
+    "text": "traveler: Excuse me. My suitcase hasn't arrived.\nStaff: I'm sorry about that. Could you describe it?\ntraveler: It's a medium-sized blue suitcase with a red tag.\nStaff: Do you have your baggage receipt?\ntraveler: Yes. Here is the number.\nStaff: Thank you. I'll make a report.\ntraveler: When will I hear from you?\nStaff: We will contact you as soon as we find it.\ntraveler: Can you deliver it to my hotel?\nStaff: Yes, if we locate it today.\ntraveler: Thank you. This is my hotel address.\nStaff: That's fine. Please keep this reference number.\ntraveler: I will.",
     "tr": "Yolcu: Affedersiniz. Bavulum gelmedi.\nGörevli: Buna üzüldüm. Onu tarif edebilir misiniz?\nYolcu: Kırmızı etiketli, orta boy mavi bir bavul.\nGörevli: Bagaj fişiniz var mı?\nYolcu: Evet. Numarası burada.\nGörevli: Teşekkürler. Bir rapor oluşturacağım.\nYolcu: Sizden ne zaman haber alırım?\nGörevli: Onu bulur bulmaz sizinle iletişime geçeceğiz.\nYolcu: Otelime teslim edebilir misiniz?\nGörevli: Evet, bugün bulursak.\nYolcu: Teşekkürler. Otel adresim bu.\nGörevli: Tamam. Lütfen bu referans numarasını saklayın.\nYolcu: Saklayacağım.",
     "focus": "Lost luggage · Present Perfect · will / as soon as",
     "words": [
@@ -9963,7 +9963,7 @@ window.A2_STORIES = [
         "why": "Görevli kayıp bagaj için bir rapor oluşturacağını söylüyor."
       },
       {
-        "q": "Where does the traveller want the suitcase delivered?",
+        "q": "Where does the traveler want the suitcase delivered?",
         "a": [
           "To the airport",
           "To the hotel",
@@ -9973,7 +9973,7 @@ window.A2_STORIES = [
         "why": "Valiz bulunursa yolcunun oteline teslim edilebilecek."
       },
       {
-        "q": "What does the traveller report?",
+        "q": "What does the traveler report?",
         "a": [
           "The suitcase has not arrived.",
           "The suitcase is damaged.",
@@ -9993,7 +9993,7 @@ window.A2_STORIES = [
         "why": "Valizin mavi olduğu ve üzerinde kırmızı bir etiket bulunduğu anlatılıyor."
       },
       {
-        "q": "What does the staff member ask the traveller to describe?",
+        "q": "What does the staff member ask the traveler to describe?",
         "a": [
           "The suitcase",
           "The hotel",
@@ -10003,7 +10003,7 @@ window.A2_STORIES = [
         "why": "Görevli kayıp valizin nasıl göründüğünü tarif etmesini istiyor."
       },
       {
-        "q": "Which document does the traveller show?",
+        "q": "Which document does the traveler show?",
         "a": [
           "The baggage receipt",
           "A boarding pass",
@@ -10023,7 +10023,7 @@ window.A2_STORIES = [
         "why": "Görevli kayıp bagaj için rapor oluşturacağını söylüyor."
       },
       {
-        "q": "When will the staff contact the traveller?",
+        "q": "When will the staff contact the traveler?",
         "a": [
           "As soon as they find the suitcase",
           "Only next week",
@@ -10033,7 +10033,7 @@ window.A2_STORIES = [
         "why": "Valiz bulunur bulunmaz yolcuyla iletişime geçecekler."
       },
       {
-        "q": "What should the traveller keep?",
+        "q": "What should the traveler keep?",
         "a": [
           "The reference number",
           "The luggage tag from another bag",
@@ -10240,7 +10240,7 @@ window.A2_STORIES = [
     "unit": "Hotel · Waiting for a room",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Guest: Hello. I've arrived, but my room isn't ready yet.\nReceptionist: I'm very sorry. Housekeeping needs another twenty minutes.\nGuest: I understand. Is there somewhere I can wait?\nReceptionist: Certainly. You can sit in the lounge.\nGuest: Could you look after my bags, please?\nReceptionist: Of course. We can store them behind the desk.\nGuest: Is breakfast included tomorrow?\nReceptionist: Yes, breakfast is served from seven.\nGuest: Thank you. Could you call me when the room is ready?\nReceptionist: Certainly. May I have your mobile number?\nGuest: Yes, it's 07700 123456.\nReceptionist: Thank you. Please enjoy a drink while you wait.",
+    "text": "Guest: Hello. I've arrived, but my room isn't ready yet.\nReceptionist: I'm very sorry. Housekeeping needs another twenty minutes.\nGuest: I understand. Is there somewhere I can wait?\nReceptionist: Certainly. You can sit in the lounge.\nGuest: Could you look after my bags, please?\nReceptionist: Of course. We can store them behind the desk.\nGuest: Is breakfast included tomorrow?\nReceptionist: Yes, breakfast is served from seven.\nGuest: Thank you. Could you call me when the room is ready?\nReceptionist: Certainly. May I have your cell phone number?\nGuest: Yes, it's 07700 123456.\nReceptionist: Thank you. Please enjoy a drink while you wait.",
     "tr": "Misafir: Merhaba. Geldim ama odam henüz hazır değil.\nResepsiyonist: Çok özür dilerim. Kat hizmetlerinin yirmi dakikaya daha ihtiyacı var.\nMisafir: Anlıyorum. Bekleyebileceğim bir yer var mı?\nResepsiyonist: Elbette. Dinlenme salonunda oturabilirsiniz.\nMisafir: Çantalarıma bakabilir misiniz lütfen?\nResepsiyonist: Tabii. Onları bankonun arkasında saklayabiliriz.\nMisafir: Yarın kahvaltı dâhil mi?\nResepsiyonist: Evet, kahvaltı saat yediden itibaren servis edilir.\nMisafir: Teşekkürler. Oda hazır olduğunda beni arayabilir misiniz?\nResepsiyonist: Elbette. Cep telefonu numaranızı alabilir miyim?\nMisafir: Evet, 07700 123456.\nResepsiyonist: Teşekkürler. Beklerken bir içecek alabilirsiniz.",
     "focus": "Hotel check-in delay · Present Perfect · when clauses",
     "words": [
@@ -10273,7 +10273,7 @@ window.A2_STORIES = [
         "servis edilir"
       ],
       [
-        "mobile number",
+        "cell phone number",
         "cep telefonu numarası"
       ],
       [
@@ -10393,7 +10393,7 @@ window.A2_STORIES = [
       {
         "q": "What information does the receptionist request?",
         "a": [
-          "A mobile number",
+          "A cell phone number",
           "A passport number",
           "A home address"
         ],
@@ -10580,16 +10580,16 @@ window.A2_STORIES = [
     "prompt": "Otelde Wi-Fi'ye bağlanamadığını ve spor salonunun saatini sor."
   },
   {
-    "title": "Finding a Public Toilet",
+    "title": "Finding a public restroom",
     "unit": "City tour · Facilities",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Tourist: Excuse me. Is there a public toilet nearby?\nLocal: Yes. There is one inside the shopping center.\nTourist: Is it free to use?\nLocal: Yes, it is free on the ground floor.\nTourist: How do I get there?\nLocal: Cross the road and use the main entrance.\nTourist: Should I turn left or right inside?\nLocal: Turn right. The toilets are next to the information desk.\nTourist: Thank you. Are there accessible toilets as well?\nLocal: Yes, there are. They are clearly marked.\nTourist: That's good to know. Thanks for your help.",
+    "text": "Tourist: Excuse me. Is there a public restroom nearby?\nLocal: Yes. There is one inside the shopping center.\nTourist: Is it free to use?\nLocal: Yes, it is free on the first floor.\nTourist: How do I get there?\nLocal: Cross the road and use the main entrance.\nTourist: Should I turn left or right inside?\nLocal: Turn right. The toilets are next to the information desk.\nTourist: Thank you. Are there accessible toilets as well?\nLocal: Yes, there are. They are clearly marked.\nTourist: That's good to know. Thanks for your help.",
     "tr": "Turist: Affedersiniz. Yakınlarda umumi tuvalet var mı?\nYerel kişi: Evet. Alışveriş merkezinin içinde bir tane var.\nTurist: Kullanmak ücretsiz mi?\nYerel kişi: Evet, zemin katta ücretsiz.\nTurist: Oraya nasıl gidebilirim?\nYerel kişi: Yolu geçin ve ana girişi kullanın.\nTurist: İçeride sola mı sağa mı dönmeliyim?\nYerel kişi: Sağa dönün. Tuvaletler danışma masasının yanında.\nTurist: Teşekkürler. Engelli tuvaleti de var mı?\nYerel kişi: Evet, var. Açıkça işaretlenmişler.\nTurist: Bunu bilmek güzel. Yardımınız için teşekkürler.",
     "focus": "City facilities · Is there...? · Directions",
     "words": [
       [
-        "ground floor",
+        "first floor",
         "zemin kat"
       ],
       [
@@ -10601,7 +10601,7 @@ window.A2_STORIES = [
         "açıkça"
       ],
       [
-        "Public toilet",
+        "public restroom",
         "umumi tuvalet"
       ],
       [
@@ -10667,7 +10667,7 @@ window.A2_STORIES = [
     ],
     "questions": [
       {
-        "q": "Where is the public toilet?",
+        "q": "Where is the public restroom?",
         "a": [
           "Inside the shopping center",
           "At the bus stop",
@@ -10679,7 +10679,7 @@ window.A2_STORIES = [
       {
         "q": "Is it free?",
         "a": [
-          "Yes, on the ground floor",
+          "Yes, on the first floor",
           "No, it costs one pound",
           "Only for customers"
         ],
@@ -10709,7 +10709,7 @@ window.A2_STORIES = [
       {
         "q": "Is the toilet free to use?",
         "a": [
-          "Yes, on the ground floor",
+          "Yes, on the first floor",
           "No, it costs two pounds",
           "Only for staff"
         ],
@@ -10721,7 +10721,7 @@ window.A2_STORIES = [
         "a": [
           "The main entrance",
           "The side entrance",
-          "The car park entrance"
+          "The parking lot entrance"
         ],
         "c": 0,
         "why": "Yerel kişi ana girişi kullanmasını söylüyor."
@@ -11438,7 +11438,7 @@ window.A2_STORIES = [
     "unit": "Airport · Security",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Officer: Good morning. Please place your bag on the belt.\nTraveller: Certainly. Do I need to take my laptop out?\nOfficer: Yes, please put it in a separate tray.\nTraveller: What about my phone and keys?\nOfficer: Put them in the tray too.\nTraveller: Should I remove my jacket?\nOfficer: Yes, and please take off your belt.\nTraveller: All right. Can I take this bottle of water through?\nOfficer: I'm afraid not. You need to leave it here.\nTraveller: I understand. Is this the right queue for international flights?\nOfficer: Yes, it is. Please walk through the scanner when I tell you.\nTraveller: Thank you.",
+    "text": "Officer: Good morning. Please place your bag on the belt.\ntraveler: Certainly. Do I need to take my laptop out?\nOfficer: Yes, please put it in a separate tray.\ntraveler: What about my phone and keys?\nOfficer: Put them in the tray too.\ntraveler: Should I remove my jacket?\nOfficer: Yes, and please take off your belt.\ntraveler: All right. Can I take this bottle of water through?\nOfficer: I'm afraid not. You need to leave it here.\ntraveler: I understand. Is this the right line for international flights?\nOfficer: Yes, it is. Please walk through the scanner when I tell you.\ntraveler: Thank you.",
     "tr": "Görevli: Günaydın. Lütfen çantanızı banda koyun.\nYolcu: Elbette. Dizüstü bilgisayarımı çıkarmam gerekiyor mu?\nGörevli: Evet, lütfen ayrı bir tepsiye koyun.\nYolcu: Telefonum ve anahtarlarım ne olacak?\nGörevli: Onları da tepsiye koyun.\nYolcu: Ceketimi çıkarmalı mıyım?\nGörevli: Evet ve lütfen kemerinizi de çıkarın.\nYolcu: Tamam. Bu su şişesini geçirebilir miyim?\nGörevli: Korkarım hayır. Onu burada bırakmanız gerekiyor.\nYolcu: Anlıyorum. Uluslararası uçuşlar için doğru kuyruk bu mu?\nGörevli: Evet. Size söylediğimde tarayıcıdan geçin.\nYolcu: Teşekkür ederim.",
     "focus": "Airport security · Need to / should · Imperatives",
     "words": [
@@ -11451,7 +11451,7 @@ window.A2_STORIES = [
         "tepsi"
       ],
       [
-        "queue",
+        "line",
         "kuyruk"
       ],
       [
@@ -11493,7 +11493,7 @@ window.A2_STORIES = [
     ],
     "questions": [
       {
-        "q": "Where should the traveller put the laptop?",
+        "q": "Where should the traveler put the laptop?",
         "a": [
           "In a separate tray",
           "In the suitcase",
@@ -11503,7 +11503,7 @@ window.A2_STORIES = [
         "why": "Görevli dizüstü bilgisayarın ayrı bir tepsiye konmasını istiyor."
       },
       {
-        "q": "What should the traveller remove?",
+        "q": "What should the traveler remove?",
         "a": [
           "Only shoes",
           "Jacket and belt",
@@ -11523,7 +11523,7 @@ window.A2_STORIES = [
         "why": "Görevli su şişesinin güvenlikten geçirilemeyeceğini söylüyor."
       },
       {
-        "q": "What should the traveller put on the belt?",
+        "q": "What should the traveler put on the belt?",
         "a": [
           "Their bag",
           "Their passport",
@@ -11553,7 +11553,7 @@ window.A2_STORIES = [
         "why": "Görevli telefonla birlikte anahtarların da tepsiye konmasını söylüyor."
       },
       {
-        "q": "Which items of clothing must the traveller remove?",
+        "q": "Which items of clothing must the traveler remove?",
         "a": [
           "Jacket and belt",
           "Shoes and socks",
@@ -11563,7 +11563,7 @@ window.A2_STORIES = [
         "why": "Ceketini çıkarması ve kemerini çıkarması isteniyor."
       },
       {
-        "q": "Can the traveller take the water bottle through security?",
+        "q": "Can the traveler take the water bottle through security?",
         "a": [
           "No",
           "Yes",
@@ -11573,7 +11573,7 @@ window.A2_STORIES = [
         "why": "Su şişesini güvenlikten geçiremeyeceği söyleniyor."
       },
       {
-        "q": "Is this the correct queue for international flights?",
+        "q": "Is this the correct line for international flights?",
         "a": [
           "Yes",
           "No",
@@ -11583,7 +11583,7 @@ window.A2_STORIES = [
         "why": "Görevli bunun uluslararası uçuşlar için doğru sıra olduğunu onaylıyor."
       },
       {
-        "q": "When should the traveller walk through the scanner?",
+        "q": "When should the traveler walk through the scanner?",
         "a": [
           "When the officer tells them",
           "Immediately",
@@ -12904,7 +12904,7 @@ window.A2_STORIES = [
     "unit": "Hotel · A room problem",
     "type": "Hikâye",
     "title": "A Problem at the Hotel",
-    "text": "Daniel checked into a small hotel near the station. When he entered his room, he noticed that the air conditioner was not working. He called reception and explained the problem politely. The receptionist apologised and sent a technician. After ten minutes, the technician fixed the air conditioner. Daniel thanked him and went downstairs for dinner. He was pleased because the staff had solved the problem quickly.",
+    "text": "Daniel checked into a small hotel near the station. When he entered his room, he noticed that the air conditioner was not working. He called reception and explained the problem politely. The receptionist apologized and sent a technician. After ten minutes, the technician fixed the air conditioner. Daniel thanked him and went downstairs for dinner. He was pleased because the staff had solved the problem quickly.",
     "tr": "Daniel istasyon yakınındaki küçük bir otele giriş yaptı. Odasına girdiğinde klimanın çalışmadığını fark etti. Resepsiyonu aradı ve sorunu nazikçe açıkladı. Resepsiyon görevlisi özür diledi ve bir teknisyen gönderdi. On dakika sonra teknisyen klimayı tamir etti. Daniel ona teşekkür etti ve akşam yemeği için aşağı indi. Personel sorunu hızlıca çözdüğü için memnundu.",
     "words": [
       [
@@ -13029,7 +13029,7 @@ window.A2_STORIES = [
       {
         "q": "How did the receptionist respond?",
         "a": [
-          "Apologised and sent a technician",
+          "apologized and sent a technician",
           "Ignored the complaint",
           "Changed the reservation"
         ],
@@ -13580,7 +13580,7 @@ window.A2_STORIES = [
     "unit": "Friendship · Invitation",
     "type": "Hikâye",
     "title": "An Unexpected Invitation",
-    "text": "James was reading at home when his neighbor called. She invited him to a small garden party that evening. James almost said no because he did not know many people in the neighbourhood. Then he decided to go and took a homemade cake with him. The guests welcomed him warmly. He met two people who enjoyed hiking, just like him. By the end of the evening, he had made new friends.",
+    "text": "James was reading at home when his neighbor called. She invited him to a small garden party that evening. James almost said no because he did not know many people in the neighborhood. Then he decided to go and took a homemade cake with him. The guests welcomed him warmly. He met two people who enjoyed hiking, just like him. By the end of the evening, he had made new friends.",
     "tr": "James evde kitap okurken komşusu aradı. Onu o akşam küçük bir bahçe partisine davet etti. James mahallede çok kişiyi tanımadığı için neredeyse hayır diyecekti. Sonra gitmeye karar verdi ve yanında ev yapımı bir kek götürdü. Misafirler onu sıcak karşıladı. Kendisi gibi yürüyüş yapmayı seven iki kişiyle tanıştı. Akşamın sonunda yeni arkadaşlar edinmişti.",
     "words": [
       [
@@ -13588,7 +13588,7 @@ window.A2_STORIES = [
         "komşu"
       ],
       [
-        "neighbourhood",
+        "neighborhood",
         "mahalle"
       ],
       [
@@ -14019,7 +14019,7 @@ window.A2_STORIES = [
       {
         "q": "Why was he worried?",
         "a": [
-          "About a holiday",
+          "About a vacation",
           "About a new job",
           "About his car"
         ],
@@ -14162,7 +14162,7 @@ window.A2_STORIES = [
         "en güzel kısım"
       ]
     ],
-    "focus": "Past Continuous · holiday activities",
+    "focus": "Past Continuous · vacation activities",
     "questions": [
       {
         "q": "Where did the family stay?",
@@ -14272,7 +14272,7 @@ window.A2_STORIES = [
     "unit": "Travel · Luggage",
     "type": "Hikâye",
     "title": "The Wrong Suitcase",
-    "text": "When David reached the hotel, he opened his suitcase and found clothes that did not belong to him. He had taken someone else's black suitcase from the airport carousel. He immediately called the airline's lost-luggage office. A staff member asked him to describe the case and check its label. Fortunately, the other passenger had reported the same mistake. The suitcases were exchanged the next morning, and both travellers continued their holidays.",
+    "text": "When David reached the hotel, he opened his suitcase and found clothes that did not belong to him. He had taken someone else's black suitcase from the airport carousel. He immediately called the airline's lost-luggage office. A staff member asked him to describe the case and check its label. Fortunately, the other passenger had reported the same mistake. The suitcases were exchanged the next morning, and both travelers continued their vacations.",
     "tr": "David otele ulaştığında valizini açtı ve kendisine ait olmayan kıyafetler buldu. Havaalanındaki bagaj bandından başka birinin siyah valizini almıştı. Hemen havayolunun kayıp bagaj ofisini aradı. Bir çalışan ondan valizi tarif etmesini ve etiketini kontrol etmesini istedi. Neyse ki diğer yolcu da aynı hatayı bildirmişti. Ertesi sabah valizler değiştirildi ve iki yolcu da tatillerine devam etti.",
     "words": [
       [
@@ -14458,7 +14458,7 @@ window.A2_STORIES = [
     "unit": "Friendship · Reunion",
     "type": "Hikâye",
     "title": "Meeting an Old Friend",
-    "text": "While waiting for a bus, Helen heard someone say her name. She turned around and recognized Tom, a friend from university whom she had not seen for twelve years. They laughed and talked about their old teachers, shared flat and first jobs. Tom had recently moved back to the city, so they exchanged phone numbers and arranged to meet for lunch. Helen went home smiling, surprised by how quickly old friendships could feel familiar again.",
+    "text": "While waiting for a bus, Helen heard someone say her name. She turned around and recognized Tom, a friend from university whom she had not seen for twelve years. They laughed and talked about their old teachers, shared apartment and first jobs. Tom had recently moved back to the city, so they exchanged phone numbers and arranged to meet for lunch. Helen went home smiling, surprised by how quickly old friendships could feel familiar again.",
     "tr": "Helen otobüs beklerken birinin adını söylediğini duydu. Döndü ve üniversiteden on iki yıldır görmediği arkadaşı Tom'u tanıdı. Gülüp eski öğretmenleri, paylaştıkları evi ve ilk işlerini konuştular. Tom yakın zamanda şehre geri taşınmıştı, bu yüzden telefon numaralarını değiştirdiler ve öğle yemeğinde buluşmak için anlaştılar. Helen eski dostlukların ne kadar çabuk yeniden tanıdık hissettirebildiğine şaşırarak gülümseyerek eve gitti.",
     "words": [
       [
@@ -14486,7 +14486,7 @@ window.A2_STORIES = [
         "görmemişti"
       ],
       [
-        "Shared flat",
+        "Shared apartment",
         "paylaşımlı daire"
       ],
       [
@@ -14577,8 +14577,8 @@ window.A2_STORIES = [
       {
         "q": "What did they talk about?",
         "a": [
-          "Teachers, their flat and first jobs",
-          "Their children and holidays",
+          "Teachers, their apartment and first jobs",
+          "Their children and vacations",
           "Only the weather"
         ],
         "c": 0,
@@ -15304,7 +15304,7 @@ window.A2_STORIES = [
     "unit": "Neighbor · New beginnings",
     "type": "Hikâye",
     "title": "A New Neighbor",
-    "text": "When a new family moved into the flat upstairs, Peter decided to welcome them. He knocked on their door with a small box of biscuits. The parents introduced themselves and explained that they had moved from another town because of a new job. Their daughter was the same age as Peter's child. A few days later, the children played together in the garden. Soon, the families began sharing useful local information and helping each other.",
+    "text": "When a new family moved into the apartment upstairs, Peter decided to welcome them. He knocked on their door with a small box of biscuits. The parents introduced themselves and explained that they had moved from another town because of a new job. Their daughter was the same age as Peter's child. A few days later, the children played together in the garden. Soon, the families began sharing useful local information and helping each other.",
     "tr": "Üst kattaki daireye yeni bir aile taşınınca Peter onları karşılamaya karar verdi. Küçük bir kutu bisküviyle kapılarını çaldı. Anne baba kendilerini tanıttı ve yeni bir iş nedeniyle başka bir şehirden taşındıklarını açıkladı. Kızları Peter'ın çocuğuyla aynı yaştaydı. Birkaç gün sonra çocuklar bahçede birlikte oynadı. Kısa süre içinde aileler yerel bilgiler paylaşmaya ve birbirlerine yardım etmeye başladı.",
     "words": [
       [
@@ -15377,9 +15377,9 @@ window.A2_STORIES = [
         "why": "Peter hoş geldin demek için onlara bir kutu bisküvi götürdü."
       },
       {
-        "q": "Where was the family's new flat?",
+        "q": "Where was the family's new apartment?",
         "a": [
-          "Upstairs from Peter's flat",
+          "Upstairs from Peter's apartment",
           "Next to the garden",
           "Across the street"
         ],
@@ -15420,8 +15420,8 @@ window.A2_STORIES = [
         "q": "What happened a few days later?",
         "a": [
           "The children played together in the garden.",
-          "The families went on holiday.",
-          "Peter moved to another flat."
+          "The families went on vacation.",
+          "Peter moved to another apartment."
         ],
         "c": 0,
         "why": "Birkaç gün sonra çocuklar bahçede birlikte oynadı."
@@ -15474,7 +15474,7 @@ window.A2_STORIES = [
     "unit": "Restaurant · Review",
     "type": "Hikâye",
     "title": "The Restaurant Review",
-    "text": "After trying a new restaurant, Clara offered to write a review for the neighbourhood website. She described the warm welcome, the fresh ingredients and the reasonable prices. However, she also mentioned that the music had been too loud and that the main course had arrived later than expected. She wanted her review to be fair, so she included both positive and negative points. Several readers thanked her because the details helped them decide whether to visit.",
+    "text": "After trying a new restaurant, Clara offered to write a review for the neighborhood website. She described the warm welcome, the fresh ingredients and the reasonable prices. However, she also mentioned that the music had been too loud and that the main course had arrived later than expected. She wanted her review to be fair, so she included both positive and negative points. Several readers thanked her because the details helped them decide whether to visit.",
     "tr": "Yeni bir restoranı denedikten sonra Clara mahalle internet sitesi için yorum yazmayı teklif etti. Sıcak karşılamayı, taze malzemeleri ve makul fiyatları anlattı. Ancak müziğin fazla yüksek olduğunu ve ana yemeğin beklenenden geç geldiğini de belirtti. Yorumunun adil olmasını istediği için hem olumlu hem olumsuz noktaları ekledi. Ayrıntılar ziyaret edip etmemeye karar vermelerine yardımcı olduğu için birkaç okuyucu ona teşekkür etti.",
     "words": [
       [
@@ -15482,7 +15482,7 @@ window.A2_STORIES = [
         "teklif etti"
       ],
       [
-        "neighbourhood",
+        "neighborhood",
         "mahalle"
       ],
       [
@@ -15567,7 +15567,7 @@ window.A2_STORIES = [
       {
         "q": "Where did Clara plan to publish her review?",
         "a": [
-          "On the neighbourhood website",
+          "On the neighborhood website",
           "In a travel magazine",
           "On the restaurant's menu"
         ],
@@ -15838,7 +15838,7 @@ window.A2_STORIES = [
     "unit": "Travel · Scotland",
     "type": "Hikâye",
     "title": "A Journey to Scotland",
-    "text": "During her holiday, Isabel traveled north by train to explore Scotland. She watched green hills, quiet villages and distant mountains pass by the window. In Edinburgh, she joined a walking tour and learned about the city's history. The following day, she took a bus to a small coastal town, where she tried a local seafood dish. The weather changed several times, but she enjoyed every moment and promised herself to return.",
+    "text": "During her vacation, Isabel traveled north by train to explore Scotland. She watched green hills, quiet villages and distant mountains pass by the window. In Edinburgh, she joined a walking tour and learned about the city's history. The following day, she took a bus to a small coastal town, where she tried a local seafood dish. The weather changed several times, but she enjoyed every moment and promised herself to return.",
     "tr": "Isabel tatili sırasında İskoçya'yı keşfetmek için trenle kuzeye gitti. Pencereden yeşil tepeleri, sakin köyleri ve uzaktaki dağları izledi. Edinburgh'da bir yürüyüş turuna katıldı ve şehrin tarihini öğrendi. Ertesi gün küçük bir sahil kasabasına otobüsle gitti ve yerel bir deniz ürünü yemeği denedi. Hava birkaç kez değişti ama her anın tadını çıkardı ve yeniden dönmeye söz verdi.",
     "words": [
       [
@@ -15965,7 +15965,7 @@ window.A2_STORIES = [
         "why": "Sahil kasabasında yerel bir deniz ürünü yemeği denedi."
       },
       {
-        "q": "What happened to the weather during her holiday?",
+        "q": "What happened to the weather during her vacation?",
         "a": [
           "It changed several times.",
           "It stayed sunny all week.",
@@ -16012,7 +16012,7 @@ window.A2_STORIES = [
     "unit": "Airport · Delays",
     "type": "Hikâye",
     "title": "The Delayed Flight",
-    "text": "When the passengers reached the gate, the airline announced that the flight had been delayed because of bad weather. Some travellers became impatient, but Maya checked the information screen and listened to the announcements. She had already sent a message to the person waiting for her at the destination. The airline offered meal vouchers, so she bought a sandwich and found a quiet seat. Although the delay was inconvenient, she stayed calm and used the time to read.",
+    "text": "When the passengers reached the gate, the airline announced that the flight had been delayed because of bad weather. Some travelers became impatient, but Maya checked the information screen and listened to the announcements. She had already sent a message to the person waiting for her at the destination. The airline offered meal vouchers, so she bought a sandwich and found a quiet seat. Although the delay was inconvenient, she stayed calm and used the time to read.",
     "tr": "Yolcular kapıya ulaştığında havayolu kötü hava nedeniyle uçuşun ertelendiğini duyurdu. Bazı yolcular sabırsızlandı ama Maya bilgi ekranını kontrol etti ve anonsları dinledi. Varış noktasında kendisini bekleyen kişiye önceden mesaj göndermişti. Havayolu yemek kuponları verdi, bu yüzden sandviç aldı ve sakin bir yer buldu. Gecikme rahatsız edici olsa da sakin kaldı ve zamanı kitap okumak için kullandı.",
     "words": [
       [
@@ -16558,7 +16558,7 @@ window.A2_STORIES = [
     "unit": "Hotel · Reception",
     "type": "Hikâye",
     "title": "The Hotel Receptionist",
-    "text": "Late one evening, a tired traveller arrived at a hotel and discovered that his reservation was missing from the computer. The receptionist listened carefully, checked the booking reference and searched the system again. She found that the reservation had been entered under a slightly different spelling of his surname. She apologised and prepared the room key. The traveller thanked her for remaining patient and professional, even though the hotel was busy.",
+    "text": "Late one evening, a tired traveler arrived at a hotel and discovered that his reservation was missing from the computer. The receptionist listened carefully, checked the booking reference and searched the system again. She found that the reservation had been entered under a slightly different spelling of his surname. She apologized and prepared the room key. The traveler thanked her for remaining patient and professional, even though the hotel was busy.",
     "tr": "Geç bir akşam yorgun bir yolcu otele geldi ve rezervasyonunun bilgisayarda görünmediğini fark etti. Resepsiyon görevlisi dikkatle dinledi, rezervasyon numarasını kontrol etti ve sistemi yeniden aradı. Rezervasyonun soyadının biraz farklı yazılışıyla girildiğini buldu. Özür diledi ve oda anahtarını hazırladı. Otel yoğun olmasına rağmen sabırlı ve profesyonel davrandığı için yolcu ona teşekkür etti.",
     "words": [
       [
@@ -16661,7 +16661,7 @@ window.A2_STORIES = [
     "focus": "Polite requests · problem solving",
     "questions": [
       {
-        "q": "What problem did the traveller discover at reception?",
+        "q": "What problem did the traveler discover at reception?",
         "a": [
           "His reservation was not showing on the computer.",
           "His room had been given to another guest.",
@@ -16693,8 +16693,8 @@ window.A2_STORIES = [
       {
         "q": "What did the receptionist do after finding the reservation?",
         "a": [
-          "She apologised and prepared the room key.",
-          "She asked the traveller to book again.",
+          "She apologized and prepared the room key.",
+          "She asked the traveler to book again.",
           "She charged him for another room."
         ],
         "c": 0,
@@ -16731,7 +16731,7 @@ window.A2_STORIES = [
         "why": "Otel o akşam yoğundu."
       },
       {
-        "q": "What did the traveller appreciate?",
+        "q": "What did the traveler appreciate?",
         "a": [
           "The receptionist's patience",
           "A free dinner",
@@ -16751,7 +16751,7 @@ window.A2_STORIES = [
         "why": "Booking reference, rezervasyonu tanımlamak için kullanılan kod veya numaradır."
       },
       {
-        "q": "Why did the traveller arrive late in the evening?",
+        "q": "Why did the traveler arrive late in the evening?",
         "a": [
           "The story does not say.",
           "His flight was delayed.",
@@ -17386,7 +17386,7 @@ window.A2_STORIES = [
         "q": "What were two possible benefits of the position?",
         "a": [
           "Better pay and new opportunities",
-          "Shorter travel and more holidays",
+          "Shorter travel and more vacations",
           "Free housing and fewer duties"
         ],
         "c": 0,
@@ -17427,7 +17427,7 @@ window.A2_STORIES = [
         "a": [
           "The cost of moving",
           "The price of a new phone",
-          "The cost of a holiday"
+          "The cost of a vacation"
         ],
         "c": 0,
         "why": "Taşınmanın maliyetini değerlendirdiler."
@@ -18187,8 +18187,8 @@ window.A2_STORIES = [
     "level": "B1",
     "unit": "Travel · Best holiday",
     "type": "Hikâye",
-    "title": "The Best Holiday",
-    "text": "At the end of the year, a magazine asked readers to describe their best holiday. For Julia, it was not the most expensive trip or the one with the best hotel. She remembered a week spent in a small village where she stayed with a local family. They invited her to cook, showed her walking paths and explained their traditions. Julia had traveled to many famous places, but that simple holiday had taught her more about everyday life and hospitality than any guidebook.",
+    "title": "The Best Vacation",
+    "text": "At the end of the year, a magazine asked readers to describe their best vacation. For Julia, it was not the most expensive trip or the one with the best hotel. She remembered a week spent in a small village where she stayed with a local family. They invited her to cook, showed her walking paths and explained their traditions. Julia had traveled to many famous places, but that simple vacation had taught her more about everyday life and hospitality than any guidebook.",
     "tr": "Yıl sonunda bir dergi okuyuculardan en güzel tatillerini anlatmalarını istedi. Julia için bu, en pahalı gezi ya da en iyi otelde kaldığı tatil değildi. Yerel bir aileyle kaldığı küçük bir köyde geçirdiği haftayı hatırlıyordu. Aile onu yemek yapmaya davet etti, yürüyüş yollarını gösterdi ve geleneklerini anlattı. Julia birçok ünlü yere seyahat etmişti ama bu sade tatil ona günlük yaşam ve misafirperverlik hakkında herhangi bir rehber kitaptan daha fazlasını öğretmişti.",
     "words": [
       [
@@ -18245,7 +18245,7 @@ window.A2_STORIES = [
       {
         "q": "What did the magazine ask readers to describe?",
         "a": [
-          "Their best holiday",
+          "Their best vacation",
           "Their favorite restaurant",
           "Their first job"
         ],
@@ -18253,7 +18253,7 @@ window.A2_STORIES = [
         "why": "Dergi okuyuculardan en güzel tatillerini anlatmalarını istedi."
       },
       {
-        "q": "Was Julia's best holiday the most expensive trip?",
+        "q": "Was Julia's best vacation the most expensive trip?",
         "a": [
           "No",
           "Yes",
@@ -18303,7 +18303,7 @@ window.A2_STORIES = [
         "why": "Aile kendi geleneklerini anlattı."
       },
       {
-        "q": "What had Julia experienced before this holiday?",
+        "q": "What had Julia experienced before this vacation?",
         "a": [
           "She had traveled to many famous places.",
           "She had never traveled before.",
@@ -18313,7 +18313,7 @@ window.A2_STORIES = [
         "why": "Bu tatilden önce birçok ünlü yeri ziyaret etmişti."
       },
       {
-        "q": "What did the simple holiday teach her more about?",
+        "q": "What did the simple vacation teach her more about?",
         "a": [
           "Everyday life and hospitality",
           "Luxury hotels",
@@ -18425,7 +18425,7 @@ window.A2_STORIES = [
         "a": [
           "On her sixtieth birthday",
           "On New Year's Eve",
-          "After a holiday"
+          "After a vacation"
         ],
         "c": 0,
         "why": "Margaret mektubu altmışıncı doğum gününde yazdı."
