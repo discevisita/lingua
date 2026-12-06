@@ -1342,6 +1342,23 @@ const modelDialogues={
  ]
 };
 
+// Balance correct-answer positions in the final, rendered lesson order (including supplemental A2/B1/B2 items).
+let assessmentPositionIndex=0;
+for(const lesson of lessons){
+ const activeQuestions=[...(Array.isArray(lesson.quiz)?lesson.quiz:[]),...(Array.isArray(quizExtension[lesson.id])?quizExtension[lesson.id]:[])];
+ for(const question of activeQuestions){
+  if(!Array.isArray(question.opts)||question.opts.length!==3||!Number.isInteger(question.a)||question.a<0||question.a>=question.opts.length)continue;
+  const target=assessmentPositionIndex%3;
+  if(question.a!==target){
+   const options=question.opts.slice(),correct=options[question.a],distractors=options.filter((_,index)=>index!==question.a),reordered=[];
+   let distractorIndex=0;
+   for(let index=0;index<options.length;index++)reordered.push(index===target?correct:distractors[distractorIndex++]);
+   question.opts=reordered;
+   question.a=target;
+  }
+  assessmentPositionIndex++;
+ }
+}
 let topicFilter="all",activeLesson=null;
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
