@@ -76,7 +76,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The runtime course is assembled from 11 core lesson records and 25 records in `expandedCourse`. The application inserts those expansion records into the active lesson list before rendering: **36 active lessons** in total — **9 A1, 11 A2, 9 B1 and 7 B2**. These are implemented lesson records, not proof that each CEFR level has been fully mastered or independently validated.
+The runtime course is assembled from 11 core lesson records and 25 records in `expandedCourse`. The application inserts those expansion records into the active lesson list before rendering: **43 active lessons** in total — **16 A1, 11 A2, 9 B1 and 7 B2**. These are implemented lesson records, not proof that each CEFR level has been fully mastered or independently validated.
 
 The current lesson bank includes topic explanations, examples and formative quizzes. It also contains selected listening and speaking supports. It is not yet a balanced four-skill course or a validated CEFR placement/certification instrument. Do not imply that reading, listening, speaking and writing have all been assessed when they have not.
 
@@ -114,3 +114,30 @@ The PATHWAY overview now renders a 24-question written screening test across A1�
 5. **P2 — full content QA:** Run a lesson-by-lesson review of every example, Turkish equivalent, quiz distractor, answer key and feedback explanation. This follow-up check is targeted; it is not a complete independent review of all 36 lessons.
 
 Grammar topics alone do not determine CEFR level. Level decisions must be justified by the communicative task and overall language demand.
+
+
+## A1 completion expansion — 6 December 2026
+
+The active A1 sequence has been expanded from 9 to **16 lessons**. Seven new lessons fill foundational gaps and are placed in a scaffolded teaching order. Existing lesson IDs are retained so saved progress remains associated with the same lessons.
+
+### Active A1 teaching sequence
+1. Verb to be: identity, nationality, jobs, states, negatives and questions
+2. Pronouns & possessives: subject/object forms and ownership
+3. Articles & demonstratives: a/an/the, this/that/these/those
+4. Nouns: singular/plural forms and agreement
+5. There is/are, have got and place prepositions
+6. Time, dates and prepositions: in/on/at
+7. Questions, frequency and everyday instructions
+8. Present Simple: routines and facts
+9. Speaking foundations: introductions, personal information, numbers and time
+10. Can/can't and polite requests
+11. Food and quantities: countable/uncountable, some/any, how much/how many
+12. Likes, dislikes and basic adjectives
+13. Everyday communication: clarification, directions and services
+14. Present Continuous: actions now and temporary situations
+15. Past Simple: was/were (A1 consolidation/bridge)
+16. Past Simple: regular/irregular verbs and -ed pronunciation (A1 consolidation/bridge)
+
+The new lessons use the existing lesson renderer and unit schema: topic explanations, form, natural examples with Turkish support, teaching notes, common-error warnings, communicative production tasks and formative quizzes. The A1 lesson order is explicit and independent of record insertion order. The 70% lesson quiz remains formative; it does not certify A1 proficiency.
+
+The expansion improves grammar and functional-language coverage, but the platform still needs systematic and separately scored reading, listening, speaking and writing checkpoints before claiming complete four-skill assessment.
