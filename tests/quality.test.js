@@ -301,6 +301,15 @@ test("Context batch 4 resolves dietary ambiguity, privacy, duplicate prompts and
   assert.equal(new Set(stories[56].questions.map(q => q.q)).size, 10);
   assert.match(stories[58].text, /bellhop/);
 });
+test("Context batch 5 removes repeated details and tests added dialogue accurately", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.equal(stories[50].questions[7].q, "What information does the traveler give for possible delivery?");
+  assert.equal(stories[51].questions[8].q, "What does 'side salad' mean?");
+  assert.match(stories[53].text, /it's free for hotel guests/);
+  assert.equal(stories[53].questions[5].a[stories[53].questions[5].c], "No, it's free for hotel guests");
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
