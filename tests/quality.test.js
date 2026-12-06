@@ -376,12 +376,16 @@ test("Context stories 81-100 use natural, answerable questions and correct gramm
   assert.equal(stories[90].questions[9].q, "What does 'familiar' mean in this story?");
   assert.equal(stories[99].questions[5].q, "Who did she want to spend more time with?");
 });
-test("New Context phrases are included in the central Lexis vocabulary", () => {
+test("New Context phrases are included in the central Lexis phrase deck", () => {
   const window = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
-  const fronts = new Set(window.DECKS.words.map(word => word.front.toLowerCase()));
+  const fronts = new Set(window.CONTEXT_VOCABULARY.map(phrase => phrase.front.toLowerCase()));
   for (const phrase of ["local information", "baggage service desk", "ocean pollution", "on foot", "slightly different spelling"]) {
     assert.ok(fronts.has(phrase), "Missing Lexis phrase: " + phrase);
+  }
+  const wordFronts = new Set(window.DECKS.words.map(word => word.front.toLowerCase()));
+  for (const phrase of ["local information", "baggage service desk", "ocean pollution", "on foot", "slightly different spelling"]) {
+    assert.ok(!wordFronts.has(phrase), "Multiword phrase duplicated in Lexis word deck: " + phrase);
   }
 });
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
