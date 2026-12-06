@@ -336,7 +336,7 @@
    startX=null;startY=null;
    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){suppressCardClickUntil=Date.now()+500;move(dx<0?1:-1)}
   },{passive:true});
-  const recallStart=$('recallStart'),recallCheckButton=$('recallCheck'),recallNextButton=$('recallNext');if(recallStart)recallStart.addEventListener('click',startRecall);if(recallCheckButton)recallCheckButton.addEventListener('click',checkRecall);if(recallNextButton)recallNextButton.addEventListener('click',nextRecall);if($('recallAnswer'))$('recallAnswer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('recallCheck').disabled)checkRecall();});
+  renderRecallCount();const recallStart=$('recallStart'),recallCheckButton=$('recallCheck'),recallNextButton=$('recallNext');if(recallStart)recallStart.addEventListener('click',startRecall);if(recallCheckButton)recallCheckButton.addEventListener('click',checkRecall);if(recallNextButton)recallNextButton.addEventListener('click',nextRecall);if($('recallAnswer'))$('recallAnswer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('recallCheck').disabled)checkRecall();});
   try {
    setup();
    render();
