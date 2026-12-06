@@ -330,6 +330,22 @@ test("Context stories 46 and 48 use natural American English and consistent deta
   assert.match(stories[47].text, /an ocean-view room/);
   assert.doesNotMatch(stories[47].text, /a ocean/);
 });
+test("Context travel and service stories use consistent US dollar amounts", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.match(stories[31].text, /twenty dollars/);
+  assert.equal(stories[31].questions[5].a[stories[31].questions[5].c], "Twenty dollars");
+  assert.match(stories[35].text, /twenty dollars per person/);
+  assert.equal(stories[35].questions[2].a[stories[35].questions[2].c], "$20 per person");
+  assert.match(stories[37].text, /eight dollars and fifty cents/);
+  assert.equal(stories[37].questions[9].a[stories[37].questions[9].c], "Eight dollars and fifty cents");
+  assert.match(stories[49].text, /twelve dollars per day/);
+  assert.equal(stories[49].questions[1].a[stories[49].questions[1].c], "$12");
+  assert.equal(stories[63].text.includes("Here's ten dollars."), true);
+  assert.equal(stories[63].questions[9].a[stories[63].questions[9].c], "Four dollars");
+  assert.equal(stories[66].questions[0].q, "Where is the drugstore?");
+});
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
