@@ -176,6 +176,21 @@ test("Pathway four-skill lesson interactions remain in source", () => {
 });
 
 
+test("Pathway and Context core content consistently use American English spelling", () => {
+  const pathway = read("pathway/js/app.js");
+  const context = read("context/stories.js");
+  const lexicon = read("shared/data/language-data.js");
+  const examples = read("shared/data/lexis-context-examples.js");
+  for (const [name, source] of [["Pathway", pathway], ["Context", context], ["Lexis", lexicon], ["Context examples", examples]]) {
+    assert.doesNotMatch(source, /\b(?:travelling|travelled|centre|organise|organised|realise|realised|apologise|apologised|practise|practised|licence|colour|colourful|favourite)\b/i, name + " contains British spelling");
+  }
+  assert.match(pathway, /I'm here on vacation/);
+  assert.match(pathway, /on the weekend/);
+  assert.match(pathway, /city center/);
+  assert.match(context, /soccer game/);
+  assert.match(examples, /driver's license/);
+});
+
 test("Pathway airport check-in phrase has an exact shared Lexis translation", () => {
   const window = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
