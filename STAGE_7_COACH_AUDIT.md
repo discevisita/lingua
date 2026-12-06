@@ -30,3 +30,7 @@
 - [ ] Pathway devam eden ders önerisi, depodaki gerçek kayıtla eşleşir.
 - [ ] Lexis, Context ve Pathway mevcut ilerleme kayıtları değiştirilmeden kalır.
 - [ ] Mobil görünümde kartlar taşma yapmaz.
+
+
+## Product scope update (2026-12-06)
+The Smart Learning Coach has been removed from the active LINGUA product scope and learner interface. This document remains only as a historical record of the earlier implementation; no coach panel or daily plan is required in any module.

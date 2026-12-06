@@ -1369,7 +1369,7 @@ $("homeNav").addEventListener("click",()=>{
  panel.classList.remove("open");
  panel.style.display="none";
  panel.innerHTML="";
- $("courseGrid").style.display="";if($("assessmentHub"))$("assessmentHub").style.display="";
+ $("courseGrid").style.display="";
  renderCourses();
  $("courseGrid").scrollTop=0;
 });
@@ -1382,14 +1382,13 @@ function renderCourses(){
  grid.scrollTop=0;
  syncGlobalBack();
  const levelOrder=["A1","A2","B1","B2"];
- const completed=lessons.filter(l=>progress[l.id]?.completed).length;
+ 
  
  if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level),done=group.filter(l=>progress[l.id]?.completed).length,pct=group.length?Math.round(done/group.length*100):0;
    return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="lesson-top"><span class="lesson-number">'+level+'</span><span class="pill">'+group.length+' ders</span></div><h3>'+level+' Seviyesi</h3><p>'+(level==="A1"?"Temel ifadeler, tanışma ve günlük basit iletişim.":level==="A2"?"Günlük durumlar, seyahat ve temel deneyimleri anlatma.":level==="B1"?"Bağımsız iletişim, deneyimler ve daha uzun anlatımlar.":"Akıcı iletişim, karmaşık yapılar ve ayrıntılı ifade.")+'</p><div class="lesson-top"><span class="meta">'+done+' / '+group.length+' tamamlandı</span><span class="status">'+pct+'%</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';
   }).join("");
-  renderProgramEvaluation();
   return;
  }
  const group=lessons.map((l,i)=>({l,i})).filter(x=>x.l.level===selectedLevel);
@@ -1399,26 +1398,10 @@ function renderCourses(){
  $("courseGrid").innerHTML=
  group.map(({l},i)=>{const p=progress[l.id]||{},isCurrent=next>=0&&i===currentIndex,pctLesson=p.completed?100:0,status=p.completed?"✓ Tamamlandı":isCurrent?"SIRADAKİ DERS":p.started?"Devam ediyor":"Başlanmadı";return '<button type="button" class="lesson-card lesson-button '+(p.completed?"completed ":"")+(isCurrent?"current":"")+'" data-open="'+l.id+'"><div class="lesson-top"><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span><span class="pill">'+l.level+'</span></div><h3>'+l.title+'</h3><p>'+l.goal+'</p><div class="lesson-top"><span class="meta">'+l.minutes+' dk · '+l.topics.length+' konu</span><span class="status">'+status+'</span></div><div class="lesson-progress"><span style="width:'+pctLesson+'%"></span></div></button>'}).join("");
  grid.scrollTop=0;
- renderProgramEvaluation();
-}
-function renderProgramEvaluation(){
- const host=$("assessmentHub");if(!host)return;
- const completed=lessons.filter(l=>progress[l.id]?.completed);
- const scores=completed.map(l=>Number(progress[l.id]?.score)).filter(Number.isFinite);
- const average=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
- const skillNames={grammar:"Dilbilgisi",vocabulary:"Kelime",reading:"Okuma",listening:"Dinleme",speaking:"Konuşma",writing:"Yazma"};
- const skillRows=Object.entries(skillNames).map(([key,label])=>{
-  const eligible=lessons.filter(l=>(Array.isArray(l.skills)?l.skills:[l.category||"grammar"]).includes(key));
-  if(!eligible.length)return "";
-  const done=eligible.filter(l=>progress[l.id]?.completed).length;
-  const pct=Math.round(done/eligible.length*100);
-  return '<div class="assessment-skill"><div class="lesson-top"><strong>'+label+'</strong><span class="muted">'+done+'/'+eligible.length+' ders · '+pct+'%</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></div>';
- }).join("");
- host.innerHTML='<h2>Program değerlendirmesi</h2><p class="muted">Bu bölüm seviye tespit sınavı değildir. Tamamladığın ders testleri ve beceri çalışmalarındaki ilerlemeyi özetler.</p><div class="lesson-top"><strong>Tamamlanan ders</strong><span>'+completed.length+' / '+lessons.length+'</span></div><div class="lesson-progress"><span style="width:'+Math.round(completed.length/Math.max(1,lessons.length)*100)+'%"></span></div><p><strong>Bitirilen derslerde ortalama test puanı:</strong> '+(average===null?"Henüz ölçülmedi":average+"/100")+'</p><h3>Beceri çalışmalarındaki ilerleme</h3>'+skillRows+(completed.length===lessons.length?'<p class="lesson-tip">Tüm dersler tamamlandı. Bu özet, program boyunca yaptığın çalışmaları gözden geçirmen için hazır.</p>':'<p class="muted">Dersleri tamamladıkça bu değerlendirme otomatik güncellenir.</p>');
 }
 function closeLesson(){
  const panel=$("lessonDetail");
- $("courseGrid").style.display="";if($("assessmentHub"))$("assessmentHub").style.display="";
+ $("courseGrid").style.display="";
  panel.classList.remove("open");
  panel.style.display="none";
  panel.innerHTML="";
@@ -1456,7 +1439,7 @@ function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
  const levelLessons=lessons.filter(x=>x.level===l.level);
  const lessonCode=l.level+"-"+(levelLessons.findIndex(x=>x.id===l.id)+1);
- $("courseGrid").style.display="none";if($("assessmentHub"))$("assessmentHub").style.display="none";
+ $("courseGrid").style.display="none";
  const lessonPanel=$("lessonDetail");
  lessonPanel.style.display="block";
  activeLesson=id;syncGlobalBack();progress[id]=progress[id]||{};progress[id].started=true;save();

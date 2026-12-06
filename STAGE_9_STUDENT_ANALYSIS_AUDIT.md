@@ -21,3 +21,7 @@
 - GitHub Actions, PR üzerinde tüm testleri çalıştırır.
 
 - CI regression test: verified learned-card totals and Context test accuracy in the Smart Coach metrics.
+
+
+## Product scope update (2026-12-06)
+The cross-module student analytics dashboard previously displayed through the Smart Learning Coach is excluded from the active product scope. No consolidated coach dashboard or associated learner-facing metrics panel is required.

@@ -32,3 +32,6 @@
 - Browser speech recognition is not a validated pronunciation assessment and must not be represented as one.
 - The shared progress store does not sync across devices or accounts.
 - Full cross-browser/device end-to-end verification requires opening the deployed site on the target device; repository-level checks cannot prove the user's browser state.
+
+## Product scope update (2026-12-06)
+The standalone Pathway program-evaluation panel is no longer part of the learner interface or active product scope. Lesson quizzes and per-lesson completion feedback remain. This audit records the earlier implementation historically; it is not a requirement to retain the panel.
