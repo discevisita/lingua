@@ -480,11 +480,23 @@ test("American English Context vocabulary is synchronized with Lexis", () => {
   const window = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
   const phrases = new Set(window.CONTEXT_VOCABULARY.map(item => item.front.toLowerCase()));
-  for (const phrase of ["newsstand", "tap-to-pay", "driver's license", "accessible restroom", "audio guide", "used bookstore", "come up short"]) {
+  for (const phrase of ["newsstand", "tap-to-pay", "driver's license", "accessible restroom", "audio guide", "used bookstore", "come up short", "comfortable shoes", "old bridge", "dessert menu", "swallow plastic"]) {
     assert.ok(phrases.has(phrase), "Missing Context phrase in Lexis: " + phrase);
   }
   assert.ok(window.WORD_DISPLAY_PRIORITY.includes("newsstand"));
   assert.ok(window.WORD_DISPLAY_PRIORITY.includes("boarding"));
+});
+test("Context stories 62, 65, 66, 70 and 76 test distinct details", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.equal(stories[61].questions[5].q, "What does the guide recommend wearing?");
+  assert.equal(stories[64].questions[6].a[stories[64].questions[6].c], "The old bridge");
+  assert.equal(stories[65].questions[7].q, "What does 'room service' mean?");
+  assert.equal(stories[69].questions[7].a[stories[69].questions[7].c], "They didn't want any because they were full.");
+  assert.match(stories[69].text, /they were full/);
+  assert.equal(stories[75].questions[8].q, "Why had some of the sea turtles been rescued?");
+  assert.match(stories[75].text, /swallowing plastic/);
 });
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
