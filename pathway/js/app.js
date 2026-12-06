@@ -1409,8 +1409,8 @@ function closeLesson(){
  renderCourses();
 }
 function getLessonQuiz(lesson){
- const reviewQuestions=lesson?.level==="A2"&&Array.isArray(lesson.review)?lesson.review:[];
- return [...(Array.isArray(lesson?.quiz)?lesson.quiz:[]),...(Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson.id]:[]),...reviewQuestions];
+ // A2 review questions are already registered in quizExtension; do not append lesson.review again.
+ return [...(Array.isArray(lesson?.quiz)?lesson.quiz:[]),...(Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson.id]:[])];
 }
 function isValidAssessmentQuestion(q){
  return !!q&&typeof q.q==="string"&&q.q.trim().length>0&&Array.isArray(q.opts)&&q.opts.length>=2&&q.opts.every(option=>typeof option==="string"&&option.trim().length>0)&&new Set(q.opts.map(option=>option.trim().toLocaleLowerCase("en-US"))).size===q.opts.length&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length&&typeof q.why==="string"&&q.why.trim().length>0;
