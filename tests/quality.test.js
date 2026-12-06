@@ -115,7 +115,7 @@ test("smart coach prioritizes due Lexis reviews and uses shared module records",
     LINGUA_DATA: { getCollection: () => [{ title: "Story one" }, { title: "Story two" }], getDecks: () => ({ words: Array(10).fill({}), pronouns: [], structures: [], tenses: [], phrases: [], sentences: [] }) },
     LEARNING_PLATFORM_DB: { getSnapshot: () => ({ modules: {
       lexis: { words: [0, 1], pronouns: [], structures: [], tenses: [], phrases: [], sentences: [], recall: { items: { due: { due: 1 }, future: { due: Date.now() + 86400000 } } } },
-      context: { storyResults: { "0": { complete: true } }, readDone: [0], days: [] },
+      context: { storyResults: { "0": { complete: true, total: 2, correct: 2, score: 100 } }, readDone: [0], days: [] },
       pathway: { "a1-01": { started: true, completed: false } }
     } }) },
     addEventListener() {}
