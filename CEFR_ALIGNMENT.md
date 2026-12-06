@@ -47,7 +47,7 @@ Do not infer a learner's overall CEFR level from a single grammar quiz or vocabu
 
 ## Verified baseline findings — 6 December 2026
 
-- PATHWAY contains **36 active lesson records** when the core `lessons` array and `expandedCourse` records are combined: 9 A1, 11 A2, 9 B1 and 7 B2. The earlier 11-lesson baseline counted only the core array and omitted 25 expanded records that are inserted into the active course at runtime. This earlier statement was incomplete and is corrected here.
+- PATHWAY contains **43 active lesson records** when the core `lessons` array and `expandedCourse` records are combined: 16 A1, 11 A2, 9 B1 and 7 B2. The earlier 11-lesson baseline counted only the core array and omitted 25 expanded records that are inserted into the active course at runtime. This earlier statement was incomplete and is corrected here.
 - The course now supplies a CEFR communicative outcome for each implemented lesson ID. These are editorial can-do summaries, not official Council of Europe descriptor quotations or independent certification.
 - PATHWAY's four-skill assessment remains incomplete. Listening practice is present for selected lessons only; speaking/writing production and receptive skills are not yet measured systematically for every level.
 - CONTEXT currently has 100 level-tagged story records in the A2/B1 bands: 74 A2 and 26 B1. A1 and B2 coverage remains a gap for full-pathway alignment.
@@ -95,3 +95,10 @@ These findings are first-pass editorial checks, not professional certification o
 The 36 implemented lesson IDs now each have a level-specific communicative outcome in the lesson view. This improves transparency about what learners should be able to do after a lesson. The outcomes are editorial summaries informed by CEFR principles, not official descriptor quotations.
 
 Remaining work: add systematic skill-specific tasks and evidence for reading, listening, spoken interaction/production and writing at each level; validate every item and distractor; and test filters, progression and saved progress in a real browser.
+
+
+## A1 curriculum expansion — 6 December 2026
+
+PATHWAY A1 now contains 16 active lessons (up from 9). Seven lessons were added for essential A1 foundations and functional communication: verb to be; singular/plural nouns; time, dates and in/on/at; can/can't and polite requests; food quantities with countable/uncountable nouns and some/any; likes/dislikes and basic adjectives; clarification, directions and everyday services. The active A1 list is explicitly sorted by a scaffolded teaching sequence while preserving all existing lesson IDs.
+
+Each new unit uses the existing structured lesson format and includes a communicative goal, explanation, form, natural English examples with Turkish equivalents, a learner-error warning, a production task and formative quiz questions. This is a curriculum coverage improvement, not a claim of independent CEFR certification. The existing lesson-level four-skill practice component is still not a systematic skill-specific assessment: reading, listening, speaking and writing outcomes must be measured separately at level checkpoints.
