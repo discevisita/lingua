@@ -242,10 +242,6 @@ window.A2_STORIES = [
         "davet etti"
       ],
       [
-        "Earlier",
-        "Daha önce; daha erken."
-      ],
-      [
         "Arrived at",
         "...e vardı"
       ],
@@ -424,8 +420,8 @@ window.A2_STORIES = [
         "tanıdık"
       ],
       [
-        "although",
-        "-e rağmen"
+        "but",
+        "ama; fakat"
       ],
       [
         "elderly",
@@ -1366,16 +1362,12 @@ window.A2_STORIES = [
         "ocak"
       ],
       [
-        "refused to eat",
-        "yemeyi reddetti"
+        "never ate",
+        "hiç yemezdi"
       ],
       [
-        "refused",
-        "reddetti"
-      ],
-      [
-        "used to",
-        "eskiden ... yapardı"
+        "never",
+        "hiç; asla"
       ],
       [
         "embarrassed",
@@ -2645,8 +2637,8 @@ window.A2_STORIES = [
         "sebzeleri doğramak"
       ],
       [
-        "realized",
-        "fark etti"
+        "saw",
+        "gördü"
       ],
       [
         "chopping board",
@@ -3131,14 +3123,6 @@ window.A2_STORIES = [
       [
         "System",
         "Sistem"
-      ],
-      [
-        "Change",
-        "Değiştirmek; değişim"
-      ],
-      [
-        "Entered",
-        "girildi"
       ],
       [
         "Nearly",
