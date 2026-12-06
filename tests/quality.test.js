@@ -283,6 +283,18 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   assert.match(theme, /body\s*\{[^}]*background-image:\s*radial-gradient\(circle at top,#263653,#10131b 58%\)!important/s);
 });
 
+test("Lexis, Context, and Pathway share the same centered three-slot header geometry", () => {
+  for (const file of ["lexis/css/app.css", "context/css/app.css", "pathway/css/app.css"]) {
+    const css = read(file);
+    assert.match(css, /grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)!important/);
+    assert.match(css, /\.module-name-button\{[\s\S]*?border-radius:14px!important/);
+    assert.match(css, /\.module-center-home\{[\s\S]*?justify-self:center!important/);
+    assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
+  }
+  assert.match(read("lexis/index.html"), /app\.css\?v=8/);
+  assert.match(read("context/index.html"), /app\.css\?v=2/);
+  assert.match(read("pathway/index.html"), /app\.css\?v=7/);
+});
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
   assert.ok(source.includes('selectedLevel||"Seviyeler"'));
