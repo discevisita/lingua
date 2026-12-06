@@ -76,7 +76,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The runtime course is assembled from 11 core lesson records and 25 records in `expandedCourse`. The application inserts those expansion records into the active lesson list before rendering: **43 active lessons** in total — **16 A1, 11 A2, 9 B1 and 7 B2**. These are implemented lesson records, not proof that each CEFR level has been fully mastered or independently validated.
+The runtime course is assembled from 11 core lesson records and 25 records in `expandedCourse`. The application inserts those expansion records into the active lesson list before rendering: **62 active lessons** in total — **16 A1, 26 A2, 13 B1 and 7 B2**. These are implemented lesson records, not proof that each CEFR level has been fully mastered or independently validated.
 
 The current lesson bank includes topic explanations, examples and formative quizzes. It also contains selected listening and speaking supports. It is not yet a balanced four-skill course or a validated CEFR placement/certification instrument. Do not imply that reading, listening, speaking and writing have all been assessed when they have not.
 
