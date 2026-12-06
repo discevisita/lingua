@@ -155,9 +155,12 @@
 
     const metrics = make("div", "coach-metrics");
     [
-      ["Lexis", plan.dueCount + " tekrar"],
-      ["Context", plan.completedReads + " / " + plan.totalStories + " okuma"],
-      ["Pathway", plan.completedLessons + " tamamlanan ders"],
+      ["Lexis · öğrenilen", plan.lexisTotal ? plan.lexisLearned + " / " + plan.lexisTotal : plan.lexisLearned + " kayıt"],
+      ["Lexis · zamanı gelen", plan.dueCount + " tekrar"],
+      ["Context · okuma", plan.completedStoryCount + " / " + plan.totalStories + " test"],
+      ["Context · doğruluk", plan.contextAccuracy === null ? "Henüz ölçülmedi" : "%" + plan.contextAccuracy],
+      ["Pathway · tamamlanan", plan.completedLessons + " ders"],
+      ["Pathway · ortalama", plan.pathwayAverage === null ? "Henüz ölçülmedi" : plan.pathwayAverage + "/100"],
       ["Son 7 gün", plan.activeDays + " aktif gün"]
     ].forEach(([label, value]) => {
       const item = make("div", "coach-metric");
@@ -182,6 +185,10 @@
       list.append(item);
     });
     root.append(list);
+
+    const analysis = make("p", "coach-note",
+      "Gelişim özeti yalnızca kaydedilmiş çalışmaları gösterir: Lexis'te öğrenildi olarak işaretlenen kartlar ve tekrar takvimi; Context'te tamamlanan okuma testlerinin doğruluğu; Pathway'de puanlanmış ders testleri. Konuşma, telaffuz ve serbest yazma becerileri bu puanlara dahil değildir.");
+    root.append(analysis);
 
     const note = make("p", "coach-note",
       "Öneriler bu cihazdaki Lexis, Context ve Pathway ilerleme kayıtlarından üretilir. Bu bir çalışma rehberidir; standartlaştırılmış CEFR seviye ölçümü veya öğretmen değerlendirmesi değildir. Kayıtlar cihaz/tarayıcı yerelindedir.");
