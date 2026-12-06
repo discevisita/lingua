@@ -176,6 +176,17 @@ test("Pathway four-skill lesson interactions remain in source", () => {
 });
 
 
+test("hotel service language uses the American front desk expression", () => {
+  const pathway = read("pathway/js/app.js");
+  const lexicon = read("shared/data/language-data.js");
+  assert.match(pathway, /hotel front desk/);
+  assert.doesNotMatch(pathway, /hotel reception/);
+  assert.doesNotMatch(lexicon, /hotel reception/);
+  assert.doesNotMatch(pathway, /could we have the bill when we're ready/i);
+  assert.match(pathway, /could we have the check when we're ready/i);
+  assert.doesNotMatch(lexicon, /Could we have the bill separately/);
+});
+
 test("restaurant language and hotel reservation questions are natural American English", () => {
   const pathway = read("pathway/js/app.js");
   const lexicon = read("shared/data/language-data.js");
@@ -208,9 +219,9 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=17/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=15/);
-  assert.match(read("pathway/index.html"), /language-data\.js\?v=15/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=19/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=17/);
+  assert.match(read("pathway/index.html"), /language-data\.js\?v=17/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
