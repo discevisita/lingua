@@ -368,6 +368,18 @@ test("Context stories 61-70 follow American English conventions", () => {
   assert.doesNotMatch(stories[66].text, /pharmacy/);
   assert.match(stories[69].questions[9].q, /take the rest home/);
 });
+test("Context stories 71-80 include corrected US settings and clearer questions", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.match(stories[71].title, /New York/);
+  assert.match(stories[71].text, /New York/);
+  assert.match(stories[73].title, /Boston/);
+  assert.match(stories[73].text, /Boston/);
+  assert.match(stories[70].questions[6].q, /relieved/);
+  assert.match(stories[77].questions[5].q, /recognized/);
+  assert.equal(stories[79].questions[6].a[stories[79].questions[6].c], "He could not read the small signs.");
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
