@@ -380,6 +380,19 @@ test("Context stories 71-80 include corrected US settings and clearer questions"
   assert.match(stories[77].questions[5].q, /recognized/);
   assert.equal(stories[79].questions[6].a[stories[79].questions[6].c], "He could not read the small signs.");
 });
+test("Context stories 72-90 use US city and rail terms and correct language", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.match(stories[71].title, /New York/);
+  assert.match(stories[73].title, /Boston/);
+  assert.match(stories[73].text, /track four/);
+  assert.match(stories[76].text, /baggage service desk/);
+  assert.match(stories[82].questions[0].why, /kurabiye/);
+  assert.equal(stories[88].questions[2].a[stories[88].questions[2].c], "On weekends");
+  assert.match(stories[89].title, /Front-Desk Clerk/);
+  assert.match(stories[89].questions[8].q, /confirmation number/);
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
