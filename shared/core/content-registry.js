@@ -34,8 +34,9 @@
     const front = String(isStory ? raw.title || "" : raw.front || "").trim();
     if (!front) return null;
     const record = {
+      ...raw,
       id: "lingua:" + type + ":" + encodeId(front),
-      type,
+      registryType: type,
       source: type,
       front,
       meaning: String(raw.meaning || ""),
@@ -90,9 +91,9 @@
     getVocabulary(term) { return vocabularyIndex[normalize(term)] || null; },
     getStory(idOrTitle) {
       const direct = recordsById[String(idOrTitle || "")];
-      if (direct && direct.type === "stories") return direct;
+      if (direct && direct.registryType === "stories") return direct;
       const matches = recordsByTerm[normalize(idOrTitle)] || [];
-      return matches.find(item => item.type === "stories") || null;
+      return matches.find(item => item.registryType === "stories") || null;
     },
     resolveStoryWord(item) {
       const term = typeof item === "string" ? item : Array.isArray(item) ? item[0] : "";
@@ -100,7 +101,7 @@
       if (localMeaning) return { term, meaning: localMeaning, source: "story" };
       const shared = this.getVocabulary(term);
       return shared
-        ? { term, meaning: shared.meaning || "Anlam henüz eklenmedi", source: shared.type, id: shared.id }
+        ? { term, meaning: shared.meaning || "Anlam henüz eklenmedi", source: shared.registryType, id: shared.id }
         : { term, meaning: "Anlam henüz eklenmedi", source: "missing", id: null };
     },
     getStats() {
