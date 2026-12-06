@@ -1,37 +1,38 @@
-# Stage 6 — Assessment & Evaluation Audit
+# LINGUA Aşama 6 — Ders İçi Öğrenme, Alıştırma ve Konu Ölçümü Denetimi
 
-## Scope reviewed
-- Pathway lesson quizzes, skill-based tasks, and main-screen progress evaluation
-- Context story-comprehension results and reading progress
-- Lexis card-level known/unknown progress and active recall
-- Shared browser-local learning store
+Tarih: 2026-12-07
 
-## Decisions and changes
-- The placement test has been removed from Pathway completely, in line with the product requirement that no placement-test entry point appear anywhere in LINGUA.
-- The Pathway home screen retains A1–B2 lesson-level progress and now shows a program evaluation summary: completed lessons, average score on completed lesson tests, and progress across the skills represented in the course. It is a progress report, not a placement test; no placement test gates access to lessons.
-- Pathway speech settings were removed from the module home screen. American English voice support remains available to lesson playback through the shared speech helper; it does not expose a settings panel.
-- Lexis now offers active recall: the learner writes the English answer from a Turkish cue. Correct responses are scheduled after 1, 3, 7, 14, and 30 days; incorrect responses are scheduled again after 10 minutes. Recall records are stored separately under the Lexis module in the shared store and do not overwrite existing known/unknown card arrays.
-- Context now displays reading assessment totals separately from story exposure: completed quizzes, completed reading texts, aggregate accuracy across completed quiz questions, average completed-quiz score, and the existing reading progress label. The panel explicitly says that it measures reading only.
-- Shared store remains browser/device-local and module namespaced; it is not cloud/account synchronization.
+## Kapsam ve ürün kararları
+- Pathway A1–B2 ders sonu testleri, soru/cevap anahtarları, açıklayıcı geri bildirim ve ders tamamlanma kaydı.
+- Context 100 öykünün metinle ilişkili anlama soruları, cevap anahtarı, açıklama ve sonuç kaydı.
+- Paylaşılan tarayıcı-yerel öğrenme veritabanında Pathway ve Context sonuçlarının doğru modül altında saklanması.
+- Deneme sınavı, seviye tespit sınavı, Learning Coach, program değerlendirmesi, Lexis aktif hatırlama paneli veya Context genel değerlendirme paneli bu aşamanın kapsamı değildir ve yeniden eklenmemiştir.
 
-## Assessment interpretation
-- Pathway lesson quizzes measure knowledge of the lesson content. The home-screen program evaluation summarizes completed lesson scores and skill-tagged lesson progress; it is not a standalone CEFR test. The course program includes reading, listening, speaking, and writing practice tasks.
-- Context reading comprehension is reported independently from other skills.
-- Lexis card recognition and active recall are reported as different learning activities. A correct typed answer is a recall check, not a validated long-term retention measure.
+## İlk denetim bulguları
+- Pathway test değerlendirmesi cevapları ve puanı kaydediyordu; ancak başarılı testten sonra seçenekler kilitlenmediği için aynı açık ekranda yanıtlar değiştirilebiliyor, tekrar değerlendirme yapılabiliyordu.
+- Pathway test akışında soru biçimi ve cevap indeksleri için çalışma anında doğrulama sınırlıydı.
+- Context soru çiziminde bazı alanlar filtrelenirken test değerlendirmesi ham soru listesini kullanıyordu. Bozuk soru verisi, çizilen soru sayısıyla değerlendirilen soru sayısını farklılaştırabilir veya hatalı sonuca yol açabilirdi.
+- Mevcut testler soru varlığını denetliyor, ancak seçeneklerin tekilliğini, cevap indeksinin aralığını ve açıklama alanlarının bütünlüğünü kapsamlı biçimde doğrulamıyordu.
 
-## Quality checks performed
-- Existing Lexis progress keys and arrays are retained; recall uses its own recall.items object.
-- Context result data is derived from completed story quizzes and does not count incomplete quizzes as completed.
-- Pathway no longer contains placement question data, placement rendering, or placement event handlers.
-- Pathway program evaluation updates after lesson results and preserves the learner's existing progress data.
-- Pathway home no longer mounts the speech settings UI.
-- Cache-buster and service-worker cache version were incremented for the updated module assets.
+## Yapılan değişiklikler
+- Pathway için soru metni, seçenekler, yinelenen seçenekler, cevap indeksi ve açıklama alanlarını kontrol eden ortak doğrulama eklendi.
+- Hatalı Pathway soru verisi tespit edilirse test gönderimi engelleniyor ve sonuç kaydedilmiyor.
+- Pathway test sonucu erişilebilir canlı durum alanında sunuluyor. Ders başarıyla tamamlandığında cevap seçenekleri ve gönderim kontrolü kilitleniyor; başarısız denemede öğrenci yeniden cevap seçip tekrar deneyebiliyor.
+- Context için tüm soru kaydını birlikte doğrulayan tek bir doğrulama yolu eklendi. Soru verisi geçersizse test çizimi/değerlendirmesi geçersiz sonuç üretmiyor.
+- Context değerlendirmesi artık yalnızca doğrulanmış soru listesiyle çalışıyor; tamamlanmış gönderimden sonra seçenekler kilitli kalıyor.
+- Pathway ders testleri ve 100 Context öyküsündeki soru kayıtlarının yapısını, seçenek tekrarlarını, cevap anahtarı aralıklarını ve açıklama bütünlüğünü denetleyen otomatik testler eklendi.
 
-## Remaining technical limitations
-- Speech playback depends on voices installed by the user's browser/operating system. No professional recorded audio library is bundled.
-- Browser speech recognition is not a validated pronunciation assessment and must not be represented as one.
-- The shared progress store does not sync across devices or accounts.
-- Full cross-browser/device end-to-end verification requires opening the deployed site on the target device; repository-level checks cannot prove the user's browser state.
+## Doğrulama ölçütleri
+- Her Pathway dersinde en az üç geçerli soru bulunmalı.
+- Her soruda anlamlı bir yönerge, en az iki dolu ve birbirinden farklı seçenek, geçerli cevap indeksi ve açıklama bulunmalı.
+- Her Context öyküsünde en az üç geçerli anlama sorusu bulunmalı; doğru cevap indeksi seçenek aralığında olmalı.
+- Eksik veya hatalı içerik puanlama/ilerleme verisine yazılmamalı.
+- Başarılı Pathway testi ve tamamlanan Context testi sonrasında aynı gönderim ekranında cevaplar değiştirilememeli.
 
-## Product scope update (2026-12-06)
-The standalone Pathway program-evaluation panel is no longer part of the learner interface or active product scope. Lesson quizzes and per-lesson completion feedback remain. This audit records the earlier implementation historically; it is not a requirement to retain the panel.
+## Sınırlar
+- Otomatik içerik testleri cevap anahtarlarının metinsel olarak doğru olduğunu tek başına kanıtlamaz; soruların ilgili ders/öykü metniyle anlam ilişkisi ayrıca editoryal inceleme gerektirir.
+- Gerçek tarayıcıda tıklama, sonuç kaydetme ve sayfa yenileme davranışı dağıtım sonrası cihaz üzerinde doğrulanmalıdır.
+- Öğrenme kayıtları tarayıcı/cihaz yerelindedir; hesaplar veya cihazlar arasında bulut eşitlemesi sağlamaz.
+
+## Aşama durumu
+Kod ve otomatik test güncellemeleri hazırlandı. Aşama, otomatik kalite testleri ve dağıtım doğrulanmadan tamamlandı sayılmayacaktır.
