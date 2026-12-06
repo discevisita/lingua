@@ -660,3 +660,19 @@ button.module-name-button{cursor:pointer}
   }
   .module-top-grid{min-height:56px!important;height:56px!important}
 }
+
+
+/* Top navigation: match PATHWAY button corners to the level badge and evenly space all three controls. */
+.module-top-grid{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ column-gap:0!important;
+}
+.module-slot-left,.module-slot-right{flex:0 0 auto!important}
+.module-name-button{border-radius:14px!important}
+.module-center-home{flex:0 0 auto!important}
+@media(max-width:700px){
+ .module-top-grid{display:flex!important;justify-content:space-between!important;column-gap:0!important}
+ .module-name-button{border-radius:12px!important}
+}
