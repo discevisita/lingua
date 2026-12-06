@@ -113,9 +113,13 @@ function renderStory(){
  $("nextRead").textContent=state.read===lessons.length-1?"İlk öyküye dön":"Sonraki öykü →";
  renderAssessmentSummary();
 }
+function getValidStoryQuestions(story){
+ const questions=story&&Array.isArray(story.questions)?story.questions:[];
+ const valid=questions.length>0&&questions.every(q=>q&&typeof q.q==="string"&&q.q.trim().length>0&&Array.isArray(q.a)&&q.a.length>=2&&q.a.every(option=>typeof option==="string"&&option.trim().length>0)&&new Set(q.a.map(option=>option.trim().toLocaleLowerCase("en-US"))).size===q.a.length&&Number.isInteger(Number(q.c))&&Number(q.c)>=0&&Number(q.c)<q.a.length&&typeof q.why==="string"&&q.why.trim().length>0);
+ return valid?questions:[];
+}
 function renderQuestion(){
- const rawQuestions=lessons[state.read].questions;
- const questions=Array.isArray(rawQuestions)?rawQuestions.filter(q=>q&&typeof q.q==="string"&&Array.isArray(q.a)&&q.a.length>=2&&Number.isInteger(Number(q.c))):[];
+ const questions=getValidStoryQuestions(lessons[state.read]);
  $("storyQuestionCount").textContent=questions.length+" çoktan seçmeli soru. Tüm soruları yanıtladıktan sonra testi değerlendir.";
  const root=$("storyQuestions");root.replaceChildren();
  if(!questions.length){root.textContent="Bu hikâyenin soruları yüklenemedi.";return;}
@@ -128,7 +132,9 @@ function renderQuestion(){
  $("storyFeedback").textContent="";$("storyCheck").disabled=false;$("storyCheck").textContent="Testi değerlendir";
 }
 $("storyCheck").onclick=()=>{
- const questions=lessons[state.read].questions||[];let correct=0,answeredCount=0;
+ if($("storyCheck").disabled)return;
+ const questions=getValidStoryQuestions(lessons[state.read]);let correct=0,answeredCount=0;
+ if(!questions.length){$("storyFeedback").textContent="Bu öykünün soru verileri eksik veya hatalı. Sonuç kaydedilmedi.";$("storyFeedback").style.color="var(--bad)";return;}
  questions.forEach((q,i)=>{const box=$("storyQuestions").querySelector('[data-q="'+i+'"]');const selected=box.querySelector(".option.selected");const feedback=$("storyFeedback"+i);
  if(selected){answeredCount++;const ok=Number(selected.dataset.answer)===Number(q.c);if(ok)correct++;feedback.textContent=ok?"Doğru. "+q.why:"Doğru cevap: "+q.a[q.c]+". "+q.why;feedback.style.color=ok?"var(--good)":"var(--bad)";}
  else{feedback.textContent="Bu soruyu henüz yanıtlamadın.";feedback.style.color="var(--gold)";}
