@@ -1115,7 +1115,11 @@ lessons.push(...extraB1,...extraB2);
  const b1Rank=new Map(b1TeachingOrder.map((id,index)=>[id,index]));
  const b1Lessons=lessons.filter(l=>l.level==="B1").sort((a,b)=>(b1Rank.get(a.id)??999)-(b1Rank.get(b.id)??999));
  let b1Index=0;for(let i=0;i<lessons.length;i++){if(lessons[i].level==="B1")lessons[i]=b1Lessons[b1Index++];}
- const a1Rank=new Map(a1TeachingOrder.map((id,index)=>[id,index]));
+   const b2TeachingOrder=["b2-02","b2-11","b2-01","b2-03","b2-04","b2-08","b2-05","b2-12","b2-10","b2-06","b2-09","b2-14","b2-13","b2-15","b2-16","b2-17","b2-07","b2-18"];
+  const b2Rank=new Map(b2TeachingOrder.map((id,index)=>[id,index]));
+  const b2Lessons=lessons.filter(l=>l.level==="B2").sort((a,b)=>(b2Rank.get(a.id)??999)-(b2Rank.get(b.id)??999));
+  let b2Index=0;for(let i=0;i<lessons.length;i++){if(lessons[i].level==="B2")lessons[i]=b2Lessons[b2Index++];}
+const a1Rank=new Map(a1TeachingOrder.map((id,index)=>[id,index]));
  const a1Lessons=lessons.filter(l=>l.level==="A1").sort((a,b)=>(a1Rank.get(a.id)??999)-(a1Rank.get(b.id)??999));
  let a1Index=0;for(let i=0;i<lessons.length;i++){if(lessons[i].level==="A1")lessons[i]=a1Lessons[a1Index++];}
 
