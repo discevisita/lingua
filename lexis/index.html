@@ -11,10 +11,12 @@
 <script src="../shared/data/language-data.js?v=13"></script>
 <script src="../shared/data/lexis-context-examples.js?v=3"></script>
 <script src="../shared/core/learning-store.js?v=1"></script>
+
 </head>
 <body>
 <main>
 <nav class="module-top-wrap" aria-label="Module navigation"><div class="module-top-grid"><div class="module-slot-left"><span class="module-name-button">LEXIS</span></div><a class="platform-home-link module-center-home" href="../"><span class="platform-home-mark" aria-hidden="true">L</span><span><strong>LINGUA</strong><small>Ana sayfa</small></span></a><div class="module-slot-right" aria-hidden="true"></div></div></nav>
+
 
 <div class="tabs" id="tabs"><button type="button" class="active" data-deck="words">1. Kelimeler</button><button type="button" data-deck="pronouns">2. Zamirler ve Belirleyiciler</button><button type="button" data-deck="structures">3. Cümle Kurma Yapıları</button><button type="button" data-deck="tenses">4. Zamanlar</button><button type="button" data-deck="phrases">5. İfadeler ve Kalıplar</button><button type="button" data-deck="sentences">6. En Çok Kullanılan Cümleler</button></div>
 
@@ -25,28 +27,57 @@
 <section id="pronounLesson" class="lesson" style="display:none" aria-live="polite"></section>
 <section id="pronounReference" class="pronoun-reference" style="display:none" aria-label="Zamir tabloları">
  <h2 id="pronounReferenceTitle">Beş Zamir Grubu</h2>
- <div class="pronoun-table-wrap" data-pronoun-group="Özne zamirleri"><table class="pronoun-table"><thead><tr><th colspan="2">Özne zamirleri (Subject Pronouns)</th></tr></thead><tbody><tr><td><b>I</b><small>ben</small></td></tr><tr><td><b>you</b><small>sen / siz</small></td></tr><tr><td><b>he</b><small>o (erkek)</small></td></tr><tr><td><b>she</b><small>o (kadın)</small></td></tr><tr><td><b>it</b><small>o (cansız varlık / hayvan)</small></td></tr><tr><td><b>we</b><small>biz</small></td></tr><tr><td><b>they</b><small>onlar</small></td></tr></tbody></table></div>
- <div class="pronoun-table-wrap" data-pronoun-group="Nesne zamirleri"><table class="pronoun-table"><thead><tr><th colspan="2">Nesne zamirleri (Object Pronouns)</th></tr></thead><tbody><tr><td><b>me</b><small>beni / bana</small></td></tr><tr><td><b>you</b><small>seni / sana / sizi / size</small></td></tr><tr><td><b>him</b><small>onu / ona (erkek)</small></td></tr><tr><td><b>her</b><small>onu / ona (kadın)</small></td></tr><tr><td><b>it</b><small>onu / ona (cansız varlık / hayvan)</small></td></tr><tr><td><b>us</b><small>bizi / bize</small></td></tr><tr><td><b>them</b><small>onları / onlara</small></td></tr></tbody></table></div>
- <div class="pronoun-table-wrap" data-pronoun-group="İyelik sıfatları"><table class="pronoun-table"><thead><tr><th colspan="2">İyelik sıfatları (Possessive Adjectives)</th></tr></thead><tbody><tr><td><b>my</b><small>benim</small></td></tr><tr><td><b>your</b><small>senin / sizin</small></td></tr><tr><td><b>his</b><small>onun (erkek)</small></td></tr><tr><td><b>her</b><small>onun (kadın)</small></td></tr><tr><td><b>its</b><small>onun (cansız varlık / hayvan)</small></td></tr><tr><td><b>our</b><small>bizim</small></td></tr><tr><td><b>their</b><small>onların</small></td></tr></tbody></table></div>
- <div class="pronoun-table-wrap" data-pronoun-group="İyelik zamirleri"><table class="pronoun-table"><thead><tr><th colspan="2">İyelik zamirleri (Possessive Pronouns)</th></tr></thead><tbody><tr><td><b>mine</b><small>benimki</small></td></tr><tr><td><b>yours</b><small>seninki / sizinki</small></td></tr><tr><td><b>his</b><small>onunki (erkek)</small></td></tr><tr><td><b>hers</b><small>onunki (kadın)</small></td></tr><tr><td><b>ours</b><small>bizimki</small></td></tr><tr><td><b>theirs</b><small>onlarınki</small></td></tr></tbody></table></div>
- <div class="pronoun-table-wrap" data-pronoun-group="Dönüşlülük zamirleri"><table class="pronoun-table"><thead><tr><th colspan="2">Dönüşlülük zamirleri (Reflexive Pronouns)</th></tr></thead><tbody><tr><td><b>myself</b><small>kendim</small></td></tr><tr><td><b>yourself</b><small>kendin / kendiniz (tekil)</small></td></tr><tr><td><b>himself</b><small>kendisi (erkek)</small></td></tr><tr><td><b>herself</b><small>kendisi (kadın)</small></td></tr><tr><td><b>itself</b><small>kendisi (cansız varlık / hayvan)</small></td></tr><tr><td><b>ourselves</b><small>kendimiz</small></td></tr><tr><td><b>yourselves</b><small>kendiniz (çoğul)</small></td></tr><tr><td><b>themselves</b><small>kendileri</small></td></tr></tbody></table></div>
+ <div class="pronoun-table-wrap" data-pronoun-group="Özne zamirleri">
+  <table class="pronoun-table"><thead><tr><th colspan="2">Özne zamirleri (Subject Pronouns)</th></tr></thead><tbody>
+   <tr><td><b>I</b><small>ben</small></td></tr><tr><td><b>you</b><small>sen / siz</small></td></tr><tr><td><b>he</b><small>o (erkek)</small></td></tr><tr><td><b>she</b><small>o (kadın)</small></td></tr><tr><td><b>it</b><small>o (cansız varlık / hayvan)</small></td></tr><tr><td><b>we</b><small>biz</small></td></tr><tr><td><b>they</b><small>onlar</small></td></tr>
+  </tbody></table>
+ </div>
+ <div class="pronoun-table-wrap" data-pronoun-group="Nesne zamirleri">
+  <table class="pronoun-table"><thead><tr><th colspan="2">Nesne zamirleri (Object Pronouns)</th></tr></thead><tbody>
+   <tr><td><b>me</b><small>beni / bana</small></td></tr><tr><td><b>you</b><small>seni / sana / sizi / size</small></td></tr><tr><td><b>him</b><small>onu / ona (erkek)</small></td></tr><tr><td><b>her</b><small>onu / ona (kadın)</small></td></tr><tr><td><b>it</b><small>onu / ona (cansız varlık / hayvan)</small></td></tr><tr><td><b>us</b><small>bizi / bize</small></td></tr><tr><td><b>them</b><small>onları / onlara</small></td></tr>
+  </tbody></table>
+ </div>
+ <div class="pronoun-table-wrap" data-pronoun-group="İyelik sıfatları">
+  <table class="pronoun-table"><thead><tr><th colspan="2">İyelik sıfatları (Possessive Adjectives)</th></tr></thead><tbody>
+   <tr><td><b>my</b><small>benim</small></td></tr><tr><td><b>your</b><small>senin / sizin</small></td></tr><tr><td><b>his</b><small>onun (erkek)</small></td></tr><tr><td><b>her</b><small>onun (kadın)</small></td></tr><tr><td><b>its</b><small>onun (cansız varlık / hayvan)</small></td></tr><tr><td><b>our</b><small>bizim</small></td></tr><tr><td><b>their</b><small>onların</small></td></tr>
+  </tbody></table>
+ </div>
+ <div class="pronoun-table-wrap" data-pronoun-group="İyelik zamirleri">
+  <table class="pronoun-table"><thead><tr><th colspan="2">İyelik zamirleri (Possessive Pronouns)</th></tr></thead><tbody>
+   <tr><td><b>mine</b><small>benimki</small></td></tr><tr><td><b>yours</b><small>seninki / sizinki</small></td></tr><tr><td><b>his</b><small>onunki (erkek)</small></td></tr><tr><td><b>hers</b><small>onunki (kadın)</small></td></tr><tr><td><b>ours</b><small>bizimki</small></td></tr><tr><td><b>theirs</b><small>onlarınki</small></td></tr>
+  </tbody></table>
+ </div>
+ <div class="pronoun-table-wrap" data-pronoun-group="Dönüşlülük zamirleri">
+  <table class="pronoun-table"><thead><tr><th colspan="2">Dönüşlülük zamirleri (Reflexive Pronouns)</th></tr></thead><tbody>
+   <tr><td><b>myself</b><small>kendim</small></td></tr><tr><td><b>yourself</b><small>kendin / kendiniz (tekil)</small></td></tr><tr><td><b>himself</b><small>kendisi (erkek)</small></td></tr><tr><td><b>herself</b><small>kendisi (kadın)</small></td></tr><tr><td><b>itself</b><small>kendisi (cansız varlık / hayvan)</small></td></tr><tr><td><b>ourselves</b><small>kendimiz</small></td></tr><tr><td><b>yourselves</b><small>kendiniz (çoğul)</small></td></tr><tr><td><b>themselves</b><small>kendileri</small></td></tr>
+  </tbody></table>
+ </div>
  <p class="pronoun-reference-note">Not: Filtre “Tüm zamir türleri” konumundayken beş grubun tamamı görünür. Belirli bir grup seçildiğinde yalnızca o grubun tablosu gösterilir.</p>
 </section>
 <select id="dailyLevelFilter" aria-label="İfade ve kalıp seviyesini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm seviyeler</option><option value="A2">A2</option><option value="B1">B1</option></select>
 <select id="phraseCategoryFilter" aria-label="İfade ve kalıp kategorisini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm başlıklar</option><option value="Sohbet ve Günlük İletişim">Sohbet ve Günlük İletişim</option><option value="Rica ve Nezaket">Rica ve Nezaket</option><option value="Anlama ve İletişim">Anlama ve İletişim</option><option value="Fikirler ve Tepkiler">Fikirler ve Tepkiler</option><option value="Planlar ve Zaman">Planlar ve Zaman</option><option value="Seyahat ve Günlük İhtiyaçlar">Seyahat ve Günlük İhtiyaçlar</option><option value="Bağlaçlar ve Bağlayıcı Yapılar">Bağlaçlar ve Bağlayıcı Yapılar</option><option value="Sabit İfadeler ve Edat Kalıpları">Sabit İfadeler ve Edat Kalıpları</option><option value="Cümle Kurma Yapıları">Cümle Kurma Yapıları</option></select>
+
+
 <select id="tenseFilter" aria-label="Zamana göre filtrele" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm zamanlar</option></select>
+
 <section id="tenseLesson" class="lesson" style="display:none" aria-live="polite"></section>
+
 <select id="sentenceTopicFilter" aria-label="Cümle konusuna göre filtrele" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm konular</option></select>
 <input id="sentenceSearch" class="search" type="search" aria-label="Cümlelerde ara" placeholder="İngilizce veya Türkçe cümle ara..." autocomplete="off" style="width:100%;margin:8px 0;display:none">
-<input id="cardSearch" class="search" type="search" aria-label="Kelime veya fiil ara..." placeholder="Kelime veya fiil ara..." autocomplete="off" style="width:100%;margin:8px 0;display:none">
+<input id="cardSearch" class="search" type="search" aria-label="Kelime veya fiil ara" placeholder="Kelime veya fiil ara..." autocomplete="off" style="width:100%;margin:8px 0;display:none">
 <select id="alphaFilter" aria-label="Alfabetik harf filtresi" style="width:100%;margin:0 0 8px;display:none"><option value="all">Tüm harfler (A–Z)</option></select>
 <select id="picker" aria-label="Kart seç" style="width:100%;margin:8px 0"></select>
 <div class="bar"><span id="progress"></span></div>
 <div class="nav"><button type="button" id="prev">← Önceki</button><button type="button" id="next">Sonraki →</button></div>
+
 <div class="card" id="card"><div class="inner" id="inner"><section class="face"><div class="word" id="coverTitle" style="display:none"></div><div class="muted" id="coverTurkish" style="display:none"></div><div class="word" id="front">accept</div><button type="button" class="audio" id="audio">🔊 Dinle</button><p class="muted">Kartı çevirmek için dokun</p></section><section class="face back"><div class="word back-title" id="backTitle"></div><div class="meaning" id="meaning"></div><div class="example" id="example"></div><div class="translation" id="translation"></div><button type="button" class="audio" id="exampleAudio" style="margin-top:18px">🔊 Örneği dinle</button></section></div></div>
 <div class="actions"><button type="button" class="miss" id="miss">✕ Bilmiyorum</button><button type="button" class="know" id="know">✓ Biliyorum</button></div>
+
+
 <div class="note" id="note">İçerikler yükleniyor…</div>
+
 </main>
+
 <script src="../shared/core/american-speech.js?v=1"></script>
 <script src="./js/app.js?v=11"></script>
 </body></html>
