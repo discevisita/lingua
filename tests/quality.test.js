@@ -348,6 +348,21 @@ test("Context travel and service stories use consistent US dollar amounts", () =
   assert.equal(stories[63].questions[9].a[stories[63].questions[9].c], "Four dollars");
   assert.equal(stories[66].questions[0].q, "Where is the drugstore?");
 });
+test("Context stories 61-80 keep translations, answers, and questions aligned", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+
+  assert.match(stories[71].tr, /New York/);
+  assert.doesNotMatch(stories[71].tr, /Londra/);
+  assert.equal(stories[75].questions[1].a[stories[75].questions[1].c], "Dark clouds appeared");
+  assert.match(stories[76].questions[1].why, /bagaj hizmetleri/);
+  assert.equal(stories[76].questions[7].a[stories[76].questions[7].c], "Reported the same mistake");
+  assert.equal(stories[76].questions[8].a[stories[76].questions[8].c], "They continued their vacations");
+  assert.equal(stories[79].questions[6].a[stories[79].questions[6].c], "Before the bus arrived");
+  assert.equal(stories[79].questions[8].a[stories[79].questions[8].c], "It made his morning much easier");
+  assert.equal(stories[60].questions[3].q, "What does the passenger say about the bus?");
+});
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
