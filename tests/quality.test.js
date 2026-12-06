@@ -176,6 +176,16 @@ test("Pathway four-skill lesson interactions remain in source", () => {
 });
 
 
+test("Lexis shared vocabulary includes the Pathway phrasal verb carry out", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const card = window.LINGUA_DATA.getVocabulary("carry out");
+  assert.ok(card, "carry out should be available in the shared Lexis vocabulary");
+  assert.equal(card.category, "phrasal");
+  assert.match(card.meaning, /gerçekleştirmek|yürütmek/);
+  assert.match(card.example, /carried out a survey/);
+});
+
 test("Pathway phrasal-verb questions use natural collocations", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /The committee will ___ the survey next week\.",opts:\["look after","carry out","turn down"\],a:1/);
