@@ -133,13 +133,16 @@ function renderQuestion(){
 }
 $("storyCheck").onclick=()=>{
  if($("storyCheck").disabled)return;
- const questions=getValidStoryQuestions(lessons[state.read]);let correct=0,answeredCount=0;
+ const questions=getValidStoryQuestions(lessons[state.read]);let correct=0,answeredCount=0;const wrong=[];
  if(!questions.length){$("storyFeedback").textContent="Bu öykünün soru verileri eksik veya hatalı. Sonuç kaydedilmedi.";$("storyFeedback").style.color="var(--bad)";return;}
  questions.forEach((q,i)=>{const box=$("storyQuestions").querySelector('[data-q="'+i+'"]');const selected=box.querySelector(".option.selected");const feedback=$("storyFeedback"+i);
- if(selected){answeredCount++;const ok=Number(selected.dataset.answer)===Number(q.c);if(ok)correct++;feedback.textContent=ok?"Doğru. "+q.why:"Doğru cevap: "+q.a[q.c]+". "+q.why;feedback.style.color=ok?"var(--good)":"var(--bad)";}
- else{feedback.textContent="Bu soruyu henüz yanıtlamadın.";feedback.style.color="var(--gold)";}
+ feedback.textContent="";
+ if(selected){answeredCount++;const ok=Number(selected.dataset.answer)===Number(q.c);if(ok)correct++;else wrong.push((i+1)+". soru — "+q.a[q.c]);}
  });
- if(answeredCount<questions.length){$("storyFeedback").textContent="Test tamamlanmadı: "+answeredCount+"/"+questions.length+" soru yanıtlandı. Eksik soruları cevapla.";return;}
+ const blank=questions.length-answeredCount;
+ $("storyFeedback").textContent="Doğru: "+correct+" · Boş: "+blank+" · Yanlış: "+(wrong.length?wrong.join("; "):"Yok");
+ $("storyFeedback").style.color=wrong.length?"var(--bad)":"var(--good)";
+ if(blank>0)return;
  const score=Math.round(correct/questions.length*100);
  if(!state.storyResults)state.storyResults={};
  if(!Array.isArray(state.readDone))state.readDone=[];if(!state.readDone.includes(state.read))state.readDone.push(state.read);
@@ -150,8 +153,6 @@ $("storyCheck").onclick=()=>{
  state.levelTrack.correct=completedResults.reduce((n,x)=>n+(Number.isFinite(Number(x.correct))?Number(x.correct):Math.round((Number(x.score)||0)*(Number(x.total)||0)/100)),0);
  state.answered=state.levelTrack.answered;state.correct=state.levelTrack.correct;
  markTask("read");touch();save();renderAssessmentSummary();
- $("storyFeedback").textContent="Sonuç: "+correct+"/"+questions.length+" doğru · Başarı: "+score+"/100. "+(score>=70?"Çok iyi!":"Yanlış cevaplarını ve açıklamaları tekrar incele.");
- $("storyFeedback").style.color=score>=70?"var(--good)":"var(--gold)";
  $("storyCheck").disabled=true;$("storyCheck").textContent="Test tamamlandı";
  $("storyQuestions").querySelectorAll(".option").forEach(b=>b.disabled=true);
 };

@@ -1526,15 +1526,18 @@ function checkQuiz(l){
  const quiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
  if(!quiz.length){result.textContent="Bu dersin test soruları yüklenemedi. Dersi yeniden açmayı dene.";return;}
  if(quiz.some(q=>!isValidAssessmentQuestion(q))){result.textContent="Test içeriğinde eksik veya hatalı soru verisi var. Sonuç kaydedilmedi.";result.style.color="var(--gold)";return;}
- let correct=0,answered=0,missing=false;
- quiz.forEach((q,i)=>{const box=root.querySelector('[data-q="'+i+'"]'),selected=box?.querySelector(".option.selected"),feedback=$("feedback"+i);if(!box||!feedback){missing=true;return;}if(selected){answered++;const ok=Number(selected.dataset.answer)===Number(q.a);if(ok)correct++;feedback.textContent=ok?("Doğru. "+(q.why||"")):("Doğru cevap: "+q.opts[q.a]+". "+(q.why||""));feedback.style.color=ok?"var(--green)":"var(--gold)";}else{feedback.textContent="Bu soruyu henüz yanıtlamadın.";feedback.style.color="var(--gold)";}});
+ let correct=0,answered=0,missing=false;const wrong=[];
+ quiz.forEach((q,i)=>{const box=root.querySelector('[data-q="'+i+'"]'),selected=box?.querySelector(".option.selected"),feedback=$("feedback"+i);if(!box||!feedback){missing=true;return;}feedback.textContent="";if(selected){answered++;const ok=Number(selected.dataset.answer)===Number(q.a);if(ok)correct++;else wrong.push((i+1)+". soru — "+q.opts[q.a]);}});
  if(missing){result.textContent="Test içeriğinde eksik soru alanı var. Dersi yeniden aç.";return;}
- if(answered<quiz.length){result.textContent="Bilgi testi tamamlanmadı: "+answered+"/"+quiz.length+" soru yanıtlandı.";result.style.color="var(--gold)";return;}
+ const blank=quiz.length-answered;
+ result.textContent="Doğru: "+correct+" · Boş: "+blank+" · Yanlış: "+(wrong.length?wrong.join("; "):"Yok");
+ result.style.color=wrong.length?"var(--gold)":"var(--green)";
+ if(blank>0)return;
  const totalScore=Math.round(correct/quiz.length*100),passed=totalScore>=70;
-  progress[l.id]={...progress[l.id],started:true,score:totalScore,knowledgeScore:totalScore,completed:passed,skills:l.skills||[l.category||"grammar"]};
-  save();result.textContent="Doğru cevap: "+correct+"/"+quiz.length+" · Başarı: "+totalScore+"/100. "+(passed?"Ders tamamlandı. Tebrikler!":"70 puana ulaşmak için yanlış yaptığın konuları tekrar çalışıp testi yeniden yap.");result.style.color=passed?"var(--green)":"var(--gold)";
-  if(passed){root.querySelectorAll(".quiz .option").forEach(button=>button.disabled=true);$("checkQuiz").disabled=true;}
-  renderCourses();
+ progress[l.id]={...progress[l.id],started:true,score:totalScore,knowledgeScore:totalScore,completed:passed,skills:l.skills||[l.category||"grammar"]};
+ save();
+ if(passed){root.querySelectorAll(".quiz .option").forEach(button=>button.disabled=true);$("checkQuiz").disabled=true;}
+ renderCourses();
 }
 $("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
 

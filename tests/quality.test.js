@@ -241,11 +241,17 @@ test("Context story-comprehension questions have valid answer indexes and explan
   assert.deepEqual(failures, [], failures.slice(0, 30).join("\n"));
 });
 
-test("assessment submission locks passed Pathway answers and guards malformed Context questions", () => {
+test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
+  assert.match(pathway, /"Doğru: "\+correct\+" · Boş: "\+blank\+" · Yanlış: "\+/);
+  assert.match(pathway, /wrong\.push\(\(i\+1\)\+"\. soru — "\+q\.opts\[q\.a\]\)/);
+  assert.match(pathway, /if\(blank>0\)return/);
   assert.match(pathway, /if\(passed\)\{root\.querySelectorAll\("\.quiz \.option"\)\.forEach\(button=>button\.disabled=true\)/);
   assert.match(pathway, /isValidAssessmentQuestion/);
   assert.match(context, /getValidStoryQuestions/);
   assert.match(context, /if\(\$\("storyCheck"\)\.disabled\)return/);
+  assert.match(context, /"Doğru: "\+correct\+" · Boş: "\+blank\+" · Yanlış: "\+/);
+  assert.match(context, /wrong\.push\(\(i\+1\)\+"\. soru — "\+q\.a\[q\.c\]\)/);
+  assert.match(context, /if\(blank>0\)return/);
 });
