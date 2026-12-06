@@ -187,6 +187,14 @@ test("Pathway everyday and travel vocabulary follows American usage", () => {
   assert.doesNotMatch(source, /\b(?:rubbish|pavement|timetable|trousers|single ticket|return ticket)\b/i);
 });
 
+test("American English examples avoid remaining British informal terms", () => {
+  const lexicon = read("shared/data/language-data.js");
+  const pathway = read("pathway/js/app.js");
+  assert.doesNotMatch(lexicon, /\bloo\b/i);
+  assert.doesNotMatch(pathway, /Hey mate,/);
+  assert.match(pathway, /Hey there,/);
+});
+
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
   const source = read("shared/data/language-data.js");
   assert.doesNotMatch(source, /Britanya|British English|\\bBrE\\b/);
