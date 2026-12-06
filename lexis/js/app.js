@@ -7,7 +7,10 @@
    $('note').textContent='Kart verileri yüklenemedi. Sayfayı yeniden açın.';return;
   }
   // Üç ayrı çalışma destesi: kelimeler, tam cümleler ve bağımsız ifade/kalıplar.
-  const originalWords=decks.words.slice(),originalVerbs=decks.verbs.slice(),originalSentences=decks.sentences.slice();
+  const contentDB=window.LINGUA_CONTENT_DB;
+  const originalWords=(contentDB?contentDB.getCollection("words"):decks.words).slice();
+  const originalVerbs=(contentDB?contentDB.getCollection("verbs"):decks.verbs).slice();
+  const originalSentences=(contentDB?contentDB.getCollection("sentences"):decks.sentences).slice();
   const normalize=s=>String(s||'').trim().toLocaleLowerCase('en').replace(/[.!?…]+$/,'');
   const combined=[],combinedIndex=new Map(),sourceMap={words:[],verbs:[]};
   function addCard(card,source,index){
