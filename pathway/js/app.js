@@ -1169,13 +1169,13 @@ const a2SkillReviews={
 {q:"There is a problem ___ the shower.",opts:["at","with","by"],a:1,why:"There is a problem with... kalıbı kullanılır."},
 {q:"Furniture is usually ___.",opts:["countable","a plural verb","uncountable"],a:2,why:"Furniture sayılamayan isimdir."}],
 "a2-plus-06":[
-{q:"Can I ___ this jacket on?",opts:["try","wear","put"],a:0,why:"Try on giysiyi denemektir."},
+{q:"Can I ___ this jacket on?",opts:["try","wear","make"],a:0,why:"Try on, bir giysiyi satın almadan önce deneyip üzerinizde nasıl durduğunu görmek demektir. Make this jacket on doğal bir seçenek değildir."},
 {q:"These shoes are too ___. I need a bigger size.",opts:["wide","tight","cheap"],a:1,why:"Tight dar anlamındadır."},
 {q:"Can I pay ___ card?",opts:["on","at","by"],a:2,why:"Pay by card doğal kalıptır."},
 {q:"I'd like to ___ this shirt for a larger one.",opts:["exchange","borrow","spend"],a:0,why:"Exchange ürün değiştirmek demektir."},
-{q:"The store gave me a ___.",opts:["receipt","refund","size"],a:1,why:"Refund para iadesidir."}],
+{q:"I returned the shoes and got a full ___.",opts:["receipt","refund","size"],a:1,why:"Refund, iade edilen ürün için geri alınan paradır. Got a full refund doğal ve açık bir alışveriş kalıbıdır."}],
 "a2-plus-07":[
-{q:"My ___ is a nurse. She works at a hospital.",opts:["work","working","job"],a:2,why:"Job meslek/iş sayılabilir isimdir."},
+{q:"I have a ___ at a hospital. I work as a nurse.",opts:["work","working","job"],a:2,why:"Have a job, bir işe sahip olmak anlamında doğal bir isim kalıbıdır. Work bu yapıda sayılamayan isimdir; working burada uygun değildir."},
 {q:"I ___ a meeting at 10 a.m.",opts:["have","make","do"],a:0,why:"Have a meeting doğal kalıptır."},
 {q:"I'm writing ___ ask about the course.",opts:["for","to","at"],a:1,why:"I'm writing to + verb amaç bildirir."},
 {q:"She is good ___ explaining things.",opts:["in","on","at"],a:2,why:"Be good at + noun/-ing kalıbı kullanılır."},
