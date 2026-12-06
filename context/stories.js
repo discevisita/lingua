@@ -9529,14 +9529,14 @@ window.A2_STORIES = [
         "why": "Resepsiyonist rezervasyona not ekleyeceğini söylüyor."
       },
       {
-        "q": "Does the guest need to pack everything tonight?",
+        "q": "What was the guest's current room number?",
         "a": [
-          "Yes",
-          "No",
-          "Only the clothes"
+          "204",
+          "205",
+          "504"
         ],
-        "c": 1,
-        "why": "Resepsiyonist bu gece eşyaları toplamasına gerek olmadığını söylüyor."
+        "c": 0,
+        "why": "Konuk resepsiyon görevlisine 204 numaralı odada kaldığını söylüyor."
       },
       {
         "q": "When can the luggage be moved?",
@@ -9701,14 +9701,14 @@ window.A2_STORIES = [
         "why": "Turist konuşmanın sonunda iki bilet istiyor."
       },
       {
-        "q": "How many tickets does the tourist buy?",
+        "q": "Can the tourist buy the sightseeing-bus tickets at the stop?",
         "a": [
-          "Two",
-          "One",
-          "Three"
+          "Yes",
+          "No",
+          "Only online"
         ],
         "c": 0,
-        "why": "Turist iki bilet istiyor."
+        "why": "Görevli biletlerin burada, durakta alınabileceğini söylüyor."
       }
     ],
     "prompt": "Gezi otobüsü için bilet al ve biletin neleri kapsadığını öğren."
@@ -11851,14 +11851,14 @@ window.A2_STORIES = [
         "why": "Turun kişi başı ücreti on beş pound."
       },
       {
-        "q": "Where does the tour start?",
+        "q": "What does the visitor ask about paying for the tour?",
         "a": [
-          "Outside the cathedral's main entrance",
-          "Inside the cathedral",
-          "At the train station"
+          "Whether payment is needed immediately",
+          "Whether children pay less",
+          "Whether cash is accepted"
         ],
         "c": 0,
-        "why": "Tur katedralin ana girişinin dışında başlıyor."
+        "why": "Ziyaretçi tur ücretini hemen ödemesi gerekip gerekmediğini soruyor."
       },
       {
         "q": "Is the tour suitable for children?",
