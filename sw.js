@@ -1,4 +1,4 @@
-const CACHE='lingua-platform-v16';
+const CACHE='lingua-platform-v17';
 const FILES=['./','./index.html','./css/platform.css','./shared/data/language-data.js','./shared/core/learning-store.js','./lexis/','./lexis/index.html','./lexis/css/app.css','./lexis/js/app.js','./lexis/manifest.webmanifest','./context/','./context/index.html','./context/css/app.css','./context/js/app.js','./context/stories.js','./pathway/','./pathway/index.html','./pathway/css/app.css','./pathway/js/app.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('ik-pwa-')||k.startsWith('lingua-platform-'))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
