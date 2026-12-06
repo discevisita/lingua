@@ -11540,7 +11540,7 @@ window.A2_STORIES = [
     "unit": "City travel · Bus",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Tourist: Excuse me. Does this bus go to the city center?\nPassenger: Yes, but you need to get off at Market Street.\nTourist: How many stops is that?\nPassenger: Four stops from here.\nTourist: Can I pay the driver?\nPassenger: No, you need to buy a ticket before you get on.\nTourist: Where can I buy one?\nPassenger: There's a machine at the bus stop.\nTourist: Does it accept contactless cards?\nPassenger: Yes, it does.\nTourist: Thank you. Could you tell me when we reach Market Street?\nPassenger: Of course.",
+    "text": "Tourist: Excuse me. Does this bus go to the city center?\nPassenger: Yes, but you need to get off at Market Street.\nTourist: How many stops is that?\nPassenger: Four stops from here.\nTourist: Can I pay the driver?\nPassenger: No, you need to buy a ticket before you get on.\nTourist: Where can I buy one?\nPassenger: There's a machine at the bus stop.\nTourist: Can I pay with a tap-to-pay card?\nPassenger: Yes, it does.\nTourist: Thank you. Could you tell me when we reach Market Street?\nPassenger: Of course.",
     "tr": "Turist: Affedersiniz. Bu otobüs şehir merkezine gidiyor mu?\nYolcu: Evet ama Market Street'te inmeniz gerekiyor.\nTurist: Kaç durak?\nYolcu: Buradan dört durak.\nTurist: Şoföre ödeme yapabilir miyim?\nYolcu: Hayır, binmeden önce bilet almalısınız.\nTurist: Nereden alabilirim?\nYolcu: Otobüs durağında bir makine var.\nTurist: Temassız kart kabul ediyor mu?\nYolcu: Evet.\nTurist: Teşekkürler. Market Street'e geldiğimizde bana söyleyebilir misiniz?\nYolcu: Elbette.",
     "focus": "Bus travel · Does this go to...? · Need to",
     "words": [
@@ -12019,7 +12019,7 @@ window.A2_STORIES = [
     "level": "A2",
     "type": "Seyahat diyaloğu",
     "text": "Customer: Hello. I'm looking for a small gift for my family.\nSales Associate: We have postcards, mugs and key rings.\nCustomer: How much is this mug?\nSales Associate: It's six dollars.\nCustomer: Do you have it in a different color?\nSales Associate: Yes, we have blue and green.\nCustomer: I'll take the blue one. Could you wrap it, please?\nSales Associate: Certainly. Would you like a gift bag?\nCustomer: Yes, please. Can I pay in cash?\nSales Associate: Of course.\nCustomer: Here are ten dollars.\nSales Associate: Thank you. Here's your change and your receipt.\nCustomer: Thanks.",
-    "tr": "Müşteri: Merhaba. Ailem için küçük bir hediye arıyorum.\nGörevli: Kartpostallarımız, kupalarımız ve anahtarlıklarımız var.\nMüşteri: Bu kupa ne kadar?\nGörevli: Altı sterlin.\nMüşteri: Farklı bir rengi var mı?\nGörevli: Evet, mavi ve yeşil var.\nMüşteri: Mavi olanı alacağım. Paketleyebilir misiniz lütfen?\nGörevli: Elbette. Hediye poşeti ister misiniz?\nMüşteri: Evet lütfen. Nakit ödeyebilir miyim?\nGörevli: Elbette.\nMüşteri: Buyurun, on dolar.\nGörevli: Teşekkürler. Para üstünüz ve fişiniz burada.\nMüşteri: Teşekkürler.",
+    "tr": "Müşteri: Merhaba. Ailem için küçük bir hediye arıyorum.\nGörevli: Kartpostallarımız, kupalarımız ve anahtarlıklarımız var.\nMüşteri: Bu kupa ne kadar?\nGörevli: Altı dolar.\nMüşteri: Farklı bir rengi var mı?\nGörevli: Evet, mavi ve yeşil var.\nMüşteri: Mavi olanı alacağım. Paketleyebilir misiniz lütfen?\nGörevli: Elbette. Hediye poşeti ister misiniz?\nMüşteri: Evet lütfen. Nakit ödeyebilir miyim?\nGörevli: Elbette.\nMüşteri: Buyurun, on dolar.\nGörevli: Teşekkürler. Para üstünüz ve fişiniz burada.\nMüşteri: Teşekkürler.",
     "focus": "Shopping · How much is...? · this/that/one",
     "words": [
       [
@@ -12180,7 +12180,7 @@ window.A2_STORIES = [
     "unit": "City tour · Boat trip",
     "level": "A2",
     "type": "Seyahat diyaloğu",
-    "text": "Tourist: Excuse me. Do you have any boat trips on the river?\nStaff: Yes. The next one leaves at half past two.\nTourist: How long is the trip?\nStaff: It takes about one hour.\nTourist: Does it go past the old bridge?\nStaff: Yes, and you can see the castle from the river.\nTourist: That sounds wonderful. Are there seats inside?\nStaff: Yes, and there is an open deck upstairs.\nTourist: How much are two adult tickets?\nStaff: Twenty-four pounds in total.\nTourist: Great. Can I buy them here?\nStaff: Certainly.",
+    "text": "Tourist: Excuse me. Do you have any boat trips on the river?\nStaff: Yes. The next one leaves at half past two.\nTourist: How long is the trip?\nStaff: It takes about one hour.\nTourist: Does it go past the old bridge?\nStaff: Yes, and you can see the castle from the river.\nTourist: That sounds wonderful. Are there seats inside?\nStaff: Yes, and there is an open deck upstairs.\nTourist: How much are two adult tickets?\nStaff: Twenty-four dollars in total.\nTourist: Great. Can I buy them here?\nStaff: Certainly.",
     "tr": "Turist: Affedersiniz. Nehirde tekne turlarınız var mı?\nGörevli: Evet. Bir sonraki tur saat ik buçukta kalkıyor.\nTurist: Gezi ne kadar sürüyor?\nGörevli: Yaklaşık bir saat sürüyor.\nTurist: Eski köprünün önünden geçiyor mu?\nGörevli: Evet, ayrıca nehirden kaleyi görebilirsiniz.\nTurist: Kulağa harika geliyor. İçeride koltuk var mı?\nGörevli: Evet, üst katta açık bir güverte de var.\nTurist: İki yetişkin bileti ne kadar?\nGörevli: Toplam yirmi dört dolar.\nTurist: Harika. Buradan satın alabilir miyim?\nGörevli: Elbette.",
     "focus": "Boat trips · Present Simple schedules · How much are...?",
     "words": [
@@ -12662,8 +12662,8 @@ window.A2_STORIES = [
     "unit": "Airport · Check-in",
     "type": "Hikâye",
     "title": "A Day at the Airport",
-    "text": "Lucy arrived at the airport two hours before her flight. At the check-in desk, the airline worker asked for her passport and ticket. Lucy put her suitcase on the scale. It was two kilos too heavy, so she moved some books into her hand luggage. After security, she bought a bottle of water and found her gate. The flight was on time, and she felt relaxed when she sat down.",
-    "tr": "Lucy uçuşundan iki saat önce havaalanına vardı. Check-in bankosunda havayolu çalışanı pasaportunu ve biletini istedi. Lucy valizini tartıya koydu. Valizi iki kilo fazla ağırdı, bu yüzden bazı kitapları el bagajına koydu. Güvenlik kontrolünden sonra bir şişe su aldı ve kapısını buldu. Uçuş zamanındaydı ve oturduğunda kendini rahatlamış hissetti.",
+    "text": "Lucy arrived at the airport two hours before her flight. At the check-in counter, the airline agent asked for her passport and ticket. Lucy put her suitcase on the scale. It was two kilograms over the weight limit, so she moved some books into her carry-on bag. After security, she bought a bottle of water and found her gate. The flight was on time, and she felt relaxed when she sat down.",
+    "tr": "Lucy uçuşundan iki saat önce havaalanına vardı. Check-in kontuarında havayolu görevlisi pasaportunu ve biletini istedi. Lucy valizini tartıya koydu. Valizi ağırlık sınırını iki kilo aşıyordu, bu yüzden bazı kitapları kabin bagajına koydu. Güvenlik kontrolünden sonra bir şişe su aldı ve kapısını buldu. Uçuş zamanındaydı ve oturduğunda kendini rahatlamış hissetti.",
     "words": [
       [
         "on time",
@@ -13014,7 +13014,7 @@ window.A2_STORIES = [
     "unit": "Restaurant · Ordering food",
     "type": "Hikâye",
     "title": "Dinner at an Italian Restaurant",
-    "text": "Anna and Mark chose a quiet Italian restaurant for dinner. Anna ordered tomato soup and grilled fish, while Mark asked for a mushroom pizza. They also ordered a green salad to share. The waiter brought fresh bread and water first. The food was delicious, but Mark could not finish his pizza. He asked for a box to take the rest home. They paid the bill and thanked the waiter.",
+    "text": "Anna and Mark chose a quiet Italian restaurant for dinner. Anna ordered tomato soup and grilled fish, while Mark asked for a mushroom pizza. They also ordered a green salad to share. The server brought fresh bread and water first. The food was delicious, but Mark could not finish his pizza. He asked for a box to take the rest home. They paid the bill and thanked the server.",
     "tr": "Anna ve Mark akşam yemeği için sakin bir İtalyan restoranı seçti. Anna domates çorbası ve ızgara balık sipariş etti, Mark ise mantarlı pizza istedi. Paylaşmak için yeşil salata da söylediler. Garson önce taze ekmek ve su getirdi. Yemek lezzetliydi ama Mark pizzasını bitiremedi. Kalanını eve götürmek için bir kutu istedi. Hesabı ödediler ve garsona teşekkür ettiler.",
     "words": [
       [
@@ -13358,7 +13358,7 @@ window.A2_STORIES = [
     "unit": "City tour · Walking",
     "type": "Hikâye",
     "title": "A Walk Through London",
-    "text": "On her first morning in London, Sofia decided to explore the city on foot. She walked along the river and took photographs of the bridges. Near a small market, she stopped for a cup of tea. A local woman recommended visiting the museum before lunch because it was quieter in the morning. Sofia followed her advice and enjoyed the exhibition. In the afternoon, she took the underground back to her hotel.",
+    "text": "On her first morning in London, Sofia decided to explore the city on foot. She walked along the river and took photographs of the bridges. Near a small market, she stopped for a cup of tea. A local woman recommended visiting the museum before lunch because it was quieter in the morning. Sofia followed her advice and enjoyed the exhibition. In the afternoon, she took the Tube back to her hotel.",
     "tr": "Sofia Londra'daki ilk sabahında şehri yürüyerek keşfetmeye karar verdi. Nehir boyunca yürüdü ve köprülerin fotoğraflarını çekti. Küçük bir pazarın yakınında bir fincan çay içmek için durdu. Yerel bir kadın, sabahları daha sakin olduğu için öğle yemeğinden önce müzeyi ziyaret etmesini önerdi. Sofia bu tavsiyeye uydu ve sergiden keyif aldı. Öğleden sonra metroyla oteline döndü.",
     "words": [
       [
@@ -14212,8 +14212,8 @@ window.A2_STORIES = [
     "unit": "Travel · Luggage",
     "type": "Hikâye",
     "title": "The Wrong Suitcase",
-    "text": "When David reached the hotel, he opened his suitcase and found clothes that did not belong to him. He had taken someone else's black suitcase from the airport carousel. He immediately called the airline's lost-luggage office. A staff member asked him to describe the case and check its label. Fortunately, the other passenger had reported the same mistake. The suitcases were exchanged the next morning, and both travelers continued their vacations.",
-    "tr": "David otele ulaştığında valizini açtı ve kendisine ait olmayan kıyafetler buldu. Havaalanındaki bagaj bandından başka birinin siyah valizini almıştı. Hemen havayolunun kayıp bagaj ofisini aradı. Bir çalışan ondan valizi tarif etmesini ve etiketini kontrol etmesini istedi. Neyse ki diğer yolcu da aynı hatayı bildirmişti. Ertesi sabah valizler değiştirildi ve iki yolcu da tatillerine devam etti.",
+    "text": "When David reached the hotel, he opened his suitcase and found clothes that did not belong to him. He had taken someone else's black suitcase from the airport carousel. He immediately called the airline's baggage service office. A staff member asked him to describe the case and check its label. Fortunately, the other passenger had reported the same mistake. The suitcases were exchanged the next morning, and both travelers continued their trips.",
+    "tr": "David otele ulaştığında valizini açtı ve kendisine ait olmayan kıyafetler buldu. Havaalanındaki bagaj bandından başka birinin siyah valizini almıştı. Hemen havayolunun bagaj hizmetleri ofisini aradı. Bir çalışan ondan valizi tarif etmesini ve etiketini kontrol etmesini istedi. Neyse ki diğer yolcu da aynı hatayı bildirmişti. Ertesi sabah valizler değiştirildi ve iki yolcu da yolculuklarına devam etti.",
     "words": [
       [
         "belong to",
@@ -14398,7 +14398,7 @@ window.A2_STORIES = [
     "unit": "Friendship · Reunion",
     "type": "Hikâye",
     "title": "Meeting an Old Friend",
-    "text": "While waiting for a bus, Helen heard someone say her name. She turned around and recognized Tom, a friend from university whom she had not seen for twelve years. They laughed and talked about their old teachers, shared apartment and first jobs. Tom had recently moved back to the city, so they exchanged phone numbers and arranged to meet for lunch. Helen went home smiling, surprised by how quickly old friendships could feel familiar again.",
+    "text": "While waiting for a bus, Helen heard someone say her name. She turned around and recognized Tom, a friend from university whom she had not seen for twelve years. They laughed and talked about their old teachers, the apartment they shared and their first jobs. Tom had recently moved back to the city, so they exchanged phone numbers and arranged to meet for lunch. Helen went home smiling, surprised by how quickly old friendships could feel familiar again.",
     "tr": "Helen otobüs beklerken birinin adını söylediğini duydu. Döndü ve üniversiteden on iki yıldır görmediği arkadaşı Tom'u tanıdı. Gülüp eski öğretmenleri, paylaştıkları evi ve ilk işlerini konuştular. Tom yakın zamanda şehre geri taşınmıştı, bu yüzden telefon numaralarını değiştirdiler ve öğle yemeğinde buluşmak için anlaştılar. Helen eski dostlukların ne kadar çabuk yeniden tanıdık hissettirebildiğine şaşırarak gülümseyerek eve gitti.",
     "words": [
       [
@@ -14722,7 +14722,7 @@ window.A2_STORIES = [
     "unit": "Kindness · Community",
     "type": "Hikâye",
     "title": "The Helpful Stranger",
-    "text": "An elderly man was standing outside the railway station with a large map. He looked confused, so Maya asked if he needed help. He wanted to find the bus to the hospital but could not read the small signs. Maya checked the route on a station map and walked with him to the correct stop. Before the bus arrived, he thanked her and said that her kindness had made his morning much easier.",
+    "text": "An elderly man was standing outside the train station with a large map. He looked confused, so Maya asked if he needed help. He wanted to find the bus to the hospital but could not read the small signs. Maya checked the route on a station map and walked with him to the correct stop. Before the bus arrived, he thanked her and said that her kindness had made his morning much easier.",
     "tr": "Yaşlı bir adam büyük bir haritayla tren istasyonunun dışında duruyordu. Kafası karışmış görünüyordu, bu yüzden Maya yardıma ihtiyacı olup olmadığını sordu. Hastaneye giden otobüsü bulmak istiyordu ama küçük tabelaları okuyamıyordu. Maya istasyon haritasından güzergâhı kontrol etti ve onunla doğru durağa kadar yürüdü. Otobüs gelmeden önce adam ona teşekkür etti ve nezaketinin sabahını çok kolaylaştırdığını söyledi.",
     "words": [
       [
