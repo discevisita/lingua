@@ -1365,12 +1365,11 @@ function syncGlobalBack(){
 $("homeNav").addEventListener("click",()=>{
  selectedLevel="A1";
  activeLesson=null;
- renderPlacementTest();
  const panel=$("lessonDetail");
  panel.classList.remove("open");
  panel.style.display="none";
  panel.innerHTML="";
- $("courseGrid").style.display="";if($("assessmentHub"))$("assessmentHub").style.display="";if($("placementHub"))$("placementHub").style.display="";
+ $("courseGrid").style.display="";if($("assessmentHub"))$("assessmentHub").style.display="";
  renderCourses();
  $("courseGrid").scrollTop=0;
 });
@@ -1384,7 +1383,7 @@ function renderCourses(){
  syncGlobalBack();
  const levelOrder=["A1","A2","B1","B2"];
  const completed=lessons.filter(l=>progress[l.id]?.completed).length;
- if($("placementHub"))$("placementHub").style.display=selectedLevel?"none":"";
+ 
  if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level),done=group.filter(l=>progress[l.id]?.completed).length,pct=group.length?Math.round(done/group.length*100):0;
