@@ -176,6 +176,17 @@ test("Pathway four-skill lesson interactions remain in source", () => {
 });
 
 
+test("Pathway everyday and travel vocabulary follows American usage", () => {
+  const source = read("pathway/js/app.js");
+  assert.match(source, /take out the trash/);
+  assert.match(source, /do the laundry/);
+  assert.match(source, /sidewalk/);
+  assert.match(source, /one-way\/round-trip ticket/);
+  assert.match(source, /a round-trip ticket/);
+  assert.match(source, /Which bay does the bus leave from\?/);
+  assert.doesNotMatch(source, /\b(?:rubbish|pavement|timetable|trousers|single ticket|return ticket)\b/i);
+});
+
 test("Pathway and Context core content consistently use American English spelling", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/stories.js");
