@@ -1347,7 +1347,7 @@ const modelDialogues={
    ["Server: Are you ready to order?","Garson: Sipariş vermeye hazır mısınız?"],
    ["Guest: Yes. I'd like the grilled chicken, please.","Misafir: Evet. Izgara tavuk alabilir miyim, lütfen?"],
    ["Server: Would you like anything to drink?","Garson: İçmek için bir şey ister misiniz?"],
-   ["Guest: Just water, please. And could we have the bill when we're ready?","Misafir: Sadece su, lütfen. Hazır olduğumuzda hesabı alabilir miyiz?"]
+   ["Guest: Just water, please. And could we have the check when we're ready?","Misafir: Sadece su, lütfen. Hazır olduğumuzda hesabı alabilir miyiz?"]
   ]}
  ]
 };
