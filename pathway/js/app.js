@@ -625,7 +625,7 @@ quiz:[
 {q:"A strong opinion paragraph should include:",opts:["Only unrelated facts","A claim and supporting reasons/examples","A list of questions"],a:1,why:"Görüş, gerekçe ve örneklerle desteklenmelidir."}],
 review:[
 {q:"Which expression adds another point?",opts:["Although","As a result","Furthermore"],a:2,why:"Furthermore ek bilgi ekler."},
-{q:"Which is an appropriate formal email opening?",opts:["Dear Mr Smith,","Hey mate,","What's up,"],a:0,why:"Dear Mr Smith resmî hitap biçimidir."},
+{q:"Which is an appropriate formal email opening?",opts:["Dear Mr Smith,","Hey there,","What's up,"],a:0,why:"Dear Mr Smith resmî hitap biçimidir."},
 {q:"A counterargument is:",opts:["A reason supporting only your view","An opposing point that you acknowledge or answer","The email subject"],a:1,why:"Karşı görüşü tanımak ve yanıtlamak argümanı geliştirir."}]}
 ];
 
