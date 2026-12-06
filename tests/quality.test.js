@@ -236,7 +236,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
     const group = data.lessons.filter((lesson) => lesson.level === level);
     assert.equal(group.length, expectedCounts[level], level + " lesson count changed; review the curriculum before updating this guard");
     const order = data[level.toLowerCase() + "TeachingOrder"];
-    assert.deepEqual(group.map((lesson) => lesson.id), Array.from(order), level + " lessons must render in the authored teaching sequence");
+    assert.equal(group.map((lesson) => lesson.id).join("|"), Array.from(order).join("|"), level + " lessons must render in the authored teaching sequence");
   }
   for (const lesson of data.lessons) {
     assert.ok(lesson.id && lesson.title && lesson.goal, "every lesson needs a stable id, title, and learning goal");
