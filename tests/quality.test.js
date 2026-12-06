@@ -67,7 +67,7 @@ test("canonical language data and Context stories have valid structure", () => {
   assert.equal(stories.length, 100, "Context story collection should contain the 100 authored stories");
   for (const [index, story] of stories.entries()) {
     assert.ok(story.title && story.text && story.tr, "story " + (index + 1) + " is missing title, English text, or Turkish translation");
-    assert.ok(Array.isArray(story.quiz) && story.quiz.length > 0, "story " + (index + 1) + " has no comprehension questions");
+    assert.ok(Array.isArray(story.questions) && story.questions.length > 0, "story " + (index + 1) + " has no comprehension questions");
   }
 });
 
