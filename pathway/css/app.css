@@ -639,3 +639,24 @@ button.module-name-button{cursor:pointer}
  .placement-test-head{top:-12px;margin:-12px -12px 10px;padding:10px 12px}
  .placement-intro h2{font-size:19px}
 }
+
+
+/* Tighten the gap between the module navigation and the level-return control. */
+.module-top-wrap,
+.platform-home-wrap.module-top-wrap{
+  min-height:56px!important;
+  height:56px!important;
+  padding:0!important;
+  margin:0!important;
+}
+.module-top-grid{min-height:56px!important;height:56px!important}
+@media(max-width:700px){
+  .module-top-wrap,
+  .platform-home-wrap.module-top-wrap{
+    min-height:56px!important;
+    height:56px!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  .module-top-grid{min-height:56px!important;height:56px!important}
+}
