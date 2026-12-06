@@ -318,6 +318,21 @@ test("Context batch 5 removes repeated details and tests added dialogue accurate
   assert.match(stories[53].text, /it's free for hotel guests/);
   assert.equal(stories[53].questions[5].a[stories[53].questions[5].c], "No, it's free for hotel guests");
 });
+test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.match(stories[45].title, /Downtown/);
+  assert.match(stories[45].text, /Two dollars/);
+  assert.match(stories[45].text, /tap-to-pay card/);
+  assert.match(stories[46].text, /Whole-wheat/);
+  assert.match(stories[47].title, /Ocean-View/);
+  assert.match(stories[48].title, /New York/);
+  assert.match(stories[48].text, /Times Square/);
+  assert.doesNotMatch(stories[48].text, /Tower of London|London/);
+  assert.equal(stories[40].questions[9].a[stories[40].questions[9].c], "The risotto is vegetarian, and the chef will confirm the nut information.");
+  assert.equal(stories[43].questions[4].a[stories[43].questions[4].c], "Willingness to help");
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
