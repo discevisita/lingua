@@ -383,6 +383,16 @@ test("Context stories 51-60 use American English and clearer question targets", 
   assert.match(stories[58].questions[2].a[1], /\$10/);
   assert.match(stories[59].text, /full-size bottle of water/);
 });
+test("Lexis central vocabulary includes Context's US rail meaning of track", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
+  const track = window.DECKS.words.find(card => card.front === "track");
+  assert.ok(track, "track must be available in the main Lexis word deck");
+  assert.match(track.meaning, /Tren hattı; ray hattı/);
+  assert.equal(track.example, "The train leaves from track four.");
+  assert.equal(window.LEXIS_SHARED_DB.getVocabulary("track").translation, "Tren dördüncü hattan kalkıyor.");
+  assert.ok(window.CONTEXT_VOCABULARY.some(card => card.front === "track" && card.source === "Context"));
+});
 test("Context bus and Boston train stories keep US wording and grounded answers", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
