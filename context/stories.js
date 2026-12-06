@@ -6379,7 +6379,7 @@ window.A2_STORIES = [
         "metro"
       ],
       [
-        "Underground",
+        "Subway",
         "metro"
       ],
       [
@@ -7047,7 +7047,7 @@ window.A2_STORIES = [
         "en yakın"
       ],
       [
-        "underground",
+        "Subway",
         "metro"
       ],
       [
@@ -13438,7 +13438,7 @@ window.A2_STORIES = [
         "sergi"
       ],
       [
-        "underground",
+        "Subway",
         "metro"
       ],
       [
@@ -13497,7 +13497,7 @@ window.A2_STORIES = [
         "a": [
           "By bus",
           "By taxi",
-          "By underground"
+          "By Subway"
         ],
         "c": 2,
         "why": "Metroyla döndü."
