@@ -176,6 +176,15 @@ test("Pathway four-skill lesson interactions remain in source", () => {
 });
 
 
+test("A2 shopping and work assessments use natural, unambiguous English", () => {
+  const source = read("pathway/js/app.js");
+  assert.match(source, /Can I ___ this jacket on\?",opts:\["try","wear","make"\]/);
+  assert.match(source, /I returned the shoes and got a full ___\.",opts:\["receipt","refund","size"\]/);
+  assert.match(source, /I have a ___ at a hospital\. I work as a nurse\.",opts:\["work","working","job"\]/);
+  assert.doesNotMatch(source, /Can I ___ this jacket on\?",opts:\["try","wear","put"\]/);
+  assert.doesNotMatch(source, /My ___ is a nurse\. She works at a hospital\./);
+});
+
 test("Pathway lesson assessments have valid, unambiguous questions and answer keys", () => {
   const source = read("pathway/js/app.js");
   const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
