@@ -422,6 +422,17 @@ test("Early Context story questions test distinct facts and corrected details", 
   assert.equal(stories[58].questions[5].a[stories[58].questions[5].c], "Away from the road");
   assert.equal(stories[59].questions[6].q, "What does 'take off' mean in this conversation?");
 });
+test("Context train dialogue answers match the revised US route", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const story = window.A2_STORIES[34];
+  assert.equal(story.questions[2].q, "Which track should the passenger use?");
+  assert.equal(story.questions[4].a[story.questions[4].c], "It is going to Providence.");
+  assert.equal(story.questions[6].q, "When is the next train to Boston?");
+  assert.match(story.text, /Boston/);
+  assert.match(story.text, /Providence/);
+  assert.doesNotMatch(story.text, /Windsor|Reading/);
+});
 test("Early Context stories use US units, retail terms, and rail terminology", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
