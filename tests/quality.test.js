@@ -336,7 +336,7 @@ test("Context stories 41-50 use American English and grounded non-duplicate chec
 test("Context stories 47 and 49 retain corrected unique questions", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
-  const stories = window.LINGUA_DATA.getCollection("stories");
+  const stories = window.A2_STORIES;
   assert.equal(stories[46].questions[2].a[stories[46].questions[2].c], "Whole-wheat toast");
   assert.match(stories[46].questions[8].q, /served/);
   assert.equal(stories[48].questions[5].a[stories[48].questions[5].c], "As many times as they like");
@@ -345,7 +345,7 @@ test("Context stories 47 and 49 retain corrected unique questions", () => {
 test("Context stories 51-60 use American English and clearer question targets", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
-  const stories = window.LINGUA_DATA.getCollection("stories");
+  const stories = window.A2_STORIES;
   assert.equal(stories[54].questions[4].a[stories[54].questions[4].c], "On the first floor");
   assert.match(stories[54].questions[9].q, /nearby/);
   assert.match(stories[57].text, /Eight dollars/);
@@ -356,7 +356,7 @@ test("Context stories 51-60 use American English and clearer question targets", 
 test("Context stories 61-70 follow American English conventions", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
-  const stories = window.LINGUA_DATA.getCollection("stories");
+  const stories = window.A2_STORIES;
   assert.match(stories[60].title, /Downtown/);
   assert.match(stories[60].text, /tap-to-pay cards/);
   assert.match(stories[61].text, /fifteen dollars/);
@@ -371,7 +371,7 @@ test("Context stories 61-70 follow American English conventions", () => {
 test("Context stories 71-80 include corrected US settings and clearer questions", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
-  const stories = window.LINGUA_DATA.getCollection("stories");
+  const stories = window.A2_STORIES;
   assert.match(stories[71].title, /New York/);
   assert.match(stories[71].text, /New York/);
   assert.match(stories[73].title, /Boston/);
@@ -383,7 +383,7 @@ test("Context stories 71-80 include corrected US settings and clearer questions"
 test("Context stories 72-90 use US city and rail terms and correct language", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
-  const stories = window.LINGUA_DATA.getCollection("stories");
+  const stories = window.A2_STORIES;
   assert.match(stories[71].title, /New York/);
   assert.match(stories[73].title, /Boston/);
   assert.match(stories[73].text, /track four/);
