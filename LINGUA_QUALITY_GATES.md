@@ -1,152 +1,138 @@
-# LINGUA — Kalıcı Ürün Kararları ve 9 Maddelik Kalite Kontrol Listesi
+# LINGUA — Kalıcı Ürün Kararları ve 9 Aşamalı Kalite Kontrol Planı
 
-Bu belge, LINGUA'nın ürün kapsamını, kalıcı kullanıcı arayüzü kararlarını ve her geliştirme aşamasında uygulanacak kalite kontrolünü tanımlar. Geliştirme, hata düzeltme, içerik ekleme ve sürüm yayımlama çalışmalarında bağlayıcıdır.
+Bu belge, LINGUA'nın ürün kapsamını ve uygulanacak dokuz aşamalı kalite geliştirme planını tanımlar. Her aşama sırayla yürütülür; ilgili işler tamamlanıp doğrulanmadan sonraki aşamaya geçilmez.
 
-**Temel kural:** Kullanıcının açıkça yeniden istemediği kaldırılmış özellikler, paneller, sınavlar veya kontroller hiçbir modüle geri eklenmez. Yeni geliştirmeler bu belgeyle çelişemez. Her görev başlamadan önce ilgili maddeler okunur; görev sonunda kontrol listesiyle doğrulanır.
+**Temel kural:** Kullanıcının kapsam dışına çıkardığı özellikler geliştirme planına, modüllere veya kullanıcı arayüzüne geri eklenmez. Bu özellikler aşağıdaki dokuz aşamanın işi değildir. Her aşama yalnızca LINGUA'da kalması kararlaştırılmış ürün ve öğrenme işlevlerinin kalitesini artırmaya odaklanır.
 
-## 1. Ürün kapsamı ve kalıcı arayüz kararları
+## 1. Kalıcı ürün kapsamı
 
-### Lexis
-- “Aktif hatırlama ve aralıklı tekrar” paneli bulunmayacak.
-- Kelime kartları, kelime/kalıp içerikleri ve mevcut öğrenme deneyimi korunacak.
-- Panelin kaldırılması kelime kartı ilerlemesini veya merkezi veri tabanını silmek anlamına gelmez.
+### Ürün içinde korunacaklar
+- Lexis kelime kartları, kelime ve kalıp içerikleri, öğrenme ilerlemesi.
+- Context öyküleri, Türkçe çeviriler, kelime çalışmaları, öykü gezinmesi ve öykü içindeki anlama soruları.
+- Pathway A1–B2 ders programı, ders içi öğrenme etkinlikleri, alıştırmalar ve konu/ders bazlı quizler.
+- Pathway Reading–Listening birleşik bölümü; örnek cümlelerin ilk açılışta görünmesi, “Metni gizle / Metni göster” davranışı ve “Dinle” kontrolü.
+- Pathway Speaking bölümünde kayıt başlatma ve kaydı dinleme.
+- Pathway Writing bölümünde yazı alanı ve otomatik taslak kaydı.
+- Lexis ve Context'in ortak merkezi kelime/veri tabanı.
+- Amerikan İngilizcesi odağı; gerçek günlük kullanım, kullanım sıklığı, film/dizi dili, bağlam ve İngilizce-Türkçe anlam doğruluğu.
 
-### Context
-- “Okuma ve anlama değerlendirmesi” adlı genel/üst özet penceresi bulunmayacak.
-- Öykü metinleri, Türkçe çeviriler, kelime çalışmaları, öyküler arası gezinme ve öykülerin içindeki anlama soruları korunacak.
-- Öykü içindeki sorular, kaldırılan genel değerlendirme penceresiyle karıştırılmamalıdır.
+### Ürün kapsamı dışında kalanlar
+Aşağıdaki özellikler kullanıcı açıkça yeniden istemedikçe hiçbir modüle veya ana ekrana eklenmez:
+- Learning Coach / Öğrenme Koçu.
+- Öğrenci gelişim analiz paneli.
+- Program sonu değerlendirmesi.
+- Genel Context “Okuma ve anlama değerlendirmesi” penceresi.
+- Lexis “Aktif hatırlama ve aralıklı tekrar” paneli.
+- Deneme sınavları ve seviye tespit sınavı.
+- Ses seçenekleri ve konuşma hızı ayarları.
 
-### Pathway
-- Learning Coach / Öğrenme Koçu bulunmayacak.
-- Öğrenci gelişim analiz paneli bulunmayacak.
-- Program sonu değerlendirmesi bulunmayacak.
-- Deneme sınavı ve seviye tespit sınavı hiçbir modülde veya ana ekranda bulunmayacak.
-- Ses seçenekleri ve konuşma hızı ayar kontrolleri bulunmayacak.
-- Reading–Listening tek bir bölüm olacak. Ders ilk açıldığında İngilizce örnek cümleler görünür olacak. “Metni gizle” bunları gizleyecek ve kontrol “Metni göster” olarak değişecek; tekrar basıldığında metin geri gelecek. “Dinle” kontrolü korunacak.
-- Speaking bölümünde yalnızca “Kaydı başlat” ve “Kaydı dinle” kontrolleri bulunacak. Kayıt oynatma için gereken gizli audio elementi görünür bir ayar/özellik sayılmaz.
-- Writing bölümünde yalnızca yazı alanı bulunacak; yazma taslağının otomatik kaydı korunacak.
-
-### Kaldırılmayacak öğrenme etkinlikleri
-- Pathway derslerinin kendi konularına ait ders içi testleri/quizleri korunacak.
-- Context öykülerinin içindeki anlama soruları korunacak.
-- Ders içi öğrenme ve alıştırma etkinlikleri korunacak.
-- Bu etkinlikler deneme sınavı veya genel değerlendirme penceresi değildir; kaldırılmış özelliklerle karıştırılmamalıdır.
+Bu liste ürün kapsamı kararlarını kaydeder; dokuz aşamalı kalite planında bu özellikleri geliştirmek, test etmek veya yeniden tasarlamak için görev oluşturulmaz.
 
 ## 2. İçerik ve veri kalitesi ilkeleri
 
 - Lexis ve Context aynı merkezi kelime/veri kaynağını kullanır.
 - Yeni ders veya içerik çalışmasında eklenen uygun kelime ve kalıplar Lexis veri tabanına eklenmeli; kullanım sıklığı sıralaması güncellenmelidir.
-- İngilizce içerik doğal, gerçek günlük Amerikan İngilizcesini yansıtmalı; günlük kullanım sıklığı, film/dizi kullanım karşılığı, bağlam ve anlam doğruluğu gözetilmelidir.
-- Örnek cümleler gerçekçi ve ana dili İngilizce olan kişiler için doğal olmalıdır; yapay veya kullanım amacı belirsiz örnekler eklenmemelidir.
+- İngilizce içerik doğal, gerçek günlük Amerikan İngilizcesini yansıtmalı; günlük kullanım sıklığı, film/dizi kullanımı, bağlam ve anlam doğruluğu gözetilmelidir.
+- Örnek cümleler gerçekçi ve ana dili İngilizce olan kişiler için doğal olmalıdır.
 - İngilizce örnekler ve Türkçe karşılıkları anlam, bağlam ve iletişim amacı bakımından doğrulanmalıdır.
-- Pathway A1–B2 müfredatı kapsamlı, tutarlı ve pedagojik olarak aşamalı olmalıdır. Konular öğretim açısından uygun sırada yer almalı; eksik temel kazanımlar tespit edilip derslere dönüştürülmelidir.
+- Pathway A1–B2 müfredatı kapsamlı, tutarlı ve pedagojik olarak aşamalı olmalıdır.
 - Veri bütünlüğü, ders içeriği doğruluğu ve öğretim kalitesi temel kabul kriterleridir.
 
-## 3. Dokuz maddelik kalite kontrol listesi
+## 3. Dokuz aşamalı kalite kontrol planı
 
-Her aşamada ilgili maddeler uygulanır. Tamamlandı denmeden önce kanıt/denetim sonucu kaydedilir.
+Her aşama için yapılacak işler, bulunan sorunlar, değişiklikler ve doğrulama sonuçları kaydedilir. Bir aşama doğrulanmadan tamamlandı sayılmaz.
 
-### 1. Merkezi veri tabanı ve veri bütünlüğü
-- [ ] Lexis ve Context aynı merkezi veri kaynağını kullanıyor.
-- [ ] Kelime, kalıp, çeviri ve örnek cümle kayıtlarında eksik/bozuk veri yok.
-- [ ] Yinelenen kayıtlar ve hatalı referanslar kontrol edildi.
+### Aşama 1 — Merkezi veri tabanı ve veri bütünlüğü
+- [ ] Lexis ve Context'in aynı merkezi veri kaynağını kullandığı doğrulandı.
+- [ ] Kelime, kalıp, çeviri ve örnek cümle kayıtlarında eksik/bozuk veri tarandı.
+- [ ] Yinelenen kayıtlar, hatalı referanslar ve veri eşleşmeleri kontrol edildi.
 - [ ] Yeni eklenen uygun kelime ve kalıplar Lexis'e aktarıldı.
 - [ ] Kullanım sıklığı sıralaması yeni içerikle tutarlı biçimde güncellendi.
-- [ ] Modüller arası ilerleme ve kayıt verileri korunuyor.
+- [ ] Modüller arası ilerleme ve kayıt verilerinin bütünlüğü doğrulandı.
 
-### 2. Lexis içerik ve öğrenme kalitesi
-- [ ] Kelime ve kalıplar gerçek, doğal ve güncel Amerikan İngilizcesi kullanımına dayanıyor.
-- [ ] Sıralama kullanım sıklığı ve öğrenme önceliğiyle tutarlı.
-- [ ] Film/dizi ve günlük konuşma kullanımı dikkate alındı.
-- [ ] İngilizce örnekler ile Türkçe karşılıkları doğru ve bağlama uygun.
-- [ ] Kartların ön/arka yüzü ve öğrenme akışı tutarlı.
-- [ ] Yasaklanan aktif hatırlama/aralıklı tekrar paneli görünmüyor.
+### Aşama 2 — Lexis içerik ve öğrenme kalitesi
+- [ ] Kelime ve kalıpların gerçek, doğal Amerikan İngilizcesi kullanımına dayandığı kontrol edildi.
+- [ ] Kullanım sıklığı ve öğrenme önceliğine göre sıralama denetlendi.
+- [ ] Günlük konuşma ve film/dizi kullanım karşılıkları incelendi.
+- [ ] İngilizce örnekler ve Türkçe karşılıkları anlam ve bağlam açısından doğrulandı.
+- [ ] Kartların ön/arka yüz düzeni, açıklamaları ve örnekleri kontrol edildi.
+- [ ] Tekrarlar, hatalı çeviriler ve yapay örnekler düzeltildi.
 
-### 3. Context içerik kalitesi
+### Aşama 3 — Context içerik kalitesi
 - [ ] Öyküler doğal, gerçekçi ve seviyeye uygun Amerikan İngilizcesi içeriyor.
 - [ ] Öykü metni, Türkçe çeviri ve kelime açıklamaları birbiriyle uyumlu.
 - [ ] Öykü içi anlama soruları metinle doğrudan ilişkili ve doğru cevaplanabilir.
-- [ ] Öykü gezinmesi ve içerik bağlantıları çalışıyor.
-- [ ] Genel “Okuma ve anlama değerlendirmesi” özeti görünmüyor.
+- [ ] Öykü kelimeleri ve uygun yeni ifadeler merkezi veri tabanıyla eşleştirildi.
+- [ ] Öyküler arası gezinme ve içerik bağlantıları kontrol edildi.
+- [ ] İçerik tekrarları, seviye uyumsuzlukları ve anlam hataları giderildi.
 
-### 4. A1–B2 Pathway müfredatı
-- [ ] A1, A2, B1 ve B2 seviyelerinin gerekli konu ve kazanımları kapsamlı biçimde kontrol edildi.
+### Aşama 4 — A1–B2 Pathway müfredatının eksiksizliği
+- [ ] A1, A2, B1 ve B2 seviyelerinin gerekli konu ve kazanımları kapsamlı biçimde tarandı.
+- [ ] Eksik temel konular tespit edilerek uygun derslere dönüştürüldü.
 - [ ] Konular pedagojik olarak doğru sıraya yerleştirildi.
 - [ ] Her dersin hedefi, açıklaması, örnekleri ve alıştırmaları birbiriyle uyumlu.
-- [ ] Dilbilgisi açıklamalarında ve İngilizce örneklerde anlam/biçim hatası yok.
-- [ ] Ön koşul niteliğindeki konular atlanmadı; tekrarlar bilinçli ve yararlı.
+- [ ] Dilbilgisi açıklamaları ve İngilizce örneklerde anlam/biçim hatası bulunmadığı doğrulandı.
+- [ ] Ön koşul niteliğindeki konuların atlanmadığı, tekrarların bilinçli ve yararlı olduğu kontrol edildi.
 - [ ] Yeni öğretilen uygun kelime ve kalıplar merkezi veri tabanına ve Lexis'e eklendi.
 
-### 5. Dört beceri uygulamaları ve etkileşimler
+### Aşama 5 — Dört beceri uygulamaları ve etkileşimler
 - [ ] Reading–Listening tek bölüm olarak sunuluyor.
 - [ ] İngilizce örnek cümleler ilk açılışta görünür.
 - [ ] “Metni gizle / Metni göster” kontrolü iki yönde doğru çalışıyor.
 - [ ] “Dinle” kontrolü ilgili örnek cümleleri seslendiriyor.
-- [ ] Speaking yalnızca kayıt başlatma ve kaydı dinleme kontrollerini gösteriyor.
+- [ ] Speaking kayıt başlatma ve kaydı dinleme işlevleri doğru çalışıyor.
 - [ ] Writing alanı yazıyı kabul ediyor ve taslağı otomatik kaydediyor.
-- [ ] Kullanıcıya gösterilmeyen teknik audio öğeleri görünür kontrol oluşturmuyor.
+- [ ] Kullanıcı etkileşimleri masaüstü ve mobil görünümde tutarlı.
 
-### 6. Ders içi ölçme ve alıştırmalar
-- [ ] Pathway konu/ders bazlı testleri ve quizleri korunuyor.
-- [ ] Context öykü içi anlama soruları korunuyor.
-- [ ] Ders içi alıştırmalar ve geri bildirimler ilgili kazanımla uyumlu.
-- [ ] Deneme sınavı veya seviye tespit sınavı giriş noktası hiçbir yerde bulunmuyor.
-- [ ] Program sonu değerlendirmesi veya genel okuma değerlendirme özeti bulunmuyor.
-- [ ] Ders içi quizler yanlışlıkla genel sınav/değerlendirme akışına dönüştürülmedi.
+### Aşama 6 — Ders içi öğrenme, alıştırma ve konu ölçümü
+- [ ] Pathway ders içi öğrenme etkinlikleri ilgili kazanımlarla uyumlu.
+- [ ] Pathway konu/ders bazlı testleri ve quizleri doğru içerik ve cevaplarla çalışıyor.
+- [ ] Context öykü içi anlama soruları metinle uyumlu ve doğru değerlendiriliyor.
+- [ ] Alıştırma yönergeleri açık, cevap seçenekleri ve geri bildirimler doğru.
+- [ ] Öğrenme etkinliklerinin sonuçları ilgili ders/öykü bağlamında gösteriliyor.
+- [ ] Ders içi etkinliklerde veri kaybı veya yanlış cevap değerlendirmesi yok.
 
-### 7. Arayüz ve kullanılabilirlik
-- [ ] Kalıcı olarak kaldırılan paneller ve kontroller hiçbir modülde görünmüyor.
+### Aşama 7 — Arayüz ve kullanılabilirlik
 - [ ] Ana ekran ve modül navigasyonu tutarlı.
 - [ ] Ders açma, geri dönme, filtreleme ve içerik gezinmesi beklenen davranışı gösteriyor.
+- [ ] Lexis kartları, Context öyküleri ve Pathway ders ekranları kolay kullanılabiliyor.
 - [ ] Mobil ve masaüstü yerleşimlerinde taşma, üst üste binme veya kesilme yok.
-- [ ] Metinler, butonlar ve durum mesajları açık ve tutarlı.
-- [ ] Kullanılmayan, tekrarlanan veya yanıltıcı kontroller temizlendi.
+- [ ] Metinler, butonlar, başlıklar ve durum mesajları açık ve tutarlı.
+- [ ] Gereksiz tekrarlar, kullanılmayan arayüz öğeleri ve yanıltıcı kontroller temizlendi.
 
-### 8. Yazılım testleri ve teknik sağlamlık
+### Aşama 8 — Yazılım testleri ve teknik sağlamlık
 - [ ] İlgili otomatik testler çalıştırıldı ve sonuçları kaydedildi.
 - [ ] JavaScript konsol hataları ve başarısız ağ istekleri kontrol edildi.
-- [ ] Etkinlik dinleyicileri doğru öğeye bağlı; etkileşimler gerçek işlevi yerine getiriyor.
+- [ ] Etkinlik dinleyicileri doğru öğelere bağlı ve etkileşimler gerçek işlevlerini yerine getiriyor.
 - [ ] Veri okuma/yazma, otomatik kayıt ve gezinme akışları kontrol edildi.
-- [ ] Eski/kullanılmayan kodun görünür özellikleri yanlışlıkla geri getirmediği doğrulandı.
-- [ ] Değişiklikler ana dala alınmadan önce fark/diff ve etkilenen dosyalar incelendi.
+- [ ] Merkezi veri kaynağına bağlı modüller arasında veri tutarlılığı doğrulandı.
+- [ ] Eski veya kullanılmayan kodun aktif işlevleri bozmadığı kontrol edildi.
+- [ ] Değişiklikler ana dala alınmadan önce diff ve etkilenen dosyalar incelendi.
 
-### 9. Son kalite kontrolü ve cihaz uyumluluğu
+### Aşama 9 — Son kalite kontrolü ve cihaz uyumluluğu
 - [ ] Lexis, Context ve Pathway uçtan uca gözden geçirildi.
-- [ ] Masaüstü tarayıcı görünümü kontrol edildi.
+- [ ] Masaüstü tarayıcı görünümü ve temel etkileşimler kontrol edildi.
 - [ ] Gerçek mobil cihaz/tarayıcı görünümü kontrol edildi.
 - [ ] Mikrofon kaydı, ses oynatma ve Writing otomatik kaydı gerçek cihazda denendi.
-- [ ] Kaldırılmış özelliklerin geri gelmediği modüller genelinde tarandı.
+- [ ] Dersler, kelime kartları, öyküler ve quiz akışları baştan sona denendi.
 - [ ] Tüm kritik hatalar giderildi veya açıkça kayıt altına alındı.
-- [ ] Sürüm/PR ve test sonucu belgelendi.
+- [ ] Sürüm/PR ve test sonuçları belgelendi.
 
-## 4. Her güncellemede zorunlu yasaklı-özellik taraması
-
-Aşağıdakiler kullanıcı açıkça yeniden istemedikçe hiçbir yerde bulunmamalıdır:
-- [ ] Learning Coach / Öğrenme Koçu.
-- [ ] Öğrenci gelişim analiz paneli.
-- [ ] Program sonu değerlendirmesi.
-- [ ] Genel Context “Okuma ve anlama değerlendirmesi” penceresi.
-- [ ] Lexis “Aktif hatırlama ve aralıklı tekrar” paneli.
-- [ ] Deneme sınavları.
-- [ ] Seviye tespit sınavı.
-- [ ] Ses seçenekleri.
-- [ ] Konuşma hızı ayarları.
-
-## 5. Test ve tamamlanma raporlama standardı
+## 4. Aşama tamamlama ve test raporlama standardı
 
 - Kaynak kod incelemesi, otomatik test ve gerçek tarayıcı/cihaz testi ayrı ayrı raporlanmalıdır.
 - Kaynak kodda bir kontrolün bulunması, gerçek tarayıcıda çalıştığını kanıtlamaz.
 - Gerçek cihaz testi yapılmadıysa “çalışıyor” denmemeli; “kodda mevcut, cihaz testi bekliyor” denmelidir.
 - Her aşama için kontrol edilen kapsam, bulunan sorunlar, yapılan değişiklikler ve test kanıtı kaydedilmelidir.
 - Bir kalite maddesi doğrulanmadıysa aşama tamamlandı olarak işaretlenmemelidir.
-- Aşamalar, kararlaştırılan dokuz aşamalı iş akışında sırayla yürütülmeli; sonraki aşamaya kullanıcı açıkça onay vermeden geçilmemelidir.
+- Dokuz aşama kararlaştırılan sırayla yürütülmeli; kullanıcı açıkça onay vermeden sonraki aşamaya geçilmemelidir.
 
-## 6. Son denetim kaydı — 6 Aralık 2026
+## 5. Önceki teknik denetimlerden kalan notlar
 
-Önceki kaynak kod denetiminde:
-- Lexis: kaldırılan hatırlama paneli HTML'de bulunmadı.
-- Context: kaldırılan genel özet penceresi HTML'de bulunmadı. Eski özet hesaplama/render fonksiyonunun JavaScript'te atıl durumda kaldığı görüldü; görünür pencere oluşturmuyordu.
-- Pathway: Learning Coach ve program değerlendirmesi arayüz öğeleri bulunmadı. Reading–Listening, Speaking ve Writing istenen yapıya göre düzenlendi; “Metni gizle” olay işleyicisi ana dalda düzeltildi.
-- Bu denetim kaynak kod incelemesidir. Mikrofon, ses oynatma, yazı otomatik kaydı ve farklı mobil tarayıcılardaki davranışın gerçek cihaz testi ayrıca yapılmalıdır.
+- Lexis'te aktif hatırlama/aralıklı tekrar paneli kaldırılmıştı.
+- Context'te genel okuma-anlama değerlendirme özeti kaldırılmıştı; eski özet hesaplama/render kodunun temizlenmesi ayrıca teknik temizlik konusu olabilir.
+- Pathway'de Reading–Listening, Speaking ve Writing yapısı istenen düzene göre düzenlenmişti.
+- “Metni gizle / Metni göster” olay işleyicisi ana dalda düzeltilmişti.
+- Bu notlar önceki kaynak kod çalışmalarının kaydıdır; gerçek cihaz testlerinin yerine geçmez.
 
-**Belge bakımı:** Bu liste ürün kararları değiştiğinde güncellenmeli; eski kararlar sessizce silinmemeli, yeni kararın kapsamı açıkça yazılmalıdır.
+**Belge bakımı:** Ürün kapsamı değişirse bu belge güncellenir. Dokuz aşamanın kapsamı ise kullanıcının açık onayı olmadan genişletilmez.
