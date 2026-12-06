@@ -56,3 +56,12 @@ Tarih: 2026-12-07
 - Gerçek tarayıcıda test gönderme, eksik cevapla sonuç görme, tamamlama ve sayfa yenileme sonrası kayıt kontrolü: kullanıcı cihazında henüz yapılmadı.
 - Tüm soruların metin ve kazanımla anlamsal uyumunun tek tek editoryal incelemesi: otomatik yapısal kontroller ve hedefli düzeltmeler yapıldı; kapsamlı insan editoryal incelemesi sürüyor.
 - Bu nedenle Aşama 6 henüz kapatılmadı; Aşama 7'ye geçilmeyecek.
+
+## Editoryal soru denetimi — 7 Aralık 2026
+- Context'in 100 öyküsündeki 1.000 soru tekrar, metin kanıtı ve soru çeşitliliği açısından ek denetimden geçirildi.
+- Aynı öykü içinde aynı doğru cevabı hedefleyen veya aynı soruyu farklı kelimelerle yineleyen maddeler düzeltildi; 42 öyküde 56 soru yenilendi, ardından kalan tekrarlar da giderildi.
+- Bazı sorulardaki metinde bulunmayan çıkarımlar ve dil/ifade sorunları düzeltildi; soru açıklamaları Türkçe olarak metindeki kanıtla eşleştirildi.
+- Otomatik kalite testine öykü başına yinelenen soru kökü ve yinelenen doğru cevap hedefi kontrolleri eklendi.
+- Son statik denetimde 100 öykü ve 1.000 soru korunuyor; öykü başına yinelenen soru kökü: 0; yinelenen doğru cevap hedefi: 0.
+- Bu kontroller soru çeşitliliğini ve tekrarları denetler; bütün maddelerin pedagojik ve dilbilimsel uygunluğu için uzman editoryal incelemenin yerini tutmaz.
+- Aşama 6'nın iPhone üzerinde gerçek kullanıcı akışı testi ve kalan Pathway soru/öğretim kazanımı eşleştirmesi ayrıca doğrulanmalıdır.
