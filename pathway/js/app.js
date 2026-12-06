@@ -880,11 +880,21 @@ function toggleLessonSpeech(button,text,rate=0.86){if(!("speechSynthesis" in win
 function buildFourSkillPractice(l){
  const ex=(Array.isArray(l.examples)?l.examples:[]).filter(x=>Array.isArray(x)&&x[0]).slice(0,4);
  const sample=ex.length?ex.map(x=>x[0]):["I need a little more time.","Could you explain that, please?"];
- const safe=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const safe=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+ const level=l.level||"A1";
+ const targets={A1:{sentences:3,words:"30–40 kelime",link:"and, but, because"},A2:{sentences:4,words:"50–70 kelime",link:"and, but, because, then"},B1:{sentences:6,words:"80–100 kelime",link:"because, although, however, so"},B2:{sentences:8,words:"120–150 kelime",link:"although, whereas, therefore, in addition"}};
+ const target=targets[level]||targets.A1;
+ const topic=(Array.isArray(l.topics)?l.topics:[]).slice(0,2).join("; ");
+ const goal=safe(l.goal||"Bu derste öğrendiğin yapıyı gerçek bir iletişim durumunda kullan.");
+ const examples=sample.map((x,i)=>'<p>'+(i+1)+'. '+safe(x)+'</p>').join("");
+ const checked=(skill)=>(progress[l.id]?.skills||[]).includes(skill)?" checked":"";
+ const check=(skill,label)=>'<label class="skill-evidence"><input type="checkbox" data-skill-complete="'+skill+'"'+checked(skill)+'> '+label+'</label>';
  return '<section class="four-skill-practice"><h3>Dört beceri uygulaması</h3>'+
- '<article class="skill-task"><h4>1–2. Reading–Listening</h4><div class="skill-transcript">'+sample.map((x,i)=>'<p>'+(i+1)+'. '+safe(x)+'</p>').join('')+'</div><button type="button" class="btn secondary" data-skill-transcript>Metni gizle</button><button type="button" class="btn secondary" data-skill-listen data-idle-label="Dinle">Dinle</button></article>'+
- '<article class="skill-task speaking-workshop"><h4>3. Speaking</h4><div class="speaking-recorder"><button type="button" class="btn primary" data-speaking-record>Kaydı başlat</button><button type="button" class="btn secondary" data-speaking-play disabled>Dinle</button><audio data-speaking-playback hidden></audio></div></article>'+
- '<article class="skill-task writing-workshop"><h4>4. Writing</h4><textarea class="skill-writing" data-skill-writing rows="5" placeholder="İngilizce metnini yaz...">'+safe(progress[l.id]?.writingDraft||'')+'</textarea></article></section>';
+ '<p class="phrase-intro">Bu bölüm, dilbilgisi bilgisini gerçek iletişime taşır. Her beceriyi tamamladığında kendi ilerlemeni işaretle; bu işaretleme sınav puanı değildir.</p>'+
+ '<article class="skill-task"><h4>1. Reading · Anlamı çöz</h4><p>Örnekleri oku. Her cümlede kimden/ne hakkında söz edildiğini ve konuşanın ne anlatmak istediğini belirle. Ardından hedef yapıyı bul: '+safe(topic)+'.</p><div class="skill-transcript">'+examples+'</div><button type="button" class="btn secondary" data-skill-transcript>Metni gizle</button>'+check("reading","Okuma çalışmasını tamamladım")+'</article>'+
+ '<article class="skill-task"><h4>2. Listening · Duyduğunu yakala</h4><p>Önce metni gizle, sonra örnekleri dinle. İki kez dinle: ilkinde genel anlamı, ikincisinde fiil biçimini ve önemli kelimeleri yakala. Sonunda duyduğun cümlelerden en az ikisini sesli tekrar et.</p><button type="button" class="btn secondary" data-skill-listen data-idle-label="Dinle">Örnekleri dinle</button>'+check("listening","Dinleme çalışmasını tamamladım")+'</article>'+
+ '<article class="skill-task speaking-workshop"><h4>3. Speaking · Kendi hayatından anlat</h4><p><b>Görev:</b> '+goal+'</p><p>En az '+target.sentences+' cümle kur. Konu başlıklarından yararlan: '+safe(topic)+'. '+safe(target.link)+' gibi bağlayıcıları seviyene uygun biçimde kullan. Kaydını dinleyip anlaşılır olup olmadığını kontrol et.</p><div class="speaking-recorder"><button type="button" class="btn primary" data-speaking-record>Kaydı başlat</button><button type="button" class="btn secondary" data-speaking-play disabled>Dinle</button><audio data-speaking-playback hidden></audio></div>'+check("speaking","Konuşma kaydımı dinleyip kontrol ettim")+'</article>'+
+ '<article class="skill-task writing-workshop"><h4>4. Writing · Kısa üretim görevi</h4><p><b>Görev:</b> '+goal+'</p><p>'+target.words+' yaz. Derste öğrendiğin yapıyı en az iki kez kullan; yazını bitirdiğinde özne-fiil uyumunu, zaman seçimini ve noktalama işaretlerini kontrol et.</p><textarea class="skill-writing" data-skill-writing rows="5" placeholder="İngilizce metnini burada yaz...">'+safe(progress[l.id]?.writingDraft||"")+'</textarea>'+check("writing","Yazımı gözden geçirdim")+'</article></section>';
 }
 function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
