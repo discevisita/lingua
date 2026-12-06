@@ -16,7 +16,7 @@ Reviewed the shared content payload used by Lexis and Context, including words, 
 | Verbs / verb patterns | 570 | 570 | 0 | 0 |
 | Full sentences | 1,356 | 1,356 | 0 | 0 |
 | Spoken supplement | 234 | 204 | 0 | 0 |
-| Daily patterns | 492 | 0 | 0 | 0 |
+| Daily patterns | 480 | 0 | 0 | 0 |
 | Basic structures | 52 | 0 | 0 | 0 |
 | Pronoun cards | 35 | 0 | 0 | 0 |
 | Context vocabulary | 1,260 | 1,019 | 485 | 485 |
@@ -25,16 +25,16 @@ A missing field means the field is absent from that shared record; for Context v
 
 ## Frequency ordering
 
-The original audit snapshot found 1,768 entries in `WORD_DISPLAY_PRIORITY`; it matched 1,132 of the original 1,141 word cards. Nine original cards had no priority entry: `after`, `because`, `before`, `once`, `since`, `until`, `while`, `TV program` and `unless`. After the B1–B2 synchronization on 6 December, the list contains 1,804 entries. All 30 newly added single-word cards and all 18 new multi-word cards have a priority-list entry; 36 entries were newly appended because 12 of the new items were already present in the original priority list.
+The original audit snapshot found 1,768 entries in `WORD_DISPLAY_PRIORITY`; it matched 1,132 of the original 1,141 word cards. Nine original cards had no priority entry: `after`, `because`, `before`, `once`, `since`, `until`, `while`, `TV program` and `unless`. After the B1–B2 synchronization on 6 December, the list contains 1,804 entries. All 30 new single-word cards and all 6 genuinely new multi-word cards have a priority-list entry. Twelve course expressions were already represented in the existing verb-pattern collection and were reused rather than duplicated.
 
 The priority list is an existing curated display order. Its source corpus, date, tokenization and ranking method are not documented. Therefore it must not be described as a verified corpus-frequency ranking until provenance is recorded.
 
 ## B1–B2 vocabulary synchronization — 6 December 2026
 
 - Added 30 previously missing single-word records drawn from B1–B2 course content to `SPOKEN_SUPPLEMENT`. Each record includes a concise Turkish meaning, a natural American-English example, its Turkish translation, a part-of-speech category and a CEFR level.
-- Added 18 multi-word records to `DAILY_PATTERNS`, covering useful collocations and common phrasal verbs from the B1–B2 course content. Each includes a Turkish meaning, example and translation, level and the existing phrase-deck category.
-- Added 36 new entries to `WORD_DISPLAY_PRIORITY`; all 48 new records are represented in the display-priority list. Lexis applies this list while retaining the underlying card indices, so existing progress indices are not reordered.
-- Post-edit counts: 234 spoken-supplement records, 492 daily-pattern records and 1,804 priority entries. No duplicate fronts were found within either updated collection; all new records have the required meaning/example/translation fields.
+- Added 6 genuinely new multi-word records to `DAILY_PATTERNS`, covering useful collocations from the B1–B2 course content. Twelve additional course expressions were already present in the existing verb-pattern collection, so those records were reused instead of creating duplicates.
+- Added 36 entries to `WORD_DISPLAY_PRIORITY`; all 36 newly added records are covered. Lexis applies this list while retaining the underlying card indices, so existing progress indices are not reordered.
+- Post-edit counts: 234 spoken-supplement records, 480 daily-pattern records and 1,804 priority entries. No duplicate fronts were found for the 36 new records across the indexed content collections; all have the required meaning/example/translation fields.
 - **Frequency limitation:** the original 1,768-entry priority list did not document its source corpus or ranking method. The 36 additions are an editorially ordered extension, not exact numeric SUBTLEX-US ranks. The appropriate American-English subtitle reference is [SUBTLEX-US](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus), based on 51 million words of American film/TV subtitles and providing word-frequency and contextual-diversity measures. A complete, numeric re-ranking of the full deck still requires importing and matching that source list; this update does not claim that this final corpus-ranking step is complete.
 
 ## Duplicate and sense handling
