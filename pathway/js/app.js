@@ -11,67 +11,7 @@ const lessons=[
 {id:"a2p-02",level:"A2",title:"Past Simple or Present Perfect?",category:"grammar",minutes:35,goal:"Bitmiş geçmiş zaman ile bugüne bağlantısı olan geçmiş deneyimleri ayırt edebilmek.",topics:["yesterday / last year / ago","ever / never / so far","Bağlama göre zaman seçimi"],explain:"Past Simple, geçmişte tamamlanmış ve zamanı belirli olayları anlatır. Present Perfect, zamanı belirtilmeyen deneyimlerde veya bugüne etkisi süren durumlarda kullanılır. Zaman ifadesi seçimi çoğu zaman hangi zamanı kullanacağımızı belirler.",examples:[["I went to Rome in 2022.","2022'de Roma'ya gittim."],["I've been to Rome twice.","Roma'da iki kez bulundum."],["She called me an hour ago.","Beni bir saat önce aradı."],["She has already called me.","Beni çoktan aradı."]],formula:"finished past time → Past Simple  ·  experience / present result → Present Perfect",quiz:[{q:"We ___ this film last night.",opts:["have watched","watched","watch"],a:1,why:"Last night bitmiş ve belirli geçmiş zamandır; Past Simple."},{q:"Have you ever ___ a horse?",opts:["ride","rode","ridden"],a:2,why:"Ride fiilinin V3 biçimi ridden."},{q:"He ___ here since 2021.",opts:["lived","has lived","lives"],a:1,why:"Since ile geçmişte başlayıp bugüne devam eden durum Present Perfect ile anlatılır."}]},
 {id:"b1-01",level:"B1",title:"First Conditional: gerçek olasılıklar",category:"grammar",minutes:35,goal:"Gelecekte gerçekleşmesi mümkün koşullar ve sonuçları hakkında konuşabilmek.",topics:["if + Present Simple","will + base verb","if ve when farkına giriş"],explain:"First Conditional, gelecekte gerçekleşmesi mümkün bir koşulun olası sonucunu anlatır. If bölümünde Present Simple, sonuç bölümünde çoğunlukla will + fiilin yalın hâli kullanılır. If cümlesinde genellikle will kullanılmaz.",examples:[["If it rains, we'll stay at home.","Yağmur yağarsa evde kalacağız."],["If you study regularly, you'll improve.","Düzenli çalışırsan ilerleme kaydedersin."],["I'll call you if I arrive early.","Erken varırsam seni arayacağım."],["If she doesn't hurry, she'll miss the bus.","Acele etmezse otobüsü kaçıracak."]],formula:"If + Present Simple, will + V1",quiz:[{q:"If I ___ time, I'll help you.",opts:["will have","have","had"],a:1,why:"If bölümünde Present Simple kullanılır."},{q:"We'll be late if we ___ now.",opts:["don't leave","won't leave","didn't leave"],a:0,why:"If bölümünde don't leave kullanılır."},{q:"If he studies, he ___ the exam.",opts:["passes","will pass","passed"],a:1,why:"Olası sonuç bölümünde will + V1 kullanılır."}]}
 ];
-const placementItems=[
-{level:"A1",area:"Dilbilgisi",q:"My father ___ to work by bus every day.",o:["go","goes","is go"],a:1,why:"My father = he. Present Simple olumlu cümlede fiile -s gelir."},
-{level:"A1",area:"Dilbilgisi",q:"Look! The baby ___.",o:["sleeps","is sleeping","sleep"],a:1,why:"Look! şu anda devam eden eylemi gösterir; Present Continuous gerekir."},
-{level:"A1",area:"Dilbilgisi",q:"We ___ at home last night.",o:["was","were","are"],a:1,why:"We öznesiyle be fiilinin geçmiş biçimi were kullanılır."},
-{level:"A1",area:"Dilbilgisi",q:"She didn't ___ the message.",o:["saw","see","sees"],a:1,why:"Didn't sonrasında ana fiil yalın hâlde kullanılır."},
-{level:"A2",area:"Dilbilgisi",q:"There isn't ___ milk in the fridge.",o:["many","some","much"],a:2,why:"Milk sayılamayan isimdir; olumsuz cümlede much kullanılır."},
-{level:"A1",area:"Kelime",q:"I'm very ___ because I worked all day.",o:["tired","thirsty","hungry"],a:0,why:"Tired = yorgun. Cümlenin anlamına uygundur."},
-{level:"A1",area:"Kelime",q:"You need a ___ to travel to another country.",o:["passport","receipt","menu"],a:0,why:"Passport = pasaport; uluslararası seyahat için gerekir."},
-{level:"A2",area:"Kelime",q:"Could you ___ me the way to the station?",o:["say","tell","speak"],a:1,why:"Tell someone the way = birine yolu tarif etmek."},
-{level:"A1",area:"Kelime",q:"The opposite of 'cheap' is ___.",o:["expensive","easy","quiet"],a:0,why:"Cheap = ucuz; expensive = pahalı."},
-{level:"A2",area:"Kelime",q:"We arrived ___ the airport at six.",o:["in","at","on"],a:1,why:"Belirli bir noktayı ifade eden airport ile arrive at kullanılır."},
-{level:"A2",area:"Okuma",text:"Emma lives in a small town near Manchester. She works in a bookshop from Monday to Friday. Last Saturday, she took a train to the city because she wanted to visit her cousin. They had lunch in a café and watched a film. Emma returned home at nine in the evening.",q:"Where does Emma work?",o:["In a café","In a bookshop","At a cinema"],a:1,why:"Metinde Emma'nın bir kitapçıda çalıştığı belirtiliyor."},
-{level:"A2",area:"Okuma",text:"Emma lives in a small town near Manchester. She works in a bookshop from Monday to Friday. Last Saturday, she took a train to the city because she wanted to visit her cousin. They had lunch in a café and watched a film. Emma returned home at nine in the evening.",q:"How did Emma travel to the city?",o:["By car","By bus","By train"],a:2,why:"She took a train = trenle gitti."},
-{level:"A2",area:"Okuma",text:"Emma lives in a small town near Manchester. She works in a bookshop from Monday to Friday. Last Saturday, she took a train to the city because she wanted to visit her cousin. They had lunch in a café and watched a film. Emma returned home at nine in the evening.",q:"Why did she go to the city?",o:["To visit her cousin","To go to work","To buy a train"],a:0,why:"Metin, kuzenini ziyaret etmek istediği için şehre gittiğini söylüyor."},
-{level:"A2",area:"Okuma",text:"Emma lives in a small town near Manchester. She works in a bookshop from Monday to Friday. Last Saturday, she took a train to the city because she wanted to visit her cousin. They had lunch in a café and watched a film. Emma returned home at nine in the evening.",q:"What did Emma and her cousin do after lunch?",o:["They went shopping","They watched a film","They went to work"],a:1,why:"Öğle yemeğinden sonra film izlediler."},
-{level:"A2",area:"Dilbilgisi",q:"I'm going to ___ my hotel online.",o:["book","booking","booked"],a:0,why:"Be going to yapısından sonra fiilin yalın hâli gelir."},{level:"B2",area:"Dilbilgisi",q:"If I had known about the delay, I ___ an earlier train.",o:["would take","would have taken","will take"],a:1,why:"Geçmişte gerçekleşmemiş koşul ve sonucu için third conditional: If + past perfect, would have + V3."},
-{level:"B1",area:"Dilbilgisi",q:"I have worked here ___ 2021.",o:["for","since","during"],a:1,why:"Since belirli bir başlangıç noktasını belirtir; 2021 bir başlangıç tarihidir."},
-{level:"B1",area:"Dilbilgisi",q:"The woman ___ lives next door is a doctor.",o:["which","whose","who"],a:2,why:"İnsanlar için özne konumunda who kullanılır."},
-{level:"B1",area:"Kelime",q:"We need to ___ a decision before Friday.",o:["do","make","take"],a:1,why:"Make a decision doğal kelime birlikteliğidir."},
-{level:"B1",area:"Okuma",text:"The company introduced flexible hours last year. Although some managers were initially concerned, staff reported better work-life balance. The company is now reviewing the results before making the policy permanent.",q:"Why is the company reviewing the results?",o:["To decide whether to keep the policy","To reduce staff holidays","To close the office"],a:0,why:"Politikayı kalıcı hâle getirip getirmemeye karar vermek için sonuçları inceliyor."},
-{level:"B2",area:"Dilbilgisi",q:"Rarely ___ such a convincing explanation.",o:["I have heard","have I heard","I heard"],a:1,why:"Rarely cümle başında kullanıldığında devrik yapı gerekir: Rarely have I heard..."},
-{level:"B2",area:"Dilbilgisi",q:"The proposal, ___ details were published yesterday, has attracted criticism.",o:["which","whose","that"],a:1,why:"Aitlik bildiren ilgi zamiri whose kullanılır."},
-{level:"B2",area:"Kelime",q:"The new evidence seems to ___ the original findings.",o:["undermine","undergo","undertake"],a:0,why:"Undermine, bir görüşü veya bulguyu zayıflatmak anlamına gelir."},
-{level:"B2",area:"Okuma",text:"While the pilot scheme reduced waiting times, its overall cost was higher than anticipated. The report cautions that the result may not be replicated elsewhere because participating sites had unusually high staffing levels.",q:"What is the report's main reservation?",o:["The scheme did not reduce waiting times","The results may not apply in other settings","Staff were opposed to the scheme"],a:1,why:"Rapor, pilot uygulamadaki personel koşulları farklı olduğu için sonuçların başka yerlerde tekrarlanamayabileceğini belirtiyor."}
-];
 const labels={grammar:"Dilbilgisi",vocabulary:"Kelime",reading:"Okuma",listening:"Dinleme",speaking:"Konuşma",writing:"Yazma"};
-function renderPlacementTest(){
- const host=$("placementHub");if(!host)return;
- host.classList.remove("placement-active");
- $("courseGrid").style.display="";
- host.innerHTML='<div class="placement-intro"><div><span class="eyebrow">PATHWAY · ÖN DEĞERLENDİRME</span><h2>Seviye tespit sınavı</h2><p>'+placementItems.length+' soruluk yazılı ön değerlendirme. Soruları yanıtla; her seviyedeki başarıya göre önerilen başlangıç noktanı gösterelim.</p><div class="placement-note">Bu sınav dilbilgisi, kelime ve okuma becerilerini örnekler. Konuşma, gerçek dinleme ve yazma performansı ölçülmediği için sonuç resmî CEFR belgesi veya kesin seviye kararı değildir.</div></div><button type="button" class="btn primary placement-start" data-placement-start>Sınava başla · '+placementItems.length+' soru</button></div>';
-}
-function startPlacementTest(){
- const host=$("placementHub");if(!host)return;
- const levels=["A1","A2","B1","B2"];
- host.classList.add("placement-active");
- $("courseGrid").style.display="none";
- host.innerHTML='<div class="placement-test-head"><button type="button" class="placement-back" data-placement-back>← Ana sayfaya dön</button><div><span class="eyebrow">PATHWAY · SEVİYE TESPİTİ</span><h2>Seviye tespit sınavı</h2><p>'+placementItems.length+' soru · Yanıtlarını seçip en alttan değerlendir.</p></div></div>'+
- '<div class="placement-questions">'+levels.map(level=>'<section class="placement-level"><h3>'+level+'</h3>'+placementItems.map((q,i)=>({q,i})).filter(x=>x.q.level===level).map(({q,i})=>'<article class="placement-question" data-placement-question="'+i+'"><p><span class="placement-area">'+q.area+'</span> '+(i+1)+'. '+q.q+'</p>'+(q.text?'<blockquote>'+q.text+'</blockquote>':'')+'<div class="placement-options">'+q.o.map((option,k)=>'<button type="button" class="placement-option" data-placement-q="'+i+'" data-placement-a="'+k+'">'+option+'</button>').join('')+'</div></article>').join('')+'</section>').join('')+
- '<button type="button" class="btn primary placement-submit" data-placement-submit>Sınavı değerlendir</button><div class="placement-result" id="placementResult" aria-live="polite"></div></div>';
- host.scrollTop=0;
-}
-function evaluatePlacementTest(){
- const result=$("placementResult");if(!result)return;
- const selected=placementItems.map((q,i)=>document.querySelector('[data-placement-question="'+i+'"] .placement-option.selected'));
- const answered=selected.filter(Boolean).length;
- const skipped=placementItems.length-answered;
- const scores={A1:{correct:0,total:0,answered:0},A2:{correct:0,total:0,answered:0},B1:{correct:0,total:0,answered:0},B2:{correct:0,total:0,answered:0}};
- placementItems.forEach((q,i)=>{
-  const score=scores[q.level];score.total++;
-  if(selected[i]){score.answered++;if(Number(selected[i].dataset.placementA)===q.a)score.correct++;}
- });
- let recommendation="A1";
- if(scores.A1.total&&scores.A1.correct/scores.A1.total>=0.7)recommendation="A2";
- if(scores.A2.total&&scores.A2.correct/scores.A2.total>=0.7)recommendation="B1";
- if(scores.B1.total&&scores.B1.correct/scores.B1.total>=0.7)recommendation="B2";
- const detail=Object.entries(scores).map(([level,x])=>level+": "+x.correct+"/"+x.total+" doğru ("+x.answered+" yanıtlandı)").join(" · ");
- const coverage=Math.round(answered/placementItems.length*100);
- result.innerHTML='<h3>Önerilen başlangıç: '+recommendation+'</h3><p>'+detail+'</p><p>Yanıtlanan: '+answered+'/'+placementItems.length+' · Boş bırakılan: '+skipped+' · Yanıt kapsamı: %'+coverage+'</p><p>Boş bırakılan sorular değerlendirmeyi engellemez; ancak doğru sayısına eklenmez ve toplam soru sayısı üzerinden puanlanır.</p><p>Bu sonuç mevcut soru havuzuna dayalı yazılı bir ön değerlendirmedir; resmî CEFR seviye tespiti değildir. Özellikle üst seviyelerde güvenilir karar için her beceride daha fazla ve dengeli görev gerekir.</p>';
-}
-
 const key="pathway_progress_v1";let progress={};try{progress=(window.LEARNING_PLATFORM_DB&&window.LEARNING_PLATFORM_DB.getModule("pathway"))||JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
  // Önceki test sürümlerinden kalan hatalı tamamlandı işaretini bir kez temizle.
  const progressFixKey="pathway_progress_fix_a1_01_v1";
@@ -880,12 +820,11 @@ function syncGlobalBack(){
 $("homeNav").addEventListener("click",()=>{
  selectedLevel=null;
  activeLesson=null;
- renderPlacementTest();
+
  const panel=$("lessonDetail");
  panel.classList.remove("open");
  panel.style.display="none";
- panel.innerHTML="";
- $("courseGrid").style.display="";if($("assessmentHub"))$("assessmentHub").style.display="";if($("placementHub"))$("placementHub").style.display="";
+ panel.innerHTML=""; $("courseGrid").style.display="";
  renderCourses();
  $("courseGrid").scrollTop=0;
 });
@@ -899,7 +838,7 @@ function renderCourses(){
  syncGlobalBack();
  const levelOrder=["A1","A2","B1","B2"];
  const completed=lessons.filter(l=>progress[l.id]?.completed).length;
- if($("placementHub"))$("placementHub").style.display=selectedLevel?"none":"";
+
  if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level),done=group.filter(l=>progress[l.id]?.completed).length,pct=group.length?Math.round(done/group.length*100):0;
@@ -916,8 +855,7 @@ function renderCourses(){
  grid.scrollTop=0;
 }
 function closeLesson(){
- const panel=$("lessonDetail");
- $("courseGrid").style.display="";if($("assessmentHub"))$("assessmentHub").style.display="";
+ const panel=$("lessonDetail"); $("courseGrid").style.display="";
  panel.classList.remove("open");
  panel.style.display="none";
  panel.innerHTML="";
@@ -951,8 +889,7 @@ function buildFourSkillPractice(l){
 function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
  const levelLessons=lessons.filter(x=>x.level===l.level);
- const lessonCode=l.level+"-"+(levelLessons.findIndex(x=>x.id===l.id)+1);
- $("courseGrid").style.display="none";if($("assessmentHub"))$("assessmentHub").style.display="none";if($("placementHub"))$("placementHub").style.display="none";
+ const lessonCode=l.level+"-"+(levelLessons.findIndex(x=>x.id===l.id)+1); $("courseGrid").style.display="none";
  const lessonPanel=$("lessonDetail");
  lessonPanel.style.display="block";
  activeLesson=id;syncGlobalBack();progress[id]=progress[id]||{};progress[id].started=true;save();
@@ -1022,7 +959,7 @@ function checkQuiz(l){
   progress[l.id]={...progress[l.id],started:true,score:totalScore,knowledgeScore:totalScore,completed:passed,skills:l.skills||[l.category||"grammar"]};
   save();result.textContent="Doğru cevap: "+correct+"/"+quiz.length+" · Başarı: "+totalScore+"/100. "+(passed?"Ders tamamlandı. Tebrikler!":"70 puana ulaşmak için yanlış yaptığın konuları tekrar çalışıp testi yeniden yap.");result.style.color=passed?"var(--green)":"var(--gold)";renderCourses();
 }
-$("placementHub")?.addEventListener("click",e=>{if(e.target.closest("[data-placement-start]")){startPlacementTest();return;}if(e.target.closest("[data-placement-back]")){renderPlacementTest();return;}const option=e.target.closest("[data-placement-q]");if(option){const q=option.dataset.placementQ;document.querySelectorAll('[data-placement-q="'+q+'"]').forEach(x=>x.classList.remove("selected"));option.classList.add("selected");return;}if(e.target.closest("[data-placement-submit]"))evaluatePlacementTest();});
+
 $("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
 
 $("lessonDetail").addEventListener("input",e=>{const field=e.target.closest("[data-skill-writing]");if(field&&activeLesson){progress[activeLesson]={...(progress[activeLesson]||{}),writingDraft:field.value};save();}});
@@ -1064,6 +1001,4 @@ $("lessonDetail").addEventListener("click",e=>{
 });
 $("lessonDetail").addEventListener("click",e=>{const back=e.target.closest("[data-return-level]");if(back){e.preventDefault();closeLesson();return;}const speak=e.target.closest("[data-speak]");if(speak){const phrase=speak.dataset.speak;if(!phrase)return;toggleLessonSpeech(speak,phrase,0.88);return;}const play=e.target.closest("[data-listen-play]");if(play){const item=listeningPractice[activeLesson]?.[Number(play.dataset.listenPlay)];if(!item)return;toggleLessonSpeech(play,item.text,0.88);return;}const transcript=e.target.closest("[data-listen-transcript]");if(transcript){const panel=$("listenTranscript"+transcript.dataset.listenTranscript);if(panel){panel.hidden=!panel.hidden;transcript.textContent=panel.hidden?"Metni göster":"Metni gizle";}return;}const answer=e.target.closest("[data-listen-answer]");if(answer){const panel=$("listenAnswer"+answer.dataset.listenAnswer);if(panel){panel.hidden=!panel.hidden;answer.textContent=panel.hidden?"Cevabı göster":"Cevabı gizle";}return;}const b=e.target.closest("[data-answer]");if(!b)return;const box=b.closest(".q");box.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});
 
-
-renderPlacementTest();
 renderCourses();
