@@ -219,9 +219,9 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=17/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=15/);
-  assert.match(read("pathway/index.html"), /language-data\.js\?v=15/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=19/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=17/);
+  assert.match(read("pathway/index.html"), /language-data\.js\?v=17/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
