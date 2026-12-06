@@ -67,7 +67,21 @@ Her aşama için yapılacak işler, bulunan sorunlar, değişiklikler ve doğrul
 - [ ] Öyküler arası gezinme ve içerik bağlantıları kontrol edildi.
 - [ ] İçerik tekrarları, seviye uyumsuzlukları ve anlam hataları giderildi.
 
-### Aşama 4 — A1–B2 Pathway müfredatının eksiksizliği
+### Aşama 4 — A1–B2 Pathway müfredatının eksiksizliği ve ders içerik kalitesi
+- [ ] A1, A2, B1 ve B2 seviyelerinin gerekli konu ve kazanımları kapsamlı biçimde tarandı.
+- [ ] Eksik temel konular tespit edilerek uygun derslere dönüştürüldü.
+- [ ] Konular pedagojik olarak doğru sıraya yerleştirildi.
+- [ ] Her dersin ölçülebilir öğrenme hedefi, konu kapsamı ve beklenen kazanımı açıkça tanımlandı.
+- [ ] Açıklamalar doğru, yeterince ayrıntılı, öğretici ve öğrencinin seviyesine uygun; yüzeysel veya atlamalı değil.
+- [ ] Dilbilgisi konuları biçim, anlam, kullanım amacı ve bağlamıyla birlikte öğretiliyor; benzer yapılar arasındaki farklar açıkça gösteriliyor.
+- [ ] Her konu için olumlu, olumsuz ve soru biçimleri ile gerekli olduğunda kısa cevaplar ve yaygın kullanım kalıpları kapsanıyor.
+- [ ] Örnekler doğal, gerçek hayatta kullanılan Amerikan İngilizcesinden seçiliyor; yapay, yanıltıcı veya anlamı hatalı cümle bulunmuyor.
+- [ ] İngilizce örneklerin Türkçe karşılıkları birebir sözcük eşleştirmesiyle değil, doğru anlam ve bağlamla örtüşüyor.
+- [ ] Konular günlük iletişim, seyahat ve pratik yaşam bağlamlarında uygulanabilir örneklerle destekleniyor.
+- [ ] Her dersin açıklaması, örnekleri, alıştırmaları ve konu testi aynı öğrenme hedefini ölçüyor.
+- [ ] Ön koşul niteliğindeki konular atlanmıyor; tekrarlar bilinçli, seviyeye uygun ve ilerlemeyi destekleyecek şekilde düzenleniyor.
+- [ ] Yeni öğretilen uygun kelime ve kalıplar merkezi veri tabanına ve Lexis'e ekleniyor; sıklık sıralaması güncelleniyor.
+- [ ] Ders içerikleri doğruluk, kapsam, doğallık, seviye uygunluğu ve öğretim sırası bakımından son kontrolden geçiriliyor.
 - [ ] A1, A2, B1 ve B2 seviyelerinin gerekli konu ve kazanımları kapsamlı biçimde tarandı.
 - [ ] Eksik temel konular tespit edilerek uygun derslere dönüştürüldü.
 - [ ] Konular pedagojik olarak doğru sıraya yerleştirildi.
