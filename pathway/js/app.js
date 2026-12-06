@@ -961,7 +961,7 @@ const extraB2=expandedCourse.filter(x=>x.level==="B2");
 // topics in units and their quiz questions inside each unit.
 for(const l of expandedCourse){
  if(!Array.isArray(l.topics)) l.topics=(Array.isArray(l.units)?l.units.map((u,i)=>u.topic||("Konu "+(i+1))):[]);
- if(!Array.isArray(l.examples)||!l.examples.length) l.examples=(Array.isArray(l.units)?l.units.flatMap(u=>Array.isArray(u.x)?u.x:[]).slice(0,6).map(x=>{const p=String(x).split(" — ");return p.length>1?[p.slice(0,-1).join(" — "),p[p.length-1]]:[String(x),""];}):[]);
+ if(!Array.isArray(l.examples)||!l.examples.length) l.examples=(Array.isArray(l.units)?l.units.flatMap(u=>Array.isArray(u.x)?u.x:[]).slice(0,6).map(x=>{if(Array.isArray(x))return [String(x[0]??""),String(x[1]??"")];const p=String(x).split(" — ");return p.length>1?[p.slice(0,-1).join(" — "),p[p.length-1]]:[String(x),""];}):[]);
  if(!Array.isArray(l.quiz)) l.quiz=[];
 }
 lessons.splice(4,0,...extraA1);
