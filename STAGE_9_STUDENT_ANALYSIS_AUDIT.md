@@ -19,3 +19,5 @@
 ## Doğrulama
 - Stage 8 otomatik testleri, öğrenci analitiği metrikleri ve koçun boş veri durumları için genişletildi.
 - GitHub Actions, PR üzerinde tüm testleri çalıştırır.
+
+- CI regression test: verified learned-card totals and Context test accuracy in the Smart Coach metrics.
