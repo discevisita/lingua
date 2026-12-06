@@ -217,6 +217,47 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
   assert.ok(Math.max(...answerPositions) - Math.min(...answerPositions) <= 1, "Pathway correct answers should be evenly distributed across three option positions: " + JSON.stringify(answerPositions));
 });
 
+test("Pathway renders the complete A1-B2 course in its authored teaching sequence", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0, "lesson data boundary should exist");
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const data = window.__COURSE_DATA__;
+  const expectedCounts = { A1: 18, A2: 39, B1: 22, B2: 18 };
+  const seen = new Set();
+  for (const level of ["A1", "A2", "B1", "B2"]) {
+    const group = data.lessons.filter((lesson) => lesson.level === level);
+    assert.equal(group.length, expectedCounts[level], level + " lesson count changed; review the curriculum before updating this guard");
+    const order = data[level.toLowerCase() + "TeachingOrder"];
+    assert.deepEqual(group.map((lesson) => lesson.id), Array.from(order), level + " lessons must render in the authored teaching sequence");
+  }
+  for (const lesson of data.lessons) {
+    assert.ok(lesson.id && lesson.title && lesson.goal, "every lesson needs a stable id, title, and learning goal");
+    assert.ok(Number.isFinite(lesson.minutes) && lesson.minutes > 0, lesson.id + " needs a valid duration");
+    assert.ok(Array.isArray(lesson.topics) && lesson.topics.length > 0, lesson.id + " needs visible topics");
+    assert.ok(!seen.has(lesson.id), "duplicate lesson id: " + lesson.id);
+    seen.add(lesson.id);
+    const questions = [
+      ...(Array.isArray(lesson.quiz) ? lesson.quiz : []),
+      ...(Array.isArray(data.quizExtension[lesson.id]) ? data.quizExtension[lesson.id] : [])
+    ];
+    assert.ok(questions.length >= 3, lesson.id + " needs at least three assessment questions");
+    for (const [index, question] of questions.entries()) {
+      assert.ok(question.q && Array.isArray(question.opts) && question.opts.length >= 2, lesson.id + " Q" + (index + 1) + " has incomplete question data");
+      assert.ok(Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length, lesson.id + " Q" + (index + 1) + " has an invalid answer key");
+      assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
+    }
+  }
+  assert.equal(data.lessons.length, 97, "unexpected total lesson count; review all CEFR levels");
+});
+
 test("Context story-comprehension questions have valid answer indexes and explanations", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
