@@ -752,16 +752,16 @@ window.A2_STORIES = [
     "unit": "Everyday life",
     "type": "Hikâye",
     "title": "The Coat with the Blue Button",
-    "text": "Lena found a dark coat in a charity shop on a cold afternoon. It fit her perfectly, and the price was reasonable, so she bought it without thinking twice. At home, she noticed a blue button sewn inside one of the pockets. Beneath it, she found a folded piece of paper with a name and an old address. She wondered who owned the coat and why the note was hidden. The next day, she decided to visit the address. An elderly woman opened the door and immediately recognized the coat. It belonged to her husband, who died many years earlier. Lena offered to return it, and the woman invited her in for tea.",
-    "tr": "Lena soğuk bir öğleden sonra yardım mağazasında koyu renkli bir palto buldu. Palto ona tam oldu ve fiyatı makuldü; bu yüzden fazla düşünmeden satın aldı. Evde ceplerden birinin içine dikilmiş mavi bir düğme fark etti. Düğmenin altında isim ve eski bir adres yazan katlanmış bir kâğıt buldu. Paltonun kime ait olduğunu ve notun neden saklandığını merak etti. Ertesi gün adresi ziyaret etmeye karar verdi. Yaşlı bir kadın kapıyı açtı ve paltoyu hemen tanıdı. Palto yıllar önce ölen kocasına aitti. Lena paltoyu geri vermeyi teklif etti ve kadın onu çay içmeye davet etti.",
+    "text": "Lena found a dark coat in a thrift store on a cold afternoon. It fit her perfectly, and the price was reasonable, so she bought it without thinking twice. At home, she noticed a blue button sewn inside one of the pockets. Beneath it, she found a folded piece of paper with a name and an old address. She wondered who owned the coat and why the note was hidden. The next day, she decided to visit the address. An elderly woman opened the door and immediately recognized the coat. It belonged to her husband, who died many years earlier. Lena offered to return it, and the woman invited her in for tea.",
+    "tr": "Lena soğuk bir öğleden sonra ikinci el mağazasında koyu renkli bir palto buldu. Palto ona tam oldu ve fiyatı makuldü; bu yüzden fazla düşünmeden satın aldı. Evde ceplerden birinin içine dikilmiş mavi bir düğme fark etti. Düğmenin altında isim ve eski bir adres yazan katlanmış bir kâğıt buldu. Paltonun kime ait olduğunu ve notun neden saklandığını merak etti. Ertesi gün adresi ziyaret etmeye karar verdi. Yaşlı bir kadın kapıyı açtı ve paltoyu hemen tanıdı. Palto yıllar önce ölen kocasına aitti. Lena paltoyu geri vermeyi teklif etti ve kadın onu çay içmeye davet etti.",
     "words": [
       [
         "thrift store",
         "ikinci el mağazası"
       ],
       [
-        "fitted",
-        "tam oldu; uydu"
+        "fit",
+        "tam olmak; üzerine uymak"
       ],
       [
         "perfectly",
@@ -3271,7 +3271,7 @@ window.A2_STORIES = [
     "unit": "Courage",
     "type": "Hikâye",
     "title": "The First Question",
-    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in London, he found a second-hand bookshop and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the shop assistant was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the assistant turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The assistant checked the label on the back and gave him the price. Leo understood the answer first time. The exchange lasted less than a minute, yet he walked out feeling as if he had crossed a bridge. He had not spoken perfectly; he had simply made himself understood.",
+    "text": "Leo had studied English for two years, but he still avoided speaking whenever he could. During a weekend in London, he found a used bookstore and spotted a novel he had wanted to read for months. There was no price on the cover, so he would have to ask someone. At the counter, the store clerk was helping another customer. Leo rehearsed the question silently, then worried that his pronunciation would sound strange. When the assistant turned to him, he almost changed his mind. Instead, he took a breath and asked, “Could you tell me how much this book is?” The assistant checked the label on the back and gave him the price. Leo understood the answer the first time. The exchange lasted less than a minute, yet he walked out feeling as if he had crossed a bridge. He had not spoken perfectly; he had simply made himself understood.",
     "tr": "Leo iki yıldır İngilizce öğreniyordu ama fırsat buldukça konuşmaktan kaçınıyordu. Londra'da geçirdiği bir hafta sonunda ikinci el bir kitapçı buldu ve aylardır okumak istediği bir romanı fark etti. Kapağında fiyat yoktu; bu yüzden birine sorması gerekiyordu. Kasada mağaza görevlisi başka bir müşteriye yardım ediyordu. Leo soruyu sessizce prova etti, sonra telaffuzunun kulağa tuhaf geleceğinden endişelendi. Görevli ona dönünce neredeyse vazgeçiyordu. Bunun yerine derin bir nefes alıp, “Bu kitabın fiyatını söyleyebilir misiniz?” diye sordu. Görevli arka kapaktaki etiketi kontrol edip fiyatı söyledi. Leo cevabı ilk seferde anladı. Konuşma bir dakikadan kısa sürdü ama Leo oradan sanki bir eşiği aşmış gibi çıktı. Kusursuz konuşmamıştı; yalnızca kendini anlatmayı başarmıştı.",
     "words": [
       [
@@ -3279,7 +3279,7 @@ window.A2_STORIES = [
         "konuşmaktan kaçındı"
       ],
       [
-        "second-hand bookshop",
+        "used bookstore",
         "ikinci el kitapçı"
       ],
       [
@@ -3339,7 +3339,7 @@ window.A2_STORIES = [
         "ikinci el"
       ],
       [
-        "Shop assistant",
+        "store clerk",
         "mağaza görevlisi"
       ],
       [
@@ -3723,8 +3723,8 @@ window.A2_STORIES = [
     "unit": "Mistakes",
     "type": "Hikâye",
     "title": "The Wrong Birthday Cake",
-    "text": "Oliver ordered a chocolate cake for his sister Sophie from a bakery near his office. The assistant asked him to confirm the spelling of the name, and Oliver replied to the message while walking into a meeting. He thought he had typed “Sophie”, but the message had corrected it to “Olivia”. On Saturday, he collected the cake without checking the writing. At home, Sophie elevatored the lid and stared at the words on the icing. For a moment Oliver wished the floor would open beneath him. Then Sophie burst out laughing. “Who is Olivia, and why is she getting my cake?” she asked. Oliver rang the bakery and explained what had happened. The baker apologised and offered to prepare a replacement that evening. Sophie insisted they keep the first cake too. By the end of the night, the family had eaten both cakes and turned the mistake into a running joke.",
-    "tr": "Oliver, ofisinin yakınındaki bir pastaneden kız kardeşi Sophie için çikolatalı pasta sipariş etti. Görevli, ismin yazılışını doğrulamasını istedi. Oliver bir toplantıya girerken mesaja cevap verdi. “Sophie” yazdığını sanıyordu ama telefon mesajı “Olivia” olarak düzeltmişti. Cumartesi günü pastayı üzerindeki yazıyı kontrol etmeden aldı. Evde Sophie kutunun kapağını kaldırıp kremanın üzerindeki yazıya baktı. Oliver bir an yerin yarılmasını istedi. Sonra Sophie kahkahaya boğuldu. “Olivia kim ve benim pastamı neden o alıyor?” diye sordu. Oliver pastaneyi arayıp ne olduğunu açıkladı. Pastacı özür diledi ve akşam için yenisini hazırlamayı teklif etti. Sophie ilk pastayı da saklamaları konusunda ısrar etti. Gecenin sonunda aile iki pastayı da yemiş, hatayı sürekli anlatılan bir şakaya dönüştürmüştü.",
+    "text": "Oliver ordered a chocolate cake for his sister Sophie from a bakery near his office. The bakery employee asked him to confirm the spelling of the name. Oliver replied while walking into a meeting. He thought he had typed “Sophie,” but autocorrect changed it to “Olivia.” On Saturday, he collected the cake without checking the writing. At home, Sophie lifted the lid and stared at the words on the icing. For a moment Oliver wished the floor would open beneath him. Then Sophie burst out laughing. “Who is Olivia, and why is she getting my cake?” she asked. Oliver called the bakery and explained what had happened. The baker apologized and offered to prepare a replacement that evening. Sophie insisted they keep the first cake too. By the end of the night, the family ate both cakes and turned the mistake into a running joke.",
+    "tr": "Oliver, ofisinin yakınındaki bir pastaneden kız kardeşi Sophie için çikolatalı pasta sipariş etti. Pastane çalışanı, ismin yazılışını doğrulamasını istedi. Oliver bir toplantıya girerken cevap verdi. “Sophie” yazdığını sanıyordu ama otomatik düzeltme bunu “Olivia” olarak değiştirmişti. Cumartesi günü pastayı üzerindeki yazıyı kontrol etmeden aldı. Evde Sophie kutunun kapağını kaldırıp kremanın üzerindeki yazıya baktı. Oliver bir an yerin yarılmasını istedi. Sonra Sophie kahkahaya boğuldu. “Olivia kim ve benim pastamı neden o alıyor?” diye sordu. Oliver pastaneyi arayıp ne olduğunu açıkladı. Pastacı özür diledi ve akşam için yenisini hazırlamayı teklif etti. Sophie ilk pastayı da saklamaları konusunda ısrar etti. Gecenin sonunda aile iki pastayı da yedi ve bu hatayı sürekli anlatılan bir şakaya dönüştürdü.",
     "words": [
       [
         "confirm the spelling",
@@ -3755,7 +3755,7 @@ window.A2_STORIES = [
         "kontrol etmeden"
       ],
       [
-        "elevatored the lid",
+        "lifted the lid",
         "kapağı kaldırdı"
       ],
       [
@@ -3767,7 +3767,7 @@ window.A2_STORIES = [
         "kahkahaya boğuldu"
       ],
       [
-        "rang the bakery",
+        "called the bakery",
         "pastaneyi aradı"
       ],
       [
@@ -3793,10 +3793,6 @@ window.A2_STORIES = [
       [
         "Bakery",
         "fırın"
-      ],
-      [
-        "Assistant",
-        "Asistan; yardımcı"
       ],
       [
         "Confirm",
@@ -8549,7 +8545,7 @@ window.A2_STORIES = [
     "level": "A2",
     "type": "Seyahat diyaloğu",
     "text": "Guest: Excuse me. Could you tell me the Wi-Fi password?\nReceptionist: Certainly. It's written on your room card.\nGuest: I can't see it. Could you write it down for me?\nReceptionist: Of course. Here you are.\nGuest: Thank you. Is the Wi-Fi free throughout the hotel?\nReceptionist: Yes, it is. You can use it in your room and in the lobby.\nGuest: Great. Is there a printer I can use?\nReceptionist: Yes, near the business center on the first floor.\nGuest: Perfect. I need to print my boarding pass.\nReceptionist: No problem. We can help you with that.",
-    "tr": "Misafir: Affedersiniz. Wi-Fi şifresini söyleyebilir misiniz?\nResepsiyonist: Elbette. Oda kartınızın üzerine yazılmış.\nMisafir: Göremiyorum. Benim için yazabilir misiniz?\nResepsiyonist: Elbette. Buyurun.\nMisafir: Teşekkürler. Otelin her yerinde Wi-Fi ücretsiz mi?\nResepsiyonist: Evet. Odanızda ve lobide kullanabilirsiniz.\nMisafir: Harika. Kullanabileceğim bir yazıcı var mı?\nResepsiyonist: Evet, zemin kattaki iş merkezinin yakınında.\nMisafir: Harika. Biniş kartımı yazdırmam gerekiyor.\nResepsiyonist: Sorun değil. Size bu konuda yardımcı olabiliriz.",
+    "tr": "Misafir: Affedersiniz. Wi-Fi şifresini söyleyebilir misiniz?\nResepsiyonist: Elbette. Oda kartınızın üzerine yazılmış.\nMisafir: Göremiyorum. Benim için yazabilir misiniz?\nResepsiyonist: Elbette. Buyurun.\nMisafir: Teşekkürler. Otelin her yerinde Wi-Fi ücretsiz mi?\nResepsiyonist: Evet. Odanızda ve lobide kullanabilirsiniz.\nMisafir: Harika. Kullanabileceğim bir yazıcı var mı?\nResepsiyonist: Evet, birinci kattaki iş merkezinin yakınında.\nMisafir: Harika. Biniş kartımı yazdırmam gerekiyor.\nResepsiyonist: Sorun değil. Size bu konuda yardımcı olabiliriz.",
     "focus": "Hotel facilities · Could you tell me...? · can",
     "words": [
       [
@@ -8603,10 +8599,6 @@ window.A2_STORIES = [
       [
         "Printer",
         "Yazıcı"
-      ],
-      [
-        "Ground",
-        "Zemin; yer; toprak."
       ]
     ],
     "questions": [
@@ -8674,7 +8666,7 @@ window.A2_STORIES = [
         "q": "On which floor is the business center?",
         "a": [
           "On the first floor",
-          "On the first floor",
+          "In the lobby",
           "On the top floor"
         ],
         "c": 0,
@@ -9243,10 +9235,6 @@ window.A2_STORIES = [
       [
         "Breakfast",
         "Kahvaltı"
-      ],
-      [
-        "Ground",
-        "Zemin; yer; toprak."
       ],
       [
         "Vegetarian options",
@@ -10603,10 +10591,6 @@ window.A2_STORIES = [
       [
         "Free to use",
         "kullanımı ücretsiz"
-      ],
-      [
-        "Ground",
-        "Zemin; yer; toprak."
       ],
       [
         "Get there",
@@ -12896,7 +12880,7 @@ window.A2_STORIES = [
     "unit": "Hotel · A room problem",
     "type": "Hikâye",
     "title": "A Problem at the Hotel",
-    "text": "Daniel checked into a small hotel near the station. When he entered his room, he noticed that the air conditioner was not working. He called reception and explained the problem politely. The receptionist apologised and sent a technician. After ten minutes, the technician fixed the air conditioner. Daniel thanked him and went downstairs for dinner. He was pleased because the staff had solved the problem quickly.",
+    "text": "Daniel checked into a small hotel near the station. When he entered his room, he noticed that the air conditioner was not working. He called reception and explained the problem politely. The receptionist apologized and sent a technician. After ten minutes, the technician fixed the air conditioner. Daniel thanked him and went downstairs for dinner. He was pleased because the staff solved the problem quickly.",
     "tr": "Daniel istasyon yakınındaki küçük bir otele giriş yaptı. Odasına girdiğinde klimanın çalışmadığını fark etti. Resepsiyonu aradı ve sorunu nazikçe açıkladı. Resepsiyon görevlisi özür diledi ve bir teknisyen gönderdi. On dakika sonra teknisyen klimayı tamir etti. Daniel ona teşekkür etti ve akşam yemeği için aşağı indi. Personel sorunu hızlıca çözdüğü için memnundu.",
     "words": [
       [
@@ -13021,7 +13005,7 @@ window.A2_STORIES = [
       {
         "q": "How did the receptionist respond?",
         "a": [
-          "Apologised and sent a technician",
+          "Apologized and sent a technician",
           "Ignored the complaint",
           "Changed the reservation"
         ],
@@ -16550,7 +16534,7 @@ window.A2_STORIES = [
     "unit": "Hotel · Reception",
     "type": "Hikâye",
     "title": "The Hotel Receptionist",
-    "text": "Late one evening, a tired traveler arrived at a hotel and discovered that his reservation was missing from the computer. The receptionist listened carefully, checked the booking reference and searched the system again. She found that the reservation had been entered under a slightly different spelling of his surname. She apologised and prepared the room key. The traveler thanked her for remaining patient and professional, even though the hotel was busy.",
+    "text": "Late one evening, a tired traveler arrived at a hotel and discovered that his reservation was missing from the computer. The receptionist listened carefully, checked the booking reference and searched the system again. She found that the reservation had been entered under a slightly different spelling of his surname. She apologized and prepared the room key. The traveler thanked her for remaining patient and professional, even though the hotel was busy.",
     "tr": "Geç bir akşam yorgun bir yolcu otele geldi ve rezervasyonunun bilgisayarda görünmediğini fark etti. Resepsiyon görevlisi dikkatle dinledi, rezervasyon numarasını kontrol etti ve sistemi yeniden aradı. Rezervasyonun soyadının biraz farklı yazılışıyla girildiğini buldu. Özür diledi ve oda anahtarını hazırladı. Otel yoğun olmasına rağmen sabırlı ve profesyonel davrandığı için yolcu ona teşekkür etti.",
     "words": [
       [
@@ -16685,7 +16669,7 @@ window.A2_STORIES = [
       {
         "q": "What did the receptionist do after finding the reservation?",
         "a": [
-          "She apologised and prepared the room key.",
+          "She apologized and prepared the room key.",
           "She asked the traveler to book again.",
           "She charged him for another room."
         ],
