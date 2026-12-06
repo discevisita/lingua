@@ -30,7 +30,7 @@
     const now = Date.now();
     const dueCount = Object.values(recallItems).filter(item => {
       item = safeObject(item);
-      return Number.isFinite(Number(item.due)) && Number(item.due) <= now;
+      return Number.isFinite(item.due) && item.due <= now;
     }).length;
 
     const context = safeObject(modules.context);
@@ -39,13 +39,13 @@
     const storyList = Array.isArray(stories) ? stories : [];
     const storyResults = safeObject(context.storyResults);
     const completedStoryCount = Object.values(storyResults).filter(result => safeObject(result).complete === true).length;
-    const completedReads = Array.isArray(context.readDone) ? context.readDone.length : 0;
+    const completedReads = Array.isArray(context.readDone) ? new Set(context.readDone).size : 0;
     const nextStoryIndex = storyList.findIndex((story, index) => {
       const result = safeObject(storyResults[String(index)]);
       return result.complete !== true;
     });
     const nextStory = nextStoryIndex >= 0 ? storyList[nextStoryIndex] : null;
-    const nextStoryTitle = nextStory && nextStory.title ? String(nextStory.title) : "Sıradaki okuma metni";
+
 
     const pathway = safeObject(modules.pathway);
     const pathwayEntries = Object.entries(pathway).filter(([, value]) => value && typeof value === "object" && !Array.isArray(value));
@@ -85,10 +85,10 @@
 
     if (nextStory) {
       tasks.push({
-        title: "Context · " + nextStoryTitle,
+        title: "Context · okuma ve anlama",
         detail: completedStoryCount > 0
-          ? completedStoryCount + " okuma testi tamamlandı. Sıradaki metni oku ve anlama testini bitir."
-          : "Kısa bir metin oku; ardından anlama sorularını cevapla.",
+          ? completedStoryCount + " okuma testi tamamlandı. Öykü listesinden tamamlanmamış sıradaki metni seç ve testini bitir."
+          : "Öykü listesinden ilk metni seç; ardından anlama sorularını cevapla.",
         href: "#reading",
         action: "Okumaya devam et",
         minutes: 5,
@@ -131,6 +131,7 @@
     return {
       dueCount,
       completedStoryCount,
+      completedReads,
       totalStories: storyList.length,
       completedReads,
       completedLessons,
@@ -155,7 +156,7 @@
     const metrics = make("div", "coach-metrics");
     [
       ["Lexis", plan.dueCount + " tekrar"],
-      ["Context", plan.completedStoryCount + " / " + plan.totalStories + " test"],
+      ["Context", plan.completedReads + " / " + plan.totalStories + " okuma"],
       ["Pathway", plan.completedLessons + " tamamlanan ders"],
       ["Son 7 gün", plan.activeDays + " aktif gün"]
     ].forEach(([label, value]) => {
