@@ -413,7 +413,7 @@ test("Context stories 31-40 avoid repeated questions and preserve dialogue detai
   const stories = window.A2_STORIES;
   assert.equal(stories[30].questions[7].a[stories[30].questions[7].c], "Change the connecting flight");
   assert.equal(stories[30].questions[8].q, "What does 'connecting flight' mean?");
-  assert.equal(stories[31].questions[6].q, "Does the guest accept the hotel's late check out offer?");
+  assert.equal(stories[31].questions[6].q, "Does the guest accept the hotel's late check-out offer?");
   assert.equal(stories[32].questions[5].a[stories[32].questions[5].c], "Near the back, by the window");
   assert.match(stories[32].text, /quieter table near the back, by the window/);
   assert.equal(stories[33].questions[2].a[stories[33].questions[2].c], "A newsstand");
@@ -425,6 +425,28 @@ test("Context stories 31-40 avoid repeated questions and preserve dialogue detai
   assert.equal(stories[37].questions[8].q, "What does the barista say after the customer pays?");
   assert.equal(stories[38].questions[8].q, "What does 'make you sleepy' mean?");
   assert.equal(stories[39].questions[5].q, "What does 'boarding' mean?");
+});
+test("Context stories 41-60 keep answer details accurate and avoid repeated prompts", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.equal(stories[41].questions[4].a[stories[41].questions[4].c], "Safely");
+  assert.equal(stories[42].questions[8].a[stories[42].questions[8].c], "Help with printing the boarding pass");
+  assert.equal(stories[44].questions[6].q, "What does 'extra cover' mean in this conversation?");
+  assert.equal(stories[45].questions[8].q, "What does 'tap-to-pay' mean?");
+  assert.equal(stories[46].questions[4].q, "What does 'first floor' mean in American English?");
+  assert.equal(stories[47].questions[8].q, "What does the receptionist advise about packing tonight?");
+  assert.equal(stories[48].questions[3].q, "What does 'audio guide' refer to?");
+  assert.equal(stories[50].questions[7].a[stories[50].questions[7].c], "The hotel address");
+  assert.equal(stories[51].questions[7].a[stories[51].questions[7].c], "Dressing");
+  assert.equal(stories[52].questions[9].q, "What can the guest do while waiting?");
+  assert.equal(stories[54].questions[4].q, "What does 'accessible restroom' mean?");
+  assert.equal(stories[55].questions[8].q, "What does 'vegetarian options' mean?");
+  assert.equal(stories[57].questions[5].q, "What does the receptionist say about the express service price?");
+  assert.equal(stories[58].questions[3].q, "What does 'away from the road' mean?");
+  assert.equal(stories[59].questions[4].q, "What does 'a separate tray' mean?");
+  assert.match(stories[44].text, /driver's license/);
+  assert.match(stories[49].text, /driver's license/);
 });
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
