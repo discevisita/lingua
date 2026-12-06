@@ -176,6 +176,18 @@ test("Pathway four-skill lesson interactions remain in source", () => {
 });
 
 
+test("restaurant language and hotel reservation questions are natural American English", () => {
+  const pathway = read("pathway/js/app.js");
+  const lexicon = read("shared/data/language-data.js");
+  assert.match(pathway, /Could we have the check, please/);
+  assert.match(pathway, /opts:\["the check","the gate","the passport"\]/);
+  assert.doesNotMatch(pathway, /Could we have the bill/);
+  assert.doesNotMatch(lexicon, /Could we have the bill/);
+  assert.match(lexicon, /Could we have the check, please/);
+  assert.match(pathway, /I have reservation under name Yılmaz/);
+  assert.doesNotMatch(pathway, /I have the reservation under Yılmaz/);
+});
+
 test("Pathway everyday and travel vocabulary follows American usage", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /take out the trash/);
