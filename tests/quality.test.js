@@ -388,6 +388,25 @@ test("New Context phrases are included in the central Lexis phrase deck", () => 
     assert.ok(!wordFronts.has(phrase), "Multiword phrase duplicated in Lexis word deck: " + phrase);
   }
 });
+test("Early Context stories use distinct questions and natural American English", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.equal(stories[0].questions[6].q, "How did Emma feel about asking the driver for help?");
+  assert.equal(stories[0].questions[9].a[stories[0].questions[9].c], "The city museum");
+  assert.equal(stories[2].questions[6].q, "Who explained why the elderly guest played the tune?");
+  assert.equal(stories[3].questions[9].q, "What did David do with his meetings?");
+  assert.equal(stories[5].questions[1].a[stories[5].questions[1].c], "She had no phone and couldn't pay by card.");
+  assert.equal(stories[6].questions[7].a[stories[6].questions[7].c], "Meet people");
+  assert.equal(stories[12].questions[4].a[stories[12].questions[4].c], "A video call");
+  assert.equal(stories[17].questions[8].a[stories[17].questions[8].c], "Neighbors began spending time together");
+  assert.match(stories[1].text, /box of pastries/);
+  assert.match(stories[4].text, /thrift store/);
+  assert.match(stories[15].tr, /bir metre bile/);
+  assert.match(stories[16].text, /Chicago/);
+  assert.match(stories[16].text, /used bookstore/);
+  assert.match(stories[18].text, /wished he could disappear/);
+});
 test("Context stories 41-50 use American English and grounded non-duplicate checks", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
