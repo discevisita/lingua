@@ -356,3 +356,36 @@ button.module-name-button{cursor:pointer}
  .module-name-button{font-size:12px!important;padding:6px 8px!important}
  .module-center-home{padding:6px 8px!important;gap:7px!important}
 }
+
+
+/* Stage 7 — adaptive learning coach */
+.learning-coach{
+ margin:14px 0 18px!important;
+ padding:18px!important;
+ border:1px solid #40516f!important;
+ border-radius:16px!important;
+ background:linear-gradient(145deg,rgba(35,49,74,.96),rgba(24,34,52,.98))!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+.coach-heading h2{margin:5px 0 6px;font-size:21px;line-height:1.25;color:#f4f7ff}
+.coach-eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:#a9bce4}
+.coach-intro{margin:0 0 14px;color:#c1cbe0;font-size:13px;line-height:1.5}
+.coach-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.coach-metric{min-width:0;padding:10px 11px;border:1px solid rgba(155,177,220,.2);border-radius:11px;background:rgba(8,15,27,.25)}
+.coach-metric-label{display:block;color:#aebbd3;font-size:11px;margin-bottom:5px}
+.coach-metric-value{display:block;color:#f5f7ff;font-size:14px;overflow-wrap:anywhere}
+.coach-plan-title{margin:0 0 10px;color:#f2f5fb;font-size:16px}
+.coach-task-list{display:grid;gap:9px}
+.coach-task{display:flex;gap:11px;align-items:flex-start;padding:12px;border-radius:12px;background:rgba(9,16,29,.36);border:1px solid rgba(155,177,220,.16)}
+.coach-task-number{flex:0 0 25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#40557d;color:#fff;font-weight:800;font-size:12px}
+.coach-task-body{min-width:0;flex:1}
+.coach-task h4{margin:0 0 5px;color:#f3f6fc;font-size:14px}
+.coach-task p{margin:0 0 8px;color:#c0cadc;font-size:12px;line-height:1.5}
+.coach-task-link{display:inline-block;color:#c8d8ff;font-size:12px;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(200,216,255,.55);padding-bottom:2px}
+.coach-task-link:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:3px}
+.coach-note{margin:13px 0 0;color:#9eabc2;font-size:10px;line-height:1.5}
+@media(min-width:640px){
+ .coach-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .coach-task-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .coach-task{height:100%}
+}

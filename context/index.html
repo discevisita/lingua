@@ -5,6 +5,9 @@
 
 <div id="linguaSpeechControls" aria-label="Ses ve konuşma ayarları"></div>
 <div class="story-section-label">100 ÖYKÜ · OKUMA VE ANLAMA TESTLERİ</div>
+<section id="learningCoach" class="learning-coach panel" aria-live="polite" aria-label="Akıllı öğrenme koçu">
+  <p class="muted">Öğrenme kayıtların değerlendiriliyor…</p>
+</section>
 
 <section id="reading" class="page"><div class="panel"><div class="row" style="justify-content:space-between;gap:10px;margin:0 0 14px"><button type="button" id="prevReadTop" aria-label="Önceki hikâye" title="Önceki hikâye" style="flex:1;min-height:44px;padding:9px 12px;font-size:14px;font-weight:700;background:#5267b2;border:2px solid #9aabff;color:#fff;border-radius:12px;box-shadow:0 2px 8px #0006">↑ Önceki hikâye</button><button type="button" id="nextReadTop" aria-label="Sonraki hikâye" title="Sonraki hikâye" style="flex:1;min-height:44px;padding:9px 12px;font-size:14px;font-weight:700;background:#5267b2;border:2px solid #9aabff;color:#fff;border-radius:12px;box-shadow:0 2px 8px #0006">↓ Sonraki hikâye</button></div><div class="title" id="readTitle"></div><p class="muted" id="readMeta">Öykü 1 / 100</p>
 <div id="assessmentSummary" class="panel" aria-live="polite" style="margin:12px 0;padding:12px;border:1px solid #39445d;border-radius:12px"></div><select id="storyPicker" aria-label="Öykü seç" style="width:100%;margin:6px 0 14px"></select><div class="reading" id="readText" aria-label="İngilizce öykü metni"></div><div class="row reading-controls"><button id="listenStory" class="primary">Öyküyü dinle</button><button id="showTranslation" class="secondary">Türkçe çeviriyi göster</button></div><div id="readTranslation" class="translation"></div><section class="vocab-section"><h3>Metindeki önemli kelimeler</h3><p class="muted">İngilizce kelimeye dokunarak telaffuzunu dinleyebilirsin.</p><div class="vocab" id="vocab"></div></section><section class="quiz" id="storyQuiz"><div class="eyebrow">Hikâyeyi anlama testi</div><h3>Okuduğunu anlama</h3><p id="storyQuestionCount" class="muted"></p><div id="storyQuestions"></div><button type="button" id="storyCheck" class="primary">Testi değerlendir</button><p id="storyFeedback" class="feedback" aria-live="polite"></p></section><div class="row" style="margin-top:16px"><button id="prevRead">Önceki öykü</button><button class="primary" id="nextRead">Sonraki öykü →</button></div></div></section>
@@ -14,9 +17,10 @@
 </main>
 <script src="../shared/data/language-data.js?v=12"></script>
 <script src="../shared/core/learning-store.js?v=1"></script>
+<script src="../shared/core/learning-coach.js?v=1"></script>
 <script src="./stories.js?v=43"></script>
 
 <script src="../shared/core/speech-practice.js?v=1"></script>
 <script src="../shared/core/american-speech.js?v=1"></script>
-<script src="./js/app.js?v=7"></script>
+<script src="./js/app.js?v=8"></script>
 </body></html>
