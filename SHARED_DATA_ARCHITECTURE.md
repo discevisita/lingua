@@ -25,6 +25,8 @@ Lexis and Context must consume the same canonical language-content source. A wor
 
 The current term index spans 3,772 records and 3,420 normalized headword keys. There are 323 keys with more than one record across collections. These repetitions are not automatically errors: a headword can have different grammatical roles, examples, senses or learning contexts. The API therefore retains the legacy first-match lookup and adds `getVocabularyAll(term)` so editors and modules can inspect every matching record.
 
+`WORD_DISPLAY_PRIORITY` contains 2,123 unique entries ordered against SUBTLEX-US American film/TV subtitle frequency. The 30 new B1–B2 single-word cards are covered; five older word cards still need priority entries. Multi-word collocations are kept in `DAILY_PATTERNS` and use the Lexis phrase deck's CEFR ordering rather than being mixed into the single-word frequency list.
+
 ### Context stories
 
 `context/stories.js` contains 100 A2 story records. It registers that array with the shared content API as the `stories` collection. The existing `window.A2_STORIES` global remains available for backward compatibility.
