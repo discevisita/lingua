@@ -40,3 +40,19 @@ Tarih: 2026-12-07
 - Yeni otomatik kalite testlerinin tamamı başarılı oldu.
 - GitHub Pages build ve deployment işlemi başarılı tamamlandı.
 - Tüm soru/cevapların metin ve kazanımla anlamsal uyumunun tek tek editoryal kontrolü ve gerçek tarayıcıda uçtan uca cevaplama/kayıt denemesi henüz tamamlanmadı. Bu iki kontrol yapılmadan Aşama 6 tamamen kapatılmayacak ve Aşama 7'ye geçilmeyecektir.
+
+
+## Ek denetim — 7 Aralık 2026
+- Pathway soru havuzunda doğru cevapların şık konumu dengesizdi. Aktif soru bankası, derslerin ekranda sunulduğu sıraya göre yeniden dengelendi; üç şık için dağılım en fazla bir soru farkla tutuluyor.
+- A2 derslerinde `lesson.review` soruları hem `quizExtension` üzerinden hem ayrıca tekrar ekleniyordu. Çift ekleme kaldırıldı; tekrar soruları tek kez gösteriliyor.
+- Context 100 öyküsündeki 1.000 sorunun doğru cevap konumları üç şık arasında 334/333/333 olarak dengelendi.
+- Context 4. öyküde David'in işe gidememe nedenini ölçen soru netleştirildi; açıklamalar metindeki belirtiler ve eczacının tavsiyesiyle uyumlu hâle getirildi.
+- Otomatik kalite testlerine Pathway/Context cevap konumu dengesi, Pathway soru tekrarı ve düzeltilen sorunun cevabı için regresyon kontrolleri eklendi.
+- Bu ek değişikliklerin kalite testi başarılı oldu ve ana dala birleştirildi.
+
+## Güncel durum
+- Otomatik kalite testleri: başarılı.
+- GitHub Pages dağıtımı: ek değişiklikler için tamamlanma durumu ayrıca doğrulanacak.
+- Gerçek tarayıcıda test gönderme, eksik cevapla sonuç görme, tamamlama ve sayfa yenileme sonrası kayıt kontrolü: kullanıcı cihazında henüz yapılmadı.
+- Tüm soruların metin ve kazanımla anlamsal uyumunun tek tek editoryal incelemesi: otomatik yapısal kontroller ve hedefli düzeltmeler yapıldı; kapsamlı insan editoryal incelemesi sürüyor.
+- Bu nedenle Aşama 6 henüz kapatılmadı; Aşama 7'ye geçilmeyecek.
