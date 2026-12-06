@@ -2127,7 +2127,7 @@ window.A2_STORIES = [
         "why": "Son mesajlar olmaları, mektupların kadın için duygusal değer taşıdığını gösteriyor."
       },
       {
-        "q": "Which event happened first?",
+        "q": "What did Daniel notice before anyone contacted the woman’s daughter?",
         "a": [
           "Daniel noticed the light.",
           "The manager called the daughter.",
@@ -2137,7 +2137,7 @@ window.A2_STORIES = [
         "why": "Önce Daniel ışığı fark etti; diğer olaylar daha sonra gerçekleşti."
       },
       {
-        "q": "What is the main idea of the story?",
+        "q": "What does Daniel’s help allow the woman to do?",
         "a": [
           "A small act of kindness can help someone protect precious memories.",
           "Old buildings are often unsafe.",
@@ -2806,7 +2806,7 @@ window.A2_STORIES = [
         "why": "Önce tezgâhı kontrol etti, ardından sarımsağı unuttuğunu fark etti."
       },
       {
-        "q": "What is the main idea of the story?",
+        "q": "What does Ella learn while preparing the recipe?",
         "a": [
           "Careful preparation and learning from mistakes improve a result.",
           "Traditional recipes are always difficult to follow.",
@@ -3018,7 +3018,7 @@ window.A2_STORIES = [
         "why": "Şemsiyenin sahibi teşekkür etmek isterse kendisine ulaşabilsin diye iletişim bilgilerini bıraktı."
       },
       {
-        "q": "Which event happened first?",
+        "q": "What happened before Daniel took the umbrella to the school?",
         "a": [
           "The woman got off the train.",
           "Daniel took the umbrella to the school.",
@@ -3028,7 +3028,7 @@ window.A2_STORIES = [
         "why": "Önce kadın trenden indi; diğer olaylar daha sonra oldu."
       },
       {
-        "q": "What is the main idea of the story?",
+        "q": "Why was Daniel’s decision to take the umbrella to the school important?",
         "a": [
           "A small, thoughtful action can prevent someone from losing something important.",
           "People should leave their belongings on trains.",
@@ -5763,7 +5763,7 @@ window.A2_STORIES = [
         "why": "Müşteri mümkünse pencere kenarında oturmak istiyor."
       },
       {
-        "q": "What does the guest order to drink?",
+        "q": "Which drink does the guest choose with the meal?",
         "a": [
           "Still water",
           "Sparkling water",
@@ -5997,7 +5997,7 @@ window.A2_STORIES = [
         "why": "Kat hizmetleri odayı henüz hazırlıyor."
       },
       {
-        "q": "What can the hotel do with the luggage?",
+        "q": "Where does the receptionist say the guest can leave the bags?",
         "a": [
           "Store it while the guest goes out",
           "Send it to the airport",
@@ -6007,7 +6007,7 @@ window.A2_STORIES = [
         "why": "Misafir dışarı çıkarken valizlerini muhafaza edebileceklerini söylüyor."
       },
       {
-        "q": "Where is breakfast served?",
+        "q": "On which floor can the guest have breakfast?",
         "a": [
           "On the first floor",
           "In the guest's room",
@@ -6609,7 +6609,7 @@ window.A2_STORIES = [
         "why": "Şarj noktaları pencerelerin yanında."
       },
       {
-        "q": "What is the flight number?",
+        "q": "Which flight is the passenger asking about?",
         "a": [
           "BA276",
           "BA267",
@@ -6843,7 +6843,7 @@ window.A2_STORIES = [
         "why": "Misafirin uçuşu akşam olduğu için otelde daha uzun kalmak istiyor."
       },
       {
-        "q": "What can the hotel do with the luggage?",
+        "q": "What arrangement does the hotel offer for the guest’s bags after check-out?",
         "a": [
           "Keep it in a luggage room",
           "Send it to the airport",
@@ -6943,7 +6943,7 @@ window.A2_STORIES = [
         "why": "Sessiz bir masa istiyor."
       },
       {
-        "q": "What does the guest order to drink?",
+        "q": "What would the two guests like to have to drink?",
         "a": [
           "Two coffees",
           "Two glasses of water",
@@ -8111,7 +8111,7 @@ window.A2_STORIES = [
         "why": "Yolcunun pasaportunu ve biniş kartını hazır bulundurması gerekiyor."
       },
       {
-        "q": "What is the flight number?",
+        "q": "What flight number does the passenger mention when asking about the gate?",
         "a": [
           "BA276",
           "BA267",
@@ -8611,7 +8611,7 @@ window.A2_STORIES = [
     ],
     "questions": [
       {
-        "q": "Where is the Wi-Fi password written?",
+        "q": "Where can the guest find the hotel's wireless network password?",
         "a": [
           "On the room card",
           "On the door",
@@ -8651,7 +8651,7 @@ window.A2_STORIES = [
         "why": "Resepsiyonist şifrenin oda kartında yazdığını belirtiyor."
       },
       {
-        "q": "What does the guest ask the receptionist to do?",
+        "q": "What does the guest want the receptionist to write down?",
         "a": [
           "Write the password down",
           "Change the room",
@@ -8761,7 +8761,7 @@ window.A2_STORIES = [
     ],
     "questions": [
       {
-        "q": "What does the tourist want in the photo?",
+        "q": "Which landmark does the tourist ask the other person to include?",
         "a": [
           "The clock tower",
           "A bus",
@@ -9341,7 +9341,7 @@ window.A2_STORIES = [
         "why": "Görevli meyve, tahıl gevreği, yumurta ve sıcak yemekler olduğunu söylüyor."
       },
       {
-        "q": "What does the guest order to drink?",
+        "q": "Which beverage does the guest ask the server to bring?",
         "a": [
           "Coffee",
           "Tea",
@@ -10323,7 +10323,7 @@ window.A2_STORIES = [
         "why": "Misafir salonda bekleyebilir."
       },
       {
-        "q": "What does the guest ask the receptionist to do?",
+        "q": "What does the guest want the front desk to do once the room is available?",
         "a": [
           "Book a taxi",
           "Call when the room is ready",
@@ -10469,7 +10469,7 @@ window.A2_STORIES = [
     ],
     "questions": [
       {
-        "q": "Where is the Wi-Fi password written?",
+        "q": "Where does the guest look for the password to connect to the hotel Wi-Fi?",
         "a": [
           "On the room card",
           "On the lift",
@@ -10991,7 +10991,7 @@ window.A2_STORIES = [
     ],
     "questions": [
       {
-        "q": "What does the tourist want in the photo?",
+        "q": "Which two features does the tourist want captured in the picture?",
         "a": [
           "The whole building and the fountain",
           "Only the fountain",
@@ -12627,7 +12627,7 @@ window.A2_STORIES = [
         "why": "Eczanenin saat dokuza kadar açık olması bekleniyor."
       },
       {
-        "q": "How long does it take to walk there?",
+        "q": "How far away is the pharmacy on foot, in terms of walking time?",
         "a": [
           "Five minutes",
           "Ten minutes",
@@ -14567,7 +14567,7 @@ window.A2_STORIES = [
         "why": "Tom üniversiteden arkadaşıydı."
       },
       {
-        "q": "What did they talk about?",
+        "q": "Which parts of their earlier lives do the friends reminisce about?",
         "a": [
           "Teachers, their flat and first jobs",
           "Their children and holidays",
@@ -14747,7 +14747,7 @@ window.A2_STORIES = [
         "why": "Öğleden sonra masa oyunu oynadılar."
       },
       {
-        "q": "What did they talk about?",
+        "q": "What subject comes up in their conversation?",
         "a": [
           "School",
           "Work",
@@ -14903,7 +14903,7 @@ window.A2_STORIES = [
         "why": "Hastaneye giden otobüsü arıyordu."
       },
       {
-        "q": "What did Maya check?",
+        "q": "How did Maya confirm which way to go?",
         "a": [
           "The route on a station map",
           "The weather on her phone",
@@ -16119,7 +16119,7 @@ window.A2_STORIES = [
         "why": "Bazı yolcular gecikme nedeniyle sabırsızlandı."
       },
       {
-        "q": "What did Maya check?",
+        "q": "Which source did Maya consult for the latest flight information?",
         "a": [
           "The information screen",
           "The restaurant menu",
