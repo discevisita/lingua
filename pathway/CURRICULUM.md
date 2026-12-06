@@ -76,9 +76,9 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The runtime course is assembled from 11 core lesson records and 25 records in `expandedCourse`. The application inserts those expansion records into the active lesson list before rendering: **62 active lessons** in total — **16 A1, 26 A2, 13 B1 and 7 B2**. These are implemented lesson records, not proof that each CEFR level has been fully mastered or independently validated.
+The runtime course is assembled from the core `lessons` array and all registered expansion modules in `expandedCourse`: **97 active lesson records** — **18 A1, 39 A2, 22 B1 and 18 B2**. Counts were rechecked against unique lesson IDs in the current source after the Stage 2 curriculum update.
 
-The current lesson bank includes topic explanations, examples and formative quizzes. It also contains selected listening and speaking supports. It is not yet a balanced four-skill course or a validated CEFR placement/certification instrument. Do not imply that reading, listening, speaking and writing have all been assessed when they have not.
+Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
 ## Reference framework
 - Council of Europe, CEFR Companion Volume (2020): https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions
@@ -90,7 +90,7 @@ The current lesson bank includes topic explanations, examples and formative quiz
 ## Follow-up CEFR content audit — 6 December 2026
 
 ### Scope verified in source
-The audit checked both the core `lessons` array and the later `expandedCourse` records that are inserted into the runtime lesson list. Counting only the initial array understates the actual course: the runtime list contains 36 lessons (9 A1, 11 A2, 9 B1, 7 B2).
+The audit checked both the core `lessons` array and the later `expandedCourse` records that are inserted into the runtime lesson list. Counting only the initial array understates the actual course: the runtime list now contains 97 active lessons (18 A1, 39 A2, 22 B1, 18 B2). Earlier counts of 11, 36 and 62 in historical notes have been superseded by this source-level recount.
 
 ### Earlier editorial findings — current code rechecked
 The following issues raised in the first pass are now corrected in the current source:
@@ -118,7 +118,7 @@ Grammar topics alone do not determine CEFR level. Level decisions must be justif
 
 ## A1 completion expansion — 6 December 2026
 
-The active A1 sequence has been expanded from 9 to **16 lessons**. Seven new lessons fill foundational gaps and are placed in a scaffolded teaching order. Existing lesson IDs are retained so saved progress remains associated with the same lessons.
+The active A1 sequence now contains **18 lessons**: the 9 original core lessons, 7 foundational expansion lessons and 2 dedicated skill modules. Existing lesson IDs are retained; the two new skill modules use new IDs.
 
 ### Active A1 teaching sequence
 1. Verb to be: identity, nationality, jobs, states, negatives and questions
@@ -137,7 +137,22 @@ The active A1 sequence has been expanded from 9 to **16 lessons**. Seven new les
 14. Present Continuous: actions now and temporary situations
 15. Past Simple: was/were (A1 consolidation/bridge)
 16. Past Simple: regular/irregular verbs and -ed pronunciation (A1 consolidation/bridge)
+17. Reading and listening: short notices, personal messages and clear everyday conversations
+18. Writing and speaking: simple forms, short messages/postcards and personal descriptions
 
-The new lessons use the existing lesson renderer and unit schema: topic explanations, form, natural examples with Turkish support, teaching notes, common-error warnings, communicative production tasks and formative quizzes. The A1 lesson order is explicit and independent of record insertion order. The 70% lesson quiz remains formative; it does not certify A1 proficiency.
+The two integrated skill modules include three teachable units, model examples with Turkish support, production tasks and formative/review questions. The listening module also has short US-English text-to-speech practice; this is synthetic speech, not an authentic recorded-speaker corpus. The A1 lesson order is explicit and independent of record insertion order. Lesson quizzes remain formative and do not certify A1 proficiency.
 
-The expansion improves grammar and functional-language coverage, but the platform still needs systematic and separately scored reading, listening, speaking and writing checkpoints before claiming complete four-skill assessment.
+A1 now has explicit practice across all four skill areas, but the platform still needs separately scored, rubric-based reading, listening, speaking and writing checkpoints before claiming complete four-skill assessment.
+
+
+## Stage 2 curriculum audit — 6 December 2026
+
+- Recounted all active lesson records by unique ID: A1 18, A2 39, B1 22, B2 18 (97 total).
+- Verified every lesson has a communicative goal, learning content and at least one formative assessment source.
+- Verified every active lesson ID appears exactly once in its level's explicit teaching-order array. A1, A2, B1 and B2 sequence arrays now cover all 18/39/22/18 records respectively.
+- Added A1 reading/listening and writing/speaking modules to close the explicit skill-practice gap in the previous A1 course.
+- Added the four B1 focus/integrated modules to the B1 teaching-order array; previously they were left to the fallback rank and did not have a deliberate pedagogical position.
+- Confirmed B1 and B2 sort comparators already apply their declared arrays in ascending rank order; no comparator change was required.
+- A2 includes deliberate spiral review (for example, quantifiers, modals, future forms and Present Perfect return in later applied lessons). These revisits should deepen use rather than repeat the same explanation; lesson-level overlap still needs editorial review.
+- A2 lessons introducing relative clauses, reported statements and passive voice should remain task-limited at this stage and be revisited with greater complexity in B1. CEFR level is determined by the communicative demand, not by the grammar label alone.
+- Remaining limitation: practice modules and browser text-to-speech/recording controls do not provide validated independent skill scores. Four-skill assessment design remains a later programme stage.
