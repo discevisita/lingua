@@ -10,6 +10,7 @@ Bu belge, LINGUA'nın ürün kapsamını ve uygulanacak dokuz aşamalı kalite g
 - Lexis kelime kartları, kelime ve kalıp içerikleri, öğrenme ilerlemesi.
 - Context öyküleri, Türkçe çeviriler, kelime çalışmaları, öykü gezinmesi ve öykü içindeki anlama soruları.
 - Pathway A1–B2 ders programı, ders içi öğrenme etkinlikleri, alıştırmalar ve konu/ders bazlı quizler.
+- **Aşama 6 kalıcı olarak planda kalır:** ders içi öğrenme etkinlikleri, alıştırmalar, Pathway konu/ders bazlı testleri ve Context öykü içi anlama soruları kalite planının zorunlu kapsamıdır. Bunlar deneme sınavı veya seviye tespit sınavı değildir; Aşama 6 silinmez ya da kapsam dışı sayılmaz.
 - Pathway Reading–Listening birleşik bölümü; örnek cümlelerin ilk açılışta görünmesi, “Metni gizle / Metni göster” davranışı ve “Dinle” kontrolü.
 - Pathway Speaking bölümünde kayıt başlatma ve kaydı dinleme.
 - Pathway Writing bölümünde yazı alanı ve otomatik taslak kaydı.
