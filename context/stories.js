@@ -274,8 +274,8 @@ window.A2_STORIES = [
         "söz verdi"
       ],
       [
-        "friends",
-        "Arkadaşlık"
+        "friend",
+        "Arkadaş"
       ]
     ],
     "focus": "A2 · Simple Past · invitations and friendship",
@@ -1782,8 +1782,8 @@ window.A2_STORIES = [
         "değerlendirdi; düşündü"
       ],
       [
-        "preparing",
-        "hazırlayarak"
+        "prepare",
+        "hazırlamak"
       ],
       [
         "suggested",
@@ -2931,8 +2931,8 @@ window.A2_STORIES = [
         "sahip"
       ],
       [
-        "return the umbrella",
-        "şemsiyeyi teslim etmek"
+        "return",
+        "geri vermek; iade etmek"
       ]
     ],
     "focus": "Simple Past · lost property",
@@ -14110,8 +14110,8 @@ window.A2_STORIES = [
     "tr": "Michael ve ailesi hafta sonu için deniz kenarında küçük bir daire kiraladı. Cumartesi sabahı güneş parlıyordu ve çocuklar sahilde oynuyordu. Michael yüzerken eşi şemsiyenin altında kitap okudu. Öğleden sonra kara bulutlar belirdi, bu yüzden onun yerine yerel bir akvaryumu ziyaret ettiler. Deniz kaplumbağalarının beslenmesini izlediler ve okyanus kirliliği hakkında bilgi edindiler. Yağmurlu öğleden sonra gezilerinin en güzel kısmı oldu.",
     "words": [
       [
-        "clouds",
-        "bulutlar"
+        "cloud",
+        "bulut"
       ],
       [
         "Rented",
@@ -14284,8 +14284,8 @@ window.A2_STORIES = [
         "yolcu"
       ],
       [
-        "exchanged",
-        "değiştirildi"
+        "exchange",
+        "değiş tokuş etmek; değiştirmek"
       ],
       [
         "Suitcase",
@@ -16024,8 +16024,8 @@ window.A2_STORIES = [
         "sabırsız"
       ],
       [
-        "announcements",
-        "anonslar; duyurular"
+        "announcement",
+        "anons; duyuru"
       ],
       [
         "destination",
@@ -17298,12 +17298,12 @@ window.A2_STORIES = [
         "teklif etmek"
       ],
       [
-        "advantages",
-        "avantajlar"
+        "advantage",
+        "avantaj"
       ],
       [
-        "disadvantages",
-        "dezavantajlar"
+        "disadvantage",
+        "dezavantaj"
       ],
       [
         "considered",
