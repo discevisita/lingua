@@ -58,6 +58,7 @@ Lexis now obtains its decks through the facade. Context obtains its stories thro
 5. Treat CEFR level as a property of the specific sense/task, not only the headword.
 6. Keep learner progress separate from editorial content.
 7. Preserve the legacy globals until all modules have been migrated and regression-tested.
+8. **Mandatory Lexis synchronization:** whenever Pathway, Context, Coach, stories, lessons, assessments or any other module adds or changes a teachable word, phrase, collocation or sentence, reconcile it against the canonical Lexis collections in the same change. Reuse existing records where appropriate; add only genuinely new, quality-checked items; update the relevant usage ordering; and validate Lexis and Context against the shared source. Do not leave lesson vocabulary isolated in a module.
 
 ## Next steps
 
