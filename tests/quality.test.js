@@ -176,6 +176,45 @@ test("Pathway four-skill lesson interactions remain in source", () => {
 });
 
 
+test("Pathway everyday and travel vocabulary follows American usage", () => {
+  const source = read("pathway/js/app.js");
+  assert.match(source, /take out the trash/);
+  assert.match(source, /do the laundry/);
+  assert.match(source, /sidewalk/);
+  assert.match(source, /one-way\/round-trip ticket/);
+  assert.match(source, /a round-trip ticket/);
+  assert.match(source, /Which bay does the bus leave from\?/);
+  assert.doesNotMatch(source, /\b(?:rubbish|pavement|timetable|trousers|single ticket|return ticket)\b/i);
+});
+
+test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
+  const source = read("shared/data/language-data.js");
+  assert.doesNotMatch(source, /Britanya|British English|\\bBrE\\b/);
+  for (const term of ["queue", "rubbish", "pavement", "timetable", "pushchair", "petrol", "motorway", "knackered", "chemist's", "postcode", "single ticket", "return ticket"]) {
+    assert.equal(source.toLowerCase().includes(term.toLowerCase()), false, "British term remains: " + term);
+  }
+  assert.match(source, /wait in line for tickets/);
+  assert.match(source, /take out the trash/);
+  assert.match(source, /take the elevator/);
+  assert.match(source, /gas station/);
+  assert.match(source, /round-trip ticket/);
+  assert.match(source, /on vacation/);
+});
+test("Pathway and Context core content consistently use American English spelling", () => {
+  const pathway = read("pathway/js/app.js");
+  const context = read("context/stories.js");
+  const lexicon = read("shared/data/language-data.js");
+  const examples = read("shared/data/lexis-context-examples.js");
+  for (const [name, source] of [["Pathway", pathway], ["Context", context], ["Lexis", lexicon], ["Context examples", examples]]) {
+    assert.doesNotMatch(source, /\b(?:travelling|travelled|centre|organise|organised|realise|realised|apologise|apologised|practise|practised|licence|colour|colourful|favourite)\b/i, name + " contains British spelling");
+  }
+  assert.match(pathway, /I'm here on vacation/);
+  assert.match(pathway, /on the weekend/);
+  assert.match(pathway, /city center/);
+  assert.match(context, /soccer game/);
+  assert.match(examples, /driver's license/);
+});
+
 test("Pathway airport check-in phrase has an exact shared Lexis translation", () => {
   const window = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
