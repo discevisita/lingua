@@ -15,9 +15,11 @@
 
 /* ---- Next original inline script ---- */
 
-const lessons=window.A2_STORIES;
+const contentDB=window.LINGUA_CONTENT_DB;
+const lessons=contentDB?contentDB.getCollection("stories"):window.A2_STORIES;
 window.getSharedStoryTerm=function(item){return typeof item==="string"?item:item[0]};
 window.getSharedStoryMeaning=function(item){
+ if(contentDB){const resolved=contentDB.resolveStoryWord(item);return resolved.meaning;}
  const term=window.getSharedStoryTerm(item);
  const localMeaning=Array.isArray(item)?item[1]:"";
  if(localMeaning)return localMeaning;
