@@ -14,12 +14,12 @@
   const encodeId = value => encodeURIComponent(normalize(value)).replace(/%/g, "~");
   const rawCollections = {
     words: root.DECKS && root.DECKS.words,
+    spokenSupplement: root.SPOKEN_SUPPLEMENT,
     verbs: root.DECKS && root.DECKS.verbs,
     sentences: root.DECKS && root.DECKS.sentences,
     expressions: root.DAILY_PATTERNS,
     structures: root.BASIC_STRUCTURES,
     pronouns: root.PRONOUN_CARDS,
-    spokenSupplement: root.SPOKEN_SUPPLEMENT,
     contextVocabulary: root.CONTEXT_VOCABULARY,
     stories: root.A2_STORIES
   };
