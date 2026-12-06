@@ -214,7 +214,7 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
     });
   }
   assert.deepEqual(failures, [], failures.slice(0, 30).join("\n"));
-  assert.ok(Math.max(...answerPositions) - Math.min(...answerPositions) <= 1, "Pathway correct answers should be evenly distributed across three option positions");
+  assert.ok(Math.max(...answerPositions) - Math.min(...answerPositions) <= 1, "Pathway correct answers should be evenly distributed across three option positions: " + JSON.stringify(answerPositions));
 });
 
 test("Context story-comprehension questions have valid answer indexes and explanations", () => {
