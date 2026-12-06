@@ -1,7 +1,7 @@
 (function(){
  'use strict';
  function init(){
-  const decks=window.DECKS;
+  const decks=(window.LINGUA_DATA&&window.LINGUA_DATA.getDecks())||window.DECKS;
   const $=id=>document.getElementById(id);
   if(!decks||!Array.isArray(decks.words)||!Array.isArray(decks.sentences)||!Array.isArray(decks.verbs)){
    $('note').textContent='Kart verileri yüklenemedi. Sayfayı yeniden açın.';return;

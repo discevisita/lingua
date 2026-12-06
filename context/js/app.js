@@ -15,7 +15,7 @@
 
 /* ---- Next original inline script ---- */
 
-const lessons=window.A2_STORIES;
+const lessons=(window.LINGUA_DATA&&window.LINGUA_DATA.getCollection("stories"))||window.A2_STORIES;
 window.getSharedStoryTerm=function(item){return typeof item==="string"?item:item[0]};
 window.getSharedStoryMeaning=function(item){
  const term=window.getSharedStoryTerm(item);
