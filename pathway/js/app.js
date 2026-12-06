@@ -980,7 +980,7 @@ function openLesson(id){
   ? '<section class="model-dialogues"><h3>Örnek diyaloglar</h3><p class="phrase-intro">Önce rolleri sırayla sesli oku. İkinci turda Türkçe satırları kapatıp konuşmayı kendin tamamla.</p>'+dialogues.map(d=>'<div class="model-dialogue"><h4>'+d.title+'</h4>'+d.turns.map(t=>'<div class="dialogue-turn"><div class="phrase-en">'+t[0]+' <button type="button" class="speak-button" data-speak="'+t[0].replace(/"/g,'&quot;')+'" aria-label="Diyaloğu dinle">▶ Dinle</button></div><div class="phrase-tr">'+t[1]+'</div></div>').join("")+'</div>').join("")+'</section>'
   : "";
 
- function getPathwayPhraseMeaning(phrase){const entry=window.LEXIS_SHARED_DB&&window.LEXIS_SHARED_DB.getVocabulary(phrase);return entry&&entry.meaning?entry.meaning:"Türkçe karşılık merkezî sözlükte bulunamadı";}
+ function getPathwayPhraseMeaning(phrase){const contentDB=window.LINGUA_DATA||window.LEXIS_SHARED_DB;const entry=contentDB&&contentDB.getVocabulary(phrase);return entry&&entry.meaning?entry.meaning:"Türkçe karşılık merkezî sözlükte bulunamadı";}
 
 const phraseBankHtml=phraseBank.length
   ? '<section class="phrase-bank"><h3>Gerçek konuşmada kullanacağın kalıplar</h3><p class="phrase-intro">Tek tek kelime ezberlemek yerine bu ifadeleri bir bütün olarak öğren. Önce İngilizcesini sesli söyle, sonra Türkçesini kontrol et.</p>'+phraseBank.map((p,i)=>'<article class="phrase-item"><div class="phrase-en">'+(i+1)+'. '+p[0]+' <button type="button" class="speak-button" data-speak="'+p[0].replace(/"/g,'&quot;')+'" aria-label="İngilizce ifadeyi dinle">▶ Dinle</button></div><div class="phrase-tr">'+getPathwayPhraseMeaning(p[0])+'</div><div class="phrase-context">'+p[2]+'</div></article>').join("")+'</section>'
