@@ -998,13 +998,22 @@ const phraseBankHtml=phraseBank.length
   if(!detail){$("lessonTopicContent").innerHTML='<p class="feedback">Bu konu içeriği bulunamadı.</p>';return;}
   // topicDetails içindeki örnekler "English — Türkçe" biçiminde metin;
   // lessons içindeki örnekler ise [English, Türkçe] dizisidir. İkisini güvenle ayır.
-  const topicExamples=detail[2].map(item=>{
-   if(Array.isArray(item))return item;
+  const topicExamples=(Array.isArray(detail[2])?detail[2]:[]).map(item=>{
+   if(Array.isArray(item))return [String(item[0]||"").trim(),String(item[1]||"").trim()];
+   if(typeof item!=="string")return ["",""];
    const split=item.indexOf(" — ");
-   return split>=0?[item.slice(0,split).trim(),item.slice(split+3).trim()]:[item,"Çeviri kontrol edilmeli"];
-  });
-  // Genel ders örneklerini yalnızca ilk alt konuda göster; her konuda tekrar etme.
-  const sharedExamples=(Array.isArray(l.examples)?l.examples:[]).filter((_,exampleIndex)=>exampleIndex%Math.max(1,l.topics.length)===index);
+   return split>=0?[item.slice(0,split).trim(),item.slice(split+3).trim()]:["",""];
+  }).filter(pair=>pair[0]&&pair[1]);
+  // Expanded lessons already carry topic-specific examples in units. Their
+  // normalized l.examples are flat strings, not [English, Turkish] tuples;
+  // treating a string as an array caused cards containing only "I" and "'".
+  // Use shared examples only for legacy lessons without unit-level content.
+  const sharedExamples=unit?[]:(Array.isArray(l.examples)?l.examples:[]).map(item=>{
+   if(Array.isArray(item))return [String(item[0]||"").trim(),String(item[1]||"").trim()];
+   if(typeof item!=="string")return ["",""];
+   const split=item.indexOf(" — ");
+   return split>=0?[item.slice(0,split).trim(),item.slice(split+3).trim()]:["",""];
+  }).filter(pair=>pair[0]&&pair[1]);
   const examples=[...topicExamples,...sharedExamples];
   const clarity=topicClarity[l.id]?.[index]||"Önce cümlenin ne anlatmak istediğini belirle; sonra bu anlamı veren yapıyı seç.";
   $("lessonTopicContent").innerHTML=
