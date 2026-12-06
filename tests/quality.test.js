@@ -189,17 +189,17 @@ test("Pathway everyday and travel vocabulary follows American usage", () => {
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
   const source = read("shared/data/language-data.js");
-  assert.doesNotMatch(source, /Britanya|British English|\bBrE\b/);
-  for (const term of ["queue", "rubbish", "pavement", "timetable", "pushchair", "petrol", "motorway", "knackered", "chemist's", "postcode", "single ticket"]) {
-    assert.doesNotMatch(source, new RegExp("\\b" + term.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\test("Pathway and Context core content consistently use American English spelling", () => {") + "\\b", "i"), "British term remains: " + term);
+  assert.doesNotMatch(source, /Britanya|British English|\\bBrE\\b/);
+  for (const term of ["queue", "rubbish", "pavement", "timetable", "pushchair", "petrol", "motorway", "knackered", "chemist's", "postcode", "single ticket", "return ticket"]) {
+    assert.equal(source.toLowerCase().includes(term.toLowerCase()), false, "British term remains: " + term);
   }
   assert.match(source, /wait in line for tickets/);
   assert.match(source, /take out the trash/);
   assert.match(source, /take the elevator/);
   assert.match(source, /gas station/);
+  assert.match(source, /round-trip ticket/);
   assert.match(source, /on vacation/);
 });
-
 test("Pathway and Context core content consistently use American English spelling", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/stories.js");
