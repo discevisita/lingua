@@ -268,7 +268,7 @@ test("Pathway header badge shows Seviyeler, selected level, and active lesson co
   const app = read("pathway/js/app.js");
   assert.match(app, /selectedLevel\|\|"Seviyeler"/);
   assert.match(app, /badge\.hidden=false/);
-  assert.match(app, /current\.level\+"-"+String\(/);
+  assert.ok(app.includes('current.level+"-"+String(lessons.filter'));
 });
 test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
