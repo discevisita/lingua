@@ -63,7 +63,7 @@ Lexis now obtains its decks through the facade. Context obtains its stories thro
 ## Next steps — agreed nine-stage quality programme
 
 1. **Completed:** shared data architecture, deterministic runtime record IDs, collection registration, duplicate/sense safeguards and shared-store migration checks.
-2. Final A1–B2 curriculum coverage and teaching-sequence audit.
+2. **Completed:** A1–B2 lesson inventory, explicit teaching-order coverage, A1 integrated skill-practice gap and B1 sequence coverage; full four-skill scoring remains in Stage 6.
 3. Lexis learning-system improvements and deeper card-level quality work, including the outstanding CEFR, category and frequency metadata gaps.
 4. Context real-life scenario and story-quality expansion, including reconciliation of the 485 vocabulary records without their own example/translation.
 5. Listening and speaking practice.

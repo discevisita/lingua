@@ -47,9 +47,9 @@ Do not infer a learner's overall CEFR level from a single grammar quiz or vocabu
 
 ## Verified baseline findings — 6 December 2026
 
-- PATHWAY contains **62 active lesson records** when the core `lessons` array and `expandedCourse` records are combined: 16 A1, 26 A2, 13 B1 and 7 B2. The earlier 11-lesson baseline counted only the core array and omitted 25 expanded records that are inserted into the active course at runtime. This earlier statement was incomplete and is corrected here.
-- The course now supplies a CEFR communicative outcome for each implemented lesson ID. These are editorial can-do summaries, not official Council of Europe descriptor quotations or independent certification.
-- PATHWAY's four-skill assessment remains incomplete. Listening practice is present for selected lessons only; speaking/writing production and receptive skills are not yet measured systematically for every level.
+- PATHWAY currently contains **97 active lesson records**: 18 A1, 39 A2, 22 B1 and 18 B2. This count is based on unique source lesson IDs after the Stage 2 update; earlier 11-, 36- and 62-record snapshots are historical and superseded.
+- Every active lesson has an observable communicative goal. These are editorial can-do summaries, not official Council of Europe descriptor quotations or independent certification.
+- A1 has dedicated reading/listening and writing/speaking practice modules; A2, B1 and B2 also include integrated skill practice. The four-skill assessment remains incomplete because tasks are not yet separately scored against validated performance rubrics. Browser text-to-speech is synthetic speech, not authentic recorded audio.
 - CONTEXT currently has 100 level-tagged story records in the A2/B1 bands: 74 A2 and 26 B1. A1 and B2 coverage remains a gap for full-pathway alignment.
 - Shared language data contains 767 explicit A1–B2 level tags: 20 A1, 505 A2, 214 B1 and 28 B2. This distribution is strongly concentrated in A2; it should not be interpreted as a balanced level distribution or as corpus frequency.
 - Lexis includes multiple card families (words, verbs/patterns, expressions, structures, pronouns, tenses and sentences). Polysemous headwords may need sense-level labels.
@@ -78,7 +78,7 @@ A release must not be described as CEFR-certified or professionally certified wi
 
 ## PATHWAY first-pass findings — 6 December 2026
 
-A direct inspection of the live lesson array in `pathway/js/app.js` confirms **11 implemented lessons**, not 36: 4 A1, 6 A2 and 1 B1; B2 has no implemented lesson record. The wider curriculum blueprint is a roadmap only.
+Historical first-pass snapshot: the initial core `lessons` array contained 11 records (4 A1, 6 A2 and 1 B1). This was not the full runtime course because expanded records are inserted later. The current active course contains 97 records; see the Stage 2 audit below.
 
 Specific editorial findings:
 - `a2-04` names `have to` in its intended scope but does not adequately teach it in the lesson topics/examples. Add it and contrast `mustn't` (prohibition) with `don't have to` (absence of obligation), or narrow the title.
@@ -92,13 +92,26 @@ These findings are first-pass editorial checks, not professional certification o
 
 ## PATHWAY follow-up — complete CEFR outcome coverage
 
-The 36 implemented lesson IDs now each have a level-specific communicative outcome in the lesson view. This improves transparency about what learners should be able to do after a lesson. The outcomes are editorial summaries informed by CEFR principles, not official descriptor quotations.
+All 97 active lesson IDs now each have a level-specific communicative outcome in the lesson view. This improves transparency about what learners should be able to do after a lesson. The outcomes are editorial summaries informed by CEFR principles, not official descriptor quotations.
 
 Remaining work: add systematic skill-specific tasks and evidence for reading, listening, spoken interaction/production and writing at each level; validate every item and distractor; and test filters, progression and saved progress in a real browser.
 
 
 ## A1 curriculum expansion — 6 December 2026
 
-PATHWAY A1 now contains 16 active lessons (up from 9). Seven lessons were added for essential A1 foundations and functional communication: verb to be; singular/plural nouns; time, dates and in/on/at; can/can't and polite requests; food quantities with countable/uncountable nouns and some/any; likes/dislikes and basic adjectives; clarification, directions and everyday services. The active A1 list is explicitly sorted by a scaffolded teaching sequence while preserving all existing lesson IDs.
+PATHWAY A1 now contains 18 active lessons: 9 original core lessons, 7 foundational additions and 2 integrated skill modules for reading/listening and writing/speaking. The active A1 list is explicitly sorted by a scaffolded teaching sequence; existing lesson IDs remain unchanged.
 
 Each new unit uses the existing structured lesson format and includes a communicative goal, explanation, form, natural English examples with Turkish equivalents, a learner-error warning, a production task and formative quiz questions. This is a curriculum coverage improvement, not a claim of independent CEFR certification. The existing lesson-level four-skill practice component is still not a systematic skill-specific assessment: reading, listening, speaking and writing outcomes must be measured separately at level checkpoints.
+
+
+## Stage 2 curriculum verification — 6 December 2026
+
+- Active PATHWAY records: 97 total (A1 18, A2 39, B1 22, B2 18); no duplicate lesson IDs found.
+- Every active record has a communicative goal, teaching content and a formative assessment source.
+- All 18 A1, 39 A2, 22 B1 and 18 B2 lesson IDs are covered exactly once by their corresponding teaching-order array.
+- A1 now has explicit reading/listening and writing/speaking modules. The listening practice uses US-English text-to-speech for short dialogues; it is not a substitute for authentic recordings or validated listening assessment.
+- Four B1 modules (grammar focus, vocabulary focus, integrated listening/reading, integrated speaking/writing) were missing from the explicit B1 sequence. They are now deliberately placed within the B1 progression.
+- The B1 and B2 comparators were inspected and already sort in ascending rank order. No unnecessary sort-code change was made.
+- A2 has planned spiral revisits of modals, quantifiers, future forms and Present Perfect. Some structures (basic relative clauses, reported statements and passive voice) are introductory A2 exposure and must remain bounded by simple tasks; more complex control is developed at B1.
+- CEFR level alignment is based on communicative task demand and can-do performance, not grammar labels alone. This is a repository-level curriculum audit, not independent CEFR certification or a complete human/native-speaker proofread.
+- Four-skill assessment with separate rubrics, authentic listening evidence, and in-browser regression testing remain outstanding.
