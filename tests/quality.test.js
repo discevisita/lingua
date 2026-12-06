@@ -263,3 +263,16 @@ test("assessment results show only correct count, blank count, and wrong questio
   assert.match(context, /wrong\.push\(\(i\+1\)\+"-"\+q\.a\[q\.c\]\)/);
   assert.match(context, /if\(blank>0\)return/);
 });
+
+test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
+  const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
+  for (const file of pages) {
+    const html = read(file);
+    assert.match(html, /(?:\.\.\/|\.\/)?css\/theme\.css\?v=1/, file + " must load the shared theme after its module stylesheet");
+  }
+  const theme = read("css/theme.css");
+  assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
+  assert.match(theme, /html\s*\{[^}]*background-image:\s*radial-gradient\(circle at top,#263653,#10131b 58%\)/s);
+  assert.match(theme, /body\s*\{[^}]*min-height:\s*100dvh/s);
+  assert.match(theme, /body\s*\{[^}]*background-image:\s*radial-gradient\(circle at top,#263653,#10131b 58%\)!important/s);
+});
