@@ -69,10 +69,6 @@ const topicDetails={
 ["Must güçlü zorunluluk; mustn't yasak bildirir. Mustn't ile don't have to aynı anlama gelmez: biri yasak, diğeri zorunlu değil demektir.","must + V1 · mustn't + V1 · don't have to + V1",["You must wear a seat belt. — Emniyet kemeri takmak zorundasın.","You mustn't use your phone here. — Burada telefon kullanmak yasak."]]
 ,
 ["Mustn't yasak bildirir; don't have to ise bir şeyi yapmanın gerekli olmadığını söyler. Aynı durum için iki yapıyı karşılaştır: You mustn't park here (yasak) / You don't have to pay now (zorunlu değil).","mustn't + V1 = prohibited · don't have to + V1 = not necessary",["You mustn't leave your bags here. — Çantalarını burada bırakmamalısın; bu yasak.","You don't have to book in advance. — Önceden rezervasyon yapmak zorunda değilsin.","You mustn't use your phone during the exam. — Sınav sırasında telefon kullanmak yasak."]]
-,
-["Mustn't bir kuralı/yasağı; don't have to ise ihtiyaç veya zorunluluk bulunmadığını anlatır. Cümleyi seçerken konuşanın neyi yasakladığını veya neyin gerekli olmadığını belirle.","You don't have to park here = burada park etmen gerekmiyor; You mustn't park here = burada park etmek yasak. İki anlamı birbirine karıştırma.","Bir otel veya havaalanı kuralı için iki mustn't, iki don't have to cümlesi kur ve anlam farkını açıkla."]
-,
-"Mustn't yasak bildirir; don't have to zorunluluk olmadığını anlatır. Mustn't = yapma (yasak); don't have to = yapmak zorunda değilsin. Olumsuzluk ikisinde de görünse de iletişim amacı farklıdır."
 ],
 "a2p-01":[
 ["Have/has + V3 kurulur. I/you/we/they ile have; he/she/it ile has kullanılır.","Subject + have/has + past participle (V3)",["I've lost my key. — Anahtarımı kaybettim.","She has finished the report. — Raporu bitirdi."]],
@@ -133,6 +129,8 @@ const topicCoaching={
 ["Can yetenek, izin ve gündelik rica; could geçmişte genel yetenek veya daha nazik rica için kullanılır. Modal sonrası fiil yalındır.","Can to swim / could you to help yanlıştır. Modal + V1 kullanılır.","Havaalanında yardım istemek için can/could ile üç nazik cümle hazırla."],
 ["Should tavsiye, öneri ve beklenti bildirir; must kadar güçlü bir zorunluluk değildir. Shouldn't yapılmaması tavsiye edilen şeyi anlatır.","Should to go yanlıştır; should go doğrudur. Should ile do/does kullanılmaz.","Hasta bir arkadaşına veya seyahate hazırlanan birine beş tavsiye ver."],
 ["Must güçlü zorunluluk; mustn't yasak; don't have to ise zorunluluk olmadığını anlatır. Bu üç anlamı ayır.","You mustn't come = gelmen yasak; You don't have to come = gelmek zorunda değilsin.","Havalimanı güvenlik kuralları için must, mustn't ve don't have to ile örnekler yaz."]
+,
+["Mustn't bir kuralı/yasağı; don't have to ise ihtiyaç veya zorunluluk bulunmadığını anlatır. Cümleyi seçerken konuşanın neyi yasakladığını veya neyin gerekli olmadığını belirle.","You don't have to park here = burada park etmen gerekmiyor; You mustn't park here = burada park etmek yasak. İki anlamı birbirine karıştırma.","Bir otel veya havaalanı kuralı için iki mustn't, iki don't have to cümlesi kur ve anlam farkını açıkla."]
 ],
 "a2p-01":[
 ["Present Perfect have/has + V3 ile kurulur. Geçmişteki eylemin zamanı değil, deneyim veya bugünkü sonucu önemlidir. Been to bir yere gidip dönmüş olmayı anlatabilir.","She have değil She has. Did you ever...? geçmişte belirli bir dönem soruluyorsa mümkün olsa da yaşam deneyimi için Have you ever...? hedef yapıdır.","Hayatında yaptığın üç deneyimi ve henüz yapmadığın bir şeyi anlat."],
@@ -194,6 +192,8 @@ const topicClarity={
 "Modal fiiller konuşanın tutumunu gösterir: yetenek/izin (can), nazik rica veya geçmiş yetenek (could), tavsiye (should), güçlü zorunluluk (must). Anlamı bağlam belirler; Türkçeye tek bir karşılıkla çevirmek yanıltabilir.",
 "Modal + yalın fiil kullanılır; araya to veya -s gelmez. She can swim, he should rest. Soru için modal başa geçer: Could you help me? Do/does kullanılmaz.",
 "Mustn't yasak demektir; don't have to ise zorunlu değil demektir. Bu ayrım çok önemlidir: You mustn't park here = park etmek yasak; You don't have to pay now = şimdi ödemen gerekmiyor."
+,
+"Mustn't yasak bildirir; don't have to zorunluluk olmadığını anlatır. Mustn't = yapma (yasak); don't have to = yapmak zorunda değilsin. Olumsuzluk ikisinde de görünse de iletişim amacı farklıdır."
 ],
 "a2p-01":[
 "Present Perfect geçmişteki bir olayı bugüne bağlar. Deneyimin ne zaman gerçekleştiği söylenmiyorsa veya bugünkü sonucu önemliyse bu yapı seçilir. Have/has + V3 biçimini koru.",
