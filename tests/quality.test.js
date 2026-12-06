@@ -191,6 +191,7 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
   const { lessons, quizExtension } = window.__ASSESSMENT_DATA__;
   assert.ok(Array.isArray(lessons) && lessons.length >= 30, "the A1–B2 lesson bank should be present");
   const failures = [];
+  const answerPositions = [0, 0, 0];
   for (const lesson of lessons) {
     const review = lesson.level === "A2" && Array.isArray(lesson.review) ? lesson.review : [];
     const questions = [
@@ -207,11 +208,13 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
         const normalized = options.map(x => x.trim().toLocaleLowerCase("en-US"));
         if (new Set(normalized).size !== normalized.length) failures.push(lesson.id + " Q" + (index + 1) + ": duplicate options");
         if (!Number.isInteger(q.a) || q.a < 0 || q.a >= options.length) failures.push(lesson.id + " Q" + (index + 1) + ": answer index out of range");
+        else if (options.length === 3) answerPositions[q.a]++;
       }
       if (typeof q.why !== "string" || !q.why.trim()) failures.push(lesson.id + " Q" + (index + 1) + ": missing answer explanation");
     });
   }
   assert.deepEqual(failures, [], failures.slice(0, 30).join("\n"));
+  assert.ok(Math.max(...answerPositions) - Math.min(...answerPositions) <= 1, "Pathway correct answers should be evenly distributed across three option positions");
 });
 
 test("Context story-comprehension questions have valid answer indexes and explanations", () => {
@@ -220,6 +223,7 @@ test("Context story-comprehension questions have valid answer indexes and explan
   const stories = window.A2_STORIES;
   assert.ok(Array.isArray(stories) && stories.length === 100);
   const failures = [];
+  const answerPositions = [0, 0, 0];
   for (const [storyIndex, story] of stories.entries()) {
     const questions = story.questions;
     if (!Array.isArray(questions) || questions.length < 3) {
@@ -234,11 +238,15 @@ test("Context story-comprehension questions have valid answer indexes and explan
         const normalized = options.map(x => x.trim().toLocaleLowerCase("en-US"));
         if (new Set(normalized).size !== normalized.length) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": duplicate options");
         if (!Number.isInteger(Number(q.c)) || Number(q.c) < 0 || Number(q.c) >= options.length) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": answer index out of range");
+        else if (options.length === 3) answerPositions[Number(q.c)]++;
       }
       if (typeof q.why !== "string" || !q.why.trim()) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": missing explanation");
     });
   }
   assert.deepEqual(failures, [], failures.slice(0, 30).join("\n"));
+  assert.ok(Math.max(...answerPositions) - Math.min(...answerPositions) <= 1, "Context correct answers should be evenly distributed across three option positions");
+  assert.equal(stories[3].questions[0].q, "Why couldn't David go to work?");
+  assert.equal(stories[3].questions[0].a[Number(stories[3].questions[0].c)], "He felt too unwell to travel.");
 });
 
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
