@@ -1,27 +1,31 @@
-# LINGUA Stage 5 — Listening & Speaking Audit
+# LINGUA Aşama 5 — Dört Beceri Etkileşimleri Denetimi
 
-Date: 2026-12-06
+Tarih: 2026-12-07
 
-## Scope and findings
-- Reviewed Lexis, Context, and Pathway speech-related code and page loading order.
-- Confirmed that all three modules used browser speech synthesis, but voice selection was inconsistent. Lexis and Context could fall back to a non-US English voice; Pathway used a generic en-US locale setting.
-- Confirmed that Pathway already contains microphone recording and playback through getUserMedia and MediaRecorder. The interface correctly states that recordings are self-review only and are not automatically scored.
-- Context story playback supports both a supplied audio file and browser speech synthesis. Lexis includes word/example playback controls.
+## Kapsam kararı
+- Aşama, Pathway derslerindeki Reading–Listening, Speaking ve Writing etkinliklerini; Context öykü dinletimini ve Lexis kelime/örnek dinletimini kapsar.
+- Kullanıcının istemediği ses seçimi ve konuşma hızı ayarları hiçbir modülde gösterilmez. Bu ayarlar Aşama 5'in kapsamı değildir.
+- Sesli içerik oynatma, dinleme etkinliği ve Pathway'in kullanıcı başlatmalı ses kaydı işlevi korunur. Bu işlevler, ses seçimi veya hız ayarı ekranı değildir.
 
-## Changes
-- Added shared/core/american-speech.js as a single speech utility for all modules.
-- Voice selection now prefers an installed US English (en-US) voice, with Samantha prioritized when available. It does not deliberately fall back to en-GB. If no en-US voice is installed, the browser receives the en-US language hint and may use its own platform fallback.
-- Integrated the shared voice utility into Lexis, Context, and Pathway.
-- Updated page script versions and service-worker cache version/assets to ensure the shared helper and updated application scripts are loaded.
+## Kod denetimi ve yapılan değişiklikler
+- Üç modülün HTML yükleme zinciri incelendi.
+- Kullanılmayan `shared/core/speech-practice.js` dosyası kaldırıldı. Bu dosya ses seçimi ve konuşma hızı kontrollerini otomatik oluşturan eski arayüzü içeriyordu.
+- Lexis, Context ve Pathway sayfalarından eski yardımcı dosyanın script bağlantıları çıkarıldı.
+- Amerikan İngilizcesi seslendirme için `shared/core/american-speech.js` korundu. Bu yardımcı ses seçimi paneli göstermez; mevcut dinletim işlevlerinin en-US sesini tercih etmesini sağlar.
+- Pathway'in `getUserMedia` / `MediaRecorder` kayıt ve kaydı dinleme akışı korundu.
+- Reading–Listening metin göster/gizle, Dinle kontrolü ve Writing taslak kaydı korunmuştur.
+- Service worker önbellek sürümü artırıldı ve önbelleğe alınan modül varlıklarının sürüm numaraları güncel HTML ile eşitlendi.
 
-## Verification
-- Checked the helper is loaded before each module's application script.
-- Checked each module calls the shared American voice selector or utterance factory.
-- Checked the service-worker precache includes the new helper and updated script URLs.
-- Reviewed the existing Pathway recorder flow: microphone permission is requested on user action; MediaRecorder captures audio; playback is enabled after recording; microphone tracks are stopped after recording.
-- Existing browser speech synthesis and recording are browser/device dependent. Actual microphone permission, audio playback, and voice availability must be confirmed in the user's browser/device after deployment.
+## Otomatik doğrulama kapsamı
+- Üç modülün hiçbirinde eski ses ayarı script'i veya ses/hız ayarı kapsayıcısı referansı kalmadığını doğrulayan test eklendi.
+- Ortak ses yardımcısının en-US sesini tercih etmesi ve en-US dil etiketiyle utterance üretmesi test ediliyor.
+- Pathway'in transcript göster/gizle, dinletim, mikrofon kaydı, kayıt oynatma ve yazı taslağı olay akışlarının kodda bulunduğunu doğrulayan kontroller eklendi.
+- Tüm JavaScript sözdizimi ve yerel HTML varlık bağlantıları mevcut kalite testleriyle denetleniyor.
 
-## Known limitations (not represented as completed functionality)
-- There is no automatic phoneme-level pronunciation assessment or speech scoring. The recorder enables playback and self-review only.
-- Speech synthesis voice availability depends on the operating system/browser and installed voices; the app can request en-US but cannot install a voice.
-- No dedicated professionally recorded audio library was added in this stage.
+## Sınırlar
+- Kaynak kod ve otomatik testler, gerçek cihazda mikrofon izninin verildiğini veya sesin duyulduğunu kanıtlamaz.
+- Tarayıcı/işletim sistemi ses sentezi ve mikrofon desteği cihaza bağlıdır. Pathway kaydı telaffuz puanlaması yapmaz; kullanıcı kendi kaydını dinler.
+- Gerçek iPhone/Android ve masaüstü tarayıcı testleri dağıtım sonrası ayrıca yapılmalıdır.
+
+## Aşama durumu
+Kod düzeyindeki kapsam ve otomatik kontroller tamamlandı. Gerçek cihaz testi henüz yapılmadığından cihaz uyumluluğu doğrulandı olarak işaretlenmemiştir.
