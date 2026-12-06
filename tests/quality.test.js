@@ -230,6 +230,10 @@ test("Context story-comprehension questions have valid answer indexes and explan
       failures.push("Story " + (storyIndex + 1) + ": fewer than 3 questions");
       continue;
     }
+    const promptKeys = questions.map(q => String(q && q.q || "").trim().toLocaleLowerCase("en-US"));
+    if (new Set(promptKeys).size !== promptKeys.length) failures.push("Story " + (storyIndex + 1) + ": duplicate question prompts");
+    const answerKeys = questions.map(q => Array.isArray(q && q.a) ? String(q.a[Number(q.c)] || "").trim().toLocaleLowerCase("en-US") : "");
+    if (new Set(answerKeys).size !== answerKeys.length) failures.push("Story " + (storyIndex + 1) + ": repeated correct-answer targets");
     questions.forEach((q, questionIndex) => {
       const options = q && q.a;
       if (!q || typeof q.q !== "string" || !q.q.trim()) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": missing prompt");
