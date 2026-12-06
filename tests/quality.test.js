@@ -176,6 +176,12 @@ test("Pathway four-skill lesson interactions remain in source", () => {
 });
 
 
+test("Pathway phrasal-verb questions use natural collocations", () => {
+  const source = read("pathway/js/app.js");
+  assert.match(source, /The committee will ___ the survey next week\.",opts:\["look after","carry out","turn down"\],a:1/);
+  assert.doesNotMatch(source, /The committee will ___ the proposal next week\.",opts:\["look after","carry out","turn down"\]/);
+});
+
 test("A2 shopping and work assessments use natural, unambiguous English", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /Can I ___ this jacket on\?",opts:\["try","wear","make"\]/);
