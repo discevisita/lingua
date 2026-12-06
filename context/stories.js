@@ -861,7 +861,7 @@ window.A2_STORIES = [
       {
         "q": "Where did Lena find the coat?",
         "a": [
-          "In a charity shop",
+          "In a thrift store",
           "At a hotel",
           "On a train"
         ],
@@ -879,7 +879,7 @@ window.A2_STORIES = [
         "why": "Düğmenin altında isim ve eski adres bulunan katlanmış bir kâğıt vardı."
       },
       {
-        "q": "Who had the coat belonged to?",
+        "q": "Who did the coat belong to?",
         "a": [
           "The old woman's husband",
           "Lena's father",
@@ -891,7 +891,7 @@ window.A2_STORIES = [
       {
         "q": "Why did Lena buy the coat quickly?",
         "a": [
-          "It fitted well and was inexpensive",
+          "It fit her well and was reasonably priced",
           "It was new",
           "A friend recommended it"
         ],
@@ -939,21 +939,21 @@ window.A2_STORIES = [
         "why": "Kadın paltoyu görünce şaşkınlıkla baktı."
       },
       {
-        "q": "Why had the coat been given away?",
+        "q": "When did Lena visit the old address?",
         "a": [
-          "It was given away by mistake while clearing a cupboard",
-          "It was too small",
-          "It was stolen"
+          "The next day",
+          "A week later",
+          "That same evening"
         ],
         "c": 0,
-        "why": "Kadın dolabı boşaltırken paltoyu yanlışlıkla vermişti."
+        "why": "Lena ertesi gün eski adresi ziyaret etmeye karar verdi."
       },
       {
         "q": "What did the woman invite Lena to do?",
         "a": [
           "Come in for tea",
           "Go shopping",
-          "Visit the charity shop"
+          "Visit the thrift store"
         ],
         "c": 0,
         "why": "Kadın paltoyu geri aldıktan sonra Lena'yı çaya davet etti."
