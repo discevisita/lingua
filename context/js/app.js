@@ -137,7 +137,7 @@ $("storyCheck").onclick=()=>{
  if(!questions.length){$("storyFeedback").textContent="Bu öykünün soru verileri eksik veya hatalı. Sonuç kaydedilmedi.";$("storyFeedback").style.color="var(--bad)";return;}
  questions.forEach((q,i)=>{const box=$("storyQuestions").querySelector('[data-q="'+i+'"]');const selected=box.querySelector(".option.selected");const feedback=$("storyFeedback"+i);
  feedback.textContent="";
- if(selected){answeredCount++;const ok=Number(selected.dataset.answer)===Number(q.c);if(ok)correct++;else wrong.push((i+1)+". soru — "+q.a[q.c]);}
+ if(selected){answeredCount++;const ok=Number(selected.dataset.answer)===Number(q.c);if(ok)correct++;else wrong.push((i+1)+"-"+q.a[q.c]);}
  });
  const blank=questions.length-answeredCount;
  $("storyFeedback").textContent="Doğru: "+correct+" · Boş: "+blank+" · Yanlış: "+(wrong.length?wrong.join("; "):"Yok");

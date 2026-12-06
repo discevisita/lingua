@@ -1527,7 +1527,7 @@ function checkQuiz(l){
  if(!quiz.length){result.textContent="Bu dersin test soruları yüklenemedi. Dersi yeniden açmayı dene.";return;}
  if(quiz.some(q=>!isValidAssessmentQuestion(q))){result.textContent="Test içeriğinde eksik veya hatalı soru verisi var. Sonuç kaydedilmedi.";result.style.color="var(--gold)";return;}
  let correct=0,answered=0,missing=false;const wrong=[];
- quiz.forEach((q,i)=>{const box=root.querySelector('[data-q="'+i+'"]'),selected=box?.querySelector(".option.selected"),feedback=$("feedback"+i);if(!box||!feedback){missing=true;return;}feedback.textContent="";if(selected){answered++;const ok=Number(selected.dataset.answer)===Number(q.a);if(ok)correct++;else wrong.push((i+1)+". soru — "+q.opts[q.a]);}});
+ quiz.forEach((q,i)=>{const box=root.querySelector('[data-q="'+i+'"]'),selected=box?.querySelector(".option.selected"),feedback=$("feedback"+i);if(!box||!feedback){missing=true;return;}feedback.textContent="";if(selected){answered++;const ok=Number(selected.dataset.answer)===Number(q.a);if(ok)correct++;else wrong.push((i+1)+"-"+q.opts[q.a]);}});
  if(missing){result.textContent="Test içeriğinde eksik soru alanı var. Dersi yeniden aç.";return;}
  const blank=quiz.length-answered;
  result.textContent="Doğru: "+correct+" · Boş: "+blank+" · Yanlış: "+(wrong.length?wrong.join("; "):"Yok");
