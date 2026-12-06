@@ -288,6 +288,19 @@ test("Context batch 3 preserves allergy uncertainty, US floor wording, and uniqu
   assert.equal(new Set(carRentalPrompts).size, carRentalPrompts.length);
   assert.equal(stories[49].questions[8].q, "What does 'built-in' mean in this context?");
 });
+test("Context batch 4 resolves dietary ambiguity, privacy, duplicate prompts and US wording", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.match(stories[51].text, /doesn't contain cheese/);
+  assert.match(stories[52].text, /I'll give you my number now/);
+  assert.equal(new Set(stories[52].questions.map(q => q.q)).size, 10);
+  assert.equal(new Set(stories[53].questions.map(q => q.q)).size, 10);
+  assert.equal(stories[53].questions[9].a[stories[53].questions[9].c], "Will not establish a connection");
+  assert.equal(stories[55].questions[4].a[stories[55].questions[4].c], "The waiter");
+  assert.equal(new Set(stories[56].questions.map(q => q.q)).size, 10);
+  assert.match(stories[58].text, /bellhop/);
+});
 test("assessment results show only correct count, blank count, and wrong question numbers with correct answers", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
