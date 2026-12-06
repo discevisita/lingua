@@ -872,7 +872,10 @@ window.LEXIS_CEFR_LEVELS = {"ability":"A2","able":"A2","about":"A1","above":"A1"
 const applyLexisCefr = items => (Array.isArray(items) ? items : []).forEach(card => {
   const key = window.LEXIS_SHARED_DB.normalizeTerm(card.front);
   const level = window.LEXIS_CEFR_LEVELS[key];
-  if (level && !card.level) { card.level = level; card.levelSource = "Oxford 3000 (American English)"; }
+  if (level && (!card.level || card.levelSource === "Oxford 3000 (American English)")) {
+    card.level = level;
+    card.levelSource = "Oxford 3000 (American English)";
+  }
 });
 applyLexisCefr(window.DECKS.words);
 applyLexisCefr(window.DECKS.verbs);
