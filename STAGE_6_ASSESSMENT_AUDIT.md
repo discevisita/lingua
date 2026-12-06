@@ -1,30 +1,33 @@
 # Stage 6 — Assessment & Evaluation Audit
 
 ## Scope reviewed
-- Pathway placement test and lesson assessment flow
-- Context story-comprehension results and learner-level tracking
-- Lexis card-level known/unknown progress
+- Pathway lesson quizzes, skill-based tasks, and main-screen progress evaluation
+- Context story-comprehension results and reading progress
+- Lexis card-level known/unknown progress and active recall
 - Shared browser-local learning store
 
-## Findings
-1. Pathway placement currently contains 24 questions: A1 7, A2 8, B1 4, B2 5.
-2. The placement bank currently assesses grammar, vocabulary, and reading only. It has no listening, speaking, or writing tasks.
-3. The prior result view reported level totals but did not provide a diagnostic breakdown by assessed area.
-4. The prior progression recommendation could advance a learner despite unanswered questions at a level.
-5. Context records story completion, score, correct answers, and aggregate reading-question totals in its module record in the shared browser-local store.
-6. Lexis records whether a card was marked known or missed. This is exposure/recognition progress, not yet an independent active-recall or delayed-retention assessment.
-7. The shared learning store keeps module progress in separate module namespaces on the same device/browser. It is not account-based cloud sync.
+## Decisions and changes
+- The placement test has been removed from Pathway completely, in line with the product requirement that no placement-test entry point appear anywhere in LINGUA.
+- The Pathway home screen retains A1–B2 lesson-level progress and the existing program evaluation area; no placement test is used to gate access to lessons.
+- Pathway speech settings were removed from the module home screen. American English voice support remains available to lesson playback through the shared speech helper; it does not expose a settings panel.
+- Lexis now offers active recall: the learner writes the English answer from a Turkish cue. Correct responses are scheduled after 1, 3, 7, 14, and 30 days; incorrect responses are scheduled again after 10 minutes. Recall records are stored separately under the Lexis module in the shared store and do not overwrite existing known/unknown card arrays.
+- Context now displays reading assessment totals separately from story exposure: completed quizzes, completed reading texts, aggregate accuracy across completed quiz questions, average completed-quiz score, and the existing reading progress label. The panel explicitly says that it measures reading only.
+- Shared store remains browser/device-local and module namespaced; it is not cloud/account synchronization.
 
-## Changes in this increment
-- Pathway placement results now show per-level completion and accuracy.
-- Results show separate diagnostics for grammar, vocabulary, and reading.
-- A level is not passed for recommendation purposes if any question at that level is skipped; at least 70% correct is required after all questions are answered.
-- The result explicitly states that the test does not assess listening, speaking, or writing and is not an official CEFR placement decision.
-- Pathway script URL and service-worker cache version were updated.
+## Assessment interpretation
+- Pathway lesson quizzes measure knowledge of the lesson content. The existing course program includes separate reading, listening, speaking, and writing practice tasks; completion indicators should not be interpreted as a standardized CEFR score.
+- Context reading comprehension is reported independently from other skills.
+- Lexis card recognition and active recall are reported as different learning activities. A correct typed answer is a recall check, not a validated long-term retention measure.
 
-## Remaining work in Stage 6
-- Add a Lexis active-recall assessment and delayed review schedule without invalidating existing card progress.
-- Improve Context reporting so reading comprehension results are visible and interpreted separately from total reading exposure.
-- Design valid listening, speaking, and writing assessment tasks with transparent criteria; do not claim automated pronunciation scoring.
-- Run regression checks for shared-store migration, progress persistence, and module navigation.
-- Review item quality and level coverage before treating the placement test as a reliable level recommendation.
+## Quality checks performed
+- Existing Lexis progress keys and arrays are retained; recall uses its own recall.items object.
+- Context result data is derived from completed story quizzes and does not count incomplete quizzes as completed.
+- Pathway no longer contains placement question data, placement rendering, or placement event handlers.
+- Pathway home no longer mounts the speech settings UI.
+- Cache-buster and service-worker cache version were incremented for the updated module assets.
+
+## Remaining technical limitations
+- Speech playback depends on voices installed by the user's browser/operating system. No professional recorded audio library is bundled.
+- Browser speech recognition is not a validated pronunciation assessment and must not be represented as one.
+- The shared progress store does not sync across devices or accounts.
+- Full cross-browser/device end-to-end verification requires opening the deployed site on the target device; repository-level checks cannot prove the user's browser state.
