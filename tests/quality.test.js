@@ -620,12 +620,12 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v43/);
+  assert.match(sw, /lingua-platform-v44/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=13/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=33/);
-  assert.match(sw, /context\/js\/app\.js\?v=14/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=34/);
+  assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
   assert.match(sw, /pathway\/css\/app\.css\?v=9/);
@@ -668,7 +668,7 @@ test("Lexis flashcard can be flipped using keyboard without hijacking its audio 
 test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
-  assert.match(pathway, /aria-pressed="false"/);
+  assert.ok(pathway.includes('aria-pressed="\'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+\'"'));
   assert.match(pathway, /setAttribute\("aria-pressed",String\(active\)\)/);
   assert.match(pathway, /setAttribute\("aria-expanded",String\(!panel.hidden\)\)/);
   assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
