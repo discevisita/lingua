@@ -49,7 +49,7 @@ function markTask(k){const key=today()+":"+k;if(!state.doneToday.includes(key))s
 function speakVocabWord(word){if(!("speechSynthesis" in window))return;storySpeechRun++;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang="en-US";u.rate=0.89;u.pitch=1.0;const voice=chooseEnglishVoice();if(voice)u.voice=voice;window.speechSynthesis.speak(u)}
 function renderRead(){const l=lessons[state.read%lessons.length];$("readMeta").textContent="Öykü "+(state.read+1)+" / "+lessons.length+" · "+l.level+" · "+l.text.split(" ").length+" kelime";$("readTitle").textContent=l.title;
  $("readText").textContent=l.text;
- $("readMeta").textContent="Metin "+(state.read+1)+" · "+l.text.split(" ").length+" kelime";$("readText").textContent=l.text;$("readTranslation").textContent=l.tr;$("readTranslation").style.display="none";$("showTranslation").textContent="Türkçe çeviriyi göster";$("showTranslation").setAttribute("aria-expanded","false");const vocab=$("vocab");vocab.innerHTML="";l.words.forEach(w=>{const word=window.getSharedStoryTerm(w);const button=document.createElement("button");button.type="button";button.className="word vocab-word";button.setAttribute("aria-label",word+" kelimesini İngilizce dinle");const term=document.createElement("b");term.textContent=word;const meaning=document.createElement("span");meaning.textContent=window.getSharedStoryMeaning(w);button.append(term,meaning);button.addEventListener("click",()=>speakVocabWord(word));vocab.appendChild(button)})}
+ $("readMeta").textContent="Metin "+(state.read+1)+" · "+l.text.split(" ").length+" kelime";$("readText").textContent=l.text;$("readTranslation").textContent=l.tr;$("readTranslation").style.display="none";$("showTranslation").textContent="Türkçe çeviriyi göster";$("showTranslation").setAttribute("aria-expanded","false");$("showTranslation").setAttribute("aria-expanded","false");const vocab=$("vocab");vocab.innerHTML="";l.words.forEach(w=>{const word=window.getSharedStoryTerm(w);const button=document.createElement("button");button.type="button";button.className="word vocab-word";button.setAttribute("aria-label",word+" kelimesini İngilizce dinle");const term=document.createElement("b");term.textContent=word;const meaning=document.createElement("span");meaning.textContent=window.getSharedStoryMeaning(w);button.append(term,meaning);button.addEventListener("click",()=>speakVocabWord(word));vocab.appendChild(button)})}
 function chooseEnglishVoice(){
  return window.LINGUA_SPEECH?window.LINGUA_SPEECH.americanVoice():null;
 }
@@ -70,7 +70,7 @@ $("listenStory").onclick=()=>{
  if(!("speechSynthesis" in window)){button.textContent="Öyküyü dinle";button.setAttribute("aria-pressed","false");storySpeechButton=null;$("readMeta").textContent="Bu tarayıcı seslendirmeyi desteklemiyor.";return;}
  speakEnglishWithPauses(current.text,700)
 };
-$("showTranslation").onclick=()=>{const el=$("readTranslation");const show=el.style.display==="none";el.style.display=show?"block":"none";$("showTranslation").textContent=show?"Çeviriyi gizle":"Türkçe çeviriyi göster"};
+$("showTranslation").onclick=()=>{const el=$("readTranslation");const show=el.style.display==="none";el.style.display=show?"block":"none";$("showTranslation").textContent=show?"Çeviriyi gizle":"Türkçe çeviriyi göster";$("showTranslation").setAttribute("aria-expanded",String(show))};
 $("nextRead").onclick=()=>{if(!state.readDone.includes(state.read))state.readDone.push(state.read);if(!state.levelTrack.reads.includes(state.read))state.levelTrack.reads.push(state.read);stopStoryPlayback();state.read=(state.read+1)%lessons.length;markTask("read");touch();save();renderRead()};
 $("prevRead").onclick=()=>{stopStoryPlayback();state.read=(state.read-1+lessons.length)%lessons.length;renderRead()};
 $("prevReadTop").onclick=()=>{$("prevRead").click()};
@@ -99,7 +99,7 @@ function renderStory(){
  
  $("readTranslation").textContent=l.tr;
  $("readTranslation").style.display="none";
- $("showTranslation").textContent="Türkçe çeviriyi göster";$("showTranslation").setAttribute("aria-expanded","false");
+ $("showTranslation").textContent="Türkçe çeviriyi göster";$("showTranslation").setAttribute("aria-expanded","false");$("showTranslation").setAttribute("aria-expanded","false");
  const vocab=$("vocab");vocab.replaceChildren();
  try{
   const words=Array.isArray(l.words)?l.words:[];
