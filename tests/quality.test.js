@@ -939,3 +939,13 @@ test("PATHWAY centered home control uses the LINGUA globe-book logo and matching
   assert.match(css, /\.module-center-home,[\s\S]*?border-radius:14px!important/);
   assert.match(css, /\.platform-home-logo\{display:block;width:clamp\(/);
 });
+
+
+test("Pathway lesson topic view omits the non-functional step-by-step thinking section", () => {
+  const app = read("pathway/js/app.js");
+  assert.doesNotMatch(app, /<h3>3\\. Adım adım düşün<\\/h3>/);
+  assert.match(app, /<h3>3\\. Örnekler ve Türkçe karşılıkları<\\/h3>/);
+  assert.match(app, /<h3>4\\. Sık yapılan hata<\\/h3>/);
+  assert.match(app, /<h3>5\\. Öğretmen notu<\\/h3>/);
+  assert.match(app, /<h3>6\\. Konuşma pratiği<\\/h3>/);
+});
