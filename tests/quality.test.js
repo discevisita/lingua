@@ -452,8 +452,8 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
     assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
-  assert.match(read("context/index.html"), /app\.css\?v=2/);
-  assert.match(read("pathway/index.html"), /app\.css\?v=7/);
+  assert.match(read("context/index.html"), /app\.css\?v=3/);
+  assert.match(read("pathway/index.html"), /app\.css\?v=8/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -617,11 +617,13 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v29/);
+  assert.match(sw, /lingua-platform-v30/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /pathway\/js\/app\.js\?v=29/);
   assert.match(sw, /context\/stories\.js\?v=44/);
+  assert.match(sw, /context\/css\/app\.css\?v=3/);
+  assert.match(sw, /pathway\/css\/app\.css\?v=8/);
   assert.doesNotMatch(sw, /language-data\.js\?v=13|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
