@@ -195,9 +195,9 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=19/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=19/);
-  assert.match(read("pathway/index.html"), /language-data\.js\?v=19/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=20/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=20/);
+  assert.match(read("pathway/index.html"), /language-data\.js\?v=20/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -621,7 +621,7 @@ test("Service worker cache matches current module assets and all entry points re
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
   assert.match(sw, /lingua-platform-v45/);
-  assert.match(sw, /language-data\.js\?v=19/);
+  assert.match(sw, /language-data\.js\?v=20/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=14/);
   assert.match(sw, /pathway\/js\/app\.js\?v=34/);
@@ -635,7 +635,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=19/);
+    assert.match(html, /language-data\.js\?v=20/);
   }
 });
 
@@ -864,4 +864,16 @@ test("Lexis displays each repeated word, phrase, and full sentence only once", (
   assert.deepEqual(Array.from(context.result, row => row.c.front), ["I think so.", "I agree."]);
   assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/, "word cards must use duplicate-safe selection");
   assert.match(source, /return uniqueFrontRows\(rows\)\.map\(x=>x\.i\)/, "phrase and sentence cards must use duplicate-safe selection");
+});
+
+
+test("Lexis frequency priority list contains no duplicate entries", () => {
+  const data = read("shared/data/language-data.js");
+  const marker = "window.WORD_DISPLAY_PRIORITY = ";
+  const start = data.indexOf(marker);
+  const end = data.indexOf("];", start) + 1;
+  assert.ok(start >= 0 && end > start, "frequency priority list should exist");
+  const priority = vm.runInNewContext(data.slice(start + marker.length, end));
+  const normalized = priority.map((word) => String(word).trim().toLocaleLowerCase("en"));
+  assert.equal(new Set(normalized).size, normalized.length);
 });
