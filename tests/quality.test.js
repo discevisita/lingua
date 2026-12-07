@@ -620,7 +620,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v38/);
+  assert.match(sw, /lingua-platform-v39/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=13/);
@@ -706,7 +706,7 @@ test("Stage 7 applies one shared button standard across modules and removes besp
   assert.ok(theme.includes("min-height:44px") && theme.includes("border-radius:12px"));
   assert.ok(theme.includes("button.primary{background:#5267b2"));
   assert.ok(theme.includes("button.secondary{background:#25344d"));
-  assert.ok(context.includes('id="prevReadTop"') && context.includes('class="primary context-story-nav"'));
+  assert.ok(context.includes('id="prevReadTop"') && context.includes('class="secondary context-story-nav"'));
   assert.ok(context.includes('id="nextReadTop"') && context.includes('class="primary context-story-nav"'));
   assert.ok(!context.includes('id="prevReadTop" aria-label="Önceki hikâye" title="Önceki hikâye" style='));
   assert.ok(!context.includes('id="nextReadTop" aria-label="Sonraki hikâye" title="Sonraki hikâye" style='));
@@ -736,5 +736,5 @@ test("Stage 7 Lexis deck tabs and Context playback/translation controls announce
   assert.match(contextHtml, /id="listenStory"[^>]*aria-pressed="false"/);
   assert.match(contextApp, /setAttribute\("aria-expanded",String\(show\)\)/);
   assert.match(contextApp, /setAttribute\("aria-pressed","true"\)/);
-  assert.match(contextApp, /setAttribute\("aria-pressed","false"\)/);
+  assert.match(contextApp, /setAttribute\("aria-pressed","false"\)/);\n  assert.match(contextApp, /function stopStoryPlayback\(\)[^}]*setAttribute\("aria-pressed","false"\)/);
 });
