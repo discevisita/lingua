@@ -332,8 +332,8 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const a1UnitsEnd = source.indexOf("const a1LessonSummaries=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
   const a1UnitsSource = source.slice(a1UnitsStart, a1UnitsEnd);
-  assert.equal((a1UnitsSource.match(/\\{id:"a1-u\\d+"/g) || []).length, 9, "A1 should contain exactly nine units");
-  const a1UnitLessonIds = Array.from(a1UnitsSource.matchAll(/lessons:\\[([^\\]]+)\\]/g)).flatMap((match) => Array.from(match[1].matchAll(/"([^"]+)"/g), (item) => item[1]));
+  assert.equal((a1UnitsSource.match(/\{id:"a1-u\d+"/g) || []).length, 9, "A1 should contain exactly nine units");
+  const a1UnitLessonIds = Array.from(a1UnitsSource.matchAll(/lessons:\[([^\]]+)\]/g)).flatMap((match) => Array.from(match[1].matchAll(/"([^"]+)"/g), (item) => item[1]));
   assert.equal(a1UnitLessonIds.length, 20, "A1 units should contain exactly twenty lesson placements");
   assert.equal(new Set(a1UnitLessonIds).size, 20, "A1 unit map must not repeat lesson IDs");
   const seen = new Set();
