@@ -414,3 +414,8 @@ button.module-name-button{cursor:pointer}
 
 /* Context playback and translation controls: equal-width, equal-height compact actions. */
 .reading-controls{align-items:stretch;flex-wrap:nowrap}.reading-controls button{min-width:0;min-height:44px;overflow-wrap:anywhere}
+
+/* Context question-by-question feedback: visible color plus screen-reader announcement. */
+#storyQuestions .feedback.correct{color:var(--good)}
+#storyQuestions .feedback.wrong{color:var(--bad)}
+#storyQuestions .feedback.unanswered{color:var(--muted)}
