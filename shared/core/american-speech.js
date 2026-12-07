@@ -48,6 +48,6 @@
   });
  }
  function cancel(){speechGeneration++;if(supported())window.speechSynthesis.cancel();}
- if(supported()&&window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener("voiceschanged",()=>{selectedVoice=null;americanVoice();});
+ if(supported()&&window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener("voiceschanged",()=>{americanVoice();});
  window.LINGUA_SPEECH={supported,voices,americanVoice,create,speak,cancel};
 })();
