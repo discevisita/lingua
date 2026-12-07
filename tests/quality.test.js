@@ -139,7 +139,7 @@ test("obsolete voice and speaking-speed settings are absent while American playb
   assert.equal(window.LINGUA_SPEECH.americanVoice().name, "Samantha Enhanced");
   assert.equal(window.LINGUA_SPEECH.create("Hello", { rate: .86 }).lang, "en-US");
   assert.equal(window.LINGUA_SPEECH.create("Hello", { rate: .86 }).rate, .86);
-  assert.match(read("shared/core/american-speech.js"), /Math\.max\(\.90/);
+  assert.match(read("shared/core/american-speech.js"), /utterance\.rate=\.94/);
   for (const file of ["lexis/js/app.js", "context/js/app.js", "pathway/js/app.js"]) {
     const app = read(file);
     assert.match(app, /LINGUA_SPEECH\.speak/);
