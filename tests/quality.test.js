@@ -633,7 +633,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v50/);
+  assert.match(sw, /lingua-platform-v51/);
   assert.match(sw, /language-data\.js\?v=20/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=14/);
@@ -707,7 +707,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v50/);
+  assert.match(sw, /lingua-platform-v51/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
 
@@ -860,7 +860,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=35/);
   assert.match(read("context/index.html"), /app\.js\?v=15/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v50/);
+  assert.match(sw, /lingua-platform-v51/);
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
@@ -913,4 +913,16 @@ test("Homepage reproduces the approved LINGUA design with responsive functional 
   assert.match(html, /href="\.\/context\//);
   assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.home-apps\{grid-template-columns:1fr;/);
   assert.match(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+});
+
+
+test("LINGUA homepage emblem follows supplied globe-book and italic wordmark reference", () => {
+  const html = read("index.html");
+  const css = read("css/platform.css");
+  assert.match(html, /viewBox="0 0 520 220"/);
+  assert.match(html, /LINGUA dünya ve açık kitap amblemi/);
+  assert.match(html, /class="brand-name">LINGUA/);
+  assert.match(css, /\.brand-name\{[^}]*font-style:italic/);
+  assert.match(css, /\.brand-symbol\{width:clamp\(190px/);
+  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.brand-symbol\{width:min\(70vw/);
 });
