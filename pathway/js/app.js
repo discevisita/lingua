@@ -590,18 +590,28 @@ expandedCourse.splice(expandedCourse.findIndex(x=>x.id==="b2-02"),0,b2Foundation
 
 
 const communicationCourse=[
-{id:"a1-09",level:"A1",title:"Speaking foundations: introduce yourself & ask questions",category:"speaking",minutes:35,goal:"Kendini tanıtmak, kişisel bilgiler vermek ve temel günlük sorularla kısa konuşmalar başlatmak.",topics:["Greetings & introductions","Personal information & spelling","Numbers, dates & time"],units:[
-{e:"Selamlaşma ve tanışmada Hi, Hello, Good morning; tanışma için I'm..., My name is...; vedalaşmada See you, Goodbye kullanılır. Resmiyet ve bağlama göre ifade seç.",f:"Hello, I'm ... · Nice to meet you. · How are you?",x:["Hi, I'm Deniz. Nice to meet you. — Merhaba, ben Deniz. Tanıştığımıza memnun oldum.","I'm fine, thanks. And you? — İyiyim, teşekkürler. Ya sen?"],c:"Ezberlenmiş uzun konuşma yerine kısa, doğal karşılıklı ifadelerle başla.",m:"My name Deniz eksiktir; My name is Deniz veya I'm Deniz denir.",t:"Kendini 30 saniyede tanıtan kısa bir konuşma hazırla."},
-{e:"Nereli olduğunu, nerede yaşadığını, ne iş yaptığını ve hangi dilleri konuştuğunu söyle. Kişisel bilgileri sorarken What, Where, How old, What do you do kalıplarını kullan.",f:"Where are you from? · What do you do? · I work as a ...",x:["I'm from Türkiye, and I live in İzmir. — Türkiye'denim ve İzmir'de yaşıyorum.","What languages do you speak? — Hangi dilleri konuşuyorsun?"],c:"I am from bir yer kökenini; I live in bir yerde yaşadığını; I work as mesleğini anlatır.",m:"Where you from? günlük konuşmada duyulsa da öğrenilecek tam biçim Where are you from? olmalıdır.",t:"Bir tanışma diyaloğunda en az beş kişisel bilgi sorusu sorup cevapla."},
-{e:"Telefon numarası, saat, tarih ve fiyat söylemek için sayıları doğru gruplandır. Saat sorarken What time is it?; tarih sorarken What's the date? kullan.",f:"It's ... o'clock / half past ... · on + date/day · at + time",x:["My appointment is at half past two. — Randevum iki buçukta.","My birthday is on 14 May. — Doğum günüm 14 Mayıs'ta."],c:"Saatle at, gün ve tarihle on kullanılır. Sayıları tek tek değil, anlaşılır ritimle söyle.",m:"At Monday yanlıştır; günlerle on Monday kullanılır.",t:"Telefon numaranı, doğum tarihini ve bir randevu saatini İngilizce söyle."}],
+{id:"a1-09",level:"A1",title:"Kendini tanıtma ve selamlaşma",category:"speaking",minutes:30,goal:"Yeni tanıştığın biriyle selamlaşmak, adını söylemek, karşı tarafın adını sormak, ilk tanışma ifadesini kullanmak ve doğal biçimde vedalaşmak.",topics:["Günlük selamlaşmalar","Adını söyleme ve isim sorma","İlk tanışma, hâl hatır sorma ve vedalaşma"],units:[
+{topic:"1. Selamlaşma: konuşmayı başlat",e:"Hello ve Hi günün farklı saatlerinde kullanılabilen temel selamlaşmalardır. Hi daha gündelik ve samimidir; Hello nötrdür. Good morning sabah, Good afternoon öğleden sonra, Good evening akşam karşılaşırken kullanılır. Birinden ayrılırken Good night denebilir; bu ifade genellikle karşılaşma selamı değildir.",f:"Hello! · Hi! · Good morning! · Good afternoon! · Good evening!",x:[["Hi! — Selam!","Selam!"],["Hello! — Merhaba!","Merhaba!"],["Good morning! — Günaydın!","Günaydın!"],["Good afternoon! — İyi günler!","İyi günler!"],["Good evening! — İyi akşamlar!","İyi akşamlar!"]],c:"İlk karşılaşmada Hello veya Hi güvenli ve doğal seçimlerdir. Good evening akşam karşılaşırken kullanılır; Good night ise çoğunlukla ayrılırken veya yatmadan önce söylenir.",m:"Good night ifadesini akşam karşılaşırken Hello yerine kullanma. Karşılaşırken Good evening de.",t:"Bir arkadaşınla gündüz, akşam ve ayrılırken kullanacağın selamlaşmaları sesli söyle."},
+{topic:"2. Adını söyle ve karşı tarafın adını sor",e:"Kendini tanıtırken I'm ... veya My name is ... kullan. I'm, I am ifadesinin günlük konuşmadaki kısaltmasıdır. Karşı tarafın adını öğrenmek için What's your name? sorusunu kullan. What's, What is ifadesinin kısaltmasıdır.",f:"I'm + name. · My name is + name. · What's your name?",x:[["Hi, I'm Alex. — Merhaba, ben Alex.","Merhaba, ben Alex."],["My name is Ece. — Benim adım Ece.","Benim adım Ece."],["What's your name? — Adın ne?","Adın ne?"],["I'm Jordan. — Ben Jordan.","Ben Jordan."]],c:"I'm ... konuşmada kısa ve çok yaygın biçimdir. My name is ... de doğrudur; adı özellikle belirtmek istediğinde kullanabilirsin.",m:"I'm Alex cümlesinde I'm sonrasına am ekleme. I'm zaten I am demektir. My name Alex değil, My name is Alex de.",t:"Kendi adınla iki farklı tanışma cümlesi kur ve ardından karşı tarafın adını sor."},
+{topic:"3. İlk tanışma, hâl hatır ve vedalaşma",e:"Biriyle ilk kez tanıştığında Nice to meet you. dersin. Karşı taraf Nice to meet you. dediğinde Nice to meet you, too. diye karşılık verirsin. How are you? temel hâl hatır sorusudur. I'm good, thanks. veya I'm fine, thanks. gibi kısa cevaplar doğaldır. Ayrılırken Bye, Goodbye veya See you later. kullanabilirsin.",f:"Nice to meet you. · Nice to meet you, too. · How are you? · I'm good, thanks. · See you later.",x:[["Nice to meet you. — Tanıştığımıza memnun oldum.","Tanıştığımıza memnun oldum."],["Nice to meet you, too. — Ben de tanıştığımıza memnun oldum.","Ben de tanıştığımıza memnun oldum."],["How are you? — Nasılsın?","Nasılsın?"],["I'm good, thanks. How about you? — İyiyim, teşekkürler. Ya sen?","İyiyim, teşekkürler. Ya sen?"],["See you later. — Sonra görüşürüz.","Sonra görüşürüz."],["Goodbye! — Hoşça kal!","Hoşça kal!"]],c:"How are you? sorusuna uzun bir açıklama yapmak zorunda değilsin. I'm good, thanks. günlük Amerikan İngilizcesinde çok doğal bir cevaptır.",m:"Nice to meet you. ifadesine Nice to meet you, too. diye karşılık verilir; too, 'ben de' anlamını katar.",t:"İlk tanışma diyaloğunu selamlaşmadan vedalaşmaya kadar iki kişi olarak canlandır."}],
+conversationQA:[
+{q:"You meet someone for the first time. What can you say to start the conversation?",answer:"Hi! veya Hello!",why:"Hi gündelik ve samimi; Hello nötr ve her durumda güvenli bir başlangıçtır."},
+{q:"How do you introduce yourself?",answer:"Hi, I'm [your name].",why:"I'm ... kendini tanıtmanın kısa, doğal ve çok yaygın yoludur."},
+{q:"How do you ask someone's name?",answer:"What's your name?",why:"Bu, birinin adını sormak için kullanılan temel ve doğal sorudur."},
+{q:"Someone says, “Nice to meet you.” How do you respond?",answer:"Nice to meet you, too.",why:"Too, karşılıklı olarak 'ben de' anlamını verir."},
+{q:"Someone asks, “How are you?” Give a friendly, natural answer.",answer:"I'm good, thanks. How about you?",why:"Bu kısa cevap günlük Amerikan İngilizcesinde yaygındır ve konuşmayı karşı tarafa geri yöneltir."},
+{q:"You meet someone in the morning. What greeting can you use?",answer:"Good morning!",why:"Good morning sabah karşılaşmalarında kullanılır."},
+{q:"You're leaving a friend. Give a casual goodbye.",answer:"Bye! veya See you later!",why:"Bye ve See you later gündelik vedalaşmalarda doğal seçeneklerdir."}
+],
 quiz:[
-{q:"Which is a natural introduction?",opts:["I name is Ali.","My name is Ali.","My is name Ali."],a:1,why:"My name is ... tanışmada kullanılan doğru kalıptır."},
-{q:"___ are you from?",opts:["What","Who","Where"],a:2,why:"Memleket/ülke sormak için where kullanılır."},
-{q:"The meeting is ___ 10 a.m.",opts:["at","on","in"],a:0,why:"Saatlerle at kullanılır."}],
-review:[
-{q:"Which question asks about someone's job?",opts:["Where do you live?","What do you do?","How old are you?"],a:1,why:"What do you do? mesleği/işi sormak için kullanılır."},
-{q:"My birthday is ___ Friday.",opts:["at","in","on"],a:2,why:"Gün adlarıyla on kullanılır."},
-{q:"Which is a polite response to Nice to meet you?",opts:["Nice to meet you too.","I am meet you.","Meet nice."],a:0,why:"Nice to meet you too doğal karşılıktır."}]},
+{q:"You meet a new classmate. Which is a natural way to start?",opts:["Hi, I'm Alex.","I Alex am.","My Alex name."],a:0,why:"Hi, I'm Alex. kısa, doğru ve doğal bir kendini tanıtma ifadesidir."},
+{q:"Which question asks for someone's name?",opts:["How are you?","What's your name?","Where are you?"],a:1,why:"What's your name? doğrudan kişinin adını sorar."},
+{q:"Someone says, “Nice to meet you.” What is the natural reply?",opts:["Nice meet you.","Nice to meet you, too.","I meet nice."],a:1,why:"Nice to meet you, too. ilk tanışmada kullanılan doğal karşılıktır."},
+{q:"It's 9:00 a.m. You see your teacher. What can you say?",opts:["Good night!","Good evening!","Good morning!"],a:2,why:"Good morning sabah karşılaşmalarında kullanılır."},
+{q:"Choose a natural answer to “How are you?”",opts:["I'm good, thanks.","I good am.","I have good."],a:0,why:"I'm good, thanks. günlük konuşmada yaygın ve doğal bir cevaptır."},
+{q:"You're leaving a friend after class. Which phrase fits?",opts:["Good morning!","See you later!","Nice to meet you!"],a:1,why:"See you later! ayrılırken kullanılan gündelik bir vedalaşmadır."}
+]},
+
 {id:"a2-09",level:"A2",title:"Travel English: airport, hotel & restaurant",category:"speaking",minutes:45,goal:"Seyahat sırasında havaalanı, pasaport kontrolü, otel ve restoranda ihtiyaçlarını anlaşılır biçimde ifade etmek.",topics:["Airport & passport control","Hotel check-in & solving problems","Restaurant orders & requests"],units:[
 {e:"Havaalanında check in, boarding pass, gate, luggage ve destination gibi temel kelimeleri tanı. Sorulara kısa ama tam cevap ver; görevli anlamadığında tekrar istemeyi öğren.",f:"I'd like to check in. · Here's my passport. · Which gate is it?",x:["I'm traveling to New York for five days. — New York'a beş günlüğüne seyahat ediyorum.","Could you tell me where gate 12 is? — 12 numaralı kapının nerede olduğunu söyler misiniz?"],c:"Pasaport kontrolünde soruya doğrudan cevap ver; gereksiz ayrıntı ekleme. Anlamadığında Could you repeat that, please? de.",m:"I'm go to London yanlıştır; I'm going to London veya I'm traveling to New York denir.",t:"Görevli ve yolcu rollerini değiştirerek beş soruluk pasaport kontrolü diyaloğu yap."},
 {e:"Otele girişte rezervasyon adını, kalış süresini ve oda tercihini belirt. Sorun bildirirken There seems to be a problem..., The air conditioning isn't working gibi açık cümleler kullan.",f:"I have a reservation under ... · We're staying for ... nights. · Could you ...?",x:["I have a reservation under the name Yılmaz. — Yılmaz adına rezervasyonum var.","The key card isn't working. Could you help me? — Oda kartı çalışmıyor. Yardımcı olabilir misiniz?"],c:"Sorunu belirt, etkisini açıkla ve nazik bir çözüm iste. Could you ile rica daha yumuşak olur.",m:"I have reservation eksiktir; tekil sayılabilen reservation öncesinde a gerekir.",t:"Otel resepsiyonunda giriş ve oda kartı sorunu içeren bir diyalog yaz."},
@@ -1147,7 +1157,7 @@ lessons.push(
  const a1LessonDescriptions={"a1-10":"Kimliğini, milliyetini, mesleğini, yaşını ve bulunduğun yeri am, is, are ile anlat.","a1-09":"Selamlaş, kendini tanıt, kişisel sorular sor ve kısa tanışma konuşmalarını sürdür.","a1-11":"İnsanları ve nesneleri tekil veya çoğul olarak adlandır; yaygın çoğul yazımlarını öğren.","a1-05":"İsimlerden önce a, an ve the kullan; yakındaki ve uzaktaki nesneleri this/that ile göster.","a1-06":"Özne ve nesne zamirlerini, iyelik sıfatlarını ve sahiplik bildiren 's yapısını doğru seç.","a1-07":"Bir yerde nelerin bulunduğunu, nelere sahip olduğunu ve konumları there is/are ile anlat.","a1-15":"Sevdiğin ve sevmediğin şeyleri, hobilerini ve basit özellikleri doğal cümlelerle ifade.","a1-08":"Who, what, where ve when gibi soru sözcükleriyle bilgi iste; sıklık ifadelerini ve basit talimatları kullan.","a1-12":"Saatleri, günleri ve tarihleri söyle; in, on ve at edatlarını zaman ifadelerinde doğru kullan.","a1-01":"Günlük alışkanlıklarını, rutinlerini ve genel gerçekleri Present Simple ile anlat.","a1-02":"Şu anda veya geçici olarak devam eden eylemleri Present Continuous ile ifade et.","a1-13":"Yeteneklerini can/can't ile anlat; izin iste ve günlük durumlarda nazik rica kalıpları kullan.","a1-16":"Anlamadığında tekrar iste; eczane, yön ve günlük hizmetlerle ilgili temel sorular sor.","a1-14":"Yiyecek sipariş et; sayılabilen ve sayılamayan isimlerle miktar sor ve belirt.","a1-17":"Mağazada ürün ve beden sor; fiyat öğren, satın alma kararını belirt ve ödeme yap.","a1-int-01":"Kısa ilan, duyuru ve konuşmalardan saat, yer, kişi ve gerekli ayrıntıları bul.","a1-int-02":"Basit formlar doldur; tanıtım, davet ve günlük ihtiyaçlar hakkında kısa mesajlar yaz.","a1-03":"Geçmişteki durumları, yerleri ve duyguları was/were ile anlat ve bunlarla soru kur.","a1-04":"Geçmişte tamamlanan olayları düzenli ve düzensiz fiillerle olumlu, olumsuz ve soru biçiminde anlat.","a1-18":"Bilet ve hareket saati sor; yön ve ulaşım bilgisi al; otelde rezervasyon ve temel ihtiyaçlarını ifade."};
  for(const l of lessons.filter(x=>x.level==="A1"))l.cardDescription=a1LessonDescriptions[l.id]||l.goal;
  // A1 teaching sequence: establish core sentence patterns before tense contrasts; stable IDs preserve learner progress.
- const a1TeachingOrder=["a1-10","a1-09","a1-11","a1-05","a1-06","a1-07","a1-15","a1-08","a1-12","a1-01","a1-02","a1-13","a1-16","a1-14","a1-17","a1-int-01","a1-int-02","a1-03","a1-04","a1-18"];
+ const a1TeachingOrder=["a1-09","a1-10","a1-11","a1-05","a1-06","a1-07","a1-15","a1-08","a1-12","a1-01","a1-02","a1-13","a1-16","a1-14","a1-17","a1-int-01","a1-int-02","a1-03","a1-04","a1-18"];
  const a2TeachingOrder=["a2-03","a2-20","a2-12","a2-plus-02","a2-02","a2-21","a2-04","a2-17","a2-05","a2p-01","a2-13","a2p-02","a2-18","a2-19","a2-01","a2-06","a2-07","a2-08","a2-11","a2-14","a2-15","a2-22","a2-plus-01","a2-plus-03","a2-plus-04","a2-plus-05","a2-plus-06","a2-plus-07","a2-plus-08","a2-plus-09","a2-plus-10","a2-plus-11","a2-23","a2-focus-grammar","a2-focus-vocab","a2-int-01","a2-int-02","a2-16","a2-09"];
  const a2Rank=new Map(a2TeachingOrder.map((id,index)=>[id,index]));
  const a2Lessons=lessons.filter(l=>l.level==="A2").sort((a,b)=>(a2Rank.get(a.id)??999)-(a2Rank.get(b.id)??999));
@@ -1274,46 +1284,18 @@ const listeningPractice={"a1-int-01":[{"title":"Kişisel tanıtım","text":"Hell
 // Konuşma dersleri için yüksek frekanslı, doğrudan kullanılabilir ifade kalıpları.
 const phraseBanks={
   "a1-09": [
-    [
-      "Hi, I'm ...",
-      "Tanışmayı başlatma"
-    ],
-    [
-      "What's your name?",
-      "Karşı tarafın adını sorma"
-    ],
-    [
-      "Nice to meet you.",
-      "İlk tanışmada doğal karşılık"
-    ],
-    [
-      "Where are you from?",
-      "Ülke veya şehir sorma"
-    ],
-    [
-      "I live in ...",
-      "Yaşadığın yeri söyleme"
-    ],
-    [
-      "What do you do?",
-      "Meslek sorma"
-    ],
-    [
-      "Could you say that again, please?",
-      "Anlamadığında nazikçe tekrar isteme"
-    ],
-    [
-      "How do you spell that?",
-      "İsim veya soyadı yazımını sorma"
-    ],
-    [
-      "What time is it?",
-      "Saat öğrenme"
-    ],
-    [
-      "See you later.",
-      "Gündelik vedalaşma"
-    ]
+    ["Hello!", "Nötr selamlaşma"],
+    ["Hi!", "Gündelik selamlaşma"],
+    ["Good morning!", "Sabah karşılaşma selamı"],
+    ["Good afternoon!", "Öğleden sonra selamlaşma"],
+    ["Good evening!", "Akşam karşılaşma selamı"],
+    ["I'm ...", "Adını söyleyerek kendini tanıtma"],
+    ["What's your name?", "Karşı tarafın adını sorma"],
+    ["Nice to meet you.", "İlk tanışmada kullanılan ifade"],
+    ["Nice to meet you, too.", "Tanışma ifadesine karşılık verme"],
+    ["How are you?", "Hâl hatır sorma"],
+    ["I'm good, thanks.", "Doğal ve kısa hâl hatır cevabı"],
+    ["See you later.", "Gündelik vedalaşma"]
   ],
   "a2-09": [
     [
@@ -1385,11 +1367,18 @@ const phraseBanks={
 
 const modelDialogues={
  "a1-09":[
-  {title:"İlk tanışma",turns:[
-   ["A: Hello, I'm Ece. What's your name?","A: Merhaba, ben Ece. Senin adın ne?"],
-   ["B: Hi, I'm Alex. Nice to meet you.","B: Merhaba, ben Alex. Tanıştığımıza memnun oldum."],
-   ["A: Nice to meet you too. Where are you from?","A: Ben de memnun oldum. Nerelisin?"],
-   ["B: I'm from Spain, but I live in London.","B: İspanya'danım ama Londra'da yaşıyorum."]
+  {title:"İlk kez tanışma",turns:[
+   ["A: Hi! I'm Ece. What's your name?","A: Selam! Ben Ece. Senin adın ne?"],
+   ["B: Hello, I'm Alex. Nice to meet you.","B: Merhaba, ben Alex. Tanıştığımıza memnun oldum."],
+   ["A: Nice to meet you, too. How are you?","A: Ben de tanıştığımıza memnun oldum. Nasılsın?"],
+   ["B: I'm good, thanks. How about you?","B: İyiyim, teşekkürler. Ya sen?"],
+   ["A: I'm good, too. See you later!","A: Ben de iyiyim. Sonra görüşürüz!"],
+   ["B: Bye!","B: Hoşça kal!"]
+  ]},
+  {title:"Sabah karşılaşması",turns:[
+   ["A: Good morning!","A: Günaydın!"],
+   ["B: Good morning! How are you?","B: Günaydın! Nasılsın?"],
+   ["A: I'm fine, thanks.","A: İyiyim, teşekkürler."]
   ]}
  ],
  "a2-09":[
@@ -1573,6 +1562,34 @@ function buildSupplementalQuiz(lesson,currentCount){
 }
 let speakingRecorder=null,speakingStream=null,speakingChunks=[],speakingObjectUrl=null,speakingAudio=null;
 const fourSkillData={
+"a1-09":{
+reading:{
+text:"Hi, I'm Sam. I'm new in this class. Hello, I'm Mia. Nice to meet you, Sam. Nice to meet you, too. How are you? I'm good, thanks. See you in class!",
+questions:[
+{q:"Who is new in the class?",a:"Sam."},
+{q:"What does Mia say after Sam introduces himself?",a:"Nice to meet you."}
+],
+focus:"Metnin amacını bul: Sam ve Mia ilk kez tanışıyor. Selamlaşma, isim söyleme ve vedalaşma ifadelerini işaretle."
+},
+listening:{
+text:"Lena: Good afternoon!\\nChris: Hi! I'm Chris. What's your name?\\nLena: I'm Lena. Nice to meet you.\\nChris: Nice to meet you, too. How are you?\\nLena: I'm good, thanks. See you later!\\nChris: Bye!",
+questions:[
+{q:"What time-of-day greeting does Lena use?",a:"Good afternoon."},
+{q:"What does Chris say when Lena gives her name?",a:"Nice to meet you, too."}
+],
+focus:"Reading metninden farklı bu kısa konuşmayı dinle. İlk dinlemede konuşmanın nerede başladığını değil, kişilerin nasıl tanıştığını anlamaya çalış."
+},
+speaking:{
+prompt:"Bir sınıfta veya sosyal bir ortamda yeni biriyle tanışıyormuş gibi 4–5 repliklik kısa bir konuşma yap. Selam ver, adını söyle, karşı tarafın adını sor, Nice to meet you. ifadesini kullan ve vedalaş.",
+starter:"Hi! I'm ... . What's your name? ... Nice to meet you. How are you? ... See you later!",
+targets:["Hello veya Hi ile konuşmayı başlattım.","I'm ... diyerek adımı söyledim ve What's your name? diye sordum.","Nice to meet you / Nice to meet you, too ifadelerini doğru kullandım.","Konuşmayı Bye veya See you later ile bitirdim."]
+},
+writing:{
+prompt:"Yeni tanıştığın bir sınıf arkadaşına kısa bir tanışma mesajı yaz. 3–4 kısa cümle kullan: selam ver, adını söyle, tanıştığına memnun olduğunu belirt ve nazikçe bitir.",
+starter:"Hi! I'm ... . Nice to meet you.",
+checklist:["Mesajı doğal bir selamlaşmayla başlattım.","I'm ... veya My name is ... kalıbını doğru kullandım.","Nice to meet you. ifadesini doğru yazdım.","Mesajı uygun bir kapanışla bitirdim."]
+}
+},
 "a1-10":{
 reading:{
 text:"Hi, I'm Jordan. I'm 28 years old, and I'm from Chicago. I live in Boston now. I'm a nurse at a local hospital. My sister, Mia, is a teacher. She's 31. We're both in Boston this week for a work conference.",
@@ -1659,11 +1676,12 @@ function buildFourSkillPractice(l){
  '<article class="skill-task writing-workshop"><h4>4. Writing</h4><textarea class="skill-writing" data-skill-writing rows="5" aria-label="İngilizce yazma çalışması" placeholder="İngilizce metnini yaz...">'+safe(progress[l.id]?.writingDraft||'')+'</textarea></article></section>';
 }
 function buildQuestionAnswerPractice(questions){
- const items=(Array.isArray(questions)?questions:[]).filter(isValidAssessmentQuestion).slice(0,6);
+ const items=(Array.isArray(questions)?questions:[]).filter(q=>q&&typeof q.q==="string"&&(typeof q.answer==="string"||isValidAssessmentQuestion(q))).slice(0,8);
  if(!items.length)return "";
- return '<section class="lesson-qa-practice" aria-labelledby="lessonQaTitle"><div class="eyebrow">3. AŞAMA</div><h3 id="lessonQaTitle">Soru-cevap çalışması</h3><p>Her soruyu önce kendin cevapla. Ardından örnek cevabı açıp kendi cevabınla karşılaştır.</p>'+items.map((q,i)=>{
-  const answer=q.opts[q.a];
-  return '<article class="lesson-qa-item"><p class="lesson-qa-label">SORU '+(i+1)+'</p><p class="lesson-qa-question">'+q.q+'</p><button type="button" class="btn secondary" data-qa-reveal aria-expanded="false" aria-controls="lessonQaAnswer'+i+'">Örnek cevabı göster</button><div class="lesson-qa-answer" id="lessonQaAnswer'+i+'" hidden><p><b>Örnek cevap:</b> '+answer+'</p><p>'+q.why+'</p></div></article>';
+ const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ return '<section class="lesson-qa-practice" aria-labelledby="lessonQaTitle"><div class="eyebrow">3. AŞAMA</div><h3 id="lessonQaTitle">Soru-cevap çalışması</h3><p>Önce soruyu kendin cevapla. Ardından örnek cevabı açıp kendi cevabınla karşılaştır.</p>'+items.map((q,i)=>{
+  const answer=typeof q.answer==="string"?q.answer:q.opts[q.a];
+  return '<article class="lesson-qa-item"><p class="lesson-qa-label">SORU '+(i+1)+'</p><p class="lesson-qa-question">'+safe(q.q)+'</p><button type="button" class="btn secondary" data-qa-reveal aria-expanded="false" aria-controls="lessonQaAnswer'+i+'">Örnek cevabı göster</button><div class="lesson-qa-answer" id="lessonQaAnswer'+i+'" hidden><p><b>Örnek cevap:</b> '+safe(answer)+'</p>'+(q.why?'<p>'+safe(q.why)+'</p>':"")+'</div></article>';
  }).join("")+'</section>';
 }
 
@@ -1679,7 +1697,7 @@ function openLesson(id){
   const lessonQuiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
  const phraseBank=phraseBanks[id]||[];
  const fourSkillHtml=buildFourSkillPractice(l);
- const qaPracticeHtml=l.level==="A1"?buildQuestionAnswerPractice(lessonQuiz):"";
+ const qaPracticeHtml=l.level==="A1"?buildQuestionAnswerPractice(l.conversationQA||lessonQuiz):"";
  const dialogues=modelDialogues[id]||[];
  const listeningItems=listeningPractice[id]||[];
  const listeningHtml=listeningItems.length?'<section class="listening-practice"><h3>Dinleme çalışması</h3>'+listeningItems.map((item,i)=>'<article class="listening-item"><b>Dinleme '+(i+1)+': '+item.title+'</b><div class="listening-transcript" lang="en-US" id="listenTranscript'+i+'">'+item.text+'</div><div class="listening-controls"><button type="button" data-listen-transcript="'+i+'" aria-expanded="true" aria-controls="listenTranscript'+i+'">Metni gizle</button><button type="button" data-listen-play="'+i+'">Dinle</button><button type="button" data-listen-answer="'+i+'" aria-expanded="false" aria-controls="listenAnswer'+i+'">Cevabı göster</button></div><p class="listening-question" lang="en-US">'+item.question+'</p><p class="listening-answer" lang="en-US" id="listenAnswer'+i+'" hidden>Kontrol: '+item.answer+'</p></article>').join("")+'</section>':"";
