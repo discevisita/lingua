@@ -437,7 +437,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.match(html, /(?:\.\.\/|\.\/)?css\/theme\.css\?v=(?:1|2)/, file + " must load the shared theme after its module stylesheet");
+    assert.match(html, /(?:\.\.\/|\.\/)?css\/theme\.css\?v=3/, file + " must load the shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -671,7 +671,7 @@ test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const context = read("context/js/app.js");
   assert.match(pathway, /aria-pressed="false"/);
   assert.match(pathway, /setAttribute\("aria-pressed",String\(active\)\)/);
-  assert.match(pathway, /setAttribute\("aria-expanded",String\(!panel.hidden\)\)/);
+  assert.match(pathway, /setAttribute\('aria-expanded',String\(!panel.hidden\)\)/);
   assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
   assert.match(context, /setAttribute\('aria-pressed','false'\)/);
   assert.match(context, /setAttribute\('aria-pressed','true'\)/);
