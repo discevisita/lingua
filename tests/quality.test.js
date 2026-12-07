@@ -752,3 +752,25 @@ test("Stage 7 Context reading actions use concise, equal-width Dinle and Çevir 
   assert.match(css, /\.reading-controls\{align-items:stretch;flex-wrap:nowrap\}/);
   assert.match(css, /\.reading-controls button\{min-width:0;min-height:44px/);
 });
+
+
+test("Stage 7 Context answer feedback is announced to assistive technology", () => {
+  const context = read("context/js/app.js");
+  assert.match(context, /feedback\.setAttribute\("role","status"\)/);
+  assert.match(context, /feedback\.setAttribute\("aria-live","polite"\)/);
+  assert.match(context, /\$\("storyFeedback"\)\.setAttribute\("role","status"\)/);
+  assert.match(context, /\$\("storyFeedback"\)\.setAttribute\("aria-live","polite"\)/);
+});
+
+test("Stage 7 Pathway navigation names its return action and restores keyboard focus", () => {
+  const html = read("pathway/index.html");
+  const app = read("pathway/js/app.js");
+  assert.match(html, /id="globalBackButton"/);
+  assert.match(app, /button\.setAttribute\("aria-label",label\.textContent\)/);
+  assert.match(app, /button\.setAttribute\("aria-controls","lessonDetail"\)/);
+  assert.match(app, /button\.setAttribute\("aria-controls","courseGrid"\)/);
+  assert.match(app, /id="lessonTitle" tabindex="-1"/);
+  assert.match(app, /\$\("lessonTitle"\)\.focus\(\)/);
+  assert.match(app, /if\(returnTarget\)returnTarget\.focus\(\)/);
+  assert.match(app, /if\(firstLevel\)firstLevel\.focus\(\)/);
+});
