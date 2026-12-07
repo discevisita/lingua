@@ -1674,18 +1674,41 @@ const phraseBankHtml=phraseBank.length
  const lessonIntro=l.level==="A1"
   ? '<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2><p class="lesson-opening">'+(l.cardDescription||l.goal)+'</p>'
   : '<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2><p><b>Ders hedefi:</b> '+l.goal+'</p><div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div>';
- const topicNavigation=l.id==="a1-int-01"?"":'<h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div>';
+ const topicNavigation=l.level==="A1"?"":'<h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div>';
  $("lessonDetail").innerHTML=lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+(l.id==="a1-int-01"?"":phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml)+'<div class="quiz"><h3>Ders sonu testi</h3><p>'+lessonQuiz.length+' çoktan seçmeli soru. Her soru eşit puan değerindedir; 70/100 başarı puanına ulaştığında ders tamamlanır.</p><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><div id="quizResult" class="feedback" aria-live="polite"></div></div><button type="button" class="lesson-return bottom lesson-bottom-back" data-return-level><span class="return-corner return-corner-left"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span><span class="bottom-back-label">'+l.level+' derslerine dön</span><span class="return-corner return-corner-right"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span></button>';
  lessonPanel.scrollTop=0;
  $("lessonTitle").focus();
  function showTopic(index){
-  if(l.id==="a1-int-01"){
+  if(l.level==="A1"){
+   const safeText=value=>String(value??"");
+   const sections=[];
    const units=Array.isArray(l.units)?l.units:[];
-   $("lessonTopicContent").innerHTML=units.map((u,i)=>
-    '<section class="example lesson-reading-stage"><div class="eyebrow">BÖLÜM '+(i+1)+' / 3</div><h3>'+u.topic+'</h3><p>'+u.e+'</p><div class="example"><b>'+u.f+'</b></div><h4>Örnekler ve Türkçe karşılıkları</h4>'+
-    u.x.map(e=>'<div class="example sentence-example"><b class="sentence-en" lang="en-US">'+e[0]+' <button type="button" class="speak-button" data-speak="'+e[0].replace(/"/g,'&quot;')+'" aria-label="İngilizce örneği dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+e[1]+'</span></div>').join("")+
-    '<div class="example"><b>Bu bölümde dikkat et</b><p>'+u.c+'</p><p>'+u.m+'</p></div></section>'
-   ).join("");
+   if(units.length){
+    units.forEach((u,i)=>{
+     const examples=Array.isArray(u.x)?u.x:[];
+     sections.push('<section class="lesson-reading-stage"><h3>'+safeText(u.topic||"Konu anlatımı")+'</h3><p>'+safeText(u.e)+'</p><div class="example"><b class="formula">'+safeText(u.f)+'</b></div><h4>Örnekler ve Türkçe karşılıkları</h4>'+examples.map(e=>{
+      const en=Array.isArray(e)?e[0]:String(e||"").split(" — ")[0];
+      const tr=Array.isArray(e)?e[1]:(String(e||"").includes(" — ")?String(e).split(" — ").slice(1).join(" — "):"");
+      return '<div class="example sentence-example"><b class="sentence-en" lang="en-US">'+en+' <button type="button" class="speak-button" data-speak="'+String(en).replace(/"/g,'&quot;')+'" aria-label="İngilizce örneği dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+tr+'</span></div>';
+     }).join("")+'<div class="example"><b>Dikkat et</b><p>'+safeText(u.c)+'</p><p>'+safeText(u.m)+'</p></div></section>');
+    });
+   }else{
+    const topics=Array.isArray(l.topics)&&l.topics.length?l.topics:["Ders anlatımı"];
+    topics.forEach((topic,i)=>{
+     const detail=topicDetails[l.id]?.[i];
+     const coaching=topicCoaching[l.id]?.[i]||[];
+     const raw=detail?.[2]||[];
+     const examples=raw.map(item=>{
+      if(Array.isArray(item))return item;
+      const split=String(item).indexOf(" — ");
+      return split>=0?[String(item).slice(0,split).trim(),String(item).slice(split+3).trim()]:[String(item),"Türkçe karşılık kontrol edilmeli"];
+     });
+     if(!examples.length&&i===0&&Array.isArray(l.examples))l.examples.forEach(item=>{if(Array.isArray(item))examples.push(item);});
+     sections.push('<section class="lesson-reading-stage"><h3>'+safeText(topic)+'</h3><p>'+(detail?.[0]||safeText(l.explain||l.goal))+'</p>'+(detail?.[1]?'<div class="example"><b class="formula">'+detail[1]+'</b></div>':'')+(topicClarity[l.id]?.[i]?'<p>'+topicClarity[l.id][i]+'</p>':'')+'<button type="button" class="btn secondary" data-speak-sequence="'+i+'">Örnekleri sırayla dinle</button><h4>Örnekler ve Türkçe karşılıkları</h4>'+examples.map(e=>'<div class="example sentence-example"><b class="sentence-en" lang="en-US">'+e[0]+' <button type="button" class="speak-button" data-speak="'+String(e[0]).replace(/"/g,'&quot;')+'" aria-label="İngilizce örneği dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+e[1]+'</span></div>').join("")+(coaching[1]?'<div class="example"><b>Sık yapılan hata</b><p>'+coaching[1]+'</p></div>':'')+'</section>');
+    });
+   }
+   if(!sections.length)sections.push('<section class="lesson-reading-stage"><h3>Konu anlatımı</h3><p>'+safeText(l.explain||l.goal)+'</p></section>');
+   $("lessonTopicContent").innerHTML=sections.join("");
    return;
   }
   const topic=l.topics[index], unit=Array.isArray(l.units)?l.units[index]:null;
