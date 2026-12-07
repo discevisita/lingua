@@ -327,7 +327,15 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 18, A2: 39, B1: 22, B2: 18 };
+  const expectedCounts = { A1: 20, A2: 39, B1: 22, B2: 18 };
+  const a1UnitsStart = source.indexOf("const a1Units=[");
+  const a1UnitsEnd = source.indexOf("const a1LessonSummaries=", a1UnitsStart);
+  assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
+  const a1UnitsSource = source.slice(a1UnitsStart, a1UnitsEnd);
+  assert.equal((a1UnitsSource.match(/\\{id:"a1-u\\d+"/g) || []).length, 9, "A1 should contain exactly nine units");
+  const a1UnitLessonIds = Array.from(a1UnitsSource.matchAll(/lessons:\\[([^\\]]+)\\]/g)).flatMap((match) => Array.from(match[1].matchAll(/"([^"]+)"/g), (item) => item[1]));
+  assert.equal(a1UnitLessonIds.length, 20, "A1 units should contain exactly twenty lesson placements");
+  assert.equal(new Set(a1UnitLessonIds).size, 20, "A1 unit map must not repeat lesson IDs");
   const seen = new Set();
   for (const level of ["A1", "A2", "B1", "B2"]) {
     const group = data.lessons.filter((lesson) => lesson.level === level);
