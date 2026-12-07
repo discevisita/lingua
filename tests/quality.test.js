@@ -204,9 +204,9 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=21/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=21/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=36/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=23/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=23/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=42/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -327,7 +327,15 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 18, A2: 39, B1: 22, B2: 18 };
+  const expectedCounts = { A1: 20, A2: 39, B1: 22, B2: 18 };
+  const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
+  const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
+  assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
+  const a1UnitsSource = source.slice(a1UnitsStart, a1UnitsEnd);
+  assert.equal((a1UnitsSource.match(/"id":"u\\d+"/g) || []).length, 9, "A1 should contain exactly nine units");
+  const a1UnitLessonIds = Array.from(a1UnitsSource.matchAll(/"lessons":\\[([^\\]]+)\\]/g)).flatMap((match) => Array.from(match[1].matchAll(/"([^"]+)"/g), (item) => item[1]));
+  assert.equal(a1UnitLessonIds.length, 20, "A1 units should contain exactly twenty lesson placements");
+  assert.equal(new Set(a1UnitLessonIds).size, 20, "A1 unit map must not repeat lesson IDs");
   const seen = new Set();
   for (const level of ["A1", "A2", "B1", "B2"]) {
     const group = data.lessons.filter((lesson) => lesson.level === level);
@@ -352,7 +360,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 97, "unexpected total lesson count; review all CEFR levels");
+  assert.equal(data.lessons.length, 99, "unexpected total lesson count; review all CEFR levels");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
@@ -478,7 +486,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
   assert.match(read("context/index.html"), /app\.css\?v=5/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=36/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=42/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -642,11 +650,11 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v57/);
-  assert.match(sw, /language-data\.js\?v=21/);
+  assert.match(sw, /lingua-platform-v63/);
+  assert.match(sw, /language-data\.js\?v=23/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=36/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=42/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
@@ -657,7 +665,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=21/);
+    assert.match(html, /language-data\.js\?v=23/);
   }
 });
 
@@ -716,8 +724,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v57/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=36/);
+  assert.match(sw, /lingua-platform-v63/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=42/);
 });
 
 
@@ -866,12 +874,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.match(read("pathway/index.html"), /app\.js\?v=36/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=42/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v57/);
+  assert.match(sw, /lingua-platform-v63/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=36/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=42/);
 });
 
 
@@ -974,9 +982,9 @@ test("Pathway removes per-topic speaking assignments and puts lesson-specific ex
 test("Pathway time questions state the relevant a.m./p.m. context and have one precise answer", () => {
   const app = read("pathway/js/app.js");
   assert.ok(!app.includes("The library is open until six. What time does it close?"));
-  assert.ok(app.includes("The library's sign says, 'Open 8 a.m. to 6 p.m.' What time does it close?"));
+  assert.ok(app.includes("The library notice says, 'Open 8 a.m. to 6 p.m.' When does it close?"));
   assert.ok(app.includes('opts:["At 6 p.m.","At 8 a.m.","At 8 p.m."],a:0'));
-  assert.ok(app.includes("Tabelada açıkça 8 a.m.–6 p.m. yazıyor; kapanış saati 6 p.m."));
+  assert.ok(app.includes("Duyuruda kapanış saati açıkça 6 p.m. olarak verilmiştir."));
 });
 
  
@@ -1000,7 +1008,7 @@ test("All Pathway and Context quiz items have unique options, valid answer keys,
 
 test("Explicit a.m./p.m. details are preserved in Pathway time-question answers", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(app.includes('The library\'s sign says, \'Open 8 a.m. to 6 p.m.\' What time does it close?'));
+  assert.ok(app.includes('The library notice says, \'Open 8 a.m. to 6 p.m.\' When does it close?'));
   assert.ok(app.includes('opts:["At 6 p.m.","At 8 a.m.","At 8 p.m."],a:0'));
   assert.ok(!app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opened","is opening"],a:1'));
   assert.ok(app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opening","open"],a:0'));
