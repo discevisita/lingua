@@ -1403,10 +1403,11 @@ $("homeNav").addEventListener("click",()=>{
  $("courseGrid").style.display="";
  renderCourses();
  $("courseGrid").scrollTop=0;
+ $("homeNav").focus();
 });
 $("globalBackButton").addEventListener("click",()=>{
  if(activeLesson){closeLesson();return;}
- if(selectedLevel){selectedLevel=null;renderCourses();}
+ if(selectedLevel){selectedLevel=null;renderCourses();const firstLevel=$("courseGrid").querySelector("[data-level]");if(firstLevel)firstLevel.focus();}
 });
 function renderCourses(){
  const grid=$("courseGrid");
