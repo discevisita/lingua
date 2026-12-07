@@ -100,45 +100,20 @@ test("shared learning store isolates modules, clones values, and migrates legacy
   assert.equal(db.setModule("", {}), false);
 });
 
-function mockNode() {
-  return {
-    children: [], className: "", textContent: "", href: "",
-    append(...nodes) { this.children.push(...nodes); },
-    replaceChildren(...nodes) { this.children = nodes; }
-  };
-}
+test("removed coaching and program-evaluation interfaces stay absent", () => {
+  const contextHtml = read("context/index.html");
+  const contextApp = read("context/js/app.js");
+  const contextCss = read("context/css/app.css");
+  const pathwayHtml = read("pathway/index.html");
+  const pathwayApp = read("pathway/js/app.js");
+  const pathwayCss = read("pathway/css/app.css");
 
-test("smart coach prioritizes due Lexis reviews and uses shared module records", () => {
-  const root = mockNode();
-  const document = { readyState: "complete", getElementById: (id) => id === "learningCoach" ? root : null, createElement: mockNode, addEventListener() {} };
-  const window = {
-    LINGUA_DATA: { getCollection: () => [{ title: "Story one" }, { title: "Story two" }], getDecks: () => ({ words: Array(10).fill({}), pronouns: [], structures: [], tenses: [], phrases: [], sentences: [] }) },
-    LEARNING_PLATFORM_DB: { getSnapshot: () => ({ modules: {
-      lexis: { words: [0, 1], pronouns: [], structures: [], tenses: [], phrases: [], sentences: [], recall: { items: { due: { due: 1 }, future: { due: Date.now() + 86400000 } } } },
-      context: { storyResults: { "0": { complete: true, total: 2, correct: 2, score: 100 } }, readDone: [0], days: [] },
-      pathway: { "a1-01": { started: true, completed: false } }
-    } }) },
-    addEventListener() {}
-  };
-  vm.runInNewContext(read("shared/core/learning-coach.js"), { window, document, Date }, { timeout: 3000 });
-  assert.equal(root.children.length, 6);
-  const metrics = root.children.find((node) => node.className === "coach-metrics");
-  assert.equal(metrics.children[1].children[1].textContent, "1 tekrar");
-  assert.equal(metrics.children[0].children[1].textContent, "2 / 10");
-  assert.equal(metrics.children[3].children[1].textContent, "%100");
-  const tasks = root.children.find((node) => node.className === "coach-task-list").children;
-  assert.match(tasks[0].children[1].children[0].textContent, /Lexis/);
-  assert.match(tasks[1].children[1].children[0].textContent, /Pathway/);
-  assert.match(tasks[2].children[1].children[0].textContent, /Context/);
-});
-
-test("coach renders a safe empty-state plan without learner records", () => {
-  const root = mockNode();
-  const document = { readyState: "complete", getElementById: (id) => id === "learningCoach" ? root : null, createElement: mockNode, addEventListener() {} };
-  const window = { LINGUA_DATA: { getCollection: () => [] }, LEARNING_PLATFORM_DB: { getSnapshot: () => ({ modules: {} }) }, addEventListener() {} };
-  assert.doesNotThrow(() => vm.runInNewContext(read("shared/core/learning-coach.js"), { window, document, Date }, { timeout: 3000 }));
-  assert.equal(root.children.length, 6);
-  assert.match(root.children[0].children[1].textContent, /Akıllı Öğrenme Koçu/);
+  assert.doesNotMatch(contextHtml + contextApp + contextCss, /learning-coach|learningCoach|coach-metrics|coach-task-list|renderAssessmentSummary|assessmentSummary/i);
+  assert.doesNotMatch(pathwayHtml + pathwayApp + pathwayCss, /assessment-hub|application-assessment|application-task|assessmentSummary/i);
+  assert.match(contextHtml, /id="storyCheck"/, "Context comprehension tests must remain");
+  assert.match(pathwayApp, /id="checkQuiz"/, "Pathway lesson quizzes must remain");
+  assert.match(pathwayApp, /data-speaking-record/);
+  assert.match(pathwayApp, /data-speaking-playback/);
 });
 
 
