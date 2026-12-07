@@ -725,6 +725,15 @@ test("Stage 7 common action buttons share accessible hit-target geometry", () =>
 });
 
 
+test("Stage 7 Context paired reading controls have equal grid geometry and wrapping labels", () => {
+  const css = read("context/css/app.css");
+  const html = read("context/index.html");
+  assert.match(css, /\.reading-controls\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.reading-controls button\{[\s\S]*?align-items:center[\s\S]*?justify-content:center[\s\S]*?min-height:64px[\s\S]*?height:100%/);
+  assert.match(css, /\.reading-controls button\{[\s\S]*?text-align:center[\s\S]*?white-space:normal/);
+  assert.match(html, /context\/css\/app\.css\?v=5/);
+});
+
 test("Stage 7 Lexis deck tabs and Context playback/translation controls announce their state", () => {
   const lexisHtml = read("lexis/index.html");
   const lexisApp = read("lexis/js/app.js");
