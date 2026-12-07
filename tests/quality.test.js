@@ -437,13 +437,26 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=5"), file + " must load the shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=6"), file + " must load the shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
   assert.match(theme, /html\s*\{[^}]*background-image:\s*radial-gradient\(circle at top,#263653,#10131b 58%\)/s);
   assert.match(theme, /body\s*\{[^}]*min-height:\s*100dvh/s);
   assert.match(theme, /body\s*\{[^}]*background-image:\s*radial-gradient\(circle at top,#263653,#10131b 58%\)!important/s);
+});
+
+test("module pages share a responsive desktop content width and grid standard", () => {
+  for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
+    const html = read(file);
+    assert.match(html, /<main class="module-shell">/);
+    assert.ok(html.includes("theme.css?v=6"));
+  }
+  const theme = read("css/theme.css");
+  assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
+  assert.match(theme, /@media\(min-width:1100px\)[\s\S]*?course-grid:not\(\.level-view\)[\s\S]*?repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(theme, /course-grid\.level-view\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
+  assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
 
 test("Lexis, Context, and Pathway share the same centered three-slot header geometry", () => {
@@ -620,7 +633,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v47/);
+  assert.match(sw, /lingua-platform-v48/);
   assert.match(sw, /language-data\.js\?v=20/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=14/);
@@ -648,7 +661,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-slot-left,\.module-slot-right\{min-width:0!important/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
-    assert.match(html, /theme\.css\?v=5/);
+    assert.match(html, /theme\.css\?v=6/);
   }
 });
 
@@ -694,7 +707,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v47/);
+  assert.match(sw, /lingua-platform-v48/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
 
@@ -847,7 +860,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=35/);
   assert.match(read("context/index.html"), /app\.js\?v=15/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v47/);
+  assert.match(sw, /lingua-platform-v48/);
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
