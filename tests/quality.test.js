@@ -180,7 +180,7 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
   const curriculum = read("pathway/CURRICULUM.md");
   const counts = {};
   for (const level of ["a1", "a2", "b1", "b2"]) {
-    const match = app.match(new RegExp("const " + level + "TeachingOrder=\\\\[([^\\\\]]+)\\\\]"));
+    const match = app.match(new RegExp("const " + level + "TeachingOrder=\\[([^\\]]+)\\]"));
     assert.ok(match, level + " teaching order must exist");
     const ids = [...match[1].matchAll(/"([^"]+)"/g)].map(item => item[1]);
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
