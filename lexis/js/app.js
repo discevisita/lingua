@@ -288,8 +288,8 @@
   function visibleCards(){
    const base=decks[deck];
    if(deck==='words'){
-    const q=norm($('cardSearch').value.trim()),letter=$('alphaFilter').value,category=$('categoryFilter').value;
-    const rows=base.map((c,i)=>({c,i})).filter(x=>{const key=norm(x.c.front);return (!q||norm(JSON.stringify(x.c)).includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category)});
+    const q=norm($('cardSearch').value.trim()).replace(/[’']/g,''),letter=$('alphaFilter').value,category=$('categoryFilter').value;
+    const rows=base.map((c,i)=>({c,i})).filter(x=>{const key=norm(x.c.front);const searchable=norm(JSON.stringify(x.c)).replace(/[’']/g,'');return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category)});
     const uniqueRows=uniqueFrontRows(rows);
     uniqueRows.sort((a,b)=>(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
     return uniqueRows.map(x=>x.i);
