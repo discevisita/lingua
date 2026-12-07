@@ -135,8 +135,8 @@ $("storyCheck").onclick=()=>{
  const questions=getValidStoryQuestions(lessons[state.read]);let correct=0,answeredCount=0;const wrong=[];
  if(!questions.length){$("storyFeedback").textContent="Bu öykünün soru verileri eksik veya hatalı. Sonuç kaydedilmedi.";$("storyFeedback").style.color="var(--bad)";return;}
  questions.forEach((q,i)=>{const box=$("storyQuestions").querySelector('[data-q="'+i+'"]');const selected=box.querySelector(".option.selected");const feedback=$("storyFeedback"+i);
- feedback.textContent="";
- if(selected){answeredCount++;const ok=Number(selected.dataset.answer)===Number(q.c);if(ok)correct++;else wrong.push((i+1)+"-"+q.a[q.c]);}
+ feedback.classList.remove("correct","wrong","unanswered");
+ if(selected){answeredCount++;const ok=Number(selected.dataset.answer)===Number(q.c);if(ok){correct++;feedback.textContent="Doğru.";feedback.classList.add("correct");feedback.dataset.result="correct";}else{wrong.push((i+1)+"-"+q.a[q.c]);feedback.textContent="Yanlış. Doğru yanıt: "+q.a[q.c];feedback.classList.add("wrong");feedback.dataset.result="wrong";}}else{feedback.textContent="Yanıtlanmadı. Doğru yanıt: "+q.a[q.c];feedback.classList.add("unanswered");feedback.dataset.result="unanswered";}
  });
  const blank=questions.length-answeredCount;
  $("storyFeedback").textContent="Doğru: "+correct+" · Boş: "+blank+" · Yanlış: "+(wrong.length?wrong.join("; "):"Yok");
