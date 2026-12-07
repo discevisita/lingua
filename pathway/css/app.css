@@ -738,3 +738,26 @@ button.module-name-button{cursor:pointer}
  opacity:.55!important;
  cursor:not-allowed!important;
 }
+
+
+/* Centered LINGUA home control matches the two rectangular header buttons. */
+.module-center-home,
+.platform-home-link.module-center-home{
+ border-radius:14px!important;
+ border:2px solid #8fa9d3!important;
+ background:#293c58!important;
+ box-shadow:none!important;
+ padding:5px 10px!important;
+ gap:7px!important;
+}
+.module-center-home:hover{transform:none!important;border-color:#b7cdf3!important;background:#304765!important}
+.platform-home-logo{display:block;width:clamp(31px,8vw,42px);height:clamp(31px,8vw,42px);flex:0 0 auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.2))}
+.module-center-home>span:last-child{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.05;min-width:0}
+.module-center-home strong{font-size:clamp(10px,2.8vw,13px)!important;letter-spacing:.13em!important;font-weight:900!important}
+.module-center-home small{font-size:clamp(9px,2.4vw,11px)!important;margin-top:3px!important;white-space:nowrap}
+@media(max-width:700px){
+ .module-center-home,.platform-home-link.module-center-home{border-radius:14px!important;padding:4px 7px!important;gap:5px!important}
+ .platform-home-logo{width:clamp(29px,8vw,36px);height:clamp(29px,8vw,36px)}
+ .module-center-home strong{font-size:clamp(9px,2.6vw,12px)!important}
+ .module-center-home small{font-size:clamp(8px,2.2vw,10px)!important}
+}
