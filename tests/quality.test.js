@@ -633,7 +633,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v52/);
+  assert.match(sw, /lingua-platform-v53/);
   assert.match(sw, /language-data\.js\?v=20/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=14/);
@@ -707,7 +707,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v52/);
+  assert.match(sw, /lingua-platform-v53/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
 
@@ -860,7 +860,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=35/);
   assert.match(read("context/index.html"), /app\.js\?v=15/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v52/);
+  assert.match(sw, /lingua-platform-v53/);
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
@@ -927,4 +927,15 @@ test("LINGUA homepage emblem and compact responsive layout follow supplied refer
   assert.match(css, /\.brand-symbol\{width:clamp\(62px/);
   assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.brand-symbol\{width:58px\}/);
   assert.match(css, /\.home-globe\{flex:1 0 110px/);
+});
+
+
+test("PATHWAY centered home control uses the LINGUA globe-book logo and matching rectangular frame", () => {
+  const html = read("pathway/index.html");
+  const css = read("pathway/css/app.css");
+  assert.match(html, /class="platform-home-logo"/);
+  assert.match(html, /LINGUA dünya ve açık kitap logosu/);
+  assert.match(html, /<strong>LINGUA<\/strong>/);
+  assert.match(css, /\.module-center-home,[\s\S]*?border-radius:14px!important/);
+  assert.match(css, /\.platform-home-logo\{display:block;width:clamp\(/);
 });
