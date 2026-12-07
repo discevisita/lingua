@@ -485,3 +485,153 @@ test("Pathway level badge shows selected level and lesson code", () => {
   assert.ok(source.includes('selectedLevel||"Seviyeler"'));
   assert.ok(source.includes("badge.hidden=false"));
 });
+
+test("Context travel dialogue uses consistent US place names and avoids invented gender", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.LINGUA_DATA.getCollection("stories");
+  assert.equal(stories[32].questions[9].a[stories[32].questions[9].c], "The host agrees to bring two menus.");
+  assert.match(stories[33].title, /New York/);
+  assert.match(stories[33].text, /Times Square/);
+  assert.doesNotMatch(stories[33].text, /Piccadilly Circus/);
+});
+
+test("Context stories 61-80 keep translations, answers, and questions aligned", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+
+  assert.match(stories[71].tr, /New York/);
+  assert.doesNotMatch(stories[71].tr, /Londra/);
+  assert.equal(stories[75].questions[1].a[stories[75].questions[1].c], "Dark clouds appeared");
+  assert.match(stories[76].questions[1].why, /bagaj hizmetleri/);
+  assert.equal(stories[76].questions[7].a[stories[76].questions[7].c], "Reported the same mistake");
+  assert.equal(stories[76].questions[8].a[stories[76].questions[8].c], "They continued their vacations");
+  assert.equal(stories[79].questions[6].a[stories[79].questions[6].c], "Before the bus arrived");
+  assert.equal(stories[79].questions[8].a[stories[79].questions[8].c], "It made his morning much easier");
+  assert.equal(stories[60].questions[3].q, "What does the passenger say about the bus?");
+});
+
+test("New Context phrases are included in the central Lexis phrase deck", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
+  const fronts = new Set(window.CONTEXT_VOCABULARY.map(phrase => phrase.front.toLowerCase()));
+  for (const phrase of ["local information", "baggage service desk", "ocean pollution", "on foot", "slightly different spelling"]) {
+    assert.ok(fronts.has(phrase), "Missing Lexis phrase: " + phrase);
+  }
+  const wordFronts = new Set(window.DECKS.words.map(word => word.front.toLowerCase()));
+  for (const phrase of ["local information", "baggage service desk", "ocean pollution", "on foot", "slightly different spelling"]) {
+    assert.ok(!wordFronts.has(phrase), "Multiword phrase duplicated in Lexis word deck: " + phrase);
+  }
+});
+
+test("Context train dialogue answers match the revised US route", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const story = window.A2_STORIES[34];
+  assert.equal(story.questions[2].q, "Which track should the passenger use?");
+  assert.equal(story.questions[4].a[story.questions[4].c], "It is going to Providence.");
+  assert.equal(story.questions[6].q, "When is the next train to Boston?");
+  assert.match(story.text, /Boston/);
+  assert.match(story.text, /Providence/);
+  assert.doesNotMatch(story.text, /Windsor|Reading/);
+});
+
+test("Early Context stories use US units, retail terms, and rail terminology", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.match(stories[8].text, /used bookstore/);
+  assert.match(stories[22].text, /several miles to school/);
+  assert.match(stories[23].text, /register would come up short/);
+  assert.equal(stories[23].questions[7].q, "What does 'come up short' mean here?");
+  assert.match(stories[34].text, /Boston/);
+  assert.match(stories[34].text, /Providence/);
+  assert.match(stories[34].text, /Track three/);
+  assert.doesNotMatch(stories[34].text, /Windsor|Reading|platform/i);
+});
+
+test("American English Context vocabulary is synchronized with Lexis", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
+  const phrases = new Set(window.CONTEXT_VOCABULARY.map(item => item.front.toLowerCase()));
+  for (const phrase of ["newsstand", "tap-to-pay", "driver's license", "accessible restroom", "audio guide", "used bookstore", "come up short", "comfortable shoes", "old bridge", "dessert menu", "swallow plastic"]) {
+    assert.ok(phrases.has(phrase), "Missing Context phrase in Lexis: " + phrase);
+  }
+  assert.ok(window.WORD_DISPLAY_PRIORITY.includes("newsstand"));
+  assert.ok(window.WORD_DISPLAY_PRIORITY.includes("boarding"));
+});
+
+test("Context bus and Boston train stories keep US wording and grounded answers", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.match(stories[60].text, /Does this bus go downtown\\?/);
+  assert.doesNotMatch(stories[60].text, /go to the downtown/);
+  assert.match(stories[73].title, /Boston/);
+  assert.match(stories[73].tr, /Boston'a tren bileti/);
+  assert.equal(stories[73].questions[0].a[stories[73].questions[0].c], "Boston");
+  assert.equal(stories[73].questions[1].a[stories[73].questions[1].c], "Track four");
+  assert.equal(stories[73].questions[6].a[stories[73].questions[6].c], "His sister");
+  assert.match(stories[73].questions[6].why, /kız kardeşini/);
+  assert.equal(stories[73].words.filter(w => /track/i.test(w[0])).map(w => w[1]).join("|"), "dördüncü hat|hat; ray hattı");
+});
+
+test("Context stories 61-70 follow American English conventions", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.match(stories[60].title, /Downtown/);
+  assert.match(stories[60].text, /tap-to-pay cards/);
+  assert.match(stories[61].text, /fifteen dollars/);
+  assert.doesNotMatch(stories[61].text, /pounds/);
+  assert.match(stories[63].text, /keychains/);
+  assert.match(stories[63].text, /six dollars/);
+  assert.match(stories[64].text, /Twenty-four dollars/);
+  assert.match(stories[66].title, /Drugstore/);
+  assert.doesNotMatch(stories[66].text, /pharmacy/);
+  assert.match(stories[69].questions[9].q, /take the rest home/);
+});
+
+test("Context stories 72-90 use US city and rail terms and correct language", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.match(stories[71].title, /New York/);
+  assert.match(stories[73].title, /Boston/);
+  assert.match(stories[73].text, /track four/);
+  assert.match(stories[76].text, /baggage service desk/);
+  assert.match(stories[82].questions[0].why, /kurabiye/);
+  assert.equal(stories[88].questions[2].a[stories[88].questions[2].c], "On weekends");
+  assert.match(stories[89].title, /Front-Desk Clerk/);
+  assert.match(stories[89].questions[8].q, /confirmation number/);
+});
+
+test("Merged Context stories and Lexis vocabulary remain structurally sound", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
+  const stories = window.A2_STORIES;
+  assert.equal(stories.length, 100);
+  assert.equal(stories.reduce((n, story) => n + story.questions.length, 0), 1000);
+  const positions = [0, 0, 0];
+  for (const [storyIndex, story] of stories.entries()) {
+    const prompts = new Set();
+    for (const [questionIndex, question] of story.questions.entries()) {
+      assert.equal(question.a.length, 3, "Story " + (storyIndex + 1) + " Q" + (questionIndex + 1));
+      assert.equal(new Set(question.a.map(x => x.toLowerCase().trim())).size, 3);
+      assert.ok(Number.isInteger(question.c) && question.c >= 0 && question.c < 3);
+      assert.ok(question.why && question.why.trim());
+      const prompt = question.q.toLowerCase().replace(/[?!.,]/g, "").trim();
+      assert.ok(!prompts.has(prompt), "Duplicate prompt in story " + (storyIndex + 1));
+      prompts.add(prompt);
+      positions[question.c]++;
+    }
+  }
+  assert.deepEqual(positions.sort((a,b) => a-b), [333,333,334]);
+  const phrases = new Set(window.CONTEXT_VOCABULARY.map(item => item.front.toLowerCase()));
+  for (const phrase of ["track", "baggage service desk", "slightly different spelling", "newsstand", "tap-to-pay", "accessible restroom", "used bookstore", "come up short", "comfortable shoes", "old bridge", "dessert menu", "swallow plastic"]) {
+    assert.ok(phrases.has(phrase), "Missing Lexis phrase: " + phrase);
+  }
+});
