@@ -195,8 +195,8 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=20/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=20/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=21/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=21/);
   assert.match(read("pathway/index.html"), /app\.js\?v=35/);
 });
 
@@ -633,10 +633,10 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v55/);
-  assert.match(sw, /language-data\.js\?v=20/);
+  assert.match(sw, /lingua-platform-v56/);
+  assert.match(sw, /language-data\.js\?v=21/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=14/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=15/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -648,7 +648,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=20/);
+    assert.match(html, /language-data\.js\?v=21/);
   }
 });
 
@@ -707,7 +707,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v55/);
+  assert.match(sw, /lingua-platform-v56/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
 
@@ -860,11 +860,20 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=35/);
   assert.match(read("context/index.html"), /app\.js\?v=15/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v55/);
+  assert.match(sw, /lingua-platform-v56/);
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
 
+
+
+test("Lexis contains ain't in the primary word deck and supports apostrophe-free search", () => {
+  const data = read("shared/data/language-data.js");
+  const app = read("lexis/js/app.js");
+  assert.match(data, /"front":"ain't"/);
+  assert.match(data, /"ain't","can"/);
+  assert.match(app, /replace\(\/[’']\/g,''\)/);
+});
 
 test("Lexis displays each repeated word, phrase, and full sentence only once", () => {
   const source = read("lexis/js/app.js");
