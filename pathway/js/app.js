@@ -1289,6 +1289,7 @@ const phraseBanks={
     ["Good morning!", "Sabah karşılaşma selamı"],
     ["Good afternoon!", "Öğleden sonra selamlaşma"],
     ["Good evening!", "Akşam karşılaşma selamı"],
+    ["Good night!", "Ayrılırken veya yatmadan önce; karşılaşma selamı değildir"],
     ["I'm ...", "Adını söyleyerek kendini tanıtma"],
     ["What's your name?", "Karşı tarafın adını sorma"],
     ["Nice to meet you.", "İlk tanışmada kullanılan ifade"],
