@@ -76,7 +76,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The runtime course is assembled from the core `lessons` array and all registered expansion modules in `expandedCourse`: **97 active lesson records** — **18 A1, 39 A2, 22 B1 and 18 B2**. Counts were rechecked against unique lesson IDs in the current source after the Stage 2 curriculum update.
+The runtime course is assembled from the core `lessons` array and all registered expansion modules in `expandedCourse`: **99 active lesson records** — **20 A1, 39 A2, 22 B1 and 18 B2**. Counts were rechecked against unique lesson IDs in the current source after the Stage 2 curriculum update.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
@@ -97,7 +97,7 @@ The standard is a target and sign-off gate, not a claim that all current A1 less
 ## Follow-up CEFR content audit — 6 December 2026
 
 ### Scope verified in source
-The audit checked both the core `lessons` array and the later `expandedCourse` records that are inserted into the runtime lesson list. Counting only the initial array understates the actual course: the runtime list now contains 97 active lessons (18 A1, 39 A2, 22 B1, 18 B2). Earlier counts of 11, 36 and 62 in historical notes have been superseded by this source-level recount.
+The audit checked both the core `lessons` array and the later `expandedCourse` records that are inserted into the runtime lesson list. Counting only the initial array understates the actual course: the runtime list now contains 99 active lessons (20 A1, 39 A2, 22 B1, 18 B2). Earlier counts of 11, 36 and 62 in historical notes have been superseded by this source-level recount.
 
 ### Earlier editorial findings — current code rechecked
 The following issues raised in the first pass are now corrected in the current source:
@@ -125,7 +125,7 @@ Grammar topics alone do not determine CEFR level. Level decisions must be justif
 
 ## A1 completion expansion — 6 December 2026
 
-The active A1 sequence now contains **18 lessons**: the 9 original core lessons, 7 foundational expansion lessons and 2 dedicated skill modules. Existing lesson IDs are retained; the two new skill modules use new IDs.
+The active A1 sequence now contains **20 lessons**: the 9 original core lessons, 7 foundational expansion lessons, 2 dedicated skill modules and 2 applied communication lessons (shopping and travel). Existing lesson IDs are retained; the two new skill modules use new IDs.
 
 ### Active A1 teaching sequence
 1. Verb to be: identity, nationality, jobs, states, negatives and questions
@@ -154,9 +154,9 @@ A1 now has explicit practice across all four skill areas, but the platform still
 
 ## Stage 2 curriculum audit — 6 December 2026
 
-- Recounted all active lesson records by unique ID: A1 18, A2 39, B1 22, B2 18 (97 total).
+- Recounted all active lesson records by unique ID: A1 20, A2 39, B1 22, B2 18 (99 total).
 - Verified every lesson has a communicative goal, learning content and at least one formative assessment source.
-- Verified every active lesson ID appears exactly once in its level's explicit teaching-order array. A1, A2, B1 and B2 sequence arrays now cover all 18/39/22/18 records respectively.
+- Verified every active lesson ID appears exactly once in its level's explicit teaching-order array. A1, A2, B1 and B2 sequence arrays now cover all 20/39/22/18 records respectively.
 - Added A1 reading/listening and writing/speaking modules to close the explicit skill-practice gap in the previous A1 course.
 - Added the four B1 focus/integrated modules to the B1 teaching-order array; previously they were left to the fallback rank and did not have a deliberate pedagogical position.
 - Confirmed B1 and B2 sort comparators already apply their declared arrays in ascending rank order; no comparator change was required.
@@ -168,7 +168,7 @@ A1 now has explicit practice across all four skill areas, but the platform still
 ## Stage 4 — Pathway curriculum completion and skill-practice audit (6 December 2026)
 
 ### Curriculum structure verified
-- The active teaching-order arrays contain 97 lesson slots: A1 18, A2 39, B1 22 and B2 18.
+- The active teaching-order arrays contain 99 lesson slots: A1 20, A2 39, B1 22 and B2 18.
 - Each level's teaching-order array contains unique lesson IDs; no repeated IDs were found within the four arrays.
 - The teaching sequence covers all four levels and deliberately places integrated skill modules within the progression.
 - Existing lesson-level outcomes, topic explanations, natural example sentences, Turkish support, common-error guidance and formative questions remain in place.
