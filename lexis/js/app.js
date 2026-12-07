@@ -319,10 +319,19 @@
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
   $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('categoryFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('alphaFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
-  $('card').addEventListener('click',e=>{
+  const cardSurface=$('card'),cardInner=$('inner');
+  function flipCardFace(){
+   const flipped=cardInner.classList.toggle('flip');
+   cardSurface.setAttribute('aria-label',flipped?'Kartın arka yüzü. '+$('meaning').textContent+' '+$('example').textContent:'Kartın ön yüzü. '+$('front').textContent+'. Çevirmek için Enter veya Boşluk tuşuna bas.');
+  }
+  cardSurface.addEventListener('click',e=>{
    if(Date.now()<suppressCardClickUntil)return;
    if(e.target.closest('button,select,input,a'))return;
-   $('inner').classList.toggle('flip');
+   flipCardFace();
+  });
+  cardSurface.addEventListener('keydown',e=>{
+   if(e.target!==cardSurface||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();flipCardFace();}
   });
   $('audio').addEventListener('click',e=>{e.stopPropagation();say($('front').textContent,e.currentTarget)});
   $('exampleAudio').addEventListener('click',e=>{e.stopPropagation();say($('example').style.display==='none'?$('front').textContent:$('example').textContent,e.currentTarget)});
