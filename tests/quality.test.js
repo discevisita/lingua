@@ -287,7 +287,7 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
     if (new Set(promptKeys).size !== promptKeys.length) failures.push(lesson.id + ": duplicate assessment prompts");
     const normalizedPromptKeys = promptKeys.map(prompt => prompt.replace(/^tekrar:\s*/, ""));
     if (new Set(normalizedPromptKeys).size !== normalizedPromptKeys.length) failures.push(lesson.id + ": repeated prompts hidden by a review prefix");
-    if (questions.length < 3) failures.push(lesson.id + ": fewer than 3 questions");
+    if (questions.length < 6) failures.push(lesson.id + ": fewer than 6 questions");
     questions.forEach((q, index) => {
       const options = q && q.opts;
       if (!q || typeof q.q !== "string" || !q.q.trim()) failures.push(lesson.id + " Q" + (index + 1) + ": missing prompt");
@@ -336,7 +336,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       ...(Array.isArray(lesson.quiz) ? lesson.quiz : []),
       ...(Array.isArray(data.quizExtension[lesson.id]) ? data.quizExtension[lesson.id] : [])
     ];
-    assert.ok(questions.length >= 3, lesson.id + " needs at least three assessment questions");
+    assert.ok(questions.length >= 6, lesson.id + " needs at least six assessment questions");
     for (const [index, question] of questions.entries()) {
       assert.ok(question.q && Array.isArray(question.opts) && question.opts.length >= 2, lesson.id + " Q" + (index + 1) + " has incomplete question data");
       assert.ok(Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length, lesson.id + " Q" + (index + 1) + " has an invalid answer key");
