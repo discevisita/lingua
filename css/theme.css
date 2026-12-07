@@ -56,7 +56,7 @@ body{
 
 
 /* LINGUA shared button standard: consistent shape, sizing, typography and touch behavior. */
-button:not(.module-name-button):not(.module-level-button):not(.module-title-pill):not(.module-top-title):not(.lesson-button):not(.lesson-return):not(.speak-button){
+button:not(:where(.module-name-button,.module-level-button,.module-title-pill,.module-top-title,.lesson-button,.lesson-return,.speak-button)){
   box-sizing:border-box;
   min-height:44px;
   padding:10px 14px;
