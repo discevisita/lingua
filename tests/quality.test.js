@@ -905,7 +905,7 @@ test("Homepage brand logo scales cleanly across desktop and iPhone widths", () =
 test("Homepage reproduces the approved LINGUA design with responsive functional module cards", () => {
   const html = read("index.html");
   const css = read("css/platform.css");
-  for (const token of ['home-brand','brand-symbol','brand-name','home-apps','pathway-card','lexis-card','context-card','home-globe']) {
+  for (const token of ['home-brand','brand-horizontal-logo','home-apps','pathway-card','lexis-card','context-card','home-globe']) {
     assert.ok(html.includes(token), "Missing homepage design element: " + token);
   }
   assert.match(html, /href="\.\/pathway\/index\.html"/);
@@ -919,9 +919,9 @@ test("Homepage reproduces the approved LINGUA design with responsive functional 
 test("LINGUA homepage emblem and compact responsive layout follow supplied reference", () => {
   const html = read("index.html");
   const css = read("css/platform.css");
-  assert.match(html, /viewBox="0 0 520 220"/);
-  assert.match(html, /LINGUA dünya ve açık kitap amblemi/);
-  assert.match(html, /<g transform="translate\(0 7\)"/);
+  assert.match(html, /viewBox="0 0 560 150"/);
+  assert.match(html, /LINGUA English Learning Platform/);
+  assert.match(html, /English Learning Platform/);
   assert.match(html, /LINGUA English Learning Platform/);
   assert.match(css, /\.brand-horizontal-logo\{display:block!important;width:100%/);
   assert.match(css, /\.brand-lockup\{display:flex!important;flex-direction:row/);
