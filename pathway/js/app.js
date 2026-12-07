@@ -1495,14 +1495,9 @@ function syncGlobalBack(){
  if(!button||!label)return;
  if(activeLesson){
   const lesson=lessons.find(x=>x.id===activeLesson);
-  label.textContent=lesson?(lesson.level==="A1"&&selectedUnit?"Ünite derslerine dön":lesson.level+" derslerine dön"):"Geri dön";
+  label.textContent=lesson?lesson.level+" derslerine dön":"Geri dön";
   button.setAttribute("aria-label",label.textContent);
   button.setAttribute("aria-controls","lessonDetail");
-  button.hidden=false;
- }else if(selectedUnit){
-  label.textContent="Ünitelere dön";
-  button.setAttribute("aria-label",label.textContent);
-  button.setAttribute("aria-controls","courseGrid");
   button.hidden=false;
  }else if(selectedLevel){
   label.textContent="Seviyelere dön";
@@ -1527,7 +1522,6 @@ $("homeNav").addEventListener("click",()=>{
 });
 $("globalBackButton").addEventListener("click",()=>{
  if(activeLesson){closeLesson();return;}
- if(selectedUnit){selectedUnit=null;renderCourses();return;}
  if(selectedLevel){selectedLevel=null;renderCourses();const firstLevel=$("courseGrid").querySelector("[data-level]");if(firstLevel)firstLevel.focus();}
 });
 function renderCourses(){
@@ -1541,16 +1535,11 @@ function renderCourses(){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level),done=group.filter(l=>progress[l.id]?.completed).length,pct=group.length?Math.round(done/group.length*100):0;
    const isA1=level==="A1";
-   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="lesson-top"><span class="lesson-number">'+level+'</span><span class="pill">'+(isA1?"9 ünite":group.length+" ders")+'</span></div><h3>'+level+' Seviyesi</h3><p>'+(isA1?"A1 düzeyinde temel iletişim kurmayı, günlük ihtiyaçlarını ifade etmeyi ve kısa metinleri anlayıp yazmayı öğren.":level==="A2"?"Günlük durumlar, seyahat ve temel deneyimleri anlatma.":level==="B1"?"Bağımsız iletişim, deneyimler ve daha uzun anlatımlar.":"Akıcı iletişim, karmaşık yapılar ve ayrıntılı ifade.")+'</p><div class="lesson-top"><span class="meta">'+done+' / '+(isA1?20:group.length)+' tamamlandı</span><span class="status">'+pct+'%</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';
+   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="lesson-top"><span class="lesson-number">'+level+'</span><span class="pill">'+(group.length+" ders")+'</span></div><h3>'+level+' Seviyesi</h3><p>'+(isA1?"A1 düzeyinde temel iletişim kurmayı, günlük ihtiyaçlarını ifade etmeyi ve kısa metinleri anlayıp yazmayı öğren.":level==="A2"?"Günlük durumlar, seyahat ve temel deneyimleri anlatma.":level==="B1"?"Bağımsız iletişim, deneyimler ve daha uzun anlatımlar.":"Akıcı iletişim, karmaşık yapılar ve ayrıntılı ifade.")+'</p><div class="lesson-top"><span class="meta">'+done+' / '+group.length+' tamamlandı</span><span class="status">'+pct+'%</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';
   }).join("");
   return;
  }
- if(selectedLevel==="A1"&&!selectedUnit){
-  $("courseGrid").innerHTML=a1UnitDefinitions.map((unit,index)=>{const group=unit.lessons.map(id=>lessons.find(l=>l.id===id)).filter(Boolean),done=group.filter(l=>progress[l.id]?.completed).length,pct=group.length?Math.round(done/group.length*100):0;return '<button type="button" class="lesson-card lesson-button level-card" data-unit="'+unit.id+'"><div class="lesson-top"><span class="lesson-number">'+String(index+1).padStart(2,"0")+'</span><span class="pill">'+group.length+' ders</span></div><h3>'+unit.title+'</h3><p>'+unit.description+'</p><div class="lesson-top"><span class="meta">'+done+' / '+group.length+' tamamlandı</span><span class="status">'+pct+'%</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';}).join("");
-  grid.scrollTop=0;return;
- }
- const activeUnit=selectedLevel==="A1"&&selectedUnit?a1UnitDefinitions.find(u=>u.id===selectedUnit):null;
- const group=activeUnit?activeUnit.lessons.map(id=>lessons.find(l=>l.id===id)).filter(Boolean).map(l=>({l})):lessons.map((l,i)=>({l,i})).filter(x=>x.l.level===selectedLevel);
+ const group=lessons.map((l,i)=>({l,i})).filter(x=>x.l.level===selectedLevel);
  const done=group.filter(x=>progress[x.l.id]?.completed).length;
  const next=group.findIndex(x=>!progress[x.l.id]?.completed);
  const currentIndex=next<0?group.length-1:next;
@@ -1799,7 +1788,7 @@ function checkQuiz(l){
  if(passed){root.querySelectorAll(".quiz .option").forEach(button=>button.disabled=true);$("checkQuiz").disabled=true;}
  renderCourses();
 }
-$("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const unit=e.target.closest("[data-unit]");if(unit){selectedUnit=unit.dataset.unit;renderCourses();return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
+$("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
 
 $("lessonDetail").addEventListener("input",e=>{const field=e.target.closest("[data-skill-writing]");if(field&&activeLesson){progress[activeLesson]={...(progress[activeLesson]||{}),writingDraft:field.value};save();}});
 
