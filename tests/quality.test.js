@@ -620,11 +620,11 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v34/);
+  assert.match(sw, /lingua-platform-v35/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=12/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=31/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=32/);
   assert.match(sw, /pathway\/js\/app\.js\?v=31/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=3/);
@@ -664,6 +664,18 @@ test("Lexis flashcard can be flipped using keyboard without hijacking its audio 
   assert.match(app, /cardSurface\.setAttribute\('aria-label'/);
 });
 
+
+test("Stage 7 quiz choices and topic controls expose accessible state", () => {
+  const pathway = read("pathway/js/app.js");
+  const context = read("context/js/app.js");
+  assert.match(pathway, /aria-pressed="false"/);
+  assert.match(pathway, /setAttribute\('aria-pressed',String\(active\)\)/);
+  assert.match(pathway, /setAttribute\('aria-expanded',String\(!panel.hidden\)\)/);
+  assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
+  assert.match(context, /setAttribute\('aria-pressed','false'\)/);
+  assert.match(context, /setAttribute\('aria-pressed','true'\)/);
+  assert.match(context, /aria-labelledby/);
+});
 
 test("English and Turkish learning text declares its correct language for assistive technology", () => {
   const lexis = read("lexis/index.html");
