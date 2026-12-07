@@ -65,3 +65,18 @@ Tarih: 2026-12-07
 - Son statik denetimde 100 öykü ve 1.000 soru korunuyor; öykü başına yinelenen soru kökü: 0; yinelenen doğru cevap hedefi: 0.
 - Bu kontroller soru çeşitliliğini ve tekrarları denetler; bütün maddelerin pedagojik ve dilbilimsel uygunluğu için uzman editoryal incelemenin yerini tutmaz.
 - Aşama 6'nın iPhone üzerinde gerçek kullanıcı akışı testi ve kalan Pathway soru/öğretim kazanımı eşleştirmesi ayrıca doğrulanmalıdır.
+
+
+## Kapanış doğrulaması — 7 Aralık 2026
+- Pathway A1–B2 müfredatı 97 ders olarak korunuyor; her konu için açıklama, formül, örnek ve öğretmen notlarının yapısal bütünlüğü otomatik testte doğrulandı.
+- Context 100 öykü ve 1.000 anlama sorusu olarak korunuyor; soru seçenekleri, cevap indeksleri, açıklamalar, tekrarlar ve doğru cevap hedefleri otomatik denetimden geçti.
+- Pathway A2/B1 bütünleşik beceri derslerinde Tekrar önekiyle gizlenmiş 12 tekrar sorusu farklı öğrenme hedeflerini ölçen maddelerle değiştirildi. Testler artık önek kaldırılarak da tekrar arıyor.
+- Kaldırılmış Learning Coach ve program değerlendirme arayüz kalıntıları temizlendi; kullanılmayan Learning Coach JavaScript dosyası da silindi. Reading–Listening, Speaking kayıt/oynatma, Writing ve ders/öykü testleri korunuyor.
+- Paylaşılan öğrenme deposu modül ayrımı, eski yerel kayıtların taşınması ve kopya güvenliği testleri başarılı.
+- Son doğrulama: 38 otomatik test başarılı, 0 başarısız. Ana dala birleştirme sonrası GitHub Pages derlemesi ve dağıtımı başarılı.
+- Pathway ve Context için güncel script/CSS sürümleri ile Service Worker önbellek sürümü hizalı.
+
+## Aşama 6 kapanış kararı
+Aşama 6'nın kod, veri bütünlüğü, soru doğrulama, tekrar denetimi, kaldırılmış arayüzlerin temizliği, otomatik regresyon testleri ve GitHub Pages dağıtım kapsamı tamamlandı. Aşama 6 kapatıldı.
+
+Sınır notu: Gerçek kullanıcının iPhone mikrofon izni ve fiziksel kayıt/oynatma donanım davranışı uzaktan otomatik olarak doğrulanamaz. Bu, kod ve dağıtım kapanışını engelleyen bir eksik kod görevi değildir; cihaz üzerinde yapılacak kısa bir son kullanım kontrolüdür. Bu not, mikrofonun gerçek cihazda test edildiği iddiası değildir.
