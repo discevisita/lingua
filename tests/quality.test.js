@@ -456,7 +456,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
   assert.match(read("context/index.html"), /app\.css\?v=3/);
-  assert.match(read("pathway/index.html"), /app\.css\?v=8/);
+  assert.match(read("pathway/index.html"), /app\.css\?v=9/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
