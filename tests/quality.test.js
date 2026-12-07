@@ -625,7 +625,8 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=12/);
   assert.match(sw, /pathway\/js\/app\.js\?v=32/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=31/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=32/);
+  assert.match(sw, /context\/js\/app\.js\?v=9/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=3/);
   assert.match(sw, /pathway\/css\/app\.css\?v=9/);
@@ -669,7 +670,7 @@ test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
   assert.match(pathway, /aria-pressed="false"/);
-  assert.match(pathway, /setAttribute\('aria-pressed',String\(active\)\)/);
+  assert.match(pathway, /setAttribute\("aria-pressed",String\(active\)\)/);
   assert.match(pathway, /setAttribute\('aria-expanded',String\(!panel.hidden\)\)/);
   assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
   assert.match(context, /setAttribute\('aria-pressed','false'\)/);
@@ -694,6 +695,6 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v34/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=31/);
+  assert.match(sw, /lingua-platform-v35/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=32/);
 });
