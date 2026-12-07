@@ -1181,8 +1181,39 @@ lessons.push(
  const a1UnitDefinitions=[{"id":"u1","title":"Tanışma ve kişisel bilgiler","description":"Adını, nereli olduğunu, mesleğini ve kişisel bilgilerini paylaş; ilk tanışma konuşmalarını başlat.","lessons":["a1-10","a1-09"]},{"id":"u2","title":"İnsanlar, nesneler ve temel isimler","description":"Kişileri ve nesneleri adlandır; tekil-çoğul ayrımını, artikelleri, zamirleri ve iyelik ifadelerini doğru kullan.","lessons":["a1-11","a1-05","a1-06"]},{"id":"u3","title":"Ev, çevre ve kişisel tercihler","description":"Bir yerde nelerin bulunduğunu, sahip olduklarını ve sevdiğin ya da tercih ettiğin şeyleri anlat.","lessons":["a1-07","a1-15"]},{"id":"u4","title":"Sorular, saatler ve günlük yönergeler","description":"Bilgi almak için doğru soruları kur; saat ve tarihleri söyle; basit talimatları ve günlük yönergeleri anla.","lessons":["a1-08","a1-12"]},{"id":"u5","title":"Günlük rutinler ve şu an yapılanlar","description":"Alışkanlıklarını ve günlük programını anlat; o anda veya geçici olarak devam eden eylemleri ifade.","lessons":["a1-01","a1-02"]},{"id":"u6","title":"Yetenekler, ricalar ve günlük hizmetler","description":"Neler yapabildiğini söyle; izin ve yardım iste; yön, açıklama ve temel hizmet bilgisi al.","lessons":["a1-13","a1-16"]},{"id":"u7","title":"Yiyecek, miktar ve alışveriş","description":"Yiyecek sipariş et; miktarları sor; mağazada ürün, beden ve fiyat öğrenerek ödeme yap.","lessons":["a1-14","a1-17"]},{"id":"u8","title":"Günlük metinleri anlama ve yazma","description":"Kısa ilan, mesaj ve konuşmalardan gerekli bilgiyi çıkar; form doldur ve anlaşılır kısa mesajlar yaz.","lessons":["a1-int-01","a1-int-02"]},{"id":"u9","title":"Geçmiş ve seyahat deneyimleri","description":"Geçmişteki durum ve olayları anlat; yolculukta bilet, ulaşım, yön ve konaklama hakkında temel iletişim kur.","lessons":["a1-03","a1-04","a1-18"]}];
  const a1LessonDescriptions={"a1-10":"A1 sonunda kişisel bilgileri, mesleği, yaşı ve kökeni am/is/are ile yeniden kullanarak tanışma becerini pekiştir.","a1-09":"Selamlaş, kendini tanıt; kimlik, köken, yaş ve meslek bilgilerini am/is/are ile olumlu, olumsuz ve soru biçimlerinde ifade.","a1-11":"İnsanları ve nesneleri tekil veya çoğul olarak adlandır; yaygın çoğul yazımlarını öğren.","a1-05":"İsimlerden önce a, an ve the kullan; yakındaki ve uzaktaki nesneleri this/that ile göster.","a1-06":"Özne ve nesne zamirlerini, iyelik sıfatlarını ve sahiplik bildiren 's yapısını doğru seç.","a1-07":"Bir yerde nelerin bulunduğunu, nelere sahip olduğunu ve konumları there is/are ile anlat.","a1-15":"Sevdiğin ve sevmediğin şeyleri, hobilerini ve basit özellikleri doğal cümlelerle ifade.","a1-08":"Who, what, where ve when gibi soru sözcükleriyle bilgi iste; sıklık ifadelerini ve basit talimatları kullan.","a1-12":"Saatleri, günleri ve tarihleri söyle; in, on ve at edatlarını zaman ifadelerinde doğru kullan.","a1-01":"Günlük alışkanlıklarını, rutinlerini ve genel gerçekleri Present Simple ile anlat.","a1-02":"Şu anda veya geçici olarak devam eden eylemleri Present Continuous ile ifade et.","a1-13":"Yeteneklerini can/can't ile anlat; izin iste ve günlük durumlarda nazik rica kalıpları kullan.","a1-16":"Anlamadığında tekrar iste; eczane, yön ve günlük hizmetlerle ilgili temel sorular sor.","a1-14":"Yiyecek sipariş et; sayılabilen ve sayılamayan isimlerle miktar sor ve belirt.","a1-17":"Mağazada ürün ve beden sor; fiyat öğren, satın alma kararını belirt ve ödeme yap.","a1-int-01":"Kısa ilan, duyuru ve konuşmalardan saat, yer, kişi ve gerekli ayrıntıları bul.","a1-int-02":"Basit formlar doldur; tanıtım, davet ve günlük ihtiyaçlar hakkında kısa mesajlar yaz.","a1-03":"Geçmişteki durumları, yerleri ve duyguları was/were ile anlat ve bunlarla soru kur.","a1-04":"Geçmişte tamamlanan olayları düzenli ve düzensiz fiillerle olumlu, olumsuz ve soru biçiminde anlat.","a1-18":"Bilet ve hareket saati sor; yön ve ulaşım bilgisi al; otelde rezervasyon ve temel ihtiyaçlarını ifade."};
  for(const l of lessons.filter(x=>x.level==="A1"))l.cardDescription=a1LessonDescriptions[l.id]||l.goal;
+
+ const a1CurriculumTitles={
+ "a1-09":"Selamlaşma, Tanışma ve To Be","a1-06":"Zamirler ve İyelik Yapıları","a1-11":"İsimler ve Artikeller","a1-05":"İşaret Sözcükleri ve Betimleme","a1-07":"Have Got ve Sahiplik","a1-10":"There Is / There Are ve Yer Edatları","a1-01":"Simple Present – Temel Kullanım","a1-08":"Simple Present – Soru ve Olumsuz","a1-15":"Beğeniler ve Tercihler","a1-02":"Present Continuous","a1-int-02":"İki Temel Zamanın Karşılaştırılması","a1-16":"Wh- Soruları ve Soru Kalıpları","a1-13":"Can / Can't ve Rica İfadeleri","a1-12":"Sayılar, Saatler ve Tarihler","a1-14":"Sayılabilen ve Sayılamayan İsimler","a1-int-01":"Yiyecek, İçecek ve Sipariş","a1-17":"Alışveriş ve Günlük Hizmetler","a1-18":"Seyahat ve Ulaşım","a1-04":"Geçmiş Zaman – Was/Were ve Past Simple","a1-03":"A1 Bütünleşik Uygulama ve Değerlendirme"
+ };
+ const a1CurriculumDescriptions={
+ "a1-09":"Selamlaşma, vedalaşma, tanışma kalıpları, am/is/are ve kişisel bilgiler.",
+ "a1-06":"Özne zamirleri, iyelik sıfatları, nesne zamirleri ve iyelik zamirleri.",
+ "a1-11":"Tekil-çoğul isimler, a/an/the ve temel isim kullanımı.",
+ "a1-05":"This/That/These/Those, temel sıfatlar, kişi ve eşya tanımlama.",
+ "a1-07":"Have got/has got, sahiplik soruları ve olumsuz cümleler; aile ve kişisel eşyalar.",
+ "a1-10":"There is/there are; in, on, under, behind, next to ve between; ev ve odalar.",
+ "a1-01":"Günlük rutinler, olumlu cümleler ve üçüncü tekil şahıs.",
+ "a1-08":"Do/Does, don't/doesn't, kısa cevaplar ve sıklık zarfları.",
+ "a1-15":"Like/don't like, temel tercihler ve günlük aktiviteler.",
+ "a1-02":"Şu anda gerçekleşen eylemler; olumlu, olumsuz ve soru yapıları.",
+ "a1-int-02":"Simple Present ve Present Continuous farkı; bağlama göre doğru zamanı seçme.",
+ "a1-16":"What, Where, When, Who, Why, How; Yes/No soruları ve kısa cevaplar.",
+ "a1-13":"Yetenek, izin, yardım isteme, nazik rica ve cevap verme.",
+ "a1-12":"Sayılar, telefon numaraları, yaş, günler, aylar, saatler, at/on/in zaman edatları.",
+ "a1-14":"Countable/Uncountable, some/any, much/many ve miktar ifadeleri.",
+ "a1-int-01":"Yiyecek-içecek kelimeleri, restoran iletişimi ve sipariş verme.",
+ "a1-17":"Fiyat, beden, alışveriş diyalogları, yön sorma ve günlük hizmetlerde iletişim.",
+ "a1-18":"Ulaşım araçları, yol tarifi, otel, rezervasyon ve seyahat iletişimi.",
+ "a1-04":"Was/were, düzenli-düzensiz fiiller ve basit geçmiş olayları anlatma.",
+ "a1-03":"Günlük konuşmalar, okuma, dinleme, konuşma, yazma ve genel seviye değerlendirmesi."
+ };
+ for(const l of lessons.filter(x=>x.level==="A1")){
+  if(a1CurriculumTitles[l.id])l.title=a1CurriculumTitles[l.id];
+  if(a1CurriculumDescriptions[l.id])l.cardDescription=a1CurriculumDescriptions[l.id];
+ }
+
  // A1 teaching sequence: establish core sentence patterns before tense contrasts; stable IDs preserve learner progress.
- const a1TeachingOrder=["a1-09","a1-06","a1-11","a1-13","a1-05","a1-07","a1-01","a1-08","a1-15","a1-02","a1-12","a1-14","a1-16","a1-17","a1-18","a1-int-01","a1-int-02","a1-03","a1-04","a1-10"];
+ const a1TeachingOrder=["a1-09","a1-06","a1-11","a1-05","a1-07","a1-10","a1-01","a1-08","a1-15","a1-02","a1-int-02","a1-16","a1-13","a1-12","a1-14","a1-int-01","a1-17","a1-18","a1-04","a1-03"];
  const a2TeachingOrder=["a2-03","a2-20","a2-12","a2-plus-02","a2-02","a2-21","a2-04","a2-17","a2-05","a2p-01","a2-13","a2p-02","a2-18","a2-19","a2-01","a2-06","a2-07","a2-08","a2-11","a2-14","a2-15","a2-22","a2-plus-01","a2-plus-03","a2-plus-04","a2-plus-05","a2-plus-06","a2-plus-07","a2-plus-08","a2-plus-09","a2-plus-10","a2-plus-11","a2-23","a2-focus-grammar","a2-focus-vocab","a2-int-01","a2-int-02","a2-16","a2-09"];
  const a2Rank=new Map(a2TeachingOrder.map((id,index)=>[id,index]));
  const a2Lessons=lessons.filter(l=>l.level==="A2").sort((a,b)=>(a2Rank.get(a.id)??999)-(a2Rank.get(b.id)??999));
