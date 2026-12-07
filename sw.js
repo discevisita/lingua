@@ -1,10 +1,10 @@
-const CACHE='lingua-platform-v43';
+const CACHE='lingua-platform-v44';
 const FILES=[
  './','./index.html','./css/platform.css','./css/theme.css?v=5',
  './shared/data/language-data.js?v=19','./shared/core/learning-store.js?v=1','./shared/core/american-speech.js?v=1',
  './lexis/','./lexis/index.html','./lexis/css/app.css?v=8','./lexis/js/app.js?v=13','./lexis/manifest.webmanifest','./shared/data/lexis-context-examples.js?v=4',
- './context/','./context/index.html','./context/css/app.css?v=5','./context/js/app.js?v=14','./context/stories.js?v=44',
- './pathway/','./pathway/index.html','./pathway/css/app.css?v=9','./pathway/js/app.js?v=33'
+ './context/','./context/index.html','./context/css/app.css?v=5','./context/js/app.js?v=15','./context/stories.js?v=44',
+ './pathway/','./pathway/index.html','./pathway/css/app.css?v=9','./pathway/js/app.js?v=34'
 ];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('ik-pwa-')||k.startsWith('lingua-platform-'))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
