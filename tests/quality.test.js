@@ -171,7 +171,7 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
   const ids = [...order[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
   assert.ok(ids.length > 0);
   assert.equal(new Set(ids).size, ids.length, "A1 teaching order must not repeat lesson IDs");
-  for (const id of ids) assert.ok(app.includes('id:"' + id + '"'), "A1 teaching order references missing lesson: " + id);
+  for (const id of ids) assert.ok(app.includes('id:"' + id + '"') || app.includes('"id":"' + id + '"'), "A1 teaching order references missing lesson: " + id);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
