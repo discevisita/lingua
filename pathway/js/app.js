@@ -1597,11 +1597,10 @@ const phraseBankHtml=phraseBank.length
    '<div class="example"><div class="eyebrow">KONU '+(index+1)+' / '+l.topics.length+' · ÖĞRENME HEDEFİ</div><h3>'+topic+'</h3><p>'+detail[0]+'</p><p>'+clarity+'</p></div>'+
    '<h3>1. Cümle yapısı</h3><div class="example"><b class="formula">'+detail[1]+'</b><p>Formülü bir ezber listesi gibi değil, cümlenin iskeleti gibi düşün. Önce özneyi, sonra gereken yardımcı fiili, en son ana fiilin doğru biçimini yerleştir.</p></div>'+
    '<h3>2. Ne zaman ve neden kullanılır?</h3><div class="example"><p>'+(coaching[0]||"Yapıyı cümlenin anlamına ve konuşma bağlamına göre seç.")+'</p></div>'+
-   '<h3>3. Adım adım düşün</h3><div class="example"><p><b>1.</b> Vermek istediğin anlamı belirle.</p><p><b>2.</b> Bu anlam için gereken zamanı/yapıyı seç.</p><p><b>3.</b> Özneye göre yardımcı fiili ve ana fiilin biçimini kontrol et.</p><p><b>Kontrol sorusu:</b> Bu cümleyi neden bu yapıyla kurdum? Aynı anlamı başka bir yapıyla kurarsam anlam değişir mi?</p></div>'+
-   '<h3>4. Örnekler ve Türkçe karşılıkları</h3>'+examples.map(e=>'<div class="example sentence-example"><b class="sentence-en" lang="en-US">'+e[0]+' <button type="button" class="speak-button" data-speak="'+e[0].replace(/"/g,'&quot;')+'" aria-label="Örnek cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+e[1]+'</span></div>').join("")+
-   '<h3>5. Sık yapılan hata</h3><div class="example"><p>'+(coaching[1]||"Yardımcı fiil ile ana fiilin görevlerini karıştırma; her ikisinin de biçimini ayrı ayrı kontrol et.")+'</p></div>'+
-   '<h3>6. Öğretmen notu</h3><div class="example"><p>'+clarity+'</p><p>Bu kuralı yalnızca örnekte tanımak yeterli değil. Kendi cümleni kurarken de aynı seçimi gerekçelendirebilmelisin.</p></div>'+
-   '<h3>7. Konuşma pratiği</h3><div class="example"><p>'+(coaching[2]||"Bu yapıyı kullanarak kendi hayatından sözlü örnekler ver.")+'</p></div>'+
+   '<h3>3. Örnekler ve Türkçe karşılıkları</h3>'+examples.map(e=>'<div class="example sentence-example"><b class="sentence-en" lang="en-US">'+e[0]+' <button type="button" class="speak-button" data-speak="'+e[0].replace(/"/g,'&quot;')+'" aria-label="Örnek cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+e[1]+'</span></div>').join("")+
+   '<h3>4. Sık yapılan hata</h3><div class="example"><p>'+(coaching[1]||"Yardımcı fiil ile ana fiilin görevlerini karıştırma; her ikisinin de biçimini ayrı ayrı kontrol et.")+'</p></div>'+
+   '<h3>5. Öğretmen notu</h3><div class="example"><p>'+clarity+'</p><p>Bu kuralı yalnızca örnekte tanımak yeterli değil. Kendi cümleni kurarken de aynı seçimi gerekçelendirebilmelisin.</p></div>'+
+   '<h3>6. Konuşma pratiği</h3><div class="example"><p>'+(coaching[2]||"Bu yapıyı kullanarak kendi hayatından sözlü örnekler ver.")+'</p></div>'+
    "";
  } showTopic(0);
  $("lessonTopicFilters").onclick=e=>{const btn=e.target.closest("[data-lesson-topic]");if(btn)showTopic(Number(btn.dataset.lessonTopic));};
