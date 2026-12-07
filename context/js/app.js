@@ -123,9 +123,9 @@ function renderQuestion(){
  const root=$("storyQuestions");root.replaceChildren();
  if(!questions.length){root.textContent="Bu hikâyenin soruları yüklenemedi.";return;}
  questions.forEach((q,i)=>{
-  const box=document.createElement("article");box.className="q";box.dataset.q=String(i);
-  const title=document.createElement("p");title.textContent=(i+1)+". "+q.q;box.append(title);
-  q.a.forEach((option,j)=>{const b=document.createElement("button");b.type="button";b.className="option";b.dataset.answer=String(j);b.textContent=option;b.addEventListener("click",()=>{box.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");});box.append(b)});
+  const box=document.createElement("article");box.className="q";box.dataset.q=String(i);box.setAttribute("role","group");box.setAttribute("aria-labelledby","storyQuestionTitle"+i);
+  const title=document.createElement("p");title.id="storyQuestionTitle"+i;title.textContent=(i+1)+". "+q.q;box.append(title);
+  q.a.forEach((option,j)=>{const b=document.createElement("button");b.type="button";b.className="option";b.dataset.answer=String(j);b.setAttribute("aria-pressed","false");b.textContent=option;b.addEventListener("click",()=>{box.querySelectorAll(".option").forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false");});b.classList.add("selected");b.setAttribute("aria-pressed","true");});box.append(b)});
   const feedback=document.createElement("div");feedback.className="feedback";feedback.id="storyFeedback"+i;box.append(feedback);root.append(box);
  });
  $("storyFeedback").textContent="";$("storyCheck").disabled=false;$("storyCheck").textContent="Testi değerlendir";
