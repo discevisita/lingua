@@ -119,3 +119,17 @@ button:not(:disabled):active{transform:translateY(1px)}
   .module-shell .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:370px){.module-shell .course-grid{grid-template-columns:1fr}}
+
+
+/* Unified three-column module header: module identity | LINGUA wordmark | module destination. */
+.module-top-wrap{width:100%;margin:0 auto 18px!important;padding:0!important}
+.module-top-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.48fr) minmax(0,1fr)!important;align-items:stretch!important;gap:clamp(8px,1.6vw,16px)!important;width:100%;min-height:clamp(72px,10vw,104px)!important;padding:0!important;background:transparent!important}
+.module-slot-left,.module-slot-right{display:flex!important;align-items:stretch!important;justify-content:stretch!important;min-width:0!important;visibility:visible!important}
+.module-name-button,.module-side-button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:100%!important;padding:10px clamp(7px,1.5vw,20px)!important;border:2px solid #91a9d0!important;border-radius:clamp(16px,2.5vw,30px)!important;background:#293c58!important;color:#f6f8ff!important;font:800 clamp(12px,2.1vw,22px)/1.15 system-ui,sans-serif!important;letter-spacing:.045em!important;text-align:center!important;text-decoration:none!important;white-space:normal!important;box-shadow:none!important;box-sizing:border-box!important}
+.module-side-button{letter-spacing:0!important}
+.module-center-home,.platform-home-link.module-center-home{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:100%!important;padding:clamp(7px,1.2vw,13px)!important;border:3px solid #91a9d0!important;border-radius:clamp(18px,3vw,34px)!important;background:#293c58!important;box-shadow:none!important;box-sizing:border-box!important;text-decoration:none!important;overflow:hidden!important}
+.lingua-wordmark{display:block;width:100%;height:auto;max-height:clamp(54px,7vw,82px);object-fit:contain}
+.module-name-button:focus-visible,.module-side-button:focus-visible,.module-center-home:focus-visible{outline:3px solid #b8ceff!important;outline-offset:3px!important}
+@media(max-width:700px){.module-top-wrap{margin-bottom:14px!important}.module-top-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.48fr) minmax(0,1fr)!important;gap:clamp(5px,1.4vw,9px)!important;min-height:clamp(62px,16vw,78px)!important}.module-name-button,.module-side-button{padding:7px 4px!important;border-width:1.5px!important;border-radius:15px!important;font-size:clamp(10px,2.8vw,15px)!important;letter-spacing:.015em!important}.module-center-home,.platform-home-link.module-center-home{padding:5px!important;border-width:2px!important;border-radius:17px!important}.lingua-wordmark{max-height:60px}}
+@media(max-width:350px){.module-top-grid{gap:4px!important}.module-name-button,.module-side-button{font-size:9px!important}.module-center-home,.platform-home-link.module-center-home{padding:3px!important}}
+@media(prefers-reduced-motion:reduce){.module-name-button,.module-side-button,.module-center-home{transition:none!important}}
