@@ -633,7 +633,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v48/);
+  assert.match(sw, /lingua-platform-v49/);
   assert.match(sw, /language-data\.js\?v=20/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=14/);
@@ -707,7 +707,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v48/);
+  assert.match(sw, /lingua-platform-v49/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
 
@@ -860,7 +860,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=35/);
   assert.match(read("context/index.html"), /app\.js\?v=15/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v48/);
+  assert.match(sw, /lingua-platform-v49/);
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
@@ -889,4 +889,14 @@ test("Lexis frequency priority list contains no duplicate entries", () => {
   const priority = vm.runInNewContext(data.slice(start + marker.length, end));
   const normalized = priority.map((word) => String(word).trim().toLocaleLowerCase("en"));
   assert.equal(new Set(normalized).size, normalized.length);
+});
+
+test("Homepage brand logo scales cleanly across desktop and iPhone widths", () => {
+  const root = read("index.html");
+  const css = read("css/platform.css");
+  assert.match(root, /class="brand-symbol"/);
+  assert.match(root, /class="brand-name">LINGUA/);
+  assert.match(css, /brand-symbol\{[^}]*width:clamp\(/);
+  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.brand-symbol\{width:66px\}/);
+  assert.match(css, /\.brand-subtitle\{[^}]*letter-spacing/);
 });

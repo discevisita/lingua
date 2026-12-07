@@ -16,3 +16,13 @@ footer{color:#8e9ab1;font-size:12px;line-height:1.6;margin-top:auto;padding-top:
 @media(min-width:681px) and (max-width:900px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.app:last-child{grid-column:1/-1}}
 @media(max-width:680px){body{padding:18px;min-height:100vh;min-height:100svh}main{min-height:calc(100vh - 36px);min-height:calc(100svh - 36px)}.apps{grid-template-columns:1fr;gap:14px}.app{min-height:150px!important;padding:20px!important}footer{margin-top:28px;padding-top:0}}
 @media(prefers-reduced-motion:reduce){a.app{transition:none}}
+
+
+.brand-header{display:flex;justify-content:center;text-align:center;padding:8px 4px 24px}
+.brand-lockup{display:flex;flex-direction:column;align-items:center;gap:0}
+.brand-symbol{display:block;width:clamp(68px,8vw,96px);height:auto;margin-bottom:2px;filter:drop-shadow(0 5px 14px rgba(35,145,255,.22))}
+.brand-name{font-size:clamp(42px,6vw,64px);font-weight:850;letter-spacing:.11em;line-height:1;color:#f5f8ff;text-shadow:0 4px 22px rgba(37,130,255,.2)}
+.brand-subtitle{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;color:#b9c8e7;font-size:clamp(9px,1.4vw,12px);font-weight:700;letter-spacing:.24em}
+.brand-subtitle span{display:block;width:clamp(20px,5vw,54px);height:1px;background:linear-gradient(90deg,transparent,#299dff)}
+.brand-subtitle span:last-child{transform:rotate(180deg)}
+@media(max-width:680px){.brand-header{padding:4px 0 20px}.brand-symbol{width:66px}.brand-name{font-size:42px}.brand-subtitle{letter-spacing:.16em;gap:8px}}

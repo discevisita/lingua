@@ -1,4 +1,4 @@
-const CACHE='lingua-platform-v48';
+const CACHE='lingua-platform-v49';
 const FILES=[
  './','./index.html','./css/platform.css','./css/theme.css?v=6',
  './shared/data/language-data.js?v=20','./shared/core/learning-store.js?v=1','./shared/core/american-speech.js?v=1',
