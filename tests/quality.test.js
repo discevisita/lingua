@@ -721,7 +721,7 @@ test("Stage 7 Lexis deck tabs and Context playback/translation controls announce
   const contextHtml = read("context/index.html");
   const contextApp = read("context/js/app.js");
   assert.match(lexisHtml, /data-deck="words" aria-pressed="true"/);
-  assert.match(lexisApp, /setAttribute\('aria-pressed',String\(active\)\)/);
+  assert.match(lexisApp, /setAttribute\("aria-pressed",String\(active\)\)/);
   assert.match(contextHtml, /id="showTranslation"[^>]*aria-expanded="false"[^>]*aria-controls="readTranslation"/);
   assert.match(contextHtml, /id="listenStory"[^>]*aria-pressed="false"/);
   assert.match(contextApp, /setAttribute\("aria-expanded",String\(show\)\)/);
