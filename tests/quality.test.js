@@ -737,5 +737,5 @@ test("Stage 7 Lexis deck tabs and Context playback/translation controls announce
   assert.match(contextApp, /setAttribute\("aria-expanded",String\(show\)\)/);
   assert.match(contextApp, /setAttribute\("aria-pressed","true"\)/);
   assert.match(contextApp, /setAttribute\("aria-pressed","false"\)/);
-  assert.match(contextApp, /function stopStoryPlayback\(\)[^}]*setAttribute\("aria-pressed","false"\)/);
+  assert.match(contextApp, /function stopStoryPlayback\(\)[^\n]*setAttribute\("aria-pressed","false"\)/);
 });
