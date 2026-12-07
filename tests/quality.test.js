@@ -620,12 +620,12 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v42/);
+  assert.match(sw, /lingua-platform-v43/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=13/);
   assert.match(sw, /pathway\/js\/app\.js\?v=33/);
-  assert.match(sw, /context\/js\/app\.js\?v=13/);
+  assert.match(sw, /context\/js\/app\.js\?v=14/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
   assert.match(sw, /pathway\/css\/app\.css\?v=9/);
@@ -772,4 +772,20 @@ test("Stage 7 Pathway navigation names its return action and restores keyboard f
   assert.match(app, /\$\("lessonTitle"\)\.focus\(\)/);
   assert.match(app, /if\(returnTarget\)returnTarget\.focus\(\)/);
   assert.match(app, /if\(firstLevel\)firstLevel\.focus\(\)/);
+});
+
+
+test("Context announces each comprehension answer and identifies correct, wrong, and unanswered results", () => {
+  const app = read("context/js/app.js");
+  const css = read("context/css/app.css");
+  assert.match(app, /feedback\.setAttribute\("role","status"\)/);
+  assert.match(app, /feedback\.setAttribute\("aria-live","polite"\)/);
+  assert.match(app, /feedback\.setAttribute\("aria-atomic","true"\)/);
+  assert.match(app, /feedback\.setAttribute\("aria-label","Soru "\+\(i\+1\)\+" geri bildirimi"\)/);
+  assert.match(app, /feedback\.textContent="Doğru\."/);
+  assert.match(app, /feedback\.textContent="Yanlış\. Doğru yanıt: "\+q\.a\[q\.c\]/);
+  assert.match(app, /feedback\.textContent="Yanıtlanmadı\. Doğru yanıt: "\+q\.a\[q\.c\]/);
+  assert.match(css, /#storyQuestions \.feedback\.correct/);
+  assert.match(css, /#storyQuestions \.feedback\.wrong/);
+  assert.match(css, /#storyQuestions \.feedback\.unanswered/);
 });
