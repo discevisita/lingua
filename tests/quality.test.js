@@ -958,11 +958,12 @@ test("PATHWAY centered home control uses the LINGUA globe-book logo and matching
 });
 
 
-test("Pathway lesson topic view omits the non-functional step-by-step thinking section", () => {
+test("Pathway omits the impractical object-count speaking task when no useful task is authored", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(!app.includes('<h3>3. Adım adım düşün</h3>'));
+  assert.ok(!app.includes("Çevrendeki beş nesnenin tekil ve çoğul biçimini söyle."));
+  assert.ok(app.includes("(coaching[2]?'<h3>6. Konuşma pratiği</h3>"));
+  assert.ok(app.includes('"t":""'));
   assert.ok(app.includes('<h3>3. Örnekler ve Türkçe karşılıkları</h3>'));
   assert.ok(app.includes('<h3>4. Sık yapılan hata</h3>'));
   assert.ok(app.includes('<h3>5. Öğretmen notu</h3>'));
-  assert.ok(app.includes('<h3>6. Konuşma pratiği</h3>'));
 });
