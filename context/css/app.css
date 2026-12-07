@@ -411,3 +411,6 @@ button.module-name-button{cursor:pointer}
  .module-name-button,.active-lesson-badge{font-size:clamp(11px,3.2vw,15px)!important}
  .module-center-home{padding:6px 8px!important;gap:7px!important}
 }
+
+/* Context playback and translation controls: equal-width, equal-height compact actions. */
+.reading-controls{align-items:stretch;flex-wrap:nowrap}.reading-controls button{min-width:0;min-height:44px;overflow-wrap:anywhere}
