@@ -437,7 +437,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=3"), file + " must load the shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=4"), file + " must load the shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -620,7 +620,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v36/);
+  assert.match(sw, /lingua-platform-v37/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=12/);
@@ -649,7 +649,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-slot-left,\.module-slot-right\{min-width:0!important/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
-    assert.match(html, /theme\.css\?v=3/);
+    assert.match(html, /theme\.css\?v=4/);
   }
 });
 
@@ -695,7 +695,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v36/);
+  assert.match(sw, /lingua-platform-v37/);
   assert.match(sw, /pathway\/js\/app\.js\?v=32/);
 });
 
@@ -712,4 +712,14 @@ test("Stage 7 applies one shared button standard across modules and removes besp
   assert.ok(!context.includes('id="nextReadTop" aria-label="Sonraki hikâye" title="Sonraki hikâye" style='));
   assert.ok(context.includes('id="prevRead"') && context.includes('class="secondary"'));
   assert.ok(context.includes('id="nextRead"') && context.includes('class="primary"'));
+});
+
+
+test("Stage 7 common action buttons share accessible hit-target geometry", () => {
+  const theme = read("css/theme.css");
+  for (const selector of [".tabs button",".nav button",".actions button",".filters button",".topic-button",".option",".reading-controls button",".story-navigation button",".skill-controls button",".listening-controls button",".speak-button",".lesson-return"]) {
+    assert.ok(theme.includes(selector), "Missing shared button geometry for "+selector);
+  }
+  assert.ok(theme.includes("min-height:44px"));
+  assert.ok(theme.includes("border-radius:12px"));
 });
