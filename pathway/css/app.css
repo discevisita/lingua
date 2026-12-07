@@ -706,3 +706,25 @@ button.module-name-button{cursor:pointer}
  .module-name-button,.active-lesson-badge{font-size:clamp(11px,3.2vw,15px)!important}
  .module-center-home{padding:6px 8px!important;gap:7px!important}
 }
+
+
+/* High-contrast lesson controls: preserve layout, use white surfaces and black labels. */
+.detail button:not(.lesson-return){
+ background:#FFFFFF!important;
+ color:#111111!important;
+ border:1px solid #B8C2D1!important;
+ text-shadow:none!important;
+ box-shadow:0 1px 2px rgba(0,0,0,.10)!important;
+}
+.detail button:not(.lesson-return):hover{background:#F7F9FC!important;color:#111111!important}
+.detail button:not(.lesson-return):active{background:#E9EEF5!important;color:#111111!important}
+.detail button:not(.lesson-return):disabled{
+ background:#FFFFFF!important;
+ color:#666666!important;
+ border:1px dashed #AAB3C0!important;
+ opacity:1!important;
+ cursor:not-allowed!important;
+ box-shadow:none!important;
+}
+.detail button.option.selected{background:#FFFFFF!important;color:#111111!important;border:2px solid #111111!important;box-shadow:inset 0 0 0 1px #FFFFFF!important}
+.detail button:focus-visible{outline:2px solid #111111!important;outline-offset:3px}
