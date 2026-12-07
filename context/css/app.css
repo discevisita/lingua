@@ -411,3 +411,35 @@ button.module-name-button{cursor:pointer}
  .module-name-button,.active-lesson-badge{font-size:clamp(11px,3.2vw,15px)!important}
  .module-center-home{padding:6px 8px!important;gap:7px!important}
 }
+
+
+/* Context reading actions: equal-width, equal-height paired controls on every viewport. */
+.reading-controls{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:10px;
+}
+.reading-controls button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  min-height:64px;
+  height:100%;
+  padding:10px 12px;
+  text-align:center;
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+@media(max-width:700px){
+  .reading-controls{gap:9px}
+  .reading-controls button{min-height:76px;padding:10px 9px}
+}
+@media(max-width:350px){
+  .reading-controls{gap:7px}
+  .reading-controls button{font-size:15px;padding:9px 6px}
+}
