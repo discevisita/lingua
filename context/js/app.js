@@ -125,10 +125,19 @@ function renderQuestion(){
  questions.forEach((q,i)=>{
   const box=document.createElement("article");box.className="q";box.dataset.q=String(i);box.setAttribute("role","group");box.setAttribute("aria-labelledby","storyQuestionTitle"+i);
   const title=document.createElement("p");title.id="storyQuestionTitle"+i;title.textContent=(i+1)+". "+q.q;box.append(title);
-  q.a.forEach((option,j)=>{const b=document.createElement("button");b.type="button";b.className="option";b.dataset.answer=String(j);b.setAttribute("aria-pressed","false");b.textContent=option;b.addEventListener("click",()=>{box.querySelectorAll(".option").forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false");});b.classList.add("selected");b.setAttribute("aria-pressed","true");});box.append(b)});
+  q.a.forEach((option,j)=>{const b=document.createElement("button");b.type="button";b.className="option";b.dataset.answer=String(j);const savedAnswer=state.storyDrafts?.[state.read]?.[i];if(Number(savedAnswer)===j){b.classList.add("selected");b.setAttribute("aria-pressed","true");}else b.setAttribute("aria-pressed","false");b.textContent=option;b.addEventListener("click",()=>{box.querySelectorAll(".option").forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false");});b.classList.add("selected");b.setAttribute("aria-pressed","true");if(!state.storyDrafts)state.storyDrafts={};if(!Array.isArray(state.storyDrafts[state.read]))state.storyDrafts[state.read]=[];state.storyDrafts[state.read][i]=j;if(state.storyAttempts)delete state.storyAttempts[state.read];save();});box.append(b)});
   const feedback=document.createElement("div");feedback.className="feedback";feedback.id="storyFeedback"+i;feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");feedback.setAttribute("aria-atomic","true");feedback.setAttribute("aria-label","Soru "+(i+1)+" geri bildirimi");box.append(feedback);root.append(box);
  });
  $("storyFeedback").textContent="";$("storyFeedback").setAttribute("role","status");$("storyFeedback").setAttribute("aria-live","polite");$("storyCheck").disabled=false;$("storyCheck").textContent="Testi değerlendir";
+ const completed=state.storyResults?.[state.read];
+ const attempt=state.storyAttempts?.[state.read];
+ if(completed?.complete){
+  $("storyFeedback").textContent="Kaydedilmiş sonuç: "+completed.correct+"/"+completed.total+" doğru · %"+completed.score;
+  $("storyCheck").disabled=true;$("storyCheck").textContent="Test tamamlandı";
+  root.querySelectorAll(".option").forEach(button=>button.disabled=true);
+ }else if(attempt){
+  $("storyFeedback").textContent="Son deneme: Doğru "+attempt.correct+" · Boş "+attempt.blank+" · Yanlış "+(attempt.wrong.length?attempt.wrong.join("; "):"Yok")+" · Kalan soruları yanıtlayıp tekrar değerlendir.";
+ }
 }
 $("storyCheck").onclick=()=>{
  if($("storyCheck").disabled)return;
@@ -139,6 +148,9 @@ $("storyCheck").onclick=()=>{
  if(selected){answeredCount++;const ok=Number(selected.dataset.answer)===Number(q.c);if(ok){correct++;feedback.textContent="Doğru.";feedback.classList.add("correct");feedback.dataset.result="correct";}else{wrong.push((i+1)+"-"+q.a[q.c]);feedback.textContent="Yanlış. Doğru yanıt: "+q.a[q.c];feedback.classList.add("wrong");feedback.dataset.result="wrong";}}else{feedback.textContent="Yanıtlanmadı. Doğru yanıt: "+q.a[q.c];feedback.classList.add("unanswered");feedback.dataset.result="unanswered";}
  });
  const blank=questions.length-answeredCount;
+ if(!state.storyAttempts)state.storyAttempts={};
+ state.storyAttempts[state.read]={correct,answered:answeredCount,blank,total:questions.length,wrong:wrong.slice(),complete:blank===0,score:blank===0?Math.round(correct/questions.length*100):null};
+ save();
  $("storyFeedback").textContent="Doğru: "+correct+" · Boş: "+blank+" · Yanlış: "+(wrong.length?wrong.join("; "):"Yok");
  $("storyFeedback").style.color=wrong.length?"var(--bad)":"var(--good)";
  if(blank>0)return;
@@ -147,6 +159,7 @@ $("storyCheck").onclick=()=>{
  if(!Array.isArray(state.readDone))state.readDone=[];if(!state.readDone.includes(state.read))state.readDone.push(state.read);
  if(!Array.isArray(state.levelTrack.reads))state.levelTrack.reads=[];if(!state.levelTrack.reads.includes(state.read))state.levelTrack.reads.push(state.read);
  state.storyResults[state.read]={complete:true,score,total:questions.length,correct};
+ state.storyAttempts[state.read]={correct,answered:answeredCount,blank:0,total:questions.length,wrong:wrong.slice(),complete:true,score};
  const completedResults=Object.values(state.storyResults).filter(x=>x&&x.complete);
  state.levelTrack.answered=completedResults.reduce((n,x)=>n+(Number(x.total)||0),0);
  state.levelTrack.correct=completedResults.reduce((n,x)=>n+(Number.isFinite(Number(x.correct))?Number(x.correct):Math.round((Number(x.score)||0)*(Number(x.total)||0)/100)),0);
