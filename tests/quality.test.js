@@ -153,6 +153,7 @@ test("Pathway four-skill lesson interactions remain in source", () => {
   assert.match(html, /american-speech\.js/);
   assert.match(app, /data-skill-transcript/);
   assert.match(app, /data-skill-listen/);
+  assert.match(app, /querySelector\("\.skill-transcript"\)\?\.textContent/);
   assert.match(app, /data-speaking-record/);
   assert.match(app, /data-speaking-playback/);
   assert.match(app, /getUserMedia/);
