@@ -42,8 +42,7 @@
   return waitForVoice().then(voice=>{
    if(ticket!==speechGeneration)return false;
    utterance.lang="en-US";if(voice)utterance.voice=voice;
-   const rate=Number.isFinite(utterance.rate)?utterance.rate:.94;
-   utterance.rate=Math.max(.90,Math.min(1,rate));utterance.pitch=Number.isFinite(utterance.pitch)?utterance.pitch:1;
+   utterance.rate=.94;utterance.pitch=Number.isFinite(utterance.pitch)?utterance.pitch:1;
    window.speechSynthesis.speak(utterance);return true;
   });
  }
