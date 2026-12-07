@@ -671,7 +671,7 @@ test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const context = read("context/js/app.js");
   assert.match(pathway, /aria-pressed="false"/);
   assert.match(pathway, /setAttribute\("aria-pressed",String\(active\)\)/);
-  assert.match(pathway, /setAttribute\('aria-expanded',String\(!panel.hidden\)\)/);
+  assert.match(pathway, /setAttribute\("aria-expanded",String\(!panel.hidden\)\)/);
   assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
   assert.ok(context.includes("aria-pressed") && context.includes("aria-labelledby"));
   assert.match(context, /aria-pressed/);
