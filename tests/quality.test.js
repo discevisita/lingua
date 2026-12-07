@@ -1023,11 +1023,18 @@ test("A1-10 sample lesson preserves four distinct skill sections and sequential 
   for (const section of ["reading:", "listening:", "speaking:", "writing:"]) {
     assert.ok(skillData.includes(section), "A1-10 must retain " + section.replace(":", "") + " practice");
   }
-  const renderer = source.slice(skillDataEnd, source.indexOf("\\nfunction openLesson(id){", skillDataEnd));
+  const renderer = source.slice(skillDataEnd, source.indexOf("\nfunction openLesson(id){", skillDataEnd));
   for (const heading of ["1. Reading", "2. Listening", "3. Speaking", "4. Writing"]) {
     assert.ok(renderer.includes(heading), "four-skill renderer must include " + heading);
   }
   assert.ok(source.includes("data-speak-sequence"), "lesson examples should support sequential playback");
   assert.ok(source.includes('utterance.lang="en-US"'), "sequential lesson audio must use American English");
   assert.ok(source.includes('data-skill-answer'), "reading and listening comprehension answers must be revealable");
+});
+
+test("A1-10 professions are added to the shared Lexis vocabulary", () => {
+  const lexical = read("shared/data/language-data.js");
+  for (const word of ["nurse", "engineer", "student", "teacher"]) {
+    assert.ok(lexical.includes('"front":"' + word + '"'), word + " should be available in the central Lexis word bank");
+  }
 });
