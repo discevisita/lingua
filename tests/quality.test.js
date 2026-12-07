@@ -204,9 +204,9 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=23/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=23/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=42/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=24/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=24/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=43/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -486,7 +486,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
   assert.match(read("context/index.html"), /app\.css\?v=5/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=42/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=43/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -650,11 +650,11 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v63/);
-  assert.match(sw, /language-data\.js\?v=23/);
+  assert.match(sw, /lingua-platform-v64/);
+  assert.match(sw, /language-data\.js\?v=24/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=42/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=43/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
@@ -665,7 +665,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=23/);
+    assert.match(html, /language-data\.js\?v=24/);
   }
 });
 
@@ -724,8 +724,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v63/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=42/);
+  assert.match(sw, /lingua-platform-v64/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=43/);
 });
 
 
@@ -874,12 +874,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.match(read("pathway/index.html"), /app\.js\?v=42/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=43/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v63/);
+  assert.match(sw, /lingua-platform-v64/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=42/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=43/);
 });
 
 
@@ -1012,4 +1012,29 @@ test("Explicit a.m./p.m. details are preserved in Pathway time-question answers"
   assert.ok(app.includes('opts:["At 6 p.m.","At 8 a.m.","At 8 p.m."],a:0'));
   assert.ok(!app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opened","is opening"],a:1'));
   assert.ok(app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opening","open"],a:0'));
+});
+
+test("A1-10 sample lesson preserves four distinct skill sections and sequential American audio", () => {
+  const source = read("pathway/js/app.js");
+  const skillDataStart = source.indexOf("const fourSkillData={");
+  const skillDataEnd = source.indexOf("function buildFourSkillPractice(l){", skillDataStart);
+  assert.ok(skillDataStart >= 0 && skillDataEnd > skillDataStart, "A1-10 four-skill practice data should exist");
+  const skillData = source.slice(skillDataStart, skillDataEnd);
+  for (const section of ["reading:", "listening:", "speaking:", "writing:"]) {
+    assert.ok(skillData.includes(section), "A1-10 must retain " + section.replace(":", "") + " practice");
+  }
+  const renderer = source.slice(skillDataEnd, source.indexOf("\nfunction openLesson(id){", skillDataEnd));
+  for (const heading of ["1. Reading", "2. Listening", "3. Speaking", "4. Writing"]) {
+    assert.ok(renderer.includes(heading), "four-skill renderer must include " + heading);
+  }
+  assert.ok(source.includes("data-speak-sequence"), "lesson examples should support sequential playback");
+  assert.ok(source.includes('utterance.lang="en-US"'), "sequential lesson audio must use American English");
+  assert.ok(source.includes('data-skill-answer'), "reading and listening comprehension answers must be revealable");
+});
+
+test("A1-10 professions are added to the shared Lexis vocabulary", () => {
+  const lexical = read("shared/data/language-data.js");
+  for (const word of ["nurse", "engineer", "student", "teacher"]) {
+    assert.ok(lexical.includes('"front":"' + word + '"'), word + " should be available in the central Lexis word bank");
+  }
 });
