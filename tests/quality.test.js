@@ -869,9 +869,11 @@ test("Lexis displays each repeated word, phrase, and full sentence only once", (
 
 test("Lexis frequency priority list contains no duplicate entries", () => {
   const data = read("shared/data/language-data.js");
-  const match = data.match(/window\\.WORD_DISPLAY_PRIORITY\\s*=\\s*(\\[[\\s\\S]*?\\]);/);
-  assert.ok(match, "frequency priority list should exist");
-  const priority = vm.runInNewContext(match[1]);
+  const marker = "window.WORD_DISPLAY_PRIORITY = ";
+  const start = data.indexOf(marker);
+  const end = data.indexOf("];", start) + 1;
+  assert.ok(start >= 0 && end > start, "frequency priority list should exist");
+  const priority = vm.runInNewContext(data.slice(start + marker.length, end));
   const normalized = priority.map((word) => String(word).trim().toLocaleLowerCase("en"));
   assert.equal(new Set(normalized).size, normalized.length);
 });
