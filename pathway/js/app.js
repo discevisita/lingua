@@ -1574,10 +1574,36 @@ function buildSupplementalQuiz(lesson,currentCount){
 let speakingRecorder=null,speakingStream=null,speakingChunks=[],speakingObjectUrl=null,speakingAudio=null;
 const fourSkillData={
 "a1-10":{
-reading:{text:"Hi, I'm Jordan. I'm 28 years old, and I'm from Chicago. I live in Boston now. I'm a nurse, and my sister is a teacher. We're at a conference this week.",questions:[{q:"Jordan nereli?",a:"Chicago"},{q:"Jordan'ın mesleği ne?",a:"A nurse / hemşire"}]},
-listening:{text:"Hello, I'm Maya. I'm from Seattle, but I'm in New York now. I'm a student. My parents are at the hotel, and my brother is with me.",questions:[{q:"Maya şu anda nerede?",a:"New York"},{q:"Maya'nın ailesinden kimler otelde?",a:"Anne ve babası"}]},
-speaking:{prompt:"Kendini tanıt: adını, nereli olduğunu, yaşadığın yeri, mesleğini/öğrenci olduğunu ve nasıl hissettiğini söyle.",starter:"Hi, I'm ... I'm from ... I live in ... I'm a ... I'm ... today."},
-writing:{prompt:"Kendin hakkında 4–5 cümle yaz. Adını, nereli olduğunu, yaşadığın yeri, mesleğini/öğrenciliğini ve yaşını ekle."}
+reading:{
+text:"Hi, I'm Jordan. I'm 28 years old, and I'm from Chicago. I live in Boston now. I'm a nurse at a local hospital. My sister, Mia, is a teacher. She's 31. We're both in Boston this week for a work conference.",
+questions:[
+{q:"Where is Jordan from?",a:"Chicago."},
+{q:"Where does Jordan live now?",a:"Boston."},
+{q:"What does Jordan do?",a:"Jordan is a nurse."},
+{q:"What does Jordan's sister do?",a:"She's a teacher."}
+],
+focus:"İlk okumada kişi, şehir ve meslek bilgilerini bul. İkinci okumada am, is ve are biçimlerinin hangi öznelerle kullanıldığını fark et."
+},
+listening:{
+text:"Maya: Hi, I'm Maya. Nice to meet you.\nAlex: Nice to meet you, too. I'm Alex. Are you from around here?\nMaya: No, I'm from Seattle, but I live in New York now. I'm a student at City College.\nAlex: Oh, nice. I'm from Denver. I'm here with my sister.\nMaya: Is your sister a student, too?\nAlex: No, she isn't. She's a teacher.\nMaya: Great. We're here for the same conference.",
+questions:[
+{q:"Where is Maya from?",a:"Seattle."},
+{q:"Where does Maya live now?",a:"New York."},
+{q:"Where is Alex from?",a:"Denver."},
+{q:"What does Alex's sister do?",a:"She's a teacher."}
+],
+focus:"İlk dinlemede genel anlamı yakala. İkinci dinlemede şehirleri, kişilerin nereli olduğunu ve meslekleri not et."
+},
+speaking:{
+prompt:"Kendini tanıtan 5–6 cümlelik kısa bir konuşma yap. Adını, nereli olduğunu, şu anda nerede yaşadığını, mesleğini veya öğrenci olduğunu ve istersen yaşını ya da bugünkü durumunu söyle. Cümleleri ezberden değil, kendi bilgilerinle kur.",
+starter:"Hi, I'm ... . I'm from ... . I live in ... . I'm a ... . I'm ... years old. I'm ... today.",
+targets:["En az 5 anlaşılır cümle kurdum.","I am / I'm ve diğer am-is-are biçimlerini doğru kullandım.","Nereli olduğumu ve nerede yaşadığımı ayırt ederek söyledim.","Mesleğimi veya öğrenci olduğumu doğru ifade ettim."]
+},
+writing:{
+prompt:"Kendini tanıtan 5–6 cümlelik kısa bir paragraf yaz (yaklaşık 35–45 kelime). Adını, nereli olduğunu, şu anda nerede yaşadığını ve mesleğini/öğrenciliğini anlat. İstersen yaşını ve bir aile üyesini de ekle. Verilen başlangıcı kendi bilgilerinle tamamlayabilirsin.",
+starter:"Hi, I'm ... .",
+checklist:["Her cümlede özne ile am/is/are uyumunu kontrol ettim.","I'm from ... ile I'm ... (yaşadığım yer) anlamlarını karıştırmadım.","Meslekten önce gereken a/an kullanımını kontrol ettim.","Büyük harf, nokta ve yazım işaretlerini kontrol ettim."]
+}
 }
 };
 
@@ -1611,13 +1637,13 @@ function buildFourSkillPractice(l){
  const data=fourSkillData[l.id];
  if(data){
   const safe=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  return '<section class="four-skill-practice">'+
-   '<article class="skill-task reading-workshop"><h4>1. Reading</h4><p>Metni oku ve soruları yanıtla.</p><div class="skill-transcript" lang="en-US">'+safe(data.reading.text)+'</div>'+
-   data.reading.questions.map((q,i)=>'<div class="skill-question"><p>'+safe(q.q)+'</p><button type="button" class="btn secondary" data-skill-answer="reading-'+i+'" aria-expanded="false" aria-controls="readingAnswer'+i+'">Cevabı göster</button><p id="readingAnswer'+i+'" hidden>'+safe(q.a)+'</p></div>').join('')+'</article>'+
-   '<article class="skill-task listening-workshop"><h4>2. Listening</h4><p>Metni dinle; önce yazıyı gizleyerek anlamaya çalış.</p><div class="skill-transcript" lang="en-US" hidden>'+safe(data.listening.text)+'</div><div class="skill-controls"><button type="button" class="btn secondary" data-skill-transcript aria-expanded="false">Metni göster</button><button type="button" class="btn secondary" data-skill-listen data-idle-label="Dinle">Dinle</button></div>'+
-   data.listening.questions.map((q,i)=>'<div class="skill-question"><p>'+safe(q.q)+'</p><button type="button" class="btn secondary" data-skill-answer="listening-'+i+'" aria-expanded="false" aria-controls="listeningAnswer'+i+'">Cevabı göster</button><p id="listeningAnswer'+i+'" hidden>'+safe(q.a)+'</p></div>').join('')+'</article>'+
-   '<article class="skill-task speaking-workshop"><h4>3. Speaking</h4><p>'+safe(data.speaking.prompt)+'</p><p lang="en-US">'+safe(data.speaking.starter)+'</p><div class="speaking-recorder"><button type="button" class="btn primary" data-speaking-record>Kaydı başlat</button><button type="button" class="btn secondary" data-speaking-play disabled>Kaydı dinle</button><audio data-speaking-playback hidden></audio></div></article>'+
-   '<article class="skill-task writing-workshop"><h4>4. Writing</h4><p>'+safe(data.writing.prompt)+'</p><textarea class="skill-writing" data-skill-writing rows="5" aria-label="İngilizce yazma çalışması" placeholder="İngilizce metnini yaz...">'+safe(progress[l.id]?.writingDraft||'')+'</textarea></article></section>';
+  const answerList=(items,prefix)=>items.map((q,i)=>'<div class="skill-question"><p>'+safe(q.q)+'</p><button type="button" class="btn secondary" data-skill-answer="'+prefix+'-'+i+'" aria-expanded="false" aria-controls="'+prefix+'Answer'+i+'">Cevabı göster</button><p id="'+prefix+'Answer'+i+'" hidden>'+safe(q.a)+'</p></div>').join('');
+  const checklist=(items)=>'<ul class="skill-checklist">'+items.map(item=>'<li>'+safe(item)+'</li>').join('')+'</ul>';
+  return '<section class="four-skill-practice" aria-label="Dört beceri çalışması">'+
+   '<article class="skill-task reading-workshop"><h4>1. Reading</h4><p>Metni önce sözlük kullanmadan oku. Soruları yanıtla; ardından metne dönüp bilgilerini kontrol et.</p><p class="skill-focus">'+safe(data.reading.focus)+'</p><div class="skill-transcript" lang="en-US">'+safe(data.reading.text)+'</div>'+answerList(data.reading.questions,"reading")+'</article>'+
+   '<article class="skill-task listening-workshop"><h4>2. Listening</h4><p>Önce metni görmeden Dinle düğmesine bas. İlk dinlemede genel anlamı, ikinci dinlemede kişi ve yer bilgilerini yakala. Sonra soruları yanıtla.</p><p class="skill-focus">'+safe(data.listening.focus)+'</p><div class="skill-transcript" lang="en-US" hidden>'+safe(data.listening.text)+'</div><div class="skill-controls"><button type="button" class="btn secondary" data-skill-transcript aria-expanded="false">Metni göster</button><button type="button" class="btn secondary" data-skill-listen data-idle-label="Dinle">Dinle</button></div>'+answerList(data.listening.questions,"listening")+'</article>'+
+   '<article class="skill-task speaking-workshop"><h4>3. Speaking</h4><p>'+safe(data.speaking.prompt)+'</p><p lang="en-US">'+safe(data.speaking.starter)+'</p>'+checklist(data.speaking.targets)+'<div class="speaking-recorder"><button type="button" class="btn primary" data-speaking-record>Kaydı başlat</button><button type="button" class="btn secondary" data-speaking-play disabled>Kaydı dinle</button><audio data-speaking-playback hidden></audio></div></article>'+
+   '<article class="skill-task writing-workshop"><h4>4. Writing</h4><p>'+safe(data.writing.prompt)+'</p><p lang="en-US">'+safe(data.writing.starter)+'</p><textarea class="skill-writing" data-skill-writing rows="6" aria-label="İngilizce yazma çalışması" placeholder="İngilizce paragrafını buraya yaz...">'+safe(progress[l.id]?.writingDraft||'')+'</textarea><small data-writing-status aria-live="polite">Yazın otomatik kaydedilir.</small><h5>Yazını kontrol et</h5>'+checklist(data.writing.checklist)+'</article></section>';
  }
  const candidates=[],seen=new Set();
  const addSentence=item=>{let english="";if(Array.isArray(item))english=item[0]||"";else if(typeof item==="string")english=item.split(" — ")[0];english=String(english||"").trim();const key=english.toLocaleLowerCase("en");if(english&&/[A-Za-z]/.test(english)&&!seen.has(key)){seen.add(key);candidates.push(english);}};
@@ -1790,7 +1816,7 @@ function checkQuiz(l){
 }
 $("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
 
-$("lessonDetail").addEventListener("input",e=>{const field=e.target.closest("[data-skill-writing]");if(field&&activeLesson){progress[activeLesson]={...(progress[activeLesson]||{}),writingDraft:field.value};save();}});
+$("lessonDetail").addEventListener("input",e=>{const field=e.target.closest("[data-skill-writing]");if(field&&activeLesson){progress[activeLesson]={...(progress[activeLesson]||{}),writingDraft:field.value};save();const status=field.closest(".writing-workshop")?.querySelector("[data-writing-status]");if(status)status.textContent="Kaydedildi."; }});
 
 $("lessonDetail").addEventListener("click",e=>{
  const answer=e.target.closest("[data-skill-answer]");
