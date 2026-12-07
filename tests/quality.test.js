@@ -455,7 +455,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
     assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
-  assert.match(read("context/index.html"), /app\.css\?v=5/);
+  assert.match(read("context/index.html"), /app\.css\?v=4/);
   assert.match(read("pathway/index.html"), /app\.css\?v=9/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
@@ -649,7 +649,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-slot-left,\.module-slot-right\{min-width:0!important/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
-    assert.match(html, /theme\.css\?v=4/);
+    assert.match(html, /theme\.css\?v=5/);
   }
 });
 
