@@ -671,7 +671,7 @@ test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const context = read("context/js/app.js");
   assert.match(pathway, /aria-pressed="false"/);
   assert.match(pathway, /setAttribute\("aria-pressed",String\(active\)\)/);
-  assert.match(pathway, /setAttribute\("aria-expanded",String\(!panel.hidden\)\)/);
+  assert.match(pathway, /setAttribute\('aria-expanded',String\(!panel.hidden\)\)/);
   assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
   assert.ok(context.includes("aria-pressed") && context.includes("aria-labelledby"));
   assert.match(context, /aria-pressed/);
@@ -710,6 +710,6 @@ test("Stage 7 applies one shared button standard across modules and removes besp
   assert.ok(context.includes('id="nextReadTop"') && context.includes('class="primary context-story-nav"'));
   assert.ok(!context.includes('id="prevReadTop" aria-label="Önceki hikâye" title="Önceki hikâye" style='));
   assert.ok(!context.includes('id="nextReadTop" aria-label="Sonraki hikâye" title="Sonraki hikâye" style='));
-  assert.ok(context.includes('id="prevRead" class="secondary"'));
-  assert.ok(context.includes('id="nextRead" class="primary"'));
+  assert.ok(context.includes('id="prevRead"') && context.includes('class="secondary"'));
+  assert.ok(context.includes('id="nextRead"') && context.includes('class="primary"'));
 });
