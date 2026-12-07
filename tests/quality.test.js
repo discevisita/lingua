@@ -789,3 +789,35 @@ test("Context announces each comprehension answer and identifies correct, wrong,
   assert.match(css, /#storyQuestions \.feedback\.wrong/);
   assert.match(css, /#storyQuestions \.feedback\.unanswered/);
 });
+
+
+test("Context questions are story-specific, complete, and balanced", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES;
+  assert.equal(stories.length, 100, "Context should contain 100 stories");
+  assert.equal(stories.reduce((sum, story) => sum + story.questions.length, 0), 1000, "Context should contain 1,000 questions");
+  const stems = new Set();
+  const answerCounts = [0, 0, 0];
+  for (const story of stories) {
+    assert.ok(story.title && story.text && story.tr, "each story needs title, English text, and Turkish translation");
+    assert.equal(story.questions.length, 10, story.title + " should have 10 questions");
+    for (const question of story.questions) {
+      assert.ok(question.q && Array.isArray(question.a) && question.a.length === 3 && question.a.every(Boolean) && question.why);
+      assert.ok(Number.isInteger(question.c) && question.c >= 0 && question.c <= 2);
+      const stem = question.q.trim().toLowerCase().replace(/\\s+/g, " ");
+      assert.ok(!stems.has(stem), "duplicate Context question stem: " + question.q);
+      stems.add(stem);
+      answerCounts[question.c]++;
+    }
+  }
+  assert.deepEqual(answerCounts.slice().sort((a, b) => a - b), [333, 333, 334]);
+});
+
+test("The Wrong Suitcase question key matches the story", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const story = window.A2_STORIES.find((item) => item.title === "The Wrong Suitcase");
+  const question = story.questions.find((item) => item.q === "Who did he call?");
+  assert.equal(question.a[question.c], "The airline's baggage service desk");
+});
