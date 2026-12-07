@@ -241,7 +241,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=24/);
   assert.match(read("context/index.html"), /language-data\.js\?v=24/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=45/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=46/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -521,7 +521,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
   assert.match(read("context/index.html"), /app\.css\?v=5/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=45/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=46/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -909,7 +909,7 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.match(read("pathway/index.html"), /app\.js\?v=45/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=46/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v67/);
