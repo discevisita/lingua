@@ -437,13 +437,26 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=5"), file + " must load the shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=6"), file + " must load the shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
   assert.match(theme, /html\s*\{[^}]*background-image:\s*radial-gradient\(circle at top,#263653,#10131b 58%\)/s);
   assert.match(theme, /body\s*\{[^}]*min-height:\s*100dvh/s);
   assert.match(theme, /body\s*\{[^}]*background-image:\s*radial-gradient\(circle at top,#263653,#10131b 58%\)!important/s);
+});
+
+test("module pages share a responsive desktop content width and grid standard", () => {
+  for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
+    const html = read(file);
+    assert.match(html, /<main class="module-shell">/);
+    assert.ok(html.includes("theme.css?v=6"));
+  }
+  const theme = read("css/theme.css");
+  assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
+  assert.match(theme, /@media\(min-width:1100px\)[\s\S]*?course-grid:not\(\.level-view\)[\s\S]*?repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(theme, /course-grid\.level-view\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
+  assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
 
 test("Lexis, Context, and Pathway share the same centered three-slot header geometry", () => {
