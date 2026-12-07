@@ -284,6 +284,8 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
     ];
     const promptKeys = questions.map(q => String(q.q || "").trim().toLocaleLowerCase("en-US"));
     if (new Set(promptKeys).size !== promptKeys.length) failures.push(lesson.id + ": duplicate assessment prompts");
+    const normalizedPromptKeys = promptKeys.map(prompt => prompt.replace(/^tekrar:\s*/, ""));
+    if (new Set(normalizedPromptKeys).size !== normalizedPromptKeys.length) failures.push(lesson.id + ": repeated prompts hidden by a review prefix");
     if (questions.length < 3) failures.push(lesson.id + ": fewer than 3 questions");
     questions.forEach((q, index) => {
       const options = q && q.opts;
@@ -617,10 +619,10 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v30/);
+  assert.match(sw, /lingua-platform-v31/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=29/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=30/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=3/);
   assert.match(sw, /pathway\/css\/app\.css\?v=8/);
