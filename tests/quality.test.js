@@ -939,3 +939,22 @@ test("PATHWAY centered home control uses the LINGUA globe-book logo and matching
   assert.match(css, /\.module-center-home,[\s\S]*?border-radius:14px!important/);
   assert.match(css, /\.platform-home-logo\{display:block;width:clamp\(/);
 });
+
+
+test("All LINGUA modules share the centered wordmark header and balanced side controls", () => {
+  const theme = read("css/theme.css");
+  for (const [file, left, right] of [
+    ["lexis/index.html", "LEXIS", "Kelimeler"],
+    ["context/index.html", "CONTEXT", "Öyküler"],
+    ["pathway/index.html", "PATHWAY", "Seviyeler"]
+  ]) {
+    const html = read(file);
+    assert.match(html, new RegExp(left));
+    assert.match(html, /class="lingua-wordmark"/);
+    assert.match(html, new RegExp(right));
+    assert.match(html, /theme\.css\?v=7/);
+  }
+  assert.match(theme, /grid-template-columns:minmax\(0,1fr\) minmax\(0,1\.48fr\) minmax\(0,1fr\)/);
+  assert.match(theme, /\.module-side-button/);
+  assert.match(theme, /@media\(max-width:700px\)/);
+});
