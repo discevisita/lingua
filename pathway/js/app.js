@@ -1271,7 +1271,7 @@ const a1SystematicCourse={
 "a1-15":{title:"Beğeniler ve Tercihler",goal:"Sevdiğin, sevmediğin ve tercih ettiğin etkinlikleri like/love/hate/prefer yapılarıyla doğal biçimde ifade etmek.",units:[
 ["1. Like / love / hate + isim","Bir şeyi sevdiğini veya sevmediğini söylemek için like, love, don't like, hate kullan. Tekil sayılabilen isimden önce a/an gerekebilir; çoğul veya genel isimler yalın kullanılabilir.","subject + like/love/hate + noun",[["I like coffee.","Kahveyi severim."],["She loves movies.","Filmleri çok sever."],["They don't like crowded places.","Kalabalık yerleri sevmezler."]],"Like/love/hate sonrasında neyi sevdiğini belirt.","I am like coffee yanlıştır; I like coffee denir.","Yiyecek, müzik ve şehirler hakkında üç beğeni cümlesi kur."],
 ["2. Fiille beğeni: verb-ing","Bir etkinliği sevdiğini anlatırken like/love/hate + V-ing kullan. Bu yapı günlük konuşmada çok yaygındır.","like/love/hate + verb-ing",[["I enjoy cooking.","Yemek yapmaktan keyif alırım."],["He likes swimming.","Yüzmeyi sever."],["We hate waiting in line.","Sırada beklemekten nefret ederiz."]],"Etkinlikten söz ediyorsan fiile -ing getir.","I like swim yanlıştır; I like swimming denir.","Sevdiğin iki ve sevmediğin iki etkinliği -ing ile anlat."],
-["3. Tercih belirt ve neden söyle","Prefer, iki seçenek arasında tercihi belirtir. I prefer tea to coffee kalıbı iki şeyi karşılaştırır. Because ile kısa neden ekleyebilirsin.","prefer A to B · because + reason",[["I prefer tea to coffee.","Kahvey yerine çayı tercih ederim."],["She prefers staying home.","Evde kalmayı tercih eder."],["I like walking because it's relaxing.","Yürümeyi severim çünkü rahatlatıcı."]],"Tercih cümlesinden sonra kısa bir neden vermek konuşmayı geliştirir.","Prefer than değil, prefer A to B kullanılır.","İki yiyecek, iki etkinlik veya iki ulaşım türü arasında tercih yap ve nedenini söyle."]]},
+["3. Tercih belirt ve neden söyle","Prefer, iki seçenek arasında tercihi belirtir. I prefer tea to coffee kalıbı iki şeyi karşılaştırır. Because ile kısa neden ekleyebilirsin.","prefer A to B · because + reason",[["I prefer tea to coffee.","Kahve yerine çayı tercih ederim."],["She prefers staying home.","Evde kalmayı tercih eder."],["I like walking because it's relaxing.","Yürümeyi severim çünkü rahatlatıcı."]],"Tercih cümlesinden sonra kısa bir neden vermek konuşmayı geliştirir.","Prefer than değil, prefer A to B kullanılır.","İki yiyecek, iki etkinlik veya iki ulaşım türü arasında tercih yap ve nedenini söyle."]]},
 "a1-02":{title:"Present Continuous",goal:"Şu anda devam eden veya geçici olarak süren eylemleri am/is/are + -ing ile olumlu, olumsuz ve soru biçimlerinde anlatmak.",units:[
 ["1. Şu anda olan eylem","Present Continuous konuşma anında devam eden eylemi anlatır. Be fiili özneye göre seçilir ve ana fiile -ing eklenir.","subject + am/is/are + V-ing",[["I'm studying right now.","Şu anda ders çalışıyorum."],["She's talking on the phone.","Telefonda konuşuyor."],["They're waiting for the bus.","Otobüsü bekliyorlar."]],"Now, right now ve at the moment gibi ifadeler ipucu olabilir; asıl karar anlamdan verilir.","I studying değil, I'm studying denir.","Şu anda çevrende olan üç eylemi anlat."],
 ["2. -ing yazımı ve olumsuz/soru","Fiile -ing eklenir; bazı fiillerde yazım değişir: make → making, run → running. Olumsuzda not, be fiilinden sonra; soruda be öznenin önüne gelir.","am/is/are + not + V-ing · Am/Is/Are + subject + V-ing?",[["He's not working today.","Bugün çalışmıyor."],["I'm not watching TV.","Televizyon izlemiyorum."],["Are you listening?","Dinliyor musun?"]],"Soru ve olumsuzda da am/is/are korunur.","Does she working? değil, Is she working? denir.","İki olumsuz cümle ve iki Present Continuous sorusu kur."],
@@ -1369,7 +1369,32 @@ for(const l of expandedCourse){
   ? l.review
   : (Array.isArray(l.units)?l.units.filter(u=>u.q&&Array.isArray(u.opts)).map(u=>({q:u.q,opts:u.opts,a:u.a,why:u.why||""})):[]);
 }
+// The rebuilt A1 assessment bank is authoritative; discard legacy questions tied to old card mappings.
+for(const id of Object.keys(a1SystematicCourse)) quizExtension[id]=[];
 
+
+
+
+/* A1 lesson 6 supplements are aligned to There is/are and location language. */
+modelDialogues["a1-10"]=[
+ {title:"Bir daireyi tarif et",turns:[
+  ["A: Is there a kitchen in the apartment?","A: Dairede mutfak var mı?"],
+  ["B: Yes, there is. It's next to the living room.","B: Evet, var. Oturma odasının yanında."],
+  ["A: Are there two bedrooms?","A: İki yatak odası var mı?"],
+  ["B: No, there aren't. There's one bedroom and a small office.","B: Hayır. Bir yatak odası ve küçük bir çalışma odası var."],
+  ["A: Where are the keys?","A: Anahtarlar nerede?"],
+  ["B: They're on the table, next to the door.","B: Masanın üzerinde, kapının yanında."]
+ ]}
+];
+listeningPractice["a1-10"]=[
+ {title:"Yeni daire",text:"Mia: Is there a grocery store near your new apartment?\nNoah: Yes, there is. It's across from the bank.\nMia: Are there any cafés nearby?\nNoah: Yes, there are two. One is next to the bus stop.\nMia: Great. Where is the bus stop?\nNoah: It's in front of the library.",question:"Where is the bus stop?",answer:"It's in front of the library."}
+];
+fourSkillData["a1-10"]={
+ reading:{text:"My apartment is small, but it's comfortable. There's a kitchen next to the living room. There are two chairs in the kitchen and a table by the window. My bedroom is upstairs. The bathroom is across from the bedroom. There isn't a garage, but there's a bus stop in front of the building.",questions:[{q:"Is the apartment large?",a:"No, it isn't. It's small."},{q:"What's next to the living room?",a:"The kitchen."},{q:"How many chairs are in the kitchen?",a:"Two."},{q:"Where is the bus stop?",a:"In front of the building."}],focus:"Önce evde hangi odaların bulunduğunu bul. Sonra there is/are yapılarını ve yer ifadelerini işaretle."},
+ listening:{text:"Mia: Is there a pharmacy near here?\nSam: Yes, there is. It's next to the supermarket.\nMia: Are there any ATMs nearby?\nSam: Yes, there are two inside the mall.\nMia: Where's the mall?\nSam: It's across from the bus station.",questions:[{q:"Where is the pharmacy?",a:"Next to the supermarket."},{q:"How many ATMs are there?",a:"Two."},{q:"Where is the mall?",a:"Across from the bus station."}],focus:"İlk dinlemede yerleri bul. İkinci dinlemede there is/are ve next to/across from ifadelerini yakala."},
+ speaking:{prompt:"Bir arkadaşına yaşadığın evi veya mahalleni tarif et. En az iki there is, iki there are cümlesi ve üç yer edatı kullan. Ardından arkadaşının yaşadığı yer hakkında iki soru sor.",starter:"There's a ... near my home. There are ... on my street. The ... is next to ... . Is there a ... nearby?",targets:["Tekil isimle there is kullandım.","Çoğul isimle there are kullandım.","En az üç yer edatını doğru kullandım.","Is there...? ve Are there...? sorularını ayırdım."]},
+ writing:{prompt:"Yaşadığın evi veya hayalindeki daireyi 5–7 cümleyle tanıt. Odaları, eşyaları ve en az üç nesnenin yerini anlat.",starter:"There's a living room and ...",checklist:["There is/are uyumunu kontrol ettim.","Tekil ve çoğul isimleri doğru kullandım.","Yer edatlarını doğru seçtim.","Cümleleri büyük harf ve noktayla tamamladım."]}
+};
 
 const a2SkillReviews={
 "a2-int-01":[
