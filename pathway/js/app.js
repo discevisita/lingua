@@ -1374,7 +1374,7 @@ for(const lesson of lessons){
 const finalAssessmentExpansion={
 "a1-10":[
 {q:"We ___ ready for the meeting.",opts:["are","is","am"],a:0,why:"We çoğul özne olarak are ile kullanılır."},
-{q:"Where ___ your keys?",opts:["is","are","do"],a:1,why:"Your keys çoğuldur; be fiilinin are biçimi gerekir."}
+{q:"Where ___ your keys?",opts:["are","is","do"],a:0,why:"Your keys çoğuldur; be fiilinin are biçimi gerekir."}
 ],
 "a1-11":[
 {q:"There are three ___ in the box.",opts:["knifes","knives","knife"],a:1,why:"Knife kelimesinin çoğulu knives biçimindedir."},
