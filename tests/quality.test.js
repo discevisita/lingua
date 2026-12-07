@@ -174,6 +174,23 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
   for (const id of ids) assert.ok(app.includes('id:"' + id + '"') || app.includes('"id":"' + id + '"'), "A1 teaching order references missing lesson: " + id);
 });
 
+
+test("CEFR teaching-order counts match the documented active curriculum", () => {
+  const app = read("pathway/js/app.js");
+  const curriculum = read("pathway/CURRICULUM.md");
+  const counts = {};
+  for (const level of ["a1", "a2", "b1", "b2"]) {
+    const match = app.match(new RegExp("const " + level + "TeachingOrder=\\\\[([^\\\\]]+)\\\\]"));
+    assert.ok(match, level + " teaching order must exist");
+    const ids = [...match[1].matchAll(/"([^"]+)"/g)].map(item => item[1]);
+    assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
+    counts[level] = ids.length;
+  }
+  assert.deepEqual(counts, { a1: 20, a2: 39, b1: 22, b2: 18 });
+  assert.match(curriculum, /99 active lesson records/);
+  assert.match(curriculum, /20 A1, 39 A2, 22 B1 and 18 B2/);
+});
+
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /a1UnitDefinitions\.map\(/);
