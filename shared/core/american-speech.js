@@ -28,7 +28,7 @@
   return u;
  }
  function waitForVoice(){
-  if(americanVoice()||voices().length)return Promise.resolve(americanVoice());
+  if(americanVoice())return Promise.resolve(americanVoice());
   return new Promise(resolve=>{
    let finished=false;
    const done=()=>{if(finished)return;finished=true;if(window.speechSynthesis.removeEventListener)window.speechSynthesis.removeEventListener("voiceschanged",done);resolve(americanVoice());};
