@@ -872,7 +872,7 @@ test("Lexis contains ain't in the primary word deck and supports apostrophe-free
   const app = read("lexis/js/app.js");
   assert.match(data, /"front":"ain't"/);
   assert.match(data, /"ain't","can"/);
-  assert.match(app, /replace\(\/[’']\/g,''\)/);
+  assert.ok(app.includes("replace(/[’']/g,'')"), "search query and card text should ignore apostrophes");
 });
 
 test("Lexis displays each repeated word, phrase, and full sentence only once", () => {
