@@ -126,7 +126,7 @@ function renderQuestion(){
   const box=document.createElement("article");box.className="q";box.dataset.q=String(i);box.setAttribute("role","group");box.setAttribute("aria-labelledby","storyQuestionTitle"+i);
   const title=document.createElement("p");title.id="storyQuestionTitle"+i;title.textContent=(i+1)+". "+q.q;box.append(title);
   q.a.forEach((option,j)=>{const b=document.createElement("button");b.type="button";b.className="option";b.dataset.answer=String(j);b.setAttribute("aria-pressed","false");b.textContent=option;b.addEventListener("click",()=>{box.querySelectorAll(".option").forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false");});b.classList.add("selected");b.setAttribute("aria-pressed","true");});box.append(b)});
-  const feedback=document.createElement("div");feedback.className="feedback";feedback.id="storyFeedback"+i;feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");box.append(feedback);root.append(box);
+  const feedback=document.createElement("div");feedback.className="feedback";feedback.id="storyFeedback"+i;feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");feedback.setAttribute("aria-atomic","true");feedback.setAttribute("aria-label","Soru "+(i+1)+" geri bildirimi");box.append(feedback);root.append(box);
  });
  $("storyFeedback").textContent="";$("storyFeedback").setAttribute("role","status");$("storyFeedback").setAttribute("aria-live","polite");$("storyCheck").disabled=false;$("storyCheck").textContent="Testi değerlendir";
 }
