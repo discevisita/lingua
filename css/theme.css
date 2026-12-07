@@ -84,7 +84,7 @@ button:not(:disabled):active{transform:translateY(1px)}
 /* Shared hit-target geometry for every common action control. */
 .tabs button,.nav button,.actions button,.filters button,.topic-button,.option,
 .reading-controls button,.story-navigation button,.skill-controls button,
-.listening-controls button,.speak-button,.lesson-return{
+.listening-controls button,.speak-button,.lesson-return,.detail .detail-head button{
   min-height:44px;
   border-width:1px;
   border-radius:12px;

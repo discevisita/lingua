@@ -1,6 +1,6 @@
-const CACHE='lingua-platform-v39';
+const CACHE='lingua-platform-v40';
 const FILES=[
- './','./index.html','./css/platform.css','./css/theme.css?v=4',
+ './','./index.html','./css/platform.css','./css/theme.css?v=5',
  './shared/data/language-data.js?v=19','./shared/core/learning-store.js?v=1','./shared/core/american-speech.js?v=1',
  './lexis/','./lexis/index.html','./lexis/css/app.css?v=8','./lexis/js/app.js?v=13','./lexis/manifest.webmanifest','./shared/data/lexis-context-examples.js?v=4',
  './context/','./context/index.html','./context/css/app.css?v=4','./context/js/app.js?v=11','./context/stories.js?v=44',
