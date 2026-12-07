@@ -80,6 +80,13 @@ The runtime course is assembled from the core `lessons` array and all registered
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
+
+## A1 quality gate — normative standard
+
+The acceptance criteria for every active A1 lesson are defined in [A1_QUALITY_STANDARD.md](./A1_QUALITY_STANDARD.md). This standard is the baseline for all later levels. A2 work is blocked until every active A1 lesson has passed the content, four-skill, assessment, American-English, Lexis, pronunciation, and data-integrity checks.
+
+The standard is a target and sign-off gate, not a claim that all current A1 lessons already comply. The current implementation has lesson-specific four-skill data for only a limited sample; other lessons still fall back to generic sentence-based practice. That gap must be closed lesson by lesson. The audit must also reconcile the active A1 teaching-order list with the curriculum's historical lesson-count notes before publishing a final A1 completion statement.
+
 ## Reference framework
 - Council of Europe, CEFR Companion Volume (2020): https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions
 - Council of Europe, CEFR descriptor search: https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search

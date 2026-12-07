@@ -147,6 +147,33 @@ test("obsolete voice and speaking-speed settings are absent while American playb
   }
 });
 
+
+test("A1 quality standard is documented and A1 teaching order remains complete and unique", () => {
+  const standard = read("pathway/A1_QUALITY_STANDARD.md");
+  const curriculum = read("pathway/CURRICULUM.md");
+  const app = read("pathway/js/app.js");
+  for (const requirement of [
+    "form, meaning, and use",
+    "American conversation",
+    "at least six",
+    "1. **Reading:**",
+    "2. **Listening:**",
+    "3. **Speaking:**",
+    "4. **Writing:**",
+    "shared Lexis database",
+    "Learner progress",
+    "do not start A2"
+  ]) assert.ok(standard.includes(requirement), "A1 quality standard is missing: " + requirement);
+  assert.match(curriculum, /A1 quality gate — normative standard/);
+  assert.match(curriculum, /A2 work is blocked/);
+  const order = app.match(/const a1TeachingOrder=\[([^\]]+)\]/);
+  assert.ok(order, "A1 teaching order must be explicit");
+  const ids = [...order[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
+  assert.ok(ids.length > 0);
+  assert.equal(new Set(ids).size, ids.length, "A1 teaching order must not repeat lesson IDs");
+  for (const id of ids) assert.ok(app.includes('id:"' + id + '"') || app.includes('"id":"' + id + '"'), "A1 teaching order references missing lesson: " + id);
+});
+
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /a1UnitDefinitions\.map\(/);
