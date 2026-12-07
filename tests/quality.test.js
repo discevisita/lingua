@@ -620,13 +620,13 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v37/);
+  assert.match(sw, /lingua-platform-v38/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=12/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=13/);
   assert.match(sw, /pathway\/js\/app\.js\?v=32/);
   assert.match(sw, /pathway\/js\/app\.js\?v=32/);
-  assert.match(sw, /context\/js\/app\.js\?v=9/);
+  assert.match(sw, /context\/js\/app\.js\?v=10/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=4/);
   assert.match(sw, /pathway\/css\/app\.css\?v=9/);
@@ -695,7 +695,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v37/);
+  assert.match(sw, /lingua-platform-v38/);
   assert.match(sw, /pathway\/js\/app\.js\?v=32/);
 });
 
@@ -722,4 +722,19 @@ test("Stage 7 common action buttons share accessible hit-target geometry", () =>
   }
   assert.ok(theme.includes("min-height:44px"));
   assert.ok(theme.includes("border-radius:12px"));
+});
+
+
+test("Stage 7 Lexis deck tabs and Context playback/translation controls announce their state", () => {
+  const lexisHtml = read("lexis/index.html");
+  const lexisApp = read("lexis/js/app.js");
+  const contextHtml = read("context/index.html");
+  const contextApp = read("context/js/app.js");
+  assert.match(lexisHtml, /data-deck="words" aria-pressed="true"/);
+  assert.match(lexisApp, /setAttribute\('aria-pressed',String\(active\)\)/);
+  assert.match(contextHtml, /id="showTranslation"[^>]*aria-expanded="false"[^>]*aria-controls="readTranslation"/);
+  assert.match(contextHtml, /id="listenStory"[^>]*aria-pressed="false"/);
+  assert.match(contextApp, /setAttribute\("aria-expanded",String\(show\)\)/);
+  assert.match(contextApp, /setAttribute\("aria-pressed","true"\)/);
+  assert.match(contextApp, /setAttribute\("aria-pressed","false"\)/);
 });
