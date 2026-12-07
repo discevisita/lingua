@@ -821,3 +821,33 @@ test("The Wrong Suitcase question key matches the story", () => {
   const question = story.questions.find((item) => item.q === "Who did he call?");
   assert.equal(question.a[question.c], "The airline's baggage service desk");
 });
+
+
+test("Pathway restores quiz answers and the latest incomplete or completed attempt", () => {
+  const app = read("pathway/js/app.js");
+  assert.match(app, /quizAnswers:\s*answerSnapshot/);
+  assert.match(app, /progress\[l\.id\]\?\.quizAnswers\?\.\[i\]/);
+  assert.match(app, /savedAttempt\.blank/);
+  assert.match(app, /if\(progress\[l\.id\]\?\.completed\)/);
+  assert.match(app, /if\(blank>0\)return;/);
+  assert.match(app, /saved\.quizAnswers=answers;delete saved\.lastAttempt;progress\[activeLesson\]=saved;save\(\)/);
+});
+
+test("Context restores story answers and saves incomplete attempts without marking them complete", () => {
+  const app = read("context/js/app.js");
+  assert.match(app, /state\.storyDrafts\?\.\[state\.read\]\?\.\[i\]/);
+  assert.match(app, /state\.storyDrafts\[state\.read\]\[i\]=j;.*save\(\)/);
+  assert.match(app, /state\.storyAttempts\[state\.read\]=\{correct,answered:answeredCount,blank,total:questions\.length,wrong:wrong\.slice\(\),complete:blank===0/);
+  assert.match(app, /const completed=state\.storyResults\?\.\[state\.read\]/);
+  assert.match(app, /Kaydedilmiş sonuç:/);
+  assert.match(app, /if\(blank>0\)return;/);
+});
+
+test("Stage 9 app assets and service worker cache versions are aligned", () => {
+  assert.match(read("pathway/index.html"), /pathway|app\.js\?v=34/);
+  assert.match(read("context/index.html"), /app\.js\?v=15/);
+  const sw = read("sw.js");
+  assert.match(sw, /lingua-platform-v44/);
+  assert.match(sw, /context\/js\/app\.js\?v=15/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=34/);
+});
