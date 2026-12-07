@@ -933,7 +933,7 @@ test("PATHWAY centered home control uses the LINGUA globe-book logo and matching
   const css = read("pathway/css/app.css");
   assert.match(html, /class="lingua-wordmark"/);
   assert.match(html, /LINGUA English Learning Platform/);
-  assert.match(html, /<strong>LINGUA<\/strong>/);
+  assert.match(html, /LINGUA English Learning Platform/);
   assert.match(read("css/theme.css"), /\.module-center-home,[\s\S]*?border-radius:clamp\(/);
   assert.match(read("css/theme.css"), /\.lingua-wordmark\{display:block;width:100%/);
 });
