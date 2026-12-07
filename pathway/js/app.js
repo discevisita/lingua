@@ -1514,11 +1514,28 @@ function stopLessonSpeech(){if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.cancel(
 function toggleLessonSpeech(button,text,rate=0.86){if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;if(activeSpeechButton===button){stopLessonSpeech();return;}stopLessonSpeech();const utterance=window.LINGUA_SPEECH?window.LINGUA_SPEECH.create(text,{rate}):new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=rate;activeSpeechButton=button;activeSpeechUtterance=utterance;button.dataset.idleLabel=button.dataset.idleLabel||button.textContent;button.textContent="Durdur";utterance.onend=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};utterance.onerror=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.speak(utterance);else window.speechSynthesis.speak(utterance);}
 
 function buildFourSkillPractice(l){
- const ex=(Array.isArray(l.examples)?l.examples:[]).filter(x=>Array.isArray(x)&&x[0]).slice(0,4);
- const sample=ex.length?ex.map(x=>x[0]):["I need a little more time.","Could you explain that, please?"];
+ const candidates=[];
+ const seen=new Set();
+ const addSentence=item=>{
+  let english="";
+  if(Array.isArray(item))english=item[0]||"";
+  else if(typeof item==="string")english=item.split(" — ")[0];
+  english=String(english||"").trim();
+  const key=english.toLocaleLowerCase("en");
+  if(english&&/[A-Za-z]/.test(english)&&!seen.has(key)){seen.add(key);candidates.push(english);}
+ };
+ (Array.isArray(l.examples)?l.examples:[]).forEach(addSentence);
+ (Array.isArray(l.units)?l.units:[]).forEach(unit=>{
+  (Array.isArray(unit?.x)?unit.x:[]).forEach(addSentence);
+ });
+ (Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[]).forEach(detail=>{
+  (Array.isArray(detail?.[2])?detail[2]:[]).forEach(addSentence);
+ });
+ const sample=candidates.slice(0,10);
+ if(!sample.length)sample.push("I need a little more time.","Could you explain that, please?");
  const safe=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  return '<section class="four-skill-practice"><h3>Dört beceri uygulaması</h3>'+
- '<article class="skill-task reading-workshop listening-workshop"><h4>1-2. Reading–Listening</h4><div class="skill-transcript" lang="en-US">'+sample.map((x,i)=>'<p>'+(i+1)+'. '+safe(x)+'</p>').join('')+'</div><div class="skill-controls"><button type="button" class="btn secondary" data-skill-transcript>Metni gizle</button><button type="button" class="btn secondary" data-skill-listen data-idle-label="Dinle">Dinle</button></div></article>'+
+ '<article class="skill-task reading-workshop listening-workshop"><h4>1-2. Reading–Listening</h4><p class="phrase-intro">Bu derste öğrendiğin yapılara ait örnek cümleleri sırayla sesli oku. Dinle düğmesiyle Amerikan İngilizcesi telaffuzunu da dinleyebilirsin.</p><div class="skill-transcript" lang="en-US">'+sample.map((x,i)=>'<p>'+(i+1)+'. '+safe(x)+'</p>').join('')+'</div><div class="skill-controls"><button type="button" class="btn secondary" data-skill-transcript>Metni gizle</button><button type="button" class="btn secondary" data-skill-listen data-idle-label="Dinle">Dinle</button></div></article>'+
  '<article class="skill-task speaking-workshop"><h4>3. Speaking</h4><div class="speaking-recorder"><button type="button" class="btn primary" data-speaking-record>Kaydı başlat</button><button type="button" class="btn secondary" data-speaking-play disabled>Kaydı dinle</button><audio data-speaking-playback hidden></audio></div></article>'+
  '<article class="skill-task writing-workshop"><h4>4. Writing</h4><textarea class="skill-writing" data-skill-writing rows="5" aria-label="İngilizce yazma çalışması" placeholder="İngilizce metnini yaz...">'+safe(progress[l.id]?.writingDraft||'')+'</textarea></article></section>';
 }
@@ -1600,7 +1617,6 @@ const phraseBankHtml=phraseBank.length
    '<h3>3. Örnekler ve Türkçe karşılıkları</h3>'+examples.map(e=>'<div class="example sentence-example"><b class="sentence-en" lang="en-US">'+e[0]+' <button type="button" class="speak-button" data-speak="'+e[0].replace(/"/g,'&quot;')+'" aria-label="Örnek cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+e[1]+'</span></div>').join("")+
    '<h3>4. Sık yapılan hata</h3><div class="example"><p>'+(coaching[1]||"Yardımcı fiil ile ana fiilin görevlerini karıştırma; her ikisinin de biçimini ayrı ayrı kontrol et.")+'</p></div>'+
    '<h3>5. Öğretmen notu</h3><div class="example"><p>'+clarity+'</p><p>Bu kuralı yalnızca örnekte tanımak yeterli değil. Kendi cümleni kurarken de aynı seçimi gerekçelendirebilmelisin.</p></div>'+
-   (coaching[2]?'<h3>6. Konuşma pratiği</h3><div class="example"><p>'+coaching[2]+'</p></div>':'')+
    "";
  } showTopic(0);
  $("lessonTopicFilters").onclick=e=>{const btn=e.target.closest("[data-lesson-topic]");if(btn)showTopic(Number(btn.dataset.lessonTopic));};
