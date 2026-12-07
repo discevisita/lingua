@@ -128,6 +128,13 @@ a.home-app{min-height:clamp(245px,27vw,330px);padding:clamp(18px,2vw,28px) clamp
 /* Approved horizontal LINGUA logo: keep the existing homepage artwork and cards unchanged. */
 .home-brand{display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding:0 0 clamp(22px,3.2vw,38px)!important}
 .brand-lockup{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;width:min(560px,78vw)!important;gap:0!important}
-.brand-horizontal-logo{display:block!important;width:100%!important;height:auto!important;max-height:150px!important;overflow:visible;filter:drop-shadow(0 5px 18px rgba(20,130,255,.2))}
-@media(max-width:680px){.home-brand{padding:0 0 18px!important}.brand-lockup{width:min(560px,94vw)!important}.brand-horizontal-logo{max-height:112px!important}}
-@media(max-width:370px){.brand-lockup{width:96vw!important}.brand-horizontal-logo{max-height:98px!important}}
+.brand-horizontal-logo{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 51%!important;max-height:none!important;filter:none!important}
+@media(max-width:680px){.home-brand{padding:0 0 18px!important}.brand-lockup{width:min(560px,94vw)!important;height:clamp(88px,24vw,126px)!important}.brand-horizontal-logo{max-height:none!important}}
+.brand-lockup{width:min(560px,94vw)!important}.brand-horizontal-logo{max-height:112px!important}}
+@media(max-width:370px){.brand-lockup{width:96vw!important;height:88px!important}}.brand-horizontal-logo{max-height:98px!important}}
+
+/* Use the exact approved raster logo; crop only the unused navy canvas. */
+.home-brand .brand-lockup{width:min(620px,82vw);height:clamp(112px,18vw,154px);overflow:hidden;border-radius:8px;}
+.home-brand .brand-horizontal-logo{width:100%;height:100%;object-fit:cover;object-position:center 51%;}
+@media(max-width:680px){.home-brand .brand-lockup{width:min(560px,94vw);height:clamp(88px,24vw,126px)}}
+@media(max-width:370px){.home-brand .brand-lockup{width:96vw;height:88px}}
