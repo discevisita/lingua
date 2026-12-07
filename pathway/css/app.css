@@ -706,3 +706,21 @@ button.module-name-button{cursor:pointer}
  .module-name-button,.active-lesson-badge{font-size:clamp(11px,3.2vw,15px)!important}
  .module-center-home{padding:6px 8px!important;gap:7px!important}
 }
+
+
+/* Pathway: only the four-skill practice controls requested by the user.
+   Keep their layout and position; use white surfaces with black labels. */
+.four-skill-practice .skill-controls button,
+.four-skill-practice .speaking-recorder button{
+ background:#fff!important;
+ color:#111!important;
+ border:1px solid #111!important;
+ opacity:1!important;
+ box-shadow:0 1px 2px rgba(0,0,0,.18)!important;
+}
+.four-skill-practice .speaking-recorder button:disabled{
+ background:#f1f1f1!important;
+ color:#111!important;
+ border-color:#777!important;
+ opacity:1!important;
+}
