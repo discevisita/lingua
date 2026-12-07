@@ -1084,11 +1084,36 @@ for(const l of expandedCourse){
  if(!Array.isArray(l.examples)||!l.examples.length) l.examples=(Array.isArray(l.units)?l.units.flatMap(u=>Array.isArray(u.x)?u.x:[]).slice(0,6).map(x=>{if(Array.isArray(x))return [String(x[0]??""),String(x[1]??"")];const p=String(x).split(" — ");return p.length>1?[p.slice(0,-1).join(" — "),p[p.length-1]]:[String(x),""];}):[]);
  if(!Array.isArray(l.quiz)) l.quiz=[];
 }
-lessons.splice(4,0,...extraA1);
+lessons.splice(4,0,...extraA1);lessons.push(
+{id:"a1-17",level:"A1",title:"Shopping: ürün, fiyat ve ödeme",category:"speaking",minutes:30,goal:"Mağazada ürün ve beden sormak, fiyat öğrenmek, satın alma ve ödeme işlemlerini yürütmek.",topics:["Ürün ve beden sorma","Fiyat öğrenme","Satın alma ve ödeme"],units:[
+{topic:"Ürün ve beden sorma",e:"Mağazada aradığın ürünü I'm looking for ... veya Do you have ...? ile belirt. Renk ve beden için Do you have this in blue? ve Do you have a larger size? gibi sorular kullan.",f:"I'm looking for ... · Do you have this in ...? · Can I try it on?",x:[["I'm looking for a black jacket.","Siyah bir ceket arıyorum."],["Do you have this in a smaller size?","Bunun daha küçük bedeni var mı?"],["Can I try this on?","Bunu deneyebilir miyim?"]],c:"Önce ürünü belirt; sonra renk, beden veya başka bir özelliği sor.",m:"I'm search a jacket yerine I'm looking for a jacket kullanılır.",t:"Bir mağazada ürünün başka rengini ve bedenini sor."},
+{topic:"Fiyat öğrenme",e:"Tek bir ürünün fiyatını How much is this?; birden fazla ürünün fiyatını How much are these? ile sor. Daha uygun seçenek ararken Do you have any cheaper ones? kullan.",f:"How much is this/are these? · How much are they? · cheaper",x:[["How much are these shoes?","Bu ayakkabılar ne kadar?"],["They're forty dollars.","Kırk dolar."],["Do you have any cheaper ones?","Daha ucuz olanları var mı?"]],c:"This tekil, these çoğul ürünleri gösterir; is/are seçimini buna göre yap.",m:"How much are these? sorusunda çoğul özneyle are kullanılır.",t:"Bir ürünün fiyatını sor ve daha ucuz seçeneği olup olmadığını öğren."},
+{topic:"Satın alma ve ödeme",e:"Satın alma kararını I'll take it ile belirt. Ödeme yöntemini Can I pay by card? diye sor; fiş istemek için Can I have a receipt? kullan.",f:"I'll take it. · Can I pay by card? · Can I have a receipt?",x:[["I'll take this one, please.","Bunu alayım, lütfen."],["Can I pay by card?","Kartla ödeyebilir miyim?"],["Could I have a receipt, please?","Fiş alabilir miyim, lütfen?"]],c:"İhtiyacını ve ödeme yöntemini kısa, nazik cümlelerle belirt.",m:"Pay by card ve pay in cash doğal ödeme ifadeleridir.",t:"Bir ürünü satın al, kartla ödeme yap ve fiş iste."}
+],quiz:[
+{q:"You want to ask for a different size. What do you say?",opts:["Do you have this in a larger size?","How old is this size?","Where do you size?"],a:0,why:"Do you have this in a larger size? Başka beden istemenin doğal yoludur."},
+{q:"___ are these shoes?",opts:["How many","How much","How often"],a:1,why:"Bir ürünün fiyatını sormak için How much are these shoes? denir."},
+{q:"You want to try on a jacket. What do you ask?",opts:["Can I try this on?","Can I take this off?","Do I try this?"],a:0,why:"Can I try this on? Kıyafeti denemek için kullanılan doğal kalıptır."},
+{q:"You want to pay with your bank card. What do you ask?",opts:["Can I pay by card?","Can I card the pay?","Do I pay in card?"],a:0,why:"Pay by card kartla ödeme yöntemini anlatır."},
+{q:"The price is too high. Which question asks for a cheaper option?",opts:["Do you have any cheaper ones?","Do you have any more expensive?","How much people?"],a:0,why:"Cheaper ones daha ucuz seçenekleri ifade eder."},
+{q:"You have paid and want proof of purchase. What do you ask for?",opts:["A receipt, please.","A recipe, please.","A reservation, please."],a:0,why:"Receipt ödeme sonrası alınan fiştir; recipe yemek tarifi demektir."}
+]},
+{id:"a1-18",level:"A1",title:"Travel basics: ulaşım ve konaklama",category:"speaking",minutes:30,goal:"Yolculukta bilet, hareket saati, yön, ulaşım ve konaklama hakkında temel bilgi alışverişi yapmak.",topics:["Ulaşım ve bilet bilgisi","Yol tarifi ve varış noktası","Konaklama ve temel ihtiyaçlar"],units:[
+{topic:"Ulaşım ve bilet bilgisi",e:"Bilet alırken varış yerini, yolculuk türünü ve hareket saatini belirt. One-way tek yön, return gidiş-dönüş biletini anlatır.",f:"I'd like a ticket to ... · one-way / return · What time does it leave?",x:[["I'd like a ticket to London, please.","Londra'ya bir bilet istiyorum, lütfen."],["Is this a one-way or return ticket?","Bu tek yön bilet mi, gidiş-dönüş bilet mi?"],["What time does the bus leave?","Otobüs saat kaçta kalkıyor?"]],c:"Bilet alırken varış yerini, yolculuk türünü ve hareket saatini netleştir.",m:"What time does it leave? sorusunda does sonrasında leave yalın kalır.",t:"Bir gişeden gidiş-dönüş bilet ve hareket saati sor."},
+{topic:"Yol tarifi ve varış noktası",e:"Bir yere ulaşmak için How do I get to ...? veya Which bus goes to ...? diye sor. Go straight, turn left/right ve get off gibi temel yön ve ulaşım ifadelerini tanı.",f:"How do I get to ...? · Which bus goes to ...? · Get off at ...",x:[["How do I get to the city centre?","Şehir merkezine nasıl gidebilirim?"],["Which bus goes to the airport?","Hangi otobüs havaalanına gider?"],["Get off at the next stop.","Bir sonraki durakta inin."]],c:"Önce ulaşmak istediğin yeri söyle; ardından uygun araç veya yön bilgisini sor.",m:"Get off araçtan inmek, get on araca binmek için kullanılır.",t:"Otele ulaşmak için hangi otobüse bineceğini ve nerede ineceğini sor."},
+{topic:"Konaklama ve temel ihtiyaçlar",e:"Otel girişinde rezervasyonunu adınla belirt ve gerekli bilgileri sor. Kahvaltı ve oda ihtiyaçları için Is breakfast included? veya Could I have another towel? gibi nazik ifadeler kullan.",f:"I have a reservation. · Is breakfast included? · Could I have ...?",x:[["I have a reservation under the name Yılmaz.","Yılmaz adına rezervasyonum var."],["Is breakfast included?","Kahvaltı fiyata dâhil mi?"],["Could I have another towel, please?","Bir havlu daha alabilir miyim, lütfen?"]],c:"Resepsiyonda rezervasyon adını söyle; sonra ihtiyacın olan bilgiyi veya yardımı iste.",m:"Under the name ... rezervasyonun hangi isimle yapıldığını belirtir.",t:"Otele giriş yap, kahvaltı hakkında bilgi al ve ek havlu iste."}
+],quiz:[
+{q:"You need a ticket to Oxford. What do you say?",opts:["I'd like a ticket to Oxford, please.","I like ticket Oxford.","Give Oxford ticket where."],a:0,why:"I'd like a ticket to ... bilet istemenin nazik ve doğal yoludur."},
+{q:"You want to know the train departure time. What do you ask?",opts:["What time does the train leave?","When the train leaves yesterday?","What time is the train leaving station every?"],a:0,why:"What time does ... leave? Hareket saatini sormak için kullanılır."},
+{q:"Which phrase means 'Bir sonraki durakta inin'?",opts:["Get on at the next stop.","Get off at the next stop.","Go in the next stop."],a:1,why:"Get off bir araçtan inmek anlamına gelir."},
+{q:"You want to know which bus goes to the airport. What do you ask?",opts:["Which bus goes to the airport?","Where bus airport goes?","How many bus the airport?"],a:0,why:"Which bus goes to ... uygun otobüsü sormanın doğru yoludur."},
+{q:"At a hotel, how do you say you booked a room?",opts:["I have a reservation.","I have a recipe.","I am a reservation."],a:0,why:"I have a reservation otel rezervasyonunu bildirir."},
+{q:"You want to know whether breakfast is included. What do you ask?",opts:["Is breakfast included?","Does breakfast include me?","Breakfast is include?"],a:0,why:"Is breakfast included? Kahvaltının konaklama ücretine dâhil olup olmadığını sorar."}
+]}
+);
 lessons.splice(16,0,...extraA2);
 lessons.push(...extraB1,...extraB2);
  // A1 teaching sequence: establish core sentence patterns before tense contrasts; stable IDs preserve learner progress.
- const a1TeachingOrder=["a1-10","a1-06","a1-05","a1-11","a1-07","a1-12","a1-08","a1-01","a1-09","a1-13","a1-14","a1-15","a1-16","a1-02","a1-03","a1-04","a1-int-01","a1-int-02"];
+ const a1TeachingOrder=["a1-10","a1-09","a1-11","a1-05","a1-06","a1-07","a1-15","a1-08","a1-12","a1-01","a1-02","a1-13","a1-16","a1-14","a1-17","a1-int-01","a1-int-02","a1-03","a1-04","a1-18"];
  const a2TeachingOrder=["a2-03","a2-20","a2-12","a2-plus-02","a2-02","a2-21","a2-04","a2-17","a2-05","a2p-01","a2-13","a2p-02","a2-18","a2-19","a2-01","a2-06","a2-07","a2-08","a2-11","a2-14","a2-15","a2-22","a2-plus-01","a2-plus-03","a2-plus-04","a2-plus-05","a2-plus-06","a2-plus-07","a2-plus-08","a2-plus-09","a2-plus-10","a2-plus-11","a2-23","a2-focus-grammar","a2-focus-vocab","a2-int-01","a2-int-02","a2-16","a2-09"];
  const a2Rank=new Map(a2TeachingOrder.map((id,index)=>[id,index]));
  const a2Lessons=lessons.filter(l=>l.level==="A2").sort((a,b)=>(a2Rank.get(a.id)??999)-(a2Rank.get(b.id)??999));
@@ -1428,7 +1453,7 @@ let topicFilter="all",activeLesson=null;
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
 function renderBars(){const skills=["grammar","vocabulary","reading","listening","speaking","writing"];const vals=skills.map(s=>{const done=Object.values(progress).filter(p=>p.completed&&p.skills&&p.skills.includes(s)).length;return Math.min(100,done*25)});$("skillBars").innerHTML=skills.map((s,i)=>'<div class="barline"><span>'+labels[s]+'</span><div class="track"><i style="width:'+vals[i]+'%"></i></div><b>'+vals[i]+'%</b></div>').join("");const levels=["A1","A2","B1","B2"];$("levelBars").innerHTML=levels.map(l=>{const total=lessons.filter(x=>x.level===l).length,done=lessons.filter(x=>x.level===l&&progress[x.id]?.completed).length;return '<div class="barline"><span>'+l+'</span><div class="track"><i style="width:'+(total?done/total*100:0)+'%"></i></div><b>'+done+'/'+total+'</b></div>'}).join("");const completed=lessons.filter(x=>progress[x.id]?.completed).length,pct=Math.round(completed/lessons.length*100),scores=Object.values(progress).filter(p=>typeof p.score==="number").map(p=>p.score);$("doneCount").textContent=completed;$("totalCount").textContent=lessons.length;$("overallScore").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—";$("statusText").textContent=completed===0?"Başlangıç":completed===lessons.length?"Tamamlandı":"Devam ediyor";$("progressPct").textContent=pct+"%";$("progressRing").style.background="conic-gradient(var(--green) "+pct*3.6+"deg,#33445d 0deg)";$("progressCaption").textContent=completed+" / "+lessons.length+" ders tamamlandı. Küçük ama düzenli adımlarla ilerle."}
-let selectedLevel=null;
+let selectedLevel=null,selectedUnit=null;
 function syncGlobalBack(){
  const button=$("globalBackButton"),label=$("globalBackLabel");
  const badge=$("activeLessonBadge");
@@ -1436,9 +1461,14 @@ function syncGlobalBack(){
  if(!button||!label)return;
  if(activeLesson){
   const lesson=lessons.find(x=>x.id===activeLesson);
-  label.textContent=lesson?lesson.level+" derslerine dön":"Geri dön";
+  label.textContent=lesson?(lesson.level==="A1"&&selectedUnit?"Derslere dön":lesson.level+" derslerine dön"):"Geri dön";
   button.setAttribute("aria-label",label.textContent);
   button.setAttribute("aria-controls","lessonDetail");
+  button.hidden=false;
+ }else if(selectedUnit){
+  label.textContent="Ünitelere dön";
+  button.setAttribute("aria-label",label.textContent);
+  button.setAttribute("aria-controls","courseGrid");
   button.hidden=false;
  }else if(selectedLevel){
   label.textContent="Seviyelere dön";
@@ -1450,6 +1480,7 @@ function syncGlobalBack(){
 }
 $("homeNav").addEventListener("click",()=>{
  selectedLevel=null;
+ selectedUnit=null;
  activeLesson=null;
  const panel=$("lessonDetail");
  panel.classList.remove("open");
@@ -1462,29 +1493,60 @@ $("homeNav").addEventListener("click",()=>{
 });
 $("globalBackButton").addEventListener("click",()=>{
  if(activeLesson){closeLesson();return;}
- if(selectedLevel){selectedLevel=null;renderCourses();const firstLevel=$("courseGrid").querySelector("[data-level]");if(firstLevel)firstLevel.focus();}
+ if(selectedUnit){selectedUnit=null;renderCourses();const unitCard=$("courseGrid").querySelector("[data-unit]");if(unitCard)unitCard.focus();return;}if(selectedLevel){selectedLevel=null;renderCourses();const firstLevel=$("courseGrid").querySelector("[data-level]");if(firstLevel)firstLevel.focus();}
 });
+const a1Units=[
+{id:"a1-u1",title:"Tanışma ve kişisel bilgiler",description:"Adını, nereli olduğunu, mesleğini ve kişisel bilgilerini paylaş; ilk tanışma konuşmalarını başlat.",lessons:["a1-10","a1-09"]},
+{id:"a1-u2",title:"İnsanlar, nesneler ve temel isimler",description:"Kişileri ve nesneleri adlandır; tekil-çoğul ayrımını, artikelleri, zamirleri ve iyelik ifadelerini doğru kullan.",lessons:["a1-11","a1-05","a1-06"]},
+{id:"a1-u3",title:"Ev, çevre ve kişisel tercihler",description:"Bir yerde nelerin bulunduğunu, sahip olduklarını ve sevdiğin ya da tercih ettiğin şeyleri anlat.",lessons:["a1-07","a1-15"]},
+{id:"a1-u4",title:"Sorular, saatler ve günlük yönergeler",description:"Bilgi almak için doğru soruları kur; saat ve tarihleri söyle; basit talimatları ve günlük yönergeleri anla.",lessons:["a1-08","a1-12"]},
+{id:"a1-u5",title:"Günlük rutinler ve şu an yapılanlar",description:"Alışkanlıklarını ve günlük programını anlat; o anda veya geçici olarak devam eden eylemleri ifade et.",lessons:["a1-01","a1-02"]},
+{id:"a1-u6",title:"Yetenekler, ricalar ve günlük hizmetler",description:"Neler yapabildiğini söyle; izin ve yardım iste; yön, açıklama ve temel hizmet bilgisi al.",lessons:["a1-13","a1-16"]},
+{id:"a1-u7",title:"Yiyecek, miktar ve alışveriş",description:"Yiyecek sipariş et; miktarları sor; mağazada ürün, beden ve fiyat öğrenerek ödeme yap.",lessons:["a1-14","a1-17"]},
+{id:"a1-u8",title:"Günlük metinleri anlama ve yazma",description:"Kısa ilan, mesaj ve konuşmalardan gerekli bilgiyi çıkar; form doldur ve anlaşılır kısa mesajlar yaz.",lessons:["a1-int-01","a1-int-02"]},
+{id:"a1-u9",title:"Geçmiş ve seyahat deneyimleri",description:"Geçmişteki durum ve olayları anlat; yolculukta bilet, ulaşım, yön ve konaklama hakkında temel iletişim kur.",lessons:["a1-03","a1-04","a1-18"]}
+];
+const a1LessonSummaries={
+"a1-10":"Kimliğini, milliyetini, mesleğini, yaşını ve bulunduğun yeri am, is, are ile anlat.",
+"a1-09":"Selamlaş, kendini tanıt, kişisel sorular sor ve kısa tanışma konuşmalarını sürdür.",
+"a1-11":"İnsanları ve nesneleri tekil veya çoğul olarak adlandır; yaygın çoğul yazımlarını öğren.",
+"a1-05":"İsimlerden önce a, an ve the kullan; yakındaki ve uzaktaki nesneleri this/that ile göster.",
+"a1-06":"Özne ve nesne zamirlerini, iyelik sıfatlarını ve sahiplik bildiren 's yapısını doğru seç.",
+"a1-07":"Bir yerde nelerin bulunduğunu, nelere sahip olduğunu ve konumları there is/are ile anlat.",
+"a1-15":"Sevdiğin ve sevmediğin şeyleri, hobilerini ve basit özellikleri doğal cümlelerle ifade et.",
+"a1-08":"Who, what, where ve when gibi soru sözcükleriyle bilgi iste; sıklık ifadelerini ve basit talimatları kullan.",
+"a1-12":"Saatleri, günleri ve tarihleri söyle; in, on ve at edatlarını zaman ifadelerinde doğru kullan.",
+"a1-01":"Günlük alışkanlıklarını, rutinlerini ve genel gerçekleri Present Simple ile anlat.",
+"a1-02":"Şu anda veya geçici olarak devam eden eylemleri Present Continuous ile ifade et.",
+"a1-13":"Yeteneklerini can/can't ile anlat; izin iste ve günlük durumlarda nazik rica kalıpları kullan.",
+"a1-16":"Anlamadığında tekrar iste; eczane, yön ve günlük hizmetlerle ilgili temel sorular sor.",
+"a1-14":"Yiyecek sipariş et; sayılabilen ve sayılamayan isimlerle miktar sor ve belirt.",
+"a1-17":"Mağazada ürün ve beden sor; fiyat öğren, satın alma kararını belirt ve ödeme yap.",
+"a1-int-01":"Kısa ilan, duyuru ve konuşmalardan saat, yer, kişi ve gerekli ayrıntıları bul.",
+"a1-int-02":"Basit formlar doldur; tanıtım, davet ve günlük ihtiyaçlar hakkında kısa mesajlar yaz.",
+"a1-03":"Geçmişteki durumları, yerleri ve duyguları was/were ile anlat ve bunlarla soru kur.",
+"a1-04":"Geçmişte tamamlanan olayları düzenli ve düzensiz fiillerle olumlu, olumsuz ve soru biçiminde anlat.",
+"a1-18":"Bilet ve hareket saati sor; yön ve ulaşım bilgisi al; otelde rezervasyon ve temel ihtiyaçlarını ifade."
+};
 function renderCourses(){
- const grid=$("courseGrid");
- grid.scrollTop=0;
- syncGlobalBack();
- const levelOrder=["A1","A2","B1","B2"];
- 
- 
+ const grid=$("courseGrid");grid.scrollTop=0;syncGlobalBack();const levelOrder=["A1","A2","B1","B2"];
  if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
-   const group=lessons.filter(l=>l.level===level),done=group.filter(l=>progress[l.id]?.completed).length,pct=group.length?Math.round(done/group.length*100):0;
-   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="lesson-top"><span class="lesson-number">'+level+'</span><span class="pill">'+group.length+' ders</span></div><h3>'+level+' Seviyesi</h3><p>'+(level==="A1"?"Temel ifadeler, tanışma ve günlük basit iletişim.":level==="A2"?"Günlük durumlar, seyahat ve temel deneyimleri anlatma.":level==="B1"?"Bağımsız iletişim, deneyimler ve daha uzun anlatımlar.":"Akıcı iletişim, karmaşık yapılar ve ayrıntılı ifade.")+'</p><div class="lesson-top"><span class="meta">'+done+' / '+group.length+' tamamlandı</span><span class="status">'+pct+'%</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';
-  }).join("");
-  return;
+   const group=lessons.filter(l=>l.level===level),isA1=level==="A1",total=isA1?a1Units.length:group.length,done=isA1?a1Units.filter(u=>u.lessons.every(id=>progress[id]?.completed)).length:group.filter(l=>progress[l.id]?.completed).length,pct=total?Math.round(done/total*100):0;
+   const descriptions={A1:"İngilizcede temel cümleler kur; kendin, günlük yaşamın ve yakın çevren hakkında iletişim kur.",A2:"Günlük durumlarda daha ayrıntılı konuş; planlarını, karşılaştırmaları ve deneyimlerini anlat.",B1:"Bağımsız iletişim kur; deneyimlerini, görüşlerini ve daha uzun anlatımları yönet.",B2:"Akıcı ve ayrıntılı iletişim kur; karmaşık fikirleri ve farklı bağlamları ifade et."};
+   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="lesson-top"><span class="lesson-number">'+level+'</span><span class="pill">'+total+(isA1?" ünite":" ders")+'</span></div><h3>'+level+' Seviyesi</h3><p>'+descriptions[level]+'</p><div class="lesson-top"><span class="meta">'+done+' / '+total+' tamamlandı</span><span class="status">'+pct+'%</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';
+  }).join("");return;
  }
- const group=lessons.map((l,i)=>({l,i})).filter(x=>x.l.level===selectedLevel);
- const done=group.filter(x=>progress[x.l.id]?.completed).length;
- const next=group.findIndex(x=>!progress[x.l.id]?.completed);
- const currentIndex=next<0?group.length-1:next;
- $("courseGrid").innerHTML=
- group.map(({l},i)=>{const p=progress[l.id]||{},isCurrent=next>=0&&i===currentIndex,pctLesson=p.completed?100:0,status=p.completed?"✓ Tamamlandı":isCurrent?"SIRADAKİ DERS":p.started?"Devam ediyor":"Başlanmadı";return '<button type="button" class="lesson-card lesson-button '+(p.completed?"completed ":"")+(isCurrent?"current":"")+'" data-open="'+l.id+'"><div class="lesson-top"><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span><span class="pill">'+l.level+'</span></div><h3>'+l.title+'</h3><p>'+l.goal+'</p><div class="lesson-top"><span class="meta">'+l.minutes+' dk · '+l.topics.length+' konu</span><span class="status">'+status+'</span></div><div class="lesson-progress"><span style="width:'+pctLesson+'%"></span></div></button>'}).join("");
- grid.scrollTop=0;
+ if(selectedLevel==="A1"){
+  if(!selectedUnit){
+   $("courseGrid").innerHTML=a1Units.map((u,i)=>{const done=u.lessons.filter(id=>progress[id]?.completed).length,total=u.lessons.length,pct=total?Math.round(done/total*100):0;return '<button type="button" class="lesson-card lesson-button level-card" data-unit="'+u.id+'"><div class="lesson-top"><span class="lesson-number">Ünite '+(i+1)+'</span><span class="pill">'+total+' ders</span></div><h3>'+u.title+'</h3><p>'+u.description+'</p><div class="lesson-top"><span class="meta">'+done+' / '+total+' ders tamamlandı</span><span class="status">'+pct+'%</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';}).join("");return;
+  }
+  const unit=a1Units.find(u=>u.id===selectedUnit);if(!unit){selectedUnit=null;renderCourses();return;}
+  const items=unit.lessons.map(id=>lessons.find(l=>l.id===id)).filter(Boolean),next=items.findIndex(l=>!progress[l.id]?.completed);
+  $("courseGrid").innerHTML=items.map((l,i)=>{const p=progress[l.id]||{},current=next>=0&&i===next,pct=p.completed?100:0,status=p.completed?"✓ Tamamlandı":current?"SIRADAKİ DERS":p.started?"Devam ediyor":"Başlanmadı";return '<button type="button" class="lesson-card lesson-button '+(p.completed?"completed ":"")+(current?"current":"")+'" data-open="'+l.id+'"><div class="lesson-top"><span class="lesson-number">'+l.level+'</span><span class="pill">'+l.minutes+' dk</span></div><h3>'+l.title+'</h3><p>'+(a1LessonSummaries[l.id]||l.goal)+'</p><div class="lesson-top"><span class="meta">'+l.topics.length+' konu</span><span class="status">'+status+'</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';}).join("");return;
+ }
+ const group=lessons.map((l,i)=>({l,i})).filter(x=>x.l.level===selectedLevel),next=group.findIndex(x=>!progress[x.l.id]?.completed),currentIndex=next<0?group.length-1:next;
+ $("courseGrid").innerHTML=group.map(({l},i)=>{const p=progress[l.id]||{},current=next>=0&&i===currentIndex,pct=p.completed?100:0,status=p.completed?"✓ Tamamlandı":current?"SIRADAKİ DERS":p.started?"Devam ediyor":"Başlanmadı";return '<button type="button" class="lesson-card lesson-button '+(p.completed?"completed ":"")+(current?"current":"")+'" data-open="'+l.id+'"><div class="lesson-top"><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span><span class="pill">'+l.level+'</span></div><h3>'+l.title+'</h3><p>'+l.goal+'</p><div class="lesson-top"><span class="meta">'+l.minutes+' dk · '+l.topics.length+' konu</span><span class="status">'+status+'</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';}).join("");grid.scrollTop=0;
 }
 function closeLesson(){
  const panel=$("lessonDetail");
@@ -1674,7 +1736,7 @@ function checkQuiz(l){
  if(passed){root.querySelectorAll(".quiz .option").forEach(button=>button.disabled=true);$("checkQuiz").disabled=true;}
  renderCourses();
 }
-$("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
+$("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const unit=e.target.closest("[data-unit]");if(unit){selectedUnit=unit.dataset.unit;renderCourses();return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
 
 $("lessonDetail").addEventListener("input",e=>{const field=e.target.closest("[data-skill-writing]");if(field&&activeLesson){progress[activeLesson]={...(progress[activeLesson]||{}),writingDraft:field.value};save();}});
 
