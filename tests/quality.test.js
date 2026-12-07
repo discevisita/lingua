@@ -638,7 +638,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /context\/stories\.js\?v=44/);
-  assert.match(sw, /context\/css\/app\.css\?v=5/);
+  assert.match(sw, /context\/css\/app\.css\?v=6/);
   assert.match(sw, /pathway\/css\/app\.css\?v=10/);
   assert.doesNotMatch(sw, /language-data\.js\?v=13|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
@@ -658,8 +658,8 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-center-home\{[\s\S]*?width:120px!important/);
   assert.match(theme, /\.module-slot-left,\.module-slot-right\{min-width:0!important/);
   assert.match(theme, /overflow-wrap:anywhere/);
-  for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
-    assert.match(html, /theme\.css\?v=7/);
+  for (const [file, version] of [["index.html",6],["lexis/index.html",7],["context/index.html",7],["pathway/index.html",7]]) {
+    assert.match(read(file), new RegExp("theme\\\\.css\\\\?v=" + version));
   }
 });
 
