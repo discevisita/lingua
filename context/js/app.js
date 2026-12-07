@@ -49,28 +49,28 @@ function markTask(k){const key=today()+":"+k;if(!state.doneToday.includes(key))s
 function speakVocabWord(word){if(!("speechSynthesis" in window))return;storySpeechRun++;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang="en-US";u.rate=0.89;u.pitch=1.0;const voice=chooseEnglishVoice();if(voice)u.voice=voice;window.speechSynthesis.speak(u)}
 function renderRead(){const l=lessons[state.read%lessons.length];$("readMeta").textContent="Öykü "+(state.read+1)+" / "+lessons.length+" · "+l.level+" · "+l.text.split(" ").length+" kelime";$("readTitle").textContent=l.title;
  $("readText").textContent=l.text;
- $("readMeta").textContent="Metin "+(state.read+1)+" · "+l.text.split(" ").length+" kelime";$("readText").textContent=l.text;$("readTranslation").textContent=l.tr;$("readTranslation").style.display="none";$("showTranslation").textContent="Türkçe çeviriyi göster";const vocab=$("vocab");vocab.innerHTML="";l.words.forEach(w=>{const word=window.getSharedStoryTerm(w);const button=document.createElement("button");button.type="button";button.className="word vocab-word";button.setAttribute("aria-label",word+" kelimesini İngilizce dinle");const term=document.createElement("b");term.textContent=word;const meaning=document.createElement("span");meaning.textContent=window.getSharedStoryMeaning(w);button.append(term,meaning);button.addEventListener("click",()=>speakVocabWord(word));vocab.appendChild(button)})}
+ $("readMeta").textContent="Metin "+(state.read+1)+" · "+l.text.split(" ").length+" kelime";$("readText").textContent=l.text;$("readTranslation").textContent=l.tr;$("readTranslation").style.display="none";$("showTranslation").textContent="Türkçe çeviriyi göster";$("showTranslation").setAttribute("aria-expanded","false");$("showTranslation").setAttribute("aria-expanded","false");const vocab=$("vocab");vocab.innerHTML="";l.words.forEach(w=>{const word=window.getSharedStoryTerm(w);const button=document.createElement("button");button.type="button";button.className="word vocab-word";button.setAttribute("aria-label",word+" kelimesini İngilizce dinle");const term=document.createElement("b");term.textContent=word;const meaning=document.createElement("span");meaning.textContent=window.getSharedStoryMeaning(w);button.append(term,meaning);button.addEventListener("click",()=>speakVocabWord(word));vocab.appendChild(button)})}
 function chooseEnglishVoice(){
  return window.LINGUA_SPEECH?window.LINGUA_SPEECH.americanVoice():null;
 }
 let storySpeechRun=0;
-function speakEnglishWithPauses(text,pauseMs=650){const run=++storySpeechRun;window.speechSynthesis.cancel();const parts=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];const voice=chooseEnglishVoice();let i=0;function next(){if(run!==storySpeechRun||i>=parts.length)return;const part=parts[i++].trim();if(!part){next();return;}const u=new SpeechSynthesisUtterance(part);u.lang="en-US";u.rate=0.89;u.pitch=1.0;if(voice)u.voice=voice;u.onend=()=>{if(run===storySpeechRun){if(i<parts.length)setTimeout(next,pauseMs);else if(storySpeechButton){storySpeechButton.textContent="Öyküyü dinle";storySpeechButton=null;}}};u.onerror=()=>{if(run===storySpeechRun&&storySpeechButton){storySpeechButton.textContent="Öyküyü dinle";storySpeechButton=null;}};window.speechSynthesis.speak(u)}next()}
+function speakEnglishWithPauses(text,pauseMs=650){const run=++storySpeechRun;window.speechSynthesis.cancel();const parts=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];const voice=chooseEnglishVoice();let i=0;function next(){if(run!==storySpeechRun||i>=parts.length)return;const part=parts[i++].trim();if(!part){next();return;}const u=new SpeechSynthesisUtterance(part);u.lang="en-US";u.rate=0.89;u.pitch=1.0;if(voice)u.voice=voice;u.onend=()=>{if(run===storySpeechRun){if(i<parts.length)setTimeout(next,pauseMs);else if(storySpeechButton){storySpeechButton.textContent="Öyküyü dinle";storySpeechButton.setAttribute("aria-pressed","false");storySpeechButton=null;}}};u.onerror=()=>{if(run===storySpeechRun&&storySpeechButton){storySpeechButton.textContent="Öyküyü dinle";storySpeechButton=null;}};window.speechSynthesis.speak(u)}next()}
 let storyAudio=null,storySpeechButton=null;
 function stopStoryPlayback(){storySpeechRun++;if("speechSynthesis" in window)window.speechSynthesis.cancel();if(storyAudio){storyAudio.pause();storyAudio.currentTime=0;}if(storySpeechButton){storySpeechButton.textContent="Öyküyü dinle";storySpeechButton=null;}}
 $("listenStory").onclick=()=>{
  const button=$("listenStory"),current=lessons[state.read%lessons.length];
  if(storySpeechButton===button){stopStoryPlayback();return;}
- stopStoryPlayback();storySpeechButton=button;button.textContent="Durdur";
+ stopStoryPlayback();storySpeechButton=button;button.textContent="Durdur";button.setAttribute("aria-pressed","true");
  if(current.audioFile){
    storyAudio=new Audio(current.audioFile);
-   storyAudio.onended=()=>{if(storySpeechButton===button){button.textContent="Öyküyü dinle";storySpeechButton=null;}};
-   storyAudio.play().catch(()=>{button.textContent="Öyküyü dinle";storySpeechButton=null;$("readMeta").textContent="Ses dosyası açılamadı. Dosyanın uygulamaya yüklendiğini kontrol et.";});
+   storyAudio.onended=()=>{if(storySpeechButton===button){button.textContent="Öyküyü dinle";button.setAttribute("aria-pressed","false");storySpeechButton=null;}};
+   storyAudio.play().catch(()=>{button.textContent="Öyküyü dinle";button.setAttribute("aria-pressed","false");storySpeechButton=null;$("readMeta").textContent="Ses dosyası açılamadı. Dosyanın uygulamaya yüklendiğini kontrol et.";});
    return;
  }
- if(!("speechSynthesis" in window)){button.textContent="Öyküyü dinle";storySpeechButton=null;$("readMeta").textContent="Bu tarayıcı seslendirmeyi desteklemiyor.";return;}
+ if(!("speechSynthesis" in window)){button.textContent="Öyküyü dinle";button.setAttribute("aria-pressed","false");storySpeechButton=null;$("readMeta").textContent="Bu tarayıcı seslendirmeyi desteklemiyor.";return;}
  speakEnglishWithPauses(current.text,700)
 };
-$("showTranslation").onclick=()=>{const el=$("readTranslation");const show=el.style.display==="none";el.style.display=show?"block":"none";$("showTranslation").textContent=show?"Çeviriyi gizle":"Türkçe çeviriyi göster"};
+$("showTranslation").onclick=()=>{const el=$("readTranslation");const show=el.style.display==="none";el.style.display=show?"block":"none";$("showTranslation").textContent=show?"Çeviriyi gizle":"Türkçe çeviriyi göster";$("showTranslation").setAttribute("aria-expanded",String(show))};
 $("nextRead").onclick=()=>{if(!state.readDone.includes(state.read))state.readDone.push(state.read);if(!state.levelTrack.reads.includes(state.read))state.levelTrack.reads.push(state.read);stopStoryPlayback();state.read=(state.read+1)%lessons.length;markTask("read");touch();save();renderRead()};
 $("prevRead").onclick=()=>{stopStoryPlayback();state.read=(state.read-1+lessons.length)%lessons.length;renderRead()};
 $("prevReadTop").onclick=()=>{$("prevRead").click()};
@@ -99,7 +99,7 @@ function renderStory(){
  
  $("readTranslation").textContent=l.tr;
  $("readTranslation").style.display="none";
- $("showTranslation").textContent="Türkçe çeviriyi göster";
+ $("showTranslation").textContent="Türkçe çeviriyi göster";$("showTranslation").setAttribute("aria-expanded","false");$("showTranslation").setAttribute("aria-expanded","false");
  const vocab=$("vocab");vocab.replaceChildren();
  try{
   const words=Array.isArray(l.words)?l.words:[];
