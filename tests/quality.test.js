@@ -978,3 +978,30 @@ test("Pathway time questions state the relevant a.m./p.m. context and have one p
   assert.ok(app.includes('opts:["At 6 p.m.","At 8 a.m.","At 8 p.m."],a:0'));
   assert.ok(app.includes("Tabelada açıkça 8 a.m.–6 p.m. yazıyor; kapanış saati 6 p.m."));
 });
+
+ 
+test("All Pathway and Context quiz items have unique options, valid answer keys, and rationales", () => {
+  const pathway = read("pathway/js/app.js");
+  const storiesSource = read("context/stories.js");
+  const pathwayQuestions = [...pathway.matchAll(/\{q:"((?:\\.|[^"\\])*)",opts:\[((?:"(?:\\.|[^"\\])*"(?:,)?)+)\],a:(\d+),why:"((?:\\.|[^"\\])*)"\}/g)];
+  const contextQuestions = [...storiesSource.matchAll(/"q":"((?:\\.|[^"\\])*)","a":\[((?:"(?:\\.|[^"\\])*"(?:,)?)+)\],"c":(\d+),"why":"((?:\\.|[^"\\])*)"/g)];
+  assert.ok(pathwayQuestions.length >= 600, "Pathway quiz and review bank should be fully scanned");
+  assert.equal(contextQuestions.length, 1000, "all 1,000 Context questions should be scanned");
+  for (const [source, questions] of [["Pathway", pathwayQuestions], ["Context", contextQuestions]]) {
+    for (const match of questions) {
+      const options = [...match[2].matchAll(/"((?:\\.|[^"\\])*)"/g)].map(item => item[1].trim().toLocaleLowerCase("en"));
+      const answerIndex = Number(match[3]);
+      assert.equal(new Set(options).size, options.length, source + " has duplicate answer options: " + match[1]);
+      assert.ok(answerIndex >= 0 && answerIndex < options.length, source + " has an invalid answer key: " + match[1]);
+      assert.ok(match[4].trim(), source + " has no answer rationale: " + match[1]);
+    }
+  }
+});
+
+test("Explicit a.m./p.m. details are preserved in Pathway time-question answers", () => {
+  const app = read("pathway/js/app.js");
+  assert.ok(app.includes('The library\'s sign says, \'Open 8 a.m. to 6 p.m.\' What time does it close?'));
+  assert.ok(app.includes('opts:["At 6 p.m.","At 8 a.m.","At 8 p.m."],a:0'));
+  assert.ok(!app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opened","is opening"],a:1'));
+  assert.ok(app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opening","open"],a:0'));
+});
