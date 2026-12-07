@@ -631,7 +631,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v54/);
+  assert.match(sw, /lingua-platform-v55/);
   assert.match(sw, /language-data\.js\?v=20/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=14/);
@@ -705,7 +705,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v54/);
+  assert.match(sw, /lingua-platform-v55/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
 
@@ -858,7 +858,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=35/);
   assert.match(read("context/index.html"), /app\.js\?v=15/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v54/);
+  assert.match(sw, /lingua-platform-v55/);
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
@@ -955,4 +955,15 @@ test("All LINGUA modules share the centered wordmark header and balanced side co
   assert.match(theme, /grid-template-columns:minmax\(0,1fr\) minmax\(0,1\.48fr\) minmax\(0,1fr\)/);
   assert.match(theme, /\.module-side-button/);
   assert.match(theme, /@media\(max-width:700px\)/);
+});
+
+
+test("Main homepage uses the approved horizontal LINGUA globe-book wordmark", () => {
+ const html=read("index.html");
+ const css=read("css/platform.css");
+ assert.match(html,/class="brand-horizontal-logo"/);
+ assert.match(html,/LINGUA English Learning Platform/);
+ assert.match(html,/English Learning Platform/);
+ assert.match(css,/\.brand-horizontal-logo\{display:block;width:100%/);
+ assert.match(css,/@media\(max-width:680px\)[\s\S]*?\.brand-horizontal-logo\{max-height:112px\}/);
 });
