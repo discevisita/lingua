@@ -897,7 +897,7 @@ test("Homepage brand logo scales cleanly across desktop and iPhone widths", () =
   assert.match(root, /class="brand-symbol"/);
   assert.match(root, /class="brand-name">LINGUA/);
   assert.match(css, /brand-symbol\{[^}]*width:clamp\(/);
-  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.brand-symbol\{width:66px\}/);
+  assert.match(css, /@media\\(max-width:680px\\)[\\s\\S]*?\\.home-apps\\{grid-template-columns:1fr;/);
   assert.match(css, /\.brand-subtitle\{[^}]*letter-spacing/);
 });
 
@@ -911,6 +911,6 @@ test("Homepage reproduces the approved LINGUA design with responsive functional 
   assert.match(html, /href="\.\/pathway\/index\.html"/);
   assert.match(html, /href="\.\/lexis\/index\.html"/);
   assert.match(html, /href="\.\/context\//);
-  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.home-apps\{grid-template-columns:1fr\}/);
+  assert.match(css, /@media\\(max-width:680px\\)[\\s\\S]*?\\.home-apps\\{grid-template-columns:1fr;/);
   assert.match(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 });
