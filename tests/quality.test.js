@@ -649,3 +649,15 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
     assert.match(html, /theme\.css\?v=2/);
   }
 });
+
+
+test("Lexis flashcard can be flipped using keyboard without hijacking its audio controls", () => {
+  const html = read("lexis/index.html");
+  const app = read("lexis/js/app.js");
+  assert.match(html, /id="card"[^>]*role="group"[^>]*tabindex="0"/);
+  assert.match(html, /Enter veya Boşluk tuşuna bas/);
+  assert.match(app, /cardSurface\.addEventListener\('keydown'/);
+  assert.match(app, /e\.key==='Enter'\|\|e\.key===' '/);
+  assert.match(app, /e\.target\.closest\('button,select,input,a'\)/);
+  assert.match(app, /cardSurface\.setAttribute\('aria-label'/);
+});
