@@ -455,7 +455,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
     assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
-  assert.match(read("context/index.html"), /app\.css\?v=4/);
+  assert.match(read("context/index.html"), /app\\.css\\?v=5/);
   assert.match(read("pathway/index.html"), /app\.css\?v=9/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
@@ -695,7 +695,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v40/);
+  assert.match(sw, /lingua-platform-v41/);
   assert.match(sw, /pathway\/js\/app\.js\?v=32/);
 });
 
