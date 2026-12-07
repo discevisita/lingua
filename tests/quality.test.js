@@ -220,8 +220,8 @@ test("American English examples avoid remaining British informal terms", () => {
 
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=19/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=17/);
-  assert.match(read("pathway/index.html"), /language-data\.js\?v=17/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=19/);
+  assert.match(read("pathway/index.html"), /language-data\.js\?v=19/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -633,5 +633,26 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   const phrases = new Set(window.CONTEXT_VOCABULARY.map(item => item.front.toLowerCase()));
   for (const phrase of ["track", "baggage service desk", "slightly different spelling", "newsstand", "tap-to-pay", "accessible restroom", "used bookstore", "come up short", "comfortable shoes", "old bridge", "dessert menu", "swallow plastic"]) {
     assert.ok(phrases.has(phrase), "Missing Lexis phrase: " + phrase);
+  }
+});
+
+test("Service worker cache matches current module assets and all entry points register it", () => {
+  const sw = read("sw.js");
+  const root = read("index.html");
+  const lexis = read("lexis/index.html") + read("lexis/js/app.js");
+  const context = read("context/index.html");
+  const pathway = read("pathway/index.html");
+  assert.match(sw, /lingua-platform-v29/);
+  assert.match(sw, /language-data\.js\?v=19/);
+  assert.match(sw, /lexis-context-examples\.js\?v=4/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=29/);
+  assert.match(sw, /context\/stories\.js\?v=44/);
+  assert.doesNotMatch(sw, /language-data\.js\?v=13|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
+  assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
+  assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
+  assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
+  assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
+  for (const html of [read("lexis/index.html"), context, pathway]) {
+    assert.match(html, /language-data\.js\?v=19/);
   }
 });
