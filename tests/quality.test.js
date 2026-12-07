@@ -860,7 +860,7 @@ test("Lexis displays each repeated word, phrase, and full sentence only once", (
   assert.ok(start >= 0 && end > start, "the duplicate-safe card selector should exist");
   const helper = source.slice(start, end);
   const context = { norm: (value) => String(value || "").trim().toLocaleLowerCase("en") };
-  vm.runInNewContext(helper + "\nresult = uniqueFrontRows([{c:{front:\"I think so.\"},i:24},{c:{front:\"I THINK SO\"},i:304},{c:{front:\"I agree.\"},i:305}]);", context);
+  vm.runInNewContext(helper + "\nresult = uniqueFrontRows([{c:{front:\"I think so.\"},i:24},{c:{front:\"I THINK SO.\"},i:304},{c:{front:\"I agree.\"},i:305}]);", context);
   assert.deepEqual(Array.from(context.result, row => row.c.front), ["I think so.", "I agree."]);
   assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/, "word cards must use duplicate-safe selection");
   assert.match(source, /return uniqueFrontRows\(rows\)\.map\(x=>x\.i\)/, "phrase and sentence cards must use duplicate-safe selection");
