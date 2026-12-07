@@ -125,18 +125,26 @@ test("obsolete voice and speaking-speed settings are absent while American playb
   }
 
   const voices = [
-    { name: "US English", lang: "en-US" },
-    { name: "UK English", lang: "en-GB" }
+    { name: "Default US", lang: "en-US", default: true },
+    { name: "Samantha Enhanced", lang: "en-US", default: false },
+    { name: "UK English", lang: "en-GB", default: false }
   ];
   const window = {
-    speechSynthesis: { getVoices: () => voices, cancel() {}, speak() {} }
+    speechSynthesis: { getVoices: () => voices, cancel() {}, speak() {}, addEventListener() {} }
   };
   class SpeechSynthesisUtterance {
     constructor(text) { this.text = text; }
   }
-  vm.runInNewContext(read("shared/core/american-speech.js"), { window, SpeechSynthesisUtterance });
-  assert.equal(window.LINGUA_SPEECH.americanVoice().name, "US English");
-  assert.equal(window.LINGUA_SPEECH.create("Hello").lang, "en-US");
+  vm.runInNewContext(read("shared/core/american-speech.js"), { window, SpeechSynthesisUtterance, setTimeout });
+  assert.equal(window.LINGUA_SPEECH.americanVoice().name, "Samantha Enhanced");
+  assert.equal(window.LINGUA_SPEECH.create("Hello", { rate: .86 }).lang, "en-US");
+  assert.equal(window.LINGUA_SPEECH.create("Hello", { rate: .86 }).rate, .86);
+  assert.match(read("shared/core/american-speech.js"), /Math\.max\(\.90/);
+  for (const file of ["lexis/js/app.js", "context/js/app.js", "pathway/js/app.js"]) {
+    const app = read(file);
+    assert.match(app, /LINGUA_SPEECH\.speak/);
+    assert.match(app, /LINGUA_SPEECH\.cancel/);
+  }
 });
 
 test("Pathway four-skill lesson interactions remain in source", () => {
@@ -633,12 +641,12 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v56/);
+  assert.match(sw, /lingua-platform-v57/);
   assert.match(sw, /language-data\.js\?v=21/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=15/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=35/);
-  assert.match(sw, /context\/js\/app\.js\?v=15/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=16/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=36/);
+  assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
   assert.match(sw, /pathway\/css\/app\.css\?v=10/);
@@ -707,8 +715,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v56/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=35/);
+  assert.match(sw, /lingua-platform-v57/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=36/);
 });
 
 
@@ -860,9 +868,9 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=35/);
   assert.match(read("context/index.html"), /app\.js\?v=15/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v56/);
-  assert.match(sw, /context\/js\/app\.js\?v=15/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=35/);
+  assert.match(sw, /lingua-platform-v57/);
+  assert.match(sw, /context\/js\/app\.js\?v=16/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=36/);
 });
 
 
