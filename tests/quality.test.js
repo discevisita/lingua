@@ -620,12 +620,12 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v43/);
+  assert.match(sw, /lingua-platform-v44/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=13/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=33/);
-  assert.match(sw, /context\/js\/app\.js\?v=14/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=34/);
+  assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
   assert.match(sw, /pathway\/css\/app\.css\?v=9/);
@@ -668,7 +668,7 @@ test("Lexis flashcard can be flipped using keyboard without hijacking its audio 
 test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
-  assert.match(pathway, /aria-pressed="false"/);
+  assert.ok(pathway.includes('aria-pressed="\'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+\'"'));
   assert.match(pathway, /setAttribute\("aria-pressed",String\(active\)\)/);
   assert.match(pathway, /setAttribute\("aria-expanded",String\(!panel.hidden\)\)/);
   assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
@@ -694,8 +694,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v43/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=33/);
+  assert.match(sw, /lingua-platform-v44/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=34/);
 });
 
 
@@ -820,4 +820,34 @@ test("The Wrong Suitcase question key matches the story", () => {
   const story = window.A2_STORIES.find((item) => item.title === "The Wrong Suitcase");
   const question = story.questions.find((item) => item.q === "Who did he call?");
   assert.equal(question.a[question.c], "The airline's baggage service desk");
+});
+
+
+test("Pathway restores quiz answers and the latest incomplete or completed attempt", () => {
+  const app = read("pathway/js/app.js");
+  assert.match(app, /quizAnswers:\s*answerSnapshot/);
+  assert.match(app, /progress\[l\.id\]\?\.quizAnswers\?\.\[i\]/);
+  assert.match(app, /savedAttempt\.blank/);
+  assert.match(app, /if\(progress\[l\.id\]\?\.completed\)/);
+  assert.match(app, /if\(blank>0\)return;/);
+  assert.match(app, /saved\.quizAnswers=answers;delete saved\.lastAttempt;progress\[activeLesson\]=saved;save\(\)/);
+});
+
+test("Context restores story answers and saves incomplete attempts without marking them complete", () => {
+  const app = read("context/js/app.js");
+  assert.match(app, /state\.storyDrafts\?\.\[state\.read\]\?\.\[i\]/);
+  assert.match(app, /state\.storyDrafts\[state\.read\]\[i\]=j;.*save\(\)/);
+  assert.match(app, /state\.storyAttempts\[state\.read\]=\{correct,answered:answeredCount,blank,total:questions\.length,wrong:wrong\.slice\(\),complete:blank===0/);
+  assert.match(app, /const completed=state\.storyResults\?\.\[state\.read\]/);
+  assert.match(app, /Kaydedilmiş sonuç:/);
+  assert.match(app, /if\(blank>0\)return;/);
+});
+
+test("Stage 9 app assets and service worker cache versions are aligned", () => {
+  assert.match(read("pathway/index.html"), /pathway|app\.js\?v=34/);
+  assert.match(read("context/index.html"), /app\.js\?v=15/);
+  const sw = read("sw.js");
+  assert.match(sw, /lingua-platform-v44/);
+  assert.match(sw, /context\/js\/app\.js\?v=15/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=34/);
 });
