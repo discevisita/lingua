@@ -761,3 +761,13 @@ button.module-name-button{cursor:pointer}
  .module-center-home strong{font-size:clamp(9px,2.6vw,12px)!important}
  .module-center-home small{font-size:clamp(8px,2.2vw,10px)!important}
 }
+
+/* A1 lesson question-and-answer practice */
+.lesson-qa-practice{margin:22px 0;padding:18px;border:1px solid var(--line,#34445d);border-radius:16px;background:var(--panel,#151d2a)}
+.lesson-qa-practice>h3{margin:5px 0 8px}
+.lesson-qa-practice>p{color:var(--muted,#aab5c7);line-height:1.6}
+.lesson-qa-item{padding:14px 0;border-top:1px solid var(--line,#34445d)}
+.lesson-qa-label{margin:0 0 5px;color:var(--muted,#aab5c7);font-size:11px;font-weight:800;letter-spacing:.08em}
+.lesson-qa-question{font-weight:650;line-height:1.55}
+.lesson-qa-answer{margin-top:10px;padding:12px;border-left:3px solid var(--green,#59b88a);border-radius:8px;background:rgba(89,184,138,.08);line-height:1.55}
+.lesson-qa-answer p{margin:4px 0}
