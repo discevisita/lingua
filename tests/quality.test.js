@@ -1090,3 +1090,12 @@ test("A1-10 professions are added to the shared Lexis vocabulary", () => {
     assert.ok(lexical.includes('"front":"' + word + '"'), word + " should be available in the central Lexis word bank");
   }
 });
+
+
+test("A1 lessons include a question-and-answer practice stage after lesson content", () => {
+  assert.match(source, /function buildQuestionAnswerPractice\(questions\)/);
+  assert.match(source, /const qaPracticeHtml=l\.level==="A1"\?buildQuestionAnswerPractice\(lessonQuiz\):""/);
+  assert.match(source, /data-qa-reveal/);
+  assert.match(source, /Örnek cevabı göster/);
+  assert.match(source, /Soru-cevap çalışması/);
+});
