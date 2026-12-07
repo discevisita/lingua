@@ -636,3 +636,16 @@ test("Service worker cache matches current module assets and all entry points re
     assert.match(html, /language-data\.js\?v=19/);
   }
 });
+
+
+test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and keyboard focus", () => {
+  const theme = read("css/theme.css");
+  assert.match(theme, /:where\(a,button,input,select,textarea,\[tabindex\]\):focus-visible/);
+  assert.match(theme, /@media\(max-width:380px\)/);
+  assert.match(theme, /\.module-center-home\{[\s\S]*?width:120px!important/);
+  assert.match(theme, /\.module-slot-left,\.module-slot-right\{min-width:0!important/);
+  assert.match(theme, /overflow-wrap:anywhere/);
+  for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
+    assert.match(html, /theme\.css\?v=2/);
+  }
+});
