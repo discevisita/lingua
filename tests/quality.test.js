@@ -972,7 +972,7 @@ test("Pathway removes per-topic speaking assignments and puts lesson-specific ex
   assert.ok(!app.includes("Çevrendeki beş nesnenin tekil ve çoğul biçimini söyle."));
   assert.ok(!app.includes("6. Konuşma pratiği"));
   assert.match(app, /function buildFourSkillPractice\(l\)[\s\S]*?unit\.x/);
-  assert.match(app, /Bu derste öğrendiğin yapılara ait örnek cümleleri sırayla sesli oku/);
+  assert.match(app, /const sample=candidates\.slice\(0,10\)/);
   assert.match(app, /data-skill-listen/);
   assert.match(app, /coaching\[0\]/);
   assert.match(app, /coaching\[1\]/);
