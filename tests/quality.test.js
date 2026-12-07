@@ -695,7 +695,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v36/);
+  assert.match(sw, /lingua-platform-v37/);
   assert.match(sw, /pathway\/js\/app\.js\?v=32/);
 });
 
@@ -721,7 +721,7 @@ test("Stage 7 Lexis deck tabs and Context playback/translation controls announce
   const contextHtml = read("context/index.html");
   const contextApp = read("context/js/app.js");
   assert.match(lexisHtml, /data-deck="words" aria-pressed="true"/);
-  assert.match(lexisApp, /setAttribute\("aria-pressed",String\(active\)\)/);
+  assert.match(lexisApp, /setAttribute\('aria-pressed',String\(active\)\)/);
   assert.match(contextHtml, /id="showTranslation"[^>]*aria-expanded="false"[^>]*aria-controls="readTranslation"/);
   assert.match(contextHtml, /id="listenStory"[^>]*aria-pressed="false"/);
   assert.match(contextApp, /setAttribute\("aria-expanded",String\(show\)\)/);
