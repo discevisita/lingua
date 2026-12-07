@@ -76,3 +76,15 @@ a.home-app:hover{transform:translateY(-5px);filter:brightness(1.12)}
 }
 @media(max-width:370px){body.home-page{padding-left:12px;padding-right:12px}.home-app p{font-size:13px}.brand-subtitle{font-size:8px}}
 @media(prefers-reduced-motion:reduce){a.home-app{transition:none}}
+
+
+/* Reference-matched LINGUA emblem and wordmark */
+.brand-symbol{width:clamp(190px,25vw,310px);height:auto;max-width:78vw;margin:0 0 -3px;filter:drop-shadow(0 5px 13px rgba(17,151,255,.24))}
+.brand-name{font-family:Arial,Helvetica,sans-serif;font-style:italic;font-weight:900;letter-spacing:.025em;transform:skewX(-7deg) scaleX(1.04);transform-origin:center;color:#fff;text-shadow:0 4px 18px rgba(20,130,255,.22)}
+.brand-subtitle{letter-spacing:clamp(.13em,.42vw,.34em);font-size:clamp(9px,1.45vw,16px);margin-top:clamp(8px,1.4vw,16px)}
+@media(max-width:680px){
+ .brand-symbol{width:min(70vw,230px);margin-bottom:-2px}
+ .brand-name{font-size:clamp(44px,13vw,58px);letter-spacing:.02em}
+ .brand-subtitle{font-size:8px;letter-spacing:.1em;gap:7px;margin-top:9px}
+ .brand-subtitle span{width:16px}
+}
