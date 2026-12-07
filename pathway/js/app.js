@@ -1606,7 +1606,7 @@ prompt:"Kendini tanıtan 5–7 cümlelik kısa bir paragraf yaz (yaklaşık 40�
 starter:"Hi, I'm ... . I'm from ... .",
 checklist:["I am / I'm ve diğer am-is-are biçimlerini doğru kullandım.","I'm from ... ile I live in ... anlamlarını karıştırmadım.","Yaşımı I'm ... years old yapısıyla ifade ettim.","Meslekten önce a/an kullanımını kontrol ettim.","Milliyet sıfatından önce a/an kullanmadım.","Büyük harf, nokta ve yazımı kontrol ettim."]
 }
-}
+},
 "a1-10":{
 reading:{
 text:"Hi, I'm Jordan. I'm 28 years old, and I'm from Chicago. I live in Boston now. I'm a nurse at a local hospital. My sister, Mia, is a teacher. She's 31. We're both in Boston this week for a work conference.",
