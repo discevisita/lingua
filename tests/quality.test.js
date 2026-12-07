@@ -437,7 +437,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=6"), file + " must load the shared theme after its module stylesheet");
+    assert.ok(html.includes(file === "index.html" ? "theme.css?v=6" : "theme.css?v=7"), file + " must load the shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -450,7 +450,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
     assert.match(html, /<main class="module-shell">/);
-    assert.ok(html.includes("theme.css?v=6"));
+    assert.ok(html.includes("theme.css?v=7"));
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
@@ -460,16 +460,14 @@ test("module pages share a responsive desktop content width and grid standard", 
 });
 
 test("Lexis, Context, and Pathway share the same centered three-slot header geometry", () => {
-  for (const file of ["lexis/css/app.css", "context/css/app.css", "pathway/css/app.css"]) {
-    const css = read(file);
-    assert.match(css, /grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)!important/);
-    assert.match(css, /\.module-name-button\{[\s\S]*?border-radius:14px!important/);
-    assert.match(css, /\.module-center-home\{[\s\S]*?justify-self:center!important/);
-    assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
-  }
-  assert.match(read("lexis/index.html"), /app\.css\?v=8/);
-  assert.match(read("context/index.html"), /app\.css\?v=5/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=35/);
+  const theme = read("css/theme.css");
+  assert.match(theme, /grid-template-columns:minmax\(0,1fr\) minmax\(0,1\.48fr\) minmax\(0,1fr\)/);
+  assert.match(theme, /\.module-name-button,\.module-side-button/);
+  assert.match(theme, /\.module-center-home,\.platform-home-link\.module-center-home/);
+  assert.match(theme, /@media\(max-width:700px\)/);
+  assert.match(read("lexis/index.html"), /app\.css\?v=9/);
+  assert.match(read("context/index.html"), /app\.css\?v=6/);
+  assert.match(read("pathway/index.html"), /app\.css\?v=11/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
