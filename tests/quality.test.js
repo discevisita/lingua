@@ -1115,7 +1115,7 @@ test("A1-1 greeting lesson is first, focused, and has its own communicative prac
   assert.ok((lesson.match(/\{q:/g) || []).length >= 6, "A1-1 needs at least six formative questions");
   assert.ok(app.includes('"a1-09":{\\nreading:'));
   assert.ok(app.includes('buildQuestionAnswerPractice(l.conversationQA||lessonQuiz)'));
-  for (const phrase of ['"front":"good morning"', '"front":"good afternoon"', '"front":"good evening"', '"front":"nice to meet you"', '"front":"what\\'s your name?"', '"front":"see you later"']) {
+  for (const phrase of ['"front":"good morning"', '"front":"good afternoon"', '"front":"good evening"', '"front":"nice to meet you"', "\"front\":\"what's your name?\"", '"front":"see you later"']) {
     assert.ok(lexical.includes(phrase), "Lexis should include " + phrase);
   }
 });
