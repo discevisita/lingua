@@ -620,9 +620,10 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v32/);
+  assert.match(sw, /lingua-platform-v33/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=12/);
   assert.match(sw, /pathway\/js\/app\.js\?v=30/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=3/);
@@ -648,4 +649,16 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
     assert.match(html, /theme\.css\?v=2/);
   }
+});
+
+
+test("Lexis flashcard can be flipped using keyboard without hijacking its audio controls", () => {
+  const html = read("lexis/index.html");
+  const app = read("lexis/js/app.js");
+  assert.match(html, /id="card"[^>]*role="group"[^>]*tabindex="0"/);
+  assert.match(html, /Enter veya Boşluk tuşuna bas/);
+  assert.match(app, /cardSurface\.addEventListener\('keydown'/);
+  assert.match(app, /e\.key==='Enter'\|\|e\.key===' '/);
+  assert.match(app, /e\.target\.closest\('button,select,input,a'\)/);
+  assert.match(app, /cardSurface\.setAttribute\('aria-label'/);
 });
