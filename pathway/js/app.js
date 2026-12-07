@@ -1369,6 +1369,58 @@ for(const lesson of lessons){
   assessmentPositionIndex++;
  }
 }
+
+/* Final quality audit: bring every Pathway lesson to a minimum of six editorial questions. */
+const finalAssessmentExpansion={
+"a1-10":[
+{q:"We ___ ready for the meeting.",opts:["are","is","am"],a:0,why:"We çoğul özne olarak are ile kullanılır."},
+{q:"Where ___ your keys?",opts:["are","is","do"],a:0,why:"Your keys çoğuldur; be fiilinin are biçimi gerekir."}
+],
+"a1-11":[
+{q:"There are three ___ in the box.",opts:["knifes","knives","knife"],a:1,why:"Knife kelimesinin çoğulu knives biçimindedir."},
+{q:"One person, two ___.",opts:["people","persons","peoples"],a:0,why:"People, person kelimesinin günlük kullanımda yaygın düzensiz çoğuludur."},
+{q:"The ___ is on the table.",opts:["glasses","glass","glasseses"],a:1,why:"The ile tekil isim glass kullanılır; fiil is de tekildir."}
+],
+"a1-12":[
+{q:"I usually go to bed ___ midnight.",opts:["at","in","on"],a:0,why:"Belirli saat ve zaman noktalarıyla at kullanılır."},
+{q:"We have a meeting ___ Friday afternoon.",opts:["at","on","in"],a:1,why:"Günlerle on kullanılır; Friday afternoon da bu yapıyı alır."},
+{q:"She was born ___ 2001.",opts:["on","at","in"],a:2,why:"Yıllarla in kullanılır."}
+],
+"a1-13":[
+{q:"___ I borrow your pen for a minute?",opts:["Can","Am","Do"],a:0,why:"Can I...? izin istemek için doğal ve yaygın bir kalıptır."},
+{q:"He can't ___ today.",opts:["comes","coming","come"],a:2,why:"Can't sonrasında fiilin yalın hâli gelir."},
+{q:"Can your sister swim? Yes, she ___.",opts:["does","is","can"],a:2,why:"Can sorusuna kısa cevapta can tekrar edilir."}
+],
+"a1-14":[
+{q:"How ___ milk do we need?",opts:["many","much","few"],a:1,why:"Milk sayılamayan isimdir; miktar sorusunda how much kullanılır."},
+{q:"There are ___ apples in the fridge.",opts:["any","a little","some"],a:2,why:"Olumlu cümlede sayılabilen çoğul isim apples ile some kullanılabilir."},
+{q:"We need ___ rice for dinner.",opts:["a few","some","many"],a:1,why:"Rice sayılamayan isimdir; some rice doğal kullanımdır."}
+],
+"a1-15":[
+{q:"She loves ___ photos when she travels.",opts:["taking","take","to taking"],a:0,why:"Love fiilinden sonra -ing biçimi doğal ve yaygındır."},
+{q:"My brother is really ___ at cooking.",opts:["well","good","better"],a:1,why:"Bir beceride iyi olmayı anlatan kalıp good at şeklindedir."},
+{q:"What kind of music ___ you like?",opts:["are","does","do"],a:2,why:"Present Simple sorusunda you öznesiyle do kullanılır."}
+],
+"a1-16":[
+{q:"You didn't understand the address. What should you ask?",opts:["Could you repeat the address, please?","I not understand address.","Repeat address."],a:0,why:"Could you repeat...? nazik ve doğal bir tekrar isteğidir."},
+{q:"Which question asks someone to show the way?",opts:["How much is it?","How do I get to the station?","What time is it?"],a:1,why:"How do I get to...? bir yere nasıl gidileceğini sormak için kullanılır."},
+{q:"At a pharmacy, how do you ask if they have a medicine?",opts:["I need medicine yesterday.","Where medicine?","Do you have this medicine?"],a:2,why:"Do you have...? bir ürünün veya ilacın bulunup bulunmadığını sormanın doğal yoludur."}
+],
+"b1-focus-grammar":[
+{q:"By the time we arrived, the film ___.",opts:["had started","has start","was start"],a:0,why:"Geçmişteki başka bir olaydan önce tamamlanan eylem Past Perfect ile anlatılır."},
+{q:"The report ___ by the team yesterday.",opts:["completed","was completed","was completing"],a:1,why:"Past Simple passive yapısı was/were + V3 biçimindedir."},
+{q:"He said that he ___ busy.",opts:["is","will be","was"],a:2,why:"Geçmişte aktarılan sözde backshift uygulanır; am/is çoğunlukla was olur."}
+],
+"b1-focus-vocab":[
+{q:"Which collocation is natural?",opts:["strong rain","heavy rain","big rain"],a:1,why:"Heavy rain İngilizcede yerleşik ve doğal bir kelime birlikteliğidir."},
+{q:"You want to ask someone to repeat something politely. Which phrase works best?",opts:["Never mind, goodbye.","I am not catch.","Could you say that again?"],a:2,why:"Could you say that again? konuşmayı sürdürmek için doğal bir açıklama/tekrar isteğidir."},
+{q:"Which expression adds another supporting point?",opts:["However","Although","In addition"],a:2,why:"In addition önceki bilgiye ek bir nokta getirir."}
+]
+};
+for(const [lessonId,questions] of Object.entries(finalAssessmentExpansion)){
+ quizExtension[lessonId]=[...(quizExtension[lessonId]||[]),...questions];
+}
+
 let topicFilter="all",activeLesson=null;
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
@@ -1452,7 +1504,7 @@ function isValidAssessmentQuestion(q){
 }
 function buildSupplementalQuiz(lesson,currentCount){
  // Otomatik formül/cümle eşleştirmeleri konu dışı veya birden fazla doğruya açık
- // seçenek üretebildiğinden kullanılmaz. Her dersin 10 sorusu editoryal soru bankasından gelir.
+ // seçenek üretebildiğinden kullanılmaz. Her dersin en az altı editoryal sorusu bulunur.
  return [];
 }
 let speakingRecorder=null,speakingStream=null,speakingChunks=[],speakingObjectUrl=null,speakingAudio=null;
