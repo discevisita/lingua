@@ -1013,3 +1013,21 @@ test("Explicit a.m./p.m. details are preserved in Pathway time-question answers"
   assert.ok(!app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opened","is opening"],a:1'));
   assert.ok(app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opening","open"],a:0'));
 });
+
+test("A1-10 sample lesson preserves four distinct skill sections and sequential American audio", () => {
+  const source = read("pathway/js/app.js");
+  const skillDataStart = source.indexOf("const fourSkillData={");
+  const skillDataEnd = source.indexOf("function buildFourSkillPractice(l){", skillDataStart);
+  assert.ok(skillDataStart >= 0 && skillDataEnd > skillDataStart, "A1-10 four-skill practice data should exist");
+  const skillData = source.slice(skillDataStart, skillDataEnd);
+  for (const section of ["reading:", "listening:", "speaking:", "writing:"]) {
+    assert.ok(skillData.includes(section), "A1-10 must retain " + section.replace(":", "") + " practice");
+  }
+  const renderer = source.slice(skillDataEnd, source.indexOf("\\nfunction openLesson(id){", skillDataEnd));
+  for (const heading of ["1. Reading", "2. Listening", "3. Speaking", "4. Writing"]) {
+    assert.ok(renderer.includes(heading), "four-skill renderer must include " + heading);
+  }
+  assert.ok(source.includes("data-speak-sequence"), "lesson examples should support sequential playback");
+  assert.ok(source.includes('utterance.lang="en-US"'), "sequential lesson audio must use American English");
+  assert.ok(source.includes('data-skill-answer'), "reading and listening comprehension answers must be revealable");
+});
