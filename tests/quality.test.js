@@ -739,3 +739,16 @@ test("Stage 7 Lexis deck tabs and Context playback/translation controls announce
   assert.match(contextApp, /setAttribute\("aria-pressed","false"\)/);
   assert.match(contextApp, /function stopStoryPlayback\(\)[^\n]*setAttribute\("aria-pressed","false"\)/);
 });
+
+test("Stage 7 Context reading actions use concise, equal-width Dinle and Çevir labels", () => {
+  const html = read("context/index.html");
+  const app = read("context/js/app.js");
+  const css = read("context/css/app.css");
+  assert.match(html, /id="listenStory"[^>]*>Dinle<\/button>/);
+  assert.match(html, /id="showTranslation"[^>]*>Çevir<\/button>/);
+  assert.match(app, /storySpeechButton\.textContent="Durdur"/);
+  assert.match(app, /storySpeechButton\.textContent="Dinle"/);
+  assert.match(app, /showTranslation"\)\.textContent=show\?"Gizle":"Çevir"/);
+  assert.match(css, /\.reading-controls\{align-items:stretch;flex-wrap:nowrap\}/);
+  assert.match(css, /\.reading-controls button\{min-width:0;min-height:44px/);
+});
