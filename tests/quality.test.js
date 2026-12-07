@@ -805,7 +805,7 @@ test("Context questions are story-specific, complete, and balanced", () => {
     for (const question of story.questions) {
       assert.ok(question.q && Array.isArray(question.a) && question.a.length === 3 && question.a.every(Boolean) && question.why);
       assert.ok(Number.isInteger(question.c) && question.c >= 0 && question.c <= 2);
-      const stem = question.q.trim().toLowerCase().replace(/\\s+/g, " ");
+      const stem = question.q.trim().toLowerCase().replace(/\s+/g, " ");
       assert.ok(!stems.has(stem), "duplicate Context question stem: " + question.q);
       stems.add(stem);
       answerCounts[question.c]++;
