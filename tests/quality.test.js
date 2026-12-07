@@ -919,10 +919,12 @@ test("Homepage reproduces the approved LINGUA design with responsive functional 
 test("LINGUA homepage emblem and compact responsive layout follow supplied reference", () => {
   const html = read("index.html");
   const css = read("css/platform.css");
-  assert.match(html, /viewBox="0 0 140 132"/);
-  assert.match(html, /transform="translate\(0 7\)"/);
+  assert.match(html, /viewBox="0 0 520 220"/);
+  assert.match(html, /LINGUA dünya ve açık kitap amblemi/);
+  assert.match(html, /<g transform="translate\(0 7\)"/);
   assert.match(html, /class="brand-name">LINGUA/);
   assert.match(css, /\.brand-name\{font-family:Arial Black/);
-  assert.match(css, /\.home-globe\{flex:1 0 110px/);
+  assert.match(css, /\.brand-symbol\{width:clamp\(62px/);
   assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.brand-symbol\{width:58px\}/);
+  assert.match(css, /\.home-globe\{flex:1 0 110px/);
 });
