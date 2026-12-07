@@ -437,7 +437,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.match(html, /(?:\.\.\/|\.\/)?css\/theme\.css\?v=(?:1|2)/, file + " must load the shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=3"), file + " must load the shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -455,7 +455,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
     assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
-  assert.match(read("context/index.html"), /app\.css\?v=3/);
+  assert.match(read("context/index.html"), /app\.css\?v=4/);
   assert.match(read("pathway/index.html"), /app\.css\?v=9/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
@@ -620,14 +620,15 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v34/);
+  assert.match(sw, /lingua-platform-v36/);
   assert.match(sw, /language-data\.js\?v=19/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=12/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=31/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=31/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=32/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=32/);
+  assert.match(sw, /context\/js\/app\.js\?v=9/);
   assert.match(sw, /context\/stories\.js\?v=44/);
-  assert.match(sw, /context\/css\/app\.css\?v=3/);
+  assert.match(sw, /context\/css\/app\.css\?v=4/);
   assert.match(sw, /pathway\/css\/app\.css\?v=9/);
   assert.doesNotMatch(sw, /language-data\.js\?v=13|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
@@ -648,7 +649,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-slot-left,\.module-slot-right\{min-width:0!important/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
-    assert.match(html, /theme\.css\?v=2/);
+    assert.match(html, /theme\.css\?v=3/);
   }
 });
 
@@ -664,6 +665,18 @@ test("Lexis flashcard can be flipped using keyboard without hijacking its audio 
   assert.match(app, /cardSurface\.setAttribute\('aria-label'/);
 });
 
+
+test("Stage 7 quiz choices and topic controls expose accessible state", () => {
+  const pathway = read("pathway/js/app.js");
+  const context = read("context/js/app.js");
+  assert.match(pathway, /aria-pressed="false"/);
+  assert.match(pathway, /setAttribute\("aria-pressed",String\(active\)\)/);
+  assert.match(pathway, /setAttribute\("aria-expanded",String\(!panel.hidden\)\)/);
+  assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
+  assert.ok(context.includes("aria-pressed") && context.includes("aria-labelledby"));
+  assert.match(context, /aria-pressed/);
+  assert.match(context, /aria-labelledby/);
+});
 
 test("English and Turkish learning text declares its correct language for assistive technology", () => {
   const lexis = read("lexis/index.html");
@@ -682,6 +695,21 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v34/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=31/);
+  assert.match(sw, /lingua-platform-v36/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=32/);
+});
+
+
+test("Stage 7 applies one shared button standard across modules and removes bespoke Context navigation styling", () => {
+  const theme = read("css/theme.css");
+  const context = read("context/index.html");
+  assert.ok(theme.includes("min-height:44px") && theme.includes("border-radius:12px"));
+  assert.ok(theme.includes("button.primary{background:#5267b2"));
+  assert.ok(theme.includes("button.secondary{background:#25344d"));
+  assert.ok(context.includes('id="prevReadTop"') && context.includes('class="primary context-story-nav"'));
+  assert.ok(context.includes('id="nextReadTop"') && context.includes('class="primary context-story-nav"'));
+  assert.ok(!context.includes('id="prevReadTop" aria-label="Önceki hikâye" title="Önceki hikâye" style='));
+  assert.ok(!context.includes('id="nextReadTop" aria-label="Sonraki hikâye" title="Sonraki hikâye" style='));
+  assert.ok(context.includes('id="prevRead"') && context.includes('class="secondary"'));
+  assert.ok(context.includes('id="nextRead"') && context.includes('class="primary"'));
 });
