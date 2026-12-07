@@ -625,7 +625,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=12/);
   assert.match(sw, /pathway\/js\/app\.js\?v=31/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=30/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=31/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=3/);
   assert.match(sw, /pathway\/css\/app\.css\?v=9/);
