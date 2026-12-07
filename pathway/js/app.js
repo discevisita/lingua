@@ -1495,7 +1495,7 @@ function renderCourses(){
  const next=group.findIndex(x=>!progress[x.l.id]?.completed);
  const currentIndex=next<0?group.length-1:next;
  $("courseGrid").innerHTML=
- group.map(({l},i)=>{const p=progress[l.id]||{},isCurrent=next>=0&&i===currentIndex,pctLesson=p.completed?100:0,status=p.completed?"✓ Tamamlandı":isCurrent?"SIRADAKİ DERS":p.started?"Devam ediyor":"Başlanmadı";return '<button type="button" class="lesson-card lesson-button '+(p.completed?"completed ":"")+(isCurrent?"current":"")+'" data-open="'+l.id+'"><div class="lesson-top"><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span><span class="pill">'+l.level+'</span></div><h3>'+l.title+'</h3><p>'+l.goal+'</p><div class="lesson-top"><span class="meta">'+l.minutes+' dk · '+l.topics.length+' konu</span><span class="status">'+status+'</span></div><div class="lesson-progress"><span style="width:'+pctLesson+'%"></span></div></button>'}).join("");
+ group.map(({l},i)=>{const p=progress[l.id]||{},isCurrent=next>=0&&i===currentIndex,pctLesson=p.completed?100:0,status=p.completed?"✓ Tamamlandı":isCurrent?"SIRADAKİ DERS":p.started?"Devam ediyor":"Başlanmadı";return '<button type="button" class="lesson-card lesson-button '+(p.completed?"completed ":"")+(isCurrent?"current":"")+'" data-open="'+l.id+'"><div class="lesson-top"><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span><span class="pill">'+l.level+'</span></div><h3>'+l.title+'</h3><p>'+(l.cardDescription||l.goal)+'</p><div class="lesson-top"><span class="meta">'+l.minutes+' dk · '+l.topics.length+' konu</span><span class="status">'+status+'</span></div><div class="lesson-progress"><span style="width:'+pctLesson+'%"></span></div></button>'}).join("");
  grid.scrollTop=0;
 }
 function closeLesson(){
