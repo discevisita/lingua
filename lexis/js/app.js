@@ -280,18 +280,25 @@
    return 'Günlük İletişim';
   }
   const wordDisplayRank=new Map((window.WORD_DISPLAY_PRIORITY||[]).map((word,i)=>[normalize(word),i]));
+  // Aynı İngilizce ifadeyi tek kartta göster; kaynak dizinlerini değiştirmeden ilerleme kayıtlarını koru.
+  function uniqueFrontRows(rows){
+   const seen=new Set();
+   return rows.filter(({c})=>{const key=norm(c.front);if(!key||seen.has(key))return false;seen.add(key);return true;});
+  }
   function visibleCards(){
    const base=decks[deck];
    if(deck==='words'){
     const q=norm($('cardSearch').value.trim()),letter=$('alphaFilter').value,category=$('categoryFilter').value;
     const rows=base.map((c,i)=>({c,i})).filter(x=>{const key=norm(x.c.front);return (!q||norm(JSON.stringify(x.c)).includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category)});
-    rows.sort((a,b)=>(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
-    return rows.map(x=>x.i);
+    const uniqueRows=uniqueFrontRows(rows);
+    uniqueRows.sort((a,b)=>(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
+    return uniqueRows.map(x=>x.i);
    }
    if(deck==='phrases'){
     const category=$('phraseCategoryFilter').value,level=$('dailyLevelFilter').value;
-    return base.map((c,i)=>({c,i})).filter(x=>(category==='all'||x.c.category===category)&&(level==='all'||x.c.level===level))
-     .sort((a,b)=>window.LEXIS_SHARED_DB.levelRank(a.c.level)-window.LEXIS_SHARED_DB.levelRank(b.c.level)||a.i-b.i).map(x=>x.i);
+    const rows=base.map((c,i)=>({c,i})).filter(x=>(category==='all'||x.c.category===category)&&(level==='all'||x.c.level===level))
+     .sort((a,b)=>window.LEXIS_SHARED_DB.levelRank(a.c.level)-window.LEXIS_SHARED_DB.levelRank(b.c.level)||a.i-b.i);
+    return uniqueFrontRows(rows).map(x=>x.i);
    }
    if(deck==='structures'){
     const category=$('structureCategoryFilter').value;
@@ -306,8 +313,9 @@
    if(deck==='tenses'){const selected=$('tenseFilter').value;return base.map((c,i)=>({c,i})).filter(x=>selected==='all'||(x.c.meaning||'').split(' — ')[0]===selected).map(x=>x.i);}
    if(deck==='sentences'){
     const q=norm($('sentenceSearch').value.trim()),topic=$('sentenceTopicFilter').value;
-    return base.map((c,i)=>({c,i})).filter(x=>(topic==='all'||sentenceTopic(x.c)===topic)&&(!q||norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].join(' ')).includes(q)))
-     .sort((a,b)=>window.LEXIS_SHARED_DB.levelRank(a.c.level)-window.LEXIS_SHARED_DB.levelRank(b.c.level)||a.i-b.i).map(x=>x.i);
+    const rows=base.map((c,i)=>({c,i})).filter(x=>(topic==='all'||sentenceTopic(x.c)===topic)&&(!q||norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].join(' ')).includes(q)))
+     .sort((a,b)=>window.LEXIS_SHARED_DB.levelRank(a.c.level)-window.LEXIS_SHARED_DB.levelRank(b.c.level)||a.i-b.i);
+    return uniqueFrontRows(rows).map(x=>x.i);
    }
    return base.map((_,i)=>i);
   }
