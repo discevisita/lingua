@@ -650,7 +650,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v57/);
+  assert.match(sw, /lingua-platform-v63/);
   assert.match(sw, /language-data\.js\?v=21/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
@@ -724,7 +724,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v57/);
+  assert.match(sw, /lingua-platform-v63/);
   assert.match(sw, /pathway\/js\/app\.js\?v=36/);
 });
 
@@ -877,7 +877,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=36/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v57/);
+  assert.match(sw, /lingua-platform-v63/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /pathway\/js\/app\.js\?v=36/);
 });
@@ -982,9 +982,9 @@ test("Pathway removes per-topic speaking assignments and puts lesson-specific ex
 test("Pathway time questions state the relevant a.m./p.m. context and have one precise answer", () => {
   const app = read("pathway/js/app.js");
   assert.ok(!app.includes("The library is open until six. What time does it close?"));
-  assert.ok(app.includes("The library's sign says, 'Open 8 a.m. to 6 p.m.' What time does it close?"));
+  assert.ok(app.includes("The library notice says, 'Open 8 a.m. to 6 p.m.' When does it close?"));
   assert.ok(app.includes('opts:["At 6 p.m.","At 8 a.m.","At 8 p.m."],a:0'));
-  assert.ok(app.includes("Tabelada açıkça 8 a.m.–6 p.m. yazıyor; kapanış saati 6 p.m."));
+  assert.ok(app.includes("Duyuruda kapanış saati açıkça 6 p.m. olarak verilmiştir."));
 });
 
  
@@ -1008,7 +1008,7 @@ test("All Pathway and Context quiz items have unique options, valid answer keys,
 
 test("Explicit a.m./p.m. details are preserved in Pathway time-question answers", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(app.includes('The library\'s sign says, \'Open 8 a.m. to 6 p.m.\' What time does it close?'));
+  assert.ok(app.includes('The library notice says, \'Open 8 a.m. to 6 p.m.\' When does it close?'));
   assert.ok(app.includes('opts:["At 6 p.m.","At 8 a.m.","At 8 p.m."],a:0'));
   assert.ok(!app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opened","is opening"],a:1'));
   assert.ok(app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opening","open"],a:0'));
