@@ -695,7 +695,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v38/);
+  assert.match(sw, /lingua-platform-v39/);
   assert.match(sw, /pathway\/js\/app\.js\?v=32/);
 });
 
