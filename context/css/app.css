@@ -419,3 +419,70 @@ button.module-name-button{cursor:pointer}
 #storyQuestions .feedback.correct{color:var(--good)}
 #storyQuestions .feedback.wrong{color:var(--bad)}
 #storyQuestions .feedback.unanswered{color:var(--muted)}
+
+
+/* Shared LINGUA three-panel module header: desktop + mobile */
+.module-top-wrap{
+ display:block!important;width:100%!important;max-width:1240px!important;
+ margin:0 auto clamp(16px,2vw,26px)!important;padding:0!important;
+ min-height:0!important;background:transparent!important;border:0!important;
+}
+.module-top-grid{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr)!important;
+ align-items:stretch!important;gap:clamp(8px,1.4vw,18px)!important;
+ width:100%!important;min-height:clamp(104px,11vw,148px)!important;height:auto!important;
+ padding:0!important;background:transparent!important;border:0!important;
+}
+.module-slot-left,.module-slot-right{
+ display:flex!important;align-items:stretch!important;justify-content:stretch!important;
+ min-width:0!important;visibility:visible!important;pointer-events:auto!important;
+}
+.module-name-button,.module-side-button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ min-height:clamp(88px,9.8vw,132px)!important;height:auto!important;
+ padding:10px clamp(7px,1.3vw,18px)!important;
+ border:2px solid #91abd4!important;border-radius:clamp(20px,2.8vw,38px)!important;
+ background:#293d5b!important;color:#f5f8ff!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 16px rgba(0,0,0,.12)!important;
+ font-size:clamp(15px,2.2vw,30px)!important;font-weight:850!important;
+ letter-spacing:.075em!important;line-height:1.1!important;text-align:center!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.module-side-button{letter-spacing:0!important}
+.module-center-home,.platform-home-link.module-center-home{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ justify-self:stretch!important;align-self:stretch!important;width:100%!important;
+ min-width:0!important;max-width:none!important;height:auto!important;
+ min-height:clamp(96px,10.5vw,140px)!important;padding:clamp(9px,1.2vw,16px)!important;
+ border:5px solid #91abd4!important;border-radius:clamp(23px,3.1vw,42px)!important;
+ background:#293d5b!important;color:#fff!important;box-shadow:none!important;
+ text-decoration:none!important;overflow:hidden!important;gap:0!important;
+}
+.lingua-wordmark{display:block;width:min(100%,520px)!important;height:auto!important;max-height:112px!important;flex:0 1 auto!important}
+.module-center-home:hover{transform:none!important;border-color:#b7cdf3!important;background:#304765!important}
+.module-center-home:focus-visible,.module-name-button:focus-visible{outline:2px solid #c2d7ff!important;outline-offset:3px!important}
+.active-lesson-badge{display:none!important}
+@media(max-width:700px){
+ .module-top-wrap{margin-bottom:12px!important}
+ .module-top-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)!important;gap:6px!important;min-height:0!important}
+ .module-name-button,.module-side-button{
+  min-height:66px!important;height:66px!important;padding:5px 4px!important;
+  border-width:2px!important;border-radius:clamp(13px,4vw,20px)!important;
+  font-size:clamp(10px,3.1vw,15px)!important;letter-spacing:.035em!important;
+ }
+ .module-side-button{font-size:clamp(10px,2.9vw,14px)!important;letter-spacing:0!important}
+ .module-center-home,.platform-home-link.module-center-home{
+  min-height:76px!important;height:76px!important;padding:7px 6px!important;
+  border-width:3px!important;border-radius:clamp(16px,4.6vw,24px)!important;
+ }
+ .lingua-wordmark{width:100%!important;max-height:64px!important}
+}
+@media(max-width:360px){
+ .module-top-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.4fr) minmax(0,.95fr)!important;gap:4px!important}
+ .module-name-button,.module-side-button{font-size:9px!important;padding-inline:2px!important}
+ .module-center-home,.platform-home-link.module-center-home{padding:5px 4px!important}
+}
+@media(min-width:1100px){
+ .module-top-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr)!important}
+}
