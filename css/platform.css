@@ -88,3 +88,38 @@ a.home-app:hover{transform:translateY(-5px);filter:brightness(1.12)}
  .brand-subtitle{font-size:8px;letter-spacing:.1em;gap:7px;margin-top:9px}
  .brand-subtitle span{width:16px}
 }
+
+
+/* Refined brand scale and full-screen composition */
+body.home-page{min-height:100svh;overflow-x:hidden;overflow-y:auto;padding:clamp(12px,2vw,26px) clamp(16px,3vw,42px) 0;background:radial-gradient(ellipse at 50% 34%,#0b3478 0%,#08265d 43%,#041943 82%,#031334 100%)}
+.home-shell{min-height:calc(100svh - clamp(12px,2vw,26px));width:min(1440px,100%);justify-content:flex-start}
+.home-brand{padding:0 0 clamp(14px,2vw,24px)}
+.brand-symbol{width:clamp(62px,6.4vw,88px);margin-bottom:-3px}
+.brand-name{font-family:Arial Black,Arial,sans-serif;font-size:clamp(48px,5.4vw,72px);font-weight:900;letter-spacing:.015em;line-height:.96;transform:skewX(-4deg) scaleX(1.06);text-shadow:0 4px 20px rgba(24,143,255,.2)}
+.brand-subtitle{font-size:clamp(8px,1vw,12px);letter-spacing:clamp(.12em,.25vw,.22em);margin-top:clamp(8px,1vw,13px);gap:clamp(7px,1vw,14px)}
+.brand-subtitle span{width:clamp(16px,4vw,62px);height:1px}
+.home-apps{max-width:1280px;gap:clamp(14px,1.8vw,24px)}
+a.home-app{min-height:clamp(245px,27vw,330px);padding:clamp(18px,2vw,28px) clamp(15px,1.8vw,24px)}
+.module-icon{width:clamp(48px,4.5vw,64px);height:clamp(48px,4.5vw,64px);margin-bottom:8px}
+.home-app strong{font-size:clamp(22px,2.2vw,32px)}
+.home-app p{font-size:clamp(13px,1.05vw,16px);line-height:1.48;margin:12px 0 16px}
+.home-app-action{min-height:46px;width:min(100%,245px);font-size:clamp(14px,1.1vw,17px)}
+.home-globe{flex:1 0 110px;min-height:110px;max-height:190px;margin:clamp(10px,1.4vw,18px) -8vw -10px;border-top-width:2px}
+@media(min-width:1100px) and (min-height:760px){.home-shell{min-height:calc(100svh - 26px)}.home-apps{margin-top:2px}.home-globe{flex-basis:clamp(120px,18vh,190px)}}
+@media(max-width:680px){
+ body.home-page{padding:14px 14px 0;min-height:100svh}
+ .home-shell{min-height:calc(100svh - 14px)}
+ .home-brand{padding-bottom:16px}
+ .brand-symbol{width:58px}
+ .brand-name{font-size:clamp(42px,12vw,52px);letter-spacing:0}
+ .brand-subtitle{font-size:8px;letter-spacing:.12em;margin-top:8px;gap:6px}
+ .brand-subtitle span{width:14px}
+ .home-apps{gap:10px}
+ a.home-app{padding:13px 16px 12px;min-height:0;border-radius:18px}
+ .module-icon{width:39px;height:39px;margin-bottom:4px}
+ .home-app strong{font-size:21px}
+ .home-app p{font-size:13px;line-height:1.35;margin:6px 0 9px}
+ .home-app-action{min-height:37px;font-size:14px;width:min(100%,210px)}
+ .home-globe{flex:none;min-height:90px;margin:16px -14px 0}
+}
+@media(max-height:740px) and (min-width:681px){.brand-symbol{width:58px}.brand-name{font-size:50px}.home-brand{padding-bottom:12px}a.home-app{min-height:230px}.home-globe{flex-basis:90px;min-height:90px}}
