@@ -662,3 +662,25 @@ test("Lexis flashcard can be flipped using keyboard without hijacking its audio 
   assert.match(app, /e\.target\.closest\('button,select,input,a'\)/);
   assert.match(app, /cardSurface\.setAttribute\('aria-label'/);
 });
+
+
+test("English and Turkish learning text declares its correct language for assistive technology", () => {
+  const lexis = read("lexis/index.html");
+  const context = read("context/index.html");
+  const pathway = read("pathway/index.html") + read("pathway/js/app.js");
+  const sw = read("sw.js");
+  assert.match(lexis, /id="front" lang="en-US"/);
+  assert.match(lexis, /id="example" lang="en-US"/);
+  assert.match(lexis, /id="meaning" lang="tr"/);
+  assert.match(context, /id="readText" lang="en-US"/);
+  assert.match(context, /id="readTranslation" class="translation" lang="tr"/);
+  assert.match(context, /id="storyQuestions" lang="en-US"/);
+  for (const selector of ["listening-transcript","skill-transcript","phrase-en","sentence-en"]) {
+    assert.ok(pathway.includes('class="'+selector+'" lang="en-US"'), "Missing English language marker: "+selector);
+  }
+  for (const selector of ["phrase-tr","sentence-tr"]) {
+    assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
+  }
+  assert.match(sw, /lingua-platform-v34/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=31/);
+});
