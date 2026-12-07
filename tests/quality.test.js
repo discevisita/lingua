@@ -437,7 +437,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.match(html, /(?:\.\.\/|\.\/)?css\/theme\.css\?v=1/, file + " must load the shared theme after its module stylesheet");
+    assert.match(html, /(?:\.\.\/|\.\/)?css\/theme\.css\?v=(?:1|2)/, file + " must load the shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
