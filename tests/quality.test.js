@@ -633,7 +633,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v53/);
+  assert.match(sw, /lingua-platform-v54/);
   assert.match(sw, /language-data\.js\?v=20/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=14/);
@@ -707,7 +707,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v53/);
+  assert.match(sw, /lingua-platform-v54/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
 
@@ -860,7 +860,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=35/);
   assert.match(read("context/index.html"), /app\.js\?v=15/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v53/);
+  assert.match(sw, /lingua-platform-v54/);
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /pathway\/js\/app\.js\?v=35/);
 });
@@ -894,18 +894,18 @@ test("Lexis frequency priority list contains no duplicate entries", () => {
 test("Homepage brand logo scales cleanly across desktop and iPhone widths", () => {
   const root = read("index.html");
   const css = read("css/platform.css");
-  assert.match(root, /class="brand-symbol"/);
-  assert.match(root, /class="brand-name">LINGUA/);
-  assert.match(css, /brand-symbol\{[^}]*width:clamp\(/);
+  assert.match(root, /class="brand-horizontal-logo"/);
+  assert.match(root, /LINGUA English Learning Platform/);
+  assert.match(css, /brand-horizontal-logo\{display:block!important;width:100%/);
   assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.home-apps\{grid-template-columns:1fr;/);
-  assert.match(css, /\.brand-subtitle\{[^}]*letter-spacing/);
+  assert.match(css, /\.brand-horizontal-logo/);
 });
 
 
 test("Homepage reproduces the approved LINGUA design with responsive functional module cards", () => {
   const html = read("index.html");
   const css = read("css/platform.css");
-  for (const token of ['home-brand','brand-symbol','brand-name','home-apps','pathway-card','lexis-card','context-card','home-globe']) {
+  for (const token of ['home-brand','brand-horizontal-logo','home-apps','pathway-card','lexis-card','context-card','home-globe']) {
     assert.ok(html.includes(token), "Missing homepage design element: " + token);
   }
   assert.match(html, /href="\.\/pathway\/index\.html"/);
@@ -919,13 +919,13 @@ test("Homepage reproduces the approved LINGUA design with responsive functional 
 test("LINGUA homepage emblem and compact responsive layout follow supplied reference", () => {
   const html = read("index.html");
   const css = read("css/platform.css");
-  assert.match(html, /viewBox="0 0 520 220"/);
-  assert.match(html, /LINGUA dünya ve açık kitap amblemi/);
-  assert.match(html, /<g transform="translate\(0 7\)"/);
-  assert.match(html, /class="brand-name">LINGUA/);
-  assert.match(css, /\.brand-name\{font-family:Arial Black/);
-  assert.match(css, /\.brand-symbol\{width:clamp\(62px/);
-  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.brand-symbol\{width:58px\}/);
+  assert.match(html, /viewBox="0 0 560 150"/);
+  assert.match(html, /LINGUA English Learning Platform/);
+  assert.match(html, /English Learning Platform/);
+  assert.match(html, /LINGUA English Learning Platform/);
+  assert.match(css, /\.brand-horizontal-logo\{display:block!important;width:100%/);
+  assert.match(css, /\.brand-lockup\{display:flex!important;flex-direction:row/);
+  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.brand-horizontal-logo\{max-height:112px!important\}/);
   assert.match(css, /\.home-globe\{flex:1 0 110px/);
 });
 
