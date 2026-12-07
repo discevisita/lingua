@@ -969,3 +969,12 @@ test("Pathway removes per-topic speaking assignments and puts lesson-specific ex
   assert.match(app, /coaching\[0\]/);
   assert.match(app, /coaching\[1\]/);
 });
+
+ 
+test("Pathway time questions state the relevant a.m./p.m. context and have one precise answer", () => {
+  const app = read("pathway/js/app.js");
+  assert.ok(!app.includes("The library is open until six. What time does it close?"));
+  assert.ok(app.includes("The library's sign says, 'Open 8 a.m. to 6 p.m.' What time does it close?"));
+  assert.ok(app.includes('opts:["At 6 p.m.","At 8 a.m.","At 8 p.m."],a:0'));
+  assert.ok(app.includes("Tabelada açıkça 8 a.m.–6 p.m. yazıyor; kapanış saati 6 p.m."));
+});
