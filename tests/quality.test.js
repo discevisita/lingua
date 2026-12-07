@@ -851,3 +851,17 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(sw, /context\/js\/app\.js\?v=15/);
   assert.match(sw, /pathway\/js\/app\.js\?v=34/);
 });
+
+
+test("Lexis displays each repeated word, phrase, and full sentence only once", () => {
+  const source = read("lexis/js/app.js");
+  const start = source.indexOf("function uniqueFrontRows(rows)");
+  const end = source.indexOf("function visibleCards()", start);
+  assert.ok(start >= 0 && end > start, "the duplicate-safe card selector should exist");
+  const helper = source.slice(start, end);
+  const context = { norm: (value) => String(value || "").trim().toLocaleLowerCase("en") };
+  vm.runInNewContext(helper + "\nresult = uniqueFrontRows([{c:{front:\"I think so.\"},i:24},{c:{front:\"I THINK SO\"},i:304},{c:{front:\"I agree.\"},i:305}]);", context);
+  assert.deepEqual(Array.from(context.result, row => row.c.front), ["I think so.", "I agree."]);
+  assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/, "word cards must use duplicate-safe selection");
+  assert.match(source, /return uniqueFrontRows\(rows\)\.map\(x=>x\.i\)/, "phrase and sentence cards must use duplicate-safe selection");
+});
