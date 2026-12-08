@@ -66,3 +66,11 @@ The fourth batch adds 25 additional missing high-frequency headwords. The offici
 ## Official American-English metadata reconciliation — batch 5
 
 A second pass against the official American-English Oxford PDF corrected the following batch-5 records: `upon` B2 preposition, `spot` B1 noun, `type` A1 noun, `within` B2 preposition, `whose` A2 (stored in the app's `other` category), `fellow` B2 adjective, and `pants` A1 noun. The `bear` card now uses the A2 animal noun as its primary entry and example; the B2 verb sense “dayanmak/katlanmak” is explicitly noted rather than mixing a verb example into a noun card. These changes improve CEFR/POS fidelity without adding duplicate headwords or changing card IDs.
+
+
+## Oxford 3000 batch 6 — 8 December 2026
+
+- Added 25 further headwords selected by descending SUBTLEX-US frequency: `dancing`, `closed`, `bomb`, `note`, `shop`, `band`, `magic`, `copy`, `warm`, `pregnant`, `treat`, `everywhere`, `van`, `cup`, `taste`, `hardly`, `beg`, `duty`, `tight`, `bottle`, `flying`, `united`, `moon`, `hero`, `asleep`.
+- Each card includes a reviewed Turkish meaning, natural American-English example and translation, CEFR level, part-of-speech category, stable ID, and SUBTLEX-US raw count.
+- The records were added to the central Lexis word deck and frequency-priority list. The default sort remains subtitle frequency after search, initial-letter and part-of-speech filters.
+- The latest independent TXT comparison moves from 1,731 to 1,756 of 2,971 learning entries after treating `a/an` as one item; 1,215 candidates remain. This remains provisional and does not certify the official 3,000 word/sense records.
