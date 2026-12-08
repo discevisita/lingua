@@ -17,11 +17,11 @@ Context vocabulary has 483 records without an inline example and 482 without an 
 
 ## Frequency ordering
 
-- `WORD_DISPLAY_PRIORITY` contains 2,272 unique entries after the first two Oxford batches.
+- `WORD_DISPLAY_PRIORITY` contains 2,270 unique entries after the first two Oxford batches.
 - Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
 - The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
-- The 1,934 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
+- The 1,932 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
 
 ## Duplicate and identity checks
 
@@ -48,6 +48,6 @@ A complete bilingual native-speaker proofread of every card and every story is n
 Automated repository tests validate structure, data links, regressions and code behavior. They do not prove that audio is audible on a user's device, that microphone permissions work on iPhone, or that every responsive layout is visually correct on physical devices. Those final checks require browser/device testing.
 
 
-## 8 December frequency-priority correction
+## 8 December frequency metadata correction
 
-A full card-to-priority cross-check found two existing single-word cards missing from the priority array: `sunday` and `parmesan`. Their SUBTLEX-US raw counts were verified against the 74,286-word frequency list (2,206 and 57 respectively). Both cards now carry explicit `frequencyCount` and `frequencySource: "SUBTLEX-US"` metadata and are inserted at their corpus-frequency positions. The priority array now has 2,272 unique entries, including 1,934 corpus-ranked single-word entries. Automated regression coverage checks that every Lexis word card has a priority rank and that these two records retain their verified relative frequency order.
+A case-sensitive cross-check initially flagged `sunday` and `parmesan` as missing from the priority list. Both were already present under their display capitalization (`Sunday` and `Parmesan`); the Lexis runtime normalizes priority keys to lowercase. No priority entries were needed. The two word cards now carry explicit SUBTLEX-US raw counts (2,206 and 57) and source provenance. Regression coverage verifies that every word card resolves through the normalized rank map, that the priority list has no case-insensitive duplicates, and that Sunday precedes Parmesan by corpus frequency.
