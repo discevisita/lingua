@@ -1236,3 +1236,13 @@ test("A2 frequency expression hardly ever is available in Lexis daily patterns",
   assert.ok(data.includes("She hardly ever eats out during the week."));
   assert.ok(data.includes("Neredeyse hiç; çok seyrek."));
 });
+
+
+test("A1 lesson examples avoid unnecessary exact repetition across lessons", () => {
+  const source = read("pathway/js/app.js");
+  const start = source.indexOf('"a1-16":{');
+  const end = source.indexOf('"a1-13":{', start);
+  const lesson = source.slice(start, end);
+  assert.ok(!lesson.includes('"Where are you from?"'));
+  assert.ok(lesson.includes('"Where is the bus stop?"'));
+});
