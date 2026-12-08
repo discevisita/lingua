@@ -111,3 +111,11 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - Corrected Oxford levels for the selected senses: `note` A1 noun, `warm` A1 adjective, `treat` B2 verb, `van` B2 noun, and `tight` B2 adjective.
 - Reworked `shop` as the A1 noun in the natural US expression `coffee shop`; the example and Turkish translation now match that use.
 - Added regression tests for these five CEFR corrections and the American-English example.
+
+
+## 8 December — Oxford batch 7
+
+- Added 25 further Oxford American-English cards with CEFR/POS metadata, Turkish meanings, natural American-English examples/translations, stable IDs, and SUBTLEX-US counts. The first seven curated batches contain 275 expansion cards; including the existing `a/an` article card, 276 records are tagged as Oxford 3000.
+- The Lexis word deck now contains 1,658 cards. The frequency priority list contains 2,445 unique entries.
+- The word `plus` was not added: it appears in the secondary American-English TXT transcription but has no matching headword in the official Oxford 3000 PDF.
+- Provisional coverage: 1,786/2,979 on the structured candidate list and 1,781/2,971 on the independent American-English transcription after collapsing `a/an` to one learning entry. Full official 3,000 word/sense reconciliation remains open.
