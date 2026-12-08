@@ -175,3 +175,8 @@ The word deck now presents its filters in a visible, labelled, responsive panel 
 The word filter panel now supports the approved three-part semantic grouping for nouns, adjectives and adverbs: Group A (basic/concrete), Group B (everyday/general-use) and Group C (abstract/intermediate). These categories are curated headword memberships, not inferred from frequency or guessed from CEFR. Category-specific level-band filtering is available for A1–A2 and B1–B2, with unverified-level records separately selectable.
 
 Verbs use the four agreed subgroups: Physical Actions, Daily Life, Mental & Communication, and State & Change. A separate ungrouped option keeps unreviewed words accessible. The taxonomy is loaded from `shared/data/lexis-filter-taxonomy.js`; regression tests require each listed headword to exist in the appropriate source collection and prohibit membership in more than one group. Existing card IDs, progress and SUBTLEX ordering remain unchanged.
+
+
+## Lexis main category hierarchy
+
+The word-type filter is now organized around the two requested study areas: (1) nouns, adjectives and adverbs together, with the document's Group A/B/C and A1–A2/B1–B2 filters; and (2) verbs as a separate main category, with exactly four use-based subgroups: Physical Actions, Daily Life Verbs, Mental & Communication Verbs, and State & Change Verbs. A separate catch-all preserves access to other or not-yet-classified records. Selecting one main category hides the unrelated subgroup controls and resets their stale selection, preventing cross-category filters from accidentally excluding cards.
