@@ -2029,23 +2029,19 @@ function buildFourSkillPractice(l){
  (Array.isArray(l.examples)?l.examples:[]).forEach(addSentence);
  (Array.isArray(l.units)?l.units:[]).forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addSentence));
  (Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[]).forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addSentence));
- const dialogueText=(Array.isArray(modelDialogues[l.id])?modelDialogues[l.id]:[]).flatMap(d=>(d.turns||[]).map(t=>String(t[0]||"").replace(/^[^:]{1,28}:\s*/, "").trim())).filter(Boolean).join("\n");
- const legacyListeningText=(Array.isArray(listeningPractice[l.id])?listeningPractice[l.id]:[]).map(item=>String(item.text||"").trim()).filter(Boolean).join("\n");
- const readingText=String(data.reading?.text||"").trim()||dialogueText||candidates.slice(0,8).join("\n");
- const listeningText=(String(data.listening?.text||"").trim()||legacyListeningText||candidates.slice(0,8).join(". ")).replace(/^[^:\\n]{1,28}:\\s*/gm,"");
+ const readingText=String(data.reading?.text||"").trim()||candidates.slice(0,8).join("\n");
+ const listeningText=String(data.listening?.text||"").trim()||candidates.slice(0,8).join(". ");
  const readingItems=readingText.split(/\n+/).map(x=>x.trim()).filter(Boolean);
  const readingHtml=readingItems.length>1&&readingItems.every(x=>x.length<180)
   ?readingItems.map((x,i)=>'<p>'+(i+1)+'. '+safe(x)+'</p>').join("")
   :'<p>'+safe(readingText||"I need a little more time.\nCould you explain that, please.")+'</p>';
  const listeningHtml='<div class="listening-text" lang="en-US">'+safe(listeningText||readingText)+'</div>';
- const writing=data.writing||{
-  prompt:"Bu derste öğrendiğin yapıları kullanarak kendi hayatından 5–7 cümlelik kısa bir metin yaz. "+String(l.goal||""),
-  starter:(Array.isArray(l.examples)&&l.examples[0]&&l.examples[0][0])?String(l.examples[0][0]):"",
-  checklist:["Dersin ana yapısını doğru kullandım.","Olumlu ve gerekiyorsa olumsuz/soru biçimlerini kontrol ettim.","Her cümlede doğal kelime sırası kullandım.","Büyük harf ve noktalama işaretlerini kontrol ettim."]
- };
- const writingHtml='<p>'+safe(writing.prompt)+'</p>'+(writing.starter?'<p lang="en-US">'+safe(writing.starter)+'</p>':"")+
-  '<textarea class="skill-writing" data-skill-writing rows="6" aria-label="İngilizce yazma çalışması" placeholder="İngilizce paragrafını buraya yaz...">'+safe(progress[l.id]?.writingDraft||'')+'</textarea>'+
-  '<small data-writing-status aria-live="polite">Yazın otomatik kaydedilir.</small>'+(Array.isArray(writing.checklist)&&writing.checklist.length?'<h5>Yazını kontrol et</h5><ul class="skill-checklist">'+writing.checklist.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul>':"");
+ const writing=data.writing||{};
+ const writingHtml=data.writing
+  ?'<p>'+safe(writing.prompt)+'</p>'+(writing.starter?'<p lang="en-US">'+safe(writing.starter)+'</p>':"")+
+   '<textarea class="skill-writing" data-skill-writing rows="6" aria-label="İngilizce yazma çalışması" placeholder="İngilizce paragrafını buraya yaz...">'+safe(progress[l.id]?.writingDraft||'')+'</textarea>'+
+   '<small data-writing-status aria-live="polite">Yazın otomatik kaydedilir.</small>'+(Array.isArray(writing.checklist)&&writing.checklist.length?'<h5>Yazını kontrol et</h5><ul class="skill-checklist">'+writing.checklist.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul>':"")
+  :'<textarea class="skill-writing" data-skill-writing rows="5" aria-label="İngilizce yazma çalışması" placeholder="İngilizce metnini yaz...">'+safe(progress[l.id]?.writingDraft||'')+'</textarea>';
  return '<section class="four-skill-practice" aria-label="Dört beceri çalışması">'+
   '<article class="skill-task reading-listening-workshop"><h4>1–2. Reading – Listening</h4>'+
   '<div class="skill-transcript" lang="en-US" data-reading-listening-text>'+
@@ -2182,11 +2178,11 @@ function openLesson(id){
  const baseQuiz=getLessonQuiz(l);
   const lessonQuiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
  const isA1=l.level==="A1";
- const phraseBank=isA1?[]:(phraseBanks[id]||[]);
- const fourSkillHtml=buildFourSkillPractice(l);
+ const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[]);
+ const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l);
  const qaPracticeHtml=isA1?(id==="a1-09"?buildA1Lesson01QA():buildQuestionAnswerPractice(l.conversationQA||lessonQuiz)):"";
- const dialogues=isA1?[]:(modelDialogues[id]||[]);
- const listeningItems=isA1?[]:(listeningPractice[id]||[]);
+ const dialogues=id==="a1-09"?[]:(modelDialogues[id]||[]);
+ const listeningItems=id==="a1-09"?[]:(listeningPractice[id]||[]);
  const listeningHtml=listeningItems.length?'<section class="listening-practice"><h3>Dinleme çalışması</h3>'+listeningItems.map((item,i)=>'<article class="listening-item"><b>Dinleme '+(i+1)+': '+item.title+'</b><div class="listening-transcript" lang="en-US" id="listenTranscript'+i+'">'+item.text+'</div><div class="listening-controls"><button type="button" data-listen-transcript="'+i+'" aria-expanded="true" aria-controls="listenTranscript'+i+'">Metni gizle</button><button type="button" data-listen-play="'+i+'">Dinle</button><button type="button" data-listen-answer="'+i+'" aria-expanded="false" aria-controls="listenAnswer'+i+'">Cevabı göster</button></div><p class="listening-question" lang="en-US">'+item.question+'</p><p class="listening-answer" lang="en-US" id="listenAnswer'+i+'" hidden>Kontrol: '+item.answer+'</p></article>').join("")+'</section>':"";
  const dialogueSpeechText=value=>{const text=String(value||"");const colon=text.indexOf(":");return colon>=0&&colon<32?text.slice(colon+1).trim():text.trim();};
  const dialogueHtml=dialogues.length
