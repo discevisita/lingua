@@ -110,10 +110,8 @@ test("Lexis word filters use explicit categories and never infer part of speech 
   assert.doesNotMatch(source, /index>=462|index<=250|verbIndex>0/);
   assert.match(html, /id="categoryFilter"/);
   assert.match(html, /id="cardSearch"/);
-  assert.match(html, /id="alphaFilter"/);
-  assert.match(html, /id="wordSortFilter"/);
-  assert.match(source, /wordSortFilter.*alphabetical|wordSortFilter.*alphabetical/s);
-  assert.match(html, /value="alphabetical"/);
+  assert.match(html, /id="categoryFilter"/);
+  assert.doesNotMatch(html, /id="alphaFilter"|id="wordSortFilter"|id="frequencyFilter"|id="wordBandFilter"/);
 });
 
 test("shared learning store isolates modules, clones values, and migrates legacy progress", () => {
@@ -1823,7 +1821,7 @@ test("Lexis semantic filter taxonomy has non-overlapping, source-present groups"
   const sw = read("sw.js");
   assert.ok(html.includes("lexis-filter-taxonomy.js?v=1"));
   assert.ok(html.includes('id="wordGroupFilter"'));
-  assert.ok(html.includes('id="wordBandFilter"'));
+  assert.ok(!html.includes('id="wordBandFilter"'));
   assert.ok(html.includes('id="verbSubgroupFilter"'));
   assert.ok(app.includes("wordGroupIndex"));
   assert.ok(app.includes("verbGroupIndex"));
@@ -1842,8 +1840,8 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v120"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=25"));
+  assert.ok(sw.includes("lingua-platform-v121"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=26"));
 });
 
 
@@ -1898,9 +1896,9 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v120"));
+  assert.ok(sw.includes("lingua-platform-v121"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=25"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=26"));
 });
 
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
