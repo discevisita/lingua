@@ -754,7 +754,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(sw.includes("lingua-platform-v102"));
   assert.match(sw, /language-data\.js\?v=29/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=17/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=18/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
