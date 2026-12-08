@@ -220,7 +220,7 @@
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
    wordSearchPanel.style.display=deck==='words'?'block':'none';q.style.display='block';
-   const filterToggle=$('semanticFilterToggle'),filterPanel=$('semanticFilterPanel'),filterType=$('semanticFilterType'),filterGroups=$('semanticFilterGroups');
+   const filterType=$('semanticFilterType'),filterGroups=$('semanticFilterGroups');
    const activeGroup=filterType.value;
    filterGroups.replaceChildren();
    const options=(semanticGroupsByType[activeGroup]||[]).filter(group=>combined.some(card=>matchesSemanticType(card,activeGroup)&&semanticGroupFor(card,activeGroup)===group));
@@ -231,9 +231,7 @@
    });
    filterGroups.style.display=activeGroup==='all'?'none':'grid';
    const unresolved=combined.filter(c=>c.category==='unclassified').length;$('semanticFilterAudit').textContent=unresolved?unresolved+' kelime için kelime türü doğrulama bekliyor. Bu kayıtlar hiçbir türe zorla eklenmez; Tüm kelimeler görünümünde kalır.':'';
-   const typeLabels={all:'Tüm kelimeler',noun:'İsimler',verb:'Fiiller',adjective:'Sıfatlar',adverb:'Zarflar',other:'Diğer'};
-   filterToggle.textContent='Filtre: '+typeLabels[activeGroup]+(selectedSemanticGroups.size?' · '+selectedSemanticGroups.size+' alt grup':'');
-   filterToggle.style.display=deck==='words'?'flex':'none';
+   $('semanticFilter').style.display=deck==='words'?'block':'none';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
    q.value='';lv.value='all';pc.value='all';sc.value='all';pn.value='all';
@@ -448,10 +446,9 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-$('semanticFilterToggle').addEventListener('click',()=>{const panel=$('semanticFilterPanel'),open=panel.hidden;panel.hidden=!open;$('semanticFilterToggle').setAttribute('aria-expanded',String(open));});
   $('semanticFilterType').addEventListener('change',()=>{const search=q.value;selectedSemanticGroups.clear();setup();q.value=search;idx=null;render()});
-  $('semanticFilterClear').addEventListener('click',()=>{const search=q.value;selectedSemanticGroups.clear();$('semanticFilterGroups').querySelectorAll('input').forEach(x=>x.checked=false);setup();q.value=search;idx=null;render()});
-  $('semanticFilterApply').addEventListener('click',()=>{const search=q.value;selectedSemanticGroups=new Set([...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value));$('semanticFilterPanel').hidden=true;$('semanticFilterToggle').setAttribute('aria-expanded','false');setup();q.value=search;idx=null;render()});
+  $('semanticFilterGroups').addEventListener('change',e=>{if(!e.target.matches('input[type="checkbox"]'))return;selectedSemanticGroups=new Set([...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value));idx=null;render()});
+  $('semanticFilterClear').addEventListener('click',()=>{const search=q.value;$('semanticFilterType').value='all';selectedSemanticGroups.clear();setup();q.value=search;idx=null;render()});
   $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');
