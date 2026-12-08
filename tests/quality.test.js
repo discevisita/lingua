@@ -1874,6 +1874,10 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   ].map((card) => normalize(card.front)));
   const matched = [...fronts].filter((front) => metadata[front] && metadata[front].category);
   assert.ok(matched.length >= 1600, "reviewed POS metadata should classify most legacy single-word cards");
+  const frequencyMatched = [...fronts].filter((front) => metadata[front] && Number.isFinite(metadata[front].frequencyCount));
+  const levelMatched = [...fronts].filter((front) => metadata[front] && ["A1", "A2", "B1", "B2"].includes(metadata[front].level));
+  assert.ok(frequencyMatched.length >= 1600, "SUBTLEX metadata should cover the majority of legacy single-word cards");
+  assert.ok(levelMatched.length >= 1500, "verified CEFR metadata should cover the majority of legacy single-word cards");
   for (const [front, item] of Object.entries(metadata)) {
     if (item.category) assert.ok(["noun", "verb", "adjective", "adverb", "preposition", "phrasal", "other"].includes(item.category), front + " category");
     if (item.level) assert.ok(["A1", "A2", "B1", "B2"].includes(item.level), front + " CEFR level");
