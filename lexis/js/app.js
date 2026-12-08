@@ -232,7 +232,7 @@
   }
   function setup(){
    document.body.classList.add('card-style-standard');
-   const f=$('tenseFilter'),q=$('cardSearch'),cat=$('categoryFilter'),wordFilters=$('wordFilters'),lv=$('dailyLevelFilter'),pc=$('phraseCategoryFilter'),sc=$('structureCategoryFilter'),pn=$('pronounTypeFilter');
+   const f=$('tenseFilter'),q=$('cardSearch'),cat=$('categoryFilter'),wordFilters=$('wordFilters'),wordSearchPanel=$('wordSearchPanel'),lv=$('dailyLevelFilter'),pc=$('phraseCategoryFilter'),sc=$('structureCategoryFilter'),pn=$('pronounTypeFilter');
    const sentenceTopicSelect=$('sentenceTopicFilter');
    f.innerHTML='<option value="all">Tüm zamanlar</option>';names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;f.appendChild(o)});
    f.style.display=deck==='tenses'?'block':'none';
@@ -248,7 +248,7 @@
    [...new Set(structureCards.map(c=>c.structureCategory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')).forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;sc.appendChild(o)});
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
-   wordFilters.style.display=deck==='words'?'grid':'none';q.style.display='block';cat.style.display='block';
+   wordFilters.style.display=deck==='words'?'grid':'none';wordSearchPanel.style.display=deck==='words'?'block':'none';q.style.display='block';cat.style.display='block';
    cat.innerHTML='<option value="all">Tüm kelimeler</option><option value="nominal">1. İsimler – Sıfatlar – Zarflar</option><option value="verb">2. Fiiller (Verbs)</option><option value="other">Diğer / henüz sınıflandırılmamış</option>';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
