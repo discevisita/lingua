@@ -1,61 +1,47 @@
-# LEXIS Content Audit — Baseline Findings
+# LEXIS Content Audit — 8 December 2026
 
-**Date:** 6 December 2026  
-**Stage:** 2 of the LINGUA three-stage quality programme  
-**Status:** baseline automated audit and first American-English cleanup completed; sense-level CEFR audit remains open
+## Current source inventory
 
-## Scope
+Counts are from the current `main` shared data source, not the earlier 6 December baseline.
 
-Reviewed the shared content payload used by Lexis and Context, including words, verbs, full sentences, spoken supplement, daily patterns, basic structures, pronoun cards and Context vocabulary.
+| Collection | Records | Missing CEFR level | Missing category |
+|---|---:|---:|---:|
+| Words | 1,383 | 1,378 | 1,101 |
+| Verbs / verb patterns | 569 | 569 | 545 |
+| Full sentences | 1,788 | 1,783 | 1,788 |
+| Spoken supplement | 262 | 227 | 0 |
+| Daily patterns | 521 | 0 | 0 |
+| Context vocabulary | 1,280 | 1,017 | 1,279 |
 
-## Baseline data-quality results
-
-| Collection | Records | Missing CEFR level | Missing example | Missing Turkish translation |
-|---|---:|---:|---:|---:|
-| Words | 1,141 | 1,141 | 0 | 0 |
-| Verbs / verb patterns | 570 | 570 | 0 | 0 |
-| Full sentences | 1,356 | 1,356 | 0 | 0 |
-| Spoken supplement | 234 | 204 | 0 | 0 |
-| Daily patterns | 480 | 0 | 0 | 0 |
-| Basic structures | 52 | 0 | 0 | 0 |
-| Pronoun cards | 35 | 0 | 0 | 0 |
-| Context vocabulary | 1,260 | 1,019 | 485 | 485 |
-
-A missing field means the field is absent from that shared record; for Context vocabulary, the expression may still occur in a story. The story-to-vocabulary relationship needs a separate check before classifying each missing example as an editorial defect.
+Context vocabulary has 483 records without an inline example and 482 without an inline Turkish translation. Most are supplied by the reviewed `LEXIS_CONTEXT_EXAMPLES` fallback at runtime. The three records without a fallback were identified and corrected in the 8 December follow-up: `subway`, `yogurt`, and `recognize`. Their examples now match exact sentences in the Context stories.
 
 ## Frequency ordering
 
-The word deck now uses a 2,123-entry, unique `WORD_DISPLAY_PRIORITY` order derived from SUBTLEX-US American film/TV subtitle frequency. Of the 1,141 original `DECKS.words` records, 1,136 have an entry; five remain unranked: `after`, `because`, `once`, `since` and `unless`. All 30 newly added B1–B2 single-word records are included in the subtitle-frequency order. The priority array stores ordering, not the underlying numeric frequency values.
+- `WORD_DISPLAY_PRIORITY` contains 2,170 unique entries.
+- Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
+- The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
+- The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
+- The priority array stores relative order, not numeric SUBTLEX-US counts. Exact numeric frequency claims must not be inferred from the rank index.
 
-`WORD_DISPLAY_PRIORITY` is a single-word frequency order. The six new B1–B2 multi-word collocations are not included in that single-word list; they remain in `DAILY_PATTERNS`, where Lexis orders phrase cards by CEFR level and preserves their existing array order within a level. Multi-word expressions need a separate phrase-frequency reference before they can be assigned evidence-based relative ranks.
+## Duplicate and identity checks
 
-## B1–B2 vocabulary synchronization — 6 December 2026
+- No duplicate normalized fronts were found within the words, verbs, sentences, spoken supplement, daily patterns or Context vocabulary collections in this audit.
+- The 1,781 vocabulary items attached to the 100 Context stories all resolve to the shared language database.
+- Multiple records across different collections can represent distinct senses or grammatical functions; they must not be merged solely because the English headword matches.
 
-- Added 30 previously missing single-word records drawn from B1–B2 course content to `SPOKEN_SUPPLEMENT`. Each record includes a concise Turkish meaning, a natural American-English example, its Turkish translation, a part-of-speech category and a CEFR level.
-- Added 6 genuinely new multi-word records to `DAILY_PATTERNS`, covering useful collocations from the B1–B2 course content. Twelve additional course expressions were already present in the existing verb-pattern collection, so those records were reused instead of creating duplicates.
-- Updated the word priority order to 2,123 unique entries using SUBTLEX-US American film/TV subtitle-frequency ordering. All 30 new single-word records are covered. Five older word cards remain without a priority entry; they are listed above for editorial follow-up.
-- Post-edit counts: 234 spoken-supplement records, 480 daily-pattern records and 2,123 priority entries. No duplicate fronts were found for the 36 new B1–B2 records across the indexed content collections; all 36 have an English example and Turkish support.
-- **Frequency limitation:** the ordering is based on SUBTLEX-US American film/TV subtitles (51 million words), but the local array stores order only, not numeric frequency values. The six new multi-word phrases are not ranked against single words; their separate ordering remains CEFR-based pending a suitable phrase-frequency source. Source: [SUBTLEX-US](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus).
+## Corrections made in the 8 December follow-up
 
-## Duplicate and sense handling
+1. Added story-grounded bilingual examples and explicit parts of speech for Context vocabulary records `subway`, `yogurt`, and `recognize`.
+2. Corrected the Lexis adjective classifier from the British spelling `favourite` to American `favorite`.
+3. Added regression tests for the three story-grounded examples, American spelling in the classifier, and frequency-priority sorting after filters.
+4. Aligned Lexis, Context, Pathway and service-worker asset versions.
 
-The shared index contains multiple records for 321 normalized headword keys across collections. These are not automatically duplicate errors. For example, `you`, `it`, `her` and `his` occur with distinct subject, object and possessive functions. The new `getVocabularyAll(term)` API preserves all matching records; the legacy `getVocabulary(term)` continues to return the first match for compatibility.
+## Remaining editorial release gates — not safe to auto-fill
 
-## American-English consistency
+The source still lacks CEFR metadata for 1,378 word cards, 569 verb/pattern cards, 1,783 sentence cards, 227 spoken-supplement cards and 1,017 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. The missing source category fields also remain extensive, although the Lexis runtime currently classifies cards for its filters.
 
-A targeted automated sweep found UK spellings in shared card examples, headwords and Context stories (including forms such as favourite, colour, centre, neighbour, licence, programme, organised, travelling, cancelled and practise). These were normalized to American English spellings/usages, including `favorite`, `color`, `center`, `neighbor`, `license`, `program`, `organized`, `traveling`, `canceled` and `practice`. Transit references were changed to `subway` / `subway station` where the intended meaning was U.S. public transit.
+A complete bilingual native-speaker proofread of every card and every story is not certified by structural tests. Exact SUBTLEX-US numeric frequencies are also not stored in the priority array. These are editorial/data-provenance tasks and remain open until supported by traceable source evidence and review.
 
-The spelling regression scan now returns zero matches for the audited UK spelling patterns across the shared content payload and Context stories. This is a targeted spelling check, not a complete native-speaker review of every sentence.
+## Verification boundary
 
-## Priorities for the remaining Lexis audit
-
-1. **P0 — CEFR metadata:** assign levels at the sense/example level using a documented reference and editorial review. Do not assign levels mechanically from frequency rank.
-2. **P0 — Frequency provenance:** record the corpus/list, date, normalization and ranking method behind the priority order; fill the nine missing priority entries after editorial review.
-3. **P1 — Context and sense integrity:** review same-headword records across word, verb, phrase and Context collections; preserve distinct senses and grammatical functions.
-4. **P1 — Category metadata:** 1,097 word cards and 545 verb cards have no category value. Add consistent parts-of-speech labels where they materially improve filtering.
-5. **P1 — Context vocabulary completeness:** verify each of the 485 Context vocabulary records without an example/translation against the 100 source stories; add a faithful contextual example and Turkish equivalent where absent.
-6. **P2 — Bilingual editorial proofread:** check natural American English, collocations, sense precision, Turkish equivalence, register and spoken frequency.
-
-## Quality gate
-
-No automated level tagging will be treated as CEFR certification. A card is ready only when its specific meaning, English example, Turkish support, grammatical role and level agree. Exact corpus frequency claims require traceable evidence.
+Automated repository tests validate structure, data links, regressions and code behavior. They do not prove that audio is audible on a user's device, that microphone permissions work on iPhone, or that every responsive layout is visually correct on physical devices. Those final checks require browser/device testing.
