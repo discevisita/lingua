@@ -1091,8 +1091,8 @@ test("Lesson subgroups render as separate inner windows and dialogue audio omits
   const dialogueEnd = source.indexOf("function getPathwayPhraseMeaning", dialogueStart);
   const dialogue = source.slice(dialogueStart, dialogueEnd);
   assert.ok(dialogue.includes("inner-study-window"), "each model dialogue should be an inner window");
-  assert.match(dialogue, /replace\(\/\^\[A-Za-z\]\[A-Za-z \]\*:\\\\s\*\//, "speaker labels should be stripped from spoken audio");
-  assert.ok(dialogue.includes('data-speak="'+ '"'+ '+spokenAttr'), "audio button should receive only the cleaned utterance");
+  assert.ok(dialogue.includes("replace(/^[A-Za-z][A-Za-z ]*:\\s*/"), "speaker labels should be stripped from spoken audio");
+  assert.ok(dialogue.includes('data-speak="'+spokenAttr), "audio button should receive only the cleaned utterance");
   const phraseStart = source.indexOf("const phraseBankHtml=");
   const phraseEnd = source.indexOf("const topicButtons=", phraseStart);
   const phrases = source.slice(phraseStart, phraseEnd);
