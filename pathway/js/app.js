@@ -1287,7 +1287,7 @@ const a1SystematicCourse={
 "a1-13":{title:"Can / Can't ve Rica İfadeleri",goal:"Yetenek ve imkânları can/can't ile anlatmak; izin istemek, yardım teklif etmek ve nazik rica yapmak.",units:[
 ["1. Yetenek ve imkân: can / can't","Can bir şeyi yapabilme veya mümkün olma anlamı verir. Tüm öznelerle can kullanılır; ardından fiilin yalın hâli gelir. Can't olumsuzdur.","subject + can/can't + V1",[["I can swim.","Yüzebilirim."],["She can speak Spanish.","İspanyolca konuşabilir."],["We can't park here.","Buraya park edemeyiz."]],"Can'den sonra fiilin yalın hâli gelir; özneye göre değişmez.","She can speaks değil, She can speak denir.","Yapabildiğin üç şeyi ve yapamadığın bir şeyi söyle."],
 ["2. Can ile soru ve kısa cevap","Can soruda öznenin önüne gelir. Kısa cevapta can/can't tekrarlanır. Can you...? yetenek veya uygun bağlamda yardım/izin isteği sorabilir.","Can + subject + V1? · Yes, I can. / No, I can't.",[["Can you drive?","Araba kullanabilir misin?"],["Can he cook?","Yemek yapabilir mi?"],["Yes, I can. / No, I can't.","Evet. / Hayır."]],"Soruya cevap verirken can'i koru.","Do you can swim? değil, Can you swim? denir.","Bir arkadaşına dört yetenek sorusu sor ve kısa cevap ver."],
-["3. İzin, teklif ve nazik rica","Can I...? izin istemek; Can you...? birinden bir şey rica etmek için kullanılır. Could you...? daha nazik bir rica biçimidir.","Can I + V1...? · Can you + V1...? · Could you + V1...?",[["Can I use your phone?","Telefonunu kullanabilir miyim?"],["Can you help me, please?","Bana yardım edebilir misin, lütfen?"],["Could you speak more slowly, please?","Biraz daha yavaş konuşabilir misiniz, lütfen?"]],"Rica ederken lütfen eklemek ve Could you...? kullanmak tonu yumuşatır.","Could you to help me? değil, Could you help me? denir.","Bir mağaza veya istasyonda üç nazik rica cümlesi kur."]]},
+["3. İzin isteme, yardım teklif etme ve rica","Can I...? farklı iletişim amaçlarında kullanılır. Can I use your phone? izin istemektir; Can I help you? yardım teklifidir. Can you help me? karşı taraftan yardım istemektir. Could you...? aynı rica türünün daha nazik biçimidir.","Can I + V1...? (izin/teklif) · Can you + V1...? (rica) · Could you + V1...? (daha nazik rica)",[["Can I use your phone?","Telefonunu kullanabilir miyim?"],["Can I help you?","Size yardım edebilir miyim?"],["Yes, please. That would be great.","Evet, lütfen. Harika olur."],["Can you help me with this bag, please?","Bu çantayla bana yardım edebilir misiniz, lütfen?"],["Could you speak more slowly, please?","Biraz daha yavaş konuşabilir misiniz, lütfen?"]],"Can I...? izin isteme veya yardım teklif etme olabilir; ardından gelen fiil ve durum amacı belirler. Can you...? rica, Could you...? daha nazik rica kalıbıdır.","Can I help you? (yardım teklifi) ile Can you help me? (yardım isteği) aynı anlamda değildir. Could you to help me? yanlıştır; Could you help me? denir.","Bir mağaza veya istasyonda önce birine yardım teklif et, sonra kendin için iki nazik ricada bulun."]]},
 "a1-12":{title:"Sayılar, Saatler ve Tarihler",goal:"Sayıları, telefon numaralarını, saatleri, günleri, ayları ve tarihleri günlük iletişimde doğru söylemek.",units:[
 ["1. Sayılar ve telefon numaraları","0–20 sayılarını ve onlar basamaklarını öğren; telefon numaraları genellikle rakam rakam okunur. Zero yerine telefon numarasında oh da duyulabilir.","0–20 · twenty/thirty/forty... · phone number",[["My room number is 214.","Oda numaram 214."],["My phone number is 555-0186.","Telefon numaram 555-0186."],["The ticket costs thirty dollars.","Bilet otuz dolar."]],"Telefon numarasını gruplar hâlinde ve net söyle; oda numarası ile fiyatı karıştırma.","Thirteen ve thirty telaffuzunu ayırt et; -teen ve -ty vurgusuna dikkat et.","Kurgusal bir telefon numarası ve üç fiyatı sesli söyle."],
 ["2. Saat sorma ve söyleme","Saat sormak için What time is it? veya What time does ... start? kullan. Amerikan İngilizcesinde 7:15 için seven fifteen, 7:30 için seven thirty denmesi yaygındır.","What time is it? · at + time · a.m. / p.m.",[["It's seven fifteen.","Saat yedi on beş."],["The meeting starts at 9:30 a.m.","Toplantı sabah 9.30'da başlıyor."],["What time does the store close?","Mağaza saat kaçta kapanıyor?"]],"Bir etkinliğin saatinden söz ederken at kullan: at nine.","On nine o'clock değil, at nine o'clock denir.","Bir günlük program oluşturup dört etkinliğin saatini söyle."],
@@ -1354,6 +1354,13 @@ for(const [id,data] of Object.entries(a1SystematicCourse)){
  lesson.conversationQA=lesson.quiz.map(q=>({q:q.q,answer:q.opts[q.a],why:q.why}));
  lesson.cardDescription=data.goal;
 }
+// Keep all A1 topic representations aligned with the authoritative systematic lesson units.
+for(const id of Object.keys(a1SystematicCourse)){
+ const lesson=lessons.find(item=>item.id===id);
+ topicDetails[id]=lesson.units.map(unit=>[unit.e,unit.f,unit.x]);
+ topicClarity[id]=lesson.units.map(unit=>unit.c);
+ topicCoaching[id]=lesson.units.map(unit=>[unit.c,unit.m,unit.t]);
+}
 if(Object.keys(a1SystematicCourse).length!==20) throw new Error("Expected 20 A1 lesson definitions.");
 for(const [id,checks] of Object.entries(a1QuizChecks)){quizExtension[id]=[]; if(checks.length<5)throw new Error("Insufficient lesson assessment: "+id);}
 
@@ -1376,6 +1383,8 @@ for(const id of Object.keys(a1SystematicCourse)) quizExtension[id]=[];
 
 
 /* A1 lesson 6 supplements are aligned to There is/are and location language. */
+let modelDialogues = {}, listeningPractice = {}, fourSkillData = {};
+
 modelDialogues["a1-10"]=[
  {title:"Bir daireyi tarif et",turns:[
   ["A: Is there a kitchen in the apartment?","A: Dairede mutfak var mı?"],
@@ -1519,7 +1528,7 @@ const a2SkillReviews={
 };
 for(const [id,items] of Object.entries(a2SkillReviews)){quizExtension[id]=[...(quizExtension[id]||[]),...items];}
 
-const listeningPractice={"a1-13":[{"title":"Yetenekler","text":"Hi, I'm Ben. I can play the guitar, and I can cook. I can't drive yet, but I can ride a bike.","question":"Ben hangi iki şeyi yapabildiğini söylüyor?","answer":"Gitar çalmak ve yemek yapmak"},{"title":"İzin ve yardım ricası","text":"Excuse me, can I sit here? Yes, of course. Thanks. And can you help me with this bag? Sure, no problem.","question":"Konuşmacı önce ne için izin istiyor?","answer":"Buraya oturmak için"}],"a1-int-01":[{"title":"Kişisel tanıtım","text":"Hello, my name is Mia. I live in Austin and work in a store. I like music.","question":"Mia nerede çalışıyor?","answer":"Bir mağazada"},{"title":"Otobüs saati","text":"The train to downtown leaves at ten fifteen. Please arrive five minutes early.","question":"Tren saat kaçta kalkıyor?","answer":"10.15'te"},{"title":"Buluşma yeri","text":"Hi Alex. The library is next to the bank. Let's meet there at two thirty. See you soon.","question":"Buluşma saat kaçta?","answer":"14.30"}],"a2-int-01":[{"title":"Tren duyurusu","text":"Attention, please. The ten thirty train to York is delayed by fifteen minutes. It will now leave from platform six.","question":"Tren kaç dakika gecikiyor?","answer":"15 dakika"},{"title":"Otel bilgisi","text":"Good evening. Breakfast is included in your room price. It is served from seven until ten in the restaurant on the first floor.","question":"Kahvaltı nerede servis ediliyor?","answer":"Birinci kattaki restoranda"},{"title":"Rezervasyon değişikliği","text":"Dear Mr Kaya, your check-in time has changed to three p.m. Your booking is still confirmed. Please contact reception if you need any assistance.","question":"Giriş saati kaça değişti?","answer":"15.00"}],"b1-int-01":[{"title":"İş deneyimi","text":"At first, I found the new job quite stressful because everything was unfamiliar. After a few weeks, however, I got used to the routine and became more confident.","question":"Kişi neden başlangıçta zorlandı?","answer":"Her şey yabancı olduğu için"},{"title":"Uzaktan çalışma","text":"I enjoy working from home because I can organize my day more easily. However, I sometimes miss informal conversations with my colleagues. For instance, quick discussions often help us solve problems.","question":"Konuşmacının uzaktan çalışmayla ilgili çekincesi nedir?","answer":"İş arkadaşlarıyla gündelik sohbetleri özlemesi"},{"title":"Şehir ulaşımı","text":"The city plans to improve public transport. The main aim is to reduce traffic, although some residents are concerned about the cost of the project.","question":"Bazı sakinler ne hakkında endişeli?","answer":"Projenin maliyeti"}]};
+Object.assign(listeningPractice,{"a1-13":[{"title":"Yetenekler","text":"Hi, I'm Ben. I can play the guitar, and I can cook. I can't drive yet, but I can ride a bike.","question":"Ben hangi iki şeyi yapabildiğini söylüyor?","answer":"Gitar çalmak ve yemek yapmak"},{"title":"İzin ve yardım ricası","text":"Excuse me, can I sit here? Yes, of course. Thanks. And can you help me with this bag? Sure, no problem.","question":"Konuşmacı önce ne için izin istiyor?","answer":"Buraya oturmak için"}],"a1-int-01":[{"title":"Kişisel tanıtım","text":"Hello, my name is Mia. I live in Austin and work in a store. I like music.","question":"Mia nerede çalışıyor?","answer":"Bir mağazada"},{"title":"Otobüs saati","text":"The train to downtown leaves at ten fifteen. Please arrive five minutes early.","question":"Tren saat kaçta kalkıyor?","answer":"10.15'te"},{"title":"Buluşma yeri","text":"Hi Alex. The library is next to the bank. Let's meet there at two thirty. See you soon.","question":"Buluşma saat kaçta?","answer":"14.30"}],"a2-int-01":[{"title":"Tren duyurusu","text":"Attention, please. The ten thirty train to York is delayed by fifteen minutes. It will now leave from platform six.","question":"Tren kaç dakika gecikiyor?","answer":"15 dakika"},{"title":"Otel bilgisi","text":"Good evening. Breakfast is included in your room price. It is served from seven until ten in the restaurant on the first floor.","question":"Kahvaltı nerede servis ediliyor?","answer":"Birinci kattaki restoranda"},{"title":"Rezervasyon değişikliği","text":"Dear Mr Kaya, your check-in time has changed to three p.m. Your booking is still confirmed. Please contact reception if you need any assistance.","question":"Giriş saati kaça değişti?","answer":"15.00"}],"b1-int-01":[{"title":"İş deneyimi","text":"At first, I found the new job quite stressful because everything was unfamiliar. After a few weeks, however, I got used to the routine and became more confident.","question":"Kişi neden başlangıçta zorlandı?","answer":"Her şey yabancı olduğu için"},{"title":"Uzaktan çalışma","text":"I enjoy working from home because I can organize my day more easily. However, I sometimes miss informal conversations with my colleagues. For instance, quick discussions often help us solve problems.","question":"Konuşmacının uzaktan çalışmayla ilgili çekincesi nedir?","answer":"İş arkadaşlarıyla gündelik sohbetleri özlemesi"},{"title":"Şehir ulaşımı","text":"The city plans to improve public transport. The main aim is to reduce traffic, although some residents are concerned about the cost of the project.","question":"Bazı sakinler ne hakkında endişeli?","answer":"Projenin maliyeti"}]});
 
 // Konuşma dersleri için yüksek frekanslı, doğrudan kullanılabilir ifade kalıpları.
 const phraseBanks={
@@ -1547,24 +1556,12 @@ const phraseBanks={
     ["Sorry, you can't.", "İzin vermeme"],
     ["Can you help me, please?", "Yardım rica etme"],
     ["Can you say that again, please?", "Tekrar rica etme"],
-    ["Excuse me, can you open the window?", "Nazikçe bir şey rica etme"]
+    ["Excuse me, can you open the window?", "Nazikçe bir şey rica etme"],
+    ["Can I help you?", "Yardım teklif etme"],
+    ["Yes, please.", "Yardım teklifini kabul etme"],
+    ["No, thanks. I'm okay.", "Yardım teklifini nazikçe reddetme"]
   ],
-  "a1-13":[
-  {title:"Yetenekler hakkında konuşma",turns:[
-   ["A: Can you swim?","A: Yüzebilir misin?"],
-   ["B: Yes, I can, but I can't swim very fast.","B: Evet, yüzebilirim ama çok hızlı yüzemem."],
-   ["A: Can you ride a bike?","A: Bisiklete binebilir misin?"],
-   ["B: No, I can't. What about you?","B: Hayır, binemem. Ya sen?"],
-   ["A: I can. I can teach you.","A: Ben binebilirim. Sana öğretebilirim."]
-  ]},
-  {title:"İzin isteme ve yardım rica etme",turns:[
-   ["A: Excuse me, can I use your phone?","A: Affedersiniz, telefonunuzu kullanabilir miyim?"],
-   ["B: Sure. Go ahead.","B: Tabii. Buyurun."],
-   ["A: Thanks. And can you help me with this address?","A: Teşekkürler. Bu adres konusunda bana yardım edebilir misiniz?"],
-   ["B: Of course. Let me take a look.","B: Elbette. Bir bakayım."]
-  ]}
- ],
- "a2-09": [
+  "a2-09": [
     [
       "I'm here to check in.",
       "Havaalanında kontuara yaklaşma"
@@ -1632,7 +1629,7 @@ const phraseBanks={
   ]
 };
 
-const modelDialogues={
+Object.assign(modelDialogues,{
  "a1-09":[
   {title:"İlk kez tanışma",turns:[
    ["A: Hi! I'm Ece. What's your name?","A: Selam! Ben Ece. Senin adın ne?"],
@@ -1646,6 +1643,12 @@ const modelDialogues={
    ["A: Good morning!","A: Günaydın!"],
    ["B: Good morning! How are you?","B: Günaydın! Nasılsın?"],
    ["A: I'm fine, thanks.","A: İyiyim, teşekkürler."]
+  ]},
+  {title:"Yardım teklif etme",turns:[
+   ["A: You look busy. Can I help you?","A: Meşgul görünüyorsun. Sana yardım edebilir miyim?"],
+   ["B: Yes, please. Could you carry this box?","B: Evet, lütfen. Bu kutuyu taşıyabilir misin?"],
+   ["A: Of course.","A: Elbette."],
+   ["B: Thanks. I can carry the smaller one.","B: Teşekkürler. Küçük olanı ben taşıyabilirim."]
   ]}
  ],
  "a2-09":[
@@ -1668,7 +1671,7 @@ const modelDialogues={
    ["Guest: Just water, please. And could we have the check when we're ready?","Misafir: Sadece su, lütfen. Hazır olduğumuzda hesabı alabilir miyiz?"]
   ]}
  ]
-};
+});
 
 // Balance correct-answer positions in the final, rendered lesson order (including supplemental A2/B1/B2 items).
 let assessmentPositionIndex=0;
@@ -1690,6 +1693,45 @@ for(const lesson of lessons){
 
 /* Final quality audit: bring every Pathway lesson to a minimum of six editorial questions. */
 const finalAssessmentExpansion={
+"a1-09":[
+{q:"You are from Ankara. Which sentence says this naturally?",opts:["I'm from Ankara.","I from Ankara.","I have from Ankara."],a:0,why:"I'm from + place kişinin nereli olduğunu belirtir."}
+],
+"a1-06":[
+{q:"Maria is my friend. I see ___.",opts:["she","her","hers"],a:1,why:"See fiilinden sonra nesne zamiri her kullanılır."}
+],
+"a1-05":[
+{q:"___ bag here is mine.",opts:["This","Those","These"],a:0,why:"Yakındaki tekil nesneyi göstermek için this kullanılır."}
+],
+"a1-07":[
+{q:"___ they got any children?",opts:["Has","Have","Are"],a:1,why:"Have got sorusunda they ile have başa gelir."}
+],
+"a1-01":[
+{q:"My sister ___ coffee every morning.",opts:["drink","drinks","drinking"],a:1,why:"My sister üçüncü tekil şahıstır; olumlu Simple Present fiiline -s eklenir."}
+],
+"a1-08":[
+{q:"___ your brother play tennis?",opts:["Do","Does","Is"],a:1,why:"Your brother tekil üçüncü şahıstır; Simple Present sorusunda does kullanılır."}
+],
+"a1-02":[
+{q:"Look! The children ___ in the pool.",opts:["swim","are swimming","swims"],a:1,why:"Look! şu anda devam eden eylemi gösterir; are + V-ing kullanılır."}
+],
+"a1-int-02":[
+{q:"I usually take the bus, but today I ___ to work.",opts:["am walking","walk","walks"],a:0,why:"Today burada geçici ve şu ana özgü durumu belirtir; Present Continuous kullanılır."}
+],
+"a1-int-01":[
+{q:"At a café, how do you politely order a sandwich?",opts:["I'd like a sandwich, please.","I sandwich want.","Give sandwich."],a:0,why:"I'd like ... please günlük Amerikan İngilizcesinde doğal ve nazik sipariş kalıbıdır."}
+],
+"a1-17":[
+{q:"You want to know the price of two shirts. What do you ask?",opts:["How much are these shirts?","How much is these shirts?","How many money are they?"],a:0,why:"Çoğul shirts ile are kullanılır; fiyat sorusunda How much kullanılır."}
+],
+"a1-18":[
+{q:"You need to know when the train leaves. What do you ask?",opts:["Where is the train?","What time does the train leave?","How much is the station?"],a:1,why:"What time does ... leave? kalkış saatini sormanın doğal yoludur."}
+],
+"a1-04":[
+{q:"We ___ our friends last night.",opts:["visit","visited","visits"],a:1,why:"Last night geçmiş zamanı belirtir; düzenli fiilin Past Simple biçimi visited olur."}
+],
+"a1-03":[
+{q:"You are telling a friend about yesterday's trip. Which sentence is correct?",opts:["My train was late yesterday.","My train is late yesterday.","My train did late yesterday."],a:0,why:"Yesterday geçmiş zamanı belirtir; be fiilinin geçmiş biçimi was kullanılır."}
+],
 "a1-10":[
 {q:"We ___ ready for the meeting.",opts:["are","is","am"],a:0,why:"We çoğul özne olarak are ile kullanılır."},
 {q:"My brother ___ 20 years old.",opts:["is","are","am"],a:0,why:"My brother tekil üçüncü şahıstır; yaş bildirirken is kullanılır."}
@@ -1707,7 +1749,9 @@ const finalAssessmentExpansion={
 "a1-13":[
 {q:"___ I borrow your pen for a minute?",opts:["Can","Am","Do"],a:0,why:"Can I...? izin istemek için doğal ve yaygın bir kalıptır."},
 {q:"He can't ___ today.",opts:["comes","coming","come"],a:2,why:"Can't sonrasında fiilin yalın hâli gelir."},
-{q:"Can your sister swim? Yes, she ___.",opts:["does","is","can"],a:2,why:"Can sorusuna kısa cevapta can tekrar edilir."}
+{q:"Can your sister swim? Yes, she ___.",opts:["does","is","can"],a:2,why:"Can sorusuna kısa cevapta can tekrar edilir."},
+{q:"You see someone carrying two heavy bags. What can you say?",opts:["Can I help you?","Do I help you?","I can helping you."],a:0,why:"Can I help you? günlük ve doğal bir yardım teklifidir."},
+{q:"Someone asks, \"Can I help you?\" Which answer accepts the offer?",opts:["Yes, please. That would be great.","Yes, I can swim.","No, I don't can."],a:0,why:"Yes, please. That would be great. yardım teklifini doğal biçimde kabul eder."}
 ],
 "a1-14":[
 {q:"How ___ milk do we need?",opts:["many","much","few"],a:1,why:"Milk sayılamayan isimdir; miktar sorusunda how much kullanılır."},
@@ -1739,6 +1783,23 @@ for(const [lessonId,questions] of Object.entries(finalAssessmentExpansion)){
  quizExtension[lessonId]=[...(quizExtension[lessonId]||[]),...questions];
 }
 
+// Rebalance the complete assessment bank after all supplemental questions have been appended.
+let finalAssessmentPosition=0;
+for(const lesson of lessons){
+ const activeQuestions=[...(Array.isArray(lesson.quiz)?lesson.quiz:[]),...(Array.isArray(quizExtension[lesson.id])?quizExtension[lesson.id]:[])];
+ for(const question of activeQuestions){
+  if(!Array.isArray(question.opts)||question.opts.length!==3||!Number.isInteger(question.a)||question.a<0||question.a>=question.opts.length)continue;
+  const target=finalAssessmentPosition%3;
+  if(question.a!==target){
+   const options=question.opts.slice(),correct=options[question.a],distractors=options.filter((_,index)=>index!==question.a),reordered=[];
+   let distractorIndex=0;
+   for(let index=0;index<options.length;index++)reordered.push(index===target?correct:distractors[distractorIndex++]);
+   question.opts=reordered;
+   question.a=target;
+  }
+  finalAssessmentPosition++;
+ }
+}
 let topicFilter="all",activeLesson=null;
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
@@ -1828,7 +1889,7 @@ function buildSupplementalQuiz(lesson,currentCount){
  return [];
 }
 let speakingRecorder=null,speakingStream=null,speakingChunks=[],speakingObjectUrl=null,speakingAudio=null;
-const fourSkillData={
+Object.assign(fourSkillData,{
 "a1-09":{
 reading:{
 text:"Hi, I'm Maya. I'm 28 years old, and I'm from Seattle. I live in Boston now. I'm a student at a local college. This is my friend, Alex. He's from Denver, and he's a teacher. We're in the same English class. Nice to meet you!",
@@ -1894,7 +1955,7 @@ starter:"Hi, I'm ... .",
 checklist:["Her cümlede özne ile am/is/are uyumunu kontrol ettim.","I'm from ... ile I'm ... (yaşadığım yer) anlamlarını karıştırmadım.","Meslekten önce gereken a/an kullanımını kontrol ettim.","Büyük harf, nokta ve yazım işaretlerini kontrol ettim."]
 }
 }
-};
+});
 
 function releaseSpeakingStream(){if(speakingStream){speakingStream.getTracks().forEach(t=>t.stop());speakingStream=null;}}
 let activeSpeechButton=null,activeSpeechUtterance=null,speechSequenceToken=0;
@@ -1921,6 +1982,37 @@ function playLessonSequence(button,sentences){
  next();
 }
 function toggleLessonSpeech(button,text,rate=0.86){if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;if(activeSpeechButton===button){stopLessonSpeech();return;}stopLessonSpeech();const utterance=window.LINGUA_SPEECH?window.LINGUA_SPEECH.create(text,{rate}):new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=rate;activeSpeechButton=button;activeSpeechUtterance=utterance;button.dataset.idleLabel=button.dataset.idleLabel||button.textContent;button.textContent="Durdur";utterance.onend=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};utterance.onerror=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.speak(utterance);else window.speechSynthesis.speak(utterance);}
+
+fourSkillData["a1-13"]={
+ reading:{
+  text:"Hi, I'm Ava. I can ride a bike and play tennis. I can't drive yet. At the sports center, I ask Sam, \"Can I use this court?\" He says, \"Yes, you can.\" Then I see a new student with a heavy bag. I ask, \"Can I help you?\" She says, \"Yes, please. Thank you.\"",
+  questions:[
+   {q:"Name two things Ava can do.",a:"She can ride a bike and play tennis."},
+   {q:"Can Ava drive?",a:"No, she can't."},
+   {q:"What does Ava offer to do?",a:"She offers to help the new student."}
+  ],
+  focus:"Can/can't ile yetenekleri; Can I...? ile izin isteme ve yardım teklifini metindeki bağlamdan ayırt et."
+ },
+ listening:{
+  text:"Staff: Hi there. Can I help you?\nVisitor: Yes, please. Can you show me the way to Room 4?\nStaff: Sure. Go straight and turn left.\nVisitor: Thanks.\nStaff: No problem.",
+  questions:[
+   {q:"What does the staff member offer?",a:"Help."},
+   {q:"What does the visitor ask for?",a:"Directions to Room 4."},
+   {q:"Which way should the visitor go first?",a:"Straight ahead."}
+  ],
+  focus:"Önce yardım teklifini, sonra ziyaretçinin ricasını ve verilen yön bilgisini yakala. Metni ilk dinlemede gizli tut."
+ },
+ speaking:{
+  prompt:"Bir arkadaşınla kısa bir konuşma yap. Önce iki yeteneğini ve yapamadığın bir şeyi söyle. Sonra izin iste, birine yardım teklif et ve kendin için nazik bir ricada bulun. 6–8 replik kullan.",
+  starter:"I can ... . I can't ... yet. Can I ...? Can I help you? Yes, please. / No, thanks. Can you ..., please?",
+  targets:["Can ve can't ile en az iki doğru yetenek cümlesi kurdum.","Can I...? kalıbını izin istemek için doğru kullandım.","Can I help you? ile yardım teklif ettim.","Can you...? veya Could you...? ile nazik bir rica yaptım.","Konuşmada uygun bir teşekkür veya cevap kullandım."]
+ },
+ writing:{
+  prompt:"Bir arkadaşına 4–6 cümlelik kısa bir mesaj yaz. Neleri yapabildiğini ve henüz yapamadığını anlat. Ardından bir yardım teklifinde bulun ve arkadaşından bir konuda yardım iste.",
+  starter:"Hi ... , I can ... . I can't ... yet. Can I help you with ...? Can you ... for me, please?",
+  checklist:["Can/can't sonrasında fiilin yalın hâlini kullandım.","Can I...? ile izin isteme ve yardım teklifini bağlama göre ayırdım.","Can you...? ile rica cümlesi kurdum.","Mesajımın anlamı açık ve günlük konuşmaya uygun.","Büyük harf, noktalama ve yazımı kontrol ettim."]
+ }
+};
 
 function buildFourSkillPractice(l){
  const data=fourSkillData[l.id];
