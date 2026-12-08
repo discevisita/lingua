@@ -1100,11 +1100,11 @@ test("All A1 lessons share one systematic explanation and examples window, follo
   assert.ok(!renderer.includes("Adım "));
   const open = source.slice(source.indexOf("function openLesson(id){"));
   assert.ok(open.includes('const isA1=l.level==="A1"'));
-  assert.ok(open.includes("const fourSkillHtml=buildFourSkillPractice(l)"));
+  assert.ok(open.includes('const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l)'));
   assert.ok(open.includes("const qaPracticeHtml=isA1?"));
   assert.ok(open.includes("buildA1LessonContent(l)"));
-  assert.ok(open.includes('const dialogues=isA1?[]:'));
-  assert.ok(open.includes('const listeningItems=isA1?[]:'));
+  assert.ok(open.includes('const dialogues=id==="a1-09"?[]:'));
+  assert.ok(open.includes('const listeningItems=id==="a1-09"?[]:'));
   const orderStart = source.indexOf("const a1TeachingOrder=[");
   const orderEnd = source.indexOf("];", orderStart);
   const order = source.slice(orderStart, orderEnd);
