@@ -1260,7 +1260,7 @@ test("A1 practice prompts and the A2 five-sentence frequency task render within 
   const answer = lesson.practice.answer.map(pair => pair[0]).join(" ");
   for (const expression of ["usually", "often", "hardly ever"]) assert.ok(answer.includes(expression), "model answer must use " + expression);
   assert.ok(source.includes("function buildLessonPracticeHtml(l,safe)"));
-  assert.equal((source.match(/buildLessonPracticeHtml\\(l,safe\\)/g) || []).length, 3, "A1 and A2 builders should share the application renderer");
+  assert.equal(source.split("buildLessonPracticeHtml(l,safe)").length - 1, 3, "A1 and A2 builders should share the application renderer");
   assert.ok(source.includes("unit?.t"), "A1 lesson application prompts must not be discarded");
   assert.ok(source.includes('<details class="practice-answer"><summary>Örnek cevabı göster</summary>'), "the A2 model answer should start hidden and be revealable");
 });
