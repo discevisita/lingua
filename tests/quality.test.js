@@ -1114,6 +1114,23 @@ test("All A1 lessons share one systematic explanation and examples window, follo
   assert.ok(source.includes("function buildA1Lesson01QA(){"), "the completed greeting lesson keeps its tailored Q&A");
 });
 
+
+test("A1 lessons use guided production Q&A distinct from the end-of-lesson quiz", () => {
+  const source = read("pathway/js/app.js");
+  const qaStart = source.indexOf("function buildA1QuestionAnswerPractice(l){");
+  const qaEnd = source.indexOf("function openLesson(id){", qaStart);
+  const qa = source.slice(qaStart, qaEnd);
+  assert.ok(qa.includes("unit.t"), "Q&A tasks must come from each lesson's guided production objective");
+  assert.ok(qa.includes("unit.x"), "Q&A model answers must use the lesson's reviewed examples");
+  assert.ok(qa.includes("Örnek cevabı göster"));
+  const open = source.slice(source.indexOf("function openLesson(id){"));
+  assert.ok(open.includes('const qaPracticeHtml=isA1?(id==="a1-09"?buildA1Lesson01QA():buildA1QuestionAnswerPractice(l)):"";'));
+  assert.ok(!open.includes("l.conversationQA||lessonQuiz"), "Q&A must not duplicate the multiple-choice end test");
+  assert.ok(source.includes('if(Object.keys(a1SystematicCourse).length!==20)'), "the authoritative course must retain all 20 A1 lesson definitions");
+  assert.ok(source.includes('if(checks.length<5)'), "every A1 end test must retain at least five reviewed questions");
+  assert.ok(source.includes("temel iletişim görevlerini bağımsız biçimde tamamlamak"), "the final A1 review lesson must not advertise the removed four-skill sections");
+});
+
 test("Lesson subgroups render as separate inner windows and dialogue audio omits speaker labels", () => {
   const source = read("pathway/js/app.js");
   const dialogueStart = source.indexOf("const dialogueHtml=dialogues.length");
