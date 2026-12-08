@@ -79,6 +79,19 @@ lingua-module-header{display:block!important;width:100%!important;}
  }
 }
 
+
+/* Lexis and Context artwork needs a modest optical size increase; Pathway remains the reference size. */
+html body>.module-shell>lingua-module-header[variant="module"]>nav.module-top-wrap .module-center-home{
+  width:160px!important;min-width:160px!important;max-width:160px!important;
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+}
+@media(max-width:700px){
+ html body>.module-shell>lingua-module-header[variant="module"]>nav.module-top-wrap .module-center-home{
+  width:160px!important;min-width:160px!important;max-width:160px!important;
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+ }
+}
+
 /* Consistent navy edge bands frame every learning module without covering controls. */
 html body::before,
 html body::after{
