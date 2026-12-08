@@ -221,7 +221,7 @@
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
    wordSearchPanel.style.display=deck==='words'?'block':'none';q.style.display='block';
    renderSemanticFilterGroups();
-   const unresolved=combined.filter(c=>c.category==='unclassified').length;$('semanticFilterAudit').textContent=unresolved?unresolved+' kelime için kelime türü doğrulama bekliyor. Bu kayıtlar hiçbir türe zorla eklenmez; Tüm kelimeler görünümünde kalır.':'';
+   const unresolved=combined.filter(c=>c.category==='unclassified').length;const nounUnassigned=combined.filter(c=>c.category==='noun'&&!c.semanticGroup).length;const verbUnassigned=combined.filter(c=>c.category==='verb'&&!c.verbGroup).length;const notes=[];if(unresolved)notes.push(unresolved+' kelimenin türü doğrulanmayı bekliyor');if(nounUnassigned)notes.push(nounUnassigned+' ismin alt grubu eksik');if(verbUnassigned)notes.push(verbUnassigned+' fiilin alt grubu eksik');$('semanticFilterAudit').textContent=notes.length?notes.join(' · ')+'. Tahminî atama yapılmaz.':'';
    $('semanticFilter').style.display=deck==='words'?'block':'none';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
@@ -304,7 +304,7 @@
   }
 
   const semanticWordGroups=[
-   'Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words','Other Nouns'
+   'Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words'
   ];
   const semanticRules=[
    ['Family & Relationships',/\b(family|relationship|mother|father|parent|child|son|daughter|brother|sister|husband|wife|partner|marriage|married|friend|relative|cousin|uncle|aunt|grandmother|grandfather|baby|kid|nephew|niece|neighbor|neighbour)\b|aile|anne|baba|ebeveyn|çocuk|oğul|kız|kardeş|eş|akraba|arkadaş|evlilik|komşu/i],
@@ -329,7 +329,7 @@
   const adjectiveGroups=['Appearance & Description','Feelings & Personality','Quality & Evaluation','Size, Amount & Degree','Age, Time & Condition','Other Adjectives'];
   const adverbGroups=['Time & Frequency','Manner','Degree & Intensity','Place & Direction','Comment & Probability','Other Adverbs'];
   const otherGroups=['Prepositions','Conjunctions & Linking Words','Interjections','Grammar & Function Words','Other Items'];
-  const semanticGroupsByType={noun:semanticWordGroups,verb:['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs'],adjective:adjectiveGroups,adverb:adverbGroups,other:otherGroups};
+  const semanticGroupsByType={noun:semanticWordGroups,verb:['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs']};
   const conjunctionWords=new Set(['and','but','or','nor','if','because','although','while','when','where','as','than','unless','since','though','whether','yet','so']);
   const prepositionWords=new Set(['to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','beside','beyond','around','behind','beneath','near','off','out']);
   const interjectionWords=new Set(['oh','hey','wow','oops','ouch','huh','yeah','yep','nope','ah','aha','well']);
@@ -347,7 +347,7 @@
   function semanticGroupFor(card,type){
    const pos=semanticPOS(card);
    if(type==='verb')return card.verbGroup||classifyVerbGroup(card);
-   if(type==='noun')return card.semanticGroup||'Other Nouns';
+   if(type==='noun')return card.semanticGroup||null;
    if(type==='adjective')return card.adjectiveGroup||'Other Adjectives';
    if(type==='adverb')return card.adverbGroup||'Other Adverbs';
    if(type==='other')return card.otherGroup||(pos==='preposition'?'Prepositions':pos==='conjunction'?'Conjunctions & Linking Words':pos==='interjection'?'Interjections':pos==='grammar'?'Grammar & Function Words':'Other Items');
@@ -368,7 +368,7 @@
    container.style.display=type==='all'||!available.length?'none':'grid';
    const audit=$('semanticFilterAudit');
    if(audit&&type!=='all'&&!available.length)audit.textContent='Bu kelime türü için henüz alt grup bulunamadı.';
-   else if(audit){const unresolved=combined.filter(card=>semanticPOS(card)==='unclassified').length;audit.textContent=unresolved?unresolved+' kelime türü doğrulanmayı bekliyor; tüm kelimeler görünümünde korunur.':'';}
+   else if(audit){const unresolved=combined.filter(card=>semanticPOS(card)==='unclassified').length;const nounUnassigned=combined.filter(card=>semanticPOS(card)==='noun'&&!card.semanticGroup).length;const verbUnassigned=combined.filter(card=>semanticPOS(card)==='verb'&&!card.verbGroup).length;const notes=[];if(unresolved)notes.push(unresolved+' kelimenin kelime türü doğrulanmayı bekliyor');if(nounUnassigned)notes.push(nounUnassigned+' ismin alt grubu doğrulanmayı bekliyor');if(verbUnassigned)notes.push(verbUnassigned+' fiilin alt grubu doğrulanmayı bekliyor');audit.textContent=notes.length?notes.join(' · ')+'. Bu kayıtlar tahminle sınıflandırılmaz.':'';}
   }
   const semanticVerbIndex=new Set([...originalVerbs.map(c=>normalizeSemantic(c.front)),...phraseCards.filter(c=>/^Tür:\s*(Phrasal verb|Fiil)/i.test(c.meaning||'')).map(c=>normalizeSemantic(c.front))]);
   function classifyVerbGroup(card){
@@ -376,7 +376,7 @@
    if(/(walk|run|jump|carry|push|pull|lift|throw|catch|hit|kick|cut|break|build|open|close|move|climb|swim|drive|ride|wear|wash|cook|eat|drink|take off|put on|pick up|drop off|turn on|turn off)/i.test(text))return 'Physical Actions';
    if(/(wake|sleep|work|study|clean|shop|buy|pay|travel|arrive|leave|book|reserve|order|cook|prepare|visit|wait|stay|rent|repair|fix|check in|check out|get ready|get dressed|have breakfast|do homework|make a reservation)/i.test(text))return 'Daily Life Verbs';
    if(/(think|know|believe|remember|forget|understand|learn|decide|mean|feel|hope|want|need|say|tell|ask|answer|speak|talk|listen|hear|explain|discuss|suggest|recommend|promise|apolog|argue|complain|inform|show|find out|figure out|point out|look for|look into)/i.test(text))return 'Mental & Communication Verbs';
-   return 'State & Change Verbs';
+   return null;
   }
   const nonTargetFunctionWords=new Set(['a','an','the','i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','mine','yours','ours','theirs','this','that','these','those','who','whom','whose','which','what','and','but','or','nor','if','because','although','while','when','where','as','than','to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','can','could','may','might','must','shall','should','will','would','do','does','did','am','is','are','was','were','be','been','being']);
   function classifyPOS(card){
@@ -396,7 +396,7 @@
    if(card.category==='verb')card.verbGroup=card.verbGroup||verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);
    else if(card.category==='noun'){
     const hay=card.front+' '+(card.meaning||''),rule=semanticRules.find(([,re])=>re.test(hay));
-    card.semanticGroup=(rule?rule[0]:null)||'Other Nouns';
+    card.semanticGroup=rule?rule[0]:null;
    }else if(card.category==='adjective'){
     const hay=normalizeSemantic(card.front+' '+(card.meaning||''));
     card.adjectiveGroup=/\b(happy|sad|angry|afraid|worried|nervous|friendly|rude|polite|kind|honest|brave|shy|proud|jealous|lonely|excited|upset|calm|confident|anxious|scared|embarrassed|curious|disappointed)\b|duygu|mutlu|üzgün|kızgın|kork|endiş|nazik|kaba|dürüst|cesur|utangaç|gururlu|yalnız|heyecan|sakin|özgüven/i.test(hay)?'Feelings & Personality':
@@ -472,6 +472,12 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
+  $('semanticFilterToggle').addEventListener('click',()=>{
+   const panel=$('semanticFilterPanel'),open=panel.hidden;
+   panel.hidden=!open;
+   $('semanticFilterToggle').setAttribute('aria-expanded',String(open));
+   $('semanticFilterToggle').textContent=open?'Kelime filtrelerini gizle':'Kelime filtrelerini göster';
+  });
   $('semanticFilterType').addEventListener('change',()=>{selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
   $('semanticFilterGroups').addEventListener('change',e=>{if(!e.target.matches('input[type="checkbox"]'))return;const value=e.target.value;if(e.target.checked)selectedSemanticGroups.add(value);else selectedSemanticGroups.delete(value);idx=null;render()});
   $('semanticFilterClear').addEventListener('click',()=>{$('semanticFilterType').value='all';selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
