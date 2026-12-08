@@ -82,7 +82,7 @@
   function categoryOf(card,source,index){
    const key=normalize(card.front),parts=key.split(/\s+/);
    // Bağlaç ve ünlem için ayrı filtre tutulmaz; bu kartlar Diğer kelimeler altında gösterilir.
-   if(['conjunction','interjection'].includes(card.category))return 'other';
+   if(['conjunction','interjection','grammar'].includes(card.category))return 'other';
    if(['noun','verb','adjective','adverb','preposition','phrasal','grammar','other'].includes(card.category))return card.category;
    const speech=new Set(["would you mind...?","do you mind if...?","could you possibly...?","would you like to...?","shall we...?","why don't we...?","let me...","how about...?","what if...?","as far as i know","to be honest","it depends on","by the way","would it be possible to...?","could you tell me...?","i would appreciate it if..."]);
    const prep=new Set(["to","of","in","for","on","with","at","by","from","about","above","across","after","against","along","among","around","before","behind","below","beneath","beside","between","beyond","despite","down","during","except","inside","into","near","off","onto","opposite","outside","over","past","since","through","throughout","till","toward","towards","under","underneath","until","up","upon","via","within","without","as"]);
@@ -106,7 +106,7 @@
   // Açık kategori bilgisi korunur; eksik etiketler fiil kaynağı ve dilsel ipuçlarıyla tamamlanır.
   const explicitWordCategories=new Map();
   [...originalWords,...originalVerbs,...spokenSupplement,...contextVocabulary].forEach(card=>{
-   if(card&&card.category)explicitWordCategories.set(normalize(card.front),card.category);
+   if(card&&card.category&&!explicitWordCategories.has(normalize(card.front)))explicitWordCategories.set(normalize(card.front),card.category);
   });
   const verbFronts=new Set(originalVerbs.map(card=>normalize(card.front)));
   combined.forEach(card=>{
@@ -187,7 +187,7 @@
   // Kelime kartları, fiil destesindeki aynı kelime yüzünden gizlenmez. İki deste ayrı çalışma hedefidir.
   function setup(){
    document.body.classList.add('card-style-standard');
-   const f=$('tenseFilter'),q=$('cardSearch'),a=$('alphaFilter'),cat=$('categoryFilter'),lv=$('dailyLevelFilter'),pc=$('phraseCategoryFilter'),sc=$('structureCategoryFilter'),pn=$('pronounTypeFilter');
+   const f=$('tenseFilter'),q=$('cardSearch'),a=$('alphaFilter'),cat=$('categoryFilter'),wordSort=$('wordSortFilter'),lv=$('dailyLevelFilter'),pc=$('phraseCategoryFilter'),sc=$('structureCategoryFilter'),pn=$('pronounTypeFilter');
    const sentenceTopicSelect=$('sentenceTopicFilter');
    f.innerHTML='<option value="all">Tüm zamanlar</option>';names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;f.appendChild(o)});
    f.style.display=deck==='tenses'?'block':'none';
@@ -203,7 +203,7 @@
    [...new Set(structureCards.map(c=>c.structureCategory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')).forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;sc.appendChild(o)});
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
-   cat.style.display=deck==='words'?'block':'none';q.style.display=deck==='words'?'block':'none';a.style.display=deck==='words'?'block':'none';
+   cat.style.display=deck==='words'?'block':'none';q.style.display=deck==='words'?'block':'none';a.style.display=deck==='words'?'block':'none';wordSort.style.display=deck==='words'?'block':'none';wordSort.value='priority';
    const categoryLabels={noun:'İsimler',verb:'Fiiller',adjective:'Sıfatlar',adverb:'Zarflar',preposition:'Edatlar',phrasal:'Phrasal verbs',other:'Diğer kelimeler'};
    const categoryOrder=['noun','verb','adjective','adverb','preposition','phrasal','other'];
    const availableCategories=new Set(decks.words.map(card=>card.category).filter(Boolean));
@@ -309,7 +309,7 @@
      return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category);
     });
     const uniqueRows=uniqueFrontRows(rows);
-    uniqueRows.sort((a,b)=>(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
+    if($('wordSortFilter').value==='alphabetical')uniqueRows.sort((a,b)=>a.c.front.localeCompare(b.c.front,'en')||a.i-b.i);else uniqueRows.sort((a,b)=>(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
     return uniqueRows.map(x=>x.i);
    }
    if(deck==='phrases'){
@@ -343,7 +343,7 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-  $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('categoryFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('alphaFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
+  $('wordSortFilter').addEventListener('change',()=>{idx=null;render()});$('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('categoryFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('alphaFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');
   function flipCardFace(){
