@@ -1583,7 +1583,7 @@ test("Lexis shared word data preserves strict integrity and exposes legacy metad
   const words = lexicalWindow.DECKS.words;
   const allowedLevels = new Set(["A1", "A2", "B1", "B2"]);
   const allowedCategories = new Set(["noun", "verb", "adjective", "adverb", "preposition", "other", "phrasal"]);
-  const normalized = (value) => String(value || "").trim().toLocaleLowerCase("en").replace(/\\s+/g, " ");
+  const normalized = (value) => String(value || "").trim().toLocaleLowerCase("en").replace(/\s+/g, " ");
 
   assert.ok(words.length >= 1633, "word additions must never silently shrink the shared Lexis deck");
   assert.equal(new Set(words.map(card => normalized(card.front))).size, words.length,
