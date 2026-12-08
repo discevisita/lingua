@@ -46,6 +46,24 @@
    return copy;
   }
   contextVocabulary.filter(c=>!String(c.front||'').trim().includes(' ')).forEach((c,i)=>addCard(enrichContextCard(c),'words',originalWords.length+spokenSupplement.length+i));
+  // Canonical vocabulary is the single source consumed by Lexis. Keep source-index maps
+  // so learners' progress from the former split word/verb decks migrates safely.
+  if(Array.isArray(window.LEXIS_VOCABULARY)){
+   const canonicalIndex=new Map();
+   combined.splice(0,combined.length);
+   combinedIndex.clear();
+   window.LEXIS_VOCABULARY.forEach(card=>{
+    const copy={...card};delete copy.normalizedFront;delete copy.levelGroup;
+    const key=normalize(copy.front);if(!key||combinedIndex.has(key))return;
+    canonicalIndex.set(key,combined.length);combinedIndex.set(key,combined.length);combined.push(copy);
+   });
+   sourceMap.words=[
+    ...originalWords.map(c=>canonicalIndex.get(normalize(c.front))),
+    ...spokenSupplement.map(c=>canonicalIndex.get(normalize(c.front))),
+    ...contextVocabulary.filter(c=>!String(c.front||'').trim().includes(' ')).map(c=>canonicalIndex.get(normalize(enrichContextCard(c).front)))
+   ];
+   sourceMap.verbs=originalVerbs.map(c=>canonicalIndex.get(normalize(c.front)));
+  }
   // Önceki sürümdeki iki bölümlü sayaçları doğru eşlemek için eski kart sırası korunur.
   const legacyNormalize=s=>String(s||'').trim().toLocaleLowerCase('en');
   const legacyDailyFronts=new Set(dailyPhraseCards.slice(0,321).map(c=>legacyNormalize(c.front)));
