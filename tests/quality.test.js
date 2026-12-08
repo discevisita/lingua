@@ -1151,41 +1151,22 @@ test("Lesson subgroups render as separate inner windows and dialogue audio omits
   }
 });
 
-test("Every Pathway lesson uses the agreed compact Reading–Listening, Speaking and Writing layout", () => {
+test("PATHWAY lesson rendering omits the removed extra skill sections", () => {
   const source = read("pathway/js/app.js");
-  const rendererStart = source.indexOf("function buildFourSkillPractice(l){");
-  const rendererEnd = source.indexOf("\nfunction buildQuestionAnswerPractice", rendererStart);
-  assert.ok(rendererStart >= 0 && rendererEnd > rendererStart, "shared four-skill renderer should exist");
-  const renderer = source.slice(rendererStart, rendererEnd);
-  for (const required of ["1–2. Reading – Listening", "data-reading-listening-text", "Metni Gizle", "data-skill-listen", "3. Speaking", "Kaydı başlat", "Kaydı dinle", "4. Writing", "data-skill-writing"]) {
-    assert.ok(renderer.includes(required), "shared lesson layout must include " + required);
-  }
-  assert.ok(renderer.includes("candidates.slice(0,8)"), "lessons without custom skill scripts should use a topic-sized set of real lesson examples");
-  assert.ok(!renderer.includes("Örnek cümleleri kullanarak konu hakkında kısa bir konuşma yap."), "Speaking must not show explanatory instructions");
-  assert.ok(!renderer.includes("data-skill-answer"), "the compact Reading–Listening area must not add separate answer controls");
-  assert.ok(source.includes("data-speak-sequence"), "lesson examples should support sequential playback");
-  assert.ok(source.includes('utterance.lang="en-US"'), "sequential lesson audio must use American English");
-  const skillDataStart = source.indexOf("Object.assign(fourSkillData,{");
-  const skillDataEnd = source.indexOf("function buildFourSkillPractice(l){", skillDataStart);
-  assert.ok(skillDataStart >= 0 && skillDataEnd > skillDataStart, "A1-10 four-skill practice data should exist");
-  const skillData = source.slice(skillDataStart, skillDataEnd);
-  for (const section of ["reading:", "listening:", "speaking:", "writing:"]) {
-    assert.ok(skillData.includes(section), "A1-10 must retain " + section.replace(":", "") + " source content");
-  }
-});
-
-test("A1-10 professions are added to the shared Lexis vocabulary", () => {
-  const lexical = read("shared/data/language-data.js");
-  for (const word of ["nurse", "engineer", "student", "teacher"]) {
-    assert.ok(lexical.includes('"front":"' + word + '"'), word + " should be available in the central Lexis word bank");
-  }
+  const open = source.slice(source.indexOf("function openLesson(id){"));
+  assert.ok(open.includes("qaPracticeHtml+'<div class=\"quiz\"><h3>Ders sonu testi</h3>"), "Q&A must lead directly to the end-of-lesson test");
+  assert.ok(!open.includes("phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml"), "removed sections must not appear between the four agreed stages");
+  assert.ok(!open.includes("listeningHtml+fourSkillHtml"), "no listening or four-skill panel may be rendered");
+  assert.ok(source.includes("function buildA1LessonContent(l){"), "A1 explanation and examples remain");
+  assert.ok(source.includes("function buildA1QuestionAnswerPractice(l){"), "A1 guided Q&A remains");
+  assert.ok(source.includes("function checkQuiz(l){"), "the end-of-lesson test remains functional");
 });
 
 
 test("A1 lessons include a question-and-answer practice stage after lesson content", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /function buildQuestionAnswerPractice\(questions\)/);
-  assert.match(source, /const qaPracticeHtml=isA1\?\(id==="a1-09"\?buildA1Lesson01QA\(\):buildQuestionAnswerPractice/);
+  assert.match(source, /const qaPracticeHtml=isA1\?\(id==="a1-09"\?buildA1Lesson01QA\(\):buildA1QuestionAnswerPractice/);
   assert.match(source, /data-qa-reveal/);
   assert.match(source, /Örnek cevabı göster/);
   assert.match(source, /Soru-cevap çalışması/);
@@ -1210,7 +1191,7 @@ test("A1-1 greeting lesson is first, focused, and has its own communicative prac
   assert.ok(app.includes("Where is Maya from?") && app.includes("How old is Maya?"));
   assert.ok(lexical.includes('"front":"how old are you?"'));
   assert.ok(lexical.includes('"front":"i\u0027m ... years old"'));
-  assert.ok(app.includes('buildQuestionAnswerPractice(l.conversationQA||lessonQuiz)'));
+  assert.ok(app.includes('id==="a1-09"?buildA1Lesson01QA():buildA1QuestionAnswerPractice(l)'));
   for (const phrase of ['"front":"good morning"', '"front":"good afternoon"', '"front":"good evening"', '"front":"nice to meet you"', "\"front\":\"what's your name?\"", '"front":"see you later"']) {
     assert.ok(lexical.includes(phrase), "Lexis should include " + phrase);
   }
