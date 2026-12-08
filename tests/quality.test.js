@@ -751,7 +751,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v108"));
+  assert.ok(sw.includes("lingua-platform-v109"));
   assert.match(sw, /language-data\.js\?v=33/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
@@ -825,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v108"));
+  assert.ok(sw.includes("lingua-platform-v109"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -978,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v108"));
+  assert.ok(sw.includes("lingua-platform-v109"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1022,6 +1022,24 @@ test("all Lexis word cards have SUBTLEX priority, including previously omitted w
   assert.equal(sunday.frequencySource, "SUBTLEX-US");
   assert.equal(parmesan.frequencySource, "SUBTLEX-US");
   assert.ok(rank.get("sunday") < rank.get("parmesan"), "SUBTLEX-US count order must place Sunday before Parmesan");
+});
+
+test("Oxford 3000 batch 3 adds 25 complete bilingual, frequency-ranked cards", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const cards = lexicalWindow.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-batch-03");
+  assert.equal(cards.length, 25);
+  const rank = new Map(lexicalWindow.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
+  for (const card of cards) {
+    assert.ok(card.oxford3000);
+    assert.equal(card.source, "Oxford 3000 (American English)");
+    assert.ok(card.meaning && card.example && card.translation && card.category && card.level);
+    assert.ok(card.frequencyCount > 0 && card.frequencySource === "SUBTLEX-US");
+    assert.ok(rank.has(String(card.front).toLowerCase()), "Missing priority rank: " + card.front);
+  }
+  for (let i = 1; i < cards.length; i++) assert.ok(cards[i - 1].frequencyCount >= cards[i].frequencyCount);
+  const normalized = lexicalWindow.WORD_DISPLAY_PRIORITY.map(word => String(word).toLowerCase());
+  assert.equal(new Set(normalized).size, normalized.length);
 });
 
 test("Lexis frequency priority list contains no duplicate entries", () => {
@@ -1408,7 +1426,7 @@ test("PATHWAY left and right header controls share fixed responsive dimensions",
 test("Oxford 3000 expansion adds 100 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
-  const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
+  const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch) === "2026-12-08");
   assert.equal(cards.length, 100, "the first two curated Oxford batches should contain 100 cards");
   for (const card of cards) {
     assert.ok(card.oxford3000, card.front + " should be marked as Oxford 3000");
