@@ -449,17 +449,42 @@ button.module-name-button{cursor:pointer}
 #storyQuestions .feedback.unanswered{color:var(--muted)}
 
 
-/* Lexis/Context header matches the compact Pathway module header exactly. */
-.module-shell>.module-top-wrap{
- height:clamp(76px,22vw,112px)!important;
- min-height:clamp(76px,22vw,112px)!important;
- max-height:clamp(76px,22vw,112px)!important;
- margin:0 0 14px!important;
- padding:8px!important;
+
+/* Match PATHWAY's exact 64px navy top-row standard. */
+html body>.module-shell>.module-top-wrap{
+ position:sticky!important;top:0!important;z-index:300!important;
+ display:block!important;width:100%!important;flex:0 0 64px!important;
+ height:64px!important;min-height:64px!important;max-height:64px!important;
+ margin:0 0 8px!important;padding:0!important;overflow:hidden!important;
+ box-sizing:border-box!important;
+ background:linear-gradient(180deg,#101b2d 0%,#0b1424 100%)!important;
+ border-bottom:1px solid #344765!important;
 }
-.module-shell>.module-top-wrap>.module-top-grid{
- height:100%!important;min-height:0!important;
+html body>.module-shell>.module-top-wrap>.module-top-grid{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)!important;
+ align-items:center!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:100%!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;box-sizing:border-box!important;
 }
-.module-shell>.module-top-wrap .module-slot-right{
- visibility:hidden!important;pointer-events:none!important;
+html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home{
+ display:flex!important;justify-self:center!important;align-self:center!important;
+ flex:0 0 auto!important;width:clamp(120px,36vw,170px)!important;
+ min-width:0!important;max-width:100%!important;height:54px!important;
+ min-height:0!important;max-height:54px!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;border:0!important;border-radius:8px!important;
+ background:transparent!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home>.module-brand-image{
+ display:block!important;flex:0 1 auto!important;width:100%!important;min-width:0!important;
+ max-width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+}
+html body>.module-shell>.module-top-wrap .module-slot-left,
+html body>.module-shell>.module-top-wrap .module-slot-right{
+ display:flex!important;align-items:center!important;min-width:0!important;overflow:hidden!important;
+}
+html body>.module-shell>.module-top-wrap .module-slot-left{justify-content:flex-start!important}
+html body>.module-shell>.module-top-wrap .module-slot-right{justify-content:flex-end!important}
+@media(max-width:700px){
+ html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home{width:clamp(120px,36vw,170px)!important}
 }
