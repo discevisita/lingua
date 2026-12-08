@@ -59,17 +59,6 @@ html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-ri
 lingua-module-header{display:block!important;width:100%!important;}
 
 
-/* Side controls must paint above the centered logo where their boxes meet. */
-html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-left,
-html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-right{
-  z-index:5!important;
-  overflow:visible!important;
-}
-html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-center-home{
-  z-index:1!important;
-}
-
-
 /* Consistent navy edge bands frame every learning module without covering controls. */
 html body::before,
 html body::after{
