@@ -125,3 +125,140 @@ button:not(:disabled):active{transform:translateY(1px)}
 .module-brand-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 51%}
 @media(max-width:700px){.module-top-grid .module-center-home{width:min(250px,43vw)!important;height:62px!important}}
 @media(max-width:380px){.module-top-grid .module-center-home{width:120px!important;min-width:120px!important;height:52px!important}}
+
+
+/* LINGUA responsive header geometry: three isolated columns, no artwork cropping. */
+.module-shell>.module-top-wrap,
+.module-shell nav.module-top-wrap{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:clamp(56px,6vw,76px)!important;
+  min-height:clamp(56px,6vw,76px)!important;
+  max-height:76px!important;
+  padding:0!important;
+  margin:0 0 clamp(10px,1.5vw,16px)!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+.module-shell>.module-top-wrap>.module-top-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,min(42vw,360px)) minmax(0,1fr)!important;
+  align-items:center!important;
+  justify-items:stretch!important;
+  gap:clamp(3px,1vw,10px)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.module-shell>.module-top-wrap .module-slot-left,
+.module-shell>.module-top-wrap .module-slot-right{
+  position:static!important;
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  flex:initial!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+.module-shell>.module-top-wrap .module-slot-left{justify-content:flex-start!important}
+.module-shell>.module-top-wrap .module-slot-right{justify-content:flex-end!important}
+.module-shell>.module-top-wrap .module-name-button,
+.module-shell>.module-top-wrap .active-lesson-badge{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(100%,140px)!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:clamp(40px,4.5vw,54px)!important;
+  min-height:clamp(40px,4.5vw,54px)!important;
+  max-height:54px!important;
+  padding:5px clamp(3px,.7vw,9px)!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  text-align:center!important;
+  line-height:1.12!important;
+  font-size:clamp(9px,1.05vw,13px)!important;
+}
+.module-shell>.module-top-wrap .module-center-home,
+.module-shell>.module-top-wrap .module-top-grid>a.module-center-home{
+  position:relative!important;
+  justify-self:center!important;
+  align-self:center!important;
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
+}
+.module-shell>.module-top-wrap .module-brand-image{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0!important;
+  padding:0!important;
+}
+@media(max-width:700px){
+  .module-shell>.module-top-wrap,
+  .module-shell nav.module-top-wrap{
+    height:clamp(52px,17vw,66px)!important;
+    min-height:clamp(52px,17vw,66px)!important;
+    margin-bottom:10px!important;
+  }
+  .module-shell>.module-top-wrap>.module-top-grid{
+    grid-template-columns:minmax(0,1fr) minmax(0,42vw) minmax(0,1fr)!important;
+    gap:clamp(2px,1vw,5px)!important;
+  }
+  .module-shell>.module-top-wrap .module-name-button,
+  .module-shell>.module-top-wrap .active-lesson-badge{
+    height:clamp(38px,13vw,48px)!important;
+    min-height:clamp(38px,13vw,48px)!important;
+    max-height:48px!important;
+    font-size:clamp(9px,2.8vw,12px)!important;
+    letter-spacing:.025em!important;
+    padding:4px 2px!important;
+  }
+}
+@media(max-width:360px){
+  .module-shell>.module-top-wrap>.module-top-grid{
+    grid-template-columns:minmax(0,1fr) minmax(0,40vw) minmax(0,1fr)!important;
+    gap:2px!important;
+  }
+  .module-shell>.module-top-wrap .module-name-button,
+  .module-shell>.module-top-wrap .active-lesson-badge{
+    font-size:9px!important;
+    letter-spacing:0!important;
+  }
+}
