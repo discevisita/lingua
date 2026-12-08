@@ -355,7 +355,7 @@
     });
     const uniqueRows=uniqueFrontRows(rows);
     if($('wordSortFilter').value==='alphabetical')uniqueRows.sort((a,b)=>a.c.front.localeCompare(b.c.front,'en')||a.i-b.i);
-    else uniqueRows.sort((a,b)=>(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
+    else uniqueRows.sort((a,b)=>(frequencyRankByFront.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(frequencyRankByFront.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
     return uniqueRows.map(x=>x.i);
    }
    if(deck==='phrases'){
