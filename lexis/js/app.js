@@ -357,12 +357,13 @@
   const nonTargetFunctionWords=new Set(['a','an','the','i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','mine','yours','ours','theirs','this','that','these','those','who','whom','whose','which','what','and','but','or','nor','if','because','although','while','when','where','as','than','to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','can','could','may','might','must','shall','should','will','would','do','does','did','am','is','are','was','were','be','been','being']);
   function classifyPOS(card){
    const key=normalizeSemantic(card.front),metadata=reviewedFilterMetadata[key];
-   if(['noun','adjective','adverb','verb','preposition','phrasal','grammar','other'].includes(metadata?.category))return metadata.category;
-   if(['noun','adjective','adverb','verb','preposition','phrasal','grammar','other'].includes(card.category))return card.category;
-   if(semanticVerbIndex.has(key))return 'verb';
+   if(['noun','adjective','adverb','verb','preposition','phrasal','grammar'].includes(metadata?.category))return metadata.category;
    if(conjunctionWords.has(key))return 'conjunction';
    if(prepositionWords.has(key))return 'preposition';
    if(interjectionWords.has(key))return 'interjection';
+   if(metadata?.category==='other'||card.category==='other')return 'other';
+   if(['noun','adjective','adverb','verb','preposition','phrasal','grammar'].includes(card.category))return card.category;
+   if(semanticVerbIndex.has(key))return 'verb';
    if(nonTargetFunctionWords.has(key))return 'other';
    return 'unclassified';
   }
