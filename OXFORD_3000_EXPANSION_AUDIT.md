@@ -9,7 +9,7 @@
 
 ## Curated batches
 
-Added 225 candidate headwords in five curated batches (50, 50, 50, 25 and 50). Each card includes:
+Added 275 candidate headwords in seven curated batches (50, 50, 50, 25, 50, 25 and 25). Each card includes:
 - American-English headword and Oxford CEFR level
 - reviewed Turkish meaning
 - natural American-English example sentence and accurate Turkish translation
@@ -23,11 +23,11 @@ Batch tags:
 - `2026-12-08-04`: fourth 25
 - `2026-12-08-05`: fifth 50
 
-The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 225-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
+The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 275-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
 
 ## Coverage baseline
 
-The current structured transcription contains 3,049 Oxford3000 keys, of which 2,979 are common-to-both-editions or US-specific after excluding UK-only records. A vocabulary-only comparison across Lexis words, verbs, spoken supplement, daily patterns, basic structures, pronoun cards and Context vocabulary found 1,370 missing candidates before batch 3. After adding the fifth batch, 1,240 candidates remain in the current independent American-English transcription comparison (1,731 covered of 2,971 learning entries).
+The current structured transcription contains 3,049 Oxford3000 keys, of which 2,979 are common-to-both-editions or US-specific after excluding UK-only records. A vocabulary-only comparison across Lexis words, verbs, spoken supplement, daily patterns, basic structures, pronoun cards and Context vocabulary found 1,370 missing candidates before batch 3. After adding the seventh batch, 1,190 candidates remain in the independent American-English transcription comparison (1,781 covered of 2,971 learning entries); the structured transcription comparison is 1,786 of 2,979.
 
 This is a provisional candidate-work count, not a certification of full Oxford coverage. The official American-English PDF is the authority. The 21-headword discrepancy between the transcription's US-eligible set and the official 3,000-word standard, as well as headword/sense, part-of-speech and spelling variants, remains open for final reconciliation. The earlier provisional 1,369 count is superseded by this reproducible 1,370 pre-batch figure.
 
@@ -81,3 +81,12 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - A final sense-level check against the official American-English Oxford PDF corrected `note` to A1 noun, `warm` to A1 adjective, `treat` to B2 verb, `van` to B2 noun, and `tight` to B2 adjective.
 - The `shop` card uses the A1 noun sense in the natural American compound `coffee shop`; this avoids presenting a British-leaning standalone example as the default.
 - Regression tests now pin these choices so future edits cannot silently reintroduce the incorrect levels.
+
+
+## Oxford 3000 batch 7 — 8 December 2026
+
+- Added 25 further missing American-English Oxford headwords selected by descending SUBTLEX-US count: `east`, `trial`, `spirit`, `willing`, `risk`, `possibly`, `rain`, `cousin`, `cream`, `excited`, `breathe`, `enemy`, `beauty`, `rule`, `victim`, `Friday`, `driver`, `trick`, `destroy`, `apart`, `pool`, `dressed`, `knife`, `weapon`, and `restaurant`.
+- Headwords and parts of speech were checked against the official American-English Oxford 3000 PDF; levels were checked at the headword/sense level. SUBTLEX-US counts were cross-checked before ranking.
+- `plus` was excluded from this batch because it does not appear in the official American-English Oxford 3000 PDF, despite appearing in the broader candidate transcription.
+- Each card includes a reviewed Turkish meaning, natural American-English example, accurate Turkish translation, Oxford CEFR level, POS category, stable ID and SUBTLEX-US count.
+- Provisional independent-TXT coverage rises to 1,781 of 2,971 learning entries, leaving 1,190 candidates for reconciliation. The structured comparison is 1,786 of 2,979. This is not a claim of complete official word/sense coverage.
