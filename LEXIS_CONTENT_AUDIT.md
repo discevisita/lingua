@@ -51,3 +51,11 @@ Automated repository tests validate structure, data links, regressions and code 
 ## 8 December frequency metadata correction
 
 A case-sensitive cross-check initially flagged `sunday` and `parmesan` as missing from the priority list. Both were already present under their display capitalization (`Sunday` and `Parmesan`); the Lexis runtime normalizes priority keys to lowercase. No priority entries were needed. The two word cards now carry explicit SUBTLEX-US raw counts (2,206 and 57) and source provenance. Regression coverage verifies that every word card resolves through the normalized rank map, that the priority list has no case-insensitive duplicates, and that Sunday precedes Parmesan by corpus frequency.
+
+
+## 8 December Oxford 3000 batch 3
+
+- Added 25 further missing American-English Oxford 3000 headwords to the primary Lexis word deck, selected from the highest remaining SUBTLEX-US counts after cross-checking all shared vocabulary collections.
+- Every new card has an Oxford level and part of speech, reviewed Turkish meaning, a natural American-English example and translation, a stable ID, and raw SUBTLEX-US frequency provenance.
+- The 25 cards are inserted into the existing single-word frequency priority by descending SUBTLEX-US count; no existing card or learner-progress ID is replaced.
+- Oxford 3000 American-English coverage increases from 1,612 to 1,637 of 2,979 eligible headwords (including the dedicated pronoun collection); 1,342 remain for further curated review. The first 100 Oxford-marked cards are preserved as the original batch.
