@@ -74,3 +74,10 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - Each card includes a reviewed Turkish meaning, natural American-English example and translation, CEFR level, part-of-speech category, stable ID, and SUBTLEX-US raw count.
 - The records were added to the central Lexis word deck and frequency-priority list. The default sort remains subtitle frequency after search, initial-letter and part-of-speech filters.
 - The latest independent TXT comparison moves from 1,731 to 1,756 of 2,971 learning entries after treating `a/an` as one item; 1,215 candidates remain. This remains provisional and does not certify the official 3,000 word/sense records.
+
+
+## Batch 6 official CEFR/POS correction — 8 December 2026
+
+- A final sense-level check against the official American-English Oxford PDF corrected `note` to A1 noun, `warm` to A1 adjective, `treat` to B2 verb, `van` to B2 noun, and `tight` to B2 adjective.
+- The `shop` card uses the A1 noun sense in the natural American compound `coffee shop`; this avoids presenting a British-leaning standalone example as the default.
+- Regression tests now pin these choices so future edits cannot silently reintroduce the incorrect levels.
