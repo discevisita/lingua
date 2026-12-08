@@ -2177,9 +2177,10 @@ function openLesson(id){
  activeLesson=id;syncGlobalBack();progress[id]=progress[id]||{};progress[id].started=true;save();
  const baseQuiz=getLessonQuiz(l);
   const lessonQuiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
+ const isA1=l.level==="A1";
  const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[]);
  const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l);
- const qaPracticeHtml=id==="a1-09"?buildA1Lesson01QA():(l.level==="A1"?buildQuestionAnswerPractice(l.conversationQA||lessonQuiz):"");
+ const qaPracticeHtml=isA1?(id==="a1-09"?buildA1Lesson01QA():buildQuestionAnswerPractice(l.conversationQA||lessonQuiz)):"";
  const dialogues=id==="a1-09"?[]:(modelDialogues[id]||[]);
  const listeningItems=id==="a1-09"?[]:(listeningPractice[id]||[]);
  const listeningHtml=listeningItems.length?'<section class="listening-practice"><h3>Dinleme çalışması</h3>'+listeningItems.map((item,i)=>'<article class="listening-item"><b>Dinleme '+(i+1)+': '+item.title+'</b><div class="listening-transcript" lang="en-US" id="listenTranscript'+i+'">'+item.text+'</div><div class="listening-controls"><button type="button" data-listen-transcript="'+i+'" aria-expanded="true" aria-controls="listenTranscript'+i+'">Metni gizle</button><button type="button" data-listen-play="'+i+'">Dinle</button><button type="button" data-listen-answer="'+i+'" aria-expanded="false" aria-controls="listenAnswer'+i+'">Cevabı göster</button></div><p class="listening-question" lang="en-US">'+item.question+'</p><p class="listening-answer" lang="en-US" id="listenAnswer'+i+'" hidden>Kontrol: '+item.answer+'</p></article>').join("")+'</section>':"";
