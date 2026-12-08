@@ -554,3 +554,30 @@ html body>.module-shell>.module-top-wrap .module-slot-right{justify-content:flex
 /* Match Pathway's responsive LINGUA logo sizing exactly; preserve header and left slot geometry. */
 html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home{width:clamp(150px,28vw,260px)!important}
 @media(max-width:700px){html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home{width:clamp(120px,36vw,170px)!important}}
+
+
+/* Fix the actual cause of the undersized logo: reserve a Pathway-sized center grid track. */
+html body>.module-shell>.module-top-wrap>.module-top-grid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(150px,auto) minmax(0,1fr)!important;
+ align-items:center!important;
+}
+html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home{
+ width:clamp(150px,36vw,170px)!important;
+ min-width:150px!important;
+ max-width:170px!important;
+ height:54px!important;
+ min-height:54px!important;
+ max-height:54px!important;
+}
+html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home>.module-brand-image{
+ width:100%!important;height:100%!important;object-fit:contain!important;
+}
+@media(max-width:380px){
+ html body>.module-shell>.module-top-wrap>.module-top-grid{
+  grid-template-columns:minmax(0,1fr) minmax(140px,auto) minmax(0,1fr)!important;
+ }
+ html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home{
+  width:140px!important;min-width:140px!important;max-width:140px!important;
+ }
+}
