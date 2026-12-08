@@ -79,3 +79,12 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - Added 25 headwords: `arm`, `tree`, `foot`, `south`, `hat`, `north`, `awful`, `sad`, `roll`, `beginning`, `grand`, `upon`, `twice`, `whose`, `chicken`, `spot`, `reading`, `detective`, `glass`, `type`, `west`, `wine`, `rid`, `arms`, and `arrest`.
 - The current word deck contains 1,583 cards; the five curated batches contain 200 Oxford-tagged records.
 - The current provisional comparison rises to 1,711 of 2,979 US-eligible candidate headwords, leaving 1,268 for editorial review and reconciliation.
+
+
+## 8 December Oxford batch 5 and coverage reconciliation
+
+- Added 50 complete Oxford American-English candidate cards to the shared Lexis word deck. The deck now contains 1,608 word cards; the priority array contains 2,395 unique entries.
+- The new batch has CEFR/POS metadata, Turkish meanings, natural American-English examples and translations, stable IDs, and SUBTLEX-US raw counts. Its cards are ordered by descending subtitle frequency.
+- Updated the existing `a` card to teach both `a` and `an` in one article entry. Its existing ID `lingua-words-1kp5uex` is unchanged, preserving progress.
+- The independent American-English headword transcription contains 2,972 lines. Treating `a/an` as one learning entry gives a provisional 2,971-entry comparison set; 1,731 entries are now covered and 1,240 remain. This comparison is provisional because it differs from the earlier structured 2,979-candidate set and the official PDF contains 3,000 word/sense records.
+- Frequency priority now comprises 2,057 SUBTLEX-ranked single words, 17 single words without a SUBTLEX-US match, and 321 multiword entries. Existing multiword/unranked relative order is preserved.
