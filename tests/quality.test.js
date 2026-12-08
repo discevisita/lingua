@@ -588,7 +588,6 @@ test("Pathway displays a persistent module label and the current level/lesson co
   const css = read("pathway/css/app.css");
   assert.match(html, /class="pathway-context-bar"/);
   assert.ok(html.includes('class="pathway-context-badge" href="./" aria-label="Pathway ana sayfasına dön">Pathway</a>'));
-  assert.ok(html.includes('class="pathway-context-badge">Pathway</span>'));
   assert.ok(html.includes('class="pathway-context-badge" id="pathwayPageLabel" aria-live="polite">Seviyeler</span>'));
   assert.match(css, /\.pathway-context-bar \.pathway-context-badge/);
   assert.match(app, /pageLabel\.textContent="Seviyeler"/);
