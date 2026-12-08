@@ -601,3 +601,61 @@ html body>.module-shell>.module-top-wrap .module-slot-left{justify-content:flex-
 html body>.module-shell>.module-top-wrap .module-slot-right{justify-content:flex-end!important}
 html body>.module-shell>#globalBackButton,html body>.module-shell>#courseGrid,html body>.module-shell>#lessonDetail{position:relative!important;z-index:1!important}
 @media(max-width:700px){html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home{width:clamp(120px,36vw,170px)!important}}
+
+
+/* Header side slots: match PATHWAY control geometry without forcing the right control visible. */
+html body>.module-shell>.module-top-wrap .module-name-button{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 150px!important;
+  box-sizing:border-box!important;
+  width:150px!important;
+  min-width:150px!important;
+  max-width:150px!important;
+  height:54px!important;
+  min-height:54px!important;
+  max-height:54px!important;
+  margin:0!important;
+  padding:0 10px!important;
+  border:1px solid #8fa9d3!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#344c70,#243752)!important;
+  color:#f5f8ff!important;
+  font-family:system-ui,sans-serif!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  letter-spacing:.04em!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.2)!important;
+}
+@media(max-width:700px){
+  html body>.module-shell>.module-top-wrap .module-name-button{
+    flex-basis:clamp(88px,27vw,150px)!important;
+    width:clamp(88px,27vw,150px)!important;
+    min-width:clamp(88px,27vw,150px)!important;
+    max-width:150px!important;
+    height:clamp(42px,12vw,54px)!important;
+    min-height:clamp(42px,12vw,54px)!important;
+    max-height:54px!important;
+    font-size:clamp(11px,3.2vw,14px)!important;
+  }
+}
+html body>.module-shell>.module-top-wrap .module-slot-left,
+html body>.module-shell>.module-top-wrap .module-slot-right{
+  min-width:0!important;
+  max-width:100%!important;
+  height:100%!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+}
+html body>.module-shell>.module-top-wrap .module-slot-right:empty{
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
