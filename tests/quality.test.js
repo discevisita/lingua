@@ -1859,3 +1859,36 @@ test("Lexis main word categories separate nouns/adjectives/adverbs from verbs", 
   assert.ok(app.includes("showWordGroups=category==='all'||category==='nominal'"));
   assert.ok(app.includes("showVerbGroups=category==='all'||category==='verb'"));
 });
+
+test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBTLEX filters", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const metadata = lexicalWindow.LEXIS_FILTER_METADATA;
+  const normalize = (value) => String(value || "").trim().toLowerCase().replace(/[.!?…]+$/, "");
+  const fronts = new Set([
+    ...lexicalWindow.DECKS.words,
+    ...lexicalWindow.DECKS.verbs,
+    ...(lexicalWindow.SPOKEN_SUPPLEMENT || []),
+    ...(lexicalWindow.CONTEXT_VOCABULARY || []).filter((card) => !String(card.front || "").includes(" "))
+  ].map((card) => normalize(card.front)));
+  const matched = [...fronts].filter((front) => metadata[front] && metadata[front].category);
+  assert.ok(matched.length >= 1600, "reviewed POS metadata should classify most legacy single-word cards");
+  for (const [front, item] of Object.entries(metadata)) {
+    if (item.category) assert.ok(["noun", "verb", "adjective", "adverb", "preposition", "phrasal", "other"].includes(item.category), front + " category");
+    if (item.level) assert.ok(["A1", "A2", "B1", "B2"].includes(item.level), front + " CEFR level");
+    if (item.frequencyCount !== undefined) {
+      assert.ok(Number.isFinite(item.frequencyCount) && item.frequencyCount >= 0, front + " SUBTLEX count");
+      assert.equal(item.frequencySource, "SUBTLEX-US");
+    }
+  }
+  const html = read("lexis/index.html");
+  const app = read("lexis/js/app.js");
+  const sw = read("sw.js");
+  assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
+  assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
+  assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
+  assert.ok(sw.includes("lingua-platform-v118"));
+  assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=23"));
+});
