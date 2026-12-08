@@ -80,7 +80,7 @@ const report = {
 
 const json = process.argv.includes("--json");
 if (json) {
-  process.stdout.write(JSON.stringify(report, null, 2) + "\\n");
+  process.stdout.write(JSON.stringify(report, null, 2) + "\n");
 } else {
   process.stdout.write([
     "Lexis metadata audit",
@@ -91,7 +91,7 @@ if (json) {
     "Missing exact SUBTLEX-US count: " + report.totals.missingFrequency,
     "Oxford 3000 flagged: " + report.totals.oxford3000Flagged,
     "Structural issues: " + Object.values(report.integrity).reduce((sum, items) => sum + items.length, 0)
-  ].join("\\n") + "\\n");
+  ].join("\n") + "\n");
 }
 
 const structuralIssues = Object.values(report.integrity).reduce((sum, items) => sum + items.length, 0);
