@@ -1423,14 +1423,14 @@ test("PATHWAY left and right header controls share fixed responsive dimensions",
 });
 
 
-test("Oxford 3000 expansion adds 200 complete bilingual cards and frequency-ranked priority", () => {
+test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
-  assert.equal(cards.length, 200, "the first five curated Oxford batches should contain 200 cards");
+  assert.equal(cards.length, 225, "the five curated Oxford batches should contain 225 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-03").length, 50, "the third curated Oxford batch should contain 50 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-04").length, 25, "the fourth curated Oxford batch should contain 25 cards");
-  assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-05").length, 25, "the fifth curated Oxford batch should contain 25 cards");
+  assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-05").length, 50, "the fifth curated Oxford batch should contain 50 cards");
   for (const card of cards) {
     assert.ok(card.oxford3000, card.front + " should be marked as Oxford 3000");
     assert.ok(["A1", "A2", "B1", "B2"].includes(card.level), card.front + " should have an Oxford CEFR level");
@@ -1504,6 +1504,8 @@ test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US 
   for (let i=1;i<ordered.length;i++) assert.ok(rank.get(ordered[i-1].front)<rank.get(ordered[i].front));
   const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\\s+/g," "));
   assert.equal(new Set(fronts).size, fronts.length);
+  assert.equal(cards.find(card => card.front === "fellow").category, "adjective");
+  assert.equal(cards.find(card => card.front === "type").level, "A1");
   const article = window.DECKS.words.find(card => card.front === "a");
   assert.equal(article.id, "lingua-words-1kp5uex");
   assert.match(article.meaning, /a ve an/);
