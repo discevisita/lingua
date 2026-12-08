@@ -79,3 +79,12 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - Added 25 headwords: `arm`, `tree`, `foot`, `south`, `hat`, `north`, `awful`, `sad`, `roll`, `beginning`, `grand`, `upon`, `twice`, `whose`, `chicken`, `spot`, `reading`, `detective`, `glass`, `type`, `west`, `wine`, `rid`, `arms`, and `arrest`.
 - The current word deck contains 1,583 cards; the five curated batches contain 200 Oxford-tagged records.
 - The current provisional comparison rises to 1,711 of 2,979 US-eligible candidate headwords, leaving 1,268 for editorial review and reconciliation.
+
+
+## 8 December — Oxford batch 5 completion
+
+- Added the next 25 missing American-English Oxford headwords; batch 5 now contains 50 cards. The Lexis word deck now contains 1,608 records, including 225 Oxford-tagged cards across the first five curated batches.
+- Corrected selected batch-5 CEFR/POS metadata against the official Oxford American-English PDF: `upon` B2 preposition, `spot` B1 noun, `type` A1 noun, and `within` B2 preposition. `whose` uses the app's `other` category for determiner/pronoun.
+- The `a` article card teaches both `a` and `an` while retaining its existing progress ID.
+- The frequency-priority list now contains 2,395 unique entries: 2,057 SUBTLEX-US-ranked single words, 17 unranked single words, and 321 multiword entries.
+- Candidate coverage remains provisional: the structured transcription baseline is 1,736/2,979 (1,243 remaining), while the independent American-English transcription baseline is 1,731/2,971 after treating `a/an` as one learning entry (1,240 remaining). The official PDF contains 3,000 word/sense records and is the final reconciliation authority.
