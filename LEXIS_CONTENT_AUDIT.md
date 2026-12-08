@@ -111,3 +111,27 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - Corrected Oxford levels for the selected senses: `note` A1 noun, `warm` A1 adjective, `treat` B2 verb, `van` B2 noun, and `tight` B2 adjective.
 - Reworked `shop` as the A1 noun in the natural US expression `coffee shop`; the example and Turkish translation now match that use.
 - Added regression tests for these five CEFR corrections and the American-English example.
+
+
+## PR #296 post-merge reconciliation — 8 December 2026
+
+The post-merge canonical-source check confirms 1,633 word cards, 1,624 exact-form SUBTLEX-US matches and nine intentionally unscored forms. The nine unmatched forms are:
+
+| Form | Why it remains unscored |
+|---|---|
+| `maximom`, `minimom` | Existing card spellings are not valid standard headwords; preserve their IDs while correcting these editorial typos in a separate reviewed content change |
+| `TV program` | Multi-word expression; SUBTLEX word-form matching does not guarantee an exact phrase count |
+| `decision-making` | Hyphenated compound; no exact token-level corpus match was accepted |
+| `feel like` | Multi-word verb pattern; phrase frequency cannot be inferred from component words |
+| `ZIP code` | Multi-word expression; do not substitute counts for ZIP or code |
+| `contactless` | No exact entry accepted in the imported SUBTLEX distribution |
+| `ain't` | Apostrophe/contraction form not available as an accepted exact match in the distribution |
+| `half past` | Multi-word time expression; do not infer phrase frequency from individual tokens |
+
+No values have been fabricated. The nine cards remain represented in the existing display-priority array and keep their stable IDs.
+
+The source-level verification also confirms that all 1,633 cards appear in the priority array (2,420 unique entries overall). The exact-count subset remains descending by raw SUBTLEX-US count; the 17 unscored single-word forms and 321 multiword entries retain their independently reviewed positions.
+
+The earlier inventory table in this audit was captured before the final Oxford batch and is historical, not a current snapshot. For current totals, use the batch-6/PR #296 reconciliation above and the live shared data source.
+
+This follow-up adds an explicit regression test to prevent future edits from assigning guessed frequency values or false corpus provenance to the nine unmatched forms.
