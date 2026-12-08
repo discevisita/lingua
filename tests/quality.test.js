@@ -51,6 +51,13 @@ test("canonical language data and Context stories have valid structure", () => {
   const window = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
   const decks = window.DECKS;
+  vm.runInNewContext(read("shared/data/lexis-vocabulary.js"), { window }, { timeout: 5000 });
+  const canonicalVocabulary = window.LEXIS_VOCABULARY;
+  assert.ok(Array.isArray(canonicalVocabulary) && canonicalVocabulary.length > 2300, "Lexis must expose the consolidated ~2,400-card vocabulary");
+  const canonicalKeys = canonicalVocabulary.map(card => card.normalizedFront);
+  assert.equal(new Set(canonicalKeys).size, canonicalKeys.length, "canonical Lexis vocabulary must have unique normalized fronts");
+  assert.ok(canonicalVocabulary.every(card => card.front && card.meaning && Array.isArray(card.sourceCollections) && card.sourceCollections.length), "canonical cards must retain meaning and source provenance");
+  assert.ok(canonicalVocabulary.filter(card => card.frequencyRank !== null).length > 2300, "canonical cards should resolve to the frequency priority list");
   assert.ok(decks && Array.isArray(decks.words) && Array.isArray(decks.verbs) && Array.isArray(decks.sentences));
   for (const deckName of ["words", "verbs", "sentences"]) {
     const keys = decks[deckName].map(card => String(card.front).trim().toLocaleLowerCase("en"));
