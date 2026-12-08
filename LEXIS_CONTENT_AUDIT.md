@@ -88,3 +88,10 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - Updated the existing `a` card to teach both `a` and `an` in one article entry. Its existing ID `lingua-words-1kp5uex` is unchanged, preserving progress.
 - The independent American-English headword transcription contains 2,972 lines. Treating `a/an` as one learning entry gives a provisional 2,971-entry comparison set; 1,731 entries are now covered and 1,240 remain. This comparison is provisional because it differs from the earlier structured 2,979-candidate set and the official PDF contains 3,000 word/sense records.
 - Frequency priority now comprises 2,057 SUBTLEX-ranked single words, 17 single words without a SUBTLEX-US match, and 321 multiword entries. Existing multiword/unranked relative order is preserved.
+
+
+## 8 December — Oxford batch 6
+
+- Added 25 further missing American-English Oxford entries with CEFR/POS metadata, Turkish meanings, natural American-English examples/translations, stable IDs, and SUBTLEX-US counts. The first six curated batches now contain 250 new Oxford-tagged cards; including the existing `a/an` article card, 251 records are marked as Oxford 3000.
+- The Lexis word deck now contains 1,633 cards. The priority list contains 2,420 unique entries: 2,082 SUBTLEX-US-ranked single words, 17 unranked single words, and 321 multiword entries.
+- Provisional Oxford coverage: 1,761/2,979 on the structured candidate list and 1,756/2,971 on the independent American-English transcription after collapsing `a/an` to one learning entry. Full official 3,000 word/sense reconciliation remains open.
