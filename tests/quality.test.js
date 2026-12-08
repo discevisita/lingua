@@ -303,7 +303,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=37/);
   assert.match(read("context/index.html"), /language-data\.js\?v=37/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -582,6 +582,19 @@ test("All learning modules retain the current clickable LINGUA logo header", () 
     assert.doesNotMatch(html, /lingua-module-header|module-header\.css|module-header\.js/);
   }
 });
+test("Pathway displays a persistent module label and the current level/lesson code", () => {
+  const html = read("pathway/index.html");
+  const app = read("pathway/js/app.js");
+  const css = read("pathway/css/app.css");
+  assert.match(html, /class="pathway-context-bar"/);
+  assert.match(html, /<strong>Pathway<\\/strong>/);
+  assert.match(html, /id="pathwayPageLabel"[^>]*>Seviyeler<\\/span>/);
+  assert.match(app, /pageLabel\.textContent="Seviyeler"/);
+  assert.match(app, /pageLabel\.textContent=selectedLevel\+" Dersleri"/);
+  assert.match(app, /currentLesson\.level\+"-"\+\(sameLevel\.findIndex/);
+  assert.match(css, /\.pathway-context-bar/);
+});
+
 test("Pathway lesson navigation no longer depends on a header level badge", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /function syncGlobalBack\(\)/);
@@ -745,7 +758,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v159"));
+  assert.ok(sw.includes("lingua-platform-v160"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
@@ -753,7 +766,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=13/);
-  assert.ok(sw.includes("pathway/css/app.css?v=28"));
+  assert.ok(sw.includes("pathway/css/app.css?v=29"));
   assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
