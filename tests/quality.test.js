@@ -587,8 +587,8 @@ test("Pathway displays a persistent module label and the current level/lesson co
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   assert.match(html, /class="pathway-context-bar"/);
-  assert.match(html, /<strong>Pathway<\\/strong>/);
-  assert.match(html, /id="pathwayPageLabel"[^>]*>Seviyeler<\\/span>/);
+  assert.ok(html.includes("<strong>Pathway</strong>"));
+  assert.ok(html.includes('id="pathwayPageLabel" aria-live="polite">Seviyeler</span>'));
   assert.match(app, /pageLabel\.textContent="Seviyeler"/);
   assert.match(app, /pageLabel\.textContent=selectedLevel\+" Dersleri"/);
   assert.match(app, /currentLesson\.level\+"-"\+\(sameLevel\.findIndex/);
