@@ -1540,3 +1540,23 @@ test("Oxford 3000 batch 6 adds 25 complete American-English cards in SUBTLEX-US 
   const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\\s+/g," "));
   assert.equal(new Set(fronts).size, fronts.length);
 });
+
+
+test("Oxford batch 6 CEFR levels and American-English senses are accurate", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const cards = new Map(window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-06").map(card => [card.front, card]));
+  assert.equal(cards.get("note").level, "A1");
+  assert.equal(cards.get("note").category, "noun");
+  assert.equal(cards.get("warm").level, "A1");
+  assert.equal(cards.get("warm").category, "adjective");
+  assert.equal(cards.get("treat").level, "B2");
+  assert.equal(cards.get("treat").category, "verb");
+  assert.equal(cards.get("van").level, "B2");
+  assert.equal(cards.get("van").category, "noun");
+  assert.equal(cards.get("tight").level, "B2");
+  assert.equal(cards.get("tight").category, "adjective");
+  assert.equal(cards.get("shop").level, "A1");
+  assert.equal(cards.get("shop").category, "noun");
+  assert.match(cards.get("shop").example, /coffee shop/);
+});
