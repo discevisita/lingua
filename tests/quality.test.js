@@ -1085,6 +1085,40 @@ test("Every Pathway lesson provides a retake control after passing and resets on
   assert.match(source, /\$\("resetQuiz"\)\.onclick/);
 });
 
+
+test("A1-01 uses one continuous explanation, ordered examples, aligned Q&A and a final quiz", () => {
+  const source = read("pathway/js/app.js");
+  const rendererStart = source.indexOf("function buildA1Lesson01Content(l){");
+  const rendererEnd = source.indexOf("function buildA1Lesson01QA(){", rendererStart);
+  const renderer = source.slice(rendererStart, rendererEnd);
+  assert.ok(renderer.includes('class="lesson-explanation-window inner-study-window"'));
+  assert.ok(renderer.includes('class="lesson-examples-window inner-study-window"'));
+  assert.ok(renderer.includes("Present Simple ne zaman kullanılır?"));
+  assert.ok(renderer.includes("Olumlu cümle nasıl kurulur?"));
+  assert.ok(renderer.includes("Olumsuz cümle nasıl kurulur?"));
+  assert.ok(renderer.includes("Soru nasıl sorulur?"));
+  assert.ok(renderer.indexOf("Olumlu cümle nasıl kurulur?") < renderer.indexOf("He, she ve it ile ne değişir?"));
+  assert.ok(renderer.indexOf("Olumsuz cümle nasıl kurulur?") < renderer.indexOf("Soru nasıl sorulur?"));
+  assert.ok(renderer.indexOf("const examples=[") < renderer.indexOf("const exampleHtml="));
+  assert.ok(!renderer.includes("AŞAMA"));
+  const qaStart = source.indexOf("function buildA1Lesson01QA(){");
+  const qaEnd = source.indexOf("function openLesson(id){", qaStart);
+  const qa = source.slice(qaStart, qaEnd);
+  assert.ok(qa.includes("Doesn't üçüncü tekil kişi bilgisini taşır"));
+  assert.ok(qa.includes("Does your sister work here?"));
+  assert.ok(!qa.includes("AŞAMA"));
+  const open = source.slice(source.indexOf("function openLesson(id){"));
+  assert.ok(open.includes('id==="a1-01"?buildA1Lesson01QA()'));
+  assert.ok(open.includes('if(l.id==="a1-01"){'));
+  assert.ok(open.includes('lessonIntro=id==="a1-01"'));
+  const quizStart = source.indexOf('"a1-01":[', source.indexOf("const quizExtension"));
+  const quizEnd = source.indexOf('],"a1-02"', quizStart);
+  const quiz = source.slice(quizStart, quizEnd);
+  assert.equal((quiz.match(/\{q:/g)||[]).length, 6, "A1-01 should have six edited extension questions in addition to its core quiz");
+  assert.ok(quiz.includes("studies"));
+  assert.ok(quiz.includes("Do your parents live near the station?"));
+});
+
 test("Lesson subgroups render as separate inner windows and dialogue audio omits speaker labels", () => {
   const source = read("pathway/js/app.js");
   const dialogueStart = source.indexOf("const dialogueHtml=dialogues.length");
