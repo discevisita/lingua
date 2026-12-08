@@ -158,6 +158,7 @@
    if(button)button.textContent=label+' ('+(decks[key]||[]).length.toLocaleString('tr-TR')+')';
   });
   let deck='words',idx=null,visible=[];
+  let selectedSemanticGroups=new Set();
   const names=['Simple Present','Present Continuous','Simple Past','Past Continuous','Present Perfect','Present Perfect Continuous','Past Perfect','Past Perfect Continuous','Future Simple (will)','Be going to','Future Continuous','Future Perfect','Future Perfect Continuous'];
   const tr={'Simple Present':'Geniş Zaman','Present Continuous':'Şimdiki Zaman','Simple Past':'Geçmiş Zaman','Past Continuous':'Geçmişte Devam Eden Zaman','Present Perfect':'Geçmişin Bugünle Bağlantısı','Present Perfect Continuous':'Geçmişten Bugüne Süreklilik','Past Perfect':'Geçmişin Öncesi','Past Perfect Continuous':'Geçmişte Süreklilik','Future Simple (will)':'Gelecek Zaman (will)','Be going to':'Planlı Gelecek Zaman','Future Continuous':'Gelecekte Devam Eden Zaman','Future Perfect':'Gelecekte Tamamlanmış Zaman','Future Perfect Continuous':'Gelecekte Süreklilik'};
   function progress(){
@@ -238,6 +239,18 @@
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
    wordSearchPanel.style.display=deck==='words'?'block':'none';q.style.display='block';
+   const filterToggle=$('semanticFilterToggle'),filterPanel=$('semanticFilterPanel'),filterType=$('semanticFilterType'),filterGroups=$('semanticFilterGroups');
+   const activeGroup=filterType.value;
+   filterGroups.replaceChildren();
+   const options=activeGroup==='verbs'?['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs']:activeGroup==='words'?semanticWordGroups:[];
+   options.forEach(group=>{
+    const label=document.createElement('label');label.className='semantic-filter-group';
+    const input=document.createElement('input');input.type='checkbox';input.value=group;input.checked=selectedSemanticGroups.has(group);
+    const text=document.createElement('span');text.textContent=group;label.append(input,text);filterGroups.appendChild(label);
+   });
+   filterGroups.style.display=activeGroup==='all'?'none':'grid';
+   filterToggle.textContent='Filtre: '+(activeGroup==='all'?'Tüm kelimeler':activeGroup==='verbs'?'Fiiller':'İsimler, Sıfatlar ve Zarflar')+(selectedSemanticGroups.size?' · '+selectedSemanticGroups.size+' seçili':'');
+   filterToggle.style.display=deck==='words'?'flex':'none';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
    q.value='';lv.value='all';pc.value='all';sc.value='all';pn.value='all';
@@ -317,6 +330,62 @@
    if(/\b(time|today|tomorrow|yesterday|tonight|weekend|schedule|plan|later|soon|early|late|appointment|on time|minute|hour|date|weather|calendar)\b/i.test(s)||hasTr('saat','bugün','yarın','dün','hafta','program','plan','sonra','yakında','erken','geç','randevu','zaman','dakika','tarih','hava','takvim'))return 'Zaman ve Planlama';
    return 'Günlük İletişim';
   }
+
+  const semanticWordGroups=[
+   'Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words'
+  ];
+  const semanticRules=[
+   ['Family & Relationships',/\b(family|relationship|mother|father|parent|child|son|daughter|brother|sister|husband|wife|partner|marriage|married|friend|relative|cousin|uncle|aunt|grandmother|grandfather|baby|kid|nephew|niece|neighbor|neighbour)\b|aile|anne|baba|ebeveyn|çocuk|oğul|kız|kardeş|eş|akraba|arkadaş|evlilik|komşu/i],
+   ['Home & Daily Routines',/\b(home|house|room|kitchen|bathroom|bedroom|door|window|furniture|bed|table|chair|sofa|clean|tidy|cook|wash|wake|sleep|shower|bath|routine|housework|laundry|dish|garden|rent|apartment|flat)\b|ev|oda|mutfak|banyo|yatak|kapı|pencere|mobilya|temiz|yıka|uy[u]n|uyku|duş|çamaşır|bulaşık|bahçe|kira/i],
+   ['Food & Drink',/\b(food|drink|meal|breakfast|lunch|dinner|snack|bread|rice|meat|fish|chicken|vegetable|fruit|apple|banana|milk|water|coffee|tea|juice|sugar|salt|cheese|egg|butter|oil|soup|salad|cake|dessert|hungry|thirsty|taste|recipe|restaurant|menu)\b|yemek|içecek|kahvaltı|öğle|akşam|ekmek|et|balık|tavuk|sebze|meyve|elma|muz|süt|su|kahve|çay|şeker|tuz|peynir|yumurta|tereyağı|çorba|salata|tatlı|açlık|susuz|lezzet|restoran|menü/i],
+   ['Clothes & Appearance',/\b(clothes|clothing|shirt|t-shirt|trousers|pants|jeans|dress|skirt|coat|jacket|shoe|shoes|sock|hat|cap|scarf|glove|belt|wear|fashion|style|hair|beard|appearance|look|pretty|handsome|beautiful|ugly|tall|short|slim|thin|fat|weight|size|colour|color)\b|kıyafet|giysi|gömlek|pantolon|kot|elbise|etek|mont|ceket|ayakkabı|çorap|şapka|atkı|eldiven|kemer|saç|sakal|görünüş|güzel|yakışıklı|çirkin|uzun boylu|kısa|zayıf|şişman|beden|renk/i],
+   ['Time, Numbers & Measurements',/\b(time|date|day|week|month|year|hour|minute|second|morning|afternoon|evening|night|today|tomorrow|yesterday|weekend|calendar|clock|number|amount|quantity|measurement|measure|length|height|weight|width|distance|temperature|degree|percent|half|quarter|twice|once|daily|weekly|monthly|annual|early|late|soon|recently|lately)\b|zaman|tarih|gün|hafta|ay|yıl|saat|dakika|saniye|sabah|öğleden sonra|akşam|gece|bugün|yarın|dün|takvim|sayı|miktar|ölçü|uzunluk|yükseklik|ağırlık|mesafe|sıcaklık|derece|yüzde|yarım|çeyrek|erken|geç|yakında/i],
+   ['Weather & Seasons',/\b(weather|season|spring|summer|autumn|fall|winter|sun|sunny|cloud|cloudy|rain|rainy|snow|snowy|wind|windy|storm|stormy|fog|foggy|ice|icy|temperature|forecast|climate|hot|cold|warm|cool|freeze)\b|hava durumu|mevsim|ilkbahar|yaz|sonbahar|kış|güneş|bulut|yağmur|kar|rüzgar|fırtına|sis|buz|iklim|sıcak|soğuk|ılık|serin/i],
+   ['Town, Places & Directions',/\b(town|city|village|street|road|avenue|square|building|shop|store|bank|post office|school|hospital|station|airport|park|museum|library|hotel|restaurant|church|bridge|market|supermarket|pharmacy|corner|address|map|direction|north|south|east|west|left|right|straight|near|far|opposite|behind|between|next to|across)\b|şehir|kasaba|köy|sokak|cadde|meydan|bina|dükkan|mağaza|banka|postane|okul|hastane|istasyon|havaalanı|park|müze|kütüphane|otel|kilise|köprü|market|eczane|köşe|adres|harita|yön|kuzey|güney|doğu|batı|sol|sağ|düz|yakın|uzak|karşı|arkasında|arasında|yanında/i],
+   ['Body & Health',/\b(body|head|face|eye|ear|nose|mouth|tooth|teeth|neck|shoulder|arm|hand|finger|leg|foot|feet|back|stomach|heart|blood|skin|bone|muscle|health|healthy|ill|sick|pain|ache|fever|cold|cough|medicine|doctor|nurse|hospital|clinic|patient|disease|injury|exercise|tired|exhausted|sleepy)\b|vücut|baş|yüz|göz|kulak|burun|ağız|diş|boyun|omuz|kol|el|parmak|bacak|ayak|sırt|karın|kalp|kan|deri|kemik|kas|sağlık|hasta|ağrı|ateş|öksürük|ilaç|doktor|hemşire|klinik|hasta|hastalık|yaralanma|egzersiz|yorgun/i],
+   ['Travel & Transport',/\b(travel|trip|journey|holiday|vacation|flight|plane|airplane|train|bus|taxi|car|vehicle|bicycle|bike|motorcycle|ship|boat|ferry|ticket|passport|visa|luggage|baggage|suitcase|platform|terminal|gate|departure|arrival|delay|route|traffic|drive|ride|fly|sail|tourist|tourism|destination|booking|reservation)\b|seyahat|gezi|tatil|uçuş|uçak|tren|otobüs|taksi|araba|araç|bisiklet|motosiklet|gemi|tekne|feribot|bilet|pasaport|vize|bagaj|valiz|peron|terminal|kapı|kalkış|varış|gecikme|rota|trafik|sürüş|turist|turizm|varış noktası|rezervasyon/i],
+   ['Shopping & Money',/\b(money|cash|price|cost|cheap|expensive|pay|payment|bill|receipt|change|coin|note|bank|account|card|credit|debit|refund|discount|sale|shopping|shop|buy|sell|purchase|customer|cashier|wallet|purse|budget|salary|income|tax|fee|charge|afford|value|profit|loss|debt|loan|rent|market)\b|para|nakit|fiyat|maliyet|ucuz|pahalı|öde|ödeme|hesap|fiş|bozuk para|banknot|banka|hesap|kart|kredi|iade|indirim|satış|alışveriş|satın|sat|müşteri|kasiyer|cüzdan|bütçe|maaş|gelir|vergi|ücret|karşılamak|değer|kar|zarar|borç|kredi|kira|pazar/i],
+   ['Education',/\b(education|school|university|college|student|teacher|class|classroom|lesson|course|study|learn|teach|exam|test|grade|degree|subject|homework|assignment|book|notebook|paper|knowledge|skill|training|lecture|research|science|language|grammar|vocabulary|pronunciation|scholarship|graduate)\b|eğitim|okul|üniversite|kolej|öğrenci|öğretmen|sınıf|ders|kurs|çalış|öğren|öğret|sınav|test|not|diploma|konu|ödev|kitap|defter|bilgi|beceri|eğitim|konferans|araştırma|bilim|dil|dilbilgisi|kelime|telaffuz|burs|mezun/i],
+   ['Work & Career',/\b(work|job|career|office|business|company|corporation|employee|employer|boss|manager|colleague|staff|worker|profession|occupation|career|meeting|project|task|salary|wage|income|interview|hire|fire|resign|retire|promotion|department|industry|factory|customer|client|contract|deal|manufacturer|accountant|occupation|workplace|workshop)\b|iş|kariyer|ofis|şirket|çalışan|işveren|patron|müdür|meslektaş|personel|işçi|meslek|toplantı|proje|görev|maaş|ücret|gelir|mülakat|işe al|kov|istifa|emekli|terfi|departman|sanayi|fabrika|müşteri|sözleşme|anlaşma|üretici|muhasebeci|işyeri/i],
+   ['Hobbies, Sports & Arts',/\b(hobby|sport|game|play|football|soccer|basketball|tennis|swim|run|dance|music|song|sing|singer|guitar|piano|instrument|art|artist|paint|painting|draw|drawing|photo|photograph|photography|movie|film|cinema|theatre|theater|actor|actress|show|concert|festival|museum|read|reading|write|writing|collect|collection|craft|hike|camp|camping|fishing|fishing|chess|exercise|gym)\b|hobi|spor|oyun|futbol|basketbol|tenis|yüz|dans|müzik|şarkı|şarkıcı|gitar|piyano|enstrüman|sanat|ressam|boya|çizim|fotoğraf|sinema|tiyatro|oyuncu|gösteri|konser|festival|oku|yaz|koleksiyon|el işi|doğa yürüyüşü|kamp|balıkçılık|satranç|spor salonu/i],
+   ['Feelings & Personality',/\b(feeling|emotion|happy|sad|angry|upset|afraid|scared|nervous|anxious|worried|jealous|proud|shy|kind|kindness|friendly|rude|polite|honest|patient|impatient|brave|lazy|funny|serious|calm|quiet|confident|confidence|personality|mood|love|hate|fear|anger|anxiety|lonely|loneliness|excited|surprised|disappointed|embarrassed|curious|gentle|sensitive|stress|stressful)\b|duygu|his|mutlu|üzgün|kızgın|sinirli|kırgın|kork|endişe|kaygı|kıskanç|gurur|utangaç|nazik|kaba|kibar|dürüst|sabırlı|sabırsız|cesur|tembel|komik|ciddi|sakin|sessiz|özgüven|kişilik|ruh hali|sevgi|nefret|korku|öfke|yalnız|heyecan|şaşkın|hayal kırıklığı|mahcup|meraklı|stres/i],
+   ['Nature & Environment',/\b(nature|environment|animal|plant|tree|flower|grass|forest|wood|mountain|hill|river|lake|sea|ocean|beach|island|field|farm|earth|world|sky|star|moon|sun|air|water|fire|land|soil|stone|rock|weather|climate|pollution|recycle|waste|energy|resource|wildlife|bird|dog|cat|horse|cow|sheep|insect|bee|fish|environmental|natural)\b|doğa|çevre|hayvan|bitki|ağaç|çiçek|çimen|orman|dağ|tepe|nehir|göl|deniz|okyanus|sahil|ada|tarla|çiftlik|dünya|gökyüzü|yıldız|ay|güneş|hava|su|ateş|toprak|taş|kaya|iklim|kirlilik|geri dönüşüm|atık|enerji|kaynak|yaban hayatı|kuş|köpek|kedi|at|inek|koyun|böcek|arı|balık|doğal/i],
+   ['Science, Tech & Media',/\b(science|technology|tech|computer|internet|website|web|software|hardware|app|application|database|data|digital|device|machine|machinery|mechanism|system|network|phone|mobile|smartphone|screen|keyboard|mouse|file|program|programme|code|robot|AI|artificial intelligence|media|news|newspaper|magazine|radio|television|TV|program|channel|camera|video|photo|image|information|research|experiment|laboratory|lab|gene|gender|evolution|physics|chemistry|biology|math|mathematics)\b|bilim|teknoloji|bilgisayar|internet|web sitesi|yazılım|donanım|uygulama|veri tabanı|veri|dijital|cihaz|makine|mekanizma|sistem|ağ|telefon|mobil|ekran|klavye|fare|dosya|program|kod|robot|yapay zeka|medya|haber|gazete|dergi|radyo|televizyon|kamera|video|fotoğraf|görüntü|bilgi|araştırma|deney|laboratuvar|gen|evrim|fizik|kimya|biyoloji|matematik/i],
+   ['Society, Law & Politics',/\b(society|social|law|legal|illegal|politics|political|government|state|country|nation|national|citizen|citizenship|democracy|democratic|election|vote|voter|president|minister|parliament|party|policy|police|court|judge|justice|crime|criminal|prison|jail|prisoner|lawyer|rights|freedom|refugee|immigrant|immigration|border|war|peace|army|military|protest|demonstration|reform|revolution|religion|culture|community|public|private|gender|race|equality|inequality|organization|institution|corporation|foundation|establishment)\b|toplum|sosyal|hukuk|yasal|yasadışı|siyaset|politik|hükümet|devlet|ülke|ulus|vatandaş|vatandaşlık|demokrasi|seçim|oy|başkan|bakan|parlamento|parti|politika|polis|mahkeme|yargıç|adalet|suç|hapishane|avukat|hak|özgürlük|mülteci|göçmen|göç|sınır|savaş|barış|ordu|askeri|protesto|gösteri|reform|devrim|din|kültür|topluluk|kamu|özel|cinsiyet|eşitlik|kurum|vakıf|kuruluş/i]
+  ];
+  const normalizeSemantic=s=>String(s||'').toLocaleLowerCase('en').replace(/[’']/g,"'").trim();
+  const semanticVerbIndex=new Set([...originalVerbs.map(c=>normalizeSemantic(c.front)),...phraseCards.filter(c=>/^Tür:\s*(Phrasal verb|Fiil)/i.test(c.meaning||'')).map(c=>normalizeSemantic(c.front))]);
+  function classifyVerbGroup(card){
+   const text=normalizeSemantic(card.front+' '+(card.meaning||''));
+   if(/(walk|run|jump|carry|push|pull|lift|throw|catch|hit|kick|cut|break|build|open|close|move|climb|swim|drive|ride|wear|wash|cook|eat|drink|take off|put on|pick up|drop off|turn on|turn off)/i.test(text))return 'Physical Actions';
+   if(/(wake|sleep|work|study|clean|shop|buy|pay|travel|arrive|leave|book|reserve|order|cook|prepare|visit|wait|stay|rent|repair|fix|check in|check out|get ready|get dressed|have breakfast|do homework|make a reservation)/i.test(text))return 'Daily Life Verbs';
+   if(/(think|know|believe|remember|forget|understand|learn|decide|mean|feel|hope|want|need|say|tell|ask|answer|speak|talk|listen|hear|explain|discuss|suggest|recommend|promise|apolog|argue|complain|inform|show|find out|figure out|point out|look for|look into)/i.test(text))return 'Mental & Communication Verbs';
+   return 'State & Change Verbs';
+  }
+  const nonTargetFunctionWords=new Set(['a','an','the','i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','mine','yours','ours','theirs','this','that','these','those','who','whom','whose','which','what','and','but','or','nor','if','because','although','while','when','where','as','than','to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','can','could','may','might','must','shall','should','will','would','do','does','did','am','is','are','was','were','be','been','being']);
+  function classifyPOS(card){
+   const key=normalizeSemantic(card.front),meaning=String(card.meaning||''),metadata=reviewedFilterMetadata[key];
+   if(['noun','adjective','adverb','verb'].includes(card.category))return card.category;
+   if(metadata&&metadata.category==='other')return 'other';
+   if(card.category==='other'&&nonTargetFunctionWords.has(key))return 'other';
+   if(semanticVerbIndex.has(key)||/^Tür:\s*(Phrasal verb|Fiil)/i.test(meaning))return 'verb';
+   if(/(\bto\s+\w+|\bdoing\b|\bmake\s+|\btake\s+|\bget\s+|\bput\s+|\bgive\s+|\bhave\s+|\bdo\s+)/i.test(key)&&key.includes(' '))return 'verb';
+   if(/(ly|ward|wise)$/.test(key)&&!/(family|lovely|lonely|silly|ugly|friendly|likely)$/.test(key))return 'adverb';
+   if(/(ness|tion|sion|ment|ity|ship|ance|ence|ism|ist|hood|dom|ure|acy|er|or|age)$/.test(key))return 'noun';
+   if(/(able|ible|ful|less|ous|ive|ic|ish|al|ary|ent|ant|ed)$/.test(key))return 'adjective';
+   if(/(ness|tion|sion|ment|ity|ship|ance|ence|ism|ist|hood|dom|ure)$/.test(meaning.toLowerCase()))return 'noun';
+   return 'noun';
+  }
+  combined.forEach(card=>{
+   card.category=classifyPOS(card);
+   if(card.category==='verb'){const groupLabels={'Daily Life':'Daily Life Verbs','Mental & Communication':'Mental & Communication Verbs','State & Change':'State & Change Verbs','Physical Actions':'Physical Actions'};card.verbGroup=groupLabels[card.verbGroup]||card.verbGroup||classifyVerbGroup(card);}
+   else {
+    const hay=card.front+' '+(card.meaning||'');
+    const rule=semanticRules.find(([,re])=>re.test(hay));
+    card.semanticGroup=rule?rule[0]:'Abstract Concepts & Linking Words';
+   }
+  });
+  phraseCards.forEach(card=>{if(/^Tür:\s*(Phrasal verb|Fiil)/i.test(card.meaning||''))card.verbGroup=classifyVerbGroup(card);});
   const frequencyRankByFront=new Map(decks.words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US').slice().sort((a,b)=>b.frequencyCount-a.frequencyCount).map((card,index)=>[normalize(card.front),index]));
   // Aynı İngilizce ifadeyi tek kartta göster; kaynak dizinlerini değiştirmeden ilerleme kayıtlarını koru.
   function uniqueFrontRows(rows){
@@ -327,12 +396,14 @@
    const base=decks[deck];
    if(deck==='words'){
     const q=norm($('cardSearch').value.trim()).replace(/[’']/g,'');
+    const selectedType=$('semanticFilterType').value;
+    const selectedGroups=[...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value);
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     return !q||searchable.includes(q);
+     const pos=x.c.category==='verb'?'verbs':['noun','adjective','adverb'].includes(x.c.category)?'words':'other';
+     return (!q||searchable.includes(q))&&(selectedType==='all'||pos===selectedType)&&(selectedGroups.length===0||(pos==='verbs'?selectedGroups.includes(x.c.verbGroup):selectedGroups.includes(x.c.semanticGroup)));
     });
     const uniqueRows=uniqueFrontRows(rows);
-    // SUBTLEX-US sıklığı yüksek olan kartlar önce gelir; corpus eşleşmesi olmayanlar sona kalır.
     uniqueRows.sort((a,b)=>(frequencyRankByFront.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(frequencyRankByFront.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
     return uniqueRows.map(x=>x.i);
    }
@@ -367,7 +438,11 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-$('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
+$('semanticFilterToggle').addEventListener('click',()=>{const panel=$('semanticFilterPanel'),open=panel.hidden;panel.hidden=!open;$('semanticFilterToggle').setAttribute('aria-expanded',String(open));});
+  $('semanticFilterType').addEventListener('change',()=>{const search=q.value;selectedSemanticGroups.clear();setup();q.value=search;idx=null;render()});
+  $('semanticFilterClear').addEventListener('click',()=>{const search=q.value;selectedSemanticGroups.clear();$('semanticFilterGroups').querySelectorAll('input').forEach(x=>x.checked=false);setup();q.value=search;idx=null;render()});
+  $('semanticFilterApply').addEventListener('click',()=>{const search=q.value;selectedSemanticGroups=new Set([...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value));$('semanticFilterPanel').hidden=true;$('semanticFilterToggle').setAttribute('aria-expanded','false');setup();q.value=search;idx=null;render()});
+  $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');
   function flipCardFace(){
