@@ -6,7 +6,7 @@ Counts are from the current `main` shared data source, not the earlier 6 Decembe
 
 | Collection | Records | Missing CEFR level | Missing category |
 |---|---:|---:|---:|
-| Words | 1,558 | 1,378 | 1,101 |
+| Words | 1,608 | 1,328 | 1,051 |
 | Verbs / verb patterns | 569 | 569 | 545 |
 | Full sentences | 1,788 | 1,783 | 1,788 |
 | Spoken supplement | 262 | 227 | 0 |
@@ -17,11 +17,11 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 
 ## Frequency ordering
 
-- `WORD_DISPLAY_PRIORITY` contains 2,370 unique entries after five Oxford batches.
+- `WORD_DISPLAY_PRIORITY` contains 2,395 unique entries after five Oxford batches.
 - Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
 - The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
-- The 2,032 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
+- The 2,057 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
 
 ## Duplicate and identity checks
 
@@ -77,5 +77,14 @@ The official PDF also lists alternate parts of speech for nine of these headword
 ## Oxford 3000 batch 5 — 8 December 2026
 
 - Added 25 headwords: `arm`, `tree`, `foot`, `south`, `hat`, `north`, `awful`, `sad`, `roll`, `beginning`, `grand`, `upon`, `twice`, `whose`, `chicken`, `spot`, `reading`, `detective`, `glass`, `type`, `west`, `wine`, `rid`, `arms`, and `arrest`.
-- The current word deck contains 1,583 cards; the five curated batches contain 200 Oxford-tagged records.
+- The first 25 records in the fifth batch brought the word deck to 1,583 cards and the Oxford-tagged total to 200; the complete fifth batch now contains 50 records.
 - The current provisional comparison rises to 1,711 of 2,979 US-eligible candidate headwords, leaving 1,268 for editorial review and reconciliation.
+
+
+## 8 December Oxford batch 5 and coverage reconciliation
+
+- Added 50 complete Oxford American-English candidate cards to the shared Lexis word deck. The deck now contains 1,608 word cards; the priority array contains 2,395 unique entries.
+- The new batch has CEFR/POS metadata, Turkish meanings, natural American-English examples and translations, stable IDs, and SUBTLEX-US raw counts. Its cards are ordered by descending subtitle frequency.
+- Updated the existing `a` card to teach both `a` and `an` in one article entry. Its existing ID `lingua-words-1kp5uex` is unchanged, preserving progress.
+- The independent American-English headword transcription contains 2,972 lines. Treating `a/an` as one learning entry gives a provisional 2,971-entry comparison set; 1,731 entries are now covered and 1,240 remain. This comparison is provisional because it differs from the earlier structured 2,979-candidate set and the official PDF contains 3,000 word/sense records.
+- Frequency priority now comprises 2,057 SUBTLEX-ranked single words, 17 single words without a SUBTLEX-US match, and 321 multiword entries. Existing multiword/unranked relative order is preserved.
