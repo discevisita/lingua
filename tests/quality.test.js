@@ -1856,26 +1856,17 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
 
 
 
-test("all three learning modules show the shared centered logo band", () => {
+test("all three learning modules omit the top logo row while preserving their page content", () => {
   for (const file of ["pathway/index.html","lexis/index.html","context/index.html"]) {
     const html = read(file);
-    assert.match(html, /class="module-brand-bar"/);
-    assert.match(html, /src="\.\.\/lingua-logo\.jpg"/);
+    assert.doesNotMatch(html, /class="module-brand-bar"/);
+    assert.doesNotMatch(html, /src="\.\.\/lingua-logo\.jpg"/);
+    assert.match(html, /<main class="module-shell">/);
     assert.match(html, /theme\.css\?v=12/);
   }
-  const css = read("css/theme.css");
-  assert.match(css, /\.module-brand-bar[\s\S]*?width:100vw/);
-  assert.match(css, /justify-content:center/);
-  assert.match(css, /background:#061b4b/);
-  assert.ok(css.includes("max-width:min(47vw,280px);"));
-  assert.ok(css.includes("max-height:75px;"));
-  assert.ok(css.includes(".module-brand-bar img{max-width:47vw;max-height:56px}"));
-  assert.ok(css.includes("@media(max-width:370px){.module-brand-bar img{max-width:48vw;max-height:49px}}"));
-  assert.match(css, /object-position:center/);
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v153/);
   assert.match(sw, /css\/theme\.css\?v=12/);
-  assert.match(sw, /lingua-logo\.jpg/);
 });
 test("Lexis shows all POS filters inline without an expandable toggle", () => {
   const html=read("lexis/index.html"), app=read("lexis/js/app.js"), css=read("lexis/css/app.css"), sw=read("sw.js");
