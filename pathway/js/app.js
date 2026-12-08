@@ -1751,6 +1751,13 @@ function syncGlobalBack(){
  const button=$("globalBackButton"),label=$("globalBackLabel");
 
  if(!button||!label)return;
+ const pageLabel=$("pathwayPageLabel");
+ const currentLesson=activeLesson?lessons.find(x=>x.id===activeLesson):null;
+ if(pageLabel){
+  if(currentLesson){const sameLevel=lessons.filter(x=>x.level===currentLesson.level);pageLabel.textContent=currentLesson.level+"-"+(sameLevel.findIndex(x=>x.id===currentLesson.id)+1);}
+  else if(selectedLevel){pageLabel.textContent=selectedLevel+" Dersleri";}
+  else{pageLabel.textContent="Seviyeler";}
+ }
  if(activeLesson){
   const lesson=lessons.find(x=>x.id===activeLesson);
   label.textContent=lesson?lesson.level+" derslerine dön":"Geri dön";
