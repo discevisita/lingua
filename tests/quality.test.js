@@ -771,7 +771,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
-    assert.match(html, /theme\.css\?v=11/);
+    assert.match(html, /theme\.css\?v=12/);
   }
 });
 
@@ -1861,7 +1861,7 @@ test("all three learning modules show the shared centered logo band", () => {
     const html = read(file);
     assert.match(html, /class="module-brand-bar"/);
     assert.match(html, /src="\.\.\/lingua-logo\.jpg"/);
-    assert.match(html, /theme\.css\?v=11/);
+    assert.match(html, /theme\.css\?v=12/);
   }
   const css = read("css/theme.css");
   assert.match(css, /\.module-brand-bar[\s\S]*?width:100vw/);
@@ -1874,7 +1874,7 @@ test("all three learning modules show the shared centered logo band", () => {
   assert.match(css, /object-position:center/);
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v153/);
-  assert.match(sw, /css\/theme\.css\?v=11/);
+  assert.match(sw, /css\/theme\.css\?v=12/);
   assert.match(sw, /lingua-logo\.jpg/);
 });
 test("Lexis shows all POS filters inline without an expandable toggle", () => {
