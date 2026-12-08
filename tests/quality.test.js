@@ -1929,3 +1929,18 @@ test("Semantic word filter excludes pronouns and other non-target parts of speec
  assert.match(app,/card\.category=classifyPOS\(card\)/);
  assert.match(app,/card\.semanticGroup=rule\?rule\[0\]:'Abstract Concepts & Linking Words'/);
 });
+
+
+test("Lexis never guesses a POS for unverified vocabulary",()=>{
+ const app=read("lexis/js/app.js"),html=read("lexis/index.html"),css=read("lexis/css/app.css"),sw=read("sw.js");
+ assert.match(app,/return source==='verbs'\?'verb':'unclassified'/);
+ assert.match(app,/return 'unclassified'/);
+ assert.doesNotMatch(app,/if\(\/(ly\|ward\|wise)\$\//);
+ assert.match(app,/card\.category=classifyPOS\(card\)/);
+ assert.match(app,/c\.category==='unclassified'/);
+ assert.match(html,/id="semanticFilterAudit"/);
+ assert.match(css,/\.semantic-filter-audit/);
+ assert.match(sw,/lingua-platform-v129/);
+ assert.match(sw,/app\.css\?v=14/);
+ assert.match(sw,/app\.js\?v=29/);
+});
