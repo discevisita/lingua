@@ -581,7 +581,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
     assert.match(css, /\.module-center-home\{[\s\S]*?justify-self:center!important/);
     assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
   }
-  assert.match(read("lexis/index.html"), /app\.css\?v=14/);
+  assert.match(read("lexis/index.html"), /app\.css\?v=15/);
   assert.match(read("context/index.html"), /app\.css\?v=6/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -756,7 +756,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=6/);
   assert.ok(sw.includes("pathway/css/app.css?v=28"));
-  assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
+  assert.doesNotMatch(sw, /language-data\.js\?v=15|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -1758,8 +1758,8 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v135/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=14/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=15/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=36/);
 });
 
 test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
@@ -1950,8 +1950,8 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v135/);
- assert.match(sw,/app\.css\?v=14/);
- assert.match(sw,/app\.js\?v=35/);
+ assert.match(sw,/app\.css\?v=15/);
+ assert.match(sw,/app\.js\?v=36/);
 });
 
 
@@ -1961,5 +1961,5 @@ test("Lexis POS audit register is loaded and cached with the app",()=>{
  assert.match(sw,/lexis-pos-audit\.js\?v=1/);
  assert.match(audit,/uniqueUnclassifiedCount:161/);
  assert.match(audit,/status":"needs-review"/);
- assert.match(html,/app\.js\?v=35/);
+ assert.match(html,/app\.js\?v=36/);
 });
