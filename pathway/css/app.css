@@ -964,3 +964,126 @@ button.module-name-button{cursor:pointer}
     gap: 9px !important;
   }
 }
+
+
+/* PATHWAY unified viewport and content alignment: shared by the home, level and lesson views. */
+html,html body{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  overflow-x:hidden!important;
+}
+html body{
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  position:fixed!important;
+  inset:0!important;
+  padding:12px clamp(12px,2vw,24px) calc(12px + env(safe-area-inset-bottom))!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+}
+html body>.module-shell{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  width:min(100%,1180px)!important;
+  max-width:1180px!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  margin:0 auto!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+.module-shell>.module-top-wrap{
+  flex:0 0 56px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.module-shell>.module-top-wrap>.module-top-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.module-shell>#globalBackButton{
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.module-shell>#courseGrid,
+.module-shell>#lessonDetail{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.module-shell>#courseGrid{
+  flex:1 1 0!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  align-content:start!important;
+}
+.module-shell>#courseGrid.level-view{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+}
+.module-shell>#courseGrid>*{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.module-shell>#lessonDetail.open{
+  display:block!important;
+  flex:1 1 0!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  margin:0!important;
+}
+.module-shell>#lessonDetail>*{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.module-shell .lesson-button,
+.module-shell .lesson-card{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:700px){
+  html body{padding-left:12px!important;padding-right:12px!important}
+  .module-shell>.module-top-wrap,
+  .module-shell>.module-top-wrap>.module-top-grid{
+    flex-basis:56px!important;
+    height:56px!important;
+    min-height:56px!important;
+  }
+  .module-shell>#courseGrid.level-view{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:10px!important;
+    row-gap:10px!important;
+  }
+}
+@media(max-width:380px){
+  .module-shell>#courseGrid.level-view{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
