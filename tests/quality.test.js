@@ -1423,11 +1423,11 @@ test("PATHWAY left and right header controls share fixed responsive dimensions",
 });
 
 
-test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-ranked priority", () => {
+test("Oxford 3000 expansion adds 275 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
-  assert.equal(cards.length, 250, "the five curated Oxford batches should contain 225 cards");
+  assert.equal(cards.length, 275, "the seven curated Oxford batches should contain 275 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-03").length, 50, "the third curated Oxford batch should contain 50 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-04").length, 25, "the fourth curated Oxford batch should contain 25 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-05").length, 50, "the fifth curated Oxford batch should contain 50 cards");
@@ -1576,10 +1576,13 @@ test("PATHWAY logo stays contained inside the sticky module header", () => {
   assert.match(sw, /lingua-platform-v114/);
 });
 
+
 test("Oxford 3000 batch 7 uses reviewed American-English CEFR and POS metadata", () => {
-  const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-07");
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const cards = lexicalWindow.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-07");
   assert.equal(cards.length, 25);
-  assert.deepEqual(cards.map(card => card.front), ["east","trial","spirit","willing","risk","possibly","rain","cousin","cream","excited","breathe","enemy","beauty","rule","victim","Friday","driver","trick","destroy","apart","pool","dressed","knife","weapon","restaurant"]);
+  assert.deepEqual(Array.from(cards, card => card.front), ["east","trial","spirit","willing","risk","possibly","rain","cousin","cream","excited","breathe","enemy","beauty","rule","victim","Friday","driver","trick","destroy","apart","pool","dressed","knife","weapon","restaurant"]);
   const expected = {
     east:["A1","noun"], trial:["B2","noun"], spirit:["B1","noun"], willing:["B2","adjective"],
     risk:["B1","noun"], possibly:["B1","adverb"], rain:["A1","noun"], cousin:["A1","noun"],
@@ -1598,28 +1601,35 @@ test("Oxford 3000 batch 7 uses reviewed American-English CEFR and POS metadata",
 });
 
 test("Legacy Lexis and verb metadata use valid levels and consistent categories", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const allowedLevels = new Set(["A1","A2","B1","B2"]);
   const allowedWordCategories = new Set(["noun","verb","adjective","adverb","preposition","other"]);
-  for (const card of window.DECKS.words) {
+  for (const card of lexicalWindow.DECKS.words) {
     if (card.level) assert.ok(allowedLevels.has(card.level), card.front + " has an invalid CEFR level");
     if (card.category) assert.ok(allowedWordCategories.has(card.category), card.front + " has an invalid category");
   }
-  for (const card of window.DECKS.verbs) {
+  for (const card of lexicalWindow.DECKS.verbs) {
     assert.ok(card.category === "verb" || card.category === "phrasal", card.front + " must be categorized as verb or phrasal");
     if (card.level) assert.ok(allowedLevels.has(card.level), card.front + " has an invalid CEFR level");
   }
-  assert.ok(window.DECKS.verbs.filter(card => card.level).length >= 250, "at least 250 verb cards should have verified Oxford levels");
+  assert.equal(lexicalWindow.DECKS.verbs.length, 569);
+  assert.ok(lexicalWindow.DECKS.verbs.filter(card => card.level).length >= 250, "at least 250 verb cards should have verified Oxford levels");
 });
 
 test("Pronoun cards are not misclassified as nouns in the Lexis word deck", () => {
-  const pronouns = new Set(window.PRONOUN_CARDS.map(card => String(card.front).toLowerCase()));
-  const matches = window.DECKS.words.filter(card => pronouns.has(String(card.front).toLowerCase()));
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const pronouns = new Set(Array.from(lexicalWindow.PRONOUN_CARDS, card => String(card.front).toLowerCase()));
+  const matches = lexicalWindow.DECKS.words.filter(card => pronouns.has(String(card.front).toLowerCase()));
   assert.ok(matches.length > 0);
   for (const card of matches) assert.equal(card.category, "other", card.front + " should remain a pronoun/determiner");
 });
 
 test("Oxford American-English metadata corrections preserve the primary senses", () => {
-  const byFront = new Map(window.DECKS.words.map(card => [String(card.front).toLowerCase(), card]));
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const byFront = new Map(lexicalWindow.DECKS.words.map(card => [String(card.front).toLowerCase(), card]));
   for (const [front, level] of Object.entries({upon:"B1",within:"B1",treat:"B1",tight:"B1",spot:"B1",type:"A1",fellow:"B2",pants:"A1",bear:"A2",note:"A1",warm:"A1",van:"B2",cream:"A1",victim:"B1",trick:"B1",weapon:"B1",knife:"A2"})) {
     assert.equal(byFront.get(front).level, level, front + " official American-English level");
   }
