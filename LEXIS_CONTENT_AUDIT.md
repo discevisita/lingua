@@ -95,3 +95,13 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - Corrected Oxford American-English levels/POS for `upon`, `spot`, `type`, `within`, `whose`, `fellow`, and `pants`.
 - The `bear` entry now consistently teaches the A2 animal noun in its example and keeps the B2 verb sense as a secondary note.
 - Existing IDs and frequency priority were preserved; regression tests now pin these metadata decisions.
+
+
+## Canonical Lexis vocabulary consolidation — 8 December 2026
+
+- Created `shared/data/lexis-vocabulary.js` as the single canonical vocabulary file consumed by Lexis.
+- Consolidated the legacy word deck (1,608), verb deck (569), spoken supplement (262), and single-word Context vocabulary (493): 2,932 source records become **2,407 unique normalized entries**.
+- Duplicate fronts are merged while retaining the original stable card ID, source collection provenance, meanings/examples/translations and available level/category metadata. Legacy source arrays remain in `language-data.js` for Context and Pathway compatibility; Lexis itself now reads the canonical file.
+- **2,385 of 2,407 entries** resolve to the existing frequency-priority list; 22 have no priority rank and remain after ranked entries until reviewed.
+- Explicit level metadata is still incomplete: 120 A1, 96 A2, 50 B1, 47 B2, one mixed A2–B1 and 2,092 without a CEFR level. These untagged entries are not assigned invented levels. Level tagging remains an editorial release task.
+- The canonical file is loaded before the Lexis app; legacy progress indices are mapped to canonical indices to preserve learners' existing progress. Service-worker cache and regression tests are updated.
