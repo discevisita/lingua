@@ -14,6 +14,19 @@ html body>.module-shell>lingua-module-header>nav.module-top-wrap>.module-top-gri
   width:100%!important;height:64px!important;min-height:64px!important;max-height:64px!important;
   margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
 }
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-center-home{
+  position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:144px!important;min-width:144px!important;max-width:144px!important;
+  height:56px!important;min-height:56px!important;max-height:56px!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  z-index:1!important;
+}
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-brand-image{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;border:0!important;margin:0!important;padding:0!important;
+}
 html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-left,
 html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-right{
   position:absolute!important;top:50%!important;transform:translateY(-50%)!important;
@@ -58,6 +71,13 @@ html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-ri
 
 lingua-module-header{display:block!important;width:100%!important;}
 
+
+@media(max-width:700px){
+ html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-center-home{
+  width:144px!important;min-width:144px!important;max-width:144px!important;
+  height:56px!important;min-height:56px!important;max-height:56px!important;
+ }
+}
 
 /* Consistent navy edge bands frame every learning module without covering controls. */
 html body::before,
