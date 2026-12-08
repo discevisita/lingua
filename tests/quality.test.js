@@ -1085,6 +1085,26 @@ test("Every Pathway lesson provides a retake control after passing and resets on
   assert.match(source, /\$\("resetQuiz"\)\.onclick/);
 });
 
+test("Lesson subgroups render as separate inner windows and dialogue audio omits speaker labels", () => {
+  const source = read("pathway/js/app.js");
+  const dialogueStart = source.indexOf("const dialogueHtml=dialogues.length");
+  const dialogueEnd = source.indexOf("function getPathwayPhraseMeaning", dialogueStart);
+  const dialogue = source.slice(dialogueStart, dialogueEnd);
+  assert.ok(dialogue.includes("inner-study-window"), "each model dialogue should be an inner window");
+  assert.match(dialogue, /replace\(\/\^\[A-Za-z\]\[A-Za-z \]\*:\\\\s\*\//, "speaker labels should be stripped from spoken audio");
+  assert.ok(dialogue.includes('data-speak="'+ '"'+ '+spokenAttr'), "audio button should receive only the cleaned utterance");
+  const phraseStart = source.indexOf("const phraseBankHtml=");
+  const phraseEnd = source.indexOf("const topicButtons=", phraseStart);
+  const phrases = source.slice(phraseStart, phraseEnd);
+  assert.ok(phrases.includes('p[2]&&String(p[2]).trim()&&p[2]!=="undefined"'), "missing phrase context must not render as undefined");
+  const topicStart = source.indexOf('$("lessonTopicContent").innerHTML=', source.indexOf("function openLesson"));
+  const topicEnd = source.indexOf("\n } showTopic(0);", topicStart);
+  const topic = source.slice(topicStart, topicEnd);
+  for (const required of ["topic-inner-window", "topic-subwindow", "inner-study-window", "KONU ODAĞI", "Cümle yapısı", "Kullanım bağlamı", "Sık yapılan hata"]) {
+    assert.ok(topic.includes(required), "topic subgroup should render in a separate inner window: " + required);
+  }
+});
+
 test("Every Pathway lesson uses the agreed compact Reading–Listening, Speaking and Writing layout", () => {
   const source = read("pathway/js/app.js");
   const rendererStart = source.indexOf("function buildFourSkillPractice(l){");
