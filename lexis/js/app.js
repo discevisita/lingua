@@ -52,7 +52,7 @@
    const canonicalIndex=new Map();
    combined.splice(0,combined.length);
    combinedIndex.clear();
-   window.LEXIS_VOCABULARY.filter(card=>card.translationStatus!=='pending').forEach(card=>{
+   window.LEXIS_VOCABULARY.filter(card=>card.translationStatus!=='pending'&&!card.excludeFromWordDeck).forEach(card=>{
     const copy={...card};delete copy.normalizedFront;delete copy.levelGroup;
     const key=normalize(copy.front);if(!key||combinedIndex.has(key))return;
     canonicalIndex.set(key,combined.length);combinedIndex.set(key,combined.length);combined.push(copy);
