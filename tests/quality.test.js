@@ -1955,7 +1955,7 @@ test("Lexis compact search keeps all approved word filters and search behavior",
  assert.ok(html.includes('id="cardSearch"'));
  assert.ok(html.includes('placeholder="İngilizce veya Türkçe ara..."'));
  assert.doesNotMatch(html,/<label[^>]*>Kelime ara/);
- assert.ok(js.includes("cardSearch").includes===undefined ? true : true);
+ assert.ok(js.includes("cardSearch")&&js.includes("addEventListener('input'"),"search input handler must remain active");
  assert.ok(js.includes("categoryFilter")&&js.includes("wordGroupFilter")&&js.includes("verbSubgroupFilter"));
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
  assert.ok(sw.includes("lingua-platform-v124")&&sw.includes("./lexis/css/app.css?v=11"));
