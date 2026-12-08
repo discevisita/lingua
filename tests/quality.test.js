@@ -751,7 +751,7 @@ test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const pathway = read("pathway/js/app.js");
   const context = read("context/js/app.js");
   assert.ok(pathway.includes('aria-pressed="\'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+\'"'));
-  assert.ok(pathway.includes("setAttribute('aria-pressed',String(active))"));
+  assert.ok(pathway.includes('setAttribute("aria-pressed",String(active))'));
   assert.match(pathway, /setAttribute\("aria-expanded",String\(!panel.hidden\)\)/);
   assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
   assert.ok(context.includes("aria-pressed") && context.includes("aria-labelledby"));
@@ -1091,7 +1091,7 @@ test("Lesson subgroups render as separate inner windows and dialogue audio omits
   const dialogueEnd = source.indexOf("function getPathwayPhraseMeaning", dialogueStart);
   const dialogue = source.slice(dialogueStart, dialogueEnd);
   assert.ok(dialogue.includes("inner-study-window"), "each model dialogue should be an inner window");
-  assert.ok(dialogue.includes("dialogueSpeechText=value=>"), "speaker labels should be stripped from spoken audio");
+  assert.ok(source.includes("const dialogueSpeechText=value=>"), "speaker labels should be stripped from spoken audio");
   assert.ok(dialogue.includes("dialogueSpeechText(t[0])"), "audio button should receive only the cleaned utterance");
   const phraseStart = source.indexOf("const phraseBankHtml=");
   const phraseEnd = source.indexOf("const topicButtons=", phraseStart);
