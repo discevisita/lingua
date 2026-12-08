@@ -752,10 +752,10 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v114"));
+  assert.ok(sw.includes("lingua-platform-v115"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=19/);
+  assert.ok(sw.includes("./lexis/js/app.js?v=20"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -826,7 +826,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v114"));
+  assert.ok(sw.includes("lingua-platform-v115"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -979,7 +979,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v114"));
+  assert.ok(sw.includes("lingua-platform-v115"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1574,7 +1574,7 @@ test("PATHWAY logo stays contained inside the sticky module header", () => {
   assert.match(css, /object-fit:contain!important/);
   assert.match(html, /css\/app\.css\?v=28/);
   assert.match(sw, /css\/app\.css\?v=28/);
-  assert.match(sw, /lingua-platform-v114/);
+  assert.match(sw, /lingua-platform-v115/);
 });
 
 
@@ -1774,8 +1774,52 @@ test("Lexis detailed word filters are visible, labelled, and use exact SUBTLEX-U
   assert.ok(js.includes("wordFilters.style.display=deck==='words'?'grid':'none'"));
   assert.ok(css.includes(".filter-panel"));
   assert.ok(css.includes("@media(max-width:480px)"));
-  assert.ok(sw.includes("lingua-platform-v114"));
+  assert.ok(sw.includes("lingua-platform-v115"));
   assert.ok(sw.includes("./lexis/css/app.css?v=9"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=19"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=20"));
   assert.ok(!html.includes('id="levelFilter"'), "the removed CEFR filter must not return");
+});
+
+
+test("Lexis semantic filter taxonomy has non-overlapping, source-present groups", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  vm.runInNewContext(read("shared/data/lexis-filter-taxonomy.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const taxonomy = lexicalWindow.LEXIS_FILTER_TAXONOMY;
+  const wordFronts = new Set(lexicalWindow.DECKS.words.map(card => String(card.front).toLowerCase()));
+  const verbFronts = new Set(lexicalWindow.DECKS.verbs.map(card => String(card.front).toLowerCase()));
+  const assertNoOverlap = (groups, allowed, label) => {
+    const seen = new Set();
+    for (const [group, fronts] of Object.entries(groups)) {
+      assert.ok(fronts.length > 0, label + " group must not be empty: " + group);
+      for (const front of fronts) {
+        const key = String(front).toLowerCase();
+        assert.ok(allowed.has(key), label + " taxonomy term must exist in source: " + front);
+        assert.ok(!seen.has(key), label + " taxonomy term must belong to only one group: " + front);
+        seen.add(key);
+      }
+    }
+  };
+  assert.deepEqual(Object.keys(taxonomy.wordGroups), [
+    "Group A — Temel ve somut",
+    "Group B — Günlük yaşam ve genel kullanım",
+    "Group C — Soyut ve orta seviye"
+  ]);
+  assert.deepEqual(Object.keys(taxonomy.verbGroups), [
+    "Physical Actions", "Daily Life", "Mental & Communication", "State & Change"
+  ]);
+  assertNoOverlap(taxonomy.wordGroups, wordFronts, "word");
+  assertNoOverlap(taxonomy.verbGroups, verbFronts, "verb");
+  const html = read("lexis/index.html");
+  const app = read("lexis/js/app.js");
+  const sw = read("sw.js");
+  assert.ok(html.includes("lexis-filter-taxonomy.js?v=1"));
+  assert.ok(html.includes('id="wordGroupFilter"'));
+  assert.ok(html.includes('id="wordBandFilter"'));
+  assert.ok(html.includes('id="verbSubgroupFilter"'));
+  assert.ok(app.includes("wordGroupIndex"));
+  assert.ok(app.includes("verbGroupIndex"));
+  assert.ok(app.includes("A1-A2"));
+  assert.ok(app.includes("B1-B2"));
+  assert.ok(sw.includes("lexis-filter-taxonomy.js?v=1"));
 });
