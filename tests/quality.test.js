@@ -1911,3 +1911,9 @@ test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () =
   assert.match(app.slice(sortDeclaration, sortDeclaration + 650), /frequencyRankByFront\.get\(norm\(a\.c\.front\)\)/);
   assert.match(app.slice(sortDeclaration, sortDeclaration + 650), /frequencyRankByFront\.get\(norm\(b\.c\.front\)\)/);
 });
+
+test("Lexis filter panel keeps its title and omits the helper sentence", () => {
+  const html = read("lexis/index.html");
+  assert.match(html, /<strong>Kelime filtreleri<\/strong>/);
+  assert.doesNotMatch(html, /Filtreleri birlikte kullanabilirsin/);
+});
