@@ -2043,14 +2043,12 @@ function buildA1Lesson01Content(l){
   ["How old are you?","Kaç yaşındasın?"]
  ];
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="a1Lesson01Explanation"><h3 id="a1Lesson01Explanation">'+safe(l.title)+'</h3>'+explanation+'</section>'+
+ return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'+safe(l.title)+'</h3>'+explanation+'</section>'+
   '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler</h3><p class="lesson-window-intro">Örnekler, konu anlatımındaki sırayı izler. Her cümleyi önce kendin oku; ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+buildLessonPracticeHtml(l,safe)+'</section>';
 }
 function buildA1LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const paragraphs=[];
- const goal=String(l.goal||l.cardDescription||"").trim();
- if(goal)paragraphs.push('<p class="lesson-outcome"><b>Bu dersin sonunda:</b> '+safe(goal)+'</p>');
  const units=Array.isArray(l.units)?l.units:[];
  const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
  const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
@@ -2095,7 +2093,7 @@ function buildA1LessonContent(l){
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="a1LessonExplanation"><h3 id="a1LessonExplanation">'+safe(l.title)+'</h3>'+paragraphs.join("")+'</section>'+
+ return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'+safe(l.title)+'</h3>'+paragraphs.join("")+'</section>'+
   '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1LessonExamples"><h3 id="a1LessonExamples">Örnekler</h3><p class="lesson-window-intro">Örnekler konu anlatımındaki sırayı izler. Önce kendin oku, ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+buildLessonPracticeHtml(l,safe)+'</section>';
 }
 function openLesson(id){
@@ -2130,7 +2128,7 @@ const phraseBankHtml=phraseBank.length
  const topicButtons=l.topics.map((t,i)=>'<button type="button" class="topic-button '+(i===0?"active":"")+'" data-lesson-topic="'+i+'" aria-pressed="'+(i===0?"true":"false")+'" aria-controls="lessonTopicContent">' +t+'</button>').join("");
  $("lessonDetail").classList.add("open");
  $("lessonDetail").setAttribute("aria-labelledby","lessonTitle");
- const lessonIntro='<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2>'+
+ const lessonIntro='<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div>'+
   (isCoreLesson?"":'<p><b>Ders hedefi:</b> '+l.goal+'</p><div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div>');
  const topicNavigation=isCoreLesson?"":'<h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div>';
  $("lessonDetail").innerHTML=lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<div class="quiz"><h3>Ders sonu testi</h3><p>'+lessonQuiz.length+' çoktan seçmeli soru. Her soru eşit puan değerindedir; 70/100 başarı puanına ulaştığında ders tamamlanır.</p><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite"></div></div><button type="button" class="lesson-return bottom lesson-bottom-back" data-return-level><span class="return-corner return-corner-left"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span><span class="bottom-back-label">'+l.level+' derslerine dön</span><span class="return-corner return-corner-right"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span></button>';
