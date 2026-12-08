@@ -6,22 +6,22 @@ Counts are from the current `main` shared data source, not the earlier 6 Decembe
 
 | Collection | Records | Missing CEFR level | Missing category |
 |---|---:|---:|---:|
-| Words | 1,533 | 1,328 | 1,051 |
+| Words | 1,558 | 1,378 | 1,101 |
 | Verbs / verb patterns | 569 | 569 | 545 |
 | Full sentences | 1,788 | 1,783 | 1,788 |
 | Spoken supplement | 262 | 227 | 0 |
 | Daily patterns | 521 | 0 | 0 |
-| Context vocabulary | 1,280 | 1,017 | 1,279 |
+| Context vocabulary | 1,280 | 1,017 | 1,276 |
 
-Context vocabulary has 483 records without an inline example and 482 without an inline Turkish translation. Most are supplied by the reviewed `LEXIS_CONTEXT_EXAMPLES` fallback at runtime. The three records without a fallback were identified and corrected in the 8 December follow-up: `subway`, `yogurt`, and `recognize`. Their examples now match exact sentences in the Context stories.
+Context vocabulary has 480 records without an inline example and 479 without an inline Turkish translation. All missing inline fields are covered by the reviewed `LEXIS_CONTEXT_EXAMPLES` fallback at runtime; no current Context vocabulary record with a missing inline example or translation is left without a fallback.
 
 ## Frequency ordering
 
-- `WORD_DISPLAY_PRIORITY` contains 2,320 unique entries after the first two Oxford batches.
+- `WORD_DISPLAY_PRIORITY` contains 2,345 unique entries after four Oxford batches.
 - Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
 - The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
-- The 1,982 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
+- The 2,007 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
 
 ## Duplicate and identity checks
 
@@ -35,7 +35,7 @@ Context vocabulary has 483 records without an inline example and 482 without an 
 2. Corrected the Lexis adjective classifier from the British spelling `favourite` to American `favorite`.
 3. Added regression tests for the three story-grounded examples, American spelling in the classifier, and frequency-priority sorting after filters.
 4. Aligned Lexis, Context, Pathway and service-worker asset versions.
-5. Added 150 curated Oxford 3000 American-English candidate headwords in three batches, with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
+5. Added 175 curated Oxford 3000 American-English candidate headwords in four batches, with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
 
 ## Remaining editorial release gates — not safe to auto-fill
 
@@ -55,7 +55,7 @@ A case-sensitive cross-check initially flagged `sunday` and `parmesan` as missin
 
 ## 8 December Oxford batch 3
 
-Added 50 further American-English Oxford 3000 candidate cards to Lexis, bringing the curated expansion total to 150 and the word deck to 1,533 records. Each new card has a reviewed Turkish meaning, a natural American-English example and translation, CEFR and part-of-speech metadata, plus a raw SUBTLEX-US count. The 50 terms were selected from the remaining US-eligible candidate transcription by descending SUBTLEX-US raw count. The 1,982 corpus-ranked single-word entries remain in descending raw-count order; the priority array now contains 2,320 unique entries.
+Added 50 further American-English Oxford 3000 candidate cards to Lexis, bringing the curated expansion total to 150 and the word deck to 1,533 records. Each new card has a reviewed Turkish meaning, a natural American-English example and translation, CEFR and part-of-speech metadata, plus a raw SUBTLEX-US count. The 50 terms were selected from the remaining US-eligible candidate transcription by descending SUBTLEX-US raw count. The 1,982 corpus-ranked single-word entries remained in descending raw-count order; the priority array contained 2,320 unique entries at the end of batch 3.
 
 Coverage reconciliation is still provisional. The structured transcription currently exposes 2,979 entries marked common-to-both-editions or US-specific, while the official Oxford American-English PDF is described as the Oxford 3000. The vocabulary-only cross-check (word, verb, spoken, daily-pattern, structure, pronoun and Context vocabulary collections; excluding full-sentence fronts as evidence of standalone vocabulary coverage) found 1,370 missing candidates before batch 3 and 1,320 after it. This supersedes the earlier provisional 1,369 estimate by one candidate. The remaining difference between the transcription and the official 3,000-word standard, including headword/sense and spelling reconciliation, must be resolved before claiming complete Oxford coverage.
 
@@ -65,3 +65,4 @@ Coverage reconciliation is still provisional. The structured transcription curre
 - Added 25 further missing American-English Oxford headwords: `grab`, `art`, `fighting`, `favor`, `wall`, `force`, `normal`, `jump`, `nose`, `sun`, `professor`, `thousand`, `fear`, `tape`, `suit`, `holy`, `involved`, `nine`, `pop`, `whether`, `dirty`, `cat`, `prison`, `cry`, and `smoke`.
 - Each entry was checked against the Oxford headword/level/POS transcription and the SUBTLEX-US raw count, then given a reviewed Turkish meaning and example.
 - The shared-database coverage comparison rises from 1,661 to 1,686 of 2,979 US-eligible transcription headwords; 1,293 remain for review. This is a candidate coverage measure, not a claim of official-list completion.
+- The current Lexis word deck contains 1,558 records, including 175 Oxford-tagged cards. `WORD_DISPLAY_PRIORITY` contains 2,345 unique entries: 2,007 SUBTLEX-US-ranked single words, 17 single words absent from that corpus, and 321 multiword entries.
