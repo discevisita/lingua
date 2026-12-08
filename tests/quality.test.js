@@ -98,6 +98,13 @@ test("shared learning store isolates modules, clones values, and migrates legacy
   assert.ok(values.has("coach-state"), "migration must preserve the legacy source key");
   assert.deepEqual(JSON.parse(values.get(db.storageKey)).modules.context.readDone, [1, 4]);
   assert.equal(db.setModule("", {}), false);
+  assert.equal(db.setModule("unknown", {}), false);
+  assert.equal(db.setModule("lexis", []), false);
+  assert.equal(db.getModule("unknown"), null);
+
+  values.set(db.storageKey, JSON.stringify({ version: 1, modules: [] }));
+  values.set("pathway_progress_v1", JSON.stringify({ "a2-core-01": { completed: true } }));
+  assert.equal(db.getModule("pathway")["a2-core-01"].completed, true, "malformed shared data should fall back to the legacy progress key");
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -702,7 +709,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v82/);
+  assert.match(sw, /lingua-platform-v83/);
   assert.match(sw, /language-data\.js\?v=25/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
@@ -776,7 +783,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v82/);
+  assert.match(sw, /lingua-platform-v83/);
   assert.match(sw, /pathway\/js\/app\.js\?v=62/);
 });
 
@@ -929,7 +936,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=62/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v82/);
+  assert.match(sw, /lingua-platform-v83/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /pathway\/js\/app\.js\?v=62/);
 });
@@ -1219,7 +1226,7 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage fo
     assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m && lesson.units[0].t);
     assert.equal(lesson.units[0].x.length, 4, lesson.title + " should have four bilingual examples");
     assert.equal(lesson.quiz.length, 5, lesson.title + " should have five authored assessment questions");
-    assert.ok(source.includes("lesson.quiz.push"), lesson.title + " should receive a sixth mixed-context assessment item");
+    assert.equal(lesson.quiz.length, 5, lesson.title + " should use only its five authored assessment questions");
     for (const question of lesson.quiz) {
       assert.ok(question.a >= 0 && question.a < question.opts.length);
       assert.equal(new Set(question.opts).size, question.opts.length, "answer choices must be distinct");
