@@ -303,7 +303,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=37/);
   assert.match(read("context/index.html"), /language-data\.js\?v=37/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -582,6 +582,19 @@ test("All learning modules retain the current clickable LINGUA logo header", () 
     assert.doesNotMatch(html, /lingua-module-header|module-header\.css|module-header\.js/);
   }
 });
+test("Pathway displays a persistent module label and the current level/lesson code", () => {
+  const html = read("pathway/index.html");
+  const app = read("pathway/js/app.js");
+  const css = read("pathway/css/app.css");
+  assert.match(html, /class="pathway-context-bar"/);
+  assert.ok(html.includes("<strong>Pathway</strong>"));
+  assert.ok(html.includes('id="pathwayPageLabel" aria-live="polite">Seviyeler</span>'));
+  assert.match(app, /pageLabel\.textContent="Seviyeler"/);
+  assert.match(app, /pageLabel\.textContent=selectedLevel\+" Dersleri"/);
+  assert.match(app, /currentLesson\.level\+"-"\+\(sameLevel\.findIndex/);
+  assert.match(css, /\.pathway-context-bar/);
+});
+
 test("Pathway lesson navigation no longer depends on a header level badge", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /function syncGlobalBack\(\)/);
@@ -745,15 +758,15 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v159"));
+  assert.ok(sw.includes("lingua-platform-v160"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=13/);
-  assert.ok(sw.includes("pathway/css/app.css?v=28"));
+  assert.ok(sw.includes("pathway/css/app.css?v=29"));
   assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -819,8 +832,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v159"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
+  assert.ok(sw.includes("lingua-platform-v160"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
 });
 
 
@@ -969,12 +982,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v159"));
+  assert.ok(sw.includes("lingua-platform-v160"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
 });
 
 
@@ -1733,7 +1746,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v159/);
+  assert.match(sw, /lingua-platform-v160/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=21/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
 });
@@ -1762,7 +1775,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v159"));
+  assert.ok(sw.includes("lingua-platform-v160"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1807,7 +1820,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v159"));
+  assert.ok(sw.includes("lingua-platform-v160"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
@@ -1853,7 +1866,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v159")&&sw.includes("./lexis/css/app.css?v=21"));
+ assert.ok(sw.includes("lingua-platform-v160")&&sw.includes("./lexis/css/app.css?v=21"));
 });
 
 
@@ -1869,7 +1882,7 @@ test("all three learning modules show the homepage logo as a clickable home link
   assert.match(theme, /\.module-brand-bar a:focus-visible/);
   assert.match(theme, /width:min\(780px,90vw\)/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v159/);
+  assert.match(sw, /lingua-platform-v160/);
   assert.match(sw, /css\/theme\.css\?v=18/);
 });
 
@@ -1888,7 +1901,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   assert.ok(app.includes("$('semanticFilterGroups').addEventListener"));
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
-  assert.match(sw,/lingua-platform-v159/);
+  assert.match(sw,/lingua-platform-v160/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1913,7 +1926,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v159/);
+ assert.match(sw,/lingua-platform-v160/);
  assert.match(sw,/app\.css\?v=21/);
  assert.match(sw,/app\.js\?v=35/);
 });

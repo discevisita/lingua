@@ -726,3 +726,10 @@ html body>.module-shell>#lessonDetail{
   position:relative!important;
   z-index:1!important;
 }
+
+
+/* Pathway: logo ile ders alanı arasındaki sabit konum satırı */
+.pathway-context-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;margin:0 2px 2px;padding:0 4px;border-bottom:1px solid rgba(143,169,211,.28);box-sizing:border-box}
+.pathway-context-bar strong{font-size:16px;font-weight:900;letter-spacing:.07em;color:#f5f7ff}
+.pathway-context-bar span{display:inline-flex;align-items:center;justify-content:center;min-width:88px;min-height:30px;padding:5px 12px;box-sizing:border-box;border:1px solid #7186a8;border-radius:999px;background:#263956;color:#e7efff;font-size:13px;font-weight:850;letter-spacing:.03em;text-align:center}
+@media(max-width:370px){.pathway-context-bar{min-height:38px}.pathway-context-bar strong{font-size:14px}.pathway-context-bar span{font-size:12px;min-height:28px}}
