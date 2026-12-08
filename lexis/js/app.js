@@ -79,31 +79,12 @@
   decks.sentences=originalSentences.filter(c=>!tenseNames.includes((c.meaning||'').split(' — ')[0])&&!phraseIndexByFront.has(normalize(c.front)));
   const sentenceIndexByFront=new Map(decks.sentences.map((c,i)=>[normalize(c.front),i]));
   const tenseIndexByFront=new Map(decks.tenses.map((c,i)=>[normalize(c.front),i]));
-  function categoryOf(card,source,index){
-   const key=normalize(card.front),parts=key.split(/\s+/);
-   // Bağlaç ve ünlem için ayrı filtre tutulmaz; bu kartlar Diğer kelimeler altında gösterilir.
-   if(['conjunction','interjection','grammar'].includes(card.category))return 'other';
-   if(['noun','verb','adjective','adverb','preposition','phrasal','grammar','other'].includes(card.category))return card.category;
-   const speech=new Set(["would you mind...?","do you mind if...?","could you possibly...?","would you like to...?","shall we...?","why don't we...?","let me...","how about...?","what if...?","as far as i know","to be honest","it depends on","by the way","would it be possible to...?","could you tell me...?","i would appreciate it if..."]);
-   const prep=new Set(["to","of","in","for","on","with","at","by","from","about","above","across","after","against","along","among","around","before","behind","below","beneath","beside","between","beyond","despite","down","during","except","inside","into","near","off","onto","opposite","outside","over","past","since","through","throughout","till","toward","towards","under","underneath","until","up","upon","via","within","without","as"]);
-   if(parts.length===1&&prep.has(key))return 'preposition';
-   const adverbs=new Set(["again","almost","alone","already","also","always","away","early","enough","ever","here","however","just","later","least","less","never","now","often","once","only","perhaps","quite","rather","really","so","sometimes","still","together","too","very","well","yet","usually","actually","especially","exactly","probably","approximately","ahead","anywhere","anyway","certainly","clearly","completely","currently","definitely","easily","eventually","fortunately","gently","hopefully","incredibly","lately","nearly","obviously"]);
-   if(parts.length===1&&(adverbs.has(key)||(key.endsWith('ly')&&!new Set(['family','friendly','lovely','lonely','silly','ugly','likely']).has(key))))return 'adverb';
-   const heads=new Set(["get","take","make","put","look","come","go","turn","give","break","find","run","pick","drop","carry","end","point","check"]);
-   const particles=new Set(["up","down","out","in","on","off","over","away","back","through","across","around","about","after","along","apart","by","for","from","into","to","with","without","against","ahead","together","forward"]);
-   if(source==='verbs'&&parts.length>=2&&heads.has(parts[0])&&particles.has(parts[1]))return 'phrasal';
-   // Fiil kaynağı üyeliği kullanılır; dizi konumuna dayalı sınıflandırma yapılmaz.
-   if(source==='verbs'&&parts.length===1)return 'verb';
-   const suffixes=["able","ible","ful","less","ous","ive","ic","ish","ary"];
-   const adjectives=new Set(["able","afraid","available","bad","beautiful","big","best","better","blue","careful","certain","clean","clear","common","correct","dark","dangerous","different","difficult","early","easy","enough","expensive","fast","favorite","foreign","free","fresh","full","good","great","heavy","high","honest","huge","important","large","late","little","local","long","main","medical","modern","necessary","new","old","open","other","patient","poor","possible","private","public","real","recent","rich","safe","short","simple","single","small","special","strong","sure","true","whole","white","wonderful","young","accurate","active","additional","alive","ancient","annual","appropriate","average","basic","bright","central","financial","individual","international","likely","messy","neat","nervous","organized","unpleasant","friendly","lovely","lonely","silly","ugly","daily"]);
-   if(parts.length===1&&(adjectives.has(key)||suffixes.some(x=>key.endsWith(x))))return 'adjective';
-   const nounSuffixes=["tion","sion","ment","ness","ity","ship","ance","ence","er","or","ist","ism","age","hood","dom","ure"];
-   const commonNouns=new Set(["animal","boy","business","case","child","city","company","country","day","family","food","friend","girl","group","hand","home","house","idea","information","job","life","man","money","month","name","night","number","people","person","place","problem","question","room","school","team","thing","time","way","week","woman","world","year","account","action","advice","amount","area","book","breakfast","chance","class","college","culture","data","decision","detail","door","dream","education","effort","event","experience","fact","field","flight","future","government","health","history","hour","husband","image","industry","language","law","letter","level","machine","market","message","moment","nature","news","office","paper","parent","passenger","phone","picture","price","process","product","project","purpose","reason","relationship","result","service","skill","society","space","system","technology","voice","water","weekend","work","ability","access","accident","achievement","activity","address","adventure","agency","agreement","aim","alarm","analysis","anger","announcement","apartment","appearance","application","appointment","approach","approval","argument","arrangement","arrival","article","artist","aspect","assessment","assistant","atmosphere","attention","attitude","audience","author","background","balance","benefit","bill","birth","board","brain","brand","bridge","budget","career","cash","challenge","character","charge","choice","climate","coast","code","community","competition","condition","conference","confidence","connection","consequence","contact","context","contract","contribution","conversation","corner","customer","damage","danger","daughter","debate","debt","decade","degree","demand","department","departure","destination","device","difference","direction","discount","discussion","distance","document","doubt","economy","edge","energy","engine","environment","equipment","error","exam","exchange","exercise","expense","expert","factory","failure","feature","fee","figure","file","freedom","generation","goal","growth","guide","holiday","identity","impact","income","individual","influence","instruction","insurance","investment","issue","item","journey","knowledge","location","management","manager","material","meeting","member","method","museum","network","opportunity","option","package","pain","payment","period","permission","population","position","potential","pressure","priority","procedure","profit","property","quality","quantity","quarter","rate","reaction","record","region","request","resource","responsibility","route","safety","salary","schedule","section","selection","situation","solution","source","standard","statement","strategy","structure","subject","success","summary","survey","target","task","term","tool","topic","tradition","training","transport","trend","truth","university","user","variety","vehicle","version","visitor","arrival","familiarity","intention","kindness","loneliness","nervousness"]);
-   if(parts.length===1&&(commonNouns.has(key)||nounSuffixes.some(x=>key.endsWith(x))))return 'noun';
-   return 'other';
+  // US spelling: favorite. Keep American English lexical conventions.
+  function categoryOf(card,source){
+   const allowed=['noun','verb','adjective','adverb','preposition','phrasal','grammar','other'];
+   if(allowed.includes(card.category))return card.category;
+   return source==='verbs'?'verb':'unclassified';
   }
-  // Tüm kelime kaynaklarını tek sınıflandırma geçişinde değerlendir.
-  // Açık kategori bilgisi korunur; eksik etiketler fiil kaynağı ve dilsel ipuçlarıyla tamamlanır.
   const explicitWordCategories=new Map();
   [...originalWords,...originalVerbs,...spokenSupplement,...contextVocabulary].forEach(card=>{
    if(card&&card.category&&!explicitWordCategories.has(normalize(card.front)))explicitWordCategories.set(normalize(card.front),card.category);
@@ -239,18 +220,18 @@
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
    wordSearchPanel.style.display=deck==='words'?'block':'none';q.style.display='block';
-   const filterToggle=$('semanticFilterToggle'),filterPanel=$('semanticFilterPanel'),filterType=$('semanticFilterType'),filterGroups=$('semanticFilterGroups');
+   const filterType=$('semanticFilterType'),filterGroups=$('semanticFilterGroups');
    const activeGroup=filterType.value;
    filterGroups.replaceChildren();
-   const options=activeGroup==='verbs'?['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs']:activeGroup==='words'?semanticWordGroups:[];
+   const options=(semanticGroupsByType[activeGroup]||[]).filter(group=>combined.some(card=>matchesSemanticType(card,activeGroup)&&semanticGroupFor(card,activeGroup)===group));
    options.forEach(group=>{
     const label=document.createElement('label');label.className='semantic-filter-group';
     const input=document.createElement('input');input.type='checkbox';input.value=group;input.checked=selectedSemanticGroups.has(group);
     const text=document.createElement('span');text.textContent=group;label.append(input,text);filterGroups.appendChild(label);
    });
    filterGroups.style.display=activeGroup==='all'?'none':'grid';
-   filterToggle.textContent='Filtre: '+(activeGroup==='all'?'Tüm kelimeler':activeGroup==='verbs'?'Fiiller':'İsimler, Sıfatlar ve Zarflar')+(selectedSemanticGroups.size?' · '+selectedSemanticGroups.size+' seçili':'');
-   filterToggle.style.display=deck==='words'?'flex':'none';
+   const unresolved=combined.filter(c=>c.category==='unclassified').length;$('semanticFilterAudit').textContent=unresolved?unresolved+' kelime için kelime türü doğrulama bekliyor. Bu kayıtlar hiçbir türe zorla eklenmez; Tüm kelimeler görünümünde kalır.':'';
+   $('semanticFilter').style.display=deck==='words'?'block':'none';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
    q.value='';lv.value='all';pc.value='all';sc.value='all';pn.value='all';
@@ -332,7 +313,7 @@
   }
 
   const semanticWordGroups=[
-   'Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words'
+   'Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words','Other Nouns'
   ];
   const semanticRules=[
    ['Family & Relationships',/\b(family|relationship|mother|father|parent|child|son|daughter|brother|sister|husband|wife|partner|marriage|married|friend|relative|cousin|uncle|aunt|grandmother|grandfather|baby|kid|nephew|niece|neighbor|neighbour)\b|aile|anne|baba|ebeveyn|çocuk|oğul|kız|kardeş|eş|akraba|arkadaş|evlilik|komşu/i],
@@ -354,6 +335,15 @@
    ['Society, Law & Politics',/\b(society|social|law|legal|illegal|politics|political|government|state|country|nation|national|citizen|citizenship|democracy|democratic|election|vote|voter|president|minister|parliament|party|policy|police|court|judge|justice|crime|criminal|prison|jail|prisoner|lawyer|rights|freedom|refugee|immigrant|immigration|border|war|peace|army|military|protest|demonstration|reform|revolution|religion|culture|community|public|private|gender|race|equality|inequality|organization|institution|corporation|foundation|establishment)\b|toplum|sosyal|hukuk|yasal|yasadışı|siyaset|politik|hükümet|devlet|ülke|ulus|vatandaş|vatandaşlık|demokrasi|seçim|oy|başkan|bakan|parlamento|parti|politika|polis|mahkeme|yargıç|adalet|suç|hapishane|avukat|hak|özgürlük|mülteci|göçmen|göç|sınır|savaş|barış|ordu|askeri|protesto|gösteri|reform|devrim|din|kültür|topluluk|kamu|özel|cinsiyet|eşitlik|kurum|vakıf|kuruluş/i]
   ];
   const normalizeSemantic=s=>String(s||'').toLocaleLowerCase('en').replace(/[’']/g,"'").trim();
+  const adjectiveGroups=['Appearance & Description','Feelings & Personality','Quality & Evaluation','Size, Amount & Degree','Age, Time & Condition','Other Adjectives'];
+  const adverbGroups=['Time & Frequency','Manner','Degree & Intensity','Place & Direction','Comment & Probability','Other Adverbs'];
+  const otherGroups=['Prepositions','Conjunctions & Linking Words','Interjections','Grammar & Function Words','Other Items'];
+  const semanticGroupsByType={noun:semanticWordGroups,verb:['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs'],adjective:adjectiveGroups,adverb:adverbGroups,other:otherGroups};
+  const conjunctionWords=new Set(['and','but','or','nor','if','because','although','while','when','where','as','than','unless','since','though','whether','yet','so']);
+  const prepositionWords=new Set(['to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','beside','beyond','around','behind','beneath','near','off','out']);
+  const interjectionWords=new Set(['oh','hey','wow','oops','ouch','huh','yeah','yep','nope','ah','aha','well']);
+  function matchesSemanticType(card,type){return type==='all'||(type==='other'?['other','preposition','conjunction','interjection','grammar','phrasal'].includes(card.category):card.category===type);}
+  function semanticGroupFor(card,type){return type==='verb'?card.verbGroup:type==='noun'?card.semanticGroup:type==='adjective'?card.adjectiveGroup:type==='adverb'?card.adverbGroup:card.otherGroup;}
   const semanticVerbIndex=new Set([...originalVerbs.map(c=>normalizeSemantic(c.front)),...phraseCards.filter(c=>/^Tür:\s*(Phrasal verb|Fiil)/i.test(c.meaning||'')).map(c=>normalizeSemantic(c.front))]);
   function classifyVerbGroup(card){
    const text=normalizeSemantic(card.front+' '+(card.meaning||''));
@@ -364,28 +354,46 @@
   }
   const nonTargetFunctionWords=new Set(['a','an','the','i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','mine','yours','ours','theirs','this','that','these','those','who','whom','whose','which','what','and','but','or','nor','if','because','although','while','when','where','as','than','to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','can','could','may','might','must','shall','should','will','would','do','does','did','am','is','are','was','were','be','been','being']);
   function classifyPOS(card){
-   const key=normalizeSemantic(card.front),meaning=String(card.meaning||''),metadata=reviewedFilterMetadata[key];
-   if(['noun','adjective','adverb','verb'].includes(card.category))return card.category;
-   if(metadata&&metadata.category==='other')return 'other';
-   if(card.category==='other'&&nonTargetFunctionWords.has(key))return 'other';
-   if(semanticVerbIndex.has(key)||/^Tür:\s*(Phrasal verb|Fiil)/i.test(meaning))return 'verb';
-   if(/(\bto\s+\w+|\bdoing\b|\bmake\s+|\btake\s+|\bget\s+|\bput\s+|\bgive\s+|\bhave\s+|\bdo\s+)/i.test(key)&&key.includes(' '))return 'verb';
-   if(/(ly|ward|wise)$/.test(key)&&!/(family|lovely|lonely|silly|ugly|friendly|likely)$/.test(key))return 'adverb';
-   if(/(ness|tion|sion|ment|ity|ship|ance|ence|ism|ist|hood|dom|ure|acy|er|or|age)$/.test(key))return 'noun';
-   if(/(able|ible|ful|less|ous|ive|ic|ish|al|ary|ent|ant|ed)$/.test(key))return 'adjective';
-   if(/(ness|tion|sion|ment|ity|ship|ance|ence|ism|ist|hood|dom|ure)$/.test(meaning.toLowerCase()))return 'noun';
-   return 'noun';
+   const key=normalizeSemantic(card.front),metadata=reviewedFilterMetadata[key];
+   if(['noun','adjective','adverb','verb','preposition','phrasal','grammar'].includes(metadata?.category))return metadata.category;
+   if(conjunctionWords.has(key))return 'conjunction';
+   if(prepositionWords.has(key))return 'preposition';
+   if(interjectionWords.has(key))return 'interjection';
+   if(metadata?.category==='other'||card.category==='other')return 'other';
+   if(['noun','adjective','adverb','verb','preposition','phrasal','grammar'].includes(card.category))return card.category;
+   if(semanticVerbIndex.has(key))return 'verb';
+   if(nonTargetFunctionWords.has(key))return 'other';
+   return 'unclassified';
   }
   combined.forEach(card=>{
    card.category=classifyPOS(card);
-   if(card.category==='verb'){const groupLabels={'Daily Life':'Daily Life Verbs','Mental & Communication':'Mental & Communication Verbs','State & Change':'State & Change Verbs','Physical Actions':'Physical Actions'};card.verbGroup=groupLabels[card.verbGroup]||card.verbGroup||classifyVerbGroup(card);}
-   else {
-    const hay=card.front+' '+(card.meaning||'');
-    const rule=semanticRules.find(([,re])=>re.test(hay));
-    card.semanticGroup=rule?rule[0]:'Abstract Concepts & Linking Words';
-   }
+   if(card.category==='verb')card.verbGroup=card.verbGroup||verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);
+   else if(card.category==='noun'){
+    const hay=card.front+' '+(card.meaning||''),rule=semanticRules.find(([,re])=>re.test(hay));
+    card.semanticGroup=(rule?rule[0]:null)||'Other Nouns';
+   }else if(card.category==='adjective'){
+    const hay=normalizeSemantic(card.front+' '+(card.meaning||''));
+    card.adjectiveGroup=/\b(happy|sad|angry|afraid|worried|nervous|friendly|rude|polite|kind|honest|brave|shy|proud|jealous|lonely|excited|upset|calm|confident|anxious|scared|embarrassed|curious|disappointed)\b|duygu|mutlu|üzgün|kızgın|kork|endiş|nazik|kaba|dürüst|cesur|utangaç|gururlu|yalnız|heyecan|sakin|özgüven/i.test(hay)?'Feelings & Personality':
+     /\b(big|small|large|little|huge|tiny|tall|short|long|wide|narrow|high|low|heavy|light|many|much|few|several|enough|numerous|considerable|slight)\b|büyük|küçük|uzun|kısa|geniş|dar|yüksek|alçak|ağır|hafif|çok|az|birkaç|yeterli/i.test(hay)?'Size, Amount & Degree':
+     /\b(old|new|young|modern|ancient|recent|early|late|temporary|permanent|daily|annual|current|former|future|past)\b|eski|yeni|genç|modern|antik|yakın tarihli|geçici|kalıcı|güncel|önceki|gelecek/i.test(hay)?'Age, Time & Condition':
+     /\b(beautiful|pretty|handsome|ugly|clean|dirty|bright|dark|red|blue|green|black|white|blond|curly|straight|fashionable|elegant|attractive)\b|güzel|yakışıklı|çirkin|temiz|kirli|parlak|koyu|kırmızı|mavi|yeşil|siyah|beyaz|sarışın|kıvırcık|düz|şık/i.test(hay)?'Appearance & Description':
+     /\b(good|bad|great|excellent|poor|important|useful|useless|correct|wrong|true|false|possible|impossible|available|necessary|safe|dangerous|easy|difficult|simple|complex|common|special|appropriate|accurate|likely|unlikely)\b|iyi|kötü|harika|mükemmel|önemli|yararlı|doğru|yanlış|mümkün|imkânsız|gerekli|güvenli|tehlikeli|kolay|zor|basit|karmaşık|yaygın|özel|uygun/i.test(hay)?'Quality & Evaluation':'Other Adjectives';
+   }else if(card.category==='adverb'){
+    const hay=normalizeSemantic(card.front+' '+(card.meaning||''));
+    card.adverbGroup=/\b(now|then|today|tomorrow|yesterday|soon|later|early|late|already|still|yet|recently|lately|always|usually|often|sometimes|rarely|seldom|never|daily|weekly|monthly|annually|occasionally|frequently)\b|şimdi|sonra|bugün|yarın|dün|yakında|erken|geç|çoktan|hâlâ|henüz|son zamanlarda|daima|genellikle|sık sık|bazen|nadiren|asla/i.test(hay)?'Time & Frequency':
+     /\b(quickly|slowly|carefully|easily|well|badly|quietly|loudly|clearly|safely|politely|happily|sadly|angrily|hard|fast|together|alone)\b|hızlıca|yavaşça|dikkatlice|kolayca|iyi|kötü|sessizce|yüksek sesle|açıkça|güvenle|nazikçe|birlikte|yalnız/i.test(hay)?'Manner':
+     /\b(very|too|quite|rather|almost|nearly|enough|extremely|highly|completely|totally|absolutely|fairly|pretty|so|such)\b|çok|fazla|oldukça|neredeyse|yeterince|son derece|tamamen|kesinlikle|epey/i.test(hay)?'Degree & Intensity':
+     /\b(here|there|everywhere|somewhere|nowhere|away|abroad|upstairs|downstairs|inside|outside|nearby|back|forward|overseas)\b|burada|orada|her yerde|bir yerde|hiçbir yerde|uzakta|yurt dışında|yukarıda|aşağıda|içeride|dışarıda|yakında|geri|ileri/i.test(hay)?'Place & Direction':
+     /\b(probably|possibly|perhaps|maybe|definitely|certainly|obviously|fortunately|unfortunately|actually|apparently|clearly|honestly|personally|surprisingly)\b|muhtemelen|belki|kesinlikle|açıkça|neyse ki|maalesef|aslında|görünüşe göre|dürüstçe|kişisel olarak/i.test(hay)?'Comment & Probability':'Other Adverbs';
+   }else if(card.category==='preposition')card.otherGroup='Prepositions';
+   else if(card.category==='conjunction')card.otherGroup='Conjunctions & Linking Words';
+   else if(card.category==='interjection')card.otherGroup='Interjections';
+   else if(card.category==='grammar')card.otherGroup='Grammar & Function Words';
+   else if(card.category==='other')card.otherGroup=nonTargetFunctionWords.has(normalizeSemantic(card.front))?'Grammar & Function Words':'Other Items';
+   else if(card.category==='phrasal')card.otherGroup='Other Items';
+   else {card.semanticGroup=null;card.verbGroup=null;}
   });
-  phraseCards.forEach(card=>{if(/^Tür:\s*(Phrasal verb|Fiil)/i.test(card.meaning||''))card.verbGroup=classifyVerbGroup(card);});
+  phraseCards.forEach(card=>{if(semanticVerbIndex.has(normalizeSemantic(card.front)))card.verbGroup=verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);});
   const frequencyRankByFront=new Map(decks.words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US').slice().sort((a,b)=>b.frequencyCount-a.frequencyCount).map((card,index)=>[normalize(card.front),index]));
   // Aynı İngilizce ifadeyi tek kartta göster; kaynak dizinlerini değiştirmeden ilerleme kayıtlarını koru.
   function uniqueFrontRows(rows){
@@ -400,8 +408,8 @@
     const selectedGroups=[...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value);
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     const pos=x.c.category==='verb'?'verbs':['noun','adjective','adverb'].includes(x.c.category)?'words':'other';
-     return (!q||searchable.includes(q))&&(selectedType==='all'||pos===selectedType)&&(selectedGroups.length===0||(pos==='verbs'?selectedGroups.includes(x.c.verbGroup):selectedGroups.includes(x.c.semanticGroup)));
+     const pos=x.c.category,group=semanticGroupFor(x.c,selectedType==='all'?pos:selectedType);
+     return (!q||searchable.includes(q))&&matchesSemanticType(x.c,selectedType)&&(selectedGroups.length===0||selectedGroups.includes(group));
     });
     const uniqueRows=uniqueFrontRows(rows);
     uniqueRows.sort((a,b)=>(frequencyRankByFront.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(frequencyRankByFront.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
@@ -438,10 +446,9 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-$('semanticFilterToggle').addEventListener('click',()=>{const panel=$('semanticFilterPanel'),open=panel.hidden;panel.hidden=!open;$('semanticFilterToggle').setAttribute('aria-expanded',String(open));});
   $('semanticFilterType').addEventListener('change',()=>{const search=q.value;selectedSemanticGroups.clear();setup();q.value=search;idx=null;render()});
-  $('semanticFilterClear').addEventListener('click',()=>{const search=q.value;selectedSemanticGroups.clear();$('semanticFilterGroups').querySelectorAll('input').forEach(x=>x.checked=false);setup();q.value=search;idx=null;render()});
-  $('semanticFilterApply').addEventListener('click',()=>{const search=q.value;selectedSemanticGroups=new Set([...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value));$('semanticFilterPanel').hidden=true;$('semanticFilterToggle').setAttribute('aria-expanded','false');setup();q.value=search;idx=null;render()});
+  $('semanticFilterGroups').addEventListener('change',e=>{if(!e.target.matches('input[type="checkbox"]'))return;selectedSemanticGroups=new Set([...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value));idx=null;render()});
+  $('semanticFilterClear').addEventListener('click',()=>{const search=q.value;$('semanticFilterType').value='all';selectedSemanticGroups.clear();setup();q.value=search;idx=null;render()});
   $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');

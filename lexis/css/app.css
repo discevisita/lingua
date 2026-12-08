@@ -496,17 +496,15 @@ button.module-name-button{cursor:pointer}
 
 
 /* One compact expandable semantic filter directly below search. */
-.semantic-filter{position:relative;margin:7px 0 0}
-.semantic-filter-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:38px;padding:7px 11px;border:1px solid #7185ad;border-radius:9px;background:#202d45;color:#f5f8ff;font:inherit;font-size:14px;font-weight:700;text-align:left}
-.semantic-filter-toggle::after{content:"▾";margin-left:8px}
-.semantic-filter-toggle[aria-expanded="true"]::after{content:"▴"}
-.semantic-filter-panel{margin-top:7px;padding:10px;border:1px solid #7185ad;border-radius:10px;background:#17243a;box-shadow:0 8px 22px rgba(0,0,0,.22)}
-.semantic-filter-panel[hidden]{display:none}
-.semantic-filter-label{display:block;margin-bottom:5px;color:#dbe6fa;font-size:13px;font-weight:700}
-.semantic-filter-panel select{width:100%;min-height:40px;padding:7px 9px;border:1px solid #7185ad;border-radius:8px;background:#101b2d;color:#fff;font:inherit}
-.semantic-filter-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+.semantic-filter{position:relative;margin:7px 0 0;padding:8px 0 0;border-top:1px solid rgba(143,169,211,.22)}
+.semantic-filter-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.semantic-filter-label{display:block;margin:0;color:#dbe6fa;font-size:13px;font-weight:700}
+.semantic-filter-controls select{flex:1 1 190px;min-width:0;min-height:40px;padding:7px 9px;border:1px solid #7185ad;border-radius:8px;background:#101b2d;color:#fff;font:inherit}
+.semantic-filter-clear{min-height:38px;padding:6px 12px;border:1px solid #7185ad;border-radius:8px;background:#2c4162;color:white;font:inherit;font-size:13px}
+.semantic-filter-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.semantic-filter-groups:empty{display:none}
 .semantic-filter-group{display:flex;align-items:flex-start;gap:7px;min-width:0;padding:7px;border:1px solid rgba(143,169,211,.35);border-radius:7px;color:#f1f5ff;font-size:13px;line-height:1.25}
 .semantic-filter-group input{flex:0 0 auto;margin:1px 0 0;accent-color:#91addb}
-.semantic-filter-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}
-.semantic-filter-actions button{min-height:35px;padding:6px 12px;border:1px solid #7185ad;border-radius:8px;background:#2c4162;color:white;font:inherit;font-size:13px}
-@media(max-width:480px){.semantic-filter-groups{grid-template-columns:1fr}.semantic-filter-panel{padding:8px}.semantic-filter-group{padding:8px}}
+@media(max-width:480px){.semantic-filter-groups{grid-template-columns:1fr}.semantic-filter-group{padding:8px}}
+
+.semantic-filter-audit{margin:6px 0 0;color:#d7c8a5;font-size:12px;line-height:1.45}
