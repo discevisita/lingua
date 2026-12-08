@@ -6,7 +6,7 @@ Counts are from the current `main` shared data source, not the earlier 6 Decembe
 
 | Collection | Records | Missing CEFR level | Missing category |
 |---|---:|---:|---:|
-| Words | 1,558 | 1,378 | 1,101 |
+| Words | 1,608 | 1,378 | 1,101 |
 | Verbs / verb patterns | 569 | 569 | 545 |
 | Full sentences | 1,788 | 1,783 | 1,788 |
 | Spoken supplement | 262 | 227 | 0 |
@@ -35,7 +35,7 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 2. Corrected the Lexis adjective classifier from the British spelling `favourite` to American `favorite`.
 3. Added regression tests for the three story-grounded examples, American spelling in the classifier, and frequency-priority sorting after filters.
 4. Aligned Lexis, Context, Pathway and service-worker asset versions.
-5. Added 175 curated Oxford 3000 American-English candidate headwords in four batches, with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
+5. Added 225 curated Oxford 3000 American-English candidate headwords in six batches, with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
 
 ## Remaining editorial release gates — not safe to auto-fill
 
@@ -65,7 +65,7 @@ Coverage reconciliation is still provisional. The structured transcription curre
 - Added 25 further missing American-English Oxford headwords: `grab`, `art`, `fighting`, `favor`, `wall`, `force`, `normal`, `jump`, `nose`, `sun`, `professor`, `thousand`, `fear`, `tape`, `suit`, `holy`, `involved`, `nine`, `pop`, `whether`, `dirty`, `cat`, `prison`, `cry`, and `smoke`.
 - Each entry was checked against the Oxford headword/level/POS transcription and the SUBTLEX-US raw count, then given a reviewed Turkish meaning and example.
 - The shared-database coverage comparison rises from 1,661 to 1,686 of 2,979 US-eligible transcription headwords; 1,293 remain for review. This is a candidate coverage measure, not a claim of official-list completion.
-- The current Lexis word deck contains 1,558 records, including 175 Oxford-tagged cards. `WORD_DISPLAY_PRIORITY` contains 2,345 unique entries: 2,032 SUBTLEX-US-ranked single words, 17 single words absent from that corpus, and 321 multiword entries.
+- The current Lexis word deck contains 1,608 records, including 225 Oxford-tagged cards. `WORD_DISPLAY_PRIORITY` contains 2,345 unique entries: 2057 SUBTLEX-US-ranked single words, 17 single words absent from that corpus, and 321 multiword entries.
 
 ### Official Oxford source check for batch 4
 
@@ -79,3 +79,11 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - Added 25 headwords: `arm`, `tree`, `foot`, `south`, `hat`, `north`, `awful`, `sad`, `roll`, `beginning`, `grand`, `upon`, `twice`, `whose`, `chicken`, `spot`, `reading`, `detective`, `glass`, `type`, `west`, `wine`, `rid`, `arms`, and `arrest`.
 - The current word deck contains 1,583 cards; the five curated batches contain 200 Oxford-tagged records.
 - The current provisional comparison rises to 1,711 of 2,979 US-eligible candidate headwords, leaving 1,268 for editorial review and reconciliation.
+
+
+## Oxford 3000 batch 6 — 8 December 2026
+
+- Added 25 reviewed headwords to the central Lexis word deck: neck, wind, within, impossible, bunch, pants, clock, tea, fellow, lay, hole, guard, bear, wild, beach, leg, worst, shooting, suddenly, writing, river, burn, aunt, queen, innocent.
+- Current word deck: 1608 cards. Current frequency priority: 2395 unique entries, comprising 2057 SUBTLEX-US-ranked single words, 17 single words absent from the corpus, and 321 multiword expressions.
+- All 25 new cards have CEFR level, category, Turkish meaning, natural US example, Turkish example translation, stable ID, and SUBTLEX-US count. No duplicate normalized word fronts were introduced.
+- The full corpus-ranked single-word segment was rebuilt in descending SUBTLEX-US raw-count order. The existing separate multiword-expression order and unranked single-word editorial order were preserved.
