@@ -447,3 +447,19 @@ button.module-name-button{cursor:pointer}
 #storyQuestions .feedback.correct{color:var(--good)}
 #storyQuestions .feedback.wrong{color:var(--bad)}
 #storyQuestions .feedback.unanswered{color:var(--muted)}
+
+
+/* Lexis/Context header matches the compact Pathway module header exactly. */
+.module-shell>.module-top-wrap{
+ height:clamp(76px,22vw,112px)!important;
+ min-height:clamp(76px,22vw,112px)!important;
+ max-height:clamp(76px,22vw,112px)!important;
+ margin:0 0 14px!important;
+ padding:8px!important;
+}
+.module-shell>.module-top-wrap>.module-top-grid{
+ height:100%!important;min-height:0!important;
+}
+.module-shell>.module-top-wrap .module-slot-right{
+ visibility:hidden!important;pointer-events:none!important;
+}
