@@ -30,8 +30,8 @@
  <div class="semantic-filter" id="semanticFilter">
   <button type="button" id="semanticFilterToggle" class="semantic-filter-toggle" aria-expanded="false" aria-controls="semanticFilterPanel">Filtre: Tüm kelimeler</button>
   <div id="semanticFilterPanel" class="semantic-filter-panel" hidden>
-   <label class="semantic-filter-label" for="semanticFilterType">Kelime grubu</label>
-   <select id="semanticFilterType"><option value="all">Tüm kelimeler</option><option value="words">İsimler</option><option value="verbs">Fiiller</option></select>
+   <label class="semantic-filter-label" for="semanticFilterType">Kelime türü</label>
+   <select id="semanticFilterType"><option value="all">Tüm kelimeler</option><option value="noun">İsimler</option><option value="verb">Fiiller</option><option value="adjective">Sıfatlar</option><option value="adverb">Zarflar</option><option value="other">Diğer</option></select>
    <div id="semanticFilterGroups" class="semantic-filter-groups" aria-live="polite"></div>
 <p id="semanticFilterAudit" class="semantic-filter-audit" role="status" aria-live="polite"></p>
 
@@ -97,5 +97,5 @@
 </main>
 
 <script src="../shared/core/american-speech.js?v=2"></script>
-<script src="./js/app.js?v=30"></script>
+<script src="./js/app.js?v=31"></script>
 </body></html>
