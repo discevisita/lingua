@@ -2,27 +2,32 @@
 
 ## Source and method
 
-- Primary standard: [Oxford 3000 by CEFR level — American English](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf). Oxford describes the list as its core A1–B2 vocabulary, selected using corpus frequency and learner usefulness.
+- Primary standard: [Oxford 3000 by CEFR level — American English](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf). Oxford describes this as core A1–B2 vocabulary selected using corpus frequency and learner usefulness.
 - Candidate coverage cross-check: a structured third-party transcription of the Oxford 3000 grouped by CEFR level. It is used for gap discovery, not as the authority for American spelling.
-- Frequency order: SUBTLEX-US subtitle corpus word counts. Single-word priority is ordered by descending raw count; entries absent from SUBTLEX-US retain their reviewed positions in the sequence while corpus-ranked words are sorted by count. Multiword expressions retain their separate existing order.
+- Frequency order: SUBTLEX-US subtitle corpus word counts. Single-word priority is ordered by descending raw count; entries absent from SUBTLEX-US retain their reviewed positions, and multiword expressions retain their separate existing order.
 - Oxford headword, CEFR level, and part of speech/sense are distinct fields. A word already present as a phrase or in a separate verb/Context collection is not automatically duplicated as a new card.
 
-## First curated batch
+## Curated batches
 
-Added 100 missing Oxford headwords to the Lexis word deck in two curated batches of 50. Each record includes:
+Added 150 candidate headwords in three curated batches of 50. Each card includes:
 - American-English headword and Oxford CEFR level
 - reviewed Turkish meaning
 - natural American-English example sentence and accurate Turkish translation
 - part-of-speech category
-- source marker and SUBTLEX-US frequency count
+- source marker and SUBTLEX-US raw frequency count
 
-The first batch is selected from the highest-frequency missing candidates in SUBTLEX-US, not alphabetically. The first 50 cards are tagged `expansionBatch: "2026-12-08"`; the next 50 use `expansionBatch: "2026-12-08-02"`.
+Batch tags:
+- `2026-12-08`: first 50
+- `2026-12-08-02`: second 50
+- `2026-12-08-03`: third 50
+
+The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 150-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
 
 ## Coverage baseline
 
-The first automated comparison against the structured Oxford 3000 transcription found 1,469 missing candidate headwords across the existing single-word collections before this batch. After the first 100 curated additions, 1,369 candidate headwords remain for review and completion.
+The current structured transcription contains 3,049 Oxford3000 keys, of which 2,979 are common-to-both-editions or US-specific after excluding UK-only records. A vocabulary-only comparison across Lexis words, verbs, spoken supplement, daily patterns, basic structures, pronoun cards and Context vocabulary found 1,370 missing candidates before batch 3. After adding the third batch, 1,320 candidates remain in that transcription.
 
-This is a provisional gap count: the final pass must reconcile American/British spelling variants and Oxford's sense/part-of-speech distinctions against the official American-English PDF before declaring full coverage. British-only spellings must not be introduced into this American-English course.
+This is a provisional candidate-work count, not a certification of full Oxford coverage. The official American-English PDF is the authority. The 21-headword discrepancy between the transcription's US-eligible set and the official 3,000-word standard, as well as headword/sense, part-of-speech and spelling variants, remains open for final reconciliation. The earlier provisional 1,369 count is superseded by this reproducible 1,370 pre-batch figure.
 
 ## Quality gates for each next batch
 
