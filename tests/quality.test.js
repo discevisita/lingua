@@ -1214,3 +1214,17 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed three-stage f
   assert.ok(!source.includes("Soru-cevap çalışması"), "A2 should not include a Q&A heading");
   assert.ok(source.includes('if(l.level==="A1"||l.level==="A2")'), "A2 should render the same explanation and example windows");
 });
+
+
+test("A2 explanations, formulas, and bilingual examples cover the structures assessed", () => {
+  const source = read("pathway/js/app.js");
+  assert.ok(source.includes("Time clause: when/before/after/until/as soon as + Present Simple; main clause: will + V1 or imperative"));
+  assert.ok(source.includes("Present Perfect yapısında have/has been able to + V1 kullanılır."));
+  assert.ok(source.includes("have/has been able to + V1; will be able to + V1"));
+  assert.ok(source.includes("If + Present Simple, will/can/may + V1"));
+  assert.ok(source.includes("How many bags are you taking?"));
+  assert.ok(source.includes("There is a little milk left in the fridge."));
+  assert.ok(source.includes("I need to renew my passport."));
+  assert.ok(source.includes("Can I use your phone?"));
+});
+
