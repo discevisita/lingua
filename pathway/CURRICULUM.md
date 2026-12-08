@@ -25,25 +25,35 @@ These outcomes are aligned to the Council of Europe's CEFR descriptors. The A2 K
 7. Functional English: introductions, requests and clarification
 
 ### A2 — Independent basic communication
-1. Be going to: plans and evidence-based predictions
-2. Comparatives and superlatives
-3. Countable / uncountable nouns and quantifiers
-4. Modal verbs: can, could, should, must, have to
-5. Prepositions of place, time and movement
-6. Present Perfect: experiences and present results
-7. Everyday transactions: travel, accommodation, shopping and appointments
-8. Reading for gist and specific information
-9. Short messages and emails
-10. Listening for key information
-11. Speaking: asking follow-up questions and describing experiences
+The active PATHWAY A2 grammar sequence contains only the following 22 A2-scope topics, in this order:
 
-### A2+ — Transition
-1. Present Perfect vs Past Simple
-2. Future forms in context
-3. Longer connected sentences and common linking words
-4. Giving reasons, preferences and simple opinions
-5. Short narrative and email writing
-6. Listening to connected speech on familiar topics
+1. Present Simple: extended everyday use and frequency
+2. Present Progressive: temporary situations and changes
+3. Stative verbs: basic state/action distinctions
+4. Past Simple: completed past events
+5. Past Progressive: actions in progress in the past
+6. Time clauses: when, before, after, until and as soon as
+7. Quantifiers, too and enough
+8. Present Perfect Simple: experiences and current results
+9. Used to: past habits and former states
+10. Comparatives
+11. Superlatives
+12. Modals: must, have to, need to, should and can
+13. Future will: predictions, instant decisions and offers
+14. Be able to: ability across basic time references
+15. Infinitives: common to-infinitive patterns
+16. -ing forms: common gerund patterns
+17. First Conditional: realistic future conditions
+18. If vs when
+19. May, might and could: possibility
+20. So, neither, too and either
+21. Reflexive pronouns
+22. Exclamatory sentences: basic what/how patterns
+
+The A2 lesson format is fixed at four stages: systematic topic explanation; bilingual examples; guided question-and-answer practice; and an end-of-lesson test. Reading–Listening, Speaking and Writing panels are not part of these lessons.
+
+### Higher-level topics excluded from A2
+Present Perfect Progressive, indirect questions, defining relative clauses, relative pronouns as a dedicated grammar unit, question tags, passive voice, reported speech, Past Perfect, second conditional, wishes/unreal past and advanced result clauses are not in the A2 sequence. They are reserved for later-level curriculum review.
 
 ### B1 — First progression stage
 1. First Conditional
@@ -76,7 +86,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The runtime course is assembled from the core `lessons` array and all registered expansion modules in `expandedCourse`: **99 active lesson records** — **20 A1, 39 A2, 22 B1 and 18 B2**. Counts were rechecked against unique lesson IDs in the current source after the Stage 2 curriculum update.
+The runtime course is assembled from the core `lessons` array and all registered expansion modules in `expandedCourse`: **82 active lesson records** — **20 A1, 22 A2, 22 B1 and 18 B2**. Counts were rechecked against unique lesson IDs in the current source after the Stage 2 curriculum update.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 

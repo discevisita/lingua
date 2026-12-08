@@ -47,7 +47,7 @@ Do not infer a learner's overall CEFR level from a single grammar quiz or vocabu
 
 ## Verified baseline findings — 6 December 2026
 
-- PATHWAY currently contains **97 active lesson records**: 18 A1, 39 A2, 22 B1 and 18 B2. This count is based on unique source lesson IDs after the Stage 2 update; earlier 11-, 36- and 62-record snapshots are historical and superseded.
+- PATHWAY currently contains **82 active lesson records**: 20 A1, 22 A2, 22 B1 and 18 B2. This count is based on unique source lesson IDs after the Stage 2 update; earlier 11-, 36- and 62-record snapshots are historical and superseded.
 - Every active lesson has an observable communicative goal. These are editorial can-do summaries, not official Council of Europe descriptor quotations or independent certification.
 - A1 has dedicated reading/listening and writing/speaking practice modules; A2, B1 and B2 also include integrated skill practice. The four-skill assessment remains incomplete because tasks are not yet separately scored against validated performance rubrics. Browser text-to-speech is synthetic speech, not authentic recorded audio.
 - CONTEXT currently has 100 level-tagged story records in the A2/B1 bands: 74 A2 and 26 B1. A1 and B2 coverage remains a gap for full-pathway alignment.
@@ -78,7 +78,7 @@ A release must not be described as CEFR-certified or professionally certified wi
 
 ## PATHWAY first-pass findings — 6 December 2026
 
-Historical first-pass snapshot: the initial core `lessons` array contained 11 records (4 A1, 6 A2 and 1 B1). This was not the full runtime course because expanded records are inserted later. The current active course contains 97 records; see the Stage 2 audit below.
+Historical first-pass snapshot: the initial core `lessons` array contained 11 records (4 A1, 6 A2 and 1 B1). This was not the full runtime course because expanded records are inserted later. The current active course contains 82 records; see the Stage 2 audit below.
 
 Specific editorial findings:
 - `a2-04` names `have to` in its intended scope but does not adequately teach it in the lesson topics/examples. Add it and contrast `mustn't` (prohibition) with `don't have to` (absence of obligation), or narrow the title.
@@ -92,7 +92,7 @@ These findings are first-pass editorial checks, not professional certification o
 
 ## PATHWAY follow-up — complete CEFR outcome coverage
 
-All 97 active lesson IDs now each have a level-specific communicative outcome in the lesson view. This improves transparency about what learners should be able to do after a lesson. The outcomes are editorial summaries informed by CEFR principles, not official descriptor quotations.
+All 82 active lesson IDs now each have a level-specific communicative outcome in the lesson view. This improves transparency about what learners should be able to do after a lesson. The outcomes are editorial summaries informed by CEFR principles, not official descriptor quotations.
 
 Remaining work: add systematic skill-specific tasks and evidence for reading, listening, spoken interaction/production and writing at each level; validate every item and distractor; and test filters, progression and saved progress in a real browser.
 
@@ -106,9 +106,9 @@ Each new unit uses the existing structured lesson format and includes a communic
 
 ## Stage 2 curriculum verification — 6 December 2026
 
-- Active PATHWAY records: 97 total (A1 18, A2 39, B1 22, B2 18); no duplicate lesson IDs found.
+- Active PATHWAY records: 82 total (A1 20, A2 22, B1 22, B2 18); no duplicate lesson IDs found.
 - Every active record has a communicative goal, teaching content and a formative assessment source.
-- All 18 A1, 39 A2, 22 B1 and 18 B2 lesson IDs are covered exactly once by their corresponding teaching-order array.
+- All 20 A1, 22 A2, 22 B1 and 18 B2 lesson IDs are covered exactly once by their corresponding teaching-order array.
 - A1 now has explicit reading/listening and writing/speaking modules. The listening practice uses US-English text-to-speech for short dialogues; it is not a substitute for authentic recordings or validated listening assessment.
 - Four B1 modules (grammar focus, vocabulary focus, integrated listening/reading, integrated speaking/writing) were missing from the explicit B1 sequence. They are now deliberately placed within the B1 progression.
 - The B1 and B2 comparators were inspected and already sort in ascending rank order. No unnecessary sort-code change was made.
