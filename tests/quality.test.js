@@ -747,10 +747,10 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v133"));
+  assert.ok(sw.includes("lingua-platform-v134"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=34"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=35"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -1787,7 +1787,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
   assert.ok(sw.includes("lingua-platform-v133"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=34"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
 
@@ -1833,7 +1833,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
   assert.ok(sw.includes("lingua-platform-v133"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=34"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
@@ -1921,7 +1921,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
   assert.match(sw,/lingua-platform-v133/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=34"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
 
