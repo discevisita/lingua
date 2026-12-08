@@ -549,7 +549,7 @@ test("Pathway lesson return control remains available without the removed header
   assert.match(app, /globalBackButton/);
 });
 test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
-  const pages = [["index.html",12],["lexis/index.html",13],["context/index.html",13],["pathway/index.html",13]];
+  const pages = [["index.html",12],["lexis/index.html",14],["context/index.html",14],["pathway/index.html",14]];
   for (const [file,version] of pages) {
     const html = read(file);
     assert.ok(html.includes("theme.css?v="+version), file + " must load the current shared theme after its module stylesheet");
@@ -772,7 +772,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /:focus-visible/);
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
-  for (const [html,version] of [[read("index.html"),12],[read("lexis/index.html"),13],[read("context/index.html"),13],[read("pathway/index.html"),13]]) {
+  for (const [html,version] of [[read("index.html"),12],[read("lexis/index.html"),14],[read("context/index.html"),14],[read("pathway/index.html"),14]]) {
     assert.ok(html.includes("theme.css?v="+version));
   }
 });
@@ -1870,7 +1870,7 @@ test("all three learning modules show the homepage logo as a clickable home link
   assert.match(theme, /max-width:min\(94vw,780px\)/);
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v155/);
-  assert.match(sw, /css\/theme\.css\?v=13/);
+  assert.match(sw, /css\/theme\.css\?v=14/);
 });
 
 test("Lexis shows all POS filters inline without an expandable toggle", () => {
