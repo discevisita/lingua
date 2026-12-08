@@ -752,10 +752,10 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v116"));
+  assert.ok(sw.includes("lingua-platform-v117"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=21"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=22"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -826,7 +826,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v116"));
+  assert.ok(sw.includes("lingua-platform-v117"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -979,7 +979,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v116"));
+  assert.ok(sw.includes("lingua-platform-v117"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1574,7 +1574,7 @@ test("PATHWAY logo stays contained inside the sticky module header", () => {
   assert.match(css, /object-fit:contain!important/);
   assert.match(html, /css\/app\.css\?v=28/);
   assert.match(sw, /css\/app\.css\?v=28/);
-  assert.match(sw, /lingua-platform-v116/);
+  assert.match(sw, /lingua-platform-v117/);
 });
 
 
@@ -1774,9 +1774,9 @@ test("Lexis detailed word filters are visible, labelled, and use exact SUBTLEX-U
   assert.ok(js.includes("wordFilters.style.display=deck==='words'?'grid':'none'"));
   assert.ok(css.includes(".filter-panel"));
   assert.ok(css.includes("@media(max-width:480px)"));
-  assert.ok(sw.includes("lingua-platform-v116"));
+  assert.ok(sw.includes("lingua-platform-v117"));
   assert.ok(sw.includes("./lexis/css/app.css?v=9"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=21"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=22"));
   assert.ok(!html.includes('id="levelFilter"'), "the removed CEFR filter must not return");
 });
 
@@ -1834,6 +1834,26 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v116"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=21"));
+  assert.ok(sw.includes("lingua-platform-v117"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=22"));
+});
+
+
+test("Lexis main word categories separate nouns/adjectives/adverbs from verbs", () => {
+  const html = read("lexis/index.html");
+  const app = read("lexis/js/app.js");
+  const panelStart = html.indexOf('<section id="wordFilters"');
+  const panelEnd = html.indexOf("</section>", panelStart);
+  const panel = html.slice(panelStart, panelEnd);
+  assert.ok(app.includes("category==='nominal'"));
+  assert.ok(app.includes("['noun','adjective','adverb'].includes(x.c.category)"));
+  assert.ok(app.includes("category==='verb'&&x.c.category==='verb'"));
+  assert.ok(panel.includes("1. İsimler – Sıfatlar – Zarflar"));
+  assert.ok(panel.includes("2. Fiiller (Verbs)"));
+  assert.ok(panel.includes("Temel Hareket ve Fiziksel Eylemler (Physical Actions)"));
+  assert.ok(panel.includes("Günlük Yaşam ve Rutin Fiilleri (Daily Life Verbs)"));
+  assert.ok(panel.includes("Zihinsel Süreç ve İletişim Fiilleri (Mental &amp; Communication Verbs)"));
+  assert.ok(panel.includes("Durum ve Değişim Fiilleri (State &amp; Change Verbs)"));
+  assert.ok(app.includes("showWordGroups=category==='all'||category==='nominal'"));
+  assert.ok(app.includes("showVerbGroups=category==='all'||category==='verb'"));
 });
