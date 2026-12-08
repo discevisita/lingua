@@ -199,3 +199,7 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 .semantic-filter-toggle{width:100%;min-height:38px;padding:8px 11px;border:1px solid rgba(143,169,211,.38);border-radius:9px;background:#202a40;color:#eef4ff;text-align:left;font:600 13px system-ui;cursor:pointer}
 .semantic-filter-panel{padding-top:8px}
 .semantic-filter-panel[hidden]{display:none}
+
+.semantic-filter-footer{display:flex;gap:8px;margin-top:9px}
+.semantic-filter-footer .semantic-filter-clear,.semantic-filter-close{flex:1;min-height:38px;padding:7px 12px;border:1px solid #7185ad;border-radius:8px;background:#2c4162;color:#fff;font:600 13px system-ui;cursor:pointer}
+.semantic-filter-close{background:#202a40}
