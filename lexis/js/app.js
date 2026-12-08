@@ -227,8 +227,12 @@
    if(wordLevel){wordLevel.innerHTML='<option value="all">Tüm seviyeler</option><option value="A1-A2">A1–A2</option><option value="B1-B2">B1–B2</option>';wordLevel.value='all';}
    if(wordTopic){
     wordTopic.innerHTML='<option value="all">Tüm konu başlıkları</option>';
-    const topicOrder=["Aile, İnsan ve İlişkiler","Ev, Eşyalar ve Günlük Rutinler","Yiyecek, İçecek ve Mutfak","Kıyafetler ve Dış Görünüş","Zaman, Sayılar ve Ölçüler","Hava Durumu ve Mevsimler","Şehir, Mekanlar ve Yönler","Vücut ve Sağlık","Seyahat ve Ulaşım","Alışveriş ve Para","Eğitim ve Okul","İş Hayatı ve Meslekler","Hobiler, Spor ve Sanat","Duygular ve Karakter","Doğa ve Çevre Sorunları","Bilim, Teknoloji ve Medya","Toplum, Hukuk ve Siyaset","Soyut Kavramlar ve Bağlaçlar"];
-    topicOrder.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;wordTopic.appendChild(o)});
+    const topicGroups=[
+     {label:'Grup A · Temel seviye odaklı',topics:["Aile, İnsan ve İlişkiler","Ev, Eşyalar ve Günlük Rutinler","Yiyecek, İçecek ve Mutfak","Kıyafetler ve Dış Görünüş","Zaman, Sayılar ve Ölçüler","Hava Durumu ve Mevsimler","Şehir, Mekanlar ve Yönler"]},
+     {label:'Grup B · Her iki seviyeye uygun',topics:["Vücut ve Sağlık","Seyahat ve Ulaşım","Alışveriş ve Para","Eğitim ve Okul","İş Hayatı ve Meslekler","Hobiler, Spor ve Sanat","Duygular ve Karakter"]},
+     {label:'Grup C · Orta seviye soyut konular',topics:["Doğa ve Çevre Sorunları","Bilim, Teknoloji ve Medya","Toplum, Hukuk ve Siyaset","Soyut Kavramlar ve Bağlaçlar"]}
+    ];
+    topicGroups.forEach(group=>{const optgroup=document.createElement('optgroup');optgroup.label=group.label;group.topics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;optgroup.appendChild(o)});wordTopic.appendChild(optgroup)});
     const other=document.createElement('option');other.value='Diğer / Konu denetimi';other.textContent='Diğer / Konu denetimi';wordTopic.appendChild(other);
     wordTopic.value='all';
    }
