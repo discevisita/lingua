@@ -305,8 +305,8 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=29/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=29/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=30/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=30/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -751,8 +751,8 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v104"));
-  assert.match(sw, /language-data\.js\?v=29/);
+  assert.ok(sw.includes("lingua-platform-v105"));
+  assert.match(sw, /language-data\.js\?v=30/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
@@ -766,7 +766,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=29/);
+    assert.match(html, /language-data\.js\?v=30/);
   }
 });
 
@@ -825,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v104"));
+  assert.ok(sw.includes("lingua-platform-v105"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -978,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v104"));
+  assert.ok(sw.includes("lingua-platform-v105"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1385,4 +1385,30 @@ test("PATHWAY left and right header controls share fixed responsive dimensions",
   assert.match(css, /\.pathway-header-side-control\{[\s\S]*?width:150px!important[\s\S]*?height:54px!important/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*?width:clamp\(88px,27vw,150px\)!important/);
   assert.match(html, /css\/app\.css\?v=27/);
+});
+
+
+test("Oxford 3000 expansion adds 50 complete bilingual cards and frequency-ranked priority", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const cards = lexicalWindow.DECKS.words.filter(card => card.expansionBatch === "2026-12-08");
+  assert.equal(cards.length, 50, "the first curated Oxford batch should contain 50 cards");
+  for (const card of cards) {
+    assert.ok(card.oxford3000, card.front + " should be marked as Oxford 3000");
+    assert.ok(["A1", "A2", "B1", "B2"].includes(card.level), card.front + " should have an Oxford CEFR level");
+    assert.ok(card.meaning && card.example && card.translation, card.front + " should have complete bilingual learning content");
+    assert.ok(card.category, card.front + " should have a part-of-speech category");
+    assert.ok(card.frequencyCount > 0 && card.frequencySource === "SUBTLEX-US", card.front + " should have subtitle frequency provenance");
+  }
+  const priority = lexicalWindow.WORD_DISPLAY_PRIORITY;
+  const rank = new Map(priority.map((word, index) => [String(word).toLowerCase(), index]));
+  const frequencySorted = [...cards].sort((a, b) => b.frequencyCount - a.frequencyCount);
+  for (let i = 1; i < frequencySorted.length; i++) {
+    assert.ok(rank.get(frequencySorted[i - 1].front.toLowerCase()) < rank.get(frequencySorted[i].front.toLowerCase()),
+      "Oxford cards should retain descending SUBTLEX-US priority");
+  }
+  const normalizedFronts = lexicalWindow.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\s+/g, " "));
+  assert.equal(new Set(normalizedFronts).size, normalizedFronts.length, "the Lexis word deck must not contain duplicate fronts");
+  assert.ok(!cards.some(card => ["favourite", "colour", "centre", "neighbour", "programme"].includes(card.front.toLowerCase())),
+    "American-English cards must not introduce British-only spellings");
 });

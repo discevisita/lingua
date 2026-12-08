@@ -6,7 +6,7 @@ Counts are from the current `main` shared data source, not the earlier 6 Decembe
 
 | Collection | Records | Missing CEFR level | Missing category |
 |---|---:|---:|---:|
-| Words | 1,383 | 1,378 | 1,101 |
+| Words | 1,433 | 1,378 | 1,101 |
 | Verbs / verb patterns | 569 | 569 | 545 |
 | Full sentences | 1,788 | 1,783 | 1,788 |
 | Spoken supplement | 262 | 227 | 0 |
@@ -17,11 +17,11 @@ Context vocabulary has 483 records without an inline example and 482 without an 
 
 ## Frequency ordering
 
-- `WORD_DISPLAY_PRIORITY` contains 2,170 unique entries.
+- `WORD_DISPLAY_PRIORITY` contains 2,220 unique entries after the Oxford batch.
 - Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
 - The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
-- The priority array stores relative order, not numeric SUBTLEX-US counts. Exact numeric frequency claims must not be inferred from the rank index.
+- The 1,882 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed relative order after the ranked words. The 321 multiword priority entries retain their separate order.
 
 ## Duplicate and identity checks
 
@@ -35,6 +35,7 @@ Context vocabulary has 483 records without an inline example and 482 without an 
 2. Corrected the Lexis adjective classifier from the British spelling `favourite` to American `favorite`.
 3. Added regression tests for the three story-grounded examples, American spelling in the classifier, and frequency-priority sorting after filters.
 4. Aligned Lexis, Context, Pathway and service-worker asset versions.
+5. Added 50 curated Oxford 3000 American-English headwords with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
 
 ## Remaining editorial release gates — not safe to auto-fill
 
