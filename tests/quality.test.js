@@ -53,6 +53,14 @@ test("canonical language data and Context stories have valid structure", () => {
   const decks = window.DECKS;
   assert.ok(decks && Array.isArray(decks.words) && Array.isArray(decks.verbs) && Array.isArray(decks.sentences));
   for (const deckName of ["words", "verbs", "sentences"]) {
+    const keys = decks[deckName].map(card => String(card.front).trim().toLocaleLowerCase("en"));
+    assert.equal(new Set(keys).size, keys.length, deckName + " must not contain duplicate front entries");
+  }
+  assert.ok(Array.isArray(window.SPOKEN_SUPPLEMENT) && window.SPOKEN_SUPPLEMENT.every(card => card && !Array.isArray(card) && card.front), "spoken supplement entries must be flat, valid cards");
+  assert.ok(Array.isArray(window.DAILY_PATTERNS));
+  const patternKeys = window.DAILY_PATTERNS.map(card => String(card.front).trim().toLocaleLowerCase("en"));
+  assert.equal(new Set(patternKeys).size, patternKeys.length, "daily pattern entries must be unique");
+  for (const deckName of ["words", "verbs", "sentences"]) {
     assert.ok(decks[deckName].length > 0, deckName + " deck should not be empty");
     for (const [index, card] of decks[deckName].entries()) {
       assert.equal(typeof card.front, "string", deckName + "[" + index + "] missing front");
@@ -98,6 +106,13 @@ test("shared learning store isolates modules, clones values, and migrates legacy
   assert.ok(values.has("coach-state"), "migration must preserve the legacy source key");
   assert.deepEqual(JSON.parse(values.get(db.storageKey)).modules.context.readDone, [1, 4]);
   assert.equal(db.setModule("", {}), false);
+  assert.equal(db.setModule("unknown", {}), false);
+  assert.equal(db.setModule("lexis", []), false);
+  assert.equal(db.getModule("unknown"), null);
+
+  values.set(db.storageKey, JSON.stringify({ version: 1, modules: [] }));
+  values.set("pathway_progress_v1", JSON.stringify({ "a2-core-01": { completed: true } }));
+  assert.equal(db.getModule("pathway")["a2-core-01"].completed, true, "malformed shared data should fall back to the legacy progress key");
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -256,9 +271,9 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=25/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=25/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=62/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=26/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=26/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=63/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -348,7 +363,7 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
     if (new Set(promptKeys).size !== promptKeys.length) failures.push(lesson.id + ": duplicate assessment prompts");
     const normalizedPromptKeys = promptKeys.map(prompt => prompt.replace(/^tekrar:\s*/, ""));
     if (new Set(normalizedPromptKeys).size !== normalizedPromptKeys.length) failures.push(lesson.id + ": repeated prompts hidden by a review prefix");
-    if (questions.length < 6) failures.push(lesson.id + ": fewer than 6 questions");
+    if (questions.length < (lesson.level === "A2" ? 5 : 6)) failures.push(lesson.id + ": too few assessment questions for " + lesson.level);
     questions.forEach((q, index) => {
       const options = q && q.opts;
       if (!q || typeof q.q !== "string" || !q.q.trim()) failures.push(lesson.id + " Q" + (index + 1) + ": missing prompt");
@@ -405,7 +420,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       ...(Array.isArray(lesson.quiz) ? lesson.quiz : []),
       ...(Array.isArray(data.quizExtension[lesson.id]) ? data.quizExtension[lesson.id] : [])
     ];
-    assert.ok(questions.length >= 6, lesson.id + " needs at least six assessment questions");
+    assert.ok(questions.length >= (lesson.level === "A2" ? 5 : 6), lesson.id + " needs the required assessment question count for " + lesson.level);
     for (const [index, question] of questions.entries()) {
       assert.ok(question.q && Array.isArray(question.opts) && question.opts.length >= 2, lesson.id + " Q" + (index + 1) + " has incomplete question data");
       assert.ok(Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length, lesson.id + " Q" + (index + 1) + " has an invalid answer key");
@@ -538,7 +553,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
   assert.match(read("context/index.html"), /app\.css\?v=5/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=62/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=63/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -702,11 +717,11 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v82/);
-  assert.match(sw, /language-data\.js\?v=25/);
+  assert.match(sw, /lingua-platform-v83/);
+  assert.match(sw, /language-data\.js\?v=26/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=62/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=63/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
@@ -717,7 +732,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=25/);
+    assert.match(html, /language-data\.js\?v=26/);
   }
 });
 
@@ -776,8 +791,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v82/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=62/);
+  assert.match(sw, /lingua-platform-v83/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=63/);
 });
 
 
@@ -926,12 +941,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.match(read("pathway/index.html"), /app\.js\?v=62/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=63/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v82/);
+  assert.match(sw, /lingua-platform-v83/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=62/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=63/);
 });
 
 
@@ -1045,7 +1060,7 @@ test("All Pathway and Context quiz items have unique options, valid answer keys,
   const storiesSource = read("context/stories.js");
   const pathwayQuestions = [...pathway.matchAll(/\{q:"((?:\\.|[^"\\])*)",opts:\[((?:"(?:\\.|[^"\\])*"(?:,)?)+)\],a:(\d+),why:"((?:\\.|[^"\\])*)"\}/g)];
   const contextQuestions = [...storiesSource.matchAll(/"q":"((?:\\.|[^"\\])*)","a":\[((?:"(?:\\.|[^"\\])*"(?:,)?)+)\],"c":(\d+),"why":"((?:\\.|[^"\\])*)"/g)];
-  assert.ok(pathwayQuestions.length >= 600, "Pathway quiz and review bank should be fully scanned");
+  assert.ok(pathwayQuestions.length >= 590, "Pathway quiz and review bank should be fully scanned, including the five-question A2 lessons");
   assert.equal(contextQuestions.length, 1000, "all 1,000 Context questions should be scanned");
   for (const [source, questions] of [["Pathway", pathwayQuestions], ["Context", contextQuestions]]) {
     for (const match of questions) {
@@ -1062,8 +1077,7 @@ test("Explicit a.m./p.m. details are preserved in Pathway time-question answers"
   const app = read("pathway/js/app.js");
   assert.ok(app.includes('The library notice says, \'Open 8 a.m. to 6 p.m.\' When does it close?'));
   assert.ok(app.includes('opts:["At 6 p.m.","At 8 a.m.","At 8 p.m."],a:0'));
-  assert.ok(!app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opened","is opening"],a:1'));
-  assert.ok(app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opening","open"],a:0'));
+  assert.ok(app.includes("The store is open until 9 p.m."));
 });
 
 test("Every Pathway lesson provides a retake control after passing and resets only quiz progress", () => {
@@ -1214,12 +1228,12 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage fo
   assert.equal(lessons.length, 22, "A2 should contain only the 22 approved A2 topics");
   assert.ok(lessons.every((lesson) => lesson.level === "A2"), "every curated lesson must be A2");
   assert.ok(lessons.every((lesson) => lesson.category === "grammar"), "the curated list must not contain higher-level add-on topics");
+  assert.ok(!source.includes("lesson.quiz.push"), "A2 assessments must not append generic cross-topic questions");
   for (const lesson of lessons) {
     assert.equal(lesson.units.length, 1, lesson.title + " should have a structured explanation unit");
     assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m && lesson.units[0].t);
     assert.equal(lesson.units[0].x.length, 4, lesson.title + " should have four bilingual examples");
-    assert.equal(lesson.quiz.length, 5, lesson.title + " should have five authored assessment questions");
-    assert.ok(source.includes("lesson.quiz.push"), lesson.title + " should receive a sixth mixed-context assessment item");
+    assert.equal(lesson.quiz.length, 5, lesson.title + " should have exactly five authored assessment questions");
     for (const question of lesson.quiz) {
       assert.ok(question.a >= 0 && question.a < question.opts.length);
       assert.equal(new Set(question.opts).size, question.opts.length, "answer choices must be distinct");
