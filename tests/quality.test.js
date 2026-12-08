@@ -1864,7 +1864,7 @@ test("Lexis HTML loads the cache-busted stylesheet used by the service worker", 
   const html = read("lexis/index.html");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=14"));
-  assert.ok(sw.includes("./lexis/css/app.css?v=14"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=19"));
 });
 
 
@@ -1877,7 +1877,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v134")&&sw.includes("./lexis/css/app.css?v=14"));
+ assert.ok(sw.includes("lingua-platform-v134")&&sw.includes("./lexis/css/app.css?v=19"));
 });
 
 
