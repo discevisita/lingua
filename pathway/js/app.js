@@ -2187,7 +2187,7 @@ const phraseBankHtml=phraseBank.length
    
    '</section>';
  } showTopic(0);
- $("lessonTitle")?.focus();
+ if($("lessonTitle"))$("lessonTitle").focus();
  if($("lessonTopicFilters"))$("lessonTopicFilters").onclick=e=>{const btn=e.target.closest("[data-lesson-topic]");if(btn)showTopic(Number(btn.dataset.lessonTopic));};
  if(lessonQuiz.some(q=>!isValidAssessmentQuestion(q))){$("quizResult").textContent="Bu dersin testinde eksik veya hatalı soru verisi var. İçerik denetimi gerekiyor.";$("quizResult").style.color="var(--gold)";$("checkQuiz").disabled=true;}
  $("checkQuiz").onclick=()=>checkQuiz(l);
