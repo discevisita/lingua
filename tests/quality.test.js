@@ -751,7 +751,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v112"));
+  assert.ok(sw.includes("lingua-platform-v113"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
@@ -759,7 +759,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=6/);
-  assert.ok(sw.includes("pathway/css/app.css?v=27"));
+  assert.ok(sw.includes("pathway/css/app.css?v=28"));
   assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -825,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v112"));
+  assert.ok(sw.includes("lingua-platform-v113"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -978,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v112"));
+  assert.ok(sw.includes("lingua-platform-v113"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1419,7 +1419,7 @@ test("PATHWAY left and right header controls share fixed responsive dimensions",
   assert.match(html, /id="activeLessonBadge" class="[^"]*pathway-header-side-control/);
   assert.match(css, /\.pathway-header-side-control\{[\s\S]*?width:150px!important[\s\S]*?height:54px!important/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*?width:clamp\(88px,27vw,150px\)!important/);
-  assert.match(html, /css\/app\.css\?v=27/);
+  assert.match(html, /css\/app\.css\?v=28/);
 });
 
 
@@ -1559,4 +1559,19 @@ test("Oxford batch 6 CEFR levels and American-English senses are accurate", () =
   assert.equal(cards.get("shop").level, "A1");
   assert.equal(cards.get("shop").category, "noun");
   assert.match(cards.get("shop").example, /coffee shop/);
+});
+
+
+test("PATHWAY logo stays contained inside the sticky module header", () => {
+  const css = read("pathway/css/app.css");
+  const html = read("pathway/index.html");
+  const sw = read("sw.js");
+  assert.match(css, /html body>\.module-shell>\.module-top-wrap/);
+  assert.match(css, /position:sticky!important/);
+  assert.match(css, /height:64px!important/);
+  assert.match(css, /overflow:hidden!important/);
+  assert.match(css, /object-fit:contain!important/);
+  assert.match(html, /css\/app\.css\?v=28/);
+  assert.match(sw, /css\/app\.css\?v=28/);
+  assert.match(sw, /lingua-platform-v113/);
 });
