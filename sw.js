@@ -4,7 +4,7 @@ const FILES=[
  './shared/data/language-data.js?v=37','./shared/core/learning-store.js?v=2','./shared/core/american-speech.js?v=2',
  './lexis/','./lexis/index.html','./lexis/css/app.css?v=8','./lexis/js/app.js?v=18','./lexis/manifest.webmanifest','./shared/data/lexis-context-examples.js?v=4',
  './context/','./context/index.html','./context/css/app.css?v=6','./context/js/app.js?v=16','./context/stories.js?v=44',
- './pathway/','./pathway/index.html','./pathway/css/app.css?v=27','./pathway/js/app.js?v=67'
+ './pathway/','./pathway/index.html','./pathway/css/app.css?v=28','./pathway/js/app.js?v=67'
 ];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('ik-pwa-')||k.startsWith('lingua-platform-'))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
