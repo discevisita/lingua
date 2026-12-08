@@ -223,15 +223,16 @@
    const filterToggle=$('semanticFilterToggle'),filterPanel=$('semanticFilterPanel'),filterType=$('semanticFilterType'),filterGroups=$('semanticFilterGroups');
    const activeGroup=filterType.value;
    filterGroups.replaceChildren();
-   const options=activeGroup==='verbs'?['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs']:activeGroup==='words'?semanticWordGroups:[];
+   const options=semanticGroupsByType[activeGroup]||[];
    options.forEach(group=>{
     const label=document.createElement('label');label.className='semantic-filter-group';
     const input=document.createElement('input');input.type='checkbox';input.value=group;input.checked=selectedSemanticGroups.has(group);
     const text=document.createElement('span');text.textContent=group;label.append(input,text);filterGroups.appendChild(label);
    });
    filterGroups.style.display=activeGroup==='all'?'none':'grid';
-   const unresolved=combined.filter(c=>c.category==='unclassified').length;$('semanticFilterAudit').textContent=unresolved?unresolved+' kelime/ifade için doğrulanmış kelime türü henüz bulunamadı. Bu kayıtlar Tüm kelimeler görünümünde kalır; isim ve fiil filtrelerine tahminle eklenmez.':'';
-   filterToggle.textContent='Filtre: '+(activeGroup==='all'?'Tüm kelimeler':activeGroup==='verbs'?'Fiiller':'İsimler, Sıfatlar ve Zarflar')+(selectedSemanticGroups.size?' · '+selectedSemanticGroups.size+' seçili':'');
+   const unresolved=combined.filter(c=>c.category==='unclassified').length;$('semanticFilterAudit').textContent=unresolved?unresolved+' kelime için kelime türü doğrulama bekliyor. Bu kayıtlar hiçbir türe zorla eklenmez; Tüm kelimeler görünümünde kalır.':'';
+   const typeLabels={all:'Tüm kelimeler',noun:'İsimler',verb:'Fiiller',adjective:'Sıfatlar',adverb:'Zarflar',other:'Diğer'};
+   filterToggle.textContent='Filtre: '+typeLabels[activeGroup]+(selectedSemanticGroups.size?' · '+selectedSemanticGroups.size+' alt grup':'');
    filterToggle.style.display=deck==='words'?'flex':'none';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
@@ -336,6 +337,10 @@
    ['Society, Law & Politics',/\b(society|social|law|legal|illegal|politics|political|government|state|country|nation|national|citizen|citizenship|democracy|democratic|election|vote|voter|president|minister|parliament|party|policy|police|court|judge|justice|crime|criminal|prison|jail|prisoner|lawyer|rights|freedom|refugee|immigrant|immigration|border|war|peace|army|military|protest|demonstration|reform|revolution|religion|culture|community|public|private|gender|race|equality|inequality|organization|institution|corporation|foundation|establishment)\b|toplum|sosyal|hukuk|yasal|yasadışı|siyaset|politik|hükümet|devlet|ülke|ulus|vatandaş|vatandaşlık|demokrasi|seçim|oy|başkan|bakan|parlamento|parti|politika|polis|mahkeme|yargıç|adalet|suç|hapishane|avukat|hak|özgürlük|mülteci|göçmen|göç|sınır|savaş|barış|ordu|askeri|protesto|gösteri|reform|devrim|din|kültür|topluluk|kamu|özel|cinsiyet|eşitlik|kurum|vakıf|kuruluş/i]
   ];
   const normalizeSemantic=s=>String(s||'').toLocaleLowerCase('en').replace(/[’']/g,"'").trim();
+  const adjectiveGroups=['Appearance & Description','Feelings & Personality','Quality & Evaluation','Size, Amount & Degree','Age, Time & Condition','Other Adjectives'];
+  const adverbGroups=['Time & Frequency','Manner','Degree & Intensity','Place & Direction','Comment & Probability','Other Adverbs'];
+  const otherGroups=['Prepositions','Conjunctions & Linking Words','Interjections','Grammar & Function Words','Other Items'];
+  const semanticGroupsByType={noun:semanticWordGroups,verb:['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs'],adjective:adjectiveGroups,adverb:adverbGroups,other:otherGroups};
   const semanticVerbIndex=new Set([...originalVerbs.map(c=>normalizeSemantic(c.front)),...phraseCards.filter(c=>/^Tür:\s*(Phrasal verb|Fiil)/i.test(c.meaning||'')).map(c=>normalizeSemantic(c.front))]);
   function classifyVerbGroup(card){
    const text=normalizeSemantic(card.front+' '+(card.meaning||''));
@@ -356,10 +361,29 @@
   combined.forEach(card=>{
    card.category=classifyPOS(card);
    if(card.category==='verb')card.verbGroup=card.verbGroup||verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);
-   else if(['noun','adjective','adverb'].includes(card.category)){
+   else if(card.category==='noun'){
     const hay=card.front+' '+(card.meaning||''),rule=semanticRules.find(([,re])=>re.test(hay));
-    card.semanticGroup=wordGroupIndex.get(normalizeSemantic(card.front))||(rule?rule[0]:null);
-   }else card.semanticGroup=null;
+    card.semanticGroup=(rule?rule[0]:null)||wordGroupIndex.get(normalizeSemantic(card.front))||'Other Nouns';
+   }else if(card.category==='adjective'){
+    const hay=normalizeSemantic(card.front+' '+(card.meaning||''));
+    card.adjectiveGroup=/\b(happy|sad|angry|afraid|worried|nervous|friendly|rude|polite|kind|honest|brave|shy|proud|jealous|lonely|excited|upset|calm|confident|anxious|scared|embarrassed|curious|disappointed)\b|duygu|mutlu|üzgün|kızgın|kork|endiş|nazik|kaba|dürüst|cesur|utangaç|gururlu|yalnız|heyecan|sakin|özgüven/i.test(hay)?'Feelings & Personality':
+     /\b(big|small|large|little|huge|tiny|tall|short|long|wide|narrow|high|low|heavy|light|many|much|few|several|enough|numerous|considerable|slight)\b|büyük|küçük|uzun|kısa|geniş|dar|yüksek|alçak|ağır|hafif|çok|az|birkaç|yeterli/i.test(hay)?'Size, Amount & Degree':
+     /\b(old|new|young|modern|ancient|recent|early|late|temporary|permanent|daily|annual|current|former|future|past)\b|eski|yeni|genç|modern|antik|yakın tarihli|geçici|kalıcı|güncel|önceki|gelecek/i.test(hay)?'Age, Time & Condition':
+     /\b(beautiful|pretty|handsome|ugly|clean|dirty|bright|dark|red|blue|green|black|white|blond|curly|straight|fashionable|elegant|attractive)\b|güzel|yakışıklı|çirkin|temiz|kirli|parlak|koyu|kırmızı|mavi|yeşil|siyah|beyaz|sarışın|kıvırcık|düz|şık/i.test(hay)?'Appearance & Description':
+     /\b(good|bad|great|excellent|poor|important|useful|useless|correct|wrong|true|false|possible|impossible|available|necessary|safe|dangerous|easy|difficult|simple|complex|common|special|appropriate|accurate|likely|unlikely)\b|iyi|kötü|harika|mükemmel|önemli|yararlı|doğru|yanlış|mümkün|imkânsız|gerekli|güvenli|tehlikeli|kolay|zor|basit|karmaşık|yaygın|özel|uygun/i.test(hay)?'Quality & Evaluation':'Other Adjectives';
+   }else if(card.category==='adverb'){
+    const hay=normalizeSemantic(card.front+' '+(card.meaning||''));
+    card.adverbGroup=/\b(now|then|today|tomorrow|yesterday|soon|later|early|late|already|still|yet|recently|lately|always|usually|often|sometimes|rarely|seldom|never|daily|weekly|monthly|annually|occasionally|frequently)\b|şimdi|sonra|bugün|yarın|dün|yakında|erken|geç|çoktan|hâlâ|henüz|son zamanlarda|daima|genellikle|sık sık|bazen|nadiren|asla/i.test(hay)?'Time & Frequency':
+     /\b(quickly|slowly|carefully|easily|well|badly|quietly|loudly|clearly|safely|politely|happily|sadly|angrily|hard|fast|together|alone)\b|hızlıca|yavaşça|dikkatlice|kolayca|iyi|kötü|sessizce|yüksek sesle|açıkça|güvenle|nazikçe|birlikte|yalnız/i.test(hay)?'Manner':
+     /\b(very|too|quite|rather|almost|nearly|enough|extremely|highly|completely|totally|absolutely|fairly|pretty|so|such)\b|çok|fazla|oldukça|neredeyse|yeterince|son derece|tamamen|kesinlikle|epey/i.test(hay)?'Degree & Intensity':
+     /\b(here|there|everywhere|somewhere|nowhere|away|abroad|upstairs|downstairs|inside|outside|nearby|back|forward|overseas)\b|burada|orada|her yerde|bir yerde|hiçbir yerde|uzakta|yurt dışında|yukarıda|aşağıda|içeride|dışarıda|yakında|geri|ileri/i.test(hay)?'Place & Direction':
+     /\b(probably|possibly|perhaps|maybe|definitely|certainly|obviously|fortunately|unfortunately|actually|apparently|clearly|honestly|personally|surprisingly)\b|muhtemelen|belki|kesinlikle|açıkça|neyse ki|maalesef|aslında|görünüşe göre|dürüstçe|kişisel olarak/i.test(hay)?'Comment & Probability':'Other Adverbs';
+   }else if(card.category==='preposition')card.otherGroup='Prepositions';
+   else if(card.category==='conjunction')card.otherGroup='Conjunctions & Linking Words';
+   else if(card.category==='interjection')card.otherGroup='Interjections';
+   else if(card.category==='grammar')card.otherGroup='Grammar & Function Words';
+   else if(card.category==='other')card.otherGroup='Other Items';
+   else {card.semanticGroup=null;card.verbGroup=null;}
   });
   phraseCards.forEach(card=>{if(semanticVerbIndex.has(normalizeSemantic(card.front)))card.verbGroup=verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);});
   const frequencyRankByFront=new Map(decks.words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US').slice().sort((a,b)=>b.frequencyCount-a.frequencyCount).map((card,index)=>[normalize(card.front),index]));
@@ -376,8 +400,9 @@
     const selectedGroups=[...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value);
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     const pos=x.c.category==='verb'?'verbs':x.c.category==='noun'?'words':'other';
-     return (!q||searchable.includes(q))&&(selectedType==='all'||pos===selectedType)&&(selectedGroups.length===0||(pos==='verbs'?selectedGroups.includes(x.c.verbGroup):selectedGroups.includes(x.c.semanticGroup)));
+     const pos=x.c.category;
+     const group=pos==='verb'?x.c.verbGroup:pos==='noun'?x.c.semanticGroup:pos==='adjective'?x.c.adjectiveGroup:pos==='adverb'?x.c.adverbGroup:pos==='preposition'||pos==='conjunction'||pos==='interjection'||pos==='grammar'||pos==='other'?x.c.otherGroup:null;
+     return (!q||searchable.includes(q))&&(selectedType==='all'||pos===selectedType)&&(selectedGroups.length===0||selectedGroups.includes(group));
     });
     const uniqueRows=uniqueFrontRows(rows);
     uniqueRows.sort((a,b)=>(frequencyRankByFront.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(frequencyRankByFront.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
