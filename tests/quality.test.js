@@ -1782,9 +1782,9 @@ test("Lexis word filters retain word type and semantic groups while removing fre
   assert.ok(js.includes("wordFilters.style.display=deck==='words'?'grid':'none'"));
   assert.ok(css.includes(".filter-panel"));
   assert.ok(css.includes("@media(max-width:480px)"));
-  assert.ok(sw.includes("lingua-platform-v120"));
+  assert.ok(sw.includes("lingua-platform-v121"));
   assert.ok(sw.includes("./lexis/css/app.css?v=9"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=25"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=26"));
   assert.ok(!html.includes('id="levelFilter"'), "the removed CEFR filter must not return");
 });
 
