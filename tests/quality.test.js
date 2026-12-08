@@ -305,8 +305,8 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=32/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=32/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=33/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=33/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -751,8 +751,8 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v107"));
-  assert.match(sw, /language-data\.js\?v=32/);
+  assert.ok(sw.includes("lingua-platform-v108"));
+  assert.match(sw, /language-data\.js\?v=33/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
@@ -766,7 +766,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=32/);
+    assert.match(html, /language-data\.js\?v=33/);
   }
 });
 
@@ -825,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v107"));
+  assert.ok(sw.includes("lingua-platform-v108"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -978,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v107"));
+  assert.ok(sw.includes("lingua-platform-v108"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1006,6 +1006,23 @@ test("Lexis displays each repeated word, phrase, and full sentence only once", (
   assert.match(source, /return uniqueFrontRows\(rows\)\.map\(x=>x\.i\)/, "phrase and sentence cards must use duplicate-safe selection");
 });
 
+
+test("all Lexis word cards have SUBTLEX priority, including previously omitted words", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const priority = window.WORD_DISPLAY_PRIORITY.map(word => String(word).toLowerCase());
+  const rank = new Map(priority.map((word, index) => [word, index]));
+  for (const card of window.DECKS.words) {
+    assert.ok(rank.has(String(card.front).toLowerCase()), "Missing frequency priority: " + card.front);
+  }
+  const sunday = window.DECKS.words.find(card => card.front === "sunday");
+  const parmesan = window.DECKS.words.find(card => card.front === "parmesan");
+  assert.equal(sunday.frequencyCount, 2206);
+  assert.equal(parmesan.frequencyCount, 57);
+  assert.equal(sunday.frequencySource, "SUBTLEX-US");
+  assert.equal(parmesan.frequencySource, "SUBTLEX-US");
+  assert.ok(rank.get("sunday") < rank.get("parmesan"), "SUBTLEX-US count order must place Sunday before Parmesan");
+});
 
 test("Lexis frequency priority list contains no duplicate entries", () => {
   const data = read("shared/data/language-data.js");
