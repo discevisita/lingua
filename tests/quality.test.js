@@ -558,7 +558,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#061b4b/s);
   assert.match(theme, /html\s*\{[^}]*background-image:\s*none/s);
   assert.match(theme, /body\s*\{[^}]*min-height:\s*100dvh/s);
-  assert.match(theme, /body\s*\{[^}]*background-image:\s*radial-gradient\(circle at top,#263653,#10131b 58%\)!important/s);
+  assert.match(theme, /body\s*\{[^}]*background-color:\s*#061b4b!important/s);
 });
 
 test("module pages share a responsive desktop content width and grid standard", () => {
