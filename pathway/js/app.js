@@ -1749,8 +1749,7 @@ function renderBars(){const skills=["grammar","vocabulary","reading","listening"
 let selectedLevel=null,selectedUnit=null;
 function syncGlobalBack(){
  const button=$("globalBackButton"),label=$("globalBackLabel");
- const badge=$("activeLessonBadge");
- if(badge){const current=lessons.find(x=>x.id===activeLesson);badge.textContent=current?current.level+"-"+String(lessons.filter(x=>x.level===current.level).findIndex(x=>x.id===current.id)+1).padStart(2,"0"):selectedLevel||"Seviyeler";badge.hidden=false;}
+
  if(!button||!label)return;
  if(activeLesson){
   const lesson=lessons.find(x=>x.id===activeLesson);
@@ -1766,19 +1765,6 @@ function syncGlobalBack(){
  }else{button.hidden=true;button.removeAttribute("aria-label");button.removeAttribute("aria-controls");}
  $("courseGrid").classList.toggle("level-view",!!selectedLevel&&!activeLesson);
 }
-$("homeNav").addEventListener("click",()=>{
- selectedLevel=null;
- selectedUnit=null;
- activeLesson=null;
- const panel=$("lessonDetail");
- panel.classList.remove("open");
- panel.style.display="none";
- panel.innerHTML="";
- $("courseGrid").style.display="";
- renderCourses();
- $("courseGrid").scrollTop=0;
- $("homeNav").focus();
-});
 $("globalBackButton").addEventListener("click",()=>{
  if(activeLesson){closeLesson();return;}
  if(selectedLevel){selectedLevel=null;renderCourses();const firstLevel=$("courseGrid").querySelector("[data-level]");if(firstLevel)firstLevel.focus();}
