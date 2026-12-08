@@ -1158,13 +1158,12 @@ test("A1-10 professions are added to the shared Lexis vocabulary", () => {
 });
 
 
-test("A1 lessons include a question-and-answer practice stage after lesson content", () => {
+test("A1 and A2 omit the repeated question-and-answer stage", () => {
   const source = read("pathway/js/app.js");
-  assert.match(source, /function buildQuestionAnswerPractice\(questions\)/);
-  assert.match(source, /const qaPracticeHtml=isA1\?\(id==="a1-09"\?buildA1Lesson01QA\(\):buildA1QuestionAnswerPractice/);
-  assert.match(source, /data-qa-reveal/);
-  assert.match(source, /Örnek cevabı göster/);
-  assert.match(source, /Soru-cevap çalışması/);
+  assert.doesNotMatch(source, /Soru-cevap çalışması|lesson-qa-practice|data-qa-reveal|conversationQA/);
+  assert.doesNotMatch(source, /buildA1QuestionAnswerPractice|buildA1Lesson01QA/);
+  assert.match(source, /Örnekler ve Türkçe karşılıkları/);
+  assert.match(source, /Ders sonu testi/);
 });
 
 
@@ -1179,14 +1178,10 @@ test("A1-1 greeting lesson is first, focused, and has its own communicative prac
   assert.ok(lesson.includes('title:"Selamlaşma, tanışma ve To Be"'));
   assert.ok(lesson.includes("I am / You are / He is: olumlu cümle"));
   assert.ok(lesson.includes("To Be ile olumsuz cümle"));
-  assert.ok(lesson.includes("conversationQA:["));
-  assert.ok((lesson.match(/answer:/g) || []).length >= 6, "A1-1 needs at least six natural model answers");
-  assert.ok((lesson.match(/\{q:/g) || []).length >= 6, "A1-1 needs at least six formative questions");
   assert.ok(app.includes('"a1-09":{\nreading:'));
   assert.ok(app.includes("Where is Maya from?") && app.includes("How old is Maya?"));
   assert.ok(lexical.includes('"front":"how old are you?"'));
   assert.ok(lexical.includes('"front":"i\u0027m ... years old"'));
-  assert.ok(app.includes('id==="a1-09"?buildA1Lesson01QA():buildA1QuestionAnswerPractice(l)'));
   for (const phrase of ['"front":"good morning"', '"front":"good afternoon"', '"front":"good evening"', '"front":"nice to meet you"', "\"front\":\"what's your name?\"", '"front":"see you later"']) {
     assert.ok(lexical.includes(phrase), "Lexis should include " + phrase);
   }
