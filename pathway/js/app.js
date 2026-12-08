@@ -1294,7 +1294,6 @@ for(const [id,data] of Object.entries(a1SystematicCourse)){
  lesson.minutes=Math.max(30,lesson.minutes||30);
  lesson.explain="Bu ders, önce anlamı ve kullanım amacını; sonra cümle yapısını; ardından örnekleri ve bağımsız uygulamayı adım adım öğretir.";
  lesson.quiz=(a1QuizChecks[id]||[]).map(q=>({q:q[0],opts:q[1],a:q[2],why:q[3]}));
- lesson.conversationQA=lesson.quiz.map(q=>({q:q.q,answer:q.opts[q.a],why:q.why}));
  lesson.cardDescription=data.goal;
 }
 // Keep all A1 topic representations aligned with the authoritative systematic lesson units.
@@ -1302,7 +1301,7 @@ for(const id of Object.keys(a1SystematicCourse)){
  const lesson=lessons.find(item=>item.id===id);
  topicDetails[id]=lesson.units.map(unit=>[unit.e,unit.f,unit.x]);
  topicClarity[id]=lesson.units.map(unit=>unit.c);
- topicCoaching[id]=lesson.units.map(unit=>[unit.c,unit.m,unit.t]);
+ topicCoaching[id]=lesson.units.map(unit=>[unit.c,unit.m]);
 }
 if(Object.keys(a1SystematicCourse).length!==20) throw new Error("Expected 20 A1 lesson definitions.");
 for(const [id,checks] of Object.entries(a1QuizChecks)){quizExtension[id]=[]; if(checks.length<5)throw new Error("Insufficient lesson assessment: "+id);}
@@ -1996,17 +1995,6 @@ function buildFourSkillPractice(l){
   '<article class="skill-task speaking-workshop"><h4>3. Speaking</h4><div class="speaking-recorder"><button type="button" class="btn primary" data-speaking-record>Kaydı başlat</button><button type="button" class="btn secondary" data-speaking-play disabled>Kaydı dinle</button><audio data-speaking-playback hidden></audio></div></article>'+
   '<article class="skill-task writing-workshop"><h4>4. Writing</h4>'+writingHtml+'</article></section>';
 }
-function buildQuestionAnswerPractice(questions){
- const items=(Array.isArray(questions)?questions:[]).filter(q=>q&&typeof q.q==="string"&&(typeof q.answer==="string"||isValidAssessmentQuestion(q))).slice(0,8);
- if(!items.length)return "";
- const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- return '<section class="lesson-qa-practice inner-study-window" aria-labelledby="lessonQaTitle"><h3 id="lessonQaTitle">Soru-cevap çalışması</h3><p>Önce soruyu kendin cevapla. Ardından örnek cevabı açıp kendi cevabınla karşılaştır.</p>'+items.map((q,i)=>{
-  const answer=typeof q.answer==="string"?q.answer:q.opts[q.a];
-  return '<article class="lesson-qa-item"><p class="lesson-qa-label">SORU '+(i+1)+'</p><p class="lesson-qa-question">'+safe(q.q)+'</p><button type="button" class="btn secondary" data-qa-reveal aria-expanded="false" aria-controls="lessonQaAnswer'+i+'">Örnek cevabı göster</button><div class="lesson-qa-answer" id="lessonQaAnswer'+i+'" hidden><p><b>Örnek cevap:</b> '+safe(answer)+'</p>'+(q.why?'<p>'+safe(q.why)+'</p>':"")+'</div></article>';
- }).join("")+'</section>';
-}
-
-
 function buildA1Lesson01Content(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const explanation=[
@@ -2292,7 +2280,7 @@ $("lessonDetail").addEventListener("click",e=>{
  const play=e.target.closest("[data-speaking-play]");
  if(play){const player=play.parentElement.querySelector("[data-speaking-playback]");if(!player.src)return;if(speakingAudio===player&&!player.paused){player.pause();play.textContent="Dinle";return;}if(speakingAudio&&speakingAudio!==player){speakingAudio.pause();}speakingAudio=player;player.currentTime=0;play.textContent="Durdur";player.onended=()=>{play.textContent="Dinle";};player.play().catch(()=>{play.textContent="Dinle";});return;}
 });
-$("lessonDetail").addEventListener("click",e=>{const qa=e.target.closest("[data-qa-reveal]");if(qa){const answer=$(qa.getAttribute("aria-controls"));if(answer){answer.hidden=!answer.hidden;qa.setAttribute("aria-expanded",String(!answer.hidden));qa.textContent=answer.hidden?"Örnek cevabı göster":"Cevabı gizle";}return;}const back=e.target.closest("[data-return-level]");if(back){e.preventDefault();closeLesson();return;}const sequence=e.target.closest("[data-speak-sequence]");
+$("lessonDetail").addEventListener("click",e=>{const back=e.target.closest("[data-return-level]");if(back){e.preventDefault();closeLesson();return;}const sequence=e.target.closest("[data-speak-sequence]");
  if(sequence){
   const lesson=lessons.find(x=>x.id===activeLesson);
   const index=Number(sequence.dataset.speakSequence);
