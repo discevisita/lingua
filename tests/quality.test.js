@@ -1413,7 +1413,7 @@ test("Shared header component preserves Pathway controls and optional right slot
   assert.match(component, /id="homeNav"/);
   assert.match(component, /id="activeLessonBadge"/);
   assert.match(component, /right-control/);
-  assert.match(css, /z-index:5!important/);
+  assert.match(css, /position:absolute!important;top:50%!important/);
   assert.match(css, /module-slot-right:empty/);
   assert.match(css, /width:150px!important/);
 });
