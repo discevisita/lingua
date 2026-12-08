@@ -1613,8 +1613,11 @@ test("Legacy Lexis and verb metadata use valid levels and consistent categories"
     assert.ok(card.category === "verb" || card.category === "phrasal", card.front + " must be categorized as verb or phrasal");
     if (card.level) assert.ok(allowedLevels.has(card.level), card.front + " has an invalid CEFR level");
   }
+  assert.ok(lexicalWindow.DECKS.words.filter(card => card.level).length >= 1415, "legacy word deck should retain its reviewed CEFR mappings");
+  assert.ok(lexicalWindow.DECKS.words.filter(card => card.category).length >= 1562, "legacy word deck should retain its reviewed POS mappings");
   assert.equal(lexicalWindow.DECKS.verbs.length, 569);
   assert.ok(lexicalWindow.DECKS.verbs.filter(card => card.level).length >= 250, "at least 250 verb cards should have verified Oxford levels");
+  for (const card of lexicalWindow.DECKS.verbs) assert.equal(card.category, /\\s/.test(String(card.front).trim()) ? "phrasal" : "verb", card.front + " category should match its single-word or multiword form");
 });
 
 test("Pronoun cards are not misclassified as nouns in the Lexis word deck", () => {
