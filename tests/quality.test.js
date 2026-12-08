@@ -1560,3 +1560,34 @@ test("Oxford batch 6 CEFR levels and American-English senses are accurate", () =
   assert.equal(cards.get("shop").category, "noun");
   assert.match(cards.get("shop").example, /coffee shop/);
 });
+
+
+test("Oxford 3000 batch 7 adds 25 official headwords in SUBTLEX-US order and skips non-PDF candidates", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-07");
+  const expected = ["east","trial","spirit","willing","risk","possibly","rain","cousin","cream","excited","breathe","enemy","beauty","rule","victim","Friday","driver","trick","destroy","apart","pool","dressed","knife","weapon","restaurant"];
+  assert.equal(cards.length, 25);
+  assert.deepEqual(Array.from(cards, card => card.front), expected);
+  for (const card of cards) {
+    assert.equal(card.source, "Oxford 3000 (American English)");
+    assert.equal(card.oxford3000, true);
+    assert.equal(card.frequencySource, "SUBTLEX-US");
+    assert.ok(card.frequencyCount > 0 && card.meaning && card.example && card.translation && card.category && card.level && card.id);
+  }
+  const rank = new Map(window.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
+  const ordered = [...cards].sort((a,b) => b.frequencyCount-a.frequencyCount || a.front.localeCompare(b.front,"en"));
+  for (let i=1;i<ordered.length;i++) assert.ok(rank.get(ordered[i-1].front.toLowerCase())<rank.get(ordered[i].front.toLowerCase()));
+  const byFront = new Map(cards.map(card => [card.front.toLowerCase(), card]));
+  assert.equal(byFront.get("east").level, "A1");
+  assert.equal(byFront.get("trial").level, "B2");
+  assert.equal(byFront.get("willing").level, "B2");
+  assert.equal(byFront.get("victim").level, "B2");
+  assert.equal(byFront.get("trick").level, "B2");
+  assert.equal(byFront.get("destroy").level, "A2");
+  assert.equal(byFront.get("dressed").level, "B1");
+  assert.equal(byFront.get("weapon").level, "B2");
+  assert.equal(byFront.has("plus"), false);
+  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\\s+/g," "));
+  assert.equal(new Set(fronts).size, fronts.length);
+});
