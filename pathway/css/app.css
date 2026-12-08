@@ -61,7 +61,6 @@ body{padding:16px;background:radial-gradient(circle at top,#202a42,#10131b 58%);
 .detail .detail-head button{min-width:70px;min-height:34px;padding:7px 11px;font-size:12px}
 .btn{min-height:34px;padding:8px 12px;font-size:12px;border-radius:9px}
 
-
 /* Uygulama genelinde standart geri dönüş butonu */
 /* Geri dönüş rengi: koyu bordo-kırmızı; yalnızca geri dönüş kontrollerinde. */
 .lesson-return{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:9px 13px;border:1px solid #E58A9B;border-radius:12px;background:#7F1D32;color:#FFF7F8;font-size:13px;font-weight:750;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 12px rgba(0,0,0,.22)}
@@ -136,7 +135,6 @@ body{padding:16px;background:radial-gradient(circle at top,#202a42,#10131b 58%);
  box-sizing:border-box;
 }
 .detail.open{padding:14px!important;min-height:0!important;flex:1 1 0!important;overflow-y:auto!important}
-
 
 /* Ders kartları: içerik kendi kutusuna sığar, başlık ve açıklama kesilmeden dengeli akar. */
 .course-grid.level-view{align-items:stretch;align-content:start;grid-auto-rows:max-content;gap:12px!important;padding:14px 12px 24px!important}
@@ -244,7 +242,6 @@ main{height:100%;min-height:0;width:100%;display:flex;flex-direction:column;over
 .speaking-recorder audio{display:block;width:100%;margin-top:8px}
 .skill-writing{display:block;width:100%;box-sizing:border-box;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;resize:vertical}
 
-
 /* Lingua ortak görsel standardı: marka başlığı, seviye rozeti ve temel renkler. */
 body{
   background:radial-gradient(circle at top,#202a42,#10131b 58%);
@@ -309,22 +306,6 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
   box-shadow:0 0 0 2px rgba(143,169,211,.12),0 3px 10px rgba(0,0,0,.18);
 }
 
-
-
-
-/* Ortak Lingua ana sayfa bağlantısı — üç modülde aynı üst-orta konum. */
-.platform-home-wrap{display:flex;justify-content:center;align-items:center;margin:0 0 13px;padding:0;width:100%}
-.platform-home-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:6px 17px 6px 8px;border:1px solid rgba(160,184,235,.42);border-radius:999px;background:linear-gradient(135deg,rgba(63,83,128,.72),rgba(31,43,66,.92));color:#f5f7ff;text-decoration:none;box-shadow:0 7px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.platform-home-link:hover{transform:translateY(-1px);border-color:#a9c2f5;box-shadow:0 9px 24px rgba(0,0,0,.3),0 0 0 3px rgba(143,180,255,.09)}
-.platform-home-link:focus-visible{outline:2px solid #b8ceff;outline-offset:3px}
-.platform-home-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:linear-gradient(145deg,#a9c2ff,#657fc1);color:#14213a;font-size:15px;font-weight:900;box-shadow:inset 0 1px 1px rgba(255,255,255,.45)}
-.platform-home-link>span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.05}
-.platform-home-link strong{font-size:11px;letter-spacing:.14em;font-weight:850}
-.platform-home-link small{margin-top:3px;color:#c4d0e5;font-size:10px;font-weight:550;letter-spacing:.01em}
-@media(prefers-reduced-motion:reduce){.platform-home-link{transition:none}}
-
-
-
 /* Mobile typography aligned with the shared Lingua module scale. */
 @media(max-width:700px){
  body{font-size:17px}
@@ -344,248 +325,6 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
  button,select,input,textarea{font-size:17px}
  .course-grid .lesson-button h3{font-size:18px}
  .course-grid .lesson-button p{font-size:15px}
-}
-
-
-
-/* Unified sticky module header: module pill and level badge stay aligned while studying. */
-.module-header-row{
- position:sticky;
- top:0;
- z-index:120;
- width:100%;
- padding:8px 0 10px;
- margin:0 0 8px;
- background:linear-gradient(180deg,rgba(20,29,46,.98),rgba(20,29,46,.92));
- -webkit-backdrop-filter:blur(12px);
- backdrop-filter:blur(12px);
-}
-.module-header-row .head{
- display:flex!important;
- flex-direction:row!important;
- align-items:center!important;
- justify-content:space-between!important;
- gap:12px;
- min-height:58px;
-}
-.module-title-pill{
- display:inline-flex!important;
- align-items:center!important;
- justify-content:center!important;
- min-height:48px!important;
- min-width:142px;
- width:auto!important;
- padding:7px 19px!important;
- border:1px solid rgba(160,184,235,.5)!important;
- border-radius:999px!important;
- background:linear-gradient(135deg,rgba(63,83,128,.9),rgba(31,43,66,.98))!important;
- color:#f5f7ff!important;
- text-decoration:none!important;
- text-align:center!important;
- box-shadow:0 7px 20px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.1);
- cursor:default;
-}
-button.module-title-pill{cursor:pointer}
-.module-title-pill strong{
- display:block;
- color:#f5f7ff!important;
- font-size:17px!important;
- line-height:1.1!important;
- font-weight:900!important;
- letter-spacing:.12em!important;
- white-space:nowrap;
-}
-.module-header-row .location-badge{
- display:inline-flex!important;
- align-items:center!important;
- justify-content:center!important;
- flex:0 0 auto!important;
- min-width:64px!important;
- min-height:48px!important;
- padding:7px 15px!important;
- border:1px solid #8FA9D3!important;
- border-radius:14px!important;
- background:linear-gradient(145deg,#344C70,#243752)!important;
- color:#F5F8FF!important;
- font-size:17px!important;
- font-weight:900!important;
- box-shadow:0 0 0 2px rgba(143,169,211,.12),0 3px 10px rgba(0,0,0,.18);
-}
-.module-name-wrap{display:none!important}
-@media(max-width:700px){
- .module-header-row{top:0;padding-top:7px}
- .module-header-row .head{min-height:56px}
- .module-title-pill{min-height:48px!important;min-width:142px;padding:7px 18px!important}
- .module-title-pill strong{font-size:17px!important}
-}
-
-
-/* Centered module + level pill in the exact top-center position previously used by LINGUA. */
-.platform-home-wrap.module-top-wrap{
- position:sticky!important;
- top:0!important;
- z-index:300!important;
- display:flex!important;
- justify-content:center!important;
- align-items:center!important;
- width:100%!important;
- min-height:76px;
- margin:0 0 18px!important;
- padding:8px 0!important;
- background:linear-gradient(180deg,rgba(20,29,46,.98),rgba(20,29,46,.9))!important;
- -webkit-backdrop-filter:blur(12px);
- backdrop-filter:blur(12px);
-}
-.module-top-pill{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:12px;
- min-height:58px;
- padding:8px 12px 8px 22px;
- border:1px solid rgba(160,184,235,.5);
- border-radius:999px;
- background:linear-gradient(135deg,rgba(63,83,128,.92),rgba(31,43,66,.98));
- color:#f5f7ff;
- box-shadow:0 7px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.1);
-}
-.module-top-title{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- padding:0!important;
- margin:0!important;
- border:0!important;
- background:transparent!important;
- color:#f5f7ff!important;
- font:900 16px/1.1 system-ui!important;
- letter-spacing:.14em!important;
- white-space:nowrap;
-}
-button.module-top-title{cursor:pointer}
-.module-top-level{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- min-width:56px;
- min-height:40px;
- padding:6px 12px;
- border:1px solid #8FA9D3;
- border-radius:13px;
- background:linear-gradient(145deg,#344C70,#243752);
- color:#F5F8FF;
- font-size:16px;
- line-height:1;
- font-weight:900;
- box-shadow:0 0 0 2px rgba(143,169,211,.12);
- white-space:nowrap;
-}
-.module-header-row,.module-name-wrap{display:none!important}
-@media(max-width:700px){
- .platform-home-wrap.module-top-wrap{min-height:76px;padding:7px 0;margin-bottom:16px!important}
- .module-top-pill{min-height:58px;padding:8px 11px 8px 20px;gap:11px}
- .module-top-title{font-size:16px!important}
- .module-top-level{min-width:56px;min-height:40px;font-size:16px}
-}
-
-
-/* Three-part top bar: module at left, LINGUA centered, level at right. */
-.platform-home-wrap.module-top-wrap,.module-top-wrap{
- position:sticky!important;top:0!important;z-index:300!important;
- display:block!important;width:100%!important;
- min-height:76px!important;margin:0 0 16px!important;padding:8px 0!important;
- background:linear-gradient(180deg,rgba(20,29,46,.98),rgba(20,29,46,.92))!important;
- -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-}
-.module-top-grid{
- display:grid!important;
- grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
- align-items:center!important;column-gap:8px!important;width:100%!important;
- min-height:60px!important;
-}
-.module-slot-left{display:flex!important;justify-content:flex-start!important;min-width:0!important}
-.module-slot-right{display:flex!important;justify-content:flex-end!important;min-width:0!important}
-.module-name-button{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- min-height:46px!important;max-width:100%!important;
- padding:7px 12px!important;border:1px solid rgba(160,184,235,.5)!important;
- border-radius:999px!important;
- background:linear-gradient(135deg,rgba(63,83,128,.92),rgba(31,43,66,.98))!important;
- color:#f5f7ff!important;font:900 13px/1.1 system-ui!important;
- letter-spacing:.1em!important;white-space:nowrap!important;text-decoration:none!important;
- box-shadow:0 6px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.1);
-}
-button.module-name-button{cursor:pointer}
-.module-center-home{justify-self:center!important;min-height:54px!important}
-.module-level-button{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- min-width:54px!important;min-height:44px!important;padding:7px 11px!important;
- border:1px solid #8FA9D3!important;border-radius:14px!important;
- background:linear-gradient(145deg,#344C70,#243752)!important;
- color:#F5F8FF!important;font:900 15px/1 system-ui!important;
- white-space:nowrap!important;box-shadow:0 0 0 2px rgba(143,169,211,.12);
-}
-.module-header-row,.module-name-wrap{display:none!important}
-@media(max-width:700px){
- .platform-home-wrap.module-top-wrap,.module-top-wrap{min-height:74px!important;padding:7px 0!important;margin-bottom:14px!important}
- .module-top-grid{min-height:58px!important;column-gap:5px!important}
- .module-name-button{min-height:43px!important;padding:6px 9px!important;font-size:11px!important;letter-spacing:.07em!important}
- .module-center-home{min-height:50px!important;padding:6px 12px 6px 7px!important;gap:7px!important}
- .module-center-home .platform-home-mark{width:30px!important;height:30px!important;font-size:16px!important}
- .module-center-home strong{font-size:11px!important}
- .module-center-home small{font-size:10px!important}
- .module-level-button{min-width:49px!important;min-height:42px!important;padding:6px 8px!important;font-size:14px!important}
-}
-
-
-/* Three-part header: identical side-button geometry, fixed centered LINGUA anchor. */
-.module-top-grid{
- grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
- column-gap:16px!important;
-}
-.module-slot-left{display:flex!important;justify-content:flex-start!important;min-width:0!important}
-.module-slot-right{display:flex!important;justify-content:flex-end!important;min-width:0!important}
-.module-name-button{
- width:140px!important;min-width:140px!important;max-width:140px!important;
- height:42px!important;min-height:42px!important;
- box-sizing:border-box!important;display:inline-flex!important;
- align-items:center!important;justify-content:center!important;
- padding:6px 8px!important;
- border:1px solid #8fa9d3!important;border-radius:14px!important;
- background:#293c58!important;color:#f5f8ff!important;
- box-shadow:0 4px 12px rgba(0,0,0,.2)!important;
- font-size:12px!important;letter-spacing:.07em!important;
-}
-.module-center-home{
- justify-self:center!important;
- width:210px!important;min-width:210px!important;max-width:210px!important;
- height:54px!important;min-height:54px!important;
- box-sizing:border-box!important;padding:6px 8px!important;gap:7px!important;
-}
-.module-center-home>span:last-child{align-items:center!important}
-.module-center-home .platform-home-mark{width:30px!important;height:30px!important;flex:0 0 30px!important}
-.module-center-home strong{font-size:11px!important}
-.module-center-home small{font-size:10px!important}
-.module-level-button{display:none!important}
-@media(max-width:700px){
- .module-top-grid{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;column-gap:16px!important}
- .module-name-button{width:140px!important;min-width:140px!important;max-width:140px!important;height:42px!important;min-height:42px!important}
- .module-center-home{width:210px!important;min-width:210px!important;max-width:210px!important;height:54px!important;min-height:54px!important}
-}
- 
-/* Aktif ders kodu: ders ekranında üst çubuğun sağında görünür. */
-.module-slot-right{visibility:visible!important;pointer-events:auto!important}
-.active-lesson-badge{
- display:inline-flex;align-items:center;justify-content:center;
- min-width:64px;min-height:42px;padding:7px 11px;
- border:1px solid #8fa9d3;border-radius:12px;
- background:#293c58;color:#f5f8ff;
- font-size:15px;font-weight:900;letter-spacing:.04em;
- white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2)
-}
-.active-lesson-badge[hidden]{display:none!important}
-@media(max-width:700px){
- .active-lesson-badge{min-width:52px;min-height:38px;padding:6px 8px;font-size:13px}
 }
 
 /* PATHWAY yazılı seviye ön değerlendirme */
@@ -631,83 +370,6 @@ button.module-name-button{cursor:pointer}
  .placement-intro h2{font-size:19px}
 }
 
-
-/* Tighten the gap between the module navigation and the level-return control. */
-.module-top-wrap,
-.platform-home-wrap.module-top-wrap{
-  min-height:56px!important;
-  height:56px!important;
-  padding:0!important;
-  margin:0!important;
-}
-.module-top-grid{min-height:56px!important;height:56px!important}
-@media(max-width:700px){
-  .module-top-wrap,
-  .platform-home-wrap.module-top-wrap{
-    min-height:56px!important;
-    height:56px!important;
-    padding:0!important;
-    margin:0!important;
-  }
-  .module-top-grid{min-height:56px!important;height:56px!important}
-}
-
-
-/* Consistent three-slot module header: rectangular controls and a truly centered LINGUA link. */
-.module-top-grid{
- display:grid!important;
- grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
- align-items:center!important;
- column-gap:clamp(4px,1.5vw,12px)!important;
- width:100%!important;
-}
-.module-slot-left,.module-slot-right{
- display:flex!important;
- align-items:center!important;
- min-width:0!important;
-}
-.module-slot-left{justify-content:flex-start!important}
-.module-slot-right{justify-content:flex-end!important}
-.module-name-button{
- width:clamp(88px,27vw,140px)!important;
- min-width:0!important;
- max-width:140px!important;
- height:clamp(42px,12vw,54px)!important;
- min-height:clamp(42px,12vw,54px)!important;
- padding:6px 8px!important;
- border-radius:14px!important;
- box-sizing:border-box!important;
- display:inline-flex!important;
- align-items:center!important;
- justify-content:center!important;
- white-space:nowrap!important;
-}
-.module-center-home{
- justify-self:center!important;
- width:clamp(130px,40vw,210px)!important;
- min-width:0!important;
- max-width:210px!important;
- height:clamp(48px,13vw,54px)!important;
- min-height:clamp(48px,13vw,54px)!important;
- box-sizing:border-box!important;
-}
-.active-lesson-badge{
- width:clamp(88px,27vw,140px)!important;
- min-width:0!important;
- max-width:140px!important;
- height:clamp(42px,12vw,54px)!important;
- min-height:clamp(42px,12vw,54px)!important;
- padding:6px 8px!important;
- border-radius:14px!important;
- box-sizing:border-box!important;
-}
-@media(max-width:700px){
- .module-top-grid{column-gap:clamp(4px,1.5vw,8px)!important}
- .module-name-button,.active-lesson-badge{font-size:clamp(11px,3.2vw,15px)!important}
- .module-center-home{padding:6px 8px!important;gap:7px!important}
-}
-
-
 /* Pathway four-skill practice controls use the same visual format as inline “Dinle” buttons. */
 .four-skill-practice .skill-controls button,
 .four-skill-practice .speaking-recorder button{
@@ -738,32 +400,12 @@ button.module-name-button{cursor:pointer}
  opacity:.55!important;
  cursor:not-allowed!important;
 }
-
-
-/* Centered LINGUA home control matches the two rectangular header buttons. */
-.module-center-home,
-.platform-home-link.module-center-home{
- border-radius:14px!important;
- border:2px solid #8fa9d3!important;
- background:#293c58!important;
- box-shadow:none!important;
- padding:5px 10px!important;
- gap:7px!important;
-}
-.module-center-home:hover{transform:none!important;border-color:#b7cdf3!important;background:#304765!important}
 .platform-home-logo{display:block;width:clamp(31px,8vw,42px);height:clamp(31px,8vw,42px);flex:0 0 auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.2))}
-.module-center-home>span:last-child{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.05;min-width:0}
-.module-center-home strong{font-size:clamp(10px,2.8vw,13px)!important;letter-spacing:.13em!important;font-weight:900!important}
-.module-center-home small{font-size:clamp(9px,2.4vw,11px)!important;margin-top:3px!important;white-space:nowrap}
 @media(max-width:700px){
- .module-center-home,.platform-home-link.module-center-home{border-radius:14px!important;padding:4px 7px!important;gap:5px!important}
  .platform-home-logo{width:clamp(29px,8vw,36px);height:clamp(29px,8vw,36px)}
- .module-center-home strong{font-size:clamp(9px,2.6vw,12px)!important}
- .module-center-home small{font-size:clamp(8px,2.2vw,10px)!important}
 }
 
 /* A1 lesson question-and-answer practice */
-
 
 /* Unified lesson skill layout: compact paired reading/listening and minimal speaking controls. */
 .four-skill-practice .reading-listening-workshop .skill-transcript{line-height:1.55}
@@ -772,13 +414,11 @@ button.module-name-button{cursor:pointer}
 .four-skill-practice .speaking-workshop .speaking-recorder{margin:8px 0;padding:0;border:0;background:transparent}
 .four-skill-practice .writing-workshop{margin-top:16px}
 
-
 /* Retake control sits directly beside the completed-test status button. */
 .quiz-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
 .quiz-actions button{margin:0!important}
 .quiz-actions #resetQuiz{background:#263e63!important;border:1px solid #9bbaff!important;color:#fff!important;font-weight:800!important}
 .quiz-actions #resetQuiz[hidden]{display:none!important}
-
 
 /* Each lesson sub-group is a distinct, readable inner study window. */
 .topic-inner-window{display:grid;gap:12px;margin:12px 0 18px;padding:12px;border:1px solid #52627e;border-radius:16px;background:linear-gradient(145deg,#1d2a40,#172235);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
@@ -792,7 +432,6 @@ button.module-name-button{cursor:pointer}
 .phrase-item.inner-study-window{margin:10px 0;padding:12px;border:1px solid #465875;border-radius:12px;background:#202e46}
 .phrase-context:empty{display:none}
 
-
 /* A1-01 trial lesson: four ordered windows, with one continuous explanation. */
 .lesson-explanation-window,.lesson-examples-window{margin:16px 0;padding:16px;border:1px solid #52627e;border-radius:16px;background:linear-gradient(145deg,#202c43,#182235);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
 .lesson-explanation-window>h3,.lesson-examples-window>h3{margin:0 0 12px;font-size:19px;color:#f5f7ff}
@@ -801,7 +440,6 @@ button.module-name-button{cursor:pointer}
 .lesson-explanation-window .lesson-outcome{padding:10px 12px;border-left:3px solid #8fa9d3;border-radius:7px;background:rgba(143,169,211,.09)}
 .lesson-window-intro{margin:0 0 12px;color:#b9c7dc;font-size:13px;line-height:1.55}
 .lesson-examples-window .sentence-example{margin:9px 0}
-
 
 /* Desktop chart alignment: keep labels, bars and values on one stable grid. */
 #skillBars,#levelBars{
@@ -868,7 +506,6 @@ button.module-name-button{cursor:pointer}
  }
  #skillBars .barline>b,#levelBars .barline>b{min-width:3em!important;font-size:12px!important}
 }
-
 
 /* PATHWAY desktop layout correction: stable lesson cards and chart columns. */
 @media (min-width: 701px) {
@@ -965,7 +602,6 @@ button.module-name-button{cursor:pointer}
   }
 }
 
-
 /* PATHWAY unified viewport and content alignment: shared by the home, level and lesson views. */
 html,html body{
   width:100%!important;
@@ -998,22 +634,6 @@ html body>.module-shell{
   padding:0!important;
   box-sizing:border-box!important;
   overflow:hidden!important;
-}
-.module-shell>.module-top-wrap{
-  flex:0 0 56px!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  margin:0!important;
-  box-sizing:border-box!important;
-}
-.module-shell>.module-top-wrap>.module-top-grid{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  box-sizing:border-box!important;
 }
 .module-shell>#globalBackButton{
   flex:0 0 auto!important;
@@ -1070,12 +690,6 @@ html body>.module-shell{
 }
 @media(max-width:700px){
   html body{padding-left:12px!important;padding-right:12px!important}
-  .module-shell>.module-top-wrap,
-  .module-shell>.module-top-wrap>.module-top-grid{
-    flex-basis:56px!important;
-    height:56px!important;
-    min-height:56px!important;
-  }
   .module-shell>#courseGrid.level-view{
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
     column-gap:10px!important;
@@ -1087,318 +701,6 @@ html body>.module-shell{
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
-
-
-
-
-/* PATHWAY header: mirror the exact shared LEXIS / CONTEXT three-part header. */
-.module-shell>.module-top-wrap{
-  position:sticky!important;
-  top:0!important;
-  z-index:300!important;
-  display:block!important;
-  flex:0 0 76px!important;
-  width:100%!important;
-  height:76px!important;
-  min-height:76px!important;
-  max-width:100%!important;
-  margin:0 0 16px!important;
-  padding:0!important;
-  box-sizing:border-box!important;
-  background:linear-gradient(180deg,rgba(20,29,46,.98),rgba(20,29,46,.92))!important;
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
-}
-.module-shell>.module-top-wrap>.module-top-grid{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,360px) minmax(0,1fr)!important;
-  align-items:center!important;
-  column-gap:8px!important;
-  width:100%!important;
-  height:76px!important;
-  min-height:76px!important;
-  max-width:100%!important;
-  margin:0!important;
-  padding:0!important;
-  box-sizing:border-box!important;
-}
-.module-shell>.module-top-wrap .module-slot-left,
-.module-shell>.module-top-wrap .module-slot-right{
-  display:flex!important;
-  align-items:center!important;
-  min-width:0!important;
-}
-.module-shell>.module-top-wrap .module-slot-left{justify-content:flex-start!important}
-.module-shell>.module-top-wrap .module-slot-right{justify-content:flex-end!important}
-.module-shell>.module-top-wrap .module-name-button{
-  width:140px!important;
-  min-width:140px!important;
-  max-width:140px!important;
-  height:42px!important;
-  min-height:42px!important;
-  box-sizing:border-box!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  padding:6px 8px!important;
-  border:1px solid #8fa9d3!important;
-  border-radius:14px!important;
-  background:#293c58!important;
-  color:#f5f8ff!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.2)!important;
-  font-size:12px!important;
-  letter-spacing:.07em!important;
-  white-space:nowrap!important;
-}
-.module-shell>.module-top-wrap .module-center-home{
-  position:relative!important;
-  justify-self:center!important;
-  align-self:center!important;
-  display:flex!important;
-  width:min(360px,42vw)!important;
-  min-width:0!important;
-  max-width:360px!important;
-  height:76px!important;
-  min-height:76px!important;
-  max-height:76px!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:hidden!important;
-  border:0!important;
-  border-radius:8px!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  box-sizing:border-box!important;
-}
-.module-shell>.module-top-wrap .module-brand-image{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-height:76px!important;
-  object-fit:cover!important;
-  object-position:center 51%!important;
-}
-@media(max-width:700px){
-  .module-shell>.module-top-wrap{
-    flex-basis:74px!important;
-    height:74px!important;
-    min-height:74px!important;
-    margin-bottom:14px!important;
-    padding:0!important;
-  }
-  .module-shell>.module-top-wrap>.module-top-grid{
-    height:74px!important;
-    min-height:74px!important;
-    grid-template-columns:minmax(0,1fr) minmax(0,250px) minmax(0,1fr)!important;
-    column-gap:5px!important;
-  }
-  .module-shell>.module-top-wrap .module-name-button{
-    width:clamp(88px,27vw,140px)!important;
-    min-width:0!important;
-    max-width:140px!important;
-    height:42px!important;
-    min-height:42px!important;
-    font-size:clamp(11px,3.2vw,15px)!important;
-  }
-  .module-shell>.module-top-wrap .module-center-home{
-    width:min(250px,43vw)!important;
-    min-width:0!important;
-    max-width:250px!important;
-    height:62px!important;
-    min-height:62px!important;
-    max-height:62px!important;
-  }
-  .module-shell>.module-top-wrap .module-brand-image{max-height:62px!important}
-}
-@media(max-width:380px){
-  .module-shell>.module-top-wrap>.module-top-grid{
-    grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr)!important;
-  }
-  .module-shell>.module-top-wrap .module-center-home{
-    width:120px!important;
-    min-width:120px!important;
-    max-width:120px!important;
-    height:52px!important;
-    min-height:52px!important;
-    max-height:52px!important;
-  }
-  .module-shell>.module-top-wrap .module-brand-image{max-height:52px!important}
-}
-
-
-/* Final logo sizing: use the same wide, unframed brand mark as CONTEXT. */
-.module-shell nav.module-top-wrap .module-top-grid>a.module-center-home{
-  display:block!important;
-  justify-self:center!important;
-  align-self:center!important;
-  width:360px!important;
-  min-width:360px!important;
-  max-width:360px!important;
-  height:76px!important;
-  min-height:76px!important;
-  max-height:76px!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:hidden!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  box-sizing:border-box!important;
-}
-.module-shell nav.module-top-wrap .module-top-grid>a.module-center-home>img.module-brand-image{
-  display:block!important;
-  width:100%!important;
-  min-width:100%!important;
-  max-width:100%!important;
-  height:100%!important;
-  min-height:100%!important;
-  max-height:100%!important;
-  margin:0!important;
-  padding:0!important;
-  object-fit:cover!important;
-  object-position:center 51%!important;
-}
-@media(max-width:700px){
-  .module-shell nav.module-top-wrap .module-top-grid>a.module-center-home{
-    width:min(250px,43vw)!important;min-width:0!important;max-width:250px!important;
-    height:62px!important;min-height:62px!important;max-height:62px!important;
-  }
-}
-@media(max-width:380px){
-  .module-shell nav.module-top-wrap .module-top-grid>a.module-center-home{
-    width:120px!important;min-width:120px!important;max-width:120px!important;
-    height:52px!important;min-height:52px!important;max-height:52px!important;
-  }
-}
-
-
-/* Match the PATHWAY and Levels controls exactly in the shared header. */
-.module-shell>.module-top-wrap .module-name-button,
-.module-shell>.module-top-wrap .active-lesson-badge{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  width:140px!important;
-  min-width:140px!important;
-  max-width:140px!important;
-  height:54px!important;
-  min-height:54px!important;
-  max-height:54px!important;
-  padding:6px 8px!important;
-  border:1px solid #8fa9d3!important;
-  border-radius:14px!important;
-  font-size:14px!important;
-  line-height:1!important;
-}
-.module-shell>.module-top-wrap .active-lesson-badge[hidden]{display:none!important}
-@media(max-width:700px){
-  .module-shell>.module-top-wrap .module-name-button,
-  .module-shell>.module-top-wrap .active-lesson-badge{
-    width:clamp(88px,27vw,140px)!important;
-    min-width:clamp(88px,27vw,140px)!important;
-    max-width:140px!important;
-    height:clamp(42px,12vw,54px)!important;
-    min-height:clamp(42px,12vw,54px)!important;
-    max-height:54px!important;
-    font-size:clamp(11px,3.2vw,15px)!important;
-  }
-}
-
-
-/* One shared control component for the left PATHWAY and right Levels labels. */
-.module-shell>.module-top-wrap #homeNav,
-.module-shell>.module-top-wrap #activeLessonBadge{
-  -webkit-appearance:none!important;
-  appearance:none!important;
-  display:inline-flex!important;
-  flex:0 0 140px!important;
-  align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  width:140px!important;
-  min-width:140px!important;
-  max-width:140px!important;
-  height:54px!important;
-  min-height:54px!important;
-  max-height:54px!important;
-  margin:0!important;
-  padding:0 8px!important;
-  border:1px solid #8fa9d3!important;
-  border-radius:14px!important;
-  background:linear-gradient(145deg,#344c70,#243752)!important;
-  color:#f5f8ff!important;
-  font:900 14px/1 system-ui,sans-serif!important;
-  letter-spacing:.04em!important;
-  text-align:center!important;
-  white-space:nowrap!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.2)!important;
-}
-.module-shell>.module-top-wrap .module-slot-left,
-.module-shell>.module-top-wrap .module-slot-right{
-  display:flex!important;
-  align-items:center!important;
-  min-width:140px!important;
-  width:140px!important;
-  height:54px!important;
-  flex:0 0 140px!important;
-  box-sizing:border-box!important;
-}
-.module-shell>.module-top-wrap .module-slot-left{justify-content:flex-start!important}
-.module-shell>.module-top-wrap .module-slot-right{justify-content:flex-end!important}
-.module-shell>.module-top-wrap #activeLessonBadge[hidden]{display:none!important}
-@media(max-width:700px){
-  .module-shell>.module-top-wrap #homeNav,
-  .module-shell>.module-top-wrap #activeLessonBadge{
-    flex-basis:clamp(88px,27vw,140px)!important;
-    width:clamp(88px,27vw,140px)!important;
-    min-width:clamp(88px,27vw,140px)!important;
-    max-width:140px!important;
-    height:clamp(42px,12vw,54px)!important;
-    min-height:clamp(42px,12vw,54px)!important;
-    max-height:54px!important;
-    font-size:clamp(11px,3.2vw,14px)!important;
-  }
-  .module-shell>.module-top-wrap .module-slot-left,
-  .module-shell>.module-top-wrap .module-slot-right{
-    width:clamp(88px,27vw,140px)!important;
-    min-width:clamp(88px,27vw,140px)!important;
-    flex-basis:clamp(88px,27vw,140px)!important;
-    height:clamp(42px,12vw,54px)!important;
-  }
-}
-
-
-/* Keep the PATHWAY “Seviyeler” control at the far-right edge of the header. */
-.module-shell>.module-top-wrap>.module-top-grid{
-  position:relative!important;
-}
-.module-shell>.module-top-wrap .module-slot-right{
-  position:absolute!important;
-  top:50%!important;
-  right:0!important;
-  transform:translateY(-50%)!important;
-  display:flex!important;
-  justify-content:flex-end!important;
-  align-items:center!important;
-  width:140px!important;
-  min-width:140px!important;
-  max-width:140px!important;
-  height:54px!important;
-  margin:0!important;
-  padding:0!important;
-  z-index:2!important;
-}
-@media(max-width:700px){
-  .module-shell>.module-top-wrap .module-slot-right{
-    width:clamp(88px,27vw,140px)!important;
-    min-width:clamp(88px,27vw,140px)!important;
-    max-width:140px!important;
-    height:54px!important;
-  }
-}
-
 
 /* A1/A2 guided practice inside the bilingual examples stage. */
 .lesson-practice-block{margin-top:14px;padding:14px;border:1px solid #52627e;border-radius:13px;background:linear-gradient(145deg,#253651,#1b2940)}
@@ -1421,135 +723,9 @@ html body>.module-shell{
 .lesson-explanation-window>p,.lesson-examples-window>p,.quiz>p{line-height:1.7}
 .lesson-practice-block{border:0;border-top:1px solid #465875;border-radius:0;background:transparent;box-shadow:none;padding:14px 0 0;margin-top:14px}
 .lesson-practice-block h4{font-size:14px;color:#c9d8ef}
-
-
-/* PATHWAY header controls share identical dimensions on desktop and mobile. */
-.module-shell>.module-top-wrap .pathway-header-side-control{
-  -webkit-appearance:none!important;
-  appearance:none!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:0 0 150px!important;
-  box-sizing:border-box!important;
-  width:150px!important;
-  min-width:150px!important;
-  max-width:150px!important;
-  height:54px!important;
-  min-height:54px!important;
-  max-height:54px!important;
-  margin:0!important;
-  padding:0 10px!important;
-  border:1px solid #8fa9d3!important;
-  border-radius:14px!important;
-  background:linear-gradient(145deg,#344c70,#243752)!important;
-  color:#f5f8ff!important;
-  font-family:system-ui,sans-serif!important;
-  font-size:14px!important;
-  font-weight:900!important;
-  line-height:1!important;
-  letter-spacing:.04em!important;
-  text-align:center!important;
-  white-space:nowrap!important;
-  overflow:hidden!important;
-  text-overflow:ellipsis!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.2)!important;
-}
-.module-shell>.module-top-wrap .pathway-header-side-control[hidden]{
-  display:none!important;
-}
-@media(max-width:700px){
-  .module-shell>.module-top-wrap .pathway-header-side-control{
-    flex-basis:clamp(88px,27vw,150px)!important;
-    width:clamp(88px,27vw,150px)!important;
-    min-width:clamp(88px,27vw,150px)!important;
-    max-width:150px!important;
-    height:clamp(42px,12vw,54px)!important;
-    min-height:clamp(42px,12vw,54px)!important;
-    max-height:54px!important;
-    font-size:clamp(11px,3.2vw,14px)!important;
-  }
-}
-
-
-/* PATHWAY header containment: keep the LINGUA logo inside its own sticky top bar. */
-html body>.module-shell>.module-top-wrap{
-  position:sticky!important;
-  top:0!important;
-  z-index:300!important;
-  display:block!important;
-  flex:0 0 64px!important;
-  width:100%!important;
-  height:64px!important;
-  min-height:64px!important;
-  max-height:64px!important;
-  margin:0 0 8px!important;
-  padding:0!important;
-  overflow:hidden!important;
-  box-sizing:border-box!important;
-}
-html body>.module-shell>.module-top-wrap>.module-top-grid{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)!important;
-  align-items:center!important;
-  width:100%!important;
-  height:100%!important;
-  min-height:0!important;
-  max-height:100%!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:hidden!important;
-  box-sizing:border-box!important;
-}
-html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home{
-  display:flex!important;
-  justify-self:center!important;
-  align-self:center!important;
-  flex:0 0 auto!important;
-  width:clamp(150px,28vw,260px)!important;
-  min-width:0!important;
-  max-width:100%!important;
-  height:54px!important;
-  min-height:0!important;
-  max-height:54px!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:hidden!important;
-  border:0!important;
-  border-radius:8px!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  box-sizing:border-box!important;
-}
-html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home>.module-brand-image{
-  display:block!important;
-  flex:0 1 auto!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  height:100%!important;
-  min-height:0!important;
-  max-height:100%!important;
-  object-fit:contain!important;
-  object-position:center!important;
-}
-html body>.module-shell>.module-top-wrap .module-slot-left,
-html body>.module-shell>.module-top-wrap .module-slot-right{
-  display:flex!important;
-  align-items:center!important;
-  min-width:0!important;
-  overflow:hidden!important;
-}
-html body>.module-shell>.module-top-wrap .module-slot-left{justify-content:flex-start!important}
-html body>.module-shell>.module-top-wrap .module-slot-right{justify-content:flex-end!important}
 html body>.module-shell>#globalBackButton,
 html body>.module-shell>#courseGrid,
 html body>.module-shell>#lessonDetail{
   position:relative!important;
   z-index:1!important;
-}
-@media(max-width:700px){
-  html body>.module-shell>.module-top-wrap>.module-top-grid>.module-center-home{
-    width:clamp(120px,36vw,170px)!important;
-  }
 }
