@@ -86,7 +86,7 @@ button:not(:disabled):active{transform:translateY(1px)}
 
 /* Clickable LINGUA logo header shared by all learning modules. */
 .module-brand-bar{
-  position:relative;left:50%;width:100vw;max-width:none;margin:0 0 18px;padding:0;
+  position:relative;left:50%;width:90vw;max-width:90vw;margin:0 0 18px;padding:0;
   transform:translateX(-50%);display:flex;align-items:center;justify-content:center;
   line-height:0;background:#061b4b;border-bottom:1px solid rgba(145,184,255,.22);
   box-shadow:0 8px 24px rgba(0,0,0,.18)
