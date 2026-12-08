@@ -1875,3 +1875,26 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(sw.includes("lingua-platform-v125")&&sw.includes("./lexis/css/app.css?v=12"));
 });
 
+
+
+test("All three LINGUA module headers share the reference three-slot layout", () => {
+  const theme = read("css/theme.css");
+  const lexis = read("lexis/index.html");
+  const context = read("context/index.html");
+  const pathway = read("pathway/index.html");
+  const sw = read("sw.js");
+  assert.match(theme, /grid-template-columns:minmax\(0,1fr\) minmax\(0,1\.34fr\) minmax\(0,1fr\)/);
+  assert.match(theme, /height:clamp\(112px,14\.5vw,192px\)!important/);
+  assert.match(theme, /object-fit:contain!important/);
+  assert.match(theme, /@media\(max-width:700px\)/);
+  for (const html of [lexis, context, pathway]) {
+    assert.match(html, /module-center-home/);
+    assert.match(html, /module-brand-image/);
+    assert.match(html, /theme\.css\?v=7/);
+  }
+  assert.match(lexis, /module-header-level-link/);
+  assert.match(context, /module-header-level-link/);
+  assert.match(pathway, /pathway-header-side-control/);
+  assert.match(sw, /lingua-platform-v127/);
+  assert.match(sw, /\.\/css\/theme\.css\?v=7/);
+});
