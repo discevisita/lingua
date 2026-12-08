@@ -1875,3 +1875,15 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(sw.includes("lingua-platform-v125")&&sw.includes("./lexis/css/app.css?v=12"));
 });
 
+
+
+test("Lexis category tiles use compact height without clipping multi-line labels", () => {
+  const css = read("lexis/css/app.css");
+  const html = read("lexis/index.html");
+  const sw = read("sw.js");
+  assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:14px 10px!important;line-height:1\.15!important;white-space:normal!important/);
+  assert.match(css, /@media\(max-width:700px\)\{\.tabs\{gap:7px!important\}\.tabs button\{min-height:0!important;padding:12px 8px!important;line-height:1\.15!important\}\}/);
+  assert.match(html, /app\.css\?v=13/);
+  assert.match(sw, /lingua-platform-v126/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=13/);
+});
