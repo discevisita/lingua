@@ -801,3 +801,70 @@ button.module-name-button{cursor:pointer}
 .lesson-explanation-window .lesson-outcome{padding:10px 12px;border-left:3px solid #8fa9d3;border-radius:7px;background:rgba(143,169,211,.09)}
 .lesson-window-intro{margin:0 0 12px;color:#b9c7dc;font-size:13px;line-height:1.55}
 .lesson-examples-window .sentence-example{margin:9px 0}
+
+
+/* Desktop chart alignment: keep labels, bars and values on one stable grid. */
+#skillBars,#levelBars{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:12px!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#skillBars .barline,#levelBars .barline{
+ display:grid!important;
+ grid-template-columns:minmax(104px,160px) minmax(0,1fr) max-content!important;
+ align-items:center!important;
+ column-gap:12px!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#skillBars .barline>span,#levelBars .barline>span{
+ min-width:0!important;
+ max-width:100%!important;
+ overflow-wrap:anywhere!important;
+ line-height:1.35!important;
+}
+#skillBars .barline .track,#levelBars .barline .track{
+ display:block!important;
+ position:relative!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ height:10px!important;
+ overflow:hidden!important;
+ border-radius:999px!important;
+ box-sizing:border-box!important;
+}
+#skillBars .barline .track>i,#levelBars .barline .track>i{
+ display:block!important;
+ height:100%!important;
+ max-width:100%!important;
+ border-radius:inherit!important;
+ box-sizing:border-box!important;
+}
+#skillBars .barline>b,#levelBars .barline>b{
+ display:block!important;
+ min-width:3.5em!important;
+ text-align:right!important;
+ white-space:nowrap!important;
+ font-variant-numeric:tabular-nums!important;
+}
+@media(min-width:701px){
+ .module-shell{width:min(100%,1180px)!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+ .module-shell #skillBars .barline,.module-shell #levelBars .barline{
+  grid-template-columns:minmax(140px,190px) minmax(0,1fr) max-content!important;
+  column-gap:16px!important;
+ }
+}
+@media(max-width:420px){
+ #skillBars .barline,#levelBars .barline{
+  grid-template-columns:minmax(78px,104px) minmax(0,1fr) max-content!important;
+  column-gap:8px!important;
+ }
+ #skillBars .barline>b,#levelBars .barline>b{min-width:3em!important;font-size:12px!important}
+}
