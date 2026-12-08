@@ -1331,3 +1331,37 @@ test("A1/A2 lessons show the actual lesson title inside the first independent wi
   assert.ok(css.includes(".lesson-explanation-window,.lesson-examples-window,.quiz{") && css.includes("border:1px solid"));
   assert.ok(css.includes(".lesson-practice-block{border:0"));
 });
+
+
+test("Context vocabulary entries missing from the story fallback now have grounded bilingual examples", () => {
+  const dataWindow = {};
+  const storyWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: dataWindow }, { timeout: 5000 });
+  vm.runInNewContext(read("context/stories.js"), { window: storyWindow }, { timeout: 5000 });
+  const expected = {
+    subway: "I'm looking for the nearest subway station.",
+    yogurt: "We have yogurt, cheese and cooked vegetables.",
+    recognize: "An elderly woman opened the door and immediately recognized the coat."
+  };
+  for (const [front, sentence] of Object.entries(expected)) {
+    const card = dataWindow.CONTEXT_VOCABULARY.find(item => item.front === front);
+    assert.ok(card, "Missing Context vocabulary card: " + front);
+    assert.equal(card.example, sentence, "Context example must match a source story: " + front);
+    assert.ok(card.translation, "Missing Turkish translation: " + front);
+    assert.ok(storyWindow.A2_STORIES.some(story => story.text.includes(sentence)), "Example must be grounded in a Context story: " + front);
+  }
+});
+
+test("Lexis part-of-speech hints use American spelling for favorite", () => {
+  const source = read("lexis/js/app.js");
+  assert.match(source, /"favorite"/);
+  assert.doesNotMatch(source, /"favourite"/);
+});
+
+test("Lexis word filtering retains frequency priority after search, letter, and category filters", () => {
+  const source = read("lexis/js/app.js");
+  assert.match(source, /const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\)\.filter\(x=>/);
+  assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/);
+  assert.match(source, /uniqueRows\.sort\(\(a,b\)=>\(wordDisplayRank\.get\(norm\(a\.c\.front\)\)\?\?Number\.MAX_SAFE_INTEGER\)/);
+  assert.match(source, /wordSort\.value='priority'/);
+});
