@@ -573,22 +573,11 @@ test("module pages share a responsive desktop content width and grid standard", 
   assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
 
-test("Lexis, Context, and Pathway load the shared three-slot header component", () => {
+test("All learning modules omit the former logo header row", () => {
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
-    assert.match(html, /<lingua-module-header/);
-    assert.match(html, /module-header\.css\?v=/);
-    assert.match(html, /shared\/components\/module-header\.js\?v=3/);
+    assert.doesNotMatch(html, /lingua-module-header|module-header\.css|module-header\.js/);
   }
-  const component = read("shared/components/module-header.js");
-  const css = read("css/module-header.css");
-  assert.match(component, /class LinguaModuleHeader extends HTMLElement/);
-  assert.match(component, /module-slot-left/);
-  assert.match(component, /module-slot-right/);
-  assert.match(component, /href="\.\.\/"[\s\S]*?src="\.\.\/lingua-logo\.jpg"/);
-  assert.match(css, /grid-template-columns:minmax\(0,1fr\) minmax\(0,auto\) minmax\(0,1fr\)/);
-  assert.match(css, /height:64px!important/);
-  assert.match(css, /background:#101b2d!important/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -1093,11 +1082,10 @@ test("LINGUA homepage emblem and compact responsive layout follow supplied refer
 });
 
 
-test("Shared module header displays a clickable LINGUA logo linking to the home page", () => {
-  const component = read("shared/components/module-header.js");
-  assert.match(component, /class="module-center-home" href="\.\.\//);
-  assert.match(component, /src="\.\.\/lingua-logo\.jpg"/);
-  assert.match(component, /alt="LINGUA English Learning Platform"/);
+test("Learning modules no longer render a clickable logo header", () => {
+  for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
+    assert.doesNotMatch(read(file), /lingua-module-header|module-center-home|module-brand-image/);
+  }
 });
 test("Pathway removes per-topic speaking assignments and puts lesson-specific examples in the Reading transcript", () => {
   const app = read("pathway/js/app.js");
@@ -1407,15 +1395,10 @@ test("Context paired reading controls have equal responsive hit targets", () => 
 });
 
 
-test("Shared header component preserves Pathway controls and optional right slot", () => {
-  const component = read("shared/components/module-header.js");
-  const css = read("css/module-header.css");
-  assert.match(component, /id="homeNav"/);
-  assert.match(component, /id="activeLessonBadge"/);
-  assert.match(component, /right-control/);
-  assert.match(css, /position:absolute!important;top:50%!important/);
-  assert.match(css, /module-slot-right:empty/);
-  assert.match(css, /width:150px!important/);
+test("Pathway navigation works without the removed logo header controls", () => {
+  const app = read("pathway/js/app.js");
+  assert.doesNotMatch(app, /\$\("homeNav"\)|activeLessonBadge/);
+  assert.match(app, /globalBackButton/);
 });
 test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
@@ -1556,15 +1539,10 @@ test("Oxford batch 6 CEFR levels and American-English senses are accurate", () =
 });
 
 
-test("Shared header CSS keeps Pathway sizing, slightly enlarges Lexis and Context, and edge-aligns controls", () => {
-  const css = read("css/module-header.css");
-  assert.match(css, /height:64px!important/);
-  assert.ok(css.includes("left:0!important"));
-  assert.ok(css.includes("right:0!important"));
-  assert.match(css, /module-center-home[\s\S]*?width:144px!important/);
-  assert.match(css, /lingua-module-header\[variant="module"\][\s\S]*?width:160px!important/);
-  assert.match(css, /module-brand-image[\s\S]*?object-fit:contain!important/);
-  assert.match(css, /module-slot-right\{[\s\S]*?z-index:2!important/);
+test("Module pages do not load the former shared logo header stylesheet", () => {
+  for (const file of ["pathway/index.html", "lexis/index.html", "context/index.html"]) {
+    assert.doesNotMatch(read(file), /module-header\.css/);
+  }
 });
 test("Lexis shared word data preserves strict integrity and exposes legacy metadata debt", () => {
   const lexicalWindow = {};
