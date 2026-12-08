@@ -1204,3 +1204,27 @@ test("A1-1 greeting lesson is first, focused, and has its own communicative prac
     assert.ok(lexical.includes(phrase), "Lexis should include " + phrase);
   }
 });
+
+test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage format", () => {
+  const source = read("pathway/js/app.js");
+  const match = source.match(/const a2Lessons=(\\[[\\s\\S]*?\\]);\\n a2Lessons\\.forEach/);
+  assert.ok(match, "the curated A2 lesson data should be present");
+  const lessons = JSON.parse(match[1]);
+  assert.equal(lessons.length, 22, "A2 should contain only the 22 approved A2 topics");
+  assert.ok(lessons.every((lesson) => lesson.level === "A2"), "every curated lesson must be A2");
+  assert.ok(lessons.every((lesson) => lesson.category === "grammar"), "the curated list must not contain higher-level add-on topics");
+  for (const lesson of lessons) {
+    assert.equal(lesson.units.length, 1, lesson.title + " should have a structured explanation unit");
+    assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m && lesson.units[0].t);
+    assert.equal(lesson.units[0].x.length, 4, lesson.title + " should have four bilingual examples");
+    assert.equal(lesson.quiz.length, 5, lesson.title + " should have five assessment questions");
+    for (const question of lesson.quiz) {
+      assert.ok(question.a >= 0 && question.a < question.opts.length);
+      assert.equal(new Set(question.opts).size, question.opts.length, "answer choices must be distinct");
+      assert.ok(question.why);
+    }
+  }
+  assert.ok(source.includes('const isCoreLesson=isA1||isA2;'), "A2 should use the same lesson content windows as A1");
+  assert.ok(source.includes('(isA2?buildA1QuestionAnswerPractice(l):"")'), "A2 should include guided question-and-answer practice");
+  assert.ok(source.includes('if(l.level==="A1"||l.level==="A2")'), "A2 should render the same explanation and example windows");
+});
