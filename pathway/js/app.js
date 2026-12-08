@@ -1354,6 +1354,13 @@ for(const [id,data] of Object.entries(a1SystematicCourse)){
  lesson.conversationQA=lesson.quiz.map(q=>({q:q.q,answer:q.opts[q.a],why:q.why}));
  lesson.cardDescription=data.goal;
 }
+// Keep all A1 topic representations aligned with the authoritative systematic lesson units.
+for(const id of Object.keys(a1SystematicCourse)){
+ const lesson=lessons.find(item=>item.id===id);
+ topicDetails[id]=lesson.units.map(unit=>[unit.e,unit.f,unit.x]);
+ topicClarity[id]=lesson.units.map(unit=>unit.c);
+ topicCoaching[id]=lesson.units.map(unit=>[unit.c,unit.m,unit.t]);
+}
 if(Object.keys(a1SystematicCourse).length!==20) throw new Error("Expected 20 A1 lesson definitions.");
 for(const [id,checks] of Object.entries(a1QuizChecks)){quizExtension[id]=[]; if(checks.length<5)throw new Error("Insufficient lesson assessment: "+id);}
 
@@ -1686,6 +1693,24 @@ for(const lesson of lessons){
 
 /* Final quality audit: bring every Pathway lesson to a minimum of six editorial questions. */
 const finalAssessmentExpansion={
+"a1-09":[
+{q:"You are from Ankara. Which sentence says this naturally?",opts:["I'm from Ankara.","I from Ankara.","I have from Ankara."],a:0,why:"I'm from + place kişinin nereli olduğunu belirtir."}
+],
+"a1-06":[
+{q:"Maria is my friend. I see ___.",opts:["she","her","hers"],a:1,why:"See fiilinden sonra nesne zamiri her kullanılır."}
+],
+"a1-05":[
+{q:"___ bag here is mine.",opts:["This","Those","These"],a:0,why:"Yakındaki tekil nesneyi göstermek için this kullanılır."}
+],
+"a1-07":[
+{q:"___ they got any children?",opts:["Has","Have","Are"],a:1,why:"Have got sorusunda they ile have başa gelir."}
+],
+"a1-01":[
+{q:"My sister ___ coffee every morning.",opts:["drink","drinks","drinking"],a:1,why:"My sister üçüncü tekil şahıstır; olumlu Simple Present fiiline -s eklenir."}
+],
+"a1-08":[
+{q:"___ your brother play tennis?",opts:["Do","Does","Is"],a:1,why:"Your brother tekil üçüncü şahıstır; Simple Present sorusunda does kullanılır."}
+],
 "a1-10":[
 {q:"We ___ ready for the meeting.",opts:["are","is","am"],a:0,why:"We çoğul özne olarak are ile kullanılır."},
 {q:"My brother ___ 20 years old.",opts:["is","are","am"],a:0,why:"My brother tekil üçüncü şahıstır; yaş bildirirken is kullanılır."}
