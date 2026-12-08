@@ -731,6 +731,7 @@ html body>.module-shell>#lessonDetail{
 
 
 /* Compact Pathway location row with matching pill badges */
-.pathway-context-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:25px;margin:0 2px;padding:0 2px;box-sizing:border-box}
-.pathway-context-bar .pathway-context-badge{display:inline-flex;align-items:center;justify-content:center;min-height:20px;padding:1px 7px;box-sizing:border-box;border:1px solid #7186a8;border-radius:999px;background:#263956;color:#e7efff;font-size:10px;font-weight:850;letter-spacing:.02em;line-height:1;text-align:center;white-space:nowrap}
-@media(max-width:370px){.pathway-context-bar{min-height:23px;gap:4px}.pathway-context-bar .pathway-context-badge{min-height:19px;padding:1px 6px;font-size:9px}}
+.pathway-context-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;margin:0 2px;padding:0 2px;box-sizing:border-box}
+.pathway-context-bar .pathway-context-badge{display:inline-flex;flex:0 0 auto!important;align-items:center;justify-content:center;width:max-content!important;min-width:0!important;max-width:fit-content!important;min-height:27px;padding:3px 10px;box-sizing:border-box;border:1px solid #7186a8;border-radius:999px;background:#263956;color:#e7efff;font-size:12px;font-weight:850;letter-spacing:.03em;line-height:1.1;text-align:center;white-space:nowrap}
+.pathway-context-bar .pathway-context-badge:first-child{min-height:29px;padding:3px 12px;font-size:13px}
+@media(max-width:370px){.pathway-context-bar{min-height:32px;gap:6px}.pathway-context-bar .pathway-context-badge{min-height:25px;padding:3px 8px;font-size:11px}.pathway-context-bar .pathway-context-badge:first-child{min-height:27px;padding:3px 10px;font-size:12px}}
