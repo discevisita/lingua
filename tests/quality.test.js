@@ -1007,6 +1007,23 @@ test("Lexis displays each repeated word, phrase, and full sentence only once", (
 });
 
 
+test("all Lexis word cards have SUBTLEX priority, including previously omitted words", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const priority = window.WORD_DISPLAY_PRIORITY.map(word => String(word).toLowerCase());
+  const rank = new Map(priority.map((word, index) => [word, index]));
+  for (const card of window.DECKS.words) {
+    assert.ok(rank.has(String(card.front).toLowerCase()), "Missing frequency priority: " + card.front);
+  }
+  const sunday = window.DECKS.words.find(card => card.front === "sunday");
+  const parmesan = window.DECKS.words.find(card => card.front === "parmesan");
+  assert.equal(sunday.frequencyCount, 2206);
+  assert.equal(parmesan.frequencyCount, 57);
+  assert.equal(sunday.frequencySource, "SUBTLEX-US");
+  assert.equal(parmesan.frequencySource, "SUBTLEX-US");
+  assert.ok(rank.get("sunday") < rank.get("parmesan"), "SUBTLEX-US count order must place Sunday before Parmesan");
+});
+
 test("Lexis frequency priority list contains no duplicate entries", () => {
   const data = read("shared/data/language-data.js");
   const marker = "window.WORD_DISPLAY_PRIORITY = ";
