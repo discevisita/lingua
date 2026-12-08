@@ -1388,7 +1388,7 @@ test("PATHWAY left and right header controls share fixed responsive dimensions",
 });
 
 
-test("Oxford 3000 expansion adds 50 complete bilingual cards and frequency-ranked priority", () => {
+test("Oxford 3000 expansion adds 100 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
