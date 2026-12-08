@@ -2042,9 +2042,9 @@ function buildA1Lesson01Content(l){
   ["Where are you from?","Nerelisin?"],
   ["How old are you?","Kaç yaşındasın?"]
  ];
- const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+safe(item[1])+'</span></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="a1Lesson01Explanation"><h3 id="a1Lesson01Explanation">Konu anlatımı</h3><p class="lesson-outcome"><b>Bu dersin sonunda:</b> '+safe(l.goal)+'</p>'+explanation+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler ve Türkçe karşılıkları</h3><p class="lesson-window-intro">Örnekler, konu anlatımındaki sırayı izler. Her cümleyi önce kendin oku; ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+buildLessonPracticeHtml(l,safe)+'</section>';
+ const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
+ return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="a1Lesson01Explanation"><h3 id="a1Lesson01Explanation">'+safe(l.title)+'</h3>'+explanation+'</section>'+
+  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler</h3><p class="lesson-window-intro">Örnekler, konu anlatımındaki sırayı izler. Her cümleyi önce kendin oku; ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+buildLessonPracticeHtml(l,safe)+'</section>';
 }
 function buildA1LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -2094,9 +2094,9 @@ function buildA1LessonContent(l){
  units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+safe(item[1])+'</span></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="a1LessonExplanation"><h3 id="a1LessonExplanation">Konu anlatımı</h3>'+paragraphs.join("")+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1LessonExamples"><h3 id="a1LessonExamples">Örnekler ve Türkçe karşılıkları</h3><p class="lesson-window-intro">Örnekler konu anlatımındaki sırayı izler. Önce kendin oku, ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+buildLessonPracticeHtml(l,safe)+'</section>';
+ const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
+ return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="a1LessonExplanation"><h3 id="a1LessonExplanation">'+safe(l.title)+'</h3>'+paragraphs.join("")+'</section>'+
+  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1LessonExamples"><h3 id="a1LessonExamples">Örnekler</h3><p class="lesson-window-intro">Örnekler konu anlatımındaki sırayı izler. Önce kendin oku, ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+buildLessonPracticeHtml(l,safe)+'</section>';
 }
 function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
@@ -2261,6 +2261,8 @@ $("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data
 $("lessonDetail").addEventListener("input",e=>{const field=e.target.closest("[data-skill-writing]");if(field&&activeLesson){progress[activeLesson]={...(progress[activeLesson]||{}),writingDraft:field.value};save();const status=field.closest(".writing-workshop")?.querySelector("[data-writing-status]");if(status)status.textContent="Kaydedildi."; }});
 
 $("lessonDetail").addEventListener("click",e=>{
+ const translationToggle=e.target.closest("[data-translation-toggle]");
+ if(translationToggle){const row=translationToggle.closest(".sentence-translation-row"),translation=row?.querySelector(".sentence-tr");if(!translation)return;translation.hidden=!translation.hidden;translationToggle.textContent=translation.hidden?"Türkçeyi göster":"Türkçeyi gizle";translationToggle.setAttribute("aria-expanded",String(!translation.hidden));return;}
  const answer=e.target.closest("[data-skill-answer]");
  if(answer){const id=answer.getAttribute("aria-controls"),panel=id?$(id):null;if(!panel)return;panel.hidden=!panel.hidden;answer.textContent=panel.hidden?"Cevabı göster":"Cevabı gizle";answer.setAttribute("aria-expanded",String(!panel.hidden));return;}
  const transcript=e.target.closest("[data-skill-transcript]");
