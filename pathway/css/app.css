@@ -1411,3 +1411,6 @@ html body>.module-shell{
 .lesson-practice-block .practice-answer[open] summary:after{content:' · cevabı gizle';font-weight:500}
 .lesson-practice-block .practice-en,.lesson-practice-block .practice-tr{display:block;overflow-wrap:anywhere}
 .lesson-practice-block .practice-tr{margin-top:3px;color:#c5d1e4;font-size:13px}
+
+/* Revealable Turkish translations in A1/A2 lesson examples */
+.sentence-translation-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:8px}.sentence-translation-row .sentence-tr{margin:0}.translation-toggle{border:1px solid var(--line,#53647f);border-radius:8px;background:transparent;color:inherit;padding:6px 11px;font:inherit;font-size:.88em;cursor:pointer}.translation-toggle:focus-visible{outline:2px solid var(--accent,#8fb5e8);outline-offset:2px}
