@@ -66,3 +66,25 @@ The fourth batch adds 25 additional missing high-frequency headwords. The offici
 ## Official American-English metadata reconciliation — batch 5
 
 A second pass against the official American-English Oxford PDF corrected the following batch-5 records: `upon` B2 preposition, `spot` B1 noun, `type` A1 noun, `within` B2 preposition, `whose` A2 (stored in the app's `other` category), `fellow` B2 adjective, and `pants` A1 noun. The `bear` card now uses the A2 animal noun as its primary entry and example; the B2 verb sense “dayanmak/katlanmak” is explicitly noted rather than mixing a verb example into a noun card. These changes improve CEFR/POS fidelity without adding duplicate headwords or changing card IDs.
+
+
+## Canonical inventory and filter rebuild — 8 December 2026
+
+- Added a single shared vocabulary file: `shared/data/lexis-vocabulary.js`. It consolidates the existing Lexis word and verb cards, spoken supplement, single-word Context vocabulary, and the American Oxford 3000 CEFR inventory. Context loads the same canonical file; legacy source arrays remain intact for compatibility and progress migration.
+- The CEFR candidate source is a structured transcription of the Oxford American-English list, cross-checked against Oxford's official American-English PDF. It yields 3,288 level assignments across A1/A2/B1/B2 and 2,967 distinct normalized headwords because some headwords recur at more than one level/sense. This is a candidate inventory, not a final certification of all Oxford sense/POS entries.
+- Current canonical file: 3,677 unique normalized single-word headwords, including 2,967 Oxford candidate headwords and 710 additional non-Oxford/context words.
+- CEFR assignment coverage: Oxford level memberships retained per headword in `oxfordLevels`; the UI filters A1–A2 and B1–B2 using those memberships rather than flattening multi-level headwords into one incorrect level.
+- SUBTLEX-US subtitle frequency counts are attached to 2,965 of the 2,967 Oxford candidate headwords. Counts are from the 51-million-token American film/TV subtitle corpus; per-million values are stored as count / 51. The default word sort now uses descending SUBTLEX-US count, with the previous priority list as a fallback for unranked items. SUBTLEX-US is therefore the film/TV frequency basis, not a generic web-frequency proxy.
+- The new filter controls are: CEFR group (A1–A2 / B1–B2), the user's topic taxonomy (Groups A, B and C), part of speech, and the four verb subgroups (physical actions; daily-life routines; mental/communication; state/change).
+- Translation quality gate: 1,283 canonical entries are currently marked `translationStatus: "pending"` because a complete Turkish meaning and/or a reviewed example translation is not present. These entries remain in the shared master inventory but are withheld from the active study deck; existing reviewed cards remain available. This is deliberate: no invented Turkish translations or unnatural example sentences are being published as finished cards.
+- Consequently, the master inventory is substantially expanded, but Oxford coverage and translation QA are **not yet complete**. The remaining 1,283 pending entries must receive reviewed meanings, natural American-English examples, and faithful Turkish translations before being activated. Topic assignments marked `Diğer / Konu denetimi` also require semantic review; they are not treated as verified topic labels.
+
+## Verification performed
+
+- Canonical headword normalization is unique; no duplicate normalized headword records are emitted.
+- Oxford candidate level membership is retained for every imported candidate.
+- SUBTLEX-US count matching was checked for the full Oxford candidate set.
+- Legacy source collections and IDs are retained; progress migration maps old word and verb indices into the canonical list.
+- Lexis and Context both load the canonical file; Context's shared vocabulary lookup is enriched from it.
+- UI controls and event handlers are present for CEFR, topic, and verb subgroup filters.
+- Full browser/device interaction tests and the final official-PDF sense/POS reconciliation remain outstanding; this branch is not being represented as a completed production release.
