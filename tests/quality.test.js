@@ -751,7 +751,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v102"));
+  assert.ok(sw.includes("lingua-platform-v103"));
   assert.match(sw, /language-data\.js\?v=29/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
@@ -825,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v102"));
+  assert.ok(sw.includes("lingua-platform-v103"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -978,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v102"));
+  assert.ok(sw.includes("lingua-platform-v103"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1364,4 +1364,14 @@ test("Lexis word filtering retains frequency priority after search, letter, and 
   assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/);
   assert.match(source, /uniqueRows\.sort\(\(a,b\)=>\(wordDisplayRank\.get\(norm\(a\.c\.front\)\)\?\?Number\.MAX_SAFE_INTEGER\)/);
   assert.match(source, /wordSort\.value='priority'/);
+});
+
+
+test("Context paired reading controls have equal responsive hit targets", () => {
+  const css = read("context/css/app.css");
+  const html = read("context/index.html");
+  assert.match(css, /\.reading-controls\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.reading-controls button\{[\s\S]*?align-items:center[\s\S]*?justify-content:center[\s\S]*?min-height:64px[\s\S]*?height:100%/);
+  assert.match(css, /@media\(max-width:700px\)[\s\S]*?min-height:76px/);
+  assert.match(html, /context\/css\/app\.css\?v=6/);
 });
