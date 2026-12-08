@@ -1368,3 +1368,33 @@ html body>.module-shell{
     height:clamp(42px,12vw,54px)!important;
   }
 }
+
+
+/* Keep the PATHWAY “Seviyeler” control at the far-right edge of the header. */
+.module-shell>.module-top-wrap>.module-top-grid{
+  position:relative!important;
+}
+.module-shell>.module-top-wrap .module-slot-right{
+  position:absolute!important;
+  top:50%!important;
+  right:0!important;
+  transform:translateY(-50%)!important;
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  width:140px!important;
+  min-width:140px!important;
+  max-width:140px!important;
+  height:54px!important;
+  margin:0!important;
+  padding:0!important;
+  z-index:2!important;
+}
+@media(max-width:700px){
+  .module-shell>.module-top-wrap .module-slot-right{
+    width:clamp(88px,27vw,140px)!important;
+    min-width:clamp(88px,27vw,140px)!important;
+    max-width:140px!important;
+    height:54px!important;
+  }
+}
