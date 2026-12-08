@@ -180,3 +180,8 @@ Verbs use the four agreed subgroups: Physical Actions, Daily Life, Mental & Comm
 ## Verb subgroup coverage across Lexis decks
 
 The four agreed verb subgroups now apply in both places where verb learning content appears: single-word verb cards in the main word deck and multiword verb patterns in the Expressions & Patterns deck. This prevents phrasal verbs and common verb patterns from being invisible to the subgroup filters merely because they are stored as phrase cards. The phrase deck retains its separate communicative-category filter, and ungrouped records remain selectable.
+
+
+## Lexis main category hierarchy
+
+The word-type filter is organized around two main study areas: (1) nouns, adjectives and adverbs together, with the document's Group A/B/C and A1–A2/B1–B2 filters; and (2) verbs as a separate main category, with exactly four use-based subgroups: Physical Actions, Daily Life Verbs, Mental & Communication Verbs, and State & Change Verbs. A separate catch-all preserves access to other or not-yet-classified records. Selecting one main category hides the unrelated subgroup controls and resets their stale selection, preventing cross-category filters from accidentally excluding cards.
