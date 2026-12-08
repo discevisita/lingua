@@ -1916,7 +1916,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   for(const type of ["noun","verb","adjective","adverb","other"]) assert.ok(app.includes(type+":"),"missing filter type "+type);
   for(const group of ["adjectiveGroup","adverbGroup","otherGroup","semanticGroup","verbGroup"]) assert.ok(app.includes(group),"missing subgroup field "+group);
   assert.match(app,/selectedGroups\\.includes\\(group\\)/);
-  assert.match(app,/semanticFilterGroups').addEventListener/);
+  assert.ok(app.includes("$('semanticFilterGroups').addEventListener"));
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
   assert.match(sw,/lingua-platform-v133/);
