@@ -1089,81 +1089,137 @@ html body>.module-shell{
 }
 
 
-/* PATHWAY header height matches the LEXIS and CONTEXT module standard.
-   Keep the full logo inside the navigation row and reserve space before content. */
+
+
+/* PATHWAY header: mirror the exact shared LEXIS / CONTEXT three-part header. */
 .module-shell>.module-top-wrap{
   position:sticky!important;
   top:0!important;
   z-index:300!important;
   display:block!important;
-  flex:0 0 auto!important;
+  flex:0 0 76px!important;
   width:100%!important;
-  height:auto!important;
+  height:76px!important;
   min-height:76px!important;
   max-width:100%!important;
   margin:0 0 16px!important;
-  padding:8px 0!important;
+  padding:0!important;
   box-sizing:border-box!important;
+  background:linear-gradient(180deg,rgba(20,29,46,.98),rgba(20,29,46,.92))!important;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
 }
 .module-shell>.module-top-wrap>.module-top-grid{
   display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,360px) minmax(0,1fr)!important;
   align-items:center!important;
+  column-gap:8px!important;
   width:100%!important;
-  height:auto!important;
-  min-height:60px!important;
+  height:76px!important;
+  min-height:76px!important;
   max-width:100%!important;
   margin:0!important;
   padding:0!important;
   box-sizing:border-box!important;
 }
+.module-shell>.module-top-wrap .module-slot-left,
+.module-shell>.module-top-wrap .module-slot-right{
+  display:flex!important;
+  align-items:center!important;
+  min-width:0!important;
+}
+.module-shell>.module-top-wrap .module-slot-left{justify-content:flex-start!important}
+.module-shell>.module-top-wrap .module-slot-right{justify-content:flex-end!important}
+.module-shell>.module-top-wrap .module-name-button{
+  width:140px!important;
+  min-width:140px!important;
+  max-width:140px!important;
+  height:42px!important;
+  min-height:42px!important;
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:6px 8px!important;
+  border:1px solid #8fa9d3!important;
+  border-radius:14px!important;
+  background:#293c58!important;
+  color:#f5f8ff!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.2)!important;
+  font-size:12px!important;
+  letter-spacing:.07em!important;
+  white-space:nowrap!important;
+}
 .module-shell>.module-top-wrap .module-center-home{
   position:relative!important;
-  align-self:center!important;
   justify-self:center!important;
+  align-self:center!important;
+  display:flex!important;
+  width:min(360px,42vw)!important;
+  min-width:0!important;
+  max-width:360px!important;
   height:76px!important;
-  min-height:0!important;
+  min-height:76px!important;
   max-height:76px!important;
+  margin:0!important;
+  padding:0!important;
   overflow:hidden!important;
-  z-index:1!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
 }
 .module-shell>.module-top-wrap .module-brand-image{
   display:block!important;
   width:100%!important;
   height:100%!important;
   max-height:76px!important;
-  object-fit:contain!important;
-  object-position:center!important;
+  object-fit:cover!important;
+  object-position:center 51%!important;
 }
 @media(max-width:700px){
   .module-shell>.module-top-wrap{
-    flex:0 0 auto!important;
-    height:auto!important;
+    flex-basis:74px!important;
+    height:74px!important;
     min-height:74px!important;
-    margin:0 0 14px!important;
-    padding:7px 0!important;
+    margin-bottom:14px!important;
+    padding:0!important;
   }
   .module-shell>.module-top-wrap>.module-top-grid{
-    height:auto!important;
-    min-height:58px!important;
+    height:74px!important;
+    min-height:74px!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,250px) minmax(0,1fr)!important;
+    column-gap:5px!important;
+  }
+  .module-shell>.module-top-wrap .module-name-button{
+    width:clamp(88px,27vw,140px)!important;
+    min-width:0!important;
+    max-width:140px!important;
+    height:42px!important;
+    min-height:42px!important;
+    font-size:clamp(11px,3.2vw,15px)!important;
   }
   .module-shell>.module-top-wrap .module-center-home{
     width:min(250px,43vw)!important;
     min-width:0!important;
     max-width:250px!important;
     height:62px!important;
+    min-height:62px!important;
     max-height:62px!important;
   }
-  .module-shell>.module-top-wrap .module-brand-image{
-    max-height:62px!important;
-  }
+  .module-shell>.module-top-wrap .module-brand-image{max-height:62px!important}
 }
 @media(max-width:380px){
+  .module-shell>.module-top-wrap>.module-top-grid{
+    grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr)!important;
+  }
   .module-shell>.module-top-wrap .module-center-home{
     width:120px!important;
     min-width:120px!important;
     max-width:120px!important;
     height:52px!important;
+    min-height:52px!important;
     max-height:52px!important;
   }
   .module-shell>.module-top-wrap .module-brand-image{max-height:52px!important}
