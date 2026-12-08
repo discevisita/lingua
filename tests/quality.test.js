@@ -772,7 +772,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /:focus-visible/);
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
-  for (const [html,version] of [[read("index.html"),12],[read("lexis/index.html"),17],[read("context/index.html"),17],[read("pathway/index.html"),17]]) {
+  for (const [html,version] of [[read("index.html"),12],[read("lexis/index.html"),18],[read("context/index.html"),18],[read("pathway/index.html"),18]]) {
     assert.ok(html.includes("theme.css?v="+version));
   }
 });
