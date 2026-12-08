@@ -223,7 +223,7 @@
    const filterToggle=$('semanticFilterToggle'),filterPanel=$('semanticFilterPanel'),filterType=$('semanticFilterType'),filterGroups=$('semanticFilterGroups');
    const activeGroup=filterType.value;
    filterGroups.replaceChildren();
-   const options=semanticGroupsByType[activeGroup]||[];
+   const options=(semanticGroupsByType[activeGroup]||[]).filter(group=>combined.some(card=>matchesSemanticType(card,activeGroup)&&semanticGroupFor(card,activeGroup)===group));
    options.forEach(group=>{
     const label=document.createElement('label');label.className='semantic-filter-group';
     const input=document.createElement('input');input.type='checkbox';input.value=group;input.checked=selectedSemanticGroups.has(group);
@@ -315,7 +315,7 @@
   }
 
   const semanticWordGroups=[
-   'Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words'
+   'Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words','Other Nouns'
   ];
   const semanticRules=[
    ['Family & Relationships',/\b(family|relationship|mother|father|parent|child|son|daughter|brother|sister|husband|wife|partner|marriage|married|friend|relative|cousin|uncle|aunt|grandmother|grandfather|baby|kid|nephew|niece|neighbor|neighbour)\b|aile|anne|baba|ebeveyn|çocuk|oğul|kız|kardeş|eş|akraba|arkadaş|evlilik|komşu/i],
@@ -341,6 +341,11 @@
   const adverbGroups=['Time & Frequency','Manner','Degree & Intensity','Place & Direction','Comment & Probability','Other Adverbs'];
   const otherGroups=['Prepositions','Conjunctions & Linking Words','Interjections','Grammar & Function Words','Other Items'];
   const semanticGroupsByType={noun:semanticWordGroups,verb:['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs'],adjective:adjectiveGroups,adverb:adverbGroups,other:otherGroups};
+  const conjunctionWords=new Set(['and','but','or','nor','if','because','although','while','when','where','as','than','unless','since','though','whether','yet','so']);
+  const prepositionWords=new Set(['to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','beside','beyond','around','behind','beneath','near','off','out']);
+  const interjectionWords=new Set(['oh','hey','wow','oops','ouch','huh','yeah','yep','nope','ah','aha','well']);
+  function matchesSemanticType(card,type){return type==='all'||(type==='other'?['other','preposition','conjunction','interjection','grammar','phrasal'].includes(card.category):card.category===type);}
+  function semanticGroupFor(card,type){return type==='verb'?card.verbGroup:type==='noun'?card.semanticGroup:type==='adjective'?card.adjectiveGroup:type==='adverb'?card.adverbGroup:card.otherGroup;}
   const semanticVerbIndex=new Set([...originalVerbs.map(c=>normalizeSemantic(c.front)),...phraseCards.filter(c=>/^Tür:\s*(Phrasal verb|Fiil)/i.test(c.meaning||'')).map(c=>normalizeSemantic(c.front))]);
   function classifyVerbGroup(card){
    const text=normalizeSemantic(card.front+' '+(card.meaning||''));
@@ -355,6 +360,9 @@
    if(['noun','adjective','adverb','verb','preposition','phrasal','grammar','other'].includes(metadata?.category))return metadata.category;
    if(['noun','adjective','adverb','verb','preposition','phrasal','grammar','other'].includes(card.category))return card.category;
    if(semanticVerbIndex.has(key))return 'verb';
+   if(conjunctionWords.has(key))return 'conjunction';
+   if(prepositionWords.has(key))return 'preposition';
+   if(interjectionWords.has(key))return 'interjection';
    if(nonTargetFunctionWords.has(key))return 'other';
    return 'unclassified';
   }
@@ -363,7 +371,7 @@
    if(card.category==='verb')card.verbGroup=card.verbGroup||verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);
    else if(card.category==='noun'){
     const hay=card.front+' '+(card.meaning||''),rule=semanticRules.find(([,re])=>re.test(hay));
-    card.semanticGroup=(rule?rule[0]:null)||wordGroupIndex.get(normalizeSemantic(card.front))||'Other Nouns';
+    card.semanticGroup=(rule?rule[0]:null)||'Other Nouns';
    }else if(card.category==='adjective'){
     const hay=normalizeSemantic(card.front+' '+(card.meaning||''));
     card.adjectiveGroup=/\b(happy|sad|angry|afraid|worried|nervous|friendly|rude|polite|kind|honest|brave|shy|proud|jealous|lonely|excited|upset|calm|confident|anxious|scared|embarrassed|curious|disappointed)\b|duygu|mutlu|üzgün|kızgın|kork|endiş|nazik|kaba|dürüst|cesur|utangaç|gururlu|yalnız|heyecan|sakin|özgüven/i.test(hay)?'Feelings & Personality':
@@ -382,7 +390,8 @@
    else if(card.category==='conjunction')card.otherGroup='Conjunctions & Linking Words';
    else if(card.category==='interjection')card.otherGroup='Interjections';
    else if(card.category==='grammar')card.otherGroup='Grammar & Function Words';
-   else if(card.category==='other')card.otherGroup='Other Items';
+   else if(card.category==='other')card.otherGroup=nonTargetFunctionWords.has(normalizeSemantic(card.front))?'Grammar & Function Words':'Other Items';
+   else if(card.category==='phrasal')card.otherGroup='Other Items';
    else {card.semanticGroup=null;card.verbGroup=null;}
   });
   phraseCards.forEach(card=>{if(semanticVerbIndex.has(normalizeSemantic(card.front)))card.verbGroup=verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);});
@@ -400,9 +409,8 @@
     const selectedGroups=[...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value);
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     const pos=x.c.category;
-     const group=pos==='verb'?x.c.verbGroup:pos==='noun'?x.c.semanticGroup:pos==='adjective'?x.c.adjectiveGroup:pos==='adverb'?x.c.adverbGroup:pos==='preposition'||pos==='conjunction'||pos==='interjection'||pos==='grammar'||pos==='other'?x.c.otherGroup:null;
-     return (!q||searchable.includes(q))&&(selectedType==='all'||pos===selectedType)&&(selectedGroups.length===0||selectedGroups.includes(group));
+     const pos=x.c.category,group=semanticGroupFor(x.c,selectedType==='all'?pos:selectedType);
+     return (!q||searchable.includes(q))&&matchesSemanticType(x.c,selectedType)&&(selectedGroups.length===0||selectedGroups.includes(group));
     });
     const uniqueRows=uniqueFrontRows(rows);
     uniqueRows.sort((a,b)=>(frequencyRankByFront.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(frequencyRankByFront.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
