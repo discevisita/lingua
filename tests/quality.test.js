@@ -1916,3 +1916,12 @@ test("Lexis has one expandable two-mode semantic filter with all requested subgr
   assert.match(sw,/app\.css\?v=13/);
   assert.match(sw,/app\.js\?v=28/);
 });
+
+
+test("Semantic word filter excludes pronouns and other non-target parts of speech", () => {
+ const app=read("lexis/js/app.js");
+ assert.match(app,/\['noun','adjective','adverb','verb','other'\]\.includes\(card\.category\)/);
+ assert.match(app,/\['noun','adjective','adverb'\]\.includes\(x\.c\.category\)\?'words':'other'/);
+ assert.match(app,/card\.category=classifyPOS\(card\)/);
+ assert.match(app,/card\.semanticGroup=rule\?rule\[0\]:'Abstract Concepts & Linking Words'/);
+});
