@@ -149,3 +149,10 @@ This follow-up adds an explicit regression test to prevent future edits from ass
 ### Official Oxford CEFR verification for corrected headwords
 
 The official American-English Oxford 3000 PDF lists both `maximum` and `minimum` with adjective and noun senses at B2. Their Lexis cards now carry B2 and the adjective category because the authored examples (`maximum capacity`, `minimum age`) teach the adjective use. The noun senses remain noted for clarity. This is a verified CEFR/POS correction; it does not assign an unverified SUBTLEX-US count.
+
+
+## Reproducible metadata debt report
+
+Run `node scripts/audit-lexis-metadata.js` from the repository root for a read-only summary, or add `--json` to emit the complete machine-readable inventory. The report reads the live shared Lexis deck and lists every word missing CEFR, part of speech, or source metadata; it also checks duplicate normalized headwords/IDs, invalid labels, and Oxford-flagged records that lack the required source, CEFR, POS, or exact SUBTLEX-US provenance.
+
+Missing legacy metadata is reported rather than silently filled. The audit exits non-zero only for structural integrity violations, so the outstanding metadata backlog can be worked through in source-verified batches without blocking unrelated quality checks. Its counts are calculated from the current shared database and must not be copied into this document as permanent totals.
