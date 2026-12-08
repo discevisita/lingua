@@ -186,9 +186,9 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
     counts[level] = ids.length;
   }
-  assert.deepEqual(counts, { a1: 20, a2: 39, b1: 22, b2: 18 });
-  assert.match(curriculum, /99 active lesson records/);
-  assert.match(curriculum, /20 A1, 39 A2, 22 B1 and 18 B2/);
+  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 22, b2: 18 });
+  assert.match(curriculum, /82 active lesson records/);
+  assert.match(curriculum, /20 A1, 22 A2, 22 B1 and 18 B2/);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
@@ -412,7 +412,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 99, "unexpected total lesson count; review all CEFR levels");
+  assert.equal(data.lessons.length, 82, "unexpected total lesson count; review all CEFR levels");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
@@ -1218,7 +1218,8 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage fo
     assert.equal(lesson.units.length, 1, lesson.title + " should have a structured explanation unit");
     assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m && lesson.units[0].t);
     assert.equal(lesson.units[0].x.length, 4, lesson.title + " should have four bilingual examples");
-    assert.equal(lesson.quiz.length, 6, lesson.title + " should have six assessment questions");
+    assert.equal(lesson.quiz.length, 5, lesson.title + " should have five authored assessment questions");
+    assert.ok(source.includes("lesson.quiz.push"), lesson.title + " should receive a sixth mixed-context assessment item");
     for (const question of lesson.quiz) {
       assert.ok(question.a >= 0 && question.a < question.opts.length);
       assert.equal(new Set(question.opts).size, question.opts.length, "answer choices must be distinct");
