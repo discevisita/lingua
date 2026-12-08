@@ -2100,7 +2100,7 @@ function buildA1Lesson01Content(l){
 }
 function buildA1Lesson01QA(){
  const items=[
-  ["You meet someone for the first time. Give a natural greeting.","Hi! veya Hello!","Hi gündelik, Hello nötr bir selamdır."],
+  ["You meet someone for the first time. Give a natural greeting.","Hi! / Hello!","Hi gündelik, Hello nötr bir selamdır."],
   ["Introduce yourself using your first name.","Hi, I'm Alex.","I'm ... kendini tanıtmanın kısa ve doğal yoludur."],
   ["Ask the other person's name.","What's your name?","What's, What is ifadesinin doğal kısaltmasıdır."],
   ["Complete: I ___ from Turkey.","am","I öznesiyle am kullanılır."],
