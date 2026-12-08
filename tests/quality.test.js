@@ -103,7 +103,9 @@ test("Lexis word filters use explicit categories and never infer part of speech 
   const html = read("lexis/index.html");
   assert.match(source, /const explicitWordCategories=new Map\(\)/);
   assert.match(source, /const verbFronts=new Set\(originalVerbs\.map/);
-  assert.match(source, /categoryOrder=\['noun','verb','adjective','adverb','preposition','phrasal','other'\]/);
+  assert.match(source, /1\. İsimler – Sıfatlar – Zarflar/);
+  assert.match(source, /2\. Fiiller \(Verbs\)/);
+  assert.match(source, /\['noun','adjective','adverb'\]\.includes\(x\.c\.category\)/);
   assert.match(source, /searchable=norm\(\[x\.c\.front,x\.c\.meaning,x\.c\.example,x\.c\.translation\]/);
   assert.doesNotMatch(source, /index>=462|index<=250|verbIndex>0/);
   assert.match(html, /id="categoryFilter"/);
@@ -1848,8 +1850,8 @@ test("Lexis main word categories separate nouns/adjectives/adverbs from verbs", 
   assert.ok(app.includes("category==='nominal'"));
   assert.ok(app.includes("['noun','adjective','adverb'].includes(x.c.category)"));
   assert.ok(app.includes("category==='verb'&&x.c.category==='verb'"));
-  assert.ok(panel.includes("1. İsimler – Sıfatlar – Zarflar"));
-  assert.ok(panel.includes("2. Fiiller (Verbs)"));
+  assert.ok(app.includes("1. İsimler – Sıfatlar – Zarflar"));
+  assert.ok(app.includes("2. Fiiller (Verbs)"));
   assert.ok(panel.includes("Temel Hareket ve Fiziksel Eylemler (Physical Actions)"));
   assert.ok(panel.includes("Günlük Yaşam ve Rutin Fiilleri (Daily Life Verbs)"));
   assert.ok(panel.includes("Zihinsel Süreç ve İletişim Fiilleri (Mental &amp; Communication Verbs)"));
