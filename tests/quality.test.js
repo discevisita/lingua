@@ -1907,7 +1907,7 @@ test("Lexis has one expandable two-mode semantic filter with all requested subgr
   assert.match(html,/value="words">İsimler, Sıfatlar ve Zarflar/);
   assert.match(html,/value="verbs">Fiiller/);
   for(const group of ['Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words']) assert.ok(app.includes("'"+group+"'"),'missing '+group);
-  for(const group of ['Physical Actions','Daily Life','Mental & Communication','State & Change']) assert.ok(app.includes("'"+group+"'"),'missing '+group);
+  for(const group of ['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs']) assert.ok(app.includes("'"+group+"'"),'missing '+group);
   assert.match(app,/selectedGroups\.includes\(x\.c\.semanticGroup\)/);
   assert.match(app,/selectedGroups\.includes\(x\.c\.verbGroup\)/);
   assert.match(css,/\.semantic-filter-panel\[hidden\]\{display:none\}/);
