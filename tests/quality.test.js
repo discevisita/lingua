@@ -745,7 +745,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v158"));
+  assert.ok(sw.includes("lingua-platform-v159"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
@@ -1867,7 +1867,7 @@ test("all three learning modules show the homepage logo as a clickable home link
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-brand-bar a:focus-visible/);
-  assert.match(theme, /width:min\(620px,82vw\)/);
+  assert.match(theme, /width:min\(780px,90vw\)/);
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v158/);
   assert.match(sw, /css\/theme\.css\?v=17/);
