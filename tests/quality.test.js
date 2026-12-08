@@ -549,10 +549,10 @@ test("Pathway lesson return control remains available without the removed header
   assert.match(app, /globalBackButton/);
 });
 test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
-  const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
-  for (const file of pages) {
+  const pages = [["index.html",12],["lexis/index.html",13],["context/index.html",13],["pathway/index.html",13]];
+  for (const [file,version] of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=12"), file + " must load the shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v="+version), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -565,7 +565,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
     assert.match(html, /<main class="module-shell">/);
-    assert.ok(html.includes("theme.css?v=12"));
+    assert.ok(html.includes("theme.css?v=13"));
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
@@ -574,9 +574,11 @@ test("module pages share a responsive desktop content width and grid standard", 
   assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
 
-test("All learning modules omit the former logo header row", () => {
+test("All learning modules retain the current clickable LINGUA logo header", () => {
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
+    assert.match(html, /class="module-brand-bar"/);
+    assert.match(html, /href="\.\.\/" aria-label="LINGUA ana sayfasına dön"/);
     assert.doesNotMatch(html, /lingua-module-header|module-header\.css|module-header\.js/);
   }
 });
@@ -770,8 +772,8 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /:focus-visible/);
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
-  for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
-    assert.match(html, /theme\.css\?v=12/);
+  for (const [html,version] of [[read("index.html"),12],[read("lexis/index.html"),13],[read("context/index.html"),13],[read("pathway/index.html"),13]]) {
+    assert.ok(html.includes("theme.css?v="+version));
   }
 });
 
