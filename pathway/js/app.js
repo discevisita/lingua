@@ -1097,7 +1097,7 @@ for(const l of expandedCourse){
  if(!Array.isArray(l.quiz)) l.quiz=[];
 }
 lessons.splice(4,0,...extraA1);
-// Legacy extraA2 lessons are excluded; the curated 22-lesson A2 course is authoritative.
+// A2 is supplied exclusively by the curated 22-lesson sequence above.
 lessons.push(...extraB1,...extraB2);
  topicDetails["a1-17"]=[["Ürün ve beden arama","I'm looking for ... · Do you have this in ...?",[["I'm looking for a black jacket.","Siyah bir ceket arıyorum."],["Do you have this in a smaller size?","Bunun daha küçük bedeni var mı."],["Can I try this on?","Bunu deneyebilir miyim?"]]],["Fiyat öğrenme","How much is this/are these?",[["How much are these shoes?","Bu ayakkabılar ne kadar?"],["They're forty dollars.","Kırk dolar."],["Do you have any cheaper ones?","Daha ucuz olanları var mı?"]]],["Satın alma ve ödeme","I'll take it. · Can I pay by card?",[["I'll take this one, please.","Bunu alayım, lütfen."],["Can I pay by card?","Kartla ödeyebilir miyim?"],["Could I have a receipt, please?","Fiş alabilir miyim, lütfen?"]]]];
 topicClarity["a1-17"]=["Ürün adını ve istediğin özelliği açıkça belirt.","This/these seçimini ürünün tekil veya çoğul olmasına göre yap.","Satın alma kararını ve ödeme yöntemini kısa, nazik kalıplarla ifade et."];
