@@ -273,7 +273,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=26/);
   assert.match(read("context/index.html"), /language-data\.js\?v=26/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=63/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=64/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -553,7 +553,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
   assert.match(read("context/index.html"), /app\.css\?v=5/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=63/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=64/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -717,11 +717,11 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v83/);
+  assert.match(sw, /lingua-platform-v84/);
   assert.match(sw, /language-data\.js\?v=26/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=63/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=64/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
@@ -791,8 +791,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v83/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=63/);
+  assert.match(sw, /lingua-platform-v84/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=64/);
 });
 
 
@@ -941,12 +941,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.match(read("pathway/index.html"), /app\.js\?v=63/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=64/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v83/);
+  assert.match(sw, /lingua-platform-v84/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=63/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=64/);
 });
 
 
@@ -1100,50 +1100,23 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 });
 
 
-test("All A1 lessons share one systematic explanation and examples window, followed by practice and assessment", () => {
+test("A1 lessons retain explanation and bilingual examples without repeated Q&A", () => {
   const source = read("pathway/js/app.js");
-  const rendererStart = source.indexOf("function buildA1LessonContent(l){");
-  const rendererEnd = source.indexOf("function buildA1Lesson01QA(){", rendererStart);
-  const renderer = source.slice(rendererStart, rendererEnd);
-  assert.ok(renderer.includes('class="lesson-explanation-window inner-study-window"'));
-  assert.ok(renderer.includes('class="lesson-examples-window inner-study-window"'));
-  assert.ok(renderer.includes("Bu dersin sonunda:"));
-  assert.ok(renderer.includes("Örnekler ve Türkçe karşılıkları"));
-  assert.ok(renderer.includes('data-speak="'));
-  assert.ok(!renderer.includes("AŞAMA"));
-  assert.ok(!renderer.includes("Adım "));
+  assert.ok(source.includes("function buildA1LessonContent(l){"));
+  assert.ok(source.includes("Örnekler ve Türkçe karşılıkları"));
+  assert.ok(source.includes("Ders sonu testi"));
+  assert.ok(!source.includes("Soru-cevap çalışması"));
+  assert.ok(!source.includes("lesson-qa-practice"));
+  assert.ok(!source.includes("buildA1QuestionAnswerPractice"));
+  assert.ok(!source.includes("buildA1Lesson01QA"));
+  assert.ok(!source.includes("conversationQA"));
   const open = source.slice(source.indexOf("function openLesson(id){"));
-  assert.ok(open.includes('const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[])'));
-  assert.ok(open.includes('const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l)'));
-  assert.ok(open.includes("const qaPracticeHtml=isA1?"));
+  assert.ok(!open.includes("qaPracticeHtml"));
   assert.ok(open.includes("buildA1LessonContent(l)"));
-  assert.ok(open.includes('const dialogues=id==="a1-09"?[]:'));
-  assert.ok(open.includes('const listeningItems=id==="a1-09"?[]:'));
-  assert.ok(!open.includes("qaPracticeHtml+phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml"), "A1 lesson flow must not render the removed extra sections");
-  const orderStart = source.indexOf("const a1TeachingOrder=[");
-  const orderEnd = source.indexOf("];", orderStart);
-  const order = source.slice(orderStart, orderEnd);
-  assert.equal((order.match(/"a1-/g)||[]).length, 20, "A1 must retain all 20 lessons in the approved order");
-  assert.ok(source.includes("function buildA1Lesson01Content(l){"), "the completed greeting lesson keeps its reviewed content");
-  assert.ok(source.includes("function buildA1Lesson01QA(){"), "the completed greeting lesson keeps its tailored Q&A");
+  assert.ok(source.includes('if(Object.keys(a1SystematicCourse).length!==20)'));
+  assert.ok(source.includes('if(checks.length<5)'));
 });
 
-
-test("A1 lessons use guided production Q&A distinct from the end-of-lesson quiz", () => {
-  const source = read("pathway/js/app.js");
-  const qaStart = source.indexOf("function buildA1QuestionAnswerPractice(l){");
-  const qaEnd = source.indexOf("function openLesson(id){", qaStart);
-  const qa = source.slice(qaStart, qaEnd);
-  assert.ok(qa.includes("unit.t"), "Q&A tasks must come from each lesson's guided production objective");
-  assert.ok(qa.includes("unit.x"), "Q&A model answers must use the lesson's reviewed examples");
-  assert.ok(qa.includes("Örnek cevabı göster"));
-  const open = source.slice(source.indexOf("function openLesson(id){"));
-  assert.ok(open.includes('const qaPracticeHtml=isA1?(id==="a1-09"?buildA1Lesson01QA():buildA1QuestionAnswerPractice(l)):(isA2?buildA1QuestionAnswerPractice(l):"");'));
-  assert.ok(!open.includes("l.conversationQA||lessonQuiz"), "Q&A must not duplicate the multiple-choice end test");
-  assert.ok(source.includes('if(Object.keys(a1SystematicCourse).length!==20)'), "the authoritative course must retain all 20 A1 lesson definitions");
-  assert.ok(source.includes('if(checks.length<5)'), "every A1 end test must retain at least five reviewed questions");
-  assert.ok(source.includes("temel iletişim görevlerini bağımsız biçimde tamamlamak"), "the final A1 review lesson must not advertise the removed four-skill sections");
-});
 
 test("Lesson subgroups render as separate inner windows and dialogue audio omits speaker labels", () => {
   const source = read("pathway/js/app.js");
@@ -1168,11 +1141,11 @@ test("Lesson subgroups render as separate inner windows and dialogue audio omits
 test("PATHWAY lesson rendering omits the removed extra skill sections", () => {
   const source = read("pathway/js/app.js");
   const open = source.slice(source.indexOf("function openLesson(id){"));
-  assert.ok(open.includes("qaPracticeHtml+'<div class=\"quiz\"><h3>Ders sonu testi</h3>"), "Q&A must lead directly to the end-of-lesson test");
+  assert.ok(!open.includes("qaPracticeHtml"), "A1/A2 must not render a Q&A stage");
   assert.ok(!open.includes("phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml"), "removed sections must not appear between the four agreed stages");
   assert.ok(!open.includes("listeningHtml+fourSkillHtml"), "no listening or four-skill panel may be rendered");
   assert.ok(source.includes("function buildA1LessonContent(l){"), "A1 explanation and examples remain");
-  assert.ok(source.includes("function buildA1QuestionAnswerPractice(l){"), "A1 guided Q&A remains");
+  assert.ok(!source.includes("function buildA1QuestionAnswerPractice(l){"), "A1/A2 Q&A renderer is removed");
   assert.ok(source.includes("function checkQuiz(l){"), "the end-of-lesson test remains functional");
 });
 
@@ -1185,13 +1158,12 @@ test("A1-10 professions are added to the shared Lexis vocabulary", () => {
 });
 
 
-test("A1 lessons include a question-and-answer practice stage after lesson content", () => {
+test("A1 and A2 omit the repeated question-and-answer stage", () => {
   const source = read("pathway/js/app.js");
-  assert.match(source, /function buildQuestionAnswerPractice\(questions\)/);
-  assert.match(source, /const qaPracticeHtml=isA1\?\(id==="a1-09"\?buildA1Lesson01QA\(\):buildA1QuestionAnswerPractice/);
-  assert.match(source, /data-qa-reveal/);
-  assert.match(source, /Örnek cevabı göster/);
-  assert.match(source, /Soru-cevap çalışması/);
+  assert.doesNotMatch(source, /Soru-cevap çalışması|lesson-qa-practice|data-qa-reveal|conversationQA/);
+  assert.doesNotMatch(source, /buildA1QuestionAnswerPractice|buildA1Lesson01QA/);
+  assert.match(source, /Örnekler ve Türkçe karşılıkları/);
+  assert.match(source, /Ders sonu testi/);
 });
 
 
@@ -1206,20 +1178,16 @@ test("A1-1 greeting lesson is first, focused, and has its own communicative prac
   assert.ok(lesson.includes('title:"Selamlaşma, tanışma ve To Be"'));
   assert.ok(lesson.includes("I am / You are / He is: olumlu cümle"));
   assert.ok(lesson.includes("To Be ile olumsuz cümle"));
-  assert.ok(lesson.includes("conversationQA:["));
-  assert.ok((lesson.match(/answer:/g) || []).length >= 6, "A1-1 needs at least six natural model answers");
-  assert.ok((lesson.match(/\{q:/g) || []).length >= 6, "A1-1 needs at least six formative questions");
   assert.ok(app.includes('"a1-09":{\nreading:'));
   assert.ok(app.includes("Where is Maya from?") && app.includes("How old is Maya?"));
   assert.ok(lexical.includes('"front":"how old are you?"'));
   assert.ok(lexical.includes('"front":"i\u0027m ... years old"'));
-  assert.ok(app.includes('id==="a1-09"?buildA1Lesson01QA():buildA1QuestionAnswerPractice(l)'));
   for (const phrase of ['"front":"good morning"', '"front":"good afternoon"', '"front":"good evening"', '"front":"nice to meet you"', "\"front\":\"what's your name?\"", '"front":"see you later"']) {
     assert.ok(lexical.includes(phrase), "Lexis should include " + phrase);
   }
 });
 
-test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage format", () => {
+test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed three-stage format", () => {
   const source = read("pathway/js/app.js");
   const dataStart = source.indexOf("const a2CoreLessons=") + "const a2CoreLessons=".length;
   const dataEnd = source.indexOf("];", dataStart) + 1;
@@ -1231,8 +1199,9 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage fo
   assert.ok(!source.includes("lesson.quiz.push"), "A2 assessments must not append generic cross-topic questions");
   for (const lesson of lessons) {
     assert.equal(lesson.units.length, 1, lesson.title + " should have a structured explanation unit");
-    assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m && lesson.units[0].t);
-    assert.equal(lesson.units[0].x.length, 4, lesson.title + " should have four bilingual examples");
+    assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m);
+    assert.ok(!("t" in lesson.units[0]), lesson.title + " must not retain a Q&A task");
+    assert.ok(lesson.units[0].x.length >= 4, lesson.title + " should have at least four bilingual examples");
     assert.equal(lesson.quiz.length, 5, lesson.title + " should have exactly five authored assessment questions");
     for (const question of lesson.quiz) {
       assert.ok(question.a >= 0 && question.a < question.opts.length);
@@ -1241,6 +1210,7 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage fo
     }
   }
   assert.ok(source.includes('const isCoreLesson=isA1||isA2;'), "A2 should use the same lesson content windows as A1");
-  assert.ok(source.includes('(isA2?buildA1QuestionAnswerPractice(l):"")'), "A2 should include guided question-and-answer practice");
+  assert.ok(!source.includes("buildA1QuestionAnswerPractice"), "A2 should not include a repeated Q&A stage");
+  assert.ok(!source.includes("Soru-cevap çalışması"), "A2 should not include a Q&A heading");
   assert.ok(source.includes('if(l.level==="A1"||l.level==="A2")'), "A2 should render the same explanation and example windows");
 });

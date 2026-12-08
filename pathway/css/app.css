@@ -763,14 +763,6 @@ button.module-name-button{cursor:pointer}
 }
 
 /* A1 lesson question-and-answer practice */
-.lesson-qa-practice{margin:22px 0;padding:18px;border:1px solid var(--line,#34445d);border-radius:16px;background:var(--panel,#151d2a)}
-.lesson-qa-practice>h3{margin:5px 0 8px}
-.lesson-qa-practice>p{color:var(--muted,#aab5c7);line-height:1.6}
-.lesson-qa-item{padding:14px 0;border-top:1px solid var(--line,#34445d)}
-.lesson-qa-label{margin:0 0 5px;color:var(--muted,#aab5c7);font-size:11px;font-weight:800;letter-spacing:.08em}
-.lesson-qa-question{font-weight:650;line-height:1.55}
-.lesson-qa-answer{margin-top:10px;padding:12px;border-left:3px solid var(--green,#59b88a);border-radius:8px;background:rgba(89,184,138,.08);line-height:1.55}
-.lesson-qa-answer p{margin:4px 0}
 
 
 /* Unified lesson skill layout: compact paired reading/listening and minimal speaking controls. */
@@ -809,6 +801,3 @@ button.module-name-button{cursor:pointer}
 .lesson-explanation-window .lesson-outcome{padding:10px 12px;border-left:3px solid #8fa9d3;border-radius:7px;background:rgba(143,169,211,.09)}
 .lesson-window-intro{margin:0 0 12px;color:#b9c7dc;font-size:13px;line-height:1.55}
 .lesson-examples-window .sentence-example{margin:9px 0}
-.lesson-qa-practice.inner-study-window{margin:16px 0;padding:16px}
-.lesson-qa-practice.inner-study-window>h3{margin:0 0 8px}
-.lesson-qa-practice.inner-study-window>.lesson-qa-item:first-of-type{margin-top:8px}
