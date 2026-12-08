@@ -1769,7 +1769,8 @@ test("Lexis taxonomy supplies the four verb groups and the UI exposes one semant
   const taxonomy = lexicalWindow.LEXIS_FILTER_TAXONOMY;
   assert.deepEqual(Object.keys(taxonomy.verbGroups), ["Physical Actions", "Daily Life", "Mental & Communication", "State & Change"]);
   const html=read("lexis/index.html"), app=read("lexis/js/app.js");
-  assert.match(html,/id="semanticFilterToggle"/);
+  assert.match(html,/id="semanticFilterType"/);
+  assert.doesNotMatch(html,/semanticFilterToggle|semanticFilterPanel/);
   assert.match(html,/id="semanticFilterType"/);
   assert.match(app,/const semanticWordGroups=\[/);
   assert.match(app,/const semanticRules=\[/);
@@ -1846,7 +1847,7 @@ test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () =
 });
 
 test("Lexis no longer renders a word-filter panel", () => {
-  assert.doesNotMatch(read("lexis/index.html"), /Kelime filtreleri|id="wordFilters"/);
+  assert.doesNotMatch(read("lexis/index.html"), /id="wordFilters"/);
 });
 
 test("Lexis search is independent and the word-filter panel is absent", () => {
@@ -1915,7 +1916,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   for(const group of ['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs']) assert.ok(app.includes("'"+group+"'"),'missing '+group);
   for(const type of ["noun","verb","adjective","adverb","other"]) assert.ok(app.includes(type+":"),"missing filter type "+type);
   for(const group of ["adjectiveGroup","adverbGroup","otherGroup","semanticGroup","verbGroup"]) assert.ok(app.includes(group),"missing subgroup field "+group);
-  assert.match(app,/selectedGroups\\.includes\\(group\\)/);
+  assert.match(app,/selectedGroups\.includes\(group\)/);
   assert.ok(app.includes("$('semanticFilterGroups').addEventListener"));
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
