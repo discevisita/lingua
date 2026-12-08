@@ -1287,7 +1287,7 @@ const a1SystematicCourse={
 "a1-13":{title:"Can / Can't ve Rica İfadeleri",goal:"Yetenek ve imkânları can/can't ile anlatmak; izin istemek, yardım teklif etmek ve nazik rica yapmak.",units:[
 ["1. Yetenek ve imkân: can / can't","Can bir şeyi yapabilme veya mümkün olma anlamı verir. Tüm öznelerle can kullanılır; ardından fiilin yalın hâli gelir. Can't olumsuzdur.","subject + can/can't + V1",[["I can swim.","Yüzebilirim."],["She can speak Spanish.","İspanyolca konuşabilir."],["We can't park here.","Buraya park edemeyiz."]],"Can'den sonra fiilin yalın hâli gelir; özneye göre değişmez.","She can speaks değil, She can speak denir.","Yapabildiğin üç şeyi ve yapamadığın bir şeyi söyle."],
 ["2. Can ile soru ve kısa cevap","Can soruda öznenin önüne gelir. Kısa cevapta can/can't tekrarlanır. Can you...? yetenek veya uygun bağlamda yardım/izin isteği sorabilir.","Can + subject + V1? · Yes, I can. / No, I can't.",[["Can you drive?","Araba kullanabilir misin?"],["Can he cook?","Yemek yapabilir mi?"],["Yes, I can. / No, I can't.","Evet. / Hayır."]],"Soruya cevap verirken can'i koru.","Do you can swim? değil, Can you swim? denir.","Bir arkadaşına dört yetenek sorusu sor ve kısa cevap ver."],
-["3. İzin, teklif ve nazik rica","Can I...? izin istemek; Can you...? birinden bir şey rica etmek için kullanılır. Could you...? daha nazik bir rica biçimidir.","Can I + V1...? · Can you + V1...? · Could you + V1...?",[["Can I use your phone?","Telefonunu kullanabilir miyim?"],["Can you help me, please?","Bana yardım edebilir misin, lütfen?"],["Could you speak more slowly, please?","Biraz daha yavaş konuşabilir misiniz, lütfen?"]],"Rica ederken lütfen eklemek ve Could you...? kullanmak tonu yumuşatır.","Could you to help me? değil, Could you help me? denir.","Bir mağaza veya istasyonda üç nazik rica cümlesi kur."]]},
+["3. İzin isteme, yardım teklif etme ve rica","Can I...? farklı iletişim amaçlarında kullanılır. Can I use your phone? izin istemektir; Can I help you? yardım teklifidir. Can you help me? karşı taraftan yardım istemektir. Could you...? aynı rica türünün daha nazik biçimidir.","Can I + V1...? (izin/teklif) · Can you + V1...? (rica) · Could you + V1...? (daha nazik rica)",[["Can I use your phone?","Telefonunu kullanabilir miyim?"],["Can I help you?","Size yardım edebilir miyim?"],["Yes, please. That would be great.","Evet, lütfen. Harika olur."],["Can you help me with this bag, please?","Bu çantayla bana yardım edebilir misiniz, lütfen?"],["Could you speak more slowly, please?","Biraz daha yavaş konuşabilir misiniz, lütfen?"]],"Can I...? izin isteme veya yardım teklif etme olabilir; ardından gelen fiil ve durum amacı belirler. Can you...? rica, Could you...? daha nazik rica kalıbıdır.","Can I help you? (yardım teklifi) ile Can you help me? (yardım isteği) aynı anlamda değildir. Could you to help me? yanlıştır; Could you help me? denir.","Bir mağaza veya istasyonda önce birine yardım teklif et, sonra kendin için iki nazik ricada bulun."]]},
 "a1-12":{title:"Sayılar, Saatler ve Tarihler",goal:"Sayıları, telefon numaralarını, saatleri, günleri, ayları ve tarihleri günlük iletişimde doğru söylemek.",units:[
 ["1. Sayılar ve telefon numaraları","0–20 sayılarını ve onlar basamaklarını öğren; telefon numaraları genellikle rakam rakam okunur. Zero yerine telefon numarasında oh da duyulabilir.","0–20 · twenty/thirty/forty... · phone number",[["My room number is 214.","Oda numaram 214."],["My phone number is 555-0186.","Telefon numaram 555-0186."],["The ticket costs thirty dollars.","Bilet otuz dolar."]],"Telefon numarasını gruplar hâlinde ve net söyle; oda numarası ile fiyatı karıştırma.","Thirteen ve thirty telaffuzunu ayırt et; -teen ve -ty vurgusuna dikkat et.","Kurgusal bir telefon numarası ve üç fiyatı sesli söyle."],
 ["2. Saat sorma ve söyleme","Saat sormak için What time is it? veya What time does ... start? kullan. Amerikan İngilizcesinde 7:15 için seven fifteen, 7:30 için seven thirty denmesi yaygındır.","What time is it? · at + time · a.m. / p.m.",[["It's seven fifteen.","Saat yedi on beş."],["The meeting starts at 9:30 a.m.","Toplantı sabah 9.30'da başlıyor."],["What time does the store close?","Mağaza saat kaçta kapanıyor?"]],"Bir etkinliğin saatinden söz ederken at kullan: at nine.","On nine o'clock değil, at nine o'clock denir.","Bir günlük program oluşturup dört etkinliğin saatini söyle."],
@@ -1547,24 +1547,12 @@ const phraseBanks={
     ["Sorry, you can't.", "İzin vermeme"],
     ["Can you help me, please?", "Yardım rica etme"],
     ["Can you say that again, please?", "Tekrar rica etme"],
-    ["Excuse me, can you open the window?", "Nazikçe bir şey rica etme"]
+    ["Excuse me, can you open the window?", "Nazikçe bir şey rica etme"],
+    ["Can I help you?", "Yardım teklif etme"],
+    ["Yes, please.", "Yardım teklifini kabul etme"],
+    ["No, thanks. I'm okay.", "Yardım teklifini nazikçe reddetme"]
   ],
-  "a1-13":[
-  {title:"Yetenekler hakkında konuşma",turns:[
-   ["A: Can you swim?","A: Yüzebilir misin?"],
-   ["B: Yes, I can, but I can't swim very fast.","B: Evet, yüzebilirim ama çok hızlı yüzemem."],
-   ["A: Can you ride a bike?","A: Bisiklete binebilir misin?"],
-   ["B: No, I can't. What about you?","B: Hayır, binemem. Ya sen?"],
-   ["A: I can. I can teach you.","A: Ben binebilirim. Sana öğretebilirim."]
-  ]},
-  {title:"İzin isteme ve yardım rica etme",turns:[
-   ["A: Excuse me, can I use your phone?","A: Affedersiniz, telefonunuzu kullanabilir miyim?"],
-   ["B: Sure. Go ahead.","B: Tabii. Buyurun."],
-   ["A: Thanks. And can you help me with this address?","A: Teşekkürler. Bu adres konusunda bana yardım edebilir misiniz?"],
-   ["B: Of course. Let me take a look.","B: Elbette. Bir bakayım."]
-  ]}
- ],
- "a2-09": [
+  "a2-09": [
     [
       "I'm here to check in.",
       "Havaalanında kontuara yaklaşma"
@@ -1646,6 +1634,12 @@ const modelDialogues={
    ["A: Good morning!","A: Günaydın!"],
    ["B: Good morning! How are you?","B: Günaydın! Nasılsın?"],
    ["A: I'm fine, thanks.","A: İyiyim, teşekkürler."]
+  ]},
+  {title:"Yardım teklif etme",turns:[
+   ["A: You look busy. Can I help you?","A: Meşgul görünüyorsun. Sana yardım edebilir miyim?"],
+   ["B: Yes, please. Could you carry this box?","B: Evet, lütfen. Bu kutuyu taşıyabilir misin?"],
+   ["A: Of course.","A: Elbette."],
+   ["B: Thanks. I can carry the smaller one.","B: Teşekkürler. Küçük olanı ben taşıyabilirim."]
   ]}
  ],
  "a2-09":[
@@ -1707,7 +1701,9 @@ const finalAssessmentExpansion={
 "a1-13":[
 {q:"___ I borrow your pen for a minute?",opts:["Can","Am","Do"],a:0,why:"Can I...? izin istemek için doğal ve yaygın bir kalıptır."},
 {q:"He can't ___ today.",opts:["comes","coming","come"],a:2,why:"Can't sonrasında fiilin yalın hâli gelir."},
-{q:"Can your sister swim? Yes, she ___.",opts:["does","is","can"],a:2,why:"Can sorusuna kısa cevapta can tekrar edilir."}
+{q:"Can your sister swim? Yes, she ___.",opts:["does","is","can"],a:2,why:"Can sorusuna kısa cevapta can tekrar edilir."},
+{q:"You see someone carrying two heavy bags. What can you say?",opts:["Can I help you?","Do I help you?","I can helping you."],a:0,why:"Can I help you? günlük ve doğal bir yardım teklifidir."},
+{q:"Someone asks, \"Can I help you?\" Which answer accepts the offer?",opts:["Yes, please. That would be great.","Yes, I can swim.","No, I don't can."],a:0,why:"Yes, please. That would be great. yardım teklifini doğal biçimde kabul eder."}
 ],
 "a1-14":[
 {q:"How ___ milk do we need?",opts:["many","much","few"],a:1,why:"Milk sayılamayan isimdir; miktar sorusunda how much kullanılır."},
@@ -1921,6 +1917,37 @@ function playLessonSequence(button,sentences){
  next();
 }
 function toggleLessonSpeech(button,text,rate=0.86){if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;if(activeSpeechButton===button){stopLessonSpeech();return;}stopLessonSpeech();const utterance=window.LINGUA_SPEECH?window.LINGUA_SPEECH.create(text,{rate}):new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=rate;activeSpeechButton=button;activeSpeechUtterance=utterance;button.dataset.idleLabel=button.dataset.idleLabel||button.textContent;button.textContent="Durdur";utterance.onend=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};utterance.onerror=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.speak(utterance);else window.speechSynthesis.speak(utterance);}
+
+fourSkillData["a1-13"]={
+ reading:{
+  text:"Hi, I'm Ava. I can ride a bike and play tennis. I can't drive yet. At the sports center, I ask Sam, \"Can I use this court?\" He says, \"Yes, you can.\" Then I see a new student with a heavy bag. I ask, \"Can I help you?\" She says, \"Yes, please. Thank you.\"",
+  questions:[
+   {q:"Name two things Ava can do.",a:"She can ride a bike and play tennis."},
+   {q:"Can Ava drive?",a:"No, she can't."},
+   {q:"What does Ava offer to do?",a:"She offers to help the new student."}
+  ],
+  focus:"Can/can't ile yetenekleri; Can I...? ile izin isteme ve yardım teklifini metindeki bağlamdan ayırt et."
+ },
+ listening:{
+  text:"Staff: Hi there. Can I help you?\nVisitor: Yes, please. Can you show me the way to Room 4?\nStaff: Sure. Go straight and turn left.\nVisitor: Thanks.\nStaff: No problem.",
+  questions:[
+   {q:"What does the staff member offer?",a:"Help."},
+   {q:"What does the visitor ask for?",a:"Directions to Room 4."},
+   {q:"Which way should the visitor go first?",a:"Straight ahead."}
+  ],
+  focus:"Önce yardım teklifini, sonra ziyaretçinin ricasını ve verilen yön bilgisini yakala. Metni ilk dinlemede gizli tut."
+ },
+ speaking:{
+  prompt:"Bir arkadaşınla kısa bir konuşma yap. Önce iki yeteneğini ve yapamadığın bir şeyi söyle. Sonra izin iste, birine yardım teklif et ve kendin için nazik bir ricada bulun. 6–8 replik kullan.",
+  starter:"I can ... . I can't ... yet. Can I ...? Can I help you? Yes, please. / No, thanks. Can you ..., please?",
+  targets:["Can ve can't ile en az iki doğru yetenek cümlesi kurdum.","Can I...? kalıbını izin istemek için doğru kullandım.","Can I help you? ile yardım teklif ettim.","Can you...? veya Could you...? ile nazik bir rica yaptım.","Konuşmada uygun bir teşekkür veya cevap kullandım."]
+ },
+ writing:{
+  prompt:"Bir arkadaşına 4–6 cümlelik kısa bir mesaj yaz. Neleri yapabildiğini ve henüz yapamadığını anlat. Ardından bir yardım teklifinde bulun ve arkadaşından bir konuda yardım iste.",
+  starter:"Hi ... , I can ... . I can't ... yet. Can I help you with ...? Can you ... for me, please?",
+  checklist:["Can/can't sonrasında fiilin yalın hâlini kullandım.","Can I...? ile izin isteme ve yardım teklifini bağlama göre ayırdım.","Can you...? ile rica cümlesi kurdum.","Mesajımın anlamı açık ve günlük konuşmaya uygun.","Büyük harf, noktalama ve yazımı kontrol ettim."]
+ }
+};
 
 function buildFourSkillPractice(l){
  const data=fourSkillData[l.id];
