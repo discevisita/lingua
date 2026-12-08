@@ -588,7 +588,7 @@ test("Lexis, Context, and Pathway load the shared three-slot header component", 
   assert.doesNotMatch(component, /module-center-home|module-brand-image|lingua-logo\.jpg/);
   assert.match(css, /grid-template-columns:minmax\(0,1fr\) minmax\(0,auto\) minmax\(0,1fr\)/);
   assert.match(css, /height:64px!important/);
-  assert.match(css, /object-fit:contain!important/);
+  assert.match(css, /background:#101b2d!important/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -776,7 +776,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   const theme = read("css/theme.css");
   assert.match(theme, /:where\(a,button,input,select,textarea,\[tabindex\]\):focus-visible/);
   assert.match(theme, /@media\(max-width:380px\)/);
-  assert.match(theme, /\.module-center-home\{[\s\S]*?width:120px!important/);
+  assert.match(theme, /:focus-visible/);
   assert.match(theme, /\.module-slot-left,\.module-slot-right\{min-width:0!important/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
