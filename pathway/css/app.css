@@ -1168,3 +1168,118 @@ html body>.module-shell{
   }
   .module-shell>.module-top-wrap .module-brand-image{max-height:52px!important}
 }
+
+
+/* PATHWAY desktop viewport correction: prevent the fixed body + padding
+   from widening the page and pushing the level grid beyond the left edge. */
+html,body{
+  box-sizing:border-box!important;
+  max-width:100%!important;
+  overflow-x:hidden!important;
+}
+body{
+  width:100%!important;
+  min-width:0!important;
+  padding-left:clamp(12px,2vw,24px)!important;
+  padding-right:clamp(12px,2vw,24px)!important;
+}
+main.module-shell{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  max-width:1180px!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+}
+.module-shell>.module-top-wrap{
+  flex:0 0 92px!important;
+  height:92px!important;
+  min-height:92px!important;
+  max-height:92px!important;
+  margin:0 0 12px!important;
+  padding:8px 0!important;
+  overflow:visible!important;
+}
+.module-shell>.module-top-wrap>.module-top-grid{
+  width:100%!important;
+  min-width:0!important;
+  height:76px!important;
+  min-height:76px!important;
+  grid-template-columns:minmax(0,1fr) minmax(280px,360px) minmax(0,1fr)!important;
+  column-gap:12px!important;
+}
+.module-shell>.module-top-wrap .module-center-home{
+  width:clamp(280px,32vw,360px)!important;
+  min-width:280px!important;
+  max-width:360px!important;
+  height:76px!important;
+  min-height:76px!important;
+  max-height:76px!important;
+  overflow:hidden!important;
+}
+.module-shell>.module-top-wrap .module-brand-image{
+  width:100%!important;
+  height:100%!important;
+  max-height:76px!important;
+  object-fit:contain!important;
+}
+.module-shell>#courseGrid{
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:4px!important;
+  padding-right:4px!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+  justify-content:stretch!important;
+}
+.module-shell>#courseGrid:not(.level-view){
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+.module-shell>#courseGrid.level-view{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.module-shell>#courseGrid>*{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+@media(min-width:701px) and (max-width:1099px){
+  .module-shell>.module-top-wrap>.module-top-grid{
+    grid-template-columns:minmax(0,1fr) minmax(240px,300px) minmax(0,1fr)!important;
+  }
+  .module-shell>.module-top-wrap .module-center-home{
+    width:300px!important;min-width:240px!important;max-width:300px!important;
+  }
+  .module-shell>#courseGrid:not(.level-view){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  body{padding-left:12px!important;padding-right:12px!important}
+  .module-shell>.module-top-wrap{
+    flex:0 0 76px!important;height:76px!important;min-height:76px!important;max-height:76px!important;
+    margin-bottom:10px!important;padding:5px 0!important;
+  }
+  .module-shell>.module-top-wrap>.module-top-grid{
+    height:64px!important;min-height:64px!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,210px) minmax(0,1fr)!important;
+    column-gap:5px!important;
+  }
+  .module-shell>.module-top-wrap .module-center-home{
+    width:min(210px,42vw)!important;min-width:0!important;max-width:210px!important;
+    height:62px!important;min-height:62px!important;max-height:62px!important;
+  }
+  .module-shell>.module-top-wrap .module-brand-image{max-height:62px!important}
+}
+@media(max-width:380px){
+  .module-shell>.module-top-wrap>.module-top-grid{grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr)!important}
+  .module-shell>.module-top-wrap .module-center-home{
+    width:120px!important;min-width:120px!important;max-width:120px!important;
+    height:52px!important;min-height:52px!important;max-height:52px!important;
+  }
+}
