@@ -1779,3 +1779,47 @@ test("Lexis detailed word filters are visible, labelled, and use exact SUBTLEX-U
   assert.ok(sw.includes("./lexis/js/app.js?v=19"));
   assert.ok(!html.includes('id="levelFilter"'), "the removed CEFR filter must not return");
 });
+
+
+test("Lexis semantic filter taxonomy has non-overlapping, source-present groups", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  vm.runInNewContext(read("shared/data/lexis-filter-taxonomy.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const taxonomy = lexicalWindow.LEXIS_FILTER_TAXONOMY;
+  const wordFronts = new Set(lexicalWindow.DECKS.words.map(card => String(card.front).toLowerCase()));
+  const verbFronts = new Set(lexicalWindow.DECKS.verbs.map(card => String(card.front).toLowerCase()));
+  const assertNoOverlap = (groups, allowed, label) => {
+    const seen = new Set();
+    for (const [group, fronts] of Object.entries(groups)) {
+      assert.ok(fronts.length > 0, label + " group must not be empty: " + group);
+      for (const front of fronts) {
+        const key = String(front).toLowerCase();
+        assert.ok(allowed.has(key), label + " taxonomy term must exist in source: " + front);
+        assert.ok(!seen.has(key), label + " taxonomy term must belong to only one group: " + front);
+        seen.add(key);
+      }
+    }
+  };
+  assert.deepEqual(Object.keys(taxonomy.wordGroups), [
+    "Group A — Temel ve somut",
+    "Group B — Günlük yaşam ve genel kullanım",
+    "Group C — Soyut ve orta seviye"
+  ]);
+  assert.deepEqual(Object.keys(taxonomy.verbGroups), [
+    "Physical Actions", "Daily Life", "Mental & Communication", "State & Change"
+  ]);
+  assertNoOverlap(taxonomy.wordGroups, wordFronts, "word");
+  assertNoOverlap(taxonomy.verbGroups, verbFronts, "verb");
+  const html = read("lexis/index.html");
+  const app = read("lexis/js/app.js");
+  const sw = read("sw.js");
+  assert.ok(html.includes("lexis-filter-taxonomy.js?v=1"));
+  assert.ok(html.includes('id="wordGroupFilter"'));
+  assert.ok(html.includes('id="wordBandFilter"'));
+  assert.ok(html.includes('id="verbSubgroupFilter"'));
+  assert.ok(app.includes("wordGroupIndex"));
+  assert.ok(app.includes("verbGroupIndex"));
+  assert.ok(app.includes("A1-A2"));
+  assert.ok(app.includes("B1-B2"));
+  assert.ok(sw.includes("lexis-filter-taxonomy.js?v=1"));
+});
