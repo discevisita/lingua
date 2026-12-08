@@ -1,20 +1,20 @@
 /* LINGUA shared canvas: identical dark background on every module and Safari overscroll area. */
 :root{
   color-scheme:dark;
-  background-color:#10131b;
+  background-color:#061b4b;
 }
 html{
   min-height:100%;
-  background-color:#10131b;
-  background-image:radial-gradient(circle at top,#263653,#10131b 58%);
+  background-color:#061b4b;
+  background-image:none;
   background-attachment:fixed;
   overscroll-behavior-y:none;
 }
 body{
   min-height:100vh;
   min-height:100dvh;
-  background-color:#10131b!important;
-  background-image:radial-gradient(circle at top,#263653,#10131b 58%)!important;
+  background-color:#061b4b!important;
+  background-image:none!important;
   background-attachment:fixed;
   color:#f5f7ff;
 }
@@ -86,7 +86,7 @@ button:not(:disabled):active{transform:translateY(1px)}
 
 /* Clickable LINGUA logo header shared by all learning modules. */
 .module-brand-bar{
-  position:relative;left:50%;width:100vw;max-width:none;margin:0 0 18px;padding:0;
+  position:relative;left:50%;width:90vw;max-width:90vw;margin:0 0 18px;padding:0;
   transform:translateX(-50%);display:flex;align-items:center;justify-content:center;
   line-height:0;background:#061b4b;border-bottom:1px solid rgba(145,184,255,.22);
   box-shadow:0 8px 24px rgba(0,0,0,.18)
