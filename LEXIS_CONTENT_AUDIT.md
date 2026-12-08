@@ -31,12 +31,11 @@ Context vocabulary has 483 records without an inline example and 482 without an 
 
 ## Corrections made in the 8 December follow-up
 
-5. Added 50 curated Oxford 3000 American-English headwords with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
-
 1. Added story-grounded bilingual examples and explicit parts of speech for Context vocabulary records `subway`, `yogurt`, and `recognize`.
 2. Corrected the Lexis adjective classifier from the British spelling `favourite` to American `favorite`.
 3. Added regression tests for the three story-grounded examples, American spelling in the classifier, and frequency-priority sorting after filters.
 4. Aligned Lexis, Context, Pathway and service-worker asset versions.
+5. Added 50 curated Oxford 3000 American-English headwords with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
 
 ## Remaining editorial release gates — not safe to auto-fill
 
