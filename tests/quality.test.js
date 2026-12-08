@@ -1564,6 +1564,7 @@ test("Shared header CSS keeps Pathway sizing, slightly enlarges Lexis and Contex
   assert.match(css, /module-center-home[\s\S]*?width:144px!important/);
   assert.match(css, /lingua-module-header\[variant="module"\][\s\S]*?width:160px!important/);
   assert.match(css, /module-brand-image[\s\S]*?object-fit:contain!important/);
+  assert.match(css, /module-slot-right\{[\s\S]*?z-index:2!important/);
 });
 test("Lexis shared word data preserves strict integrity and exposes legacy metadata debt", () => {
   const lexicalWindow = {};
