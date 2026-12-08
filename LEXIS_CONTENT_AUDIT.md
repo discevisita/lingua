@@ -168,3 +168,10 @@ CEFR/POS checks were matched against the official [American Oxford 3000 PDF](htt
 ## Lexis filter visibility and frequency filtering
 
 The word deck now presents its filters in a visible, labelled, responsive panel instead of relying on initially hidden standalone controls. Search, part of speech, initial letter, exact SUBTLEX-US frequency cohort, and display order can be combined. Frequency cohorts use ranks calculated only from records with a numeric `frequencyCount` and `frequencySource: "SUBTLEX-US"`; unmatched forms have a separate filter and are never assigned estimated ranks. The default remains the shared SUBTLEX display priority, with alphabetical order as an explicit alternative. No CEFR level filter is exposed, in keeping with the approved Lexis interface.
+
+
+## Lexis semantic filter taxonomy
+
+The word filter panel now supports the approved three-part semantic grouping for nouns, adjectives and adverbs: Group A (basic/concrete), Group B (everyday/general-use) and Group C (abstract/intermediate). These categories are curated headword memberships, not inferred from frequency or guessed from CEFR. Category-specific level-band filtering is available for A1–A2 and B1–B2, with unverified-level records separately selectable.
+
+Verbs use the four agreed subgroups: Physical Actions, Daily Life, Mental & Communication, and State & Change. A separate ungrouped option keeps unreviewed words accessible. The taxonomy is loaded from `shared/data/lexis-filter-taxonomy.js`; regression tests require each listed headword to exist in the appropriate source collection and prohibit membership in more than one group. Existing card IDs, progress and SUBTLEX ordering remain unchanged.
