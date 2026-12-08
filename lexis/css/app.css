@@ -449,53 +449,6 @@ button.module-name-button{cursor:pointer}
 }
 
 
-/* Lexis: visible, clearly labelled and composable word filters. */
-.filter-panel{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;
- margin:12px 0 16px;
- padding:14px;
- border:1px solid #465574;
- border-radius:16px;
- background:rgba(32,42,64,.82);
-}
-.filter-panel-heading{
- grid-column:1/-1;
- display:flex;
- flex-wrap:wrap;
- align-items:baseline;
- justify-content:space-between;
- gap:4px 12px;
- margin-bottom:2px;
-}
-.filter-panel-heading strong{font-size:15px;color:#fff}
-.filter-panel-heading span{font-size:12px;color:#aab5cc}
-.filter-control{
- display:flex;
- flex-direction:column;
- gap:6px;
- min-width:0;
- color:#dce5f6;
- font-size:12px;
- font-weight:650;
-}
-.filter-control input,.filter-control select{
- display:block!important;
- width:100%;
- min-width:0;
- margin:0!important;
- min-height:48px;
- font-size:14px!important;
-}
-.filter-search{grid-column:1/-1}
-@media(max-width:480px){
- .filter-panel{grid-template-columns:1fr;gap:9px;padding:12px}
- .filter-panel-heading{align-items:flex-start;flex-direction:column}
- .filter-search{grid-column:auto}
-}
-
-
 /* Kelime arama alanı, filtre kutusundan bağımsız bir paneldir. */
 .word-search-panel{
  display:block;

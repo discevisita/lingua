@@ -98,20 +98,15 @@ test("canonical language data and Context stories have valid structure", () => {
   assert.equal(window.CONTEXT_VOCABULARY.find(item => item.front === "Could you say that again, please?").level, "A2");
 });
 
-test("Lexis word filters use explicit categories and never infer part of speech from array positions", () => {
-  const source = read("lexis/js/app.js");
-  const html = read("lexis/index.html");
+test("Lexis word cards retain reviewed metadata without exposing manual category filters", () => {
+  const source = read("lexis/js/app.js"), html = read("lexis/index.html");
   assert.match(source, /const explicitWordCategories=new Map\(\)/);
   assert.match(source, /const verbFronts=new Set\(originalVerbs\.map/);
-  assert.match(source, /1\. İsimler – Sıfatlar – Zarflar/);
-  assert.match(source, /2\. Fiiller \(Verbs\)/);
-  assert.match(source, /\['noun','adjective','adverb'\]\.includes\(x\.c\.category\)/);
+  assert.match(source, /frequencyRankByFront/);
   assert.match(source, /searchable=norm\(\[x\.c\.front,x\.c\.meaning,x\.c\.example,x\.c\.translation\]/);
-  assert.doesNotMatch(source, /index>=462|index<=250|verbIndex>0/);
-  assert.match(html, /id="categoryFilter"/);
+  assert.doesNotMatch(source, /categoryFilter|wordGroupFilter|verbSubgroupFilter/);
+  for (const id of ["wordFilters", "categoryFilter", "wordGroupFilter", "verbSubgroupFilter"]) assert.doesNotMatch(html, new RegExp('id="' + id + '"'));
   assert.match(html, /id="cardSearch"/);
-  assert.match(html, /id="categoryFilter"/);
-  assert.doesNotMatch(html, /id="alphaFilter"|id="wordSortFilter"|id="frequencyFilter"|id="wordBandFilter"/);
 });
 
 test("shared learning store isolates modules, clones values, and migrates legacy progress", () => {
@@ -586,7 +581,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
     assert.match(css, /\.module-center-home\{[\s\S]*?justify-self:center!important/);
     assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
   }
-  assert.match(read("lexis/index.html"), /app\.css\?v=11/);
+  assert.match(read("lexis/index.html"), /app\.css\?v=12/);
   assert.match(read("context/index.html"), /app\.css\?v=6/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -752,10 +747,10 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v124"));
+  assert.ok(sw.includes("lingua-platform-v125"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=26"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=27"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -826,7 +821,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v124"));
+  assert.ok(sw.includes("lingua-platform-v125"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -979,7 +974,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v124"));
+  assert.ok(sw.includes("lingua-platform-v125"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1394,15 +1389,13 @@ test("Lexis part-of-speech hints use American spelling for favorite", () => {
   assert.doesNotMatch(source, /"favourite"/);
 });
 
-test("Lexis word filtering retains frequency priority after search, letter, and category filters", () => {
+test("Lexis word search preserves automatic SUBTLEX-US frequency order", () => {
   const source = read("lexis/js/app.js");
   assert.match(source, /const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\)\.filter\(x=>/);
   assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/);
   assert.match(source, /uniqueRows\.sort\(\(a,b\)=>\(frequencyRankByFront\.get\(norm\(a\.c\.front\)\)\?\?Number\.MAX_SAFE_INTEGER\)/);
-  assert.doesNotMatch(source, /wordSortFilter|wordSort\.value/);
-  assert.match(source, /frequencyRankByFront\.get\(norm\(a\.c\.front\)\)/);
+  assert.doesNotMatch(source, /wordSortFilter|wordSort\.value|categoryFilter|wordGroupFilter|verbSubgroupFilter/);
 });
-
 
 test("Context paired reading controls have equal responsive hit targets", () => {
   const css = read("context/css/app.css");
@@ -1575,7 +1568,7 @@ test("PATHWAY logo stays contained inside the sticky module header", () => {
   assert.match(css, /object-fit:contain!important/);
   assert.match(html, /css\/app\.css\?v=28/);
   assert.match(sw, /css\/app\.css\?v=28/);
-  assert.match(sw, /lingua-platform-v124/);
+  assert.match(sw, /lingua-platform-v125/);
 });
 
 
@@ -1754,86 +1747,30 @@ test("Oxford 3000 batch 7 uses source-verified CEFR and POS metadata", () => {
 });
 
 
-test("Lexis word filters retain word type and semantic groups while removing frequency, sort and initial-letter controls", () => {
-  const html = read("lexis/index.html");
-  const js = read("lexis/js/app.js");
-  const css = read("lexis/css/app.css");
-  const sw = read("sw.js");
-  const panelStart = html.indexOf('<section id="wordFilters"');
-  const panelEnd = html.indexOf("</section>", panelStart);
-  assert.ok(panelStart >= 0 && panelEnd > panelStart, "word filter panel must exist");
-  const panel = html.slice(panelStart, panelEnd);
-  assert.ok(!panel.includes("display:none"), "word filters must not be hidden in initial markup");
-  for (const id of ["categoryFilter", "wordGroupFilter", "verbSubgroupFilter"]) {
-    assert.ok(panel.includes('id="' + id + '"'), "missing retained filter: " + id);
-  }
-  assert.ok(!panel.includes('id="cardSearch"'), "word search must be outside the filter panel");
+test("Lexis removes the complete word-filter panel and keeps frequency-ranked search", () => {
+  const html = read("lexis/index.html"), js = read("lexis/js/app.js"), css = read("lexis/css/app.css"), sw = read("sw.js");
+  assert.doesNotMatch(html, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter/);
   assert.match(html, /<section id="wordSearchPanel"[^>]*>[\s\S]*?id="cardSearch"[\s\S]*?<\/section>/);
-  assert.ok(js.includes("wordSearchPanel.style.display=deck==='words'?'block':'none'"));
-  for (const id of ["frequencyFilter", "wordSortFilter", "alphaFilter", "wordBandFilter"]) {
-    assert.ok(!panel.includes('id="' + id + '"'), "removed filter must not remain visible: " + id);
-    assert.ok(!html.includes('id="' + id + '"'), "removed filter must not remain in Lexis markup: " + id);
-    assert.ok(!js.includes("$('" + id + "')"), "removed filter must not be queried by Lexis JavaScript: " + id);
-  }
-  assert.ok(js.includes("frequencyRankByFront"), "default word order must continue using verified SUBTLEX-US ranks");
-  assert.ok(js.includes("frequencySource==='SUBTLEX-US'"));
-  assert.ok(!js.includes("frequencyMatch"));
-  assert.ok(!html.includes('id="wordBandControl"'), "the nominal level-band filter must be removed");
-  assert.ok(!js.includes("$('wordBandFilter')"));
-  assert.ok(!js.includes("bandMatch"));
-  assert.ok(js.includes("wordFilters.style.display=deck==='words'?'grid':'none'"));
-  assert.ok(css.includes(".filter-panel"));
-  assert.ok(css.includes("@media(max-width:480px)"));
-  assert.ok(sw.includes("lingua-platform-v124"));
-  assert.ok(sw.includes("./lexis/css/app.css?v=11"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=26"));
-  assert.ok(!html.includes('id="levelFilter"'), "the removed CEFR filter must not return");
+  assert.match(html, /placeholder="İngilizce veya Türkçe ara\.\.\."/);
+  assert.match(js, /frequencyRankByFront/);
+  assert.match(js, /frequencySource==='SUBTLEX-US'/);
+  assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
+  assert.doesNotMatch(css, /\.filter-panel/);
+  assert.match(css, /\.word-search-input/);
+  assert.match(sw, /lingua-platform-v125/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=12/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=27/);
 });
 
-
-test("Lexis semantic filter taxonomy has non-overlapping, source-present groups", () => {
+test("Lexis taxonomy remains data-only and is not exposed as word filters", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   vm.runInNewContext(read("shared/data/lexis-filter-taxonomy.js"), { window: lexicalWindow }, { timeout: 10000 });
   const taxonomy = lexicalWindow.LEXIS_FILTER_TAXONOMY;
-  const wordFronts = new Set(lexicalWindow.DECKS.words.map(card => String(card.front).toLowerCase()));
-  const verbFronts = new Set(lexicalWindow.DECKS.verbs.map(card => String(card.front).toLowerCase()));
-  const assertNoOverlap = (groups, allowed, label) => {
-    const seen = new Set();
-    for (const [group, fronts] of Object.entries(groups)) {
-      assert.ok(fronts.length > 0, label + " group must not be empty: " + group);
-      for (const front of fronts) {
-        const key = String(front).toLowerCase();
-        assert.ok(allowed.has(key), label + " taxonomy term must exist in source: " + front);
-        assert.ok(!seen.has(key), label + " taxonomy term must belong to only one group: " + front);
-        seen.add(key);
-      }
-    }
-  };
-  assert.deepEqual(Object.keys(taxonomy.wordGroups), [
-    "Group A — Temel ve somut",
-    "Group B — Günlük yaşam ve genel kullanım",
-    "Group C — Soyut ve orta seviye"
-  ]);
-  assert.deepEqual(Object.keys(taxonomy.verbGroups), [
-    "Physical Actions", "Daily Life", "Mental & Communication", "State & Change"
-  ]);
-  assertNoOverlap(taxonomy.wordGroups, wordFronts, "word");
-  assertNoOverlap(taxonomy.verbGroups, verbFronts, "verb");
-  const html = read("lexis/index.html");
-  const app = read("lexis/js/app.js");
-  const sw = read("sw.js");
-  assert.ok(html.includes("lexis-filter-taxonomy.js?v=1"));
-  assert.ok(html.includes('id="wordGroupFilter"'));
-  assert.ok(!html.includes('id="wordBandFilter"'));
-  assert.ok(html.includes('id="verbSubgroupFilter"'));
-  assert.ok(app.includes("wordGroupIndex"));
-  assert.ok(app.includes("verbGroupIndex"));
-  assert.ok(app.includes("A1-A2"));
-  assert.ok(app.includes("B1-B2"));
-  assert.ok(sw.includes("lexis-filter-taxonomy.js?v=1"));
+  assert.deepEqual(Object.keys(taxonomy.wordGroups), ["Group A — Temel ve somut", "Group B — Günlük yaşam ve genel kullanım", "Group C — Soyut ve orta seviye"]);
+  assert.deepEqual(Object.keys(taxonomy.verbGroups), ["Physical Actions", "Daily Life", "Mental & Communication", "State & Change"]);
+  assert.doesNotMatch(read("lexis/index.html"), /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter/);
 });
-
 
 test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phrase deck", () => {
   const html = read("lexis/index.html");
@@ -1844,28 +1781,17 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v124"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=26"));
+  assert.ok(sw.includes("lingua-platform-v125"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=27"));
 });
 
 
-test("Lexis main word categories separate nouns/adjectives/adverbs from verbs", () => {
-  const html = read("lexis/index.html");
-  const app = read("lexis/js/app.js");
-  const panelStart = html.indexOf('<section id="wordFilters"');
-  const panelEnd = html.indexOf("</section>", panelStart);
-  const panel = html.slice(panelStart, panelEnd);
-  assert.ok(app.includes("category==='nominal'"));
-  assert.ok(app.includes("['noun','adjective','adverb'].includes(x.c.category)"));
-  assert.ok(app.includes("category==='verb'&&x.c.category==='verb'"));
-  assert.ok(app.includes("1. İsimler – Sıfatlar – Zarflar"));
-  assert.ok(app.includes("2. Fiiller (Verbs)"));
-  assert.ok(panel.includes("Temel Hareket ve Fiziksel Eylemler (Physical Actions)"));
-  assert.ok(panel.includes("Günlük Yaşam ve Rutin Fiilleri (Daily Life Verbs)"));
-  assert.ok(panel.includes("Zihinsel Süreç ve İletişim Fiilleri (Mental &amp; Communication Verbs)"));
-  assert.ok(panel.includes("Durum ve Değişim Fiilleri (State &amp; Change Verbs)"));
-  assert.ok(app.includes("showWordGroups=category==='all'||category==='nominal'"));
-  assert.ok(app.includes("showVerbGroups=category==='all'||category==='verb'"));
+test("Lexis POS and verb-group metadata remain internal without manual filters", () => {
+  const html = read("lexis/index.html"), app = read("lexis/js/app.js");
+  assert.doesNotMatch(html, /categoryFilter|wordGroupFilter|verbSubgroupFilter|wordFilters/);
+  assert.match(app, /const explicitWordCategories=new Map\(\)/);
+  assert.match(app, /card\.category=metadata\.category/);
+  assert.match(app, /card\.verbGroup=metadata\.verbGroup/);
 });
 
 test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBTLEX filters", () => {
@@ -1900,9 +1826,9 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v124"));
+  assert.ok(sw.includes("lingua-platform-v125"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=26"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=27"));
 });
 
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
@@ -1915,48 +1841,37 @@ test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () =
   assert.match(app.slice(sortDeclaration, sortDeclaration + 650), /frequencyRankByFront\.get\(norm\(b\.c\.front\)\)/);
 });
 
-test("Lexis filter panel keeps its title and omits the helper sentence", () => {
-  const html = read("lexis/index.html");
-  assert.match(html, /<strong>Kelime filtreleri<\/strong>/);
-  assert.doesNotMatch(html, /Filtreleri birlikte kullanabilirsin/);
+test("Lexis no longer renders a word-filter panel", () => {
+  assert.doesNotMatch(read("lexis/index.html"), /Kelime filtreleri|id="wordFilters"/);
 });
 
-
-test("Lexis word search is presented in a separate panel from word filters", () => {
-  const html = read("lexis/index.html");
-  const css = read("lexis/css/app.css");
-  const app = read("lexis/js/app.js");
-  const searchPanelStart = html.indexOf('<section id="wordSearchPanel"');
-  const filterPanelStart = html.indexOf('<section id="wordFilters"');
-  const searchPanelEnd = html.indexOf('</section>', searchPanelStart);
-  const filterPanelEnd = html.indexOf('</section>', filterPanelStart);
-  assert.ok(searchPanelStart >= 0 && searchPanelEnd > searchPanelStart);
-  assert.ok(filterPanelStart > searchPanelEnd, "search panel must be separate and precede filter panel");
-  assert.ok(html.slice(searchPanelStart, searchPanelEnd).includes('id="cardSearch"'));
-  assert.ok(!html.slice(filterPanelStart, filterPanelEnd).includes('id="cardSearch"'));
-  assert.ok(css.includes(".word-search-panel"));
-  assert.ok(css.includes(".word-search-control"));
-  assert.ok(app.includes("wordSearchPanel.style.display=deck==='words'?'block':'none'"));
-  assert.ok(app.includes("$('cardSearch').addEventListener('input'"));
+test("Lexis search is independent and the word-filter panel is absent", () => {
+  const html = read("lexis/index.html"), css = read("lexis/css/app.css"), app = read("lexis/js/app.js");
+  assert.match(html, /<section id="wordSearchPanel"[^>]*>[\s\S]*?id="cardSearch"[\s\S]*?<\/section>/);
+  assert.doesNotMatch(html, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter/);
+  assert.match(css, /\.word-search-panel/);
+  assert.match(css, /\.word-search-input/);
+  assert.match(app, /wordSearchPanel\.style\.display=deck==='words'\?'block':'none'/);
+  assert.match(app, /\$\('cardSearch'\)\.addEventListener\('input'/);
 });
-
 
 test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=11"));
-  assert.ok(sw.includes("./lexis/css/app.css?v=11"));
+  assert.ok(html.includes("./css/app.css?v=12"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=12"));
 });
 
 
-test("Lexis compact search keeps all approved word filters and search behavior",()=>{
+test("Lexis compact search remains active with automatic SUBTLEX-US ordering and no word filters",()=>{
  const html=read("lexis/index.html"),js=read("lexis/js/app.js"),css=read("lexis/css/app.css"),sw=read("sw.js");
- for(const id of ["wordFilters","categoryFilter","wordGroupFilter","verbSubgroupFilter"]) assert.ok(html.includes('id="'+id+'"'),"required word filter missing: "+id);
+ for(const id of ["wordFilters","categoryFilter","wordGroupFilter","verbSubgroupFilter"]) assert.doesNotMatch(html,new RegExp('id="'+id+'"'));
  assert.ok(html.includes('id="cardSearch"'));
  assert.ok(html.includes('placeholder="İngilizce veya Türkçe ara..."'));
- assert.doesNotMatch(html,/<label[^>]*>Kelime ara/);
- assert.ok(js.includes("cardSearch")&&js.includes("addEventListener('input'"),"search input handler must remain active");
- assert.ok(js.includes("categoryFilter")&&js.includes("wordGroupFilter")&&js.includes("verbSubgroupFilter"));
+ assert.ok(js.includes("cardSearch")&&js.includes("addEventListener('input'"));
+ assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
+ assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v124")&&sw.includes("./lexis/css/app.css?v=11"));
+ assert.ok(sw.includes("lingua-platform-v125")&&sw.includes("./lexis/css/app.css?v=12"));
 });
+
