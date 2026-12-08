@@ -271,8 +271,8 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=26/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=26/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=27/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=27/);
   assert.match(read("pathway/index.html"), /app\.js\?v=65/);
 });
 
@@ -717,8 +717,8 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v95/);
-  assert.match(sw, /language-data\.js\?v=26/);
+  assert.match(sw, /lingua-platform-v96/);
+  assert.match(sw, /language-data\.js\?v=27/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
   assert.match(sw, /pathway\/js\/app\.js\?v=65/);
@@ -732,7 +732,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=26/);
+    assert.match(html, /language-data\.js\?v=27/);
   }
 });
 
@@ -791,7 +791,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v95/);
+  assert.match(sw, /lingua-platform-v96/);
   assert.match(sw, /pathway\/js\/app\.js\?v=65/);
 });
 
@@ -944,7 +944,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=65/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v95/);
+  assert.match(sw, /lingua-platform-v96/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /pathway\/js\/app\.js\?v=65/);
 });
@@ -1228,3 +1228,11 @@ test("A2 explanations, formulas, and bilingual examples cover the structures ass
   assert.ok(source.includes("Can I use your phone?"));
 });
 
+
+
+test("A2 frequency expression hardly ever is available in Lexis daily patterns", () => {
+  const data = read("shared/data/language-data.js");
+  assert.ok(data.includes('"front":"hardly ever"'));
+  assert.ok(data.includes("She hardly ever eats out during the week."));
+  assert.ok(data.includes("Neredeyse hiç; çok seyrek."));
+});
