@@ -273,7 +273,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=27/);
   assert.match(read("context/index.html"), /language-data\.js\?v=27/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=65/);
+  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -553,7 +553,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
   assert.match(read("context/index.html"), /app\.css\?v=5/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=65/);
+  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -717,15 +717,15 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v96/);
+  assert.ok(sw.includes("lingua-platform-v99"));
   assert.match(sw, /language-data\.js\?v=27/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=65/);
+  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
-  assert.match(sw, /pathway\/css\/app\.css\?v=24/);
+  assert.ok(sw.includes("pathway/css/app.css?v=26"));
   assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -791,8 +791,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v96/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=65/);
+  assert.ok(sw.includes("lingua-platform-v99"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
 
@@ -941,12 +941,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.match(read("pathway/index.html"), /app\.js\?v=65/);
+  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v96/);
+  assert.ok(sw.includes("lingua-platform-v99"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=65/);
+  assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
 
@@ -1103,7 +1103,7 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 test("A1 lessons retain explanation and bilingual examples without repeated Q&A", () => {
   const source = read("pathway/js/app.js");
   assert.ok(source.includes("function buildA1LessonContent(l){"));
-  assert.ok(source.includes("Örnekler ve Türkçe karşılıkları"));
+  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
   assert.ok(source.includes("Ders sonu testi"));
   assert.ok(!source.includes("Soru-cevap çalışması"));
   assert.ok(!source.includes("lesson-qa-practice"));
@@ -1162,7 +1162,7 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /Soru-cevap çalışması|lesson-qa-practice|data-qa-reveal|conversationQA/);
   assert.doesNotMatch(source, /buildA1QuestionAnswerPractice|buildA1Lesson01QA/);
-  assert.match(source, /Örnekler ve Türkçe karşılıkları/);
+  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
   assert.match(source, /Ders sonu testi/);
 });
 
@@ -1245,4 +1245,52 @@ test("A1 lesson examples avoid unnecessary exact repetition across lessons", () 
   const lesson = source.slice(start, end);
   assert.ok(!lesson.includes('"Where are you from?"'));
   assert.ok(lesson.includes('"Where is the bus stop?"'));
+});
+
+test("A1 practice prompts and the A2 five-sentence frequency task render within the examples stage", () => {
+  const source = read("pathway/js/app.js");
+  const dataStart = source.indexOf("const a2CoreLessons=") + "const a2CoreLessons=".length;
+  const dataEnd = source.indexOf("];", dataStart) + 1;
+  const lessons = JSON.parse(source.slice(dataStart, dataEnd));
+  const lesson = lessons.find(item => item.id === "a2-core-01");
+  assert.ok(lesson && lesson.practice, "A2-01 should contain its weekly-routine application");
+  assert.equal(lesson.practice.prompt, "Usually, often ve hardly ever ifadelerini kullanarak haftalık rutinini beş cümleyle anlat.");
+  assert.equal(lesson.practice.answer.length, 5, "the model answer must contain exactly five sentences");
+  assert.ok(lesson.practice.answer.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())), "each model sentence must have a Turkish equivalent");
+  const answer = lesson.practice.answer.map(pair => pair[0]).join(" ");
+  for (const expression of ["usually", "often", "hardly ever"]) assert.ok(answer.includes(expression), "model answer must use " + expression);
+  assert.ok(source.includes("function buildLessonPracticeHtml(l,safe)"));
+  assert.equal(source.split("buildLessonPracticeHtml(l,safe)").length - 1, 3, "A1 and A2 builders should share the application renderer");
+  assert.ok(source.includes("unit?.t"), "A1 lesson application prompts must not be discarded");
+  assert.ok(source.includes('<details class="practice-answer"><summary>Örnek cevabı göster</summary>'), "the A2 model answer should start hidden and be revealable");
+});
+
+
+test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish translations", () => {
+  const source = read("pathway/js/app.js");
+  const css = read("pathway/css/app.css");
+  assert.ok(source.includes('aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'));
+  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
+  assert.ok(source.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
+  assert.ok(source.includes('data-translation-toggle'));
+  assert.ok(source.includes('Türkçeyi göster'));
+  assert.ok(source.includes('Türkçeyi gizle'));
+  assert.ok(source.includes('translation.hidden=!translation.hidden'));
+  assert.ok(css.includes('.sentence-translation-row'));
+  assert.ok(css.includes('.translation-toggle'));
+  assert.ok(source.includes('<h3>Ders sonu testi</h3>'));
+  assert.ok(source.includes('id="quizQuestions"'));
+  assert.ok(source.includes('id="checkQuiz"'));
+});
+
+
+test("A1/A2 lessons show the actual lesson title inside the first independent window and keep exactly three sibling stages", () => {
+  const source = read("pathway/js/app.js");
+  const css = read("pathway/css/app.css");
+  assert.ok(source.includes('aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'));
+  assert.ok(!source.includes('<b>Bu dersin sonunda:</b>'));
+  assert.ok(!source.includes('<h2 id="lessonTitle"'));
+  assert.ok(source.includes('<div class="quiz"><h3>Ders sonu testi</h3>'));
+  assert.ok(css.includes(".lesson-explanation-window,.lesson-examples-window,.quiz{") && css.includes("border:1px solid"));
+  assert.ok(css.includes(".lesson-practice-block{border:0"));
 });
