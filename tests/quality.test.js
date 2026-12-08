@@ -1621,7 +1621,7 @@ test("Lexis shared word data preserves strict integrity and exposes legacy metad
   const missingSource = words.filter(card => !card.source).length;
   assert.ok(missingLevel <= 1377, "legacy CEFR metadata debt must not grow");
   assert.ok(missingCategory <= 1100, "legacy part-of-speech metadata debt must not grow");
-  assert.ok(missingFrequency <= 1380, "legacy frequency metadata debt must not grow");
+  assert.ok(missingFrequency <= 9, "legacy frequency metadata debt must not grow");
   assert.ok(missingSource <= 1382, "legacy source metadata debt must not grow");
 });
 
@@ -1646,5 +1646,33 @@ test("all new Oxford expansion batches are fully classified, sourced and frequen
       assert.ok(cards[i - 1].frequencyCount >= cards[i].frequencyCount,
         "Oxford batch must be ordered by descending SUBTLEX-US count: " + batchName);
     }
+  }
+});
+
+
+test("SUBTLEX-US frequency metadata is populated from the published corpus without guessed values", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const words = lexicalWindow.DECKS.words;
+  const byFront = new Map(words.map(card => [String(card.front).toLocaleLowerCase("en"), card]));
+
+  assert.equal(words.filter(card => Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US").length, 1624);
+  assert.equal(words.filter(card => !Number.isFinite(card.frequencyCount) || card.frequencySource !== "SUBTLEX-US").length, 9);
+  assert.equal(byFront.get("you").frequencyCount, 2134713);
+  assert.equal(byFront.get("i").frequencyCount, 2038529);
+  assert.equal(byFront.get("the").frequencyCount, 1501908);
+  assert.equal(byFront.get("accept").frequencyCount, 2692);
+  assert.equal(byFront.get("travel").frequencyCount, 1702);
+  assert.equal(byFront.get("ain't").frequencyCount, undefined);
+
+  const priority = lexicalWindow.WORD_DISPLAY_PRIORITY.map(word => String(word).toLocaleLowerCase("en"));
+  const rank = new Map(priority.map((word, index) => [word, index]));
+  const ranked = words.filter(card => Number.isFinite(card.frequencyCount))
+    .sort((a, b) => rank.get(String(a.front).toLocaleLowerCase("en")) - rank.get(String(b.front).toLocaleLowerCase("en")));
+  assert.ok(ranked.every(card => rank.has(String(card.front).toLocaleLowerCase("en"))),
+    "every frequency-enriched word must remain in the shared display-priority list");
+  for (let i = 1; i < ranked.length; i++) {
+    assert.ok(ranked[i - 1].frequencyCount >= ranked[i].frequencyCount,
+      "frequency-ranked Lexis cards must remain in descending SUBTLEX-US order");
   }
 });
