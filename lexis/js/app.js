@@ -220,16 +220,7 @@
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
    wordSearchPanel.style.display=deck==='words'?'block':'none';q.style.display='block';
-   const filterType=$('semanticFilterType'),filterGroups=$('semanticFilterGroups');
-   const activeGroup=filterType.value;
-   filterGroups.replaceChildren();
-   const options=(semanticGroupsByType[activeGroup]||[]).filter(group=>combined.some(card=>matchesSemanticType(card,activeGroup)&&semanticGroupFor(card,activeGroup)===group));
-   options.forEach(group=>{
-    const label=document.createElement('label');label.className='semantic-filter-group';
-    const input=document.createElement('input');input.type='checkbox';input.value=group;input.checked=selectedSemanticGroups.has(group);
-    const text=document.createElement('span');text.textContent=group;label.append(input,text);filterGroups.appendChild(label);
-   });
-   filterGroups.style.display=activeGroup==='all'?'none':'grid';
+   renderSemanticFilterGroups();
    const unresolved=combined.filter(c=>c.category==='unclassified').length;$('semanticFilterAudit').textContent=unresolved?unresolved+' kelime için kelime türü doğrulama bekliyor. Bu kayıtlar hiçbir türe zorla eklenmez; Tüm kelimeler görünümünde kalır.':'';
    $('semanticFilter').style.display=deck==='words'?'block':'none';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
@@ -342,8 +333,43 @@
   const conjunctionWords=new Set(['and','but','or','nor','if','because','although','while','when','where','as','than','unless','since','though','whether','yet','so']);
   const prepositionWords=new Set(['to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','beside','beyond','around','behind','beneath','near','off','out']);
   const interjectionWords=new Set(['oh','hey','wow','oops','ouch','huh','yeah','yep','nope','ah','aha','well']);
-  function matchesSemanticType(card,type){return type==='all'||(type==='other'?['other','preposition','conjunction','interjection','grammar','phrasal'].includes(card.category):card.category===type);}
-  function semanticGroupFor(card,type){return type==='verb'?card.verbGroup:type==='noun'?card.semanticGroup:type==='adjective'?card.adjectiveGroup:type==='adverb'?card.adverbGroup:card.otherGroup;}
+  function semanticPOS(card){
+   const metadata=reviewedFilterMetadata[normalizeSemantic(card.front)];
+   const pos=metadata?.category||card.category;
+   return pos==='phrasal'?'verb':pos;
+  }
+  function matchesSemanticType(card,type){
+   const pos=semanticPOS(card);
+   if(type==='all')return true;
+   if(type==='other')return ['other','preposition','conjunction','interjection','grammar'].includes(pos);
+   return pos===type;
+  }
+  function semanticGroupFor(card,type){
+   const pos=semanticPOS(card);
+   if(type==='verb')return card.verbGroup||classifyVerbGroup(card);
+   if(type==='noun')return card.semanticGroup||'Other Nouns';
+   if(type==='adjective')return card.adjectiveGroup||'Other Adjectives';
+   if(type==='adverb')return card.adverbGroup||'Other Adverbs';
+   if(type==='other')return card.otherGroup||(pos==='preposition'?'Prepositions':pos==='conjunction'?'Conjunctions & Linking Words':pos==='interjection'?'Interjections':pos==='grammar'?'Grammar & Function Words':'Other Items');
+   return null;
+  }
+  function renderSemanticFilterGroups(){
+   const type=$('semanticFilterType').value,container=$('semanticFilterGroups');
+   if(!container)return;
+   container.replaceChildren();
+   const groups=semanticGroupsByType[type]||[];
+   const available=groups.filter(group=>combined.some(card=>matchesSemanticType(card,type)&&semanticGroupFor(card,type)===group));
+   available.forEach(group=>{
+    const label=document.createElement('label');label.className='semantic-filter-group';
+    const input=document.createElement('input');input.type='checkbox';input.value=group;input.checked=selectedSemanticGroups.has(group);
+    const caption=document.createElement('span');caption.textContent=group;
+    label.append(input,caption);container.appendChild(label);
+   });
+   container.style.display=type==='all'||!available.length?'none':'grid';
+   const audit=$('semanticFilterAudit');
+   if(audit&&type!=='all'&&!available.length)audit.textContent='Bu kelime türü için henüz alt grup bulunamadı.';
+   else if(audit){const unresolved=combined.filter(card=>semanticPOS(card)==='unclassified').length;audit.textContent=unresolved?unresolved+' kelime türü doğrulanmayı bekliyor; tüm kelimeler görünümünde korunur.':'';}
+  }
   const semanticVerbIndex=new Set([...originalVerbs.map(c=>normalizeSemantic(c.front)),...phraseCards.filter(c=>/^Tür:\s*(Phrasal verb|Fiil)/i.test(c.meaning||'')).map(c=>normalizeSemantic(c.front))]);
   function classifyVerbGroup(card){
    const text=normalizeSemantic(card.front+' '+(card.meaning||''));
@@ -408,8 +434,8 @@
     const selectedGroups=[...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value);
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     const pos=x.c.category,group=semanticGroupFor(x.c,selectedType==='all'?pos:selectedType);
-     return (!q||searchable.includes(q))&&matchesSemanticType(x.c,selectedType)&&(selectedGroups.length===0||selectedGroups.includes(group));
+     const pos=semanticPOS(x.c),group=semanticGroupFor(x.c,selectedType==='all'?pos:selectedType);
+     return (!q||searchable.includes(q))&&matchesSemanticType(x.c,selectedType)&&(selectedSemanticGroups.size===0||selectedSemanticGroups.has(group));
     });
     const uniqueRows=uniqueFrontRows(rows);
     uniqueRows.sort((a,b)=>(frequencyRankByFront.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(frequencyRankByFront.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
@@ -446,9 +472,9 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-  $('semanticFilterType').addEventListener('change',()=>{const search=q.value;selectedSemanticGroups.clear();setup();q.value=search;idx=null;render()});
-  $('semanticFilterGroups').addEventListener('change',e=>{if(!e.target.matches('input[type="checkbox"]'))return;selectedSemanticGroups=new Set([...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value));idx=null;render()});
-  $('semanticFilterClear').addEventListener('click',()=>{const search=q.value;$('semanticFilterType').value='all';selectedSemanticGroups.clear();setup();q.value=search;idx=null;render()});
+  $('semanticFilterType').addEventListener('change',()=>{selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
+  $('semanticFilterGroups').addEventListener('change',e=>{if(!e.target.matches('input[type="checkbox"]'))return;const value=e.target.value;if(e.target.checked)selectedSemanticGroups.add(value);else selectedSemanticGroups.delete(value);idx=null;render()});
+  $('semanticFilterClear').addEventListener('click',()=>{$('semanticFilterType').value='all';selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
   $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');
