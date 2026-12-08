@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./css/app.css?v=9">
 <link rel="stylesheet" href="../css/theme.css?v=6">
 <script src="../shared/data/language-data.js?v=37"></script>
+<script src="../shared/data/lexis-filter-taxonomy.js?v=1"></script>
 <script src="../shared/data/lexis-context-examples.js?v=4"></script>
 <script src="../shared/core/learning-store.js?v=2"></script>
 
@@ -40,6 +41,21 @@
  </label>
  <label class="filter-control" for="alphaFilter">İlk harf
   <select id="alphaFilter" aria-label="Alfabetik harf filtresi"><option value="all">Tüm harfler (A–Z)</option></select>
+ </label>
+ <label id="wordGroupControl" class="filter-control" for="wordGroupFilter">Kelime grubu
+  <select id="wordGroupFilter" aria-label="A, B veya C kelime grubuna göre filtrele">
+   <option value="all">Tüm gruplar</option><option value="Group A — Temel ve somut">Grup A — Temel ve somut</option><option value="Group B — Günlük yaşam ve genel kullanım">Grup B — Günlük yaşam ve genel kullanım</option><option value="Group C — Soyut ve orta seviye">Grup C — Soyut ve orta seviye</option><option value="unassigned">Henüz gruplandırılmamış</option>
+  </select>
+ </label>
+ <label id="wordBandControl" class="filter-control" for="wordBandFilter">İsim / sıfat / zarf seviye bandı
+  <select id="wordBandFilter" aria-label="İsim, sıfat ve zarfları A1-A2 veya B1-B2 bandında filtrele">
+   <option value="all">Tüm seviye bantları</option><option value="A1-A2">A1–A2</option><option value="B1-B2">B1–B2</option><option value="unassigned">Seviyesi doğrulanmamış</option>
+  </select>
+ </label>
+ <label id="verbSubgroupControl" class="filter-control" for="verbSubgroupFilter">Fiil alt grubu
+  <select id="verbSubgroupFilter" aria-label="Fiilleri dört kullanım grubuna göre filtrele">
+   <option value="all">Tüm fiil grupları</option><option value="Physical Actions">Physical Actions</option><option value="Daily Life">Daily Life</option><option value="Mental &amp; Communication">Mental &amp; Communication</option><option value="State &amp; Change">State &amp; Change</option><option value="unassigned">Henüz gruplandırılmamış</option>
+  </select>
  </label>
 </section>
 <select id="structureCategoryFilter" aria-label="Temel yapı kategorisini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm temel yapılar</option><option>İstek ve tercihler</option><option>İhtiyaç ve zorunluluk</option><option>Yetenek ve olasılık</option><option>Rica ve teklifler</option><option>Plan ve kararlar</option><option>Alışkanlık ve deneyim</option><option>Fiilden sonra gelen yapılar</option><option>Düşünce ve iletişim</option></select>
