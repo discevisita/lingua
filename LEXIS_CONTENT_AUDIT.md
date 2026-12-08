@@ -135,3 +135,12 @@ The source-level verification also confirms that all 1,633 cards appear in the p
 The earlier inventory table in this audit was captured before the final Oxford batch and is historical, not a current snapshot. For current totals, use the batch-6/PR #296 reconciliation above and the live shared data source.
 
 This follow-up adds an explicit regression test to prevent future edits from assigning guessed frequency values or false corpus provenance to the nine unmatched forms.
+
+
+## Headword spelling correction — 8 December 2026
+
+- Corrected the invalid headwords `maximom` and `minimom` to `maximum` and `minimum`.
+- Corrected their English examples and Turkish meanings/translations.
+- Preserved both existing stable card IDs and their positions in the shared display-priority array.
+- No SUBTLEX-US frequency count or CEFR/POS label was invented. These two corrected forms remain in the unscored review set until an exact corpus match and sense-level metadata can be verified from source data.
+- The nine unscored records therefore remain nine; the two spelling errors have been fixed, not falsely presented as frequency-resolved.
