@@ -52,7 +52,7 @@
    const canonicalIndex=new Map();
    combined.splice(0,combined.length);
    combinedIndex.clear();
-   window.LEXIS_VOCABULARY.forEach(card=>{
+   window.LEXIS_VOCABULARY.filter(card=>card.translationStatus!=='pending').forEach(card=>{
     const copy={...card};delete copy.normalizedFront;delete copy.levelGroup;
     const key=normalize(copy.front);if(!key||combinedIndex.has(key))return;
     canonicalIndex.set(key,combined.length);combinedIndex.set(key,combined.length);combined.push(copy);
@@ -206,6 +206,7 @@
   function setup(){
    document.body.classList.add('card-style-standard');
    const f=$('tenseFilter'),q=$('cardSearch'),a=$('alphaFilter'),cat=$('categoryFilter'),wordSort=$('wordSortFilter'),lv=$('dailyLevelFilter'),pc=$('phraseCategoryFilter'),sc=$('structureCategoryFilter'),pn=$('pronounTypeFilter');
+   const wordLevel=$('wordLevelFilter'),wordTopic=$('wordTopicFilter'),verbGroup=$('verbGroupFilter');
    const sentenceTopicSelect=$('sentenceTopicFilter');
    f.innerHTML='<option value="all">Tüm zamanlar</option>';names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;f.appendChild(o)});
    f.style.display=deck==='tenses'?'block':'none';
@@ -222,6 +223,20 @@
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
    cat.style.display=deck==='words'?'block':'none';q.style.display=deck==='words'?'block':'none';a.style.display=deck==='words'?'block':'none';wordSort.style.display=deck==='words'?'block':'none';wordSort.value='priority';
+   [wordLevel,wordTopic,verbGroup].forEach(el=>{if(el)el.style.display=deck==='words'?'block':'none'});
+   if(wordLevel){wordLevel.innerHTML='<option value="all">Tüm seviyeler</option><option value="A1-A2">A1–A2</option><option value="B1-B2">B1–B2</option>';wordLevel.value='all';}
+   if(wordTopic){
+    wordTopic.innerHTML='<option value="all">Tüm konu başlıkları</option>';
+    const topicOrder=["Aile, İnsan ve İlişkiler","Ev, Eşyalar ve Günlük Rutinler","Yiyecek, İçecek ve Mutfak","Kıyafetler ve Dış Görünüş","Zaman, Sayılar ve Ölçüler","Hava Durumu ve Mevsimler","Şehir, Mekanlar ve Yönler","Vücut ve Sağlık","Seyahat ve Ulaşım","Alışveriş ve Para","Eğitim ve Okul","İş Hayatı ve Meslekler","Hobiler, Spor ve Sanat","Duygular ve Karakter","Doğa ve Çevre Sorunları","Bilim, Teknoloji ve Medya","Toplum, Hukuk ve Siyaset","Soyut Kavramlar ve Bağlaçlar"];
+    topicOrder.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;wordTopic.appendChild(o)});
+    const other=document.createElement('option');other.value='Diğer / Konu denetimi';other.textContent='Diğer / Konu denetimi';wordTopic.appendChild(other);
+    wordTopic.value='all';
+   }
+   if(verbGroup){
+    verbGroup.innerHTML='<option value="all">Tüm fiil alt grupları</option>';
+    Object.keys({"Temel Hareket ve Fiziksel Eylemler":"run walk move carry push pull break fix repair lift drop throw catch climb jump kick hit hold shake turn bend stretch drag cut open close touch grab throw drive ride swim fly dance","Günlük Yaşam ve Rutin Fiilleri":"wake sleep get up wash clean cook bake eat drink shop pay buy sell wear dress shower brush shave work study travel commute rest relax","Zihinsel Süreç ve İletişim Fiilleri":"think know believe understand remember forget imagine decide choose learn explain describe ask answer tell say speak talk listen hear discuss argue agree disagree suggest recommend promise refuse reject admit apologize persuade","Durum ve Değişim Fiilleri":"be become seem stay remain grow increase decrease reduce rise fall change improve develop continue maintain last disappear appear exist happen occur depend include contain consist result cause affect allow prevent transform"}).forEach(group=>{const o=document.createElement('option');o.value=group;o.textContent=group;verbGroup.appendChild(o)});
+    verbGroup.value='all';
+   }
    const categoryLabels={noun:'İsimler',verb:'Fiiller',adjective:'Sıfatlar',adverb:'Zarflar',preposition:'Edatlar',phrasal:'Phrasal verbs',other:'Diğer kelimeler'};
    const categoryOrder=['noun','verb','adjective','adverb','preposition','phrasal','other'];
    const availableCategories=new Set(decks.words.map(card=>card.category).filter(Boolean));
@@ -234,7 +249,7 @@
    q.value='';cat.value='all';a.innerHTML='<option value="all">Tüm harfler (A–Z)</option>';
    const letters=[...new Set(decks.words.map(c=>norm((c.front||'').trim()).charAt(0).toUpperCase()).filter(ch=>/^[A-Z]$/.test(ch)))].sort();
    letters.forEach(ch=>{const o=document.createElement('option');o.value=ch;o.textContent=ch;a.appendChild(o)});
-   a.value='all';lv.value='all';pc.value='all';sc.value='all';pn.value='all';
+   a.value='all';lv.value='all';pc.value='all';sc.value='all';pn.value='all';if(wordLevel)wordLevel.value='all';if(wordTopic)wordTopic.value='all';if(verbGroup)verbGroup.value='all';
   }
   
   function renderPronounLesson(){
@@ -324,7 +339,10 @@
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const key=norm(x.c.front);
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category);
+     const level= $('wordLevelFilter')?.value||'all',topic=$('wordTopicFilter')?.value||'all',verbGroup=$('verbGroupFilter')?.value||'all';
+     const levels=Array.isArray(x.c.oxfordLevels)?x.c.oxfordLevels:[x.c.level].filter(Boolean);
+     const levelMatch=level==='all'||(level==='A1-A2'?levels.some(v=>['A1','A2'].includes(String(v).toUpperCase())):levels.some(v=>['B1','B2'].includes(String(v).toUpperCase())));
+     return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category)&&levelMatch&&(topic==='all'||x.c.topic===topic)&&(verbGroup==='all'||(x.c.category==='verb'&&x.c.verbSubcategory===verbGroup));
     });
     const uniqueRows=uniqueFrontRows(rows);
     if($('wordSortFilter').value==='alphabetical')uniqueRows.sort((a,b)=>a.c.front.localeCompare(b.c.front,'en')||a.i-b.i);
@@ -362,7 +380,7 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-  $('wordSortFilter').addEventListener('change',()=>{idx=null;render()});$('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('categoryFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('alphaFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
+  $('wordSortFilter').addEventListener('change',()=>{idx=null;render()});['wordLevelFilter','wordTopicFilter','verbGroupFilter'].forEach(id=>$(id).addEventListener('change',()=>{idx=null;render()}));$('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('categoryFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('alphaFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');
   function flipCardFace(){
