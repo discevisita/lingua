@@ -307,7 +307,9 @@
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const key=norm(x.c.front);
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     const hasExactFrequency=Number.isFinite(x.c.frequencyCount)&&x.c.frequencySource==='SUBTLEX-US';\n      const frequencyMatch=frequency==='all'||(frequency==='no-data'&&!hasExactFrequency)||(hasExactFrequency&&((frequency==='top500'&&frequencyRankByFront.get(key)<500)||(frequency==='top1000'&&frequencyRankByFront.get(key)<1000)||(frequency==='top2000'&&frequencyRankByFront.get(key)<2000)));\n      return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category)&&frequencyMatch;
+     const hasExactFrequency=Number.isFinite(x.c.frequencyCount)&&x.c.frequencySource==='SUBTLEX-US';
+      const frequencyMatch=frequency==='all'||(frequency==='no-data'&&!hasExactFrequency)||(hasExactFrequency&&((frequency==='top500'&&frequencyRankByFront.get(key)<500)||(frequency==='top1000'&&frequencyRankByFront.get(key)<1000)||(frequency==='top2000'&&frequencyRankByFront.get(key)<2000)));
+      return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category)&&frequencyMatch;
     });
     const uniqueRows=uniqueFrontRows(rows);
     if($('wordSortFilter').value==='alphabetical')uniqueRows.sort((a,b)=>a.c.front.localeCompare(b.c.front,'en')||a.i-b.i);
