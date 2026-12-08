@@ -96,9 +96,9 @@ button:not(:disabled):active{transform:translateY(1px)}
 .module-brand-bar a:hover img{filter:brightness(1.08)}
 .module-brand-bar img{
   display:block;width:auto;height:auto;max-width:min(94vw,780px);
-  max-height:clamp(100px,24vw,220px);margin:0 auto;object-fit:contain;object-position:center
+  max-height:clamp(90px,21.6vw,198px);margin:0 auto;object-fit:contain;object-position:center
 }
 @media(max-width:700px){
   .module-brand-bar{margin-bottom:14px}
-  .module-brand-bar img{max-width:94vw;max-height:clamp(120px,28vw,210px)}
+  .module-brand-bar img{max-width:94vw;max-height:clamp(108px,25.2vw,189px)}
 }
