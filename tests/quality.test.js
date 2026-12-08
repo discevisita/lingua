@@ -1163,6 +1163,14 @@ test("PATHWAY lesson rendering omits the removed extra skill sections", () => {
 });
 
 
+test("A1-10 professions are added to the shared Lexis vocabulary", () => {
+  const lexical = read("shared/data/language-data.js");
+  for (const word of ["nurse", "engineer", "student", "teacher"]) {
+    assert.ok(lexical.includes('"front":"' + word + '"'), word + " should be available in the central Lexis word bank");
+  }
+});
+
+
 test("A1 lessons include a question-and-answer practice stage after lesson content", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /function buildQuestionAnswerPractice\(questions\)/);
