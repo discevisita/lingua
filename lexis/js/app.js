@@ -376,7 +376,7 @@
     const selectedGroups=[...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value);
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     const pos=x.c.category==='verb'?'verbs':['noun','adjective','adverb'].includes(x.c.category)?'words':'other';
+     const pos=x.c.category==='verb'?'verbs':x.c.category==='noun'?'words':'other';
      return (!q||searchable.includes(q))&&(selectedType==='all'||pos===selectedType)&&(selectedGroups.length===0||(pos==='verbs'?selectedGroups.includes(x.c.verbGroup):selectedGroups.includes(x.c.semanticGroup)));
     });
     const uniqueRows=uniqueFrontRows(rows);
