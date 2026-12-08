@@ -362,9 +362,12 @@
    if(/(think|know|believe|remember|forget|understand|learn|decide|mean|feel|hope|want|need|say|tell|ask|answer|speak|talk|listen|hear|explain|discuss|suggest|recommend|promise|apolog|argue|complain|inform|show|find out|figure out|point out|look for|look into)/i.test(text))return 'Mental & Communication Verbs';
    return 'State & Change Verbs';
   }
+  const nonTargetFunctionWords=new Set(['a','an','the','i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','mine','yours','ours','theirs','this','that','these','those','who','whom','whose','which','what','and','but','or','nor','if','because','although','while','when','where','as','than','to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','can','could','may','might','must','shall','should','will','would','do','does','did','am','is','are','was','were','be','been','being']);
   function classifyPOS(card){
-   if(['noun','adjective','adverb','verb','other'].includes(card.category))return card.category;
-   const key=normalizeSemantic(card.front),meaning=String(card.meaning||'');
+   const key=normalizeSemantic(card.front),meaning=String(card.meaning||''),metadata=reviewedFilterMetadata[key];
+   if(['noun','adjective','adverb','verb'].includes(card.category))return card.category;
+   if(metadata&&metadata.category==='other')return 'other';
+   if(card.category==='other'&&nonTargetFunctionWords.has(key))return 'other';
    if(semanticVerbIndex.has(key)||/^Tür:\s*(Phrasal verb|Fiil)/i.test(meaning))return 'verb';
    if(/(\bto\s+\w+|\bdoing\b|\bmake\s+|\btake\s+|\bget\s+|\bput\s+|\bgive\s+|\bhave\s+|\bdo\s+)/i.test(key)&&key.includes(' '))return 'verb';
    if(/(ly|ward|wise)$/.test(key)&&!/(family|lovely|lonely|silly|ugly|friendly|likely)$/.test(key))return 'adverb';
