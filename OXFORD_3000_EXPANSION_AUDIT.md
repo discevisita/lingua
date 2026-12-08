@@ -61,3 +61,11 @@ The fourth batch adds 25 additional missing high-frequency headwords. The offici
 - Current comparison against the independent American-English TXT transcription: 2,972 lines, or 2,971 learning entries after treating `a/an` as one article item. The shared vocabulary collections cover 1,731 of these entries; 1,240 candidates remain. This is a provisional comparison, not a claim that the official Oxford PDF has been fully reconciled.
 - An independent structured transcription of the American list differs from the earlier 2,979-candidate transcription by seven entries. The official Oxford American-English PDF remains the final authority; its 3,000 word/sense records, including repeated headwords with different parts of speech or senses, still need exact reconciliation before full coverage can be certified.
 - Next frequency-ranked candidates begin with `dancing`, `closed`, `bomb`, `note`, `shop`, `band`, `magic`, `copy`, `warm`, and `pregnant`.
+
+
+## Oxford 3000 batch 6 — 8 December 2026
+
+- Added 25 further headwords selected by descending SUBTLEX-US frequency: `dancing`, `closed`, `bomb`, `note`, `shop`, `band`, `magic`, `copy`, `warm`, `pregnant`, `treat`, `everywhere`, `van`, `cup`, `taste`, `hardly`, `beg`, `duty`, `tight`, `bottle`, `flying`, `united`, `moon`, `hero`, `asleep`.
+- Every card includes a reviewed Turkish meaning, natural American-English example and translation, Oxford CEFR level, part-of-speech category, stable ID, and SUBTLEX-US raw count.
+- The 25 records were added to the central Lexis word deck and to the frequency-priority list. The default word-card sort remains SUBTLEX-US frequency after search, initial-letter, and part-of-speech filters.
+- The latest independent TXT comparison moves from 1,731 to 1,756 of 2,971 learning entries after treating `a/an` as one item; 1,215 candidates remain. This is provisional and does not certify the official 3,000 word/sense records.
