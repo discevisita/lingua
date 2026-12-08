@@ -77,6 +77,22 @@ test("canonical language data and Context stories have valid structure", () => {
     assert.ok(story.title && story.text && story.tr, "story " + (index + 1) + " is missing title, English text, or Turkish translation");
     assert.ok(Array.isArray(story.questions) && story.questions.length > 0, "story " + (index + 1) + " has no comprehension questions");
   }
+  const normalizeTerm = (value) => String(value || "").toLocaleLowerCase("en").trim().replace(/[.!?…]+$/g, "").replace(/\s+/g, " ");
+  const sharedTerms = new Set([
+    ...window.DECKS.words, ...window.DECKS.verbs, ...window.DECKS.sentences,
+    ...window.SPOKEN_SUPPLEMENT, ...window.DAILY_PATTERNS, ...window.BASIC_STRUCTURES,
+    ...window.PRONOUN_CARDS, ...window.CONTEXT_VOCABULARY
+  ].map(card => normalizeTerm(card.front)));
+  const missingStoryTerms = stories.flatMap(story => story.words || [])
+    .map(item => Array.isArray(item) ? item[0] : item)
+    .filter(term => !sharedTerms.has(normalizeTerm(term)));
+  assert.equal(missingStoryTerms.length, 0, "every Context story vocabulary item must exist in the shared language database");
+  const photograph = stories.find(story => story.title === "The Photograph in the Drawer");
+  const bus = stories.find(story => story.title === "Taking the Bus Downtown");
+  const train = stories.find(story => story.title === "The Train to Boston");
+  assert.ok(photograph.words.some(item => item[0] === "several miles" && item[1] === "birkaç mil"));
+  assert.ok(bus.words.some(item => item[0] === "one-way fare" && item[1] === "tek yön bilet ücreti"));
+  assert.ok(train.words.some(item => item[0] === "track four" && item[1] === "4 numaralı hat"));
 });
 
 test("Lexis word filters use explicit categories and never infer part of speech from array positions", () => {
