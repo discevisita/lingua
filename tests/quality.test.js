@@ -586,7 +586,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
     assert.match(css, /\.module-center-home\{[\s\S]*?justify-self:center!important/);
     assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
   }
-  assert.match(read("lexis/index.html"), /app\.css\?v=8/);
+  assert.match(read("lexis/index.html"), /app\.css\?v=9/);
   assert.match(read("context/index.html"), /app\.css\?v=6/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -755,7 +755,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(sw.includes("lingua-platform-v114"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=18/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=19/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
