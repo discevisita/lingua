@@ -1,7 +1,7 @@
 const CACHE='lingua-platform-v83';
 const FILES=[
  './','./index.html','./lingua-logo.jpg','./css/platform.css?v=4','./css/theme.css?v=6',
- './shared/data/language-data.js?v=25','./shared/core/learning-store.js?v=1','./shared/core/american-speech.js?v=2',
+ './shared/data/language-data.js?v=26','./shared/core/learning-store.js?v=2','./shared/core/american-speech.js?v=2',
  './lexis/','./lexis/index.html','./lexis/css/app.css?v=8','./lexis/js/app.js?v=16','./lexis/manifest.webmanifest','./shared/data/lexis-context-examples.js?v=4',
  './context/','./context/index.html','./context/css/app.css?v=5','./context/js/app.js?v=16','./context/stories.js?v=44',
  './pathway/','./pathway/index.html','./pathway/css/app.css?v=14','./pathway/js/app.js?v=63'
