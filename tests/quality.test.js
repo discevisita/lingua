@@ -759,7 +759,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
-  assert.match(sw, /context\/css\/app\.css\?v=11/);
+  assert.match(sw, /context\\/css\\/app\\.css\\?v=13/);
   assert.ok(sw.includes("pathway/css/app.css?v=28"));
   assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
@@ -1403,7 +1403,7 @@ test("Context paired reading controls have equal responsive hit targets", () => 
   assert.match(css, /\.reading-controls\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /\.reading-controls button\{[\s\S]*?align-items:center[\s\S]*?justify-content:center[\s\S]*?min-height:64px[\s\S]*?height:100%/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*?min-height:76px/);
-  assert.match(html, /css\/app\.css\?v=12/);
+  assert.match(html, /css\\/app\\.css\\?v=13/);
 });
 
 
@@ -1751,7 +1751,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v146/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=19/);
+  assert.match(sw, /\.\/lexis\\/css\\/app\\.css\\?v=21/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
 });
 
@@ -1932,7 +1932,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v146/);
- assert.match(sw,/app\.css\?v=19/);
+ assert.match(sw,/app\\.css\\?v=21/);
  assert.match(sw,/app\.js\?v=35/);
 });
 
