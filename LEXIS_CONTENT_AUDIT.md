@@ -104,3 +104,9 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - All new cards have CEFR/POS metadata, Turkish meaning, natural American-English example, Turkish example translation, stable ID, and SUBTLEX-US frequency count.
 - Corpus-ranked single words are in descending raw-count order. The 17 unranked single words retain their reviewed slots, and the 321 multiword expressions retain their separate reviewed order.
 - Provisional independent-TXT coverage is 1,756 of 2,971 learning entries (treating `a/an` as one article item), with 1,215 candidates still requiring review. The official Oxford PDF and multi-sense/POS reconciliation remain open.
+
+
+### Batch-6 CEFR correction pass
+
+- Corrected the Oxford American-English levels for `note` (A1 noun), `warm` (A1 adjective), and `van` (B2 noun) against the official PDF.
+- No card IDs, examples, translations, frequency counts, or priority positions changed.
