@@ -242,7 +242,7 @@
    const filterToggle=$('semanticFilterToggle'),filterPanel=$('semanticFilterPanel'),filterType=$('semanticFilterType'),filterGroups=$('semanticFilterGroups');
    const activeGroup=filterType.value;
    filterGroups.replaceChildren();
-   const options=activeGroup==='verbs'?['Physical Actions','Daily Life','Mental & Communication','State & Change']:activeGroup==='words'?semanticWordGroups:[];
+   const options=activeGroup==='verbs'?['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs']:activeGroup==='words'?semanticWordGroups:[];
    options.forEach(group=>{
     const label=document.createElement('label');label.className='semantic-filter-group';
     const input=document.createElement('input');input.type='checkbox';input.value=group;input.checked=selectedSemanticGroups.has(group);
@@ -358,9 +358,9 @@
   function classifyVerbGroup(card){
    const text=normalizeSemantic(card.front+' '+(card.meaning||''));
    if(/(walk|run|jump|carry|push|pull|lift|throw|catch|hit|kick|cut|break|build|open|close|move|climb|swim|drive|ride|wear|wash|cook|eat|drink|take off|put on|pick up|drop off|turn on|turn off)/i.test(text))return 'Physical Actions';
-   if(/(wake|sleep|work|study|clean|shop|buy|pay|travel|arrive|leave|book|reserve|order|cook|prepare|visit|wait|stay|rent|repair|fix|check in|check out|get ready|get dressed|have breakfast|do homework|make a reservation)/i.test(text))return 'Daily Life';
-   if(/(think|know|believe|remember|forget|understand|learn|decide|mean|feel|hope|want|need|say|tell|ask|answer|speak|talk|listen|hear|explain|discuss|suggest|recommend|promise|apolog|argue|complain|inform|show|find out|figure out|point out|look for|look into)/i.test(text))return 'Mental & Communication';
-   return 'State & Change';
+   if(/(wake|sleep|work|study|clean|shop|buy|pay|travel|arrive|leave|book|reserve|order|cook|prepare|visit|wait|stay|rent|repair|fix|check in|check out|get ready|get dressed|have breakfast|do homework|make a reservation)/i.test(text))return 'Daily Life Verbs';
+   if(/(think|know|believe|remember|forget|understand|learn|decide|mean|feel|hope|want|need|say|tell|ask|answer|speak|talk|listen|hear|explain|discuss|suggest|recommend|promise|apolog|argue|complain|inform|show|find out|figure out|point out|look for|look into)/i.test(text))return 'Mental & Communication Verbs';
+   return 'State & Change Verbs';
   }
   function classifyPOS(card){
    if(['noun','adjective','adverb','verb','other'].includes(card.category))return card.category;
@@ -375,7 +375,7 @@
   }
   combined.forEach(card=>{
    card.category=classifyPOS(card);
-   if(card.category==='verb')card.verbGroup=card.verbGroup||classifyVerbGroup(card);
+   if(card.category==='verb'){const groupLabels={'Daily Life':'Daily Life Verbs','Mental & Communication':'Mental & Communication Verbs','State & Change':'State & Change Verbs','Physical Actions':'Physical Actions'};card.verbGroup=groupLabels[card.verbGroup]||card.verbGroup||classifyVerbGroup(card);}
    else {
     const hay=card.front+' '+(card.meaning||'');
     const rule=semanticRules.find(([,re])=>re.test(hay));
@@ -436,9 +436,9 @@
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
 $('semanticFilterToggle').addEventListener('click',()=>{const panel=$('semanticFilterPanel'),open=panel.hidden;panel.hidden=!open;$('semanticFilterToggle').setAttribute('aria-expanded',String(open));});
-  $('semanticFilterType').addEventListener('change',()=>{selectedSemanticGroups.clear();setup();idx=null;render()});
-  $('semanticFilterClear').addEventListener('click',()=>{selectedSemanticGroups.clear();$('semanticFilterGroups').querySelectorAll('input').forEach(x=>x.checked=false);setup();idx=null;render()});
-  $('semanticFilterApply').addEventListener('click',()=>{selectedSemanticGroups=new Set([...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value));$('semanticFilterPanel').hidden=true;$('semanticFilterToggle').setAttribute('aria-expanded','false');setup();idx=null;render()});
+  $('semanticFilterType').addEventListener('change',()=>{const search=q.value;selectedSemanticGroups.clear();setup();q.value=search;idx=null;render()});
+  $('semanticFilterClear').addEventListener('click',()=>{const search=q.value;selectedSemanticGroups.clear();$('semanticFilterGroups').querySelectorAll('input').forEach(x=>x.checked=false);setup();q.value=search;idx=null;render()});
+  $('semanticFilterApply').addEventListener('click',()=>{const search=q.value;selectedSemanticGroups=new Set([...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value));$('semanticFilterPanel').hidden=true;$('semanticFilterToggle').setAttribute('aria-expanded','false');setup();q.value=search;idx=null;render()});
   $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');
