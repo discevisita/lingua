@@ -22,6 +22,8 @@ Batch tags:
 - `2026-12-08-03`: third 50
 - `2026-12-08-04`: fourth 25
 - `2026-12-08-05`: fifth 50
+- `2026-12-08-06`: sixth 25
+- `2026-12-08-07`: seventh 25
 
 The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 275-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
 
