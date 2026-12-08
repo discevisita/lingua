@@ -81,3 +81,12 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - A final sense-level check against the official American-English Oxford PDF corrected `note` to A1 noun, `warm` to A1 adjective, `treat` to B2 verb, `van` to B2 noun, and `tight` to B2 adjective.
 - The `shop` card uses the A1 noun sense in the natural American compound `coffee shop`; this avoids presenting a British-leaning standalone example as the default.
 - Regression tests now pin these choices so future edits cannot silently reintroduce the incorrect levels.
+
+
+## Oxford 3000 batch 7 — 8 December 2026
+
+- Added 25 further missing American-English headwords in descending SUBTLEX-US frequency: `east`, `trial`, `spirit`, `willing`, `risk`, `possibly`, `rain`, `cousin`, `cream`, `excited`, `breathe`, `enemy`, `beauty`, `rule`, `victim`, `Friday`, `driver`, `trick`, `destroy`, `apart`, `pool`, `dressed`, `knife`, `weapon`, and `restaurant`.
+- The secondary American-English TXT transcription contains `plus`, but the official Oxford 3000 PDF has no matching headword; it was therefore excluded rather than added on the strength of the secondary list alone.
+- The first seven curated expansion batches now contain 275 expansion cards. Including the pre-existing `a/an` article card, 276 records are marked as Oxford 3000. The Lexis word deck contains 1,658 cards; the frequency-priority list contains 2,445 unique entries.
+- Provisional coverage is now 1,786/2,979 in the structured candidate transcription (1,193 remaining), and 1,781/2,971 in the independent American-English headword transcription after treating `a/an` as one learning entry (1,190 remaining). The official Oxford PDF's 3,000 word/sense records remain the final reconciliation target.
+- CEFR/POS selections were checked against the official American-English Oxford PDF; each example and Turkish translation reflects the selected sense and natural American usage.
