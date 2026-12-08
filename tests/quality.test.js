@@ -751,7 +751,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v111"));
+  assert.ok(sw.includes("lingua-platform-v112"));
   assert.match(sw, /language-data\.js\?v=36/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
@@ -825,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v111"));
+  assert.ok(sw.includes("lingua-platform-v112"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -978,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v111"));
+  assert.ok(sw.includes("lingua-platform-v112"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1427,10 +1427,10 @@ test("Oxford 3000 expansion adds 200 complete bilingual cards and frequency-rank
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
-  assert.equal(cards.length, 200, "the first five curated Oxford batches should contain 200 cards");
+  assert.equal(cards.length, 225, "the first five curated Oxford batches should contain 225 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-03").length, 50, "the third curated Oxford batch should contain 50 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-04").length, 25, "the fourth curated Oxford batch should contain 25 cards");
-  assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-05").length, 25, "the fifth curated Oxford batch should contain 25 cards");
+  assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-05").length, 50, "the fifth curated Oxford batch should contain 50 cards");
   for (const card of cards) {
     assert.ok(card.oxford3000, card.front + " should be marked as Oxford 3000");
     assert.ok(["A1", "A2", "B1", "B2"].includes(card.level), card.front + " should have an Oxford CEFR level");
@@ -1483,4 +1483,34 @@ test("Context Turkish translations preserve the intended meaning in reviewed pas
   assert.ok(stories[4].tr.includes("Palto üzerine tam oturdu"));
   assert.ok(stories[10].tr.includes("dairenin boş olduğu konusunda hep ısrar etmişti"));
   assert.ok(stories[11].tr.includes("büyükannesinin kendisinin yer aldığı tek fotoğrafı"));
+});
+
+
+test("Oxford 3000 batch 5 completion adds the next 25 official headwords and reconciles selected CEFR/POS senses", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-05");
+  assert.equal(cards.length, 50);
+  const added = ["neck","wind","within","impossible","bunch","pants","clock","tea","fellow","lay","hole","guard","bear","wild","beach","leg","worst","shooting","suddenly","writing","river","burn","aunt","queen","innocent"];
+  const newCards = added.map(word => cards.find(card => card.front === word));
+  assert.ok(newCards.every(Boolean));
+  for (const card of newCards) {
+    assert.ok(card.meaning && card.example && card.translation && card.category && card.level && card.id);
+    assert.equal(card.source, "Oxford 3000 (American English)");
+    assert.equal(card.frequencySource, "SUBTLEX-US");
+    assert.ok(card.frequencyCount > 0);
+  }
+  const byFront = new Map(cards.map(card => [card.front, card]));
+  assert.equal(byFront.get("upon").level, "B2");
+  assert.equal(byFront.get("spot").level, "B1");
+  assert.equal(byFront.get("type").level, "A1");
+  assert.equal(byFront.get("within").level, "B2");
+  assert.equal(byFront.get("whose").category, "other");
+  const rank = new Map(window.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
+  const ordered = [...cards].sort((a,b) => b.frequencyCount-a.frequencyCount || a.front.localeCompare(b.front,"en"));
+  for (let i=1;i<ordered.length;i++) assert.ok(rank.get(ordered[i-1].front.toLowerCase())<rank.get(ordered[i].front.toLowerCase()));
+  const article = window.DECKS.words.find(card => card.front === "a");
+  assert.equal(article.id, "lingua-words-1kp5uex");
+  assert.match(article.meaning, /a ve an/);
+  assert.match(article.example, /an umbrella/);
 });
