@@ -1750,7 +1750,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v141/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=14/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=19/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
 });
 
