@@ -1066,6 +1066,25 @@ test("Explicit a.m./p.m. details are preserved in Pathway time-question answers"
   assert.ok(app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opening","open"],a:0'));
 });
 
+test("Every Pathway lesson provides a retake control after passing and resets only quiz progress", () => {
+  const source = read("pathway/js/app.js");
+  assert.match(source, /id="checkQuiz">Testi değerlendir/);
+  assert.match(source, /id="resetQuiz" hidden>Yenile/);
+  assert.match(source, /if\(progress\[l\.id\]\?\.completed\)[\s\S]*?\$\("resetQuiz"\)\.hidden=false/);
+  const resetStart = source.indexOf('$("resetQuiz").onclick=()=>{');
+  const resetEnd = source.indexOf('renderCourses();', resetStart);
+  assert.ok(resetStart >= 0 && resetEnd > resetStart, "reset handler should clear the completed quiz");
+  const reset = source.slice(resetStart, resetEnd);
+  for (const field of ["quizAnswers", "lastAttempt", "score", "knowledgeScore", "completed"]) {
+    assert.ok(reset.includes('delete saved.' + field), "reset should clear " + field);
+  }
+  assert.match(reset, /button\.disabled=false/);
+  assert.match(reset, /button\.classList\.remove\("selected"\)/);
+  assert.match(reset, /\$\("checkQuiz"\)\.textContent="Testi değerlendir"/);
+  assert.match(reset, /\$\("resetQuiz"\)\.hidden=true/);
+  assert.match(source, /\$\("resetQuiz"\)\.onclick/);
+});
+
 test("Every Pathway lesson uses the agreed compact Reading–Listening, Speaking and Writing layout", () => {
   const source = read("pathway/js/app.js");
   const rendererStart = source.indexOf("function buildFourSkillPractice(l){");
