@@ -750,7 +750,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(sw.includes("lingua-platform-v134"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=35"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=36"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -1863,7 +1863,7 @@ test("Lexis search is independent and the word-filter panel is absent", () => {
 test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=14"));
+  assert.ok(html.includes("./css/app.css?v=15"));
   assert.ok(sw.includes("./lexis/css/app.css?v=14"));
 });
 
@@ -1911,6 +1911,10 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   assert.match(html,/id="semanticFilterType"/);
   for(const [value,label] of [["noun","İsimler"],["verb","Fiiller"],["adjective","Sıfatlar"],["adverb","Zarflar"],["other","Diğer"]]) assert.match(html,new RegExp(`value="${value}">${label}`));
   assert.match(html,/id="semanticFilterGroups"/);
+  assert.match(html,/id="semanticFilterGroupsToggle"/);
+  assert.ok(app.includes("semanticGroupsExpanded"));
+  assert.ok(app.includes("Alt grupları gizle"));
+  assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(html,/id="semanticFilterClear"/);
   for(const group of ['Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words']) assert.ok(app.includes("'"+group+"'"),'missing '+group);
   for(const group of ['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs']) assert.ok(app.includes("'"+group+"'"),'missing '+group);
