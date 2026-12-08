@@ -7,7 +7,7 @@
 <meta name="description" content="English Learning Platform — Lexis ile kelime ve dil kalıpları, Context ile okuma ve bağlam içinde İngilizce öğrenme.">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>Lexis | Kelime ve İngilizce Öğrenme</title>
-<link rel="stylesheet" href="./css/app.css?v=13">
+<link rel="stylesheet" href="./css/app.css?v=14">
 <link rel="stylesheet" href="../css/theme.css?v=7">
 <script src="../shared/data/language-data.js?v=37"></script>
 <script src="../shared/data/lexis-filter-taxonomy.js?v=2"></script>
@@ -32,6 +32,8 @@
    <label class="semantic-filter-label" for="semanticFilterType">Kelime grubu</label>
    <select id="semanticFilterType"><option value="all">Tüm kelimeler</option><option value="words">İsimler, Sıfatlar ve Zarflar</option><option value="verbs">Fiiller</option></select>
    <div id="semanticFilterGroups" class="semantic-filter-groups" aria-live="polite"></div>
+<p id="semanticFilterAudit" class="semantic-filter-audit" role="status" aria-live="polite"></p>
+
    <div class="semantic-filter-actions"><button type="button" id="semanticFilterClear">Temizle</button><button type="button" id="semanticFilterApply">Uygula</button></div>
   </div>
  </div>
