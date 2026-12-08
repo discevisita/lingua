@@ -1759,7 +1759,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v128/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=13/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=27/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=28/);
 });
 
 test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
@@ -1924,7 +1924,7 @@ test("Lexis has one expandable two-mode semantic filter with all requested subgr
 
 test("Semantic word filter excludes pronouns and other non-target parts of speech", () => {
  const app=read("lexis/js/app.js");
- assert.match(app,/\['noun','adjective','adverb','verb','other'\]\.includes\(card\.category\)/);
+ assert.match(app,/\['noun','adjective','adverb','verb'\]\.includes\(card\.category\)/);
  assert.match(app,/\['noun','adjective','adverb'\]\.includes\(x\.c\.category\)\?'words':'other'/);
  assert.match(app,/card\.category=classifyPOS\(card\)/);
  assert.match(app,/card\.semanticGroup=rule\?rule\[0\]:'Abstract Concepts & Linking Words'/);
