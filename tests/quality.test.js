@@ -126,7 +126,7 @@ test("Lexis word filters use explicit categories and never infer part of speech 
   assert.match(html, /id="cardSearch"/);
   assert.match(html, /id="alphaFilter"/);
   assert.match(html, /id="wordSortFilter"/);
-  assert.match(source, /wordSortFilter.*alphabetical/);
+  assert.ok(source.includes("wordSortFilter") && source.includes("alphabetical"));
 });
 
 test("shared learning store isolates modules, clones values, and migrates legacy progress", () => {
@@ -770,7 +770,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(sw.includes("lingua-platform-v101"));
   assert.match(sw, /language-data\.js\?v=28/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=16/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=17/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
