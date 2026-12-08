@@ -771,3 +771,11 @@ button.module-name-button{cursor:pointer}
 .lesson-qa-question{font-weight:650;line-height:1.55}
 .lesson-qa-answer{margin-top:10px;padding:12px;border-left:3px solid var(--green,#59b88a);border-radius:8px;background:rgba(89,184,138,.08);line-height:1.55}
 .lesson-qa-answer p{margin:4px 0}
+
+
+/* Unified lesson skill layout: compact paired reading/listening and minimal speaking controls. */
+.four-skill-practice .reading-listening-workshop .skill-transcript{line-height:1.55}
+.four-skill-practice .reading-text,.four-skill-practice .listening-section{margin:8px 0 14px}
+.four-skill-practice .reading-text b,.four-skill-practice .listening-section>b{display:block;margin-bottom:6px}
+.four-skill-practice .speaking-workshop .speaking-recorder{margin:8px 0;padding:0;border:0;background:transparent}
+.four-skill-practice .writing-workshop{margin-top:16px}
