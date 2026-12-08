@@ -50,3 +50,13 @@ The fourth batch adds 25 additional missing high-frequency headwords. The offici
 - Headword, Oxford level and part of speech were checked against the American-English Oxford transcription; frequency values were checked against SUBTLEX-US.
 - Every card includes a Turkish meaning, natural example, faithful Turkish translation, CEFR level, category, stable ID and frequency provenance.
 - Provisional candidate coverage increases from 1,686 to 1,711 of 2,979; 1,268 candidate headwords remain. This remains a provisional transcription-based measure, not official-list certification.
+
+
+## Oxford 3000 batch 5 completion — 8 December 2026
+
+- Extended batch 5 from 25 to 50 headwords by adding the next 25 candidates in descending SUBTLEX-US count: `neck`, `wind`, `within`, `impossible`, `bunch`, `pants`, `clock`, `tea`, `fellow`, `lay`, `hole`, `guard`, `bear`, `wild`, `beach`, `leg`, `worst`, `shooting`, `suddenly`, `writing`, `river`, `burn`, `aunt`, `queen`, and `innocent`.
+- Reconciled selected batch-5 metadata against the official American-English Oxford PDF: `upon` is B2 preposition; `spot` is B1 noun (its verb sense is B2); `type` is A1 noun (its verb sense is B1); `within` is B2 preposition. `whose` is stored in Lexis' `other` filter category because Oxford classifies it as a determiner/pronoun.
+- The existing article card now covers `a/an` together; its original learner-progress ID is preserved.
+- The first five curated batches now contain 225 Oxford-tagged cards, including 50 in batch 5. The Lexis word deck contains 1,608 cards and the frequency priority contains 2,395 unique entries.
+- The structured candidate transcription baseline increases from 1,711 to 1,736 covered of 2,979 US-eligible candidates; 1,243 remain. An independent American-English transcription gives 1,731 covered of 2,971 learning entries after collapsing `a/an`, leaving 1,240. These are provisional cross-checks, not official coverage certification; the Oxford PDF's complete 3,000 word/sense records remain the final reconciliation target.
+- Official reference: Oxford [American-English Oxford 3000 by CEFR level PDF](https://www.oxfordlearnersdictionaries.co.uk/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf).
