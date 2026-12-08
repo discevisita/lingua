@@ -760,7 +760,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=11/);
-  assert.ok(sw.includes("pathway/css/app.css?v=28"));
+  assert.ok(sw.includes("pathway/css/app.css?v=29"));
   assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -1856,8 +1856,8 @@ test("Lexis search is independent and the word-filter panel is absent", () => {
 test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=20"));
-  assert.ok(sw.includes("./lexis/css/app.css?v=19"));
+  assert.ok(html.includes("./css/app.css?v=21"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=21"));
 });
 
 
@@ -1870,7 +1870,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v147")&&sw.includes("./lexis/css/app.css?v=19"));
+ assert.ok(sw.includes("lingua-platform-v147")&&sw.includes("./lexis/css/app.css?v=21"));
 });
 
 
