@@ -1246,3 +1246,21 @@ test("A1 lesson examples avoid unnecessary exact repetition across lessons", () 
   assert.ok(!lesson.includes('"Where are you from?"'));
   assert.ok(lesson.includes('"Where is the bus stop?"'));
 });
+
+test("A1 practice prompts and the A2 five-sentence frequency task render within the examples stage", () => {
+  const source = read("pathway/js/app.js");
+  const dataStart = source.indexOf("const a2CoreLessons=") + "const a2CoreLessons=".length;
+  const dataEnd = source.indexOf("];", dataStart) + 1;
+  const lessons = JSON.parse(source.slice(dataStart, dataEnd));
+  const lesson = lessons.find(item => item.id === "a2-core-01");
+  assert.ok(lesson && lesson.practice, "A2-01 should contain its weekly-routine application");
+  assert.equal(lesson.practice.prompt, "Usually, often ve hardly ever ifadelerini kullanarak haftalık rutinini beş cümleyle anlat.");
+  assert.equal(lesson.practice.answer.length, 5, "the model answer must contain exactly five sentences");
+  assert.ok(lesson.practice.answer.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())), "each model sentence must have a Turkish equivalent");
+  const answer = lesson.practice.answer.map(pair => pair[0]).join(" ");
+  for (const expression of ["usually", "often", "hardly ever"]) assert.ok(answer.includes(expression), "model answer must use " + expression);
+  assert.ok(source.includes("function buildLessonPracticeHtml(l,safe)"));
+  assert.equal((source.match(/buildLessonPracticeHtml\\(l,safe\\)/g) || []).length, 3, "A1 and A2 builders should share the application renderer");
+  assert.ok(source.includes("unit?.t"), "A1 lesson application prompts must not be discarded");
+  assert.ok(source.includes('<details class="practice-answer"><summary>Örnek cevabı göster</summary>'), "the A2 model answer should start hidden and be revealable");
+});
