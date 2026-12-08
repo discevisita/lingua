@@ -76,8 +76,8 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - CEFR assignment coverage: Oxford level memberships retained per headword in `oxfordLevels`; the UI filters A1–A2 and B1–B2 using those memberships rather than flattening multi-level headwords into one incorrect level.
 - SUBTLEX-US subtitle frequency counts are attached to 2,965 of the 2,967 Oxford candidate headwords. Counts are from the 51-million-token American film/TV subtitle corpus; per-million values are stored as count / 51. The default word sort now uses descending SUBTLEX-US count, with the previous priority list as a fallback for unranked items. SUBTLEX-US is therefore the film/TV frequency basis, not a generic web-frequency proxy.
 - The new filter controls are: CEFR group (A1–A2 / B1–B2), the user's topic taxonomy (Groups A, B and C), part of speech, and the four verb subgroups (physical actions; daily-life routines; mental/communication; state/change).
-- Translation quality gate: 1,283 canonical entries are currently marked `translationStatus: "pending"` because a complete Turkish meaning and/or a reviewed example translation is not present. These entries remain in the shared master inventory but are withheld from the active study deck; existing reviewed cards remain available. This is deliberate: no invented Turkish translations or unnatural example sentences are being published as finished cards.
-- Consequently, the master inventory is substantially expanded, but Oxford coverage and translation QA are **not yet complete**. The remaining 1,283 pending entries must receive reviewed meanings, natural American-English examples, and faithful Turkish translations before being activated. Topic assignments marked `Diğer / Konu denetimi` also require semantic review; they are not treated as verified topic labels.
+- Translation quality gate: 1,331 canonical entries are currently marked `translationStatus: "pending"` because a complete Turkish meaning and/or a reviewed example translation is not present. These entries remain in the shared master inventory but are withheld from the active study deck; existing reviewed cards remain available. This is deliberate: no invented Turkish translations or unnatural example sentences are being published as finished cards.
+- Consequently, the master inventory is substantially expanded, but Oxford coverage and translation QA are **not yet complete**. The remaining 1,331 pending entries must receive reviewed meanings, natural American-English examples, and faithful Turkish translations before being activated. Topic assignments marked `Diğer / Konu denetimi` also require semantic review; they are not treated as verified topic labels.
 
 ## Verification performed
 
@@ -103,3 +103,10 @@ After this correction:
 - All 81 incomplete legacy records are now withheld, not silently displayed as complete.
 
 This remains a draft implementation. The remaining translation/example review, the 5 unmatched Oxford/SUBTLEX forms, the 1,819 broad topic fallback assignments, and final official-PDF sense/POS reconciliation must be completed before release.
+
+
+### Final draft status after filter grouping
+
+- The topic selector now displays the exact Group A, Group B and Group C hierarchy from the user's taxonomy using grouped options; the CEFR group selector and four verb subgroup selector remain separate controls.
+- Five Oxford candidate forms remain unmatched in the SUBTLEX-US count table: `dvd`, `long-term`, `old-fashioned`, `smartphone`, and `t-shirt`. They remain unranked by SUBTLEX rather than receiving invented counts.
+- The 1,819 records labelled `Diğer / Konu denetimi` are explicitly not considered semantically verified topic assignments. This backlog is still open.
