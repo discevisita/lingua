@@ -1087,3 +1087,84 @@ html body>.module-shell{
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+
+/* PATHWAY header height matches the LEXIS and CONTEXT module standard.
+   Keep the full logo inside the navigation row and reserve space before content. */
+.module-shell>.module-top-wrap{
+  position:sticky!important;
+  top:0!important;
+  z-index:300!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:76px!important;
+  max-width:100%!important;
+  margin:0 0 16px!important;
+  padding:8px 0!important;
+  box-sizing:border-box!important;
+}
+.module-shell>.module-top-wrap>.module-top-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:60px!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.module-shell>.module-top-wrap .module-center-home{
+  position:relative!important;
+  align-self:center!important;
+  justify-self:center!important;
+  height:76px!important;
+  min-height:0!important;
+  max-height:76px!important;
+  overflow:hidden!important;
+  z-index:1!important;
+}
+.module-shell>.module-top-wrap .module-brand-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:76px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(max-width:700px){
+  .module-shell>.module-top-wrap{
+    flex:0 0 auto!important;
+    height:auto!important;
+    min-height:74px!important;
+    margin:0 0 14px!important;
+    padding:7px 0!important;
+  }
+  .module-shell>.module-top-wrap>.module-top-grid{
+    height:auto!important;
+    min-height:58px!important;
+  }
+  .module-shell>.module-top-wrap .module-center-home{
+    width:min(250px,43vw)!important;
+    min-width:0!important;
+    max-width:250px!important;
+    height:62px!important;
+    max-height:62px!important;
+  }
+  .module-shell>.module-top-wrap .module-brand-image{
+    max-height:62px!important;
+  }
+}
+@media(max-width:380px){
+  .module-shell>.module-top-wrap .module-center-home{
+    width:120px!important;
+    min-width:120px!important;
+    max-width:120px!important;
+    height:52px!important;
+    max-height:52px!important;
+  }
+  .module-shell>.module-top-wrap .module-brand-image{max-height:52px!important}
+}
