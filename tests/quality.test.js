@@ -1066,22 +1066,27 @@ test("Explicit a.m./p.m. details are preserved in Pathway time-question answers"
   assert.ok(app.includes('The store ___ at 9 a.m. every day.",opts:["opens","is opening","open"],a:0'));
 });
 
-test("A1-10 sample lesson preserves four distinct skill sections and sequential American audio", () => {
+test("Every Pathway lesson uses the agreed compact Reading–Listening, Speaking and Writing layout", () => {
   const source = read("pathway/js/app.js");
+  const rendererStart = source.indexOf("function buildFourSkillPractice(l){");
+  const rendererEnd = source.indexOf("\nfunction buildQuestionAnswerPractice", rendererStart);
+  assert.ok(rendererStart >= 0 && rendererEnd > rendererStart, "shared four-skill renderer should exist");
+  const renderer = source.slice(rendererStart, rendererEnd);
+  for (const required of ["1–2. Reading – Listening", "data-reading-listening-text", "Metni Gizle", "data-skill-listen", "3. Speaking", "Kaydı başlat", "Kaydı dinle", "4. Writing", "data-skill-writing"]) {
+    assert.ok(renderer.includes(required), "shared lesson layout must include " + required);
+  }
+  assert.ok(renderer.includes("candidates.slice(0,8)"), "lessons without custom skill scripts should use a topic-sized set of real lesson examples");
+  assert.ok(!renderer.includes("Örnek cümleleri kullanarak konu hakkında kısa bir konuşma yap."), "Speaking must not show explanatory instructions");
+  assert.ok(!renderer.includes("data-skill-answer"), "the compact Reading–Listening area must not add separate answer controls");
+  assert.ok(source.includes("data-speak-sequence"), "lesson examples should support sequential playback");
+  assert.ok(source.includes('utterance.lang="en-US"'), "sequential lesson audio must use American English");
   const skillDataStart = source.indexOf("Object.assign(fourSkillData,{");
   const skillDataEnd = source.indexOf("function buildFourSkillPractice(l){", skillDataStart);
   assert.ok(skillDataStart >= 0 && skillDataEnd > skillDataStart, "A1-10 four-skill practice data should exist");
   const skillData = source.slice(skillDataStart, skillDataEnd);
   for (const section of ["reading:", "listening:", "speaking:", "writing:"]) {
-    assert.ok(skillData.includes(section), "A1-10 must retain " + section.replace(":", "") + " practice");
+    assert.ok(skillData.includes(section), "A1-10 must retain " + section.replace(":", "") + " source content");
   }
-  const renderer = source.slice(skillDataEnd, source.indexOf("\nfunction openLesson(id){", skillDataEnd));
-  for (const heading of ["1. Reading", "2. Listening", "3. Speaking", "4. Writing"]) {
-    assert.ok(renderer.includes(heading), "four-skill renderer must include " + heading);
-  }
-  assert.ok(source.includes("data-speak-sequence"), "lesson examples should support sequential playback");
-  assert.ok(source.includes('utterance.lang="en-US"'), "sequential lesson audio must use American English");
-  assert.ok(source.includes('data-skill-answer'), "reading and listening comprehension answers must be revealable");
 });
 
 test("A1-10 professions are added to the shared Lexis vocabulary", () => {
