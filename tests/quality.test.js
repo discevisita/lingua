@@ -1427,7 +1427,7 @@ test("Oxford 3000 expansion adds 150 complete bilingual cards and frequency-rank
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
-  assert.equal(cards.length, 175, "the first four curated Oxford batches should contain 175 cards");
+  assert.equal(cards.length, 225, "the first five curated Oxford batches should contain 225 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-03").length, 50, "the third curated Oxford batch should contain 50 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-04").length, 25, "the fourth curated Oxford batch should contain 25 cards");
   for (const card of cards) {
@@ -1448,4 +1448,29 @@ test("Oxford 3000 expansion adds 150 complete bilingual cards and frequency-rank
   assert.equal(new Set(normalizedFronts).size, normalizedFronts.length, "the Lexis word deck must not contain duplicate fronts");
   assert.ok(!cards.some(card => ["favourite", "colour", "centre", "neighbour", "programme"].includes(card.front.toLowerCase())),
     "American-English cards must not introduce British-only spellings");
+});
+
+
+test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US order", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-05");
+  assert.equal(cards.length, 50);
+  const expected = ["arm","tree","foot","south","hat","north","awful","sad","roll","beginning","grand","upon","twice","whose","chicken","spot","reading","detective","glass","type","west","wine","rid","arms","arrest","neck","wind","within","impossible","bunch","pants","clock","tea","fellow","lay","hole","guard","bear","wild","beach","leg","worst","shooting","suddenly","writing","river","burn","aunt","queen","innocent"];
+  assert.deepEqual(cards.map(card => card.front), expected);
+  for (const card of cards) {
+    assert.equal(card.source, "Oxford 3000 (American English)");
+    assert.equal(card.oxford3000, true);
+    assert.ok(card.meaning && card.example && card.translation && card.category && card.level && card.id);
+    assert.ok(card.frequencyCount > 0 && card.frequencySource === "SUBTLEX-US");
+  }
+  const rank = new Map(window.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
+  const ordered = [...cards].sort((a,b) => b.frequencyCount-a.frequencyCount || a.front.localeCompare(b.front,"en"));
+  for (let i=1;i<ordered.length;i++) assert.ok(rank.get(ordered[i-1].front)<rank.get(ordered[i].front));
+  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\\s+/g," "));
+  assert.equal(new Set(fronts).size, fronts.length);
+  const article = window.DECKS.words.find(card => card.front === "a");
+  assert.equal(article.id, "lingua-words-1kp5uex");
+  assert.match(article.meaning, /a ve an/);
+  assert.match(article.example, /an umbrella/);
 });
