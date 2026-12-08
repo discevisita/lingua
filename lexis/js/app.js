@@ -79,6 +79,7 @@
   decks.sentences=originalSentences.filter(c=>!tenseNames.includes((c.meaning||'').split(' — ')[0])&&!phraseIndexByFront.has(normalize(c.front)));
   const sentenceIndexByFront=new Map(decks.sentences.map((c,i)=>[normalize(c.front),i]));
   const tenseIndexByFront=new Map(decks.tenses.map((c,i)=>[normalize(c.front),i]));
+  // US spelling: favorite. Keep American English lexical conventions.
   function categoryOf(card,source){
    const allowed=['noun','verb','adjective','adverb','preposition','phrasal','grammar','other'];
    if(allowed.includes(card.category))return card.category;
