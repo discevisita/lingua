@@ -1376,6 +1376,8 @@ for(const id of Object.keys(a1SystematicCourse)) quizExtension[id]=[];
 
 
 /* A1 lesson 6 supplements are aligned to There is/are and location language. */
+let modelDialogues = {}, listeningPractice = {}, fourSkillData = {};
+
 modelDialogues["a1-10"]=[
  {title:"Bir daireyi tarif et",turns:[
   ["A: Is there a kitchen in the apartment?","A: Dairede mutfak var mı?"],
@@ -1519,7 +1521,7 @@ const a2SkillReviews={
 };
 for(const [id,items] of Object.entries(a2SkillReviews)){quizExtension[id]=[...(quizExtension[id]||[]),...items];}
 
-const listeningPractice={"a1-13":[{"title":"Yetenekler","text":"Hi, I'm Ben. I can play the guitar, and I can cook. I can't drive yet, but I can ride a bike.","question":"Ben hangi iki şeyi yapabildiğini söylüyor?","answer":"Gitar çalmak ve yemek yapmak"},{"title":"İzin ve yardım ricası","text":"Excuse me, can I sit here? Yes, of course. Thanks. And can you help me with this bag? Sure, no problem.","question":"Konuşmacı önce ne için izin istiyor?","answer":"Buraya oturmak için"}],"a1-int-01":[{"title":"Kişisel tanıtım","text":"Hello, my name is Mia. I live in Austin and work in a store. I like music.","question":"Mia nerede çalışıyor?","answer":"Bir mağazada"},{"title":"Otobüs saati","text":"The train to downtown leaves at ten fifteen. Please arrive five minutes early.","question":"Tren saat kaçta kalkıyor?","answer":"10.15'te"},{"title":"Buluşma yeri","text":"Hi Alex. The library is next to the bank. Let's meet there at two thirty. See you soon.","question":"Buluşma saat kaçta?","answer":"14.30"}],"a2-int-01":[{"title":"Tren duyurusu","text":"Attention, please. The ten thirty train to York is delayed by fifteen minutes. It will now leave from platform six.","question":"Tren kaç dakika gecikiyor?","answer":"15 dakika"},{"title":"Otel bilgisi","text":"Good evening. Breakfast is included in your room price. It is served from seven until ten in the restaurant on the first floor.","question":"Kahvaltı nerede servis ediliyor?","answer":"Birinci kattaki restoranda"},{"title":"Rezervasyon değişikliği","text":"Dear Mr Kaya, your check-in time has changed to three p.m. Your booking is still confirmed. Please contact reception if you need any assistance.","question":"Giriş saati kaça değişti?","answer":"15.00"}],"b1-int-01":[{"title":"İş deneyimi","text":"At first, I found the new job quite stressful because everything was unfamiliar. After a few weeks, however, I got used to the routine and became more confident.","question":"Kişi neden başlangıçta zorlandı?","answer":"Her şey yabancı olduğu için"},{"title":"Uzaktan çalışma","text":"I enjoy working from home because I can organize my day more easily. However, I sometimes miss informal conversations with my colleagues. For instance, quick discussions often help us solve problems.","question":"Konuşmacının uzaktan çalışmayla ilgili çekincesi nedir?","answer":"İş arkadaşlarıyla gündelik sohbetleri özlemesi"},{"title":"Şehir ulaşımı","text":"The city plans to improve public transport. The main aim is to reduce traffic, although some residents are concerned about the cost of the project.","question":"Bazı sakinler ne hakkında endişeli?","answer":"Projenin maliyeti"}]};
+Object.assign(listeningPractice,{"a1-13":[{"title":"Yetenekler","text":"Hi, I'm Ben. I can play the guitar, and I can cook. I can't drive yet, but I can ride a bike.","question":"Ben hangi iki şeyi yapabildiğini söylüyor?","answer":"Gitar çalmak ve yemek yapmak"},{"title":"İzin ve yardım ricası","text":"Excuse me, can I sit here? Yes, of course. Thanks. And can you help me with this bag? Sure, no problem.","question":"Konuşmacı önce ne için izin istiyor?","answer":"Buraya oturmak için"}],"a1-int-01":[{"title":"Kişisel tanıtım","text":"Hello, my name is Mia. I live in Austin and work in a store. I like music.","question":"Mia nerede çalışıyor?","answer":"Bir mağazada"},{"title":"Otobüs saati","text":"The train to downtown leaves at ten fifteen. Please arrive five minutes early.","question":"Tren saat kaçta kalkıyor?","answer":"10.15'te"},{"title":"Buluşma yeri","text":"Hi Alex. The library is next to the bank. Let's meet there at two thirty. See you soon.","question":"Buluşma saat kaçta?","answer":"14.30"}],"a2-int-01":[{"title":"Tren duyurusu","text":"Attention, please. The ten thirty train to York is delayed by fifteen minutes. It will now leave from platform six.","question":"Tren kaç dakika gecikiyor?","answer":"15 dakika"},{"title":"Otel bilgisi","text":"Good evening. Breakfast is included in your room price. It is served from seven until ten in the restaurant on the first floor.","question":"Kahvaltı nerede servis ediliyor?","answer":"Birinci kattaki restoranda"},{"title":"Rezervasyon değişikliği","text":"Dear Mr Kaya, your check-in time has changed to three p.m. Your booking is still confirmed. Please contact reception if you need any assistance.","question":"Giriş saati kaça değişti?","answer":"15.00"}],"b1-int-01":[{"title":"İş deneyimi","text":"At first, I found the new job quite stressful because everything was unfamiliar. After a few weeks, however, I got used to the routine and became more confident.","question":"Kişi neden başlangıçta zorlandı?","answer":"Her şey yabancı olduğu için"},{"title":"Uzaktan çalışma","text":"I enjoy working from home because I can organize my day more easily. However, I sometimes miss informal conversations with my colleagues. For instance, quick discussions often help us solve problems.","question":"Konuşmacının uzaktan çalışmayla ilgili çekincesi nedir?","answer":"İş arkadaşlarıyla gündelik sohbetleri özlemesi"},{"title":"Şehir ulaşımı","text":"The city plans to improve public transport. The main aim is to reduce traffic, although some residents are concerned about the cost of the project.","question":"Bazı sakinler ne hakkında endişeli?","answer":"Projenin maliyeti"}]});
 
 // Konuşma dersleri için yüksek frekanslı, doğrudan kullanılabilir ifade kalıpları.
 const phraseBanks={
@@ -1620,7 +1622,7 @@ const phraseBanks={
   ]
 };
 
-const modelDialogues={
+Object.assign(modelDialogues,{
  "a1-09":[
   {title:"İlk kez tanışma",turns:[
    ["A: Hi! I'm Ece. What's your name?","A: Selam! Ben Ece. Senin adın ne?"],
@@ -1662,7 +1664,7 @@ const modelDialogues={
    ["Guest: Just water, please. And could we have the check when we're ready?","Misafir: Sadece su, lütfen. Hazır olduğumuzda hesabı alabilir miyiz?"]
   ]}
  ]
-};
+});
 
 // Balance correct-answer positions in the final, rendered lesson order (including supplemental A2/B1/B2 items).
 let assessmentPositionIndex=0;
@@ -1824,7 +1826,7 @@ function buildSupplementalQuiz(lesson,currentCount){
  return [];
 }
 let speakingRecorder=null,speakingStream=null,speakingChunks=[],speakingObjectUrl=null,speakingAudio=null;
-const fourSkillData={
+Object.assign(fourSkillData,{
 "a1-09":{
 reading:{
 text:"Hi, I'm Maya. I'm 28 years old, and I'm from Seattle. I live in Boston now. I'm a student at a local college. This is my friend, Alex. He's from Denver, and he's a teacher. We're in the same English class. Nice to meet you!",
@@ -1890,7 +1892,7 @@ starter:"Hi, I'm ... .",
 checklist:["Her cümlede özne ile am/is/are uyumunu kontrol ettim.","I'm from ... ile I'm ... (yaşadığım yer) anlamlarını karıştırmadım.","Meslekten önce gereken a/an kullanımını kontrol ettim.","Büyük harf, nokta ve yazım işaretlerini kontrol ettim."]
 }
 }
-};
+});
 
 function releaseSpeakingStream(){if(speakingStream){speakingStream.getTracks().forEach(t=>t.stop());speakingStream=null;}}
 let activeSpeechButton=null,activeSpeechUtterance=null,speechSequenceToken=0;
