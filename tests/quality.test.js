@@ -1162,7 +1162,7 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /Soru-cevap çalışması|lesson-qa-practice|data-qa-reveal|conversationQA/);
   assert.doesNotMatch(source, /buildA1QuestionAnswerPractice|buildA1Lesson01QA/);
-  assert.match(source, /<h3 id="a1LessonExamples">Örnekler<\\/h3>/);
+  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
   assert.match(source, /Ders sonu testi/);
 });
 
