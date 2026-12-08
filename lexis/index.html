@@ -27,16 +27,14 @@
 <div class="stats"><span id="counter">— / —</span><span id="learned">Öğrenilen: 0</span></div>
 <section id="wordSearchPanel" class="word-search-panel" aria-label="Kelime arama">
  <input id="cardSearch" class="search word-search-input" type="search" aria-label="İngilizce veya Türkçe arama" placeholder="İngilizce veya Türkçe ara..." autocomplete="off">
- <div class="semantic-filter" id="semanticFilter">
-  <button type="button" id="semanticFilterToggle" class="semantic-filter-toggle" aria-expanded="false" aria-controls="semanticFilterPanel">Filtre: Tüm kelimeler</button>
-  <div id="semanticFilterPanel" class="semantic-filter-panel" hidden>
+ <div class="semantic-filter" id="semanticFilter" aria-label="Kelime filtreleri">
+  <div class="semantic-filter-controls">
    <label class="semantic-filter-label" for="semanticFilterType">Kelime türü</label>
    <select id="semanticFilterType"><option value="all">Tüm kelimeler</option><option value="noun">İsimler</option><option value="verb">Fiiller</option><option value="adjective">Sıfatlar</option><option value="adverb">Zarflar</option><option value="other">Diğer</option></select>
-   <div id="semanticFilterGroups" class="semantic-filter-groups" aria-live="polite"></div>
-<p id="semanticFilterAudit" class="semantic-filter-audit" role="status" aria-live="polite"></p>
-
-   <div class="semantic-filter-actions"><button type="button" id="semanticFilterClear">Temizle</button><button type="button" id="semanticFilterApply">Uygula</button></div>
+   <button type="button" id="semanticFilterClear" class="semantic-filter-clear">Temizle</button>
   </div>
+  <div id="semanticFilterGroups" class="semantic-filter-groups" aria-live="polite"></div>
+  <p id="semanticFilterAudit" class="semantic-filter-audit" role="status" aria-live="polite"></p>
  </div>
 </section>
 <select id="structureCategoryFilter" aria-label="Temel yapı kategorisini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm temel yapılar</option><option>İstek ve tercihler</option><option>İhtiyaç ve zorunluluk</option><option>Yetenek ve olasılık</option><option>Rica ve teklifler</option><option>Plan ve kararlar</option><option>Alışkanlık ve deneyim</option><option>Fiilden sonra gelen yapılar</option><option>Düşünce ve iletişim</option></select>
@@ -97,5 +95,5 @@
 </main>
 
 <script src="../shared/core/american-speech.js?v=2"></script>
-<script src="./js/app.js?v=33"></script>
+<script src="./js/app.js?v=34"></script>
 </body></html>
