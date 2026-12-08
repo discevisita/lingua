@@ -1562,6 +1562,7 @@ test("Shared header CSS keeps the logo-free header and edge-aligned controls", (
   assert.ok(css.includes("left:0!important"));
   assert.ok(css.includes("right:0!important"));
   assert.match(css, /module-center-home[\s\S]*?width:144px!important/);
+  assert.match(css, /lingua-module-header\[variant="module"\][\s\S]*?width:160px!important/);
   assert.match(css, /module-brand-image[\s\S]*?object-fit:contain!important/);
 });
 test("Lexis shared word data preserves strict integrity and exposes legacy metadata debt", () => {
