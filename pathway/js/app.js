@@ -1729,6 +1729,9 @@ const finalAssessmentExpansion={
 "a1-04":[
 {q:"We ___ our friends last night.",opts:["visit","visited","visits"],a:1,why:"Last night geçmiş zamanı belirtir; düzenli fiilin Past Simple biçimi visited olur."}
 ],
+"a1-03":[
+{q:"You are telling a friend about yesterday's trip. Which sentence is correct?",opts:["My train was late yesterday.","My train is late yesterday.","My train did late yesterday."],a:0,why:"Yesterday geçmiş zamanı belirtir; be fiilinin geçmiş biçimi was kullanılır."}
+],
 "a1-10":[
 {q:"We ___ ready for the meeting.",opts:["are","is","am"],a:0,why:"We çoğul özne olarak are ile kullanılır."},
 {q:"My brother ___ 20 years old.",opts:["is","are","am"],a:0,why:"My brother tekil üçüncü şahıstır; yaş bildirirken is kullanılır."}
