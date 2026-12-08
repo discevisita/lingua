@@ -1711,6 +1711,24 @@ const finalAssessmentExpansion={
 "a1-08":[
 {q:"___ your brother play tennis?",opts:["Do","Does","Is"],a:1,why:"Your brother tekil üçüncü şahıstır; Simple Present sorusunda does kullanılır."}
 ],
+"a1-02":[
+{q:"Look! The children ___ in the pool.",opts:["swim","are swimming","swims"],a:1,why:"Look! şu anda devam eden eylemi gösterir; are + V-ing kullanılır."}
+],
+"a1-int-02":[
+{q:"I usually take the bus, but today I ___ to work.",opts:["am walking","walk","walks"],a:0,why:"Today burada geçici ve şu ana özgü durumu belirtir; Present Continuous kullanılır."}
+],
+"a1-int-01":[
+{q:"At a café, how do you politely order a sandwich?",opts:["I'd like a sandwich, please.","I sandwich want.","Give sandwich."],a:0,why:"I'd like ... please günlük Amerikan İngilizcesinde doğal ve nazik sipariş kalıbıdır."}
+],
+"a1-17":[
+{q:"You want to know the price of two shirts. What do you ask?",opts:["How much are these shirts?","How much is these shirts?","How many money are they?"],a:0,why:"Çoğul shirts ile are kullanılır; fiyat sorusunda How much kullanılır."}
+],
+"a1-18":[
+{q:"You need to know when the train leaves. What do you ask?",opts:["Where is the train?","What time does the train leave?","How much is the station?"],a:1,why:"What time does ... leave? kalkış saatini sormanın doğal yoludur."}
+],
+"a1-04":[
+{q:"We ___ our friends last night.",opts:["visit","visited","visits"],a:1,why:"Last night geçmiş zamanı belirtir; düzenli fiilin Past Simple biçimi visited olur."}
+],
 "a1-10":[
 {q:"We ___ ready for the meeting.",opts:["are","is","am"],a:0,why:"We çoğul özne olarak are ile kullanılır."},
 {q:"My brother ___ 20 years old.",opts:["is","are","am"],a:0,why:"My brother tekil üçüncü şahıstır; yaş bildirirken is kullanılır."}
