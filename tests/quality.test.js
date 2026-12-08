@@ -1403,7 +1403,7 @@ test("Context paired reading controls have equal responsive hit targets", () => 
   assert.match(css, /\.reading-controls\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /\.reading-controls button\{[\s\S]*?align-items:center[\s\S]*?justify-content:center[\s\S]*?min-height:64px[\s\S]*?height:100%/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*?min-height:76px/);
-  assert.match(html, /css\/app\.css\?v=6/);
+  assert.match(html, /css\/app\.css\?v=12/);
 });
 
 
@@ -1931,7 +1931,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v140/);
- assert.match(sw,/app\.css\?v=14/);
+ assert.match(sw,/app\.css\?v=19/);
  assert.match(sw,/app\.js\?v=35/);
 });
 
