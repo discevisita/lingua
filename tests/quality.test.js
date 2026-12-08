@@ -1399,7 +1399,8 @@ test("Lexis word filtering retains frequency priority after search, letter, and 
   assert.match(source, /const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\)\.filter\(x=>/);
   assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/);
   assert.match(source, /uniqueRows\.sort\(\(a,b\)=>\(frequencyRankByFront\.get\(norm\(a\.c\.front\)\)\?\?Number\.MAX_SAFE_INTEGER\)/);
-  assert.match(source, /wordSort\.value='priority'/);
+  assert.doesNotMatch(source, /wordSortFilter|wordSort\.value/);
+  assert.match(source, /frequencyRankByFront\.get\(norm\(a\.c\.front\)\)/);
 });
 
 
@@ -1904,7 +1905,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
   const app = read("lexis/js/app.js");
   const rankDeclaration = app.indexOf("const frequencyRankByFront=new Map");
-  const sortDeclaration = app.indexOf("else uniqueRows.sort", rankDeclaration);
+  const sortDeclaration = app.indexOf("uniqueRows.sort", rankDeclaration);
   assert.ok(rankDeclaration >= 0, "SUBTLEX rank map must be computed");
   assert.ok(sortDeclaration > rankDeclaration, "default sorting must use the computed SUBTLEX rank map");
   assert.match(app.slice(sortDeclaration, sortDeclaration + 650), /frequencyRankByFront\.get\(norm\(a\.c\.front\)\)/);
