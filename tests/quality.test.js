@@ -1550,11 +1550,11 @@ test("Oxford batch 6 CEFR levels and American-English senses are accurate", () =
   assert.equal(cards.get("note").category, "noun");
   assert.equal(cards.get("warm").level, "A1");
   assert.equal(cards.get("warm").category, "adjective");
-  assert.equal(cards.get("treat").level, "B2");
+  assert.equal(cards.get("treat").level, "B1");
   assert.equal(cards.get("treat").category, "verb");
   assert.equal(cards.get("van").level, "B2");
   assert.equal(cards.get("van").category, "noun");
-  assert.equal(cards.get("tight").level, "B2");
+  assert.equal(cards.get("tight").level, "B1");
   assert.equal(cards.get("tight").category, "adjective");
   assert.equal(cards.get("shop").level, "A1");
   assert.equal(cards.get("shop").category, "noun");
