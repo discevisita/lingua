@@ -65,7 +65,7 @@ Coverage reconciliation is still provisional. The structured transcription curre
 - Added 25 further missing American-English Oxford headwords: `grab`, `art`, `fighting`, `favor`, `wall`, `force`, `normal`, `jump`, `nose`, `sun`, `professor`, `thousand`, `fear`, `tape`, `suit`, `holy`, `involved`, `nine`, `pop`, `whether`, `dirty`, `cat`, `prison`, `cry`, and `smoke`.
 - Each entry was checked against the Oxford headword/level/POS transcription and the SUBTLEX-US raw count, then given a reviewed Turkish meaning and example.
 - The shared-database coverage comparison rises from 1,661 to 1,686 of 2,979 US-eligible transcription headwords; 1,293 remain for review. This is a candidate coverage measure, not a claim of official-list completion.
-- The current Lexis word deck contains 1,558 records, including 175 Oxford-tagged cards. `WORD_DISPLAY_PRIORITY` contains 2,345 unique entries: 2,032 SUBTLEX-US-ranked single words, 17 single words absent from that corpus, and 321 multiword entries.
+- The current Lexis word deck contains 1,633 records, including 251 Oxford-tagged cards. `WORD_DISPLAY_PRIORITY` contains 2,345 unique entries: 2,032 SUBTLEX-US-ranked single words, 17 single words absent from that corpus, and 321 multiword entries.
 
 ### Official Oxford source check for batch 4
 
@@ -87,4 +87,13 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - The new batch has CEFR/POS metadata, Turkish meanings, natural American-English examples and translations, stable IDs, and SUBTLEX-US raw counts. Its cards are ordered by descending subtitle frequency.
 - Updated the existing `a` card to teach both `a` and `an` in one article entry. Its existing ID `lingua-words-1kp5uex` is unchanged, preserving progress.
 - The independent American-English headword transcription contains 2,972 lines. Treating `a/an` as one learning entry gives a provisional 2,971-entry comparison set; 1,731 entries are now covered and 1,240 remain. This comparison is provisional because it differs from the earlier structured 2,979-candidate set and the official PDF contains 3,000 word/sense records.
-- Frequency priority now comprises 2,057 SUBTLEX-ranked single words, 17 single words without a SUBTLEX-US match, and 321 multiword entries. Existing multiword/unranked relative order is preserved.
+- Frequency priority now comprises 2,082 SUBTLEX-ranked single words, 17 single words without a SUBTLEX-US match, and 321 multiword entries. Existing multiword/unranked relative order is preserved.
+
+
+## Oxford 3000 batch 6 — 8 December 2026
+
+- Added 25 further reviewed American-English headwords: dancing, closed, bomb, note, shop, band, magic, copy, warm, pregnant, treat, everywhere, van, cup, taste, hardly, beg, duty, tight, bottle, flying, united, moon, hero, asleep.
+- Current word deck: 1633 records, including 251 Oxford-tagged cards. Frequency priority: 2420 unique entries, comprising 2082 SUBTLEX-US-ranked single words, 17 single words without a corpus match, and 321 multiword expressions.
+- All new cards have CEFR/POS metadata, Turkish meaning, natural American-English example, Turkish example translation, stable ID, and SUBTLEX-US frequency count.
+- The ranked single-word segment is in descending raw-count order. The 17 unranked single-word entries keep their reviewed slots, and the 321 multiword expressions keep their separate reviewed order.
+- Provisional independent-TXT coverage is 1,756 of 2,971 learning entries (treating `a/an` as one article item), with 1,215 candidates still requiring review. The official Oxford PDF and multi-sense/POS reconciliation remain open.
