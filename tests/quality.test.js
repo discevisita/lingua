@@ -1726,3 +1726,28 @@ test("Lexis metadata audit report stays in sync with the shared database", () =>
   assert.equal(report.missing.level.length, report.totals.missingLevel);
   assert.equal(report.missing.category.length, report.totals.missingCategory);
 });
+
+
+test("Oxford 3000 batch 7 uses source-verified CEFR and POS metadata", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const byFront = new Map(lexicalWindow.DECKS.words.map(card => [String(card.front).toLowerCase(), card]));
+  const expected = {
+    accept: ["A2", "verb"], arrive: ["A1", "verb"], believe: ["A1", "verb"],
+    borrow: ["A2", "verb"], bring: ["A1", "verb"], build: ["A1", "verb"],
+    choose: ["A1", "verb"], clean: ["A1", "verb"], decide: ["A1", "verb"],
+    explain: ["A1", "verb"], forget: ["A1", "verb"], happen: ["A1", "verb"],
+    improve: ["A1", "verb"], invite: ["A2", "verb"], learn: ["A1", "verb"],
+    leave: ["A1", "verb"], remember: ["A1", "verb"], spend: ["A1", "verb"],
+    travel: ["A1", "verb"], understand: ["A1", "verb"]
+  };
+  for (const [front, [level, category]] of Object.entries(expected)) {
+    const card = byFront.get(front);
+    assert.ok(card, "Oxford batch 7 word must remain present: " + front);
+    assert.equal(card.level, level, "official Oxford CEFR level for " + front);
+    assert.equal(card.category, category, "card's taught sense/POS for " + front);
+    assert.equal(card.source, "Oxford 3000 (American English)");
+    assert.equal(card.oxford3000, true);
+    assert.ok(Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US");
+  }
+});

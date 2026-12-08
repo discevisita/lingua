@@ -156,3 +156,10 @@ The official American-English Oxford 3000 PDF lists both `maximum` and `minimum`
 Run `node scripts/audit-lexis-metadata.js` from the repository root for a read-only summary, or add `--json` to emit the complete machine-readable inventory. The report reads the live shared Lexis deck and lists every word missing CEFR, part of speech, or source metadata; it also checks duplicate normalized headwords/IDs, invalid labels, and Oxford-flagged records that lack the required source, CEFR, POS, or exact SUBTLEX-US provenance.
 
 Missing legacy metadata is reported rather than silently filled. The audit exits non-zero only for structural integrity violations, so the outstanding metadata backlog can be worked through in source-verified batches without blocking unrelated quality checks. Its counts are calculated from the current shared database and must not be copied into this document as permanent totals.
+
+
+## Oxford 3000 metadata reconciliation — verified batch 7
+
+Twenty existing high-utility verb cards now have their official American-English Oxford 3000 CEFR level, taught-sense part of speech, and source provenance recorded: accept, arrive, believe, borrow, bring, build, choose, clean, decide, explain, forget, happen, improve, invite, learn, leave, remember, spend, travel, and understand. Each card already had an exact SUBTLEX-US count; those counts and all stable card IDs were preserved. No display-priority positions were changed.
+
+CEFR/POS checks were matched against the official [American Oxford 3000 PDF](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000.pdf), including entries such as accept (A2 verb), arrive/believe/borrow/bring/build/choose/clean/decide/explain/forget/happen/improve/learn/leave/remember/spend/travel/understand (A1 verbs), and invite (A2 verb). The cards for clean and travel are tagged by the verb sense used in their existing examples. Regression tests pin all 20 records to these source values.
