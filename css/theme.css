@@ -107,13 +107,14 @@ button:not(:disabled):active{transform:translateY(1px)}
   display:block;
   width:auto;
   height:auto;
-  max-width:min(92vw,520px);
-  max-height:108px;
+  max-width:min(47vw,280px);
+  max-height:75px;
   margin:0;
   object-fit:contain;
   object-position:center;
 }
 @media(max-width:700px){
   .module-brand-bar{min-height:0;height:auto;padding:0;margin-bottom:14px}
-  .module-brand-bar img{max-width:min(92vw,440px);max-height:88px}
+  .module-brand-bar img{max-width:47vw;max-height:56px}
 }
+@media(max-width:370px){.module-brand-bar img{max-width:48vw;max-height:49px}}
