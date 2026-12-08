@@ -379,7 +379,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 20, A2: 39, B1: 22, B2: 18 };
+  const expectedCounts = { A1: 20, A2: 22, B1: 22, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -1218,7 +1218,7 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage fo
     assert.equal(lesson.units.length, 1, lesson.title + " should have a structured explanation unit");
     assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m && lesson.units[0].t);
     assert.equal(lesson.units[0].x.length, 4, lesson.title + " should have four bilingual examples");
-    assert.equal(lesson.quiz.length, 5, lesson.title + " should have five assessment questions");
+    assert.equal(lesson.quiz.length, 6, lesson.title + " should have six assessment questions");
     for (const question of lesson.quiz) {
       assert.ok(question.a >= 0 && question.a < question.opts.length);
       assert.equal(new Set(question.opts).size, question.opts.length, "answer choices must be distinct");
