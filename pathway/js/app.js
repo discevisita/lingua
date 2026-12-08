@@ -1999,7 +1999,7 @@ function buildLessonPracticeHtml(l,safe){
  const tasks=Array.isArray(l.units)?l.units.map(unit=>unit?.t).filter(value=>typeof value==="string"&&value.trim()):[];
  const practice=l.practice&&typeof l.practice==="object"?l.practice:null;
  if(!tasks.length&&!practice)return "";
- let html='<section class="lesson-practice-block" aria-label="Kısa uygulama"><h4>Kısa uygulama</h4>';
+ let html='<section class="lesson-practice-block inner-study-window" aria-label="Kısa uygulama"><h4>Kısa uygulama</h4>';
  if(practice){
   html+='<article class="practice-prompt"><b>UYGULAMA 1</b><p>'+safe(practice.prompt||"")+'</p>';
   if(Array.isArray(practice.answer)&&practice.answer.length){
