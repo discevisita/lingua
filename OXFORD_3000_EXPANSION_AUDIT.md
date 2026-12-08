@@ -9,18 +9,18 @@
 
 ## First curated batch
 
-Added 50 missing Oxford headwords to the Lexis word deck. Each record includes:
+Added 100 missing Oxford headwords to the Lexis word deck in two curated batches of 50. Each record includes:
 - American-English headword and Oxford CEFR level
 - reviewed Turkish meaning
 - natural American-English example sentence and accurate Turkish translation
 - part-of-speech category
 - source marker and SUBTLEX-US frequency count
 
-The first batch is selected from the highest-frequency missing candidates in SUBTLEX-US, not alphabetically. The 50 cards are tagged `expansionBatch: "2026-12-08"`.
+The first batch is selected from the highest-frequency missing candidates in SUBTLEX-US, not alphabetically. The first 50 cards are tagged `expansionBatch: "2026-12-08"`; the next 50 use `expansionBatch: "2026-12-08-02"`.
 
 ## Coverage baseline
 
-The first automated comparison against the structured Oxford 3000 transcription found 1,469 missing candidate headwords across the existing single-word collections before this batch. After the first 50 curated additions, 1,419 candidate headwords remain for review and completion.
+The first automated comparison against the structured Oxford 3000 transcription found 1,469 missing candidate headwords across the existing single-word collections before this batch. After the first 100 curated additions, 1,369 candidate headwords remain for review and completion.
 
 This is a provisional gap count: the final pass must reconcile American/British spelling variants and Oxford's sense/part-of-speech distinctions against the official American-English PDF before declaring full coverage. British-only spellings must not be introduced into this American-English course.
 
