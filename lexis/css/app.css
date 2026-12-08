@@ -195,3 +195,7 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 @media(max-width:480px){.semantic-filter-groups{grid-template-columns:1fr}.semantic-filter-group{padding:8px}}
 
 .semantic-filter-audit{margin:6px 0 0;color:#d7c8a5;font-size:12px;line-height:1.45}
+
+.semantic-filter-toggle{width:100%;min-height:38px;padding:8px 11px;border:1px solid rgba(143,169,211,.38);border-radius:9px;background:#202a40;color:#eef4ff;text-align:left;font:600 13px system-ui;cursor:pointer}
+.semantic-filter-panel{padding-top:8px}
+.semantic-filter-panel[hidden]{display:none}
