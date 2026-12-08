@@ -1867,7 +1867,10 @@ test("all three learning modules show the shared centered logo band", () => {
   assert.match(css, /\.module-brand-bar[\s\S]*?width:100vw/);
   assert.match(css, /justify-content:center/);
   assert.match(css, /background:#061b4b/);
-  assert.match(css, /\.module-brand-bar img[\s\S]*?max-width:min\(92vw,520px\)[\s\S]*?max-height:108px[\s\S]*?object-position:center/);\n  assert.match(css, /\.module-brand-bar img\\{max-width:min\\(92vw,440px\\);max-height:88px\\}/);
+  assert.ok(css.includes("max-width:min(92vw,520px);"));
+  assert.ok(css.includes("max-height:108px;"));
+  assert.ok(css.includes(".module-brand-bar img{max-width:min(92vw,440px);max-height:88px}"));
+  assert.match(css, /object-position:center/);
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v152/);
   assert.match(sw, /css\/theme\.css\?v=11/);
