@@ -19,7 +19,6 @@ body{
   color:#f5f7ff;
 }
 
-
 /* Shared usability safeguards: visible keyboard focus and compact-phone headers. */
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{
   outline:2px solid #9bbaff;
@@ -30,48 +29,6 @@ body{
   max-width:100%;
   overflow-wrap:anywhere;
 }
-@media(max-width:380px){
-  .module-slot-left,.module-slot-right{min-width:0!important;}
-  .module-name-button{
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    padding-left:4px!important;
-    padding-right:4px!important;
-    font-size:11px!important;
-  }
-  .module-center-home{
-    width:120px!important;
-    min-width:120px!important;
-    max-width:120px!important;
-  }
-  .active-lesson-badge{
-    min-width:0!important;
-    max-width:100%!important;
-    padding-left:4px!important;
-    padding-right:4px!important;
-    font-size:11px!important;
-  }
-}
-
-
-/* LINGUA shared button standard: consistent shape, sizing, typography and touch behavior. */
-button:not(:where(.module-name-button,.module-level-button,.module-title-pill,.module-top-title,.lesson-button,.lesson-return,.speak-button)){
-  box-sizing:border-box;
-  min-height:44px;
-  padding:10px 14px;
-  border-width:1px;
-  border-style:solid;
-  border-radius:12px;
-  font-family:inherit;
-  font-size:inherit;
-  font-weight:650;
-  line-height:1.3;
-  cursor:pointer;
-  touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
-  transition:background-color .15s ease,border-color .15s ease,transform .12s ease;
-}
 button.primary{background:#5267b2;border-color:#7589db;color:#fff}
 button.secondary{background:#25344d;border-color:#465574;color:#f5f7ff}
 button:disabled{cursor:not-allowed;opacity:.55}
@@ -79,7 +36,6 @@ button:not(:disabled):active{transform:translateY(1px)}
 @media(prefers-reduced-motion:reduce){
   button{transition:none!important}
 }
-
 
 /* Shared hit-target geometry for every common action control. */
 .tabs button,.nav button,.actions button,.filters button,.topic-button,.option,
@@ -119,68 +75,3 @@ button:not(:disabled):active{transform:translateY(1px)}
   .module-shell .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:370px){.module-shell .course-grid{grid-template-columns:1fr}}
-
-/* Approved logo in the center home slot on all module headers. */
-.module-top-grid .module-center-home{width:min(360px,42vw)!important;min-width:0!important;max-width:360px!important;height:76px!important;min-height:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
-.module-brand-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 51%}
-@media(max-width:700px){.module-top-grid .module-center-home{width:min(250px,43vw)!important;height:62px!important}}
-@media(max-width:380px){.module-top-grid .module-center-home{width:120px!important;min-width:120px!important;height:52px!important}}
-
-
-/* LINGUA unified three-slot module header, based on the approved reference layout. */
-.module-shell>.module-top-wrap{
-  position:relative!important;top:auto!important;z-index:20!important;display:block!important;
-  width:100%!important;height:clamp(112px,14.5vw,192px)!important;min-height:clamp(112px,14.5vw,192px)!important;
-  max-height:none!important;margin:0 0 22px!important;padding:14px!important;overflow:visible!important;
-  box-sizing:border-box!important;background:rgba(13,24,45,.82)!important;
-}
-.module-shell>.module-top-wrap>.module-top-grid{
-  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.34fr) minmax(0,1fr)!important;
-  align-items:center!important;justify-items:stretch!important;gap:clamp(8px,2vw,24px)!important;
-  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
-  margin:0!important;padding:0!important;overflow:visible!important;box-sizing:border-box!important;
-}
-.module-shell>.module-top-wrap .module-slot-left,.module-shell>.module-top-wrap .module-slot-right{
-  position:static!important;display:flex!important;align-items:stretch!important;justify-content:stretch!important;
-  width:100%!important;min-width:0!important;max-width:none!important;height:100%!important;min-height:0!important;
-  max-height:none!important;flex:initial!important;margin:0!important;padding:0!important;overflow:visible!important;
-  transform:none!important;visibility:visible!important;pointer-events:auto!important;box-sizing:border-box!important;
-}
-.module-shell>.module-top-wrap .module-name-button,.module-shell>.module-top-wrap .active-lesson-badge,.module-shell>.module-top-wrap .module-header-level-link{
-  display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
-  width:100%!important;min-width:0!important;max-width:none!important;height:100%!important;min-height:0!important;
-  max-height:none!important;margin:0!important;padding:10px clamp(6px,1.2vw,18px)!important;
-  border:2px solid #8fa9d3!important;border-radius:clamp(16px,2.8vw,42px)!important;
-  background:linear-gradient(145deg,#344c70,#243752)!important;color:#f5f8ff!important;
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:clamp(13px,2.5vw,42px)!important;
-  font-weight:850!important;line-height:1.15!important;letter-spacing:.035em!important;text-align:center!important;
-  text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
-  text-overflow:clip!important;overflow:hidden!important;box-shadow:0 4px 14px rgba(0,0,0,.2)!important;
-}
-.module-shell>.module-top-wrap .module-name-button[hidden],.module-shell>.module-top-wrap .active-lesson-badge[hidden]{display:none!important}
-.module-shell>.module-top-wrap .module-center-home{
-  display:flex!important;align-items:center!important;justify-content:center!important;justify-self:stretch!important;
-  align-self:stretch!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
-  height:100%!important;min-height:0!important;max-height:none!important;flex:initial!important;margin:0!important;padding:0!important;
-  border:0!important;border-radius:clamp(12px,1.8vw,24px)!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important;
-}
-.module-shell>.module-top-wrap .module-brand-image{
-  display:block!important;width:100%!important;height:100%!important;min-width:0!important;max-width:100%!important;
-  min-height:0!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;
-}
-.module-shell>.module-top-wrap .module-header-level-link{cursor:pointer!important;transition:filter .15s ease,transform .15s ease!important}
-.module-shell>.module-top-wrap .module-header-level-link:hover{filter:brightness(1.12)!important}
-@media(max-width:700px){
- .module-shell>.module-top-wrap{height:clamp(76px,22vw,112px)!important;min-height:clamp(76px,22vw,112px)!important;margin-bottom:14px!important;padding:8px!important}
- .module-shell>.module-top-wrap>.module-top-grid{gap:clamp(5px,1.6vw,10px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr) minmax(0,1fr)!important}
- .module-shell>.module-top-wrap .module-name-button,.module-shell>.module-top-wrap .active-lesson-badge,.module-shell>.module-top-wrap .module-header-level-link{
-  border-width:1.5px!important;border-radius:clamp(11px,3vw,18px)!important;padding:6px 4px!important;
-  font-size:clamp(10px,3.2vw,17px)!important;line-height:1.12!important;letter-spacing:.01em!important;
- }
- .module-shell>.module-top-wrap .module-center-home{border-radius:10px!important}
-}
-@media(max-width:370px){
- .module-shell>.module-top-wrap{padding:6px!important}
- .module-shell>.module-top-wrap>.module-top-grid{gap:4px!important}
- .module-shell>.module-top-wrap .module-name-button,.module-shell>.module-top-wrap .active-lesson-badge,.module-shell>.module-top-wrap .module-header-level-link{font-size:10px!important;padding:5px 2px!important}
-}
