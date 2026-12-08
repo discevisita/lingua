@@ -538,3 +538,9 @@ button.module-name-button{cursor:pointer}
 .word-search-input{display:block!important;width:100%;min-width:0;min-height:46px;margin:0!important;padding:10px 13px;border:1px solid #7185ad;border-radius:10px;background:#151f32;color:#fff;font:inherit;font-size:16px!important;box-sizing:border-box}
 .word-search-input::placeholder{color:#aab8d0;opacity:1}.word-search-input:focus-visible{outline:2px solid #b8ceff;outline-offset:2px}
 @media(max-width:480px){.word-search-panel{padding:8px 9px;margin:9px 0 10px}.word-search-input{min-height:46px;font-size:16px!important}}
+
+
+/* Slightly shorter module tabs; preserve readable two-line labels. */
+@media(max-width:700px){
+ .tabs button{min-height:52px!important;padding:7px 8px!important;font-size:15px!important;line-height:1.25!important}
+}
