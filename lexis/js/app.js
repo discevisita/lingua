@@ -124,9 +124,9 @@
   // Açık kategori bilgisi korunur; eksik etiketler fiil kaynağı ve dilsel ipuçlarıyla tamamlanır.
   const explicitWordCategories=new Map();
   [...originalWords,...originalVerbs,...spokenSupplement,...contextVocabulary].forEach(card=>{
-   if(card&&card.category&&!explicitWordCategories.has(normalize(card.front)))explicitWordCategories.set(normalize(card.front),card.category);
+   if(card&&card.category&&!['other','conjunction','interjection','grammar'].includes(card.category)&&!explicitWordCategories.has(normalize(card.front)))explicitWordCategories.set(normalize(card.front),card.category);
   });
-  const verbFronts=new Set(originalVerbs.map(card=>normalize(card.front)));
+  const verbFronts=new Set([...originalVerbs.map(card=>normalize(card.front)),...combined.filter(card=>card.verbSubcategory).map(card=>normalize(card.front))]);
   combined.forEach(card=>{
    const key=normalize(card.front),explicit=explicitWordCategories.get(key);
    card.category=categoryOf({...card,category:explicit},verbFronts.has(key)?'verbs':'words',0);
@@ -346,7 +346,11 @@
     });
     const uniqueRows=uniqueFrontRows(rows);
     if($('wordSortFilter').value==='alphabetical')uniqueRows.sort((a,b)=>a.c.front.localeCompare(b.c.front,'en')||a.i-b.i);
-    else uniqueRows.sort((a,b)=>(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
+    else uniqueRows.sort((a,b)=>{
+     const af=Number.isFinite(a.c.subtlexCount)?a.c.subtlexCount:null,bf=Number.isFinite(b.c.subtlexCount)?b.c.subtlexCount:null;
+     if(af!==null||bf!==null)return (bf??-1)-(af??-1)||(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i;
+     return (wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i;
+    });
     return uniqueRows.map(x=>x.i);
    }
    if(deck==='phrases'){
