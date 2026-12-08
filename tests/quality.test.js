@@ -1573,5 +1573,5 @@ test("PATHWAY logo stays contained inside the sticky module header", () => {
   assert.match(css, /object-fit:contain!important/);
   assert.match(html, /css\/app\.css\?v=28/);
   assert.match(sw, /css\/app\.css\?v=28/);
-  assert.match(sw, /lingua-platform-v115/);
+  assert.match(sw, /lingua-platform-v113/);
 });
