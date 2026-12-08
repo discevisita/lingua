@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { execFileSync } = require("node:child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
@@ -1697,4 +1698,31 @@ test("SUBTLEX-US frequency metadata is populated from the published corpus witho
     assert.ok(ranked[i - 1].frequencyCount >= ranked[i].frequencyCount,
       "frequency-ranked Lexis cards must remain in descending SUBTLEX-US order");
   }
+});
+
+
+test("Lexis metadata audit report stays in sync with the shared database", () => {
+  const output = execFileSync(process.execPath, [path.join(ROOT, "scripts/audit-lexis-metadata.js"), "--json"], {
+    cwd: ROOT,
+    encoding: "utf8"
+  });
+  const report = JSON.parse(output);
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const words = lexicalWindow.DECKS.words;
+  assert.equal(report.totals.words, words.length);
+  assert.equal(report.totals.missingLevel, words.filter(card => !card.level).length);
+  assert.equal(report.totals.missingCategory, words.filter(card => !card.category).length);
+  assert.equal(report.totals.missingSource, words.filter(card => !card.source).length);
+  assert.equal(report.totals.missingFrequency,
+    words.filter(card => !Number.isFinite(card.frequencyCount) || card.frequencySource !== "SUBTLEX-US").length);
+  assert.deepEqual(report.integrity, {
+    duplicateHeadwords: [],
+    duplicateIds: [],
+    invalidLevels: [],
+    invalidCategories: [],
+    invalidOxfordRecords: []
+  });
+  assert.equal(report.missing.level.length, report.totals.missingLevel);
+  assert.equal(report.missing.category.length, report.totals.missingCategory);
 });
