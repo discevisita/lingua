@@ -57,6 +57,13 @@ Bu bölüm, sonraki tüm bakım ve içerik geliştirme çalışmalarında bağla
 - Sözcük türü sınıflandırmasını bağlam ve kullanım üzerinden doğrula. Çok anlamlı kelimelerde kartın örneğinde öğretilen anlamı esas al; tek bir sözcük türünü tüm anlamlara genelleme.
 - Eski kayıtların eksik metadata'sını sessizce uydurarak doldurma. Eksikleri ölç, raporla ve güvenilir kaynakla doğrulandıkça azalt. Eksik metadata borcu artmamalıdır.
 
+
+### SUBTLEX-US veri kaynağı ve izlenebilirlik
+- Kelime sıklıkları, 51 milyon kelimelik Amerikan İngilizcesi film altyazısı derleminden türetilen SUBTLEXus sayımlarına dayanır.
+- Projede kullanılan dağıtım kopyası: [subtlex-word-frequencies](https://github.com/words/subtlex-word-frequencies) (74.286 madde; ISC lisansı). Paket açıklaması, verinin SUBTLEXus film altyazılarından geldiğini ve sayım alanının ham görünüm sayısı olduğunu belirtir.
+- Özgün araştırma/veri kaynağı: [Ghent University — SUBTLEX-US](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus).
+- Yalnızca birebir eşleşen madde başlıklarına sayım yazılır. Eşleşmeyen biçimler (ör. apostrof, çok sözcüklü ifade veya yazım farkı) tahmin edilmez; kaynakta bulunmayan sayımlar boş bırakılır.
+
 ### Her değişiklikten sonra zorunlu doğrulama
 1. JavaScript sözdizimi, yerel dosya yolları, veri şeması ve yinelenen kayıt kontrollerini çalıştır.
 2. Kelime sayısı, benzersiz ID/başlık, CEFR, kategori, kaynak ve sıklık alanlarını denetle.
