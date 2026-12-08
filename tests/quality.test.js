@@ -1484,3 +1484,28 @@ test("Context Turkish translations preserve the intended meaning in reviewed pas
   assert.ok(stories[10].tr.includes("dairenin boş olduğu konusunda hep ısrar etmişti"));
   assert.ok(stories[11].tr.includes("büyükannesinin kendisinin yer aldığı tek fotoğrafı"));
 });
+
+
+test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US order", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-05");
+  assert.equal(cards.length, 50);
+  const expected = ["arm","tree","foot","south","hat","north","awful","sad","roll","beginning","grand","upon","twice","whose","chicken","spot","reading","detective","glass","type","west","wine","rid","arms","arrest","neck","wind","within","impossible","bunch","pants","clock","tea","fellow","lay","hole","guard","bear","wild","beach","leg","worst","shooting","suddenly","writing","river","burn","aunt","queen","innocent"];
+  assert.deepEqual(Array.from(cards, card => card.front), expected);
+  for (const card of cards) {
+    assert.equal(card.source, "Oxford 3000 (American English)");
+    assert.equal(card.oxford3000, true);
+    assert.ok(card.meaning && card.example && card.translation && card.category && card.level && card.id);
+    assert.ok(card.frequencyCount > 0 && card.frequencySource === "SUBTLEX-US");
+  }
+  const rank = new Map(window.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
+  const ordered = [...cards].sort((a,b) => b.frequencyCount-a.frequencyCount || a.front.localeCompare(b.front,"en"));
+  for (let i=1;i<ordered.length;i++) assert.ok(rank.get(ordered[i-1].front)<rank.get(ordered[i].front));
+  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\\s+/g," "));
+  assert.equal(new Set(fronts).size, fronts.length);
+  const article = window.DECKS.words.find(card => card.front === "a");
+  assert.equal(article.id, "lingua-words-1kp5uex");
+  assert.match(article.meaning, /a ve an/);
+  assert.match(article.example, /an umbrella/);
+});
