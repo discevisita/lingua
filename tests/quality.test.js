@@ -541,11 +541,12 @@ test("assessment results show only correct count, blank count, and wrong questio
   assert.match(context, /if\(blank>0\)return/);
 });
 
-test("Pathway header badge shows Seviyeler, selected level, and active lesson code", () => {
+test("Pathway lesson return control remains available without the removed header badge", () => {
   const app = read("pathway/js/app.js");
-  assert.match(app, /selectedLevel\|\|"Seviyeler"/);
-  assert.match(app, /badge\.hidden=false/);
-  assert.ok(app.includes('current.level+"-"+String(lessons.filter'));
+  assert.match(app, /id="globalBackButton"|globalBackButton/);
+  assert.match(app, /globalBackLabel/);
+  assert.match(app, /function syncGlobalBack\(\)/);
+  assert.match(app, /globalBackButton/);
 });
 test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
@@ -579,10 +580,11 @@ test("All learning modules omit the former logo header row", () => {
     assert.doesNotMatch(html, /lingua-module-header|module-header\.css|module-header\.js/);
   }
 });
-test("Pathway level badge shows selected level and lesson code", () => {
+test("Pathway lesson navigation no longer depends on a header level badge", () => {
   const source = read("pathway/js/app.js");
-  assert.ok(source.includes('selectedLevel||"Seviyeler"'));
-  assert.ok(source.includes("badge.hidden=false"));
+  assert.match(source, /function syncGlobalBack\(\)/);
+  assert.match(source, /globalBackButton/);
+  assert.doesNotMatch(source, /activeLessonBadge|\$\("homeNav"\)/);
 });
 
 test("Context travel dialogue uses consistent US place names and avoids invented gender", () => {
@@ -764,9 +766,9 @@ test("Service worker cache matches current module assets and all entry points re
 test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and keyboard focus", () => {
   const theme = read("css/theme.css");
   assert.match(theme, /:where\(a,button,input,select,textarea,\[tabindex\]\):focus-visible/);
-  assert.match(theme, /@media\(max-width:380px\)/);
+  assert.match(theme, /@media\(max-width:370px\)/);
   assert.match(theme, /:focus-visible/);
-  assert.match(theme, /\.module-slot-left,\.module-slot-right\{min-width:0!important/);
+  assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const html of [read("index.html"),read("lexis/index.html"),read("context/index.html"),read("pathway/index.html")]) {
     assert.match(html, /theme\.css\?v=7/);
