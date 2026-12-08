@@ -206,7 +206,7 @@
   function setup(){
    document.body.classList.add('card-style-standard');
    const f=$('tenseFilter'),q=$('cardSearch'),a=$('alphaFilter'),cat=$('categoryFilter'),wordSort=$('wordSortFilter'),lv=$('dailyLevelFilter'),pc=$('phraseCategoryFilter'),sc=$('structureCategoryFilter'),pn=$('pronounTypeFilter');
-   const wordLevel=$('wordLevelFilter'),wordTopic=$('wordTopicFilter'),verbGroup=$('verbGroupFilter');
+   const wordMainCategory=$('wordMainCategoryFilter'),wordLevel=$('wordLevelFilter'),wordTopic=$('wordTopicFilter'),verbGroup=$('verbGroupFilter');
    const sentenceTopicSelect=$('sentenceTopicFilter');
    f.innerHTML='<option value="all">Tüm zamanlar</option>';names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;f.appendChild(o)});
    f.style.display=deck==='tenses'?'block':'none';
@@ -223,7 +223,7 @@
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
    cat.style.display=deck==='words'?'block':'none';q.style.display=deck==='words'?'block':'none';a.style.display=deck==='words'?'block':'none';wordSort.style.display=deck==='words'?'block':'none';wordSort.value='priority';
-   [wordLevel,wordTopic,verbGroup].forEach(el=>{if(el)el.style.display=deck==='words'?'block':'none'});
+   [wordMainCategory,wordLevel,wordTopic].forEach(el=>{if(el)el.style.display=deck==='words'?'block':'none'});
    if(wordLevel){wordLevel.innerHTML='<option value="all">Tüm seviyeler</option><option value="A1-A2">A1–A2</option><option value="B1-B2">B1–B2</option>';wordLevel.value='all';}
    if(wordTopic){
     wordTopic.innerHTML='<option value="all">Tüm konu başlıkları</option>';
@@ -241,13 +241,33 @@
     Object.keys({"Temel Hareket ve Fiziksel Eylemler":"run walk move carry push pull break fix repair lift drop throw catch climb jump kick hit hold shake turn bend stretch drag cut open close touch grab throw drive ride swim fly dance","Günlük Yaşam ve Rutin Fiilleri":"wake sleep get up wash clean cook bake eat drink shop pay buy sell wear dress shower brush shave work study travel commute rest relax","Zihinsel Süreç ve İletişim Fiilleri":"think know believe understand remember forget imagine decide choose learn explain describe ask answer tell say speak talk listen hear discuss argue agree disagree suggest recommend promise refuse reject admit apologize persuade","Durum ve Değişim Fiilleri":"be become seem stay remain grow increase decrease reduce rise fall change improve develop continue maintain last disappear appear exist happen occur depend include contain consist result cause affect allow prevent transform"}).forEach(group=>{const o=document.createElement('option');o.value=group;o.textContent=group;verbGroup.appendChild(o)});
     verbGroup.value='all';
    }
-   const categoryLabels={noun:'İsimler',verb:'Fiiller',adjective:'Sıfatlar',adverb:'Zarflar',preposition:'Edatlar',phrasal:'Phrasal verbs',other:'Diğer kelimeler'};
-   const categoryOrder=['noun','verb','adjective','adverb','preposition','phrasal','other'];
+   const categoryLabels={noun:'İsimler',adjective:'Sıfatlar',adverb:'Zarflar',verb:'Fiiller',phrasal:'Phrasal verbs',pronoun:'Zamirler',preposition:'Edatlar',conjunction:'Bağlaçlar',interjection:'Ünlemler',other:'Diğer kelimeler'};
    const availableCategories=new Set(decks.words.map(card=>card.category).filter(Boolean));
-   cat.innerHTML='<option value="all">Tüm kelime türleri</option>';
-   categoryOrder.filter(key=>availableCategories.has(key)).forEach(key=>{
-    const option=document.createElement('option');option.value=key;option.textContent=categoryLabels[key]||key;cat.appendChild(option);
-   });
+   if(wordMainCategory){
+    wordMainCategory.innerHTML='<option value="all">Tüm kelimeler</option><option value="nouns-adjectives-adverbs">İsimler, Sıfatlar ve Zarflar</option><option value="verbs">Fiiller</option><option value="function">Zamirler ve Diğer Görevler</option>';
+    wordMainCategory.value='all';
+   }
+   function refreshWordSubfilters(){
+    const main=wordMainCategory?wordMainCategory.value:'all';
+    const order=main==='nouns-adjectives-adverbs'?['noun','adjective','adverb']:main==='function'?['pronoun','preposition','conjunction','interjection','other']:['noun','adjective','adverb','verb','phrasal','pronoun','preposition','conjunction','interjection','other'];
+    const previous=cat.value;
+    cat.innerHTML='<option value="all">Tüm kelime türleri</option>';
+    order.filter(key=>availableCategories.has(key)).forEach(key=>{
+     const option=document.createElement('option');option.value=key;option.textContent=categoryLabels[key]||key;cat.appendChild(option);
+    });
+    cat.value=order.includes(previous)?previous:'all';
+    cat.style.display=deck==='words'&&main!=='verbs'?'block':'none';
+    if(verbGroup)verbGroup.style.display=deck==='words'&&main==='verbs'?'block':'none';
+   }
+   refreshWordSubfilters();
+   if(wordMainCategory&&!wordMainCategory.dataset.listenerBound){
+    wordMainCategory.addEventListener('change',()=>{
+     refreshWordSubfilters();
+     if(verbGroup)verbGroup.value='all';
+     idx=null;render();
+    });
+    wordMainCategory.dataset.listenerBound='true';
+   }
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
    q.value='';cat.value='all';a.innerHTML='<option value="all">Tüm harfler (A–Z)</option>';
@@ -343,10 +363,14 @@
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const key=norm(x.c.front);
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     const level= $('wordLevelFilter')?.value||'all',topic=$('wordTopicFilter')?.value||'all',verbGroup=$('verbGroupFilter')?.value||'all';
+     const level=$('wordLevelFilter')?.value||'all',topic=$('wordTopicFilter')?.value||'all',verbGroupValue=$('verbGroupFilter')?.value||'all',mainGroup=$('wordMainCategoryFilter')?.value||'all';
      const levels=Array.isArray(x.c.oxfordLevels)?x.c.oxfordLevels:[x.c.level].filter(Boolean);
      const levelMatch=level==='all'||(level==='A1-A2'?levels.some(v=>['A1','A2'].includes(String(v).toUpperCase())):levels.some(v=>['B1','B2'].includes(String(v).toUpperCase())));
-     return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category)&&levelMatch&&(topic==='all'||x.c.topic===topic)&&(verbGroup==='all'||(x.c.category==='verb'&&x.c.verbSubcategory===verbGroup));
+     const verbLike=['verb','phrasal'].includes(x.c.category);
+     const mainMatch=mainGroup==='all'||(mainGroup==='nouns-adjectives-adverbs'&&['noun','adjective','adverb'].includes(x.c.category))||(mainGroup==='verbs'&&verbLike)||(mainGroup==='function'&&!['noun','adjective','adverb','verb','phrasal'].includes(x.c.category));
+     const categoryMatch=mainGroup==='verbs'||category==='all'||x.c.category===category;
+     const verbGroupMatch=mainGroup!=='verbs'||verbGroupValue==='all'||(verbLike&&x.c.verbSubcategory===verbGroupValue);
+     return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&mainMatch&&categoryMatch&&levelMatch&&(topic==='all'||x.c.topic===topic)&&verbGroupMatch;
     });
     const uniqueRows=uniqueFrontRows(rows);
     if($('wordSortFilter').value==='alphabetical')uniqueRows.sort((a,b)=>a.c.front.localeCompare(b.c.front,'en')||a.i-b.i);
@@ -388,7 +412,7 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-  $('wordSortFilter').addEventListener('change',()=>{idx=null;render()});['wordLevelFilter','wordTopicFilter','verbGroupFilter'].forEach(id=>$(id).addEventListener('change',()=>{idx=null;render()}));$('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('categoryFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('alphaFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
+  $('wordSortFilter').addEventListener('change',()=>{idx=null;render()});$('wordMainCategoryFilter').addEventListener('change',()=>{idx=null;render()});['wordLevelFilter','wordTopicFilter','verbGroupFilter'].forEach(id=>$(id).addEventListener('change',()=>{idx=null;render()}));$('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('categoryFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('alphaFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');
   function flipCardFace(){
