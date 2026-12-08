@@ -4,7 +4,7 @@
 
 - Primary standard: [Oxford 3000 by CEFR level — American English](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf). Oxford describes the list as its core A1–B2 vocabulary, selected using corpus frequency and learner usefulness.
 - Candidate coverage cross-check: a structured third-party transcription of the Oxford 3000 grouped by CEFR level. It is used for gap discovery, not as the authority for American spelling.
-- Frequency order: SUBTLEX-US subtitle corpus word counts. Single-word priority is ordered by descending raw count; entries absent from SUBTLEX-US retain their reviewed relative order after corpus-ranked words. Multiword expressions retain their separate existing order.
+- Frequency order: SUBTLEX-US subtitle corpus word counts. Single-word priority is ordered by descending raw count; entries absent from SUBTLEX-US retain their reviewed positions in the sequence while corpus-ranked words are sorted by count. Multiword expressions retain their separate existing order.
 - Oxford headword, CEFR level, and part of speech/sense are distinct fields. A word already present as a phrase or in a separate verb/Context collection is not automatically duplicated as a new card.
 
 ## First curated batch
