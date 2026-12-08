@@ -232,10 +232,7 @@ const quizExtension={
 "a1-01":[
 {q:"(Anlamı seç) 'Kız kardeşim hafta içi erken kalkar.'",opts:["My sister gets up early on weekdays.","My sister get up early on weekdays.","My sister is get up early on weekdays."],a:0,why:"My sister = she; olumlu Present Simple'da gets kullanılır. Weekdays rutin bildirir."},
 {q:"(Hatayı düzelt) 'Does your father works here?'",opts:["Do your father work here?","Does your father work here?","Does your father working here?"],a:1,why:"Does özneyle uyumlu; yardımcı fiilden sonra work yalın kalır."},
-{q:"(Bağlama göre seç) 'The museum ___ at 9 a.m. every day.'",opts:["is opening","open","opens"],a:2,why:"Her gün tekrarlanan açılış saati genel programdır; opens kullanılır."},
-{q:"On weekdays, we ___ the bus to work.",opts:["take","takes","taking"],a:0,why:"We ile fiilin yalın hâli take kullanılır; weekdays düzenli rutini belirtir."},
-{q:"Emma ___ English after dinner.",opts:["studies","study","studys"],a:0,why:"Emma = she. Study, sessiz harf + y ile bittiği için studies olur."},
-{q:"___ your parents live near the station?",opts:["Do","Does","Are"],a:0,why:"Your parents çoğul öznedir; Present Simple sorusunda do kullanılır."}
+{q:"(Bağlama göre seç) 'The museum ___ at 9 a.m. every day.'",opts:["is opening","open","opens"],a:2,why:"Her gün tekrarlanan açılış saati genel programdır; opens kullanılır."}
 ],
 "a1-02":[
 {q:"(Anlamı seç) 'Bu hafta arkadaşımda kalıyorum.'",opts:["I'm staying with my friend this week.","I stay with my friend this week.","I staying with my friend this week."],a:0,why:"Bu hafta için geçici düzenleme Present Continuous ile anlatılır."},
@@ -2070,43 +2067,49 @@ function buildQuestionAnswerPractice(questions){
 function buildA1Lesson01Content(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const explanation=[
-  "<p><b>Present Simple ne zaman kullanılır?</b> Present Simple, günlük alışkanlıkları, düzenli tekrarlanan işleri ve genel olarak doğru olan bilgileri anlatır. Bir işi tam şu anda yaptığını değil, genel olarak ne yaptığını veya neyin düzenli gerçekleştiğini söylersin. <i>Every day, usually, on weekdays</i> gibi zaman ifadeleri bu kullanımda sık görülür.</p>",
-  "<p><b>Olumlu cümle nasıl kurulur?</b> <i>I, you, we, they</i> öznelerinden sonra fiilin yalın hâli gelir: <i>I work</i>, <i>We live</i>, <i>They play</i>. İngilizcede özne genellikle açıkça söylenir; fiilin biçimini seçerken önce cümlenin öznesine bakmalısın.</p>",
-  "<p><b>He, she ve it ile ne değişir?</b> <i>He, she, it</i> veya bunların yerine geçen tekil bir isimle olumlu cümle kurarken fiil genellikle <i>-s</i> alır: <i>work → works</i>. Fiil <i>-ch, -sh, -ss, -x</i> veya çoğu zaman <i>-o</i> ile bitiyorsa genellikle <i>-es</i> eklenir: <i>watch → watches</i>. Sessiz harf + <i>y</i> ile biten fiillerde <i>y</i> düşer ve <i>-ies</i> gelir: <i>study → studies</i>. Ancak sesli harf + <i>y</i> varsa yalnızca <i>-s</i> eklenir: <i>play → plays</i>.</p>",
-  "<p><b>Olumsuz cümle nasıl kurulur?</b> <i>I, you, we, they</i> ile <i>do not (don't)</i>; <i>he, she, it</i> ile <i>does not (doesn't)</i> kullanılır. Yardımcı fiilden sonra ana fiil daima yalın hâlde kalır: <i>He doesn't work</i>. <i>Doesn't</i> zaten üçüncü tekil kişi bilgisini taşıdığı için <i>works</i> denmez.</p>",
-  "<p><b>Soru nasıl sorulur?</b> Evet-hayır sorularında <i>do</i> veya <i>does</i> öznenin önüne gelir; ana fiil yine yalın hâlde kalır: <i>Do you work?</i> / <i>Does she work?</i> Kısa cevapta da yardımcı fiili korursun: <i>Yes, I do.</i>, <i>No, she doesn't.</i> Bilgi sorularında soru sözcüğü en başa gelir: <i>What time do you start?</i>, <i>Where does he work?</i></p>",
-  "<p><b>Sıklık bildiren kelimeler nereye gelir?</b> <i>Always, usually, often, sometimes, never</i> gibi sıklık zarfları çoğunlukla ana fiilden önce kullanılır: <i>I usually have breakfast at seven.</i> <i>Every day</i> ve <i>on weekdays</i> gibi zaman ifadeleri ise çoğunlukla cümlenin sonunda yer alır. Böylece yalnızca eylemi değil, ne sıklıkta gerçekleştiğini de belirtirsin.</p>",
-  "<p><b>Türkçe konuşurken özellikle neye dikkat etmelisin?</b> Türkçede kişi bilgisi fiil ekinden anlaşılabilir; İngilizcede ise özneyle fiil arasındaki ilişki daha görünürdür. Olumlu cümlede <i>he / she / it</i> için gelen <i>-s</i> önemlidir. Ancak olumsuz ve soru cümlelerinde bu ek ana fiilde kalmaz; <i>does / doesn't</i> yardımcı fiiline geçer. Bu nedenle <i>She works</i>, ama <i>Does she work?</i> ve <i>She doesn't work</i> dersin.</p>"
+  "<p><b>İlk tanışmada konuşmayı nasıl başlatırsın?</b> Önce kısa bir selam verirsin. <i>Hi</i> gündelik, <i>Hello</i> ise nötr ve her durumda güvenli bir selamdır. Ardından adını <i>I'm ...</i> veya <i>My name is ...</i> diyerek söylersin. Karşı tarafın adını öğrenmek için <i>What's your name?</i> diye sorabilirsin. İlk kez tanıştığında <i>Nice to meet you.</i> demek doğaldır. <i>I'm</i>, <i>I am</i> ifadesinin konuşmada çok kullanılan kısa biçimidir.</p>",
+  "<p><b>Kimliğini ve durumunu anlatırken be fiilini kullanırsın.</b> İngilizcede <i>be</i> fiilinin biçimi özneye göre değişir: <i>I am</i>, <i>you are</i>, <i>he / she / it is</i>, <i>we are</i> ve <i>they are</i>. Kısaltmalar günlük konuşmada yaygındır: <i>I'm, you're, he's, she's, we're, they're</i>. Be fiili İngilizce cümlede atlanmaz; bu nedenle <i>I'm from Turkey</i> dersin, <i>I from Turkey</i> demezsin.</p>",
+  "<p><b>Kişisel bilgileri verirken kalıpların anlamını birbirinden ayır.</b> Nereli olduğunu <i>I'm from + yer</i> ile, nerede yaşadığını <i>I live in + şehir</i> ile söylersin. Yaşını <i>I'm 28</i> veya <i>I'm 28 years old</i> biçiminde anlatırsın; Türkçedeki gibi <i>I have 28 years</i> denmez. Milliyet sıfatı tek başına kullanılır: <i>I'm Turkish</i>. Meslek veya öğrenci gibi tekil bir rolü isimle söylüyorsan <i>a / an</i> gerekir: <i>I'm a student</i>.</p>",
+  "<p><b>Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir.</b> Böylece <i>I'm not</i>, <i>he isn't</i>, <i>she isn't</i> ve <i>we aren't</i> gibi biçimler oluşur. Burada <i>do / does</i> kullanmazsın; çünkü cümlenin ana fiili be fiilidir. Örneğin <i>She isn't tired</i> doğrudur; <i>She doesn't be tired</i> yanlıştır.</p>",
+  "<p><b>Soru sorarken be fiilini öznenin önüne al.</b> <i>You are ready.</i> cümlesi <i>Are you ready?</i> olur. Bilgi sorularında soru sözcüğü en başta yer alır: <i>Where are you from?</i> ve <i>How old are you?</i> Kısa cevapta özneyle be fiilini korursun: <i>Yes, I am.</i> veya <i>No, I'm not.</i> <i>Yes, I'm</i> tek başına doğru kısa cevap değildir.</p>"
  ].join("");
  const examples=[
-  ["I work in a bank.","Bir bankada çalışırım."],
-  ["We take the bus to work every day.","Her gün işe otobüsle gideriz."],
-  ["They live near the station.","İstasyonun yakınında yaşarlar."],
-  ["My brother works in a hotel.","Erkek kardeşim bir otelde çalışır."],
-  ["She watches TV after dinner.","Akşam yemeğinden sonra televizyon izler."],
-  ["Emma studies English every evening.","Emma her akşam İngilizce çalışır."],
-  ["My sister plays tennis on weekends.","Kız kardeşim hafta sonları tenis oynar."],
-  ["I don't drink coffee at night.","Geceleri kahve içmem."],
-  ["He doesn't drive to work.","İşe arabayla gitmez."],
-  ["Do your parents live nearby?","Anne baban yakında mı oturuyor?"],
-  ["Does your sister work here?","Kız kardeşin burada mı çalışıyor?"],
-  ["What time do you start work?","İşe saat kaçta başlarsın?"],
-  ["Where does he work?","O nerede çalışır?"]
+  ["Hi!","Selam!"],
+  ["Hello, I'm Ece.","Merhaba, ben Ece."],
+  ["What's your name?","Adın ne?"],
+  ["Nice to meet you.","Tanıştığıma memnun oldum."],
+  ["I'm ready.","Hazırım."],
+  ["She's from Turkey.","O Türkiye'den."],
+  ["We're students.","Biz öğrenciyiz."],
+  ["They're here.","Onlar burada."],
+  ["I'm from Ankara.","Ankara'danım."],
+  ["I'm 28 years old.","28 yaşındayım."],
+  ["I live in Boston.","Boston'da yaşıyorum."],
+  ["I'm a student.","Öğrenciyim."],
+  ["I'm Turkish.","Türküm."],
+  ["I'm not from the US.","ABD'den değilim."],
+  ["She isn't tired.","O yorgun değil."],
+  ["Are you a student?","Öğrenci misin?"],
+  ["Yes, I am. / No, I'm not.","Evet. / Hayır."],
+  ["Where are you from?","Nerelisin?"],
+  ["How old are you?","Kaç yaşındasın?"]
  ];
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+safe(item[1])+'</span></article>').join("");
  return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="a1Lesson01Explanation"><h3 id="a1Lesson01Explanation">Konu anlatımı</h3><p class="lesson-outcome"><b>Bu dersin sonunda:</b> '+safe(l.goal)+'</p>'+explanation+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler ve Türkçe karşılıkları</h3><p class="lesson-window-intro">Örnekler, anlatımdaki sırayı izler. Her cümleyi önce kendin oku; ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+'</section>';
+  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler ve Türkçe karşılıkları</h3><p class="lesson-window-intro">Örnekler, konu anlatımındaki sırayı izler. Her cümleyi önce kendin oku; ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+'</section>';
 }
 function buildA1Lesson01QA(){
  const items=[
-  ["How do you say “Ben bir bankada çalışırım” in English?","I work in a bank.","I öznesiyle fiilin yalın hâli work kullanılır."],
-  ["What does your brother do?","He works in a hotel.","Brother tekil üçüncü kişi olduğu için work fiiline -s eklenir."],
-  ["What does Emma do every evening?","She studies English every evening.","Study, sessiz harf + y ile bittiği için studies olur."],
-  ["Make this sentence negative: “He drives to work.”","He doesn't drive to work.","Doesn't üçüncü tekil kişi bilgisini taşır; drive yalın hâlde kalır."],
-  ["Ask this question in English: “Kız kardeşin burada mı çalışıyor?”","Does your sister work here?","Does öznenin önüne gelir; ana fiil work biçiminde kalır."],
-  ["Give a short negative answer: “Does your sister work here?”","No, she doesn't.","Soru does ile kurulduğu için kısa cevapta doesn't kullanılır."],
-  ["Ask in English: “İşe saat kaçta başlarsın?”","What time do you start work?","What time başa gelir; ardından do + özne + yalın fiil kullanılır."],
-  ["Answer: “How often do you exercise?”","I usually exercise three times a week.","Usually ana fiilden önce gelir; three times a week sıklığı tamamlar."]
+  ["You meet someone for the first time. Give a natural greeting.","Hi! veya Hello!","Hi gündelik, Hello nötr bir selamdır."],
+  ["Introduce yourself using your first name.","Hi, I'm Alex.","I'm ... kendini tanıtmanın kısa ve doğal yoludur."],
+  ["Ask the other person's name.","What's your name?","What's, What is ifadesinin doğal kısaltmasıdır."],
+  ["Complete: I ___ from Turkey.","am","I öznesiyle am kullanılır."],
+  ["Complete: She ___ my friend.","is","She öznesiyle is kullanılır."],
+  ["Complete: They ___ here.","are","They öznesiyle are kullanılır."],
+  ["Say that you are not from the United States.","I'm not from the United States.","Not, be fiilinden sonra gelir."],
+  ["Ask someone where they are from.","Where are you from?","Where soru sözcüğü başta, are ise öznenin önündedir."],
+  ["Ask someone's age.","How old are you?","Yaş sormanın doğal kalıbı How old are you? şeklindedir."],
+  ["Someone asks, “Are you a student?” Give a short negative answer.","No, I'm not.","Kısa cevapta özne ve be fiili korunur."]
  ];
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  return '<section class="lesson-qa-practice inner-study-window" aria-labelledby="a1Lesson01QA"><h3 id="a1Lesson01QA">Soru-cevap çalışması</h3><p>Her soruya önce kendin, mümkünse sesli cevap ver. Ardından örnek cevabı aç ve cümle yapısını incele.</p>'+items.map((item,i)=>'<article class="lesson-qa-item"><p class="lesson-qa-label">SORU '+(i+1)+'</p><p class="lesson-qa-question" lang="en-US">'+safe(item[0])+'</p><button type="button" class="btn secondary" data-qa-reveal aria-expanded="false" aria-controls="a1Lesson01Answer'+i+'">Örnek cevabı göster</button><div class="lesson-qa-answer" id="a1Lesson01Answer'+i+'" hidden><p><b>Örnek cevap:</b> <span lang="en-US">'+safe(item[1])+'</span></p><p>'+safe(item[2])+'</p></div></article>').join("")+'</section>';
@@ -2122,11 +2125,11 @@ function openLesson(id){
  activeLesson=id;syncGlobalBack();progress[id]=progress[id]||{};progress[id].started=true;save();
  const baseQuiz=getLessonQuiz(l);
   const lessonQuiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
- const phraseBank=id==="a1-01"?[]:(phraseBanks[id]||[]);
- const fourSkillHtml=id==="a1-01"?"":buildFourSkillPractice(l);
- const qaPracticeHtml=id==="a1-01"?buildA1Lesson01QA():(l.level==="A1"?buildQuestionAnswerPractice(l.conversationQA||lessonQuiz):"");
- const dialogues=id==="a1-01"?[]:(modelDialogues[id]||[]);
- const listeningItems=id==="a1-01"?[]:(listeningPractice[id]||[]);
+ const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[]);
+ const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l);
+ const qaPracticeHtml=id==="a1-09"?buildA1Lesson01QA():(l.level==="A1"?buildQuestionAnswerPractice(l.conversationQA||lessonQuiz):"");
+ const dialogues=id==="a1-09"?[]:(modelDialogues[id]||[]);
+ const listeningItems=id==="a1-09"?[]:(listeningPractice[id]||[]);
  const listeningHtml=listeningItems.length?'<section class="listening-practice"><h3>Dinleme çalışması</h3>'+listeningItems.map((item,i)=>'<article class="listening-item"><b>Dinleme '+(i+1)+': '+item.title+'</b><div class="listening-transcript" lang="en-US" id="listenTranscript'+i+'">'+item.text+'</div><div class="listening-controls"><button type="button" data-listen-transcript="'+i+'" aria-expanded="true" aria-controls="listenTranscript'+i+'">Metni gizle</button><button type="button" data-listen-play="'+i+'">Dinle</button><button type="button" data-listen-answer="'+i+'" aria-expanded="false" aria-controls="listenAnswer'+i+'">Cevabı göster</button></div><p class="listening-question" lang="en-US">'+item.question+'</p><p class="listening-answer" lang="en-US" id="listenAnswer'+i+'" hidden>Kontrol: '+item.answer+'</p></article>').join("")+'</section>':"";
  const dialogueSpeechText=value=>{const text=String(value||"");const colon=text.indexOf(":");return colon>=0&&colon<32?text.slice(colon+1).trim():text.trim();};
  const dialogueHtml=dialogues.length
@@ -2142,7 +2145,7 @@ const phraseBankHtml=phraseBank.length
  const topicButtons=l.topics.map((t,i)=>'<button type="button" class="topic-button '+(i===0?"active":"")+'" data-lesson-topic="'+i+'" aria-pressed="'+(i===0?"true":"false")+'" aria-controls="lessonTopicContent">' +t+'</button>').join("");
  $("lessonDetail").classList.add("open");
  $("lessonDetail").setAttribute("aria-labelledby","lessonTitle");
- const lessonIntro=id==="a1-01"
+ const lessonIntro=id==="a1-09"
   ? '<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2>'
   : l.level==="A1"
    ? '<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2><div class="lesson-opening"><b>Bu dersin sonunda</b><p>'+(l.goal||l.cardDescription)+'</p><p class="lesson-sequence-note">Önce açıklamayı oku, sonra örnekleri incele. Her adımın sonunda verilen görevi yap; en son ders testini çöz.</p></div>'
@@ -2152,7 +2155,7 @@ const phraseBankHtml=phraseBank.length
  lessonPanel.scrollTop=0;
  $("lessonTitle").focus();
  function showTopic(index){
-  if(l.id==="a1-01"){
+  if(l.id==="a1-09"){
    $("lessonTopicContent").innerHTML=buildA1Lesson01Content(l);
    return;
   }
