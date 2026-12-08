@@ -1656,12 +1656,18 @@ test("SUBTLEX-US unmatched cards are documented as exact-form limitations, not s
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const byFront = new Map(lexicalWindow.DECKS.words.map(card => [String(card.front).trim().toLowerCase(), card]));
-  const expected = ["maximom", "minimom", "TV program", "decision-making", "feel like", "ZIP code", "contactless", "ain't", "half past"];
+  const expected = ["maximum", "minimum", "TV program", "decision-making", "feel like", "ZIP code", "contactless", "ain't", "half past"];
   for (const front of expected) {
     const card = byFront.get(front.toLowerCase());
     assert.ok(card, "unmatched card remains present: " + front);
     assert.equal(card.frequencyCount, undefined, "no unverified corpus count may be assigned: " + front);
     assert.equal(card.frequencySource, undefined, "no false SUBTLEX provenance may be assigned: " + front);
+  }
+  for (const front of ["maximum", "minimum"]) {
+    const card = byFront.get(front);
+    assert.equal(card.level, "B2", front + " must retain the official Oxford American CEFR level");
+    assert.equal(card.category, "adjective", front + " example teaches the adjective sense");
+    assert.equal(card.source, "Oxford 3000 (American English)");
   }
   assert.equal(new Set(expected.map(value => value.toLowerCase())).size, expected.length);
 });
