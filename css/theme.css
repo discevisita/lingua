@@ -19,7 +19,7 @@ body{
   color:#f5f7ff;
 }
 
-/* Shared usability safeguards: visible keyboard focus and compact-phone headers. */
+/* Shared usability safeguards: visible keyboard focus and compact-phone layouts. */
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{
   outline:2px solid #9bbaff;
   outline-offset:3px;
@@ -28,6 +28,22 @@ body{
   box-sizing:border-box;
   max-width:100%;
   overflow-wrap:anywhere;
+}
+button:not(:where(.lesson-button,.lesson-return,.speak-button)){
+  box-sizing:border-box;
+  min-height:44px;
+  padding:10px 14px;
+  border-width:1px;
+  border-style:solid;
+  border-radius:12px;
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:650;
+  line-height:1.3;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s ease,border-color .15s ease,transform .12s ease;
 }
 button.primary{background:#5267b2;border-color:#7589db;color:#fff}
 button.secondary{background:#25344d;border-color:#465574;color:#f5f7ff}
