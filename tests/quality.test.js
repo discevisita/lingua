@@ -1068,7 +1068,7 @@ test("Explicit a.m./p.m. details are preserved in Pathway time-question answers"
 
 test("A1-10 sample lesson preserves four distinct skill sections and sequential American audio", () => {
   const source = read("pathway/js/app.js");
-  const skillDataStart = source.indexOf("const fourSkillData={");
+  const skillDataStart = source.indexOf("Object.assign(fourSkillData,{");
   const skillDataEnd = source.indexOf("function buildFourSkillPractice(l){", skillDataStart);
   assert.ok(skillDataStart >= 0 && skillDataEnd > skillDataStart, "A1-10 four-skill practice data should exist");
   const skillData = source.slice(skillDataStart, skillDataEnd);
@@ -1112,7 +1112,7 @@ test("A1-1 greeting lesson is first, focused, and has its own communicative prac
   const lesson = app.slice(start, end);
   assert.ok(lesson.includes('title:"Selamlaşma, tanışma ve To Be"'));
   assert.ok(lesson.includes("I am / You are / He is: olumlu cümle"));
-  assert.ok(lesson.includes("olumsuz, soru ve kısa cevaplar"));
+  assert.ok(lesson.includes("To Be ile olumsuz cümle"));
   assert.ok(lesson.includes("conversationQA:["));
   assert.ok((lesson.match(/answer:/g) || []).length >= 6, "A1-1 needs at least six natural model answers");
   assert.ok((lesson.match(/\{q:/g) || []).length >= 6, "A1-1 needs at least six formative questions");
