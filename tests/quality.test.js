@@ -1400,7 +1400,7 @@ test("Lexis word filtering retains frequency priority after search, letter, and 
   const source = read("lexis/js/app.js");
   assert.match(source, /const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\)\.filter\(x=>/);
   assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/);
-  assert.match(source, /uniqueRows\.sort\(\(a,b\)=>\(wordDisplayRank\.get\(norm\(a\.c\.front\)\)\?\?Number\.MAX_SAFE_INTEGER\)/);
+  assert.match(source, /uniqueRows\.sort\(\(a,b\)=>\(frequencyRankByFront\.get\(norm\(a\.c\.front\)\)\?\?Number\.MAX_SAFE_INTEGER\)/);
   assert.match(source, /wordSort\.value='priority'/);
 });
 
