@@ -25,31 +25,9 @@
 
 <div class="stats"><span id="counter">— / —</span><span id="learned">Öğrenilen: 0</span></div>
 <section id="wordSearchPanel" class="word-search-panel" aria-label="Kelime arama">
- <label class="word-search-control" for="cardSearch">Kelime ara
-  <input id="cardSearch" class="search" type="search" placeholder="İngilizce veya Türkçe ara..." autocomplete="off">
- </label>
+ <input id="cardSearch" class="search word-search-input" type="search" aria-label="İngilizce veya Türkçe arama" placeholder="İngilizce veya Türkçe ara..." autocomplete="off">
 </section>
-<section id="wordFilters" class="filter-panel" aria-label="Kelime filtreleri">
- <div class="filter-panel-heading"><strong>Kelime filtreleri</strong></div>
- <label class="filter-control" for="categoryFilter">Kelime türü
-  <select id="categoryFilter" aria-label="Kelime türüne göre filtrele"><option value="all">Tüm kelime türleri</option></select>
- </label>
- <label id="wordGroupControl" class="filter-control" for="wordGroupFilter">Kelime grubu
-  <select id="wordGroupFilter" aria-label="A, B veya C kelime grubuna göre filtrele">
-   <option value="all">Tüm gruplar</option><option value="Group A — Temel ve somut">Grup A — Temel ve somut</option><option value="Group B — Günlük yaşam ve genel kullanım">Grup B — Günlük yaşam ve genel kullanım</option><option value="Group C — Soyut ve orta seviye">Grup C — Soyut ve orta seviye</option><option value="unassigned">Henüz gruplandırılmamış</option>
-  </select>
- </label>
- <label id="verbSubgroupControl" class="filter-control" for="verbSubgroupFilter">Fiil kullanım alanı
-  <select id="verbSubgroupFilter" aria-label="Fiilleri dört kullanım grubuna göre filtrele">
-   <option value="all">Tüm fiil grupları</option>
-   <option value="Physical Actions">1. Temel Hareket ve Fiziksel Eylemler (Physical Actions)</option>
-   <option value="Daily Life">2. Günlük Yaşam ve Rutin Fiilleri (Daily Life Verbs)</option>
-   <option value="Mental &amp; Communication">3. Zihinsel Süreç ve İletişim Fiilleri (Mental &amp; Communication Verbs)</option>
-   <option value="State &amp; Change">4. Durum ve Değişim Fiilleri (State &amp; Change Verbs)</option>
-   <option value="unassigned">Henüz gruplandırılmamış fiiller</option>
-  </select>
- </label>
-</section>
+
 <select id="structureCategoryFilter" aria-label="Temel yapı kategorisini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm temel yapılar</option><option>İstek ve tercihler</option><option>İhtiyaç ve zorunluluk</option><option>Yetenek ve olasılık</option><option>Rica ve teklifler</option><option>Plan ve kararlar</option><option>Alışkanlık ve deneyim</option><option>Fiilden sonra gelen yapılar</option><option>Düşünce ve iletişim</option></select>
 <select id="pronounTypeFilter" aria-label="Zamir türünü seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm zamir türleri</option></select>
 <section id="pronounLesson" class="lesson" style="display:none" aria-live="polite"></section>
