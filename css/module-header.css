@@ -41,8 +41,9 @@ html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-name-bu
 html body>.module-shell>lingua-module-header>nav.module-top-wrap .pathway-header-side-control[hidden],
 html body>.module-shell>lingua-module-header>nav.module-top-wrap .active-lesson-badge[hidden]{display:none!important}
 html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-center-home{
-  position:relative!important;display:flex!important;justify-self:center!important;align-self:center!important;
-  flex:0 0 auto!important;width:clamp(150px,28vw,260px)!important;min-width:0!important;max-width:100%!important;
+  position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  display:flex!important;justify-self:auto!important;align-self:auto!important;
+  flex:0 0 auto!important;width:clamp(150px,28vw,260px)!important;min-width:150px!important;max-width:260px!important;
   height:54px!important;min-height:54px!important;max-height:54px!important;
   margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
   border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;
