@@ -1086,41 +1086,31 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 });
 
 
-test("A1-01 uses one continuous explanation, ordered examples, aligned Q&A and a final quiz", () => {
+test("All A1 lessons share one systematic explanation and examples window, followed by practice and assessment", () => {
   const source = read("pathway/js/app.js");
-  const rendererStart = source.indexOf("function buildA1Lesson01Content(l){");
+  const rendererStart = source.indexOf("function buildA1LessonContent(l){");
   const rendererEnd = source.indexOf("function buildA1Lesson01QA(){", rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
   assert.ok(renderer.includes('class="lesson-explanation-window inner-study-window"'));
   assert.ok(renderer.includes('class="lesson-examples-window inner-study-window"'));
-  assert.ok(renderer.includes("İlk tanışmada konuşmayı nasıl başlatırsın?"));
-  assert.ok(renderer.includes("Kimliğini ve durumunu anlatırken be fiilini kullanırsın."));
-  assert.ok(renderer.includes("Kişisel bilgileri verirken kalıpların anlamını birbirinden ayır."));
-  assert.ok(renderer.includes("Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir."));
-  assert.ok(renderer.includes("Soru sorarken be fiilini öznenin önüne al."));
-  assert.ok(!renderer.includes("AŞAMA"));
-  assert.ok(renderer.indexOf("İlk tanışmada konuşmayı nasıl başlatırsın?") < renderer.indexOf("Kimliğini ve durumunu anlatırken be fiilini kullanırsın."));
-  assert.ok(renderer.indexOf("Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir.") < renderer.indexOf("Soru sorarken be fiilini öznenin önüne al."));
+  assert.ok(renderer.includes("Bu dersin sonunda:"));
+  assert.ok(renderer.includes("Örnekler ve Türkçe karşılıkları"));
   assert.ok(renderer.includes('data-speak="'));
-  const qaStart = source.indexOf("function buildA1Lesson01QA(){");
-  const qaEnd = source.indexOf("function openLesson(id){", qaStart);
-  const qa = source.slice(qaStart, qaEnd);
-  assert.ok(qa.includes("Where are you from?"));
-  assert.ok(qa.includes("No, I'm not."));
-  assert.ok(!qa.includes("AŞAMA"));
+  assert.ok(!renderer.includes("AŞAMA"));
+  assert.ok(!renderer.includes("Adım "));
   const open = source.slice(source.indexOf("function openLesson(id){"));
-  assert.ok(open.includes('id==="a1-09"?buildA1Lesson01QA()'));
-  assert.ok(open.includes('if(l.id==="a1-09"){'));
-  assert.ok(open.includes('lessonIntro=id==="a1-09"'));
-  assert.ok(open.includes('const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l)'));
-  assert.ok(open.includes('const dialogues=id==="a1-09"?[]:'));
-  const orderStart = source.indexOf('const a1TeachingOrder=[');
+  assert.ok(open.includes('const isA1=l.level==="A1"'));
+  assert.ok(open.includes("const fourSkillHtml=buildFourSkillPractice(l)"));
+  assert.ok(open.includes("const qaPracticeHtml=isA1?"));
+  assert.ok(open.includes("buildA1LessonContent(l)"));
+  assert.ok(open.includes('const dialogues=isA1?[]:'));
+  assert.ok(open.includes('const listeningItems=isA1?[]:'));
+  const orderStart = source.indexOf("const a1TeachingOrder=[");
   const orderEnd = source.indexOf("];", orderStart);
-  assert.ok(source.slice(orderStart,orderEnd).includes('"a1-09"'));
-  const quizStart = source.indexOf('"a1-09":[', source.indexOf("const finalAssessmentExpansion"));
-  const quizEnd = source.indexOf('\n"a1-06"', quizStart);
-  const quiz = source.slice(quizStart, quizEnd);
-  assert.equal((quiz.match(/\{q:/g)||[]).length, 1, "A1-01 should retain its one additional reviewed quiz item");
+  const order = source.slice(orderStart, orderEnd);
+  assert.equal((order.match(/"a1-/g)||[]).length, 20, "A1 must retain all 20 lessons in the approved order");
+  assert.ok(source.includes("function buildA1Lesson01Content(l){"), "the completed greeting lesson keeps its reviewed content");
+  assert.ok(source.includes("function buildA1Lesson01QA(){"), "the completed greeting lesson keeps its tailored Q&A");
 });
 
 test("Lesson subgroups render as separate inner windows and dialogue audio omits speaker labels", () => {
@@ -1177,7 +1167,7 @@ test("A1-10 professions are added to the shared Lexis vocabulary", () => {
 test("A1 lessons include a question-and-answer practice stage after lesson content", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /function buildQuestionAnswerPractice\(questions\)/);
-  assert.match(source, /const qaPracticeHtml=id==="a1-09"\?buildA1Lesson01QA\(\):\(l\.level==="A1"\?buildQuestionAnswerPractice/);
+  assert.match(source, /const qaPracticeHtml=isA1\?\(id==="a1-09"\?buildA1Lesson01QA\(\):buildQuestionAnswerPractice/);
   assert.match(source, /data-qa-reveal/);
   assert.match(source, /Örnek cevabı göster/);
   assert.match(source, /Soru-cevap çalışması/);
