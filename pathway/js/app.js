@@ -1314,7 +1314,7 @@ const a1SystematicCourse={
 ["2. Was/were olumsuz ve soru","Olumsuzda wasn't/weren't; soruda was/were öznenin önüne gelir. Kısa cevapta was/were korunur.","wasn't / weren't · Was/Were + subject...? ",[["She wasn't at work.","İşte değildi."],["Were you busy yesterday?","Dün meşgul müydün?"],["No, we weren't.","Hayır, değildik."]],"Be fiiliyle soru kurarken did kullanma; was/were başa geçer.","Did you were...? yanlış; Were you...? doğru.","İki geçmiş durum sorusu sor ve kısa cevap ver."],
 ["3. Past Simple: düzenli ve düzensiz fiiller","Geçmişte tamamlanan eylemlerde düzenli fiiller genellikle -ed alır; düzensiz fiillerin biçimi değişir. Yesterday, last week ve two days ago gibi ifadeler sık kullanılır.","regular: V-ed · irregular: go/went, see/saw, buy/bought",[["We visited New York last year.","Geçen yıl New York'u ziyaret ettik."],["She watched a movie yesterday.","Dün film izledi."],["I went home early.","Eve erken gittim."]],"Geçmişte tamamlanan olayın fiilini V2 biçimine getir.","goed değil went; buyed değil bought denir.","Dün yaptığın üç şeyi geçmiş zamanla anlat."],
 ["4. Did / didn't ile soru ve olumsuz","Eylem fiilleriyle olumsuzda didn't + yalın fiil; soruda Did + özne + yalın fiil kullanılır. Did geçmiş zaman bilgisini taşır; ana fiil V1'e döner.","subject + didn't + V1 · Did + subject + V1?",[["I didn't see your message.","Mesajını görmedim."],["Did they arrive on time?","Zamanında vardılar mı?"],["Yes, they did. / No, they didn't.","Evet. / Hayır."]],"Did/didn't varsa ana fiil geçmiş biçime geçmez; yalın kalır.","Didn't went değil, didn't go; Did you saw değil, Did you see denir.","Geçen hafta sonuyla ilgili üç soru ve üç cevap yaz."]]},
-"a1-03":{title:"A1 Bütünleşik Uygulama ve Değerlendirme",goal:"A1 boyunca öğrenilen yapıları gerçekçi günlük görevlerde birleştirmek; okuma, dinleme, konuşma ve yazma becerileriyle öğrendiklerini göstermek.",units:[
+"a1-03":{title:"A1 Bütünleşik Uygulama ve Değerlendirme",goal:"A1 boyunca öğrenilen yapıları gerçekçi günlük görevlerde birleştirmek; temel iletişim görevlerini bağımsız biçimde tamamlamak ve öğrendiklerini değerlendirmek.",units:[
 ["1. Kendini tanıt ve günlük hayatını anlat","Kişisel bilgileri To Be; rutinleri Simple Present ile anlat. Aynı paragrafta farklı amaçlar için doğru yapıyı seç.","I'm ... · I live ... · I usually ...",[["I'm from Izmir, and I live in Ankara.","İzmirliyim ve Ankara'da yaşıyorum."],["I work in an office.","Bir ofiste çalışırım."],["I usually take the bus.","Genellikle otobüse binerim."]],"Kimlik ve durum için be; alışkanlık ve eylem için Simple Present kullan.","I am work değil, I work; I from Izmir değil, I'm from Izmir denir.","Kendini ve günlük rutinini 6 cümleyle tanıt."],
 ["2. Günlük ihtiyaç: soru sor, rica et, sipariş ver","Wh- soruları, can/could, some/any ve restoran/alışveriş kalıplarını birleştir. Önce ihtiyacını belirle, sonra uygun soru veya rica kalıbını seç.","Where/What/How much ...? · Could you ...? · I'd like ...",[["Where is the nearest pharmacy?","En yakın eczane nerede?"],["Could you help me, please?","Bana yardım edebilir misiniz, lütfen?"],["I'd like a chicken sandwich.","Tavuklu sandviç istiyorum."],["How much are these?","Bunlar ne kadar?"]],"Soru, rica ve sipariş aynı şey değildir; amacına uygun kalıp seç.","Could you to help me değil, Could you help me denir.","Kafe veya mağazada 6 repliklik bir konuşma yaz."],
 ["3. Geçmiş ve seyahat deneyimini anlat","Was/were ile geçmişteki durumları; Past Simple ile tamamlanmış eylemleri anlat. Seyahat sırasında bilet ve otel kalıplarını kullan.","was/were · V2 · didn't + V1 · Did + subject + V1?",[["The flight was late.","Uçuş gecikmişti."],["We arrived at the hotel at ten.","Otele saat onda vardık."],["I didn't book a taxi.","Taksi ayırtmadım."],["Did you enjoy the trip?","Yolculuktan keyif aldın mı?"]],"Durum için was/were; eylem için Past Simple kullan.","The flight did late değil, The flight was late denir.","Geçmiş bir geziyi 5–6 cümleyle anlat."],
@@ -2167,6 +2167,20 @@ function buildA1Lesson01QA(){
  return '<section class="lesson-qa-practice inner-study-window" aria-labelledby="a1Lesson01QA"><h3 id="a1Lesson01QA">Soru-cevap çalışması</h3><p>Her soruya önce kendin, mümkünse sesli cevap ver. Ardından örnek cevabı aç ve cümle yapısını incele.</p>'+items.map((item,i)=>'<article class="lesson-qa-item"><p class="lesson-qa-label">SORU '+(i+1)+'</p><p class="lesson-qa-question" lang="en-US">'+safe(item[0])+'</p><button type="button" class="btn secondary" data-qa-reveal aria-expanded="false" aria-controls="a1Lesson01Answer'+i+'">Örnek cevabı göster</button><div class="lesson-qa-answer" id="a1Lesson01Answer'+i+'" hidden><p><b>Örnek cevap:</b> <span lang="en-US">'+safe(item[1])+'</span></p><p>'+safe(item[2])+'</p></div></article>').join("")+'</section>';
 }
 
+
+function buildA1QuestionAnswerPractice(l){
+ const units=Array.isArray(l?.units)?l.units:[];
+ const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const tasks=units.filter(unit=>typeof unit?.t==="string"&&unit.t.trim()&&Array.isArray(unit.x)&&unit.x.length);
+ if(!tasks.length)return "";
+ return '<section class="lesson-qa-practice inner-study-window" aria-labelledby="lessonQaTitle"><h3 id="lessonQaTitle">Soru-cevap çalışması</h3><p>Her görevde önce kendi cevabını oluştur. Ardından örnek cevabı aç ve kendi cümlenle karşılaştır.</p>'+tasks.map((unit,i)=>{
+  const samples=unit.x.slice(0,2).filter(item=>Array.isArray(item)&&item[0]&&item[1]);
+  const answerHtml=samples.map(item=>'<div class="lesson-qa-model"><p><b>Örnek cevap:</b> <span lang="en-US">'+safe(item[0])+'</span></p><p lang="tr">'+safe(item[1])+'</p></div>').join("");
+  const answerId="lessonQaAnswer-"+l.id+"-"+i;
+  return '<article class="lesson-qa-item"><p class="lesson-qa-label">UYGULAMA '+(i+1)+'</p><p class="lesson-qa-question">'+safe(unit.t)+'</p><button type="button" class="btn secondary" data-qa-reveal aria-expanded="false" aria-controls="'+answerId+'">Örnek cevabı göster</button><div class="lesson-qa-answer" id="'+answerId+'" hidden>'+answerHtml+'</div></article>';
+ }).join("")+'</section>';
+}
+
 function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
  const levelLessons=lessons.filter(x=>x.level===l.level);
@@ -2180,7 +2194,7 @@ function openLesson(id){
  const isA1=l.level==="A1";
  const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[]);
  const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l);
- const qaPracticeHtml=isA1?(id==="a1-09"?buildA1Lesson01QA():buildQuestionAnswerPractice(l.conversationQA||lessonQuiz)):"";
+ const qaPracticeHtml=isA1?(id==="a1-09"?buildA1Lesson01QA():buildA1QuestionAnswerPractice(l)):"";
  const dialogues=id==="a1-09"?[]:(modelDialogues[id]||[]);
  const listeningItems=id==="a1-09"?[]:(listeningPractice[id]||[]);
  const listeningHtml=listeningItems.length?'<section class="listening-practice"><h3>Dinleme çalışması</h3>'+listeningItems.map((item,i)=>'<article class="listening-item"><b>Dinleme '+(i+1)+': '+item.title+'</b><div class="listening-transcript" lang="en-US" id="listenTranscript'+i+'">'+item.text+'</div><div class="listening-controls"><button type="button" data-listen-transcript="'+i+'" aria-expanded="true" aria-controls="listenTranscript'+i+'">Metni gizle</button><button type="button" data-listen-play="'+i+'">Dinle</button><button type="button" data-listen-answer="'+i+'" aria-expanded="false" aria-controls="listenAnswer'+i+'">Cevabı göster</button></div><p class="listening-question" lang="en-US">'+item.question+'</p><p class="listening-answer" lang="en-US" id="listenAnswer'+i+'" hidden>Kontrol: '+item.answer+'</p></article>').join("")+'</section>':"";
