@@ -18,6 +18,9 @@
         '<nav class="module-top-wrap" aria-label="Module navigation">' +
           '<div class="module-top-grid">' +
             '<div class="module-slot-left">' + left + '</div>' +
+            '<a class="module-center-home" href="../" aria-label="LINGUA ana sayfa">' +
+              '<img class="module-brand-image" src="../lingua-logo.jpg" alt="LINGUA English Learning Platform">' +
+            '</a>' +
             '<div class="module-slot-right">' + right + '</div>' +
           '</div>' +
         '</nav>';
