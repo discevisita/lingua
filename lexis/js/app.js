@@ -294,6 +294,7 @@
    return 'Günlük İletişim';
   }
   const wordDisplayRank=new Map((window.WORD_DISPLAY_PRIORITY||[]).map((word,i)=>[normalize(word),i]));
+  const frequencyRankByFront=new Map(decks.words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US').slice().sort((a,b)=>b.frequencyCount-a.frequencyCount).map((card,index)=>[normalize(card.front),index]));
   // Aynı İngilizce ifadeyi tek kartta göster; kaynak dizinlerini değiştirmeden ilerleme kayıtlarını koru.
   function uniqueFrontRows(rows){
    const seen=new Set();
