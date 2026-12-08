@@ -106,6 +106,8 @@ test("Lexis keeps one compact noun/verb filter with semantic subgroups", () => {
   assert.match(source, /searchable=norm\(\[x\.c\.front,x\.c\.meaning,x\.c\.example,x\.c\.translation\]/);
   assert.match(html, /id="semanticFilterToggle"/);
   assert.match(html, /id="semanticFilterPanel"[^>]*hidden/);
+  assert.match(html, /id="semanticFilterGroups"[\\s\\S]*id="semanticFilterClear"[\\s\\S]*id="semanticFilterClose"/);
+  assert.match(source, /semanticFilterClose.*setSemanticFilterOpen\\(false\\)/);
   assert.match(html, /<option value="noun">İsimler<\/option>/);
   assert.match(html, /<option value="verb">Fiiller<\/option>/);
   assert.doesNotMatch(html, /<option value="(?:adjective|adverb|other)">/);
