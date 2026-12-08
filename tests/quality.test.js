@@ -77,6 +77,24 @@ test("canonical language data and Context stories have valid structure", () => {
     assert.ok(story.title && story.text && story.tr, "story " + (index + 1) + " is missing title, English text, or Turkish translation");
     assert.ok(Array.isArray(story.questions) && story.questions.length > 0, "story " + (index + 1) + " has no comprehension questions");
   }
+  const normalizeTerm = (value) => String(value || "").toLocaleLowerCase("en").trim().replace(/[.!?…]+$/g, "").replace(/\s+/g, " ");
+  const sharedTerms = new Set([
+    ...window.DECKS.words, ...window.DECKS.verbs, ...window.DECKS.sentences,
+    ...window.SPOKEN_SUPPLEMENT, ...window.DAILY_PATTERNS, ...window.BASIC_STRUCTURES,
+    ...window.PRONOUN_CARDS, ...window.CONTEXT_VOCABULARY
+  ].map(card => normalizeTerm(card.front)));
+  const missingStoryTerms = stories.flatMap(story => story.words || [])
+    .map(item => Array.isArray(item) ? item[0] : item)
+    .filter(term => !sharedTerms.has(normalizeTerm(term)));
+  assert.equal(missingStoryTerms.length, 0, "every Context story vocabulary item must exist in the shared language database");
+  const photograph = stories.find(story => story.title === "The Photograph in the Drawer");
+  const bus = stories.find(story => story.title === "Taking the Bus Downtown");
+  const train = stories.find(story => story.title === "The Train to Boston");
+  assert.ok(photograph.words.some(item => item[0] === "several miles" && item[1] === "birkaç mil"));
+  assert.ok(bus.words.some(item => item[0] === "one-way fare" && item[1] === "tek yön bilet ücreti"));
+  assert.ok(train.words.some(item => item[0] === "track four" && item[1] === "4 numaralı hat"));
+  assert.equal(window.DAILY_PATTERNS.find(item => item.front === "I'd rather...").level, "B1");
+  assert.equal(window.CONTEXT_VOCABULARY.find(item => item.front === "Could you say that again, please?").level, "A2");
 });
 
 test("Lexis word filters use explicit categories and never infer part of speech from array positions", () => {
@@ -91,7 +109,8 @@ test("Lexis word filters use explicit categories and never infer part of speech 
   assert.match(html, /id="cardSearch"/);
   assert.match(html, /id="alphaFilter"/);
   assert.match(html, /id="wordSortFilter"/);
-  assert.match(source, /wordSortFilter.*alphabetical/);
+  assert.match(source, /wordSortFilter.*alphabetical|wordSortFilter.*alphabetical/s);
+  assert.match(html, /value="alphabetical"/);
 });
 
 test("shared learning store isolates modules, clones values, and migrates legacy progress", () => {
@@ -286,8 +305,8 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=27/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=27/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=28/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=28/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -665,7 +684,7 @@ test("Context bus and Boston train stories keep US wording and grounded answers"
   assert.equal(stories[73].questions[1].a[stories[73].questions[1].c], "Track four");
   assert.equal(stories[73].questions[6].a[stories[73].questions[6].c], "His sister");
   assert.match(stories[73].questions[6].why, /kız kardeşini/);
-  assert.equal(stories[73].words.filter(w => /track/i.test(w[0])).map(w => w[1]).join("|"), "dördüncü hat|hat; ray hattı");
+  assert.equal(stories[73].words.filter(w => /track/i.test(w[0])).map(w => w[1]).join("|"), "4 numaralı hat|hat; ray hattı");
 });
 
 test("Context stories 61-70 follow American English conventions", () => {
@@ -732,10 +751,10 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v99"));
-  assert.match(sw, /language-data\.js\?v=27/);
+  assert.ok(sw.includes("lingua-platform-v101"));
+  assert.match(sw, /language-data\.js\?v=28/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=16/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=17/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -747,7 +766,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=27/);
+    assert.match(html, /language-data\.js\?v=28/);
   }
 });
 
@@ -806,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v99"));
+  assert.ok(sw.includes("lingua-platform-v101"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -959,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v99"));
+  assert.ok(sw.includes("lingua-platform-v101"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
