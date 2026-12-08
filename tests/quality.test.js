@@ -1863,7 +1863,7 @@ test("all three learning modules show the homepage logo as a clickable home link
     const html = read(file);
     assert.match(html, /<header class="module-brand-bar"><a href="\.\.\/" aria-label="LINGUA ana sayfasına dön"><img src="\.\.\/lingua-logo\.jpg" alt="LINGUA English Learning Platform"><\/a><\/header>/);
     assert.match(html, /<main class="module-shell">/);
-    assert.match(html, /theme\.css\?v=13/);
+    assert.match(html, /theme\.css\?v=14/);
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-brand-bar a:focus-visible/);
