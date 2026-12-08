@@ -1560,3 +1560,18 @@ test("Oxford batch 6 CEFR levels and American-English senses are accurate", () =
   assert.equal(cards.get("shop").category, "noun");
   assert.match(cards.get("shop").example, /coffee shop/);
 });
+
+
+test("PATHWAY logo stays contained inside the sticky module header", () => {
+  const css = read("pathway/css/app.css");
+  const html = read("pathway/index.html");
+  const sw = read("sw.js");
+  assert.match(css, /html body>\.module-shell>\.module-top-wrap/);
+  assert.match(css, /position:sticky!important/);
+  assert.match(css, /height:64px!important/);
+  assert.match(css, /overflow:hidden!important/);
+  assert.match(css, /object-fit:contain!important/);
+  assert.match(html, /pathway\/css\/app\.css\?v=28/);
+  assert.match(sw, /pathway\/css\/app\.css\?v=28/);
+  assert.match(sw, /lingua-platform-v115/);
+});
