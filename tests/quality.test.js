@@ -1896,3 +1896,13 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(sw.includes("./lexis/js/app.js?v=23"));
 });
+
+test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
+  const app = read("lexis/js/app.js");
+  const rankDeclaration = app.indexOf("const frequencyRankByFront=new Map");
+  const sortDeclaration = app.indexOf("else uniqueRows.sort", rankDeclaration);
+  assert.ok(rankDeclaration >= 0, "SUBTLEX rank map must be computed");
+  assert.ok(sortDeclaration > rankDeclaration, "default sorting must use the computed SUBTLEX rank map");
+  assert.match(app.slice(sortDeclaration, sortDeclaration + 650), /frequencyRankByFront\.get\(norm\(a\.c\.front\)\)/);
+  assert.match(app.slice(sortDeclaration, sortDeclaration + 650), /frequencyRankByFront\.get\(norm\(b\.c\.front\)\)/);
+});
