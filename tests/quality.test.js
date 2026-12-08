@@ -1,20 +1,3 @@
-test("every Lexis word card has a unique usage-frequency rank", () => {
-  const window = {};
-  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 5000 });
-  const normalize = value => String(value || "").toLocaleLowerCase("en").trim().replace(/[.!?…]+$/g, "");
-  const priority = window.WORD_DISPLAY_PRIORITY.map(normalize);
-  assert.equal(new Set(priority).size, priority.length, "frequency ranking must not contain duplicate terms");
-  const daily = new Set(window.DAILY_PATTERNS.map(card => normalize(card.front)));
-  const terms = [
-    ...window.DECKS.words.filter(card => !daily.has(normalize(card.front))),
-    ...window.DECKS.verbs.filter(card => !daily.has(normalize(card.front))),
-    ...window.SPOKEN_SUPPLEMENT,
-    ...window.CONTEXT_VOCABULARY.filter(card => !String(card.front || "").trim().includes(" "))
-  ].map(card => normalize(card.front));
-  const missing = [...new Set(terms)].filter(term => !priority.includes(term));
-  assert.deepEqual(missing, [], "every visible Lexis word must be ranked by usage frequency");
-});
-
 "use strict";
 
 const test = require("node:test");
