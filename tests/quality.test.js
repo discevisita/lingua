@@ -1423,11 +1423,11 @@ test("PATHWAY left and right header controls share fixed responsive dimensions",
 });
 
 
-test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-ranked priority", () => {
+test("Oxford 3000 expansion adds 275 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
-  assert.equal(cards.length, 250, "the five curated Oxford batches should contain 225 cards");
+  assert.equal(cards.length, 275, "the seven curated Oxford batches should contain 275 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-03").length, 50, "the third curated Oxford batch should contain 50 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-04").length, 25, "the fourth curated Oxford batch should contain 25 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-05").length, 50, "the fifth curated Oxford batch should contain 50 cards");
