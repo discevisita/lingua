@@ -2032,7 +2032,7 @@ function buildFourSkillPractice(l){
  const dialogueText=(Array.isArray(modelDialogues[l.id])?modelDialogues[l.id]:[]).flatMap(d=>(d.turns||[]).map(t=>String(t[0]||"").replace(/^[^:]{1,28}:\s*/, "").trim())).filter(Boolean).join("\n");
  const legacyListeningText=(Array.isArray(listeningPractice[l.id])?listeningPractice[l.id]:[]).map(item=>String(item.text||"").trim()).filter(Boolean).join("\n");
  const readingText=String(data.reading?.text||"").trim()||dialogueText||candidates.slice(0,8).join("\n");
- const listeningText=String(data.listening?.text||"").trim()||legacyListeningText||candidates.slice(0,8).join(". ");
+ const listeningText=(String(data.listening?.text||"").trim()||legacyListeningText||candidates.slice(0,8).join(". ")).replace(/^[^:\\n]{1,28}:\\s*/gm,"");
  const readingItems=readingText.split(/\n+/).map(x=>x.trim()).filter(Boolean);
  const readingHtml=readingItems.length>1&&readingItems.every(x=>x.length<180)
   ?readingItems.map((x,i)=>'<p>'+(i+1)+'. '+safe(x)+'</p>').join("")
