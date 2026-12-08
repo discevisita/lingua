@@ -98,15 +98,26 @@ test("canonical language data and Context stories have valid structure", () => {
   assert.equal(window.CONTEXT_VOCABULARY.find(item => item.front === "Could you say that again, please?").level, "A2");
 });
 
-test("Lexis word cards retain reviewed metadata without exposing manual category filters", () => {
-  const source = read("lexis/js/app.js"), html = read("lexis/index.html");
+test("Lexis keeps one compact noun/verb filter with semantic subgroups", () => {
+  const source = read("lexis/js/app.js"), html = read("lexis/index.html"), css = read("lexis/css/app.css");
   assert.match(source, /const explicitWordCategories=new Map\(\)/);
   assert.match(source, /const verbFronts=new Set\(originalVerbs\.map/);
   assert.match(source, /frequencyRankByFront/);
   assert.match(source, /searchable=norm\(\[x\.c\.front,x\.c\.meaning,x\.c\.example,x\.c\.translation\]/);
-  assert.doesNotMatch(source, /categoryFilter|wordGroupFilter|verbSubgroupFilter/);
-  for (const id of ["wordFilters", "categoryFilter", "wordGroupFilter", "verbSubgroupFilter"]) assert.doesNotMatch(html, new RegExp('id="' + id + '"'));
-  assert.match(html, /id="cardSearch"/);
+  assert.match(html, /id="semanticFilterToggle"/);
+  assert.match(html, /id="semanticFilterPanel"[^>]*hidden/);
+  assert.match(html, /<option value="noun">İsimler<\/option>/);
+  assert.match(html, /<option value="verb">Fiiller<\/option>/);
+  assert.doesNotMatch(html, /<option value="(?:adjective|adverb|other)">/);
+  assert.match(source, /Family & Relationships/);
+  assert.match(source, /Abstract Concepts & Linking Words/);
+  assert.match(source, /Physical Actions/);
+  assert.match(source, /Daily Life Verbs/);
+  assert.match(source, /Mental & Communication Verbs/);
+  assert.match(source, /State & Change Verbs/);
+  assert.match(source, /panel\.hidden=!open/);
+  assert.match(css, /semantic-filter-panel\[hidden\]/);
+  assert.match(source, /frequencySource==='SUBTLEX-US'/);
 });
 
 test("shared learning store isolates modules, clones values, and migrates legacy progress", () => {
