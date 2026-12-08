@@ -9,7 +9,7 @@
 
 ## Curated batches
 
-Added 200 candidate headwords in five curated batches (50, 50, 50 and 25). Each card includes:
+Added 200 candidate headwords in five curated batches (50, 50, 50, 25 and 25). Each card includes:
 - American-English headword and Oxford CEFR level
 - reviewed Turkish meaning
 - natural American-English example sentence and accurate Turkish translation
@@ -23,7 +23,7 @@ Batch tags:
 - `2026-12-08-04`: fourth 25
 - `2026-12-08-05`: fifth 25
 
-The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 175-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
+The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 200-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
 
 ## Coverage baseline
 
