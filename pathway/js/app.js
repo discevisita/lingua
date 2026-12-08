@@ -2044,7 +2044,7 @@ function buildFourSkillPractice(l){
   :'<textarea class="skill-writing" data-skill-writing rows="5" aria-label="İngilizce yazma çalışması" placeholder="İngilizce metnini yaz...">'+safe(progress[l.id]?.writingDraft||'')+'</textarea>';
  return '<section class="four-skill-practice" aria-label="Dört beceri çalışması">'+
   '<article class="skill-task reading-listening-workshop"><h4>1–2. Reading – Listening</h4>'+
-  '<div class="skill-transcript" data-reading-listening-text>'+
+  '<div class="skill-transcript" lang="en-US" data-reading-listening-text>'+
    '<div class="reading-text" lang="en-US"><b>Reading</b>'+readingHtml+'</div>'+
    '<div class="listening-section"><b>Listening</b>'+listeningHtml+'</div>'+
   '</div>'+
