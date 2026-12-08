@@ -1575,3 +1575,76 @@ test("PATHWAY logo stays contained inside the sticky module header", () => {
   assert.match(sw, /css\/app\.css\?v=28/);
   assert.match(sw, /lingua-platform-v113/);
 });
+
+
+test("Lexis shared word data preserves strict integrity and exposes legacy metadata debt", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const words = lexicalWindow.DECKS.words;
+  const allowedLevels = new Set(["A1", "A2", "B1", "B2"]);
+  const allowedCategories = new Set(["noun", "verb", "adjective", "adverb", "preposition", "other", "phrasal"]);
+  const normalized = (value) => String(value || "").trim().toLocaleLowerCase("en").replace(/\\s+/g, " ");
+
+  assert.ok(words.length >= 1633, "word additions must never silently shrink the shared Lexis deck");
+  assert.equal(new Set(words.map(card => normalized(card.front))).size, words.length,
+    "word fronts must remain unique after whitespace/case normalization");
+  assert.equal(new Set(words.map(card => card.id)).size, words.length,
+    "every word card must have a unique stable ID");
+
+  for (const card of words) {
+    assert.ok(card.front && card.meaning && card.example && card.translation,
+      "every card needs an English headword, Turkish meaning, natural example and accurate translation: " + card.front);
+    if (card.level) assert.ok(allowedLevels.has(card.level), "invalid CEFR label on " + card.front + ": " + card.level);
+    if (card.category) assert.ok(allowedCategories.has(card.category), "invalid part-of-speech category on " + card.front + ": " + card.category);
+    if (card.frequencyCount != null) {
+      assert.ok(Number.isFinite(card.frequencyCount) && card.frequencyCount > 0, "invalid SUBTLEX count on " + card.front);
+      assert.equal(card.frequencySource, "SUBTLEX-US", "frequency provenance must be explicit on " + card.front);
+    }
+    if (card.oxford3000 === true) {
+      assert.equal(card.source, "Oxford 3000 (American English)", "Oxford source must be explicit on " + card.front);
+      assert.ok(allowedLevels.has(card.level), "Oxford word needs a verified CEFR level: " + card.front);
+      assert.ok(allowedCategories.has(card.category), "Oxford word needs a part-of-speech category: " + card.front);
+      assert.ok(Number.isFinite(card.frequencyCount) && card.frequencyCount > 0 && card.frequencySource === "SUBTLEX-US",
+        "Oxford word needs traceable subtitle frequency: " + card.front);
+    }
+    if (card.expansionBatch) {
+      assert.equal(card.oxford3000, true, "Oxford expansion batches may only contain verified Oxford words");
+      assert.equal(card.source, "Oxford 3000 (American English)");
+      assert.ok(allowedLevels.has(card.level) && allowedCategories.has(card.category));
+      assert.ok(Number.isFinite(card.frequencyCount) && card.frequencyCount > 0 && card.frequencySource === "SUBTLEX-US");
+    }
+  }
+
+  const missingLevel = words.filter(card => !card.level).length;
+  const missingCategory = words.filter(card => !card.category).length;
+  const missingFrequency = words.filter(card => !Number.isFinite(card.frequencyCount) || card.frequencySource !== "SUBTLEX-US").length;
+  const missingSource = words.filter(card => !card.source).length;
+  assert.ok(missingLevel <= 1377, "legacy CEFR metadata debt must not grow");
+  assert.ok(missingCategory <= 1100, "legacy part-of-speech metadata debt must not grow");
+  assert.ok(missingFrequency <= 1380, "legacy frequency metadata debt must not grow");
+  assert.ok(missingSource <= 1382, "legacy source metadata debt must not grow");
+});
+
+test("all new Oxford expansion batches are fully classified, sourced and frequency-ranked", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const words = lexicalWindow.DECKS.words;
+  const priority = lexicalWindow.WORD_DISPLAY_PRIORITY.map(word => String(word).trim().toLocaleLowerCase("en"));
+  assert.equal(new Set(priority).size, priority.length, "frequency priority entries must be unique");
+  const rank = new Map(priority.map((word, index) => [word, index]));
+  const batches = new Map();
+  for (const card of words.filter(item => item.expansionBatch)) {
+    const batch = batches.get(card.expansionBatch) || [];
+    batch.push(card);
+    batches.set(card.expansionBatch, batch);
+    assert.ok(rank.has(String(card.front).toLocaleLowerCase("en")), "new Oxford card missing from display priority: " + card.front);
+  }
+  assert.ok(batches.size >= 6, "existing Oxford expansion history must be preserved");
+  for (const [batchName, cards] of batches) {
+    assert.ok(cards.length > 0, "empty Oxford batch: " + batchName);
+    for (let i = 1; i < cards.length; i++) {
+      assert.ok(cards[i - 1].frequencyCount >= cards[i].frequencyCount,
+        "Oxford batch must be ordered by descending SUBTLEX-US count: " + batchName);
+    }
+  }
+});
