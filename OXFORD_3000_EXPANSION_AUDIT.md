@@ -9,7 +9,7 @@
 
 ## Curated batches
 
-Added 200 candidate headwords in five curated batches (50, 50, 50, 25 and 25). Each card includes:
+Added 225 candidate headwords in six curated batches (50, 50, 50, 25, 25 and 25). Each card includes:
 - American-English headword and Oxford CEFR level
 - reviewed Turkish meaning
 - natural American-English example sentence and accurate Turkish translation
@@ -22,12 +22,13 @@ Batch tags:
 - `2026-12-08-03`: third 50
 - `2026-12-08-04`: fourth 25
 - `2026-12-08-05`: fifth 25
+- `2026-12-08-06`: sixth 25
 
-The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 200-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
+The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 225-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
 
 ## Coverage baseline
 
-The current structured transcription contains 3,049 Oxford3000 keys, of which 2,979 are common-to-both-editions or US-specific after excluding UK-only records. A vocabulary-only comparison across Lexis words, verbs, spoken supplement, daily patterns, basic structures, pronoun cards and Context vocabulary found 1,370 missing candidates before batch 3. After adding the fifth batch, 1,268 candidates remain in the current shared-collection comparison (1,711 covered of 2,979).
+The current structured transcription contains 3,049 Oxford3000 keys, of which 2,979 are common-to-both-editions or US-specific after excluding UK-only records. A vocabulary-only comparison across Lexis words, verbs, spoken supplement, daily patterns, basic structures, pronoun cards and Context vocabulary found 1,370 missing candidates before batch 3. After adding the sixth batch, 1,243 candidates remain in the current shared-collection comparison (1,736 covered of 2,979).
 
 This is a provisional candidate-work count, not a certification of full Oxford coverage. The official American-English PDF is the authority. The 21-headword discrepancy between the transcription's US-eligible set and the official 3,000-word standard, as well as headword/sense, part-of-speech and spelling variants, remains open for final reconciliation. The earlier provisional 1,369 count is superseded by this reproducible 1,370 pre-batch figure.
 
@@ -50,3 +51,11 @@ The fourth batch adds 25 additional missing high-frequency headwords. The offici
 - Headword, Oxford level and part of speech were checked against the American-English Oxford transcription; frequency values were checked against SUBTLEX-US.
 - Every card includes a Turkish meaning, natural example, faithful Turkish translation, CEFR level, category, stable ID and frequency provenance.
 - Provisional candidate coverage increases from 1,686 to 1,711 of 2,979; 1,268 candidate headwords remain. This remains a provisional transcription-based measure, not official-list certification.
+
+
+## Oxford 3000 batch 6 — 8 December 2026
+
+- Added 25 further headwords selected by descending SUBTLEX-US frequency: `neck`, `wind`, `within`, `impossible`, `bunch`, `pants`, `clock`, `tea`, `fellow`, `lay`, `hole`, `guard`, `bear`, `wild`, `beach`, `leg`, `worst`, `shooting`, `suddenly`, `writing`, `river`, `burn`, `aunt`, `queen`, and `innocent`.
+- Headwords, CEFR levels and parts of speech were checked against the American-English Oxford transcription; frequency values were checked against SUBTLEX-US.
+- Each card includes a reviewed Turkish meaning, natural example, accurate translation, level, category, stable ID and source metadata.
+- Provisional candidate coverage increases from 1,711 to 1,736 of 2,979; 1,243 candidates remain for reconciliation. This is not a claim of complete official Oxford coverage.
