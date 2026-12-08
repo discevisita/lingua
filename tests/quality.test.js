@@ -683,7 +683,7 @@ test("Context bus and Boston train stories keep US wording and grounded answers"
   assert.equal(stories[73].questions[1].a[stories[73].questions[1].c], "Track four");
   assert.equal(stories[73].questions[6].a[stories[73].questions[6].c], "His sister");
   assert.match(stories[73].questions[6].why, /kız kardeşini/);
-  assert.equal(stories[73].words.filter(w => /track/i.test(w[0])).map(w => w[1]).join("|"), "dördüncü hat|hat; ray hattı");
+  assert.equal(stories[73].words.filter(w => /track/i.test(w[0])).map(w => w[1]).join("|"), "4 numaralı hat|hat; ray hattı");
 });
 
 test("Context stories 61-70 follow American English conventions", () => {
@@ -750,7 +750,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v99"));
+  assert.ok(sw.includes("lingua-platform-v101"));
   assert.match(sw, /language-data\.js\?v=27/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
@@ -824,7 +824,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v99"));
+  assert.ok(sw.includes("lingua-platform-v101"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -977,7 +977,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v99"));
+  assert.ok(sw.includes("lingua-platform-v101"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
