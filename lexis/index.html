@@ -22,8 +22,26 @@
 <div class="tabs" id="tabs"><button type="button" class="active" data-deck="words" aria-pressed="true">1. Kelimeler</button><button type="button" data-deck="pronouns" aria-pressed="false">2. Zamirler ve Belirleyiciler</button><button type="button" data-deck="structures" aria-pressed="false">3. Cümle Kurma Yapıları</button><button type="button" data-deck="tenses" aria-pressed="false">4. Zamanlar</button><button type="button" data-deck="phrases" aria-pressed="false">5. İfadeler ve Kalıplar</button><button type="button" data-deck="sentences" aria-pressed="false">6. En Çok Kullanılan Cümleler</button></div>
 
 <div class="stats"><span id="counter">— / —</span><span id="learned">Öğrenilen: 0</span></div>
-<select id="categoryFilter" aria-label="Kelime türüne göre filtrele" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm kelime türleri</option><option value="noun">İsimler</option><option value="verb">Fiiller</option><option value="adjective">Sıfatlar</option><option value="adverb">Zarflar</option><option value="preposition">Edatlar</option><option value="phrasal">Phrasal verbs</option><option value="other">Diğer kelimeler</option></select>
-<select id="wordSortFilter" aria-label="Kelimeleri sıralama biçimi" style="width:100%;margin:0 0 8px;display:none"><option value="priority">Kullanım sıklığı (en sık kullanılan önce)</option><option value="alphabetical">Alfabetik (A–Z)</option></select>
+<section id="wordFilters" class="filter-panel" aria-label="Kelime filtreleri">
+ <div class="filter-panel-heading"><strong>Kelime filtreleri</strong><span>Filtreleri birlikte kullanabilirsin</span></div>
+ <label class="filter-control filter-search" for="cardSearch">Kelime ara
+  <input id="cardSearch" class="search" type="search" placeholder="İngilizce veya Türkçe ara..." autocomplete="off">
+ </label>
+ <label class="filter-control" for="categoryFilter">Kelime türü
+  <select id="categoryFilter" aria-label="Kelime türüne göre filtrele"><option value="all">Tüm kelime türleri</option></select>
+ </label>
+ <label class="filter-control" for="frequencyFilter">Kullanım sıklığı
+  <select id="frequencyFilter" aria-label="Kullanım sıklığına göre filtrele">
+   <option value="all">Tüm sıklıklar</option><option value="top500">En sık kullanılan ilk 500</option><option value="top1000">En sık kullanılan ilk 1.000</option><option value="top2000">En sık kullanılan ilk 2.000</option><option value="no-data">SUBTLEX-US eşleşmesi bulunmayanlar</option>
+  </select>
+ </label>
+ <label class="filter-control" for="wordSortFilter">Sıralama
+  <select id="wordSortFilter" aria-label="Kelimeleri sıralama biçimi"><option value="priority">SUBTLEX-US sıklığı (yüksekten düşüğe)</option><option value="alphabetical">Alfabetik (A–Z)</option></select>
+ </label>
+ <label class="filter-control" for="alphaFilter">İlk harf
+  <select id="alphaFilter" aria-label="Alfabetik harf filtresi"><option value="all">Tüm harfler (A–Z)</option></select>
+ </label>
+</section>
 <select id="structureCategoryFilter" aria-label="Temel yapı kategorisini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm temel yapılar</option><option>İstek ve tercihler</option><option>İhtiyaç ve zorunluluk</option><option>Yetenek ve olasılık</option><option>Rica ve teklifler</option><option>Plan ve kararlar</option><option>Alışkanlık ve deneyim</option><option>Fiilden sonra gelen yapılar</option><option>Düşünce ve iletişim</option></select>
 <select id="pronounTypeFilter" aria-label="Zamir türünü seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm zamir türleri</option></select>
 <section id="pronounLesson" class="lesson" style="display:none" aria-live="polite"></section>
@@ -66,8 +84,6 @@
 
 <select id="sentenceTopicFilter" aria-label="Cümle konusuna göre filtrele" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm konular</option></select>
 <input id="sentenceSearch" class="search" type="search" aria-label="Cümlelerde ara" placeholder="İngilizce veya Türkçe cümle ara..." autocomplete="off" style="width:100%;margin:8px 0;display:none">
-<input id="cardSearch" class="search" type="search" aria-label="Kelime veya fiil ara" placeholder="Kelime veya fiil ara..." autocomplete="off" style="width:100%;margin:8px 0;display:none">
-<select id="alphaFilter" aria-label="Alfabetik harf filtresi" style="width:100%;margin:0 0 8px;display:none"><option value="all">Tüm harfler (A–Z)</option></select>
 <select id="picker" aria-label="Kart seç" style="width:100%;margin:8px 0"></select>
 <div class="bar"><span id="progress"></span></div>
 <div class="nav"><button type="button" id="prev">← Önceki</button><button type="button" id="next">Sonraki →</button></div>
