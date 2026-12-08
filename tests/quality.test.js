@@ -1528,6 +1528,9 @@ test("Oxford 3000 batch 6 adds 25 complete American-English cards in SUBTLEX-US 
   const expected = ["dancing","closed","bomb","note","shop","band","magic","copy","warm","pregnant","treat","everywhere","van","cup","taste","hardly","beg","duty","tight","bottle","flying","united","moon","hero","asleep"];
   assert.deepEqual(Array.from(cards, card => card.front), expected);
   assert.equal(cards.length, 25);
+  assert.equal(cards.find(card => card.front === "note").level, "A1");
+  assert.equal(cards.find(card => card.front === "warm").level, "A1");
+  assert.equal(cards.find(card => card.front === "van").level, "B2");
   for (const card of cards) {
     assert.equal(card.source, "Oxford 3000 (American English)");
     assert.equal(card.oxford3000, true);
