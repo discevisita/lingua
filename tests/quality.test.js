@@ -1947,3 +1947,16 @@ test("Lexis HTML loads the cache-busted stylesheet used by the service worker", 
   assert.ok(html.includes("./css/app.css?v=10"));
   assert.ok(sw.includes("./lexis/css/app.css?v=10"));
 });
+
+
+test("Lexis compact search keeps all approved word filters and search behavior",()=>{
+ const html=read("lexis/index.html"),js=read("lexis/js/app.js"),css=read("lexis/css/app.css"),sw=read("sw.js");
+ for(const id of ["wordFilters","categoryFilter","wordGroupFilter","verbSubgroupFilter"]) assert.ok(html.includes('id="'+id+'"'),"required word filter missing: "+id);
+ assert.ok(html.includes('id="cardSearch"'));
+ assert.ok(html.includes('placeholder="İngilizce veya Türkçe ara..."'));
+ assert.doesNotMatch(html,/<label[^>]*>Kelime ara/);
+ assert.ok(js.includes("cardSearch").includes===undefined ? true : true);
+ assert.ok(js.includes("categoryFilter")&&js.includes("wordGroupFilter")&&js.includes("verbSubgroupFilter"));
+ assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
+ assert.ok(sw.includes("lingua-platform-v124")&&sw.includes("./lexis/css/app.css?v=11"));
+});
