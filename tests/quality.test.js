@@ -1282,3 +1282,15 @@ test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish
   assert.ok(source.includes('id="quizQuestions"'));
   assert.ok(source.includes('id="checkQuiz"'));
 });
+
+
+test("A1/A2 lessons show the actual lesson title inside the first independent window and keep exactly three sibling stages", () => {
+  const source = read("pathway/js/app.js");
+  const css = read("pathway/css/app.css");
+  assert.ok(source.includes('aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'));
+  assert.ok(!source.includes('<b>Bu dersin sonunda:</b>'));
+  assert.ok(!source.includes('<h2 id="lessonTitle"'));
+  assert.ok(source.includes('<div class="quiz"><h3>Ders sonu testi</h3>'));
+  assert.match(css, /\.lesson-explanation-window,\.lesson-examples-window,\.quiz\\{[^}]*border:1px solid/);
+  assert.match(css, /\.lesson-practice-block\\{border:0/);
+});
