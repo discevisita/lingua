@@ -751,7 +751,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v103"));
+  assert.ok(sw.includes("lingua-platform-v104"));
   assert.match(sw, /language-data\.js\?v=29/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
@@ -825,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v103"));
+  assert.ok(sw.includes("lingua-platform-v104"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -978,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v103"));
+  assert.ok(sw.includes("lingua-platform-v104"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1374,4 +1374,15 @@ test("Context paired reading controls have equal responsive hit targets", () => 
   assert.match(css, /\.reading-controls button\{[\s\S]*?align-items:center[\s\S]*?justify-content:center[\s\S]*?min-height:64px[\s\S]*?height:100%/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*?min-height:76px/);
   assert.match(html, /context\/css\/app\.css\?v=6/);
+});
+
+
+test("PATHWAY left and right header controls share fixed responsive dimensions", () => {
+  const html = read("pathway/index.html");
+  const css = read("pathway/css/app.css");
+  assert.match(html, /id="homeNav" class="module-name-button pathway-header-side-control"/);
+  assert.match(html, /id="activeLessonBadge" class="[^"]*pathway-header-side-control/);
+  assert.match(css, /\.pathway-header-side-control\{[\s\S]*?width:150px!important[\s\S]*?height:54px!important/);
+  assert.match(css, /@media\(max-width:700px\)[\s\S]*?width:clamp\(88px,27vw,150px\)!important/);
+  assert.match(html, /css\/app\.css\?v=27/);
 });
