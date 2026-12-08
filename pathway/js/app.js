@@ -1749,7 +1749,6 @@ function renderBars(){const skills=["grammar","vocabulary","reading","listening"
 let selectedLevel=null,selectedUnit=null;
 function syncGlobalBack(){
  const button=$("globalBackButton"),label=$("globalBackLabel");
- const badge=$("activeLessonBadge");
 
  if(!button||!label)return;
  if(activeLesson){
