@@ -50,3 +50,14 @@ The fourth batch adds 25 additional missing high-frequency headwords. The offici
 - Headword, Oxford level and part of speech were checked against the American-English Oxford transcription; frequency values were checked against SUBTLEX-US.
 - Every card includes a Turkish meaning, natural example, faithful Turkish translation, CEFR level, category, stable ID and frequency provenance.
 - Provisional candidate coverage increases from 1,686 to 1,711 of 2,979; 1,268 candidate headwords remain. This remains a provisional transcription-based measure, not official-list certification.
+
+
+## Oxford 3000 batch 5 — 8 December 2026
+
+- Added 50 further missing American-English headwords in descending SUBTLEX-US raw frequency: `arm`, `tree`, `foot`, `south`, `hat`, `north`, `awful`, `sad`, `roll`, `beginning`, `grand`, `upon`, `twice`, `whose`, `chicken`, `spot`, `reading`, `detective`, `glass`, `type`, `west`, `wine`, `rid`, `arms`, `arrest`, `neck`, `wind`, `within`, `impossible`, `bunch`, `pants`, `clock`, `tea`, `fellow`, `lay`, `hole`, `guard`, `bear`, `wild`, `beach`, `leg`, `worst`, `shooting`, `suddenly`, `writing`, `river`, `burn`, `aunt`, `queen`, and `innocent`.
+- Each new card has a reviewed Turkish meaning, a natural American-English example and translation, a CEFR level and part-of-speech category, a stable ID, and its SUBTLEX-US raw count/provenance.
+- The existing `a` card now explicitly teaches both forms `a/an` and preserves its existing learner-progress ID; the article pair is treated as one Oxford learning entry rather than two separate cards.
+- The single-word priority list now contains 2,395 unique entries: 2,057 corpus-ranked single-word entries, 17 single-word entries without a SUBTLEX-US match, and 321 multiword entries retained in their reviewed order. The 2,057 corpus-ranked single words are ordered by descending SUBTLEX-US raw count; the multiword and unranked entries retain their relative order.
+- Current comparison against the independent American-English TXT transcription: 2,972 lines, or 2,971 learning entries after treating `a/an` as one article item. The shared vocabulary collections cover 1,731 of these entries; 1,240 candidates remain. This is a provisional comparison, not a claim that the official Oxford PDF has been fully reconciled.
+- An independent structured transcription of the American list differs from the earlier 2,979-candidate transcription by seven entries. The official Oxford American-English PDF remains the final authority; its 3,000 word/sense records, including repeated headwords with different parts of speech or senses, still need exact reconciliation before full coverage can be certified.
+- Next frequency-ranked candidates begin with `dancing`, `closed`, `bomb`, `note`, `shop`, `band`, `magic`, `copy`, `warm`, and `pregnant`.
