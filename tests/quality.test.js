@@ -754,10 +754,10 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v119"));
+  assert.ok(sw.includes("lingua-platform-v120"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=24"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=25"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -1755,7 +1755,7 @@ test("Oxford 3000 batch 7 uses source-verified CEFR and POS metadata", () => {
 });
 
 
-test("Lexis detailed word filters are visible, labelled, and use exact SUBTLEX-US ranks", () => {
+test("Lexis word filters retain word type and semantic groups while removing frequency, sort and initial-letter controls", () => {
   const html = read("lexis/index.html");
   const js = read("lexis/js/app.js");
   const css = read("lexis/css/app.css");
@@ -1765,14 +1765,17 @@ test("Lexis detailed word filters are visible, labelled, and use exact SUBTLEX-U
   assert.ok(panelStart >= 0 && panelEnd > panelStart, "word filter panel must exist");
   const panel = html.slice(panelStart, panelEnd);
   assert.ok(!panel.includes("display:none"), "word filters must not be hidden in initial markup");
-  for (const id of ["cardSearch", "categoryFilter", "frequencyFilter", "wordSortFilter", "alphaFilter"]) {
-    assert.ok(panel.includes('id="' + id + '"'), "missing visible filter: " + id);
+  for (const id of ["cardSearch", "categoryFilter", "wordGroupFilter", "wordBandFilter", "verbSubgroupFilter"]) {
+    assert.ok(panel.includes('id="' + id + '"'), "missing retained filter: " + id);
   }
-  assert.ok(panel.includes("SUBTLEX-US sıklığı (yüksekten düşüğe)"));
-  assert.ok(panel.includes("SUBTLEX-US eşleşmesi bulunmayanlar"));
-  assert.ok(js.includes("frequencyRankByFront"));
-  assert.ok(js.includes("frequencyFilter"));
+  for (const id of ["frequencyFilter", "wordSortFilter", "alphaFilter"]) {
+    assert.ok(!panel.includes('id="' + id + '"'), "removed filter must not remain visible: " + id);
+    assert.ok(!html.includes('id="' + id + '"'), "removed filter must not remain in Lexis markup: " + id);
+    assert.ok(!js.includes("$('" + id + "')"), "removed filter must not be queried by Lexis JavaScript: " + id);
+  }
+  assert.ok(js.includes("frequencyRankByFront"), "default word order must continue using verified SUBTLEX-US ranks");
   assert.ok(js.includes("frequencySource==='SUBTLEX-US'"));
+  assert.ok(!js.includes("frequencyMatch"));
   assert.ok(js.includes("wordFilters.style.display=deck==='words'?'grid':'none'"));
   assert.ok(css.includes(".filter-panel"));
   assert.ok(css.includes("@media(max-width:480px)"));
