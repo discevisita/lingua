@@ -1,10 +1,11 @@
 /* Shared learning database for Lexis, Context and Pathway.
-   Content vocabulary lives in shared-language-data.js.
+   Content vocabulary lives in language-data.js.
    This store unifies learner progress across all three modules on this browser/device.
-   It migrates existing module-specific localStorage keys without deleting them. */
+   Legacy keys are retained as recovery backups after migration. */
 (function (window) {
   "use strict";
   const STORAGE_KEY = "lexis-context-learning-db-v1";
+  const MODULES = new Set(["lexis", "context", "pathway"]);
   const LEGACY_KEYS = {
     lexis: [
       "ik-progress-six-section",
@@ -16,10 +17,14 @@
     pathway: ["pathway_progress_v1"]
   };
 
+  function isRecord(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
   function readDatabase() {
     try {
       const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (value && value.version === 1 && value.modules && typeof value.modules === "object") {
+      if (isRecord(value) && value.version === 1 && isRecord(value.modules)) {
         return value;
       }
     } catch (error) {}
@@ -31,34 +36,36 @@
   }
 
   function getModule(name) {
+    if (!MODULES.has(name)) return null;
     const db = readDatabase();
-    if (Object.prototype.hasOwnProperty.call(db.modules, name)) {
-      return clone(db.modules[name]);
-    }
+    if (isRecord(db.modules[name])) return clone(db.modules[name]);
 
-    const keys = LEGACY_KEYS[name] || [];
-    for (const key of keys) {
+    for (const key of LEGACY_KEYS[name]) {
       try {
         const raw = localStorage.getItem(key);
         if (raw == null) continue;
         const legacyValue = JSON.parse(raw);
-        if (legacyValue && typeof legacyValue === "object") {
-          db.modules[name] = legacyValue;
-          db.updatedAt = new Date().toISOString();
+        if (!isRecord(legacyValue)) continue;
+
+        db.modules[name] = legacyValue;
+        db.updatedAt = new Date().toISOString();
+        try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-          return clone(legacyValue);
+        } catch (error) {
+          // Keep the legacy value readable in this session if storage is full or unavailable.
         }
+        return clone(legacyValue);
       } catch (error) {}
     }
     return null;
   }
 
   function setModule(name, value) {
-    if (!name || typeof name !== "string") return false;
-    const db = readDatabase();
-    db.modules[name] = clone(value);
-    db.updatedAt = new Date().toISOString();
+    if (!MODULES.has(name) || !isRecord(value)) return false;
     try {
+      const db = readDatabase();
+      db.modules[name] = clone(value);
+      db.updatedAt = new Date().toISOString();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       return true;
     } catch (error) {
