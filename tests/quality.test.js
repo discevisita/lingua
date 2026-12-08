@@ -1856,5 +1856,5 @@ test("Lexis HTML loads the cache-busted stylesheet used by the service worker", 
   const html = read("lexis/index.html");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=10"));
-  assert.ok(sw.includes("./lexis/css/app.css?v=11"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=11"), "service worker must precache the current Lexis stylesheet");
 });
