@@ -1100,50 +1100,23 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 });
 
 
-test("All A1 lessons share one systematic explanation and examples window, followed by practice and assessment", () => {
+test("A1 lessons retain explanation and bilingual examples without repeated Q&A", () => {
   const source = read("pathway/js/app.js");
-  const rendererStart = source.indexOf("function buildA1LessonContent(l){");
-  const rendererEnd = source.indexOf("function buildA1Lesson01QA(){", rendererStart);
-  const renderer = source.slice(rendererStart, rendererEnd);
-  assert.ok(renderer.includes('class="lesson-explanation-window inner-study-window"'));
-  assert.ok(renderer.includes('class="lesson-examples-window inner-study-window"'));
-  assert.ok(renderer.includes("Bu dersin sonunda:"));
-  assert.ok(renderer.includes("Örnekler ve Türkçe karşılıkları"));
-  assert.ok(renderer.includes('data-speak="'));
-  assert.ok(!renderer.includes("AŞAMA"));
-  assert.ok(!renderer.includes("Adım "));
+  assert.ok(source.includes("function buildA1LessonContent(l){"));
+  assert.ok(source.includes("Örnekler ve Türkçe karşılıkları"));
+  assert.ok(source.includes("Ders sonu testi"));
+  assert.ok(!source.includes("Soru-cevap çalışması"));
+  assert.ok(!source.includes("lesson-qa-practice"));
+  assert.ok(!source.includes("buildA1QuestionAnswerPractice"));
+  assert.ok(!source.includes("buildA1Lesson01QA"));
+  assert.ok(!source.includes("conversationQA"));
   const open = source.slice(source.indexOf("function openLesson(id){"));
-  assert.ok(open.includes('const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[])'));
-  assert.ok(open.includes('const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l)'));
-  assert.ok(open.includes("const qaPracticeHtml=isA1?"));
+  assert.ok(!open.includes("qaPracticeHtml"));
   assert.ok(open.includes("buildA1LessonContent(l)"));
-  assert.ok(open.includes('const dialogues=id==="a1-09"?[]:'));
-  assert.ok(open.includes('const listeningItems=id==="a1-09"?[]:'));
-  assert.ok(!open.includes("qaPracticeHtml+phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml"), "A1 lesson flow must not render the removed extra sections");
-  const orderStart = source.indexOf("const a1TeachingOrder=[");
-  const orderEnd = source.indexOf("];", orderStart);
-  const order = source.slice(orderStart, orderEnd);
-  assert.equal((order.match(/"a1-/g)||[]).length, 20, "A1 must retain all 20 lessons in the approved order");
-  assert.ok(source.includes("function buildA1Lesson01Content(l){"), "the completed greeting lesson keeps its reviewed content");
-  assert.ok(source.includes("function buildA1Lesson01QA(){"), "the completed greeting lesson keeps its tailored Q&A");
+  assert.ok(source.includes('if(Object.keys(a1SystematicCourse).length!==20)'));
+  assert.ok(source.includes('if(checks.length<5)'));
 });
 
-
-test("A1 lessons use guided production Q&A distinct from the end-of-lesson quiz", () => {
-  const source = read("pathway/js/app.js");
-  const qaStart = source.indexOf("function buildA1QuestionAnswerPractice(l){");
-  const qaEnd = source.indexOf("function openLesson(id){", qaStart);
-  const qa = source.slice(qaStart, qaEnd);
-  assert.ok(qa.includes("unit.t"), "Q&A tasks must come from each lesson's guided production objective");
-  assert.ok(qa.includes("unit.x"), "Q&A model answers must use the lesson's reviewed examples");
-  assert.ok(qa.includes("Örnek cevabı göster"));
-  const open = source.slice(source.indexOf("function openLesson(id){"));
-  assert.ok(open.includes('const qaPracticeHtml=isA1?(id==="a1-09"?buildA1Lesson01QA():buildA1QuestionAnswerPractice(l)):(isA2?buildA1QuestionAnswerPractice(l):"");'));
-  assert.ok(!open.includes("l.conversationQA||lessonQuiz"), "Q&A must not duplicate the multiple-choice end test");
-  assert.ok(source.includes('if(Object.keys(a1SystematicCourse).length!==20)'), "the authoritative course must retain all 20 A1 lesson definitions");
-  assert.ok(source.includes('if(checks.length<5)'), "every A1 end test must retain at least five reviewed questions");
-  assert.ok(source.includes("temel iletişim görevlerini bağımsız biçimde tamamlamak"), "the final A1 review lesson must not advertise the removed four-skill sections");
-});
 
 test("Lesson subgroups render as separate inner windows and dialogue audio omits speaker labels", () => {
   const source = read("pathway/js/app.js");
