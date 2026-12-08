@@ -779,3 +779,10 @@ button.module-name-button{cursor:pointer}
 .four-skill-practice .reading-text b,.four-skill-practice .listening-section>b{display:block;margin-bottom:6px}
 .four-skill-practice .speaking-workshop .speaking-recorder{margin:8px 0;padding:0;border:0;background:transparent}
 .four-skill-practice .writing-workshop{margin-top:16px}
+
+
+/* Retake control sits directly beside the completed-test status button. */
+.quiz-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quiz-actions button{margin:0!important}
+.quiz-actions #resetQuiz{background:#263e63!important;border:1px solid #9bbaff!important;color:#fff!important;font-weight:800!important}
+.quiz-actions #resetQuiz[hidden]{display:none!important}
