@@ -61,3 +61,9 @@ The fourth batch adds 25 additional missing high-frequency headwords. The offici
 - Current comparison against the independent American-English TXT transcription: 2,972 lines, or 2,971 learning entries after treating `a/an` as one article item. The shared vocabulary collections cover 1,731 of these entries; 1,240 candidates remain. This is a provisional comparison, not a claim that the official Oxford PDF has been fully reconciled.
 - An independent structured transcription of the American list differs from the earlier 2,979-candidate transcription by seven entries. The official Oxford American-English PDF remains the final authority; its 3,000 word/sense records, including repeated headwords with different parts of speech or senses, still need exact reconciliation before full coverage can be certified.
 - Next frequency-ranked candidates begin with `dancing`, `closed`, `bomb`, `note`, `shop`, `band`, `magic`, `copy`, `warm`, and `pregnant`.
+
+
+## Official PDF sense-level correction — 8 December 2026
+
+- A final line-by-line check of the official American-English Oxford 3000 PDF corrected `within` from B1 to **B2** (preposition). The same check confirms `upon` as B2 preposition, `spot` as B1 noun (with a separate B2 verb sense), `type` as A1 noun (with a separate B1 verb sense), and `fellow` as a B2 adjective.
+- Regression coverage now asserts these level/POS choices. This is a sense-level distinction: the same headword may have different CEFR labels for different parts of speech.
