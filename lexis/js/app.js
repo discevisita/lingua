@@ -329,7 +329,7 @@
   const adjectiveGroups=['Appearance & Description','Feelings & Personality','Quality & Evaluation','Size, Amount & Degree','Age, Time & Condition','Other Adjectives'];
   const adverbGroups=['Time & Frequency','Manner','Degree & Intensity','Place & Direction','Comment & Probability','Other Adverbs'];
   const otherGroups=['Prepositions','Conjunctions & Linking Words','Interjections','Grammar & Function Words','Other Items'];
-  const semanticGroupsByType={noun:semanticWordGroups,verb:['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs'],adjective:adjectiveGroups,adverb:adverbGroups,other:otherGroups};
+  const semanticGroupsByType={noun:semanticWordGroups,verb:['Physical Actions','Daily Life Verbs','Mental & Communication Verbs','State & Change Verbs','Other Verbs'],adjective:adjectiveGroups,adverb:adverbGroups,other:otherGroups};
   const conjunctionWords=new Set(['and','but','or','nor','if','because','although','while','when','where','as','than','unless','since','though','whether','yet','so']);
   const prepositionWords=new Set(['to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','beside','beyond','around','behind','beneath','near','off','out']);
   const interjectionWords=new Set(['oh','hey','wow','oops','ouch','huh','yeah','yep','nope','ah','aha','well']);
@@ -372,11 +372,11 @@
   }
   const semanticVerbIndex=new Set([...originalVerbs.map(c=>normalizeSemantic(c.front)),...phraseCards.filter(c=>/^Tür:\s*(Phrasal verb|Fiil)/i.test(c.meaning||'')).map(c=>normalizeSemantic(c.front))]);
   function classifyVerbGroup(card){
-   const text=normalizeSemantic(card.front+' '+(card.meaning||''));
+   const text=normalizeSemantic(card.front);
    if(/(walk|run|jump|carry|push|pull|lift|throw|catch|hit|kick|cut|break|build|open|close|move|climb|swim|drive|ride|wear|wash|cook|eat|drink|take off|put on|pick up|drop off|turn on|turn off)/i.test(text))return 'Physical Actions';
    if(/(wake|sleep|work|study|clean|shop|buy|pay|travel|arrive|leave|book|reserve|order|cook|prepare|visit|wait|stay|rent|repair|fix|check in|check out|get ready|get dressed|have breakfast|do homework|make a reservation)/i.test(text))return 'Daily Life Verbs';
    if(/(think|know|believe|remember|forget|understand|learn|decide|mean|feel|hope|want|need|say|tell|ask|answer|speak|talk|listen|hear|explain|discuss|suggest|recommend|promise|apolog|argue|complain|inform|show|find out|figure out|point out|look for|look into)/i.test(text))return 'Mental & Communication Verbs';
-   return 'State & Change Verbs';
+   return 'Other Verbs';
   }
   const nonTargetFunctionWords=new Set(['a','an','the','i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','mine','yours','ours','theirs','this','that','these','those','who','whom','whose','which','what','and','but','or','nor','if','because','although','while','when','where','as','than','to','of','in','on','at','by','with','from','for','into','onto','upon','within','without','between','among','under','over','above','below','before','after','during','through','across','against','toward','towards','per','via','can','could','may','might','must','shall','should','will','would','do','does','did','am','is','are','was','were','be','been','being']);
   function classifyPOS(card){
@@ -395,17 +395,17 @@
    card.category=classifyPOS(card);
    if(card.category==='verb')card.verbGroup=card.verbGroup||verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);
    else if(card.category==='noun'){
-    const hay=card.front+' '+(card.meaning||''),rule=semanticRules.find(([,re])=>re.test(hay));
+    const hay=normalizeSemantic(card.front),rule=semanticRules.find(([,re])=>re.test(hay));
     card.semanticGroup=(rule?rule[0]:null)||'Other Nouns';
    }else if(card.category==='adjective'){
-    const hay=normalizeSemantic(card.front+' '+(card.meaning||''));
+    const hay=normalizeSemantic(card.front);
     card.adjectiveGroup=/\b(happy|sad|angry|afraid|worried|nervous|friendly|rude|polite|kind|honest|brave|shy|proud|jealous|lonely|excited|upset|calm|confident|anxious|scared|embarrassed|curious|disappointed)\b|duygu|mutlu|üzgün|kızgın|kork|endiş|nazik|kaba|dürüst|cesur|utangaç|gururlu|yalnız|heyecan|sakin|özgüven/i.test(hay)?'Feelings & Personality':
      /\b(big|small|large|little|huge|tiny|tall|short|long|wide|narrow|high|low|heavy|light|many|much|few|several|enough|numerous|considerable|slight)\b|büyük|küçük|uzun|kısa|geniş|dar|yüksek|alçak|ağır|hafif|çok|az|birkaç|yeterli/i.test(hay)?'Size, Amount & Degree':
      /\b(old|new|young|modern|ancient|recent|early|late|temporary|permanent|daily|annual|current|former|future|past)\b|eski|yeni|genç|modern|antik|yakın tarihli|geçici|kalıcı|güncel|önceki|gelecek/i.test(hay)?'Age, Time & Condition':
      /\b(beautiful|pretty|handsome|ugly|clean|dirty|bright|dark|red|blue|green|black|white|blond|curly|straight|fashionable|elegant|attractive)\b|güzel|yakışıklı|çirkin|temiz|kirli|parlak|koyu|kırmızı|mavi|yeşil|siyah|beyaz|sarışın|kıvırcık|düz|şık/i.test(hay)?'Appearance & Description':
      /\b(good|bad|great|excellent|poor|important|useful|useless|correct|wrong|true|false|possible|impossible|available|necessary|safe|dangerous|easy|difficult|simple|complex|common|special|appropriate|accurate|likely|unlikely)\b|iyi|kötü|harika|mükemmel|önemli|yararlı|doğru|yanlış|mümkün|imkânsız|gerekli|güvenli|tehlikeli|kolay|zor|basit|karmaşık|yaygın|özel|uygun/i.test(hay)?'Quality & Evaluation':'Other Adjectives';
    }else if(card.category==='adverb'){
-    const hay=normalizeSemantic(card.front+' '+(card.meaning||''));
+    const hay=normalizeSemantic(card.front);
     card.adverbGroup=/\b(now|then|today|tomorrow|yesterday|soon|later|early|late|already|still|yet|recently|lately|always|usually|often|sometimes|rarely|seldom|never|daily|weekly|monthly|annually|occasionally|frequently)\b|şimdi|sonra|bugün|yarın|dün|yakında|erken|geç|çoktan|hâlâ|henüz|son zamanlarda|daima|genellikle|sık sık|bazen|nadiren|asla/i.test(hay)?'Time & Frequency':
      /\b(quickly|slowly|carefully|easily|well|badly|quietly|loudly|clearly|safely|politely|happily|sadly|angrily|hard|fast|together|alone)\b|hızlıca|yavaşça|dikkatlice|kolayca|iyi|kötü|sessizce|yüksek sesle|açıkça|güvenle|nazikçe|birlikte|yalnız/i.test(hay)?'Manner':
      /\b(very|too|quite|rather|almost|nearly|enough|extremely|highly|completely|totally|absolutely|fairly|pretty|so|such)\b|çok|fazla|oldukça|neredeyse|yeterince|son derece|tamamen|kesinlikle|epey/i.test(hay)?'Degree & Intensity':
