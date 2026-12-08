@@ -2210,7 +2210,7 @@ const phraseBankHtml=phraseBank.length
  $("lessonTitle").focus();
  function showTopic(index){
   if(l.level==="A1"){
-   $("lessonTopicContent").innerHTML=buildA1LessonContent(l);
+   $("lessonTopicContent").innerHTML=l.id==="a1-09"?buildA1Lesson01Content(l):buildA1LessonContent(l);
    return;
   }
   const topic=l.topics[index], unit=Array.isArray(l.units)?l.units[index]:null;
