@@ -88,3 +88,8 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - Updated the existing `a` card to teach both `a` and `an` in one article entry. Its existing ID `lingua-words-1kp5uex` is unchanged, preserving progress.
 - The independent American-English headword transcription contains 2,972 lines. Treating `a/an` as one learning entry gives a provisional 2,971-entry comparison set; 1,731 entries are now covered and 1,240 remain. This comparison is provisional because it differs from the earlier structured 2,979-candidate set and the official PDF contains 3,000 word/sense records.
 - Frequency priority now comprises 2,057 SUBTLEX-ranked single words, 17 single words without a SUBTLEX-US match, and 321 multiword entries. Existing multiword/unranked relative order is preserved.
+
+
+## Official Oxford sense-level correction
+
+- Corrected `within` to B2 preposition after checking the official American-English Oxford 3000 PDF. Added regression assertions for `upon` (B2 preposition), `spot` (B1 noun), `type` (A1 noun), `within` (B2 preposition), `whose` (other: determiner/pronoun), and `fellow` (B2 adjective).
