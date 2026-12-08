@@ -1952,7 +1952,7 @@ test("Lexis POS audit register is loaded and cached with the app",()=>{
  const html=read("lexis/index.html"),sw=read("sw.js"),audit=read("shared/data/lexis-pos-audit.js");
  assert.match(html,/lexis-pos-audit\.js\?v=1/);
  assert.match(sw,/lexis-pos-audit\.js\?v=1/);
- assert.match(audit,/uniqueUnclassifiedCount:162/);
+ assert.match(audit,/uniqueUnclassifiedCount:161/);
  assert.match(audit,/status":"needs-review"/);
  assert.match(html,/app\.js\?v=29/);
 });
