@@ -1419,7 +1419,7 @@ test("PATHWAY left and right header controls share fixed responsive dimensions",
   assert.match(html, /id="activeLessonBadge" class="[^"]*pathway-header-side-control/);
   assert.match(css, /\.pathway-header-side-control\{[\s\S]*?width:150px!important[\s\S]*?height:54px!important/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*?width:clamp\(88px,27vw,150px\)!important/);
-  assert.match(html, /css\\/app\\.css\\?v=28/);
+  assert.match(html, /css\/app\.css\?v=28/);
 });
 
 
@@ -1571,7 +1571,7 @@ test("PATHWAY logo stays contained inside the sticky module header", () => {
   assert.match(css, /height:64px!important/);
   assert.match(css, /overflow:hidden!important/);
   assert.match(css, /object-fit:contain!important/);
-  assert.match(html, /css\\/app\\.css\\?v=28/);
-  assert.match(sw, /css\\/app\\.css\\?v=28/);
+  assert.match(html, /css\/app\.css\?v=28/);
+  assert.match(sw, /css\/app\.css\?v=28/);
   assert.match(sw, /lingua-platform-v115/);
 });
