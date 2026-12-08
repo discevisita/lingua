@@ -82,3 +82,14 @@ html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-ri
 html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-center-home{
   z-index:1!important;
 }
+
+
+/* Consistent navy edge bands frame every learning module without covering controls. */
+html body::before,
+html body::after{
+  content:""!important;position:fixed!important;left:0!important;right:0!important;
+  height:8px!important;background:#101b2d!important;z-index:9999!important;
+  pointer-events:none!important;display:block!important;
+}
+html body::before{top:0!important;bottom:auto!important}
+html body::after{bottom:0!important;top:auto!important}
