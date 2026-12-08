@@ -1751,3 +1751,28 @@ test("Oxford 3000 batch 7 uses source-verified CEFR and POS metadata", () => {
     assert.ok(Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US");
   }
 });
+
+
+test("Lexis detailed word filters are visible, labelled, and use exact SUBTLEX-US ranks", () => {
+  const html = read("lexis/index.html");
+  const js = read("lexis/js/app.js");
+  const css = read("lexis/css/app.css");
+  const sw = read("sw.js");
+  assert.match(html, /id="wordFilters" class="filter-panel"/);
+  for (const id of ["cardSearch", "categoryFilter", "frequencyFilter", "wordSortFilter", "alphaFilter"]) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+  assert.doesNotMatch(html.match(/<section id="wordFilters"[\\s\\S]*?<\\/section>/)?.[0] || "", /display:\\s*none/);
+  assert.match(html, /SUBTLEX-US sıklığı \(yüksekten düşüğe\)/);
+  assert.match(html, /SUBTLEX-US eşleşmesi bulunmayanlar/);
+  assert.match(js, /frequencyRankByFront/);
+  assert.match(js, /frequencyFilter/);
+  assert.match(js, /frequencySource==='SUBTLEX-US'/);
+  assert.match(js, /wordFilters\.style\.display=deck==='words'\?'grid':'none'/);
+  assert.match(css, /\.filter-panel/);
+  assert.match(css, /@media\\(max-width:480px\\)/);
+  assert.match(sw, /lingua-platform-v114/);
+  assert.match(sw, /lexis\\/css\\/app\\.css\\?v=9/);
+  assert.match(sw, /lexis\\/js\\/app\\.js\\?v=19/);
+  assert.doesNotMatch(html, /id="levelFilter"/, "the removed CEFR filter must not return");
+});
