@@ -1,5 +1,5 @@
 /* Single source of truth for the LINGUA module header. Loaded after module and theme styles. */
-html body>.module-shell>nav.module-top-wrap{
+html body>.module-shell>lingua-module-header>nav.module-top-wrap{
   position:sticky!important;top:0!important;z-index:300!important;
   display:block!important;flex:none!important;
   width:100%!important;height:64px!important;min-height:64px!important;max-height:64px!important;
@@ -7,25 +7,25 @@ html body>.module-shell>nav.module-top-wrap{
   box-sizing:border-box!important;background:#101b2d!important;
   border:0!important;border-bottom:1px solid #344765!important;
 }
-html body>.module-shell>nav.module-top-wrap>.module-top-grid{
+html body>.module-shell>lingua-module-header>nav.module-top-wrap>.module-top-grid{
   position:relative!important;display:grid!important;
   grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)!important;
   align-items:center!important;justify-items:stretch!important;gap:0!important;
   width:100%!important;height:64px!important;min-height:64px!important;max-height:64px!important;
   margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
 }
-html body>.module-shell>nav.module-top-wrap .module-slot-left,
-html body>.module-shell>nav.module-top-wrap .module-slot-right{
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-left,
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-right{
   position:relative!important;inset:auto!important;transform:none!important;
   display:flex!important;align-items:center!important;
   width:100%!important;height:54px!important;min-width:0!important;max-width:100%!important;
   margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
 }
-html body>.module-shell>nav.module-top-wrap .module-slot-left{justify-content:flex-start!important}
-html body>.module-shell>nav.module-top-wrap .module-slot-right{justify-content:flex-end!important}
-html body>.module-shell>nav.module-top-wrap .module-name-button,
-html body>.module-shell>nav.module-top-wrap .pathway-header-side-control,
-html body>.module-shell>nav.module-top-wrap .active-lesson-badge:not([hidden]){
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-left{justify-content:flex-start!important}
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-right{justify-content:flex-end!important}
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-name-button,
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .pathway-header-side-control,
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .active-lesson-badge:not([hidden]){
   -webkit-appearance:none!important;appearance:none!important;
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   flex:0 0 150px!important;width:150px!important;min-width:150px!important;max-width:150px!important;
@@ -37,34 +37,34 @@ html body>.module-shell>nav.module-top-wrap .active-lesson-badge:not([hidden]){
   text-align:center!important;white-space:nowrap!important;overflow:hidden!important;
   text-overflow:ellipsis!important;box-shadow:0 4px 12px rgba(0,0,0,.2)!important;
 }
-html body>.module-shell>nav.module-top-wrap .module-name-button[hidden],
-html body>.module-shell>nav.module-top-wrap .pathway-header-side-control[hidden],
-html body>.module-shell>nav.module-top-wrap .active-lesson-badge[hidden]{display:none!important}
-html body>.module-shell>nav.module-top-wrap .module-center-home{
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-name-button[hidden],
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .pathway-header-side-control[hidden],
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .active-lesson-badge[hidden]{display:none!important}
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-center-home{
   position:relative!important;display:flex!important;justify-self:center!important;align-self:center!important;
   flex:0 0 auto!important;width:clamp(150px,28vw,260px)!important;min-width:0!important;max-width:100%!important;
   height:54px!important;min-height:54px!important;max-height:54px!important;
   margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
   border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;
 }
-html body>.module-shell>nav.module-top-wrap .module-brand-image{
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-brand-image{
   display:block!important;flex:0 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;
   height:100%!important;min-height:0!important;max-height:100%!important;
   margin:0!important;padding:0!important;object-fit:contain!important;object-position:center!important;
 }
-html body>.module-shell>nav.module-top-wrap .module-slot-right:empty{
+html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-slot-right:empty{
   visibility:hidden!important;pointer-events:none!important;
 }
 @media(max-width:700px){
- html body>.module-shell>nav.module-top-wrap .module-name-button,
- html body>.module-shell>nav.module-top-wrap .pathway-header-side-control,
- html body>.module-shell>nav.module-top-wrap .active-lesson-badge:not([hidden]){
+ html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-name-button,
+ html body>.module-shell>lingua-module-header>nav.module-top-wrap .pathway-header-side-control,
+ html body>.module-shell>lingua-module-header>nav.module-top-wrap .active-lesson-badge:not([hidden]){
   flex-basis:clamp(88px,27vw,150px)!important;width:clamp(88px,27vw,150px)!important;
   min-width:clamp(88px,27vw,150px)!important;max-width:150px!important;
   height:clamp(42px,12vw,54px)!important;min-height:clamp(42px,12vw,54px)!important;
   max-height:54px!important;font-size:clamp(11px,3.2vw,14px)!important;
  }
- html body>.module-shell>nav.module-top-wrap .module-center-home{
+ html body>.module-shell>lingua-module-header>nav.module-top-wrap .module-center-home{
   width:clamp(120px,36vw,170px)!important;min-width:0!important;max-width:100%!important;
   height:54px!important;min-height:54px!important;max-height:54px!important;
  }
