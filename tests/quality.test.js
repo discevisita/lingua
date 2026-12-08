@@ -1921,7 +1921,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
   assert.match(sw,/lingua-platform-v133/);
-  assert.match(sw,/app\\.js\\?v=34/);
+  assert.ok(sw.includes("./lexis/js/app.js?v=34"));
 });
 
 
