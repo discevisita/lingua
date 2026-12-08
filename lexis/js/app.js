@@ -92,10 +92,8 @@
    const heads=new Set(["get","take","make","put","look","come","go","turn","give","break","find","run","pick","drop","carry","end","point","check"]);
    const particles=new Set(["up","down","out","in","on","off","over","away","back","through","across","around","about","after","along","apart","by","for","from","into","to","with","without","against","ahead","together","forward"]);
    if(source==='verbs'&&parts.length>=2&&heads.has(parts[0])&&particles.has(parts[1]))return 'phrasal';
-   if(source==='verbs'&&index>=462&&index<=473)return 'other';
-   if(source==='verbs'&&index>0&&index<=250)return 'verb';
-   const verbIndex=originalVerbs.findIndex(v=>normalize(v.front)===key);
-   if(verbIndex>0&&verbIndex<=250)return 'verb';
+   // Fiil kaynağı üyeliği kullanılır; dizi konumuna dayalı sınıflandırma yapılmaz.
+   if(source==='verbs'&&parts.length===1)return 'verb';
    const suffixes=["able","ible","ful","less","ous","ive","ic","ish","ary"];
    const adjectives=new Set(["able","afraid","available","bad","beautiful","big","best","better","blue","careful","certain","clean","clear","common","correct","dark","dangerous","different","difficult","early","easy","enough","expensive","fast","favourite","foreign","free","fresh","full","good","great","heavy","high","honest","huge","important","large","late","little","local","long","main","medical","modern","necessary","new","old","open","other","patient","poor","possible","private","public","real","recent","rich","safe","short","simple","single","small","special","strong","sure","true","whole","white","wonderful","young","accurate","active","additional","alive","ancient","annual","appropriate","average","basic","bright","central","financial","individual","international","likely","messy","neat","nervous","organized","unpleasant","friendly","lovely","lonely","silly","ugly","daily"]);
    if(parts.length===1&&(adjectives.has(key)||suffixes.some(x=>key.endsWith(x))))return 'adjective';
@@ -104,8 +102,17 @@
    if(parts.length===1&&(commonNouns.has(key)||nounSuffixes.some(x=>key.endsWith(x))))return 'noun';
    return 'other';
   }
-  originalWords.forEach((c,i)=>{const target=sourceMap.words[i];if(target!==undefined)combined[target].category=categoryOf(c,'words',i)});
-  originalVerbs.forEach((c,i)=>{const target=sourceMap.verbs[i];if(target!==undefined&&(combined[target].category==='other'||combined[target].category===undefined))combined[target].category=categoryOf(c,'verbs',i)});
+  // Tüm kelime kaynaklarını tek sınıflandırma geçişinde değerlendir.
+  // Açık kategori bilgisi korunur; eksik etiketler fiil kaynağı ve dilsel ipuçlarıyla tamamlanır.
+  const explicitWordCategories=new Map();
+  [...originalWords,...originalVerbs,...spokenSupplement,...contextVocabulary].forEach(card=>{
+   if(card&&card.category)explicitWordCategories.set(normalize(card.front),card.category);
+  });
+  const verbFronts=new Set(originalVerbs.map(card=>normalize(card.front)));
+  combined.forEach(card=>{
+   const key=normalize(card.front),explicit=explicitWordCategories.get(key);
+   card.category=categoryOf({...card,category:explicit},verbFronts.has(key)?'verbs':'words',0);
+  });
   // Bağlaç ve ünlem kartları ayrı filtre yerine Diğer kelimeler grubunda tutulur.
   combined.forEach(c=>{if(['conjunction','interjection'].includes(c.category))c.category='other';});
   decks.words=combined;decks.verbs=[];
@@ -197,6 +204,13 @@
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
    cat.style.display=deck==='words'?'block':'none';q.style.display=deck==='words'?'block':'none';a.style.display=deck==='words'?'block':'none';
+   const categoryLabels={noun:'İsimler',verb:'Fiiller',adjective:'Sıfatlar',adverb:'Zarflar',preposition:'Edatlar',phrasal:'Phrasal verbs',other:'Diğer kelimeler'};
+   const categoryOrder=['noun','verb','adjective','adverb','preposition','phrasal','other'];
+   const availableCategories=new Set(decks.words.map(card=>card.category).filter(Boolean));
+   cat.innerHTML='<option value="all">Tüm kelime türleri</option>';
+   categoryOrder.filter(key=>availableCategories.has(key)).forEach(key=>{
+    const option=document.createElement('option');option.value=key;option.textContent=categoryLabels[key]||key;cat.appendChild(option);
+   });
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
    q.value='';cat.value='all';a.innerHTML='<option value="all">Tüm harfler (A–Z)</option>';
@@ -289,7 +303,11 @@
    const base=decks[deck];
    if(deck==='words'){
     const q=norm($('cardSearch').value.trim()).replace(/[’']/g,''),letter=$('alphaFilter').value,category=$('categoryFilter').value;
-    const rows=base.map((c,i)=>({c,i})).filter(x=>{const key=norm(x.c.front);const searchable=norm(JSON.stringify(x.c)).replace(/[’']/g,'');return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category)});
+    const rows=base.map((c,i)=>({c,i})).filter(x=>{
+     const key=norm(x.c.front);
+     const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
+     return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category);
+    });
     const uniqueRows=uniqueFrontRows(rows);
     uniqueRows.sort((a,b)=>(wordDisplayRank.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(wordDisplayRank.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
     return uniqueRows.map(x=>x.i);
