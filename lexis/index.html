@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./css/app.css?v=9">
 <link rel="stylesheet" href="../css/theme.css?v=6">
 <script src="../shared/data/language-data.js?v=37"></script>
+<script src="../shared/data/lexis-filter-taxonomy.js?v=1"></script>
 <script src="../shared/data/lexis-context-examples.js?v=4"></script>
 <script src="../shared/core/learning-store.js?v=2"></script>
 
@@ -28,7 +29,13 @@
   <input id="cardSearch" class="search" type="search" placeholder="İngilizce veya Türkçe ara..." autocomplete="off">
  </label>
  <label class="filter-control" for="categoryFilter">Kelime türü
-  <select id="categoryFilter" aria-label="Kelime türüne göre filtrele"><option value="all">Tüm kelime türleri</option></select>
+  <select id="categoryFilter" aria-label="Kelime ana grubuna göre filtrele"><option value="all">Tüm kelimeler</option><option value="nonverb">1. İsimler – Sıfatlar – Zarflar</option><option value="verb">2. Fiiller</option></select>
+ </label>
+ <label class="filter-control" for="wordGroupFilter">Konu grubu
+  <select id="wordGroupFilter" aria-label="Dökümandaki konu grubunu seç"><option value="all">Tüm konu grupları</option><option value="A">Grup A — Temel seviye odaklı (A1–A2 ağırlıklı)</option><option value="B">Grup B — Her iki seviyeye uygun (A1–A2 ve B1–B2 dengeli)</option><option value="C">Grup C — Orta seviye odaklı soyut konular (B1–B2 ağırlıklı)</option><option value="unassigned">Henüz konu eşleştirmesi yapılmamış</option></select>
+ </label>
+ <label class="filter-control" for="topicFilter">Alt konu
+  <select id="topicFilter" aria-label="Dökümandaki alt konuyu seç"><option value="all">Tüm alt konular</option></select>
  </label>
  <label class="filter-control" for="frequencyFilter">Kullanım sıklığı
   <select id="frequencyFilter" aria-label="Kullanım sıklığına göre filtrele">
