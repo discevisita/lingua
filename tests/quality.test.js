@@ -1939,3 +1939,11 @@ test("Lexis word search is presented in a separate panel from word filters", () 
   assert.ok(app.includes("wordSearchPanel.style.display=deck==='words'?'block':'none'"));
   assert.ok(app.includes("$('cardSearch').addEventListener('input'"));
 });
+
+
+test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
+  const html = read("lexis/index.html");
+  const sw = read("sw.js");
+  assert.ok(html.includes("./css/app.css?v=10"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=10"));
+});
