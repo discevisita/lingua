@@ -1849,26 +1849,18 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v146")&&sw.includes("./lexis/css/app.css?v=21"));
+ assert.ok(sw.includes("lingua-platform-v147")&&sw.includes("./lexis/css/app.css?v=21"));
 });
 
 
 
-test("All three LINGUA modules use one Pathway-style shared header", () => {
-  const component = read("shared/components/module-header.js");
-  const css = read("css/module-header.css");
-  const sw = read("sw.js");
+test("No learning module contains the removed logo header row", () => {
   for (const file of ["pathway/index.html","lexis/index.html","context/index.html"]) {
     const html = read(file);
-    assert.match(html, /<lingua-module-header/);
-    assert.match(html, /module-header\.css\?v=/);
+    assert.doesNotMatch(html, /lingua-module-header|module-header\.css|module-header\.js/);
   }
-  assert.match(component, /PATHWAY/);
-  assert.match(component, /LEXIS|label/);
-  assert.match(component, /CONTEXT|label/);
-  assert.match(css, /grid-template-columns:minmax\(0,1fr\) minmax\(0,auto\) minmax\(0,1fr\)/);
-  assert.match(sw, /shared\/components\/module-header\.js\?v=3/);
-  assert.match(sw, /css\/module-header\.css\?v=/);
+  const sw = read("sw.js");
+  assert.doesNotMatch(sw, /shared\/components\/module-header|css\/module-header/);
 });
 test("Lexis shows all POS filters inline without an expandable toggle", () => {
   const html=read("lexis/index.html"), app=read("lexis/js/app.js"), css=read("lexis/css/app.css"), sw=read("sw.js");
