@@ -1650,6 +1650,22 @@ test("all new Oxford expansion batches are fully classified, sourced and frequen
 });
 
 
+
+
+test("SUBTLEX-US unmatched cards are documented as exact-form limitations, not silently guessed", () => {
+  const lexicalWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const byFront = new Map(lexicalWindow.DECKS.words.map(card => [String(card.front).trim().toLowerCase(), card]));
+  const expected = ["maximom", "minimom", "TV program", "decision-making", "feel like", "ZIP code", "contactless", "ain't", "half past"];
+  for (const front of expected) {
+    const card = byFront.get(front.toLowerCase());
+    assert.ok(card, "unmatched card remains present: " + front);
+    assert.equal(card.frequencyCount, undefined, "no unverified corpus count may be assigned: " + front);
+    assert.equal(card.frequencySource, undefined, "no false SUBTLEX provenance may be assigned: " + front);
+  }
+  assert.equal(new Set(expected.map(value => value.toLowerCase())).size, expected.length);
+});
+
 test("SUBTLEX-US frequency metadata is populated from the published corpus without guessed values", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
