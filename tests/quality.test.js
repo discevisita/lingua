@@ -258,7 +258,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=25/);
   assert.match(read("context/index.html"), /language-data\.js\?v=25/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=56/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=57/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -538,7 +538,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
   assert.match(read("context/index.html"), /app\.css\?v=5/);
-  assert.match(read("pathway/index.html"), /app\.js\?v=56/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=57/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -702,16 +702,16 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v76/);
+  assert.match(sw, /lingua-platform-v77/);
   assert.match(sw, /language-data\.js\?v=25/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=56/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=57/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
-  assert.match(sw, /pathway\/css\/app\.css\?v=13/);
-  assert.doesNotMatch(sw, /language-data\.js\?v=13|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
+  assert.match(sw, /pathway\/css\/app\.css\?v=14/);
+  assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -776,8 +776,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v76/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=56/);
+  assert.match(sw, /lingua-platform-v77/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=57/);
 });
 
 
@@ -926,12 +926,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.match(read("pathway/index.html"), /app\.js\?v=56/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=57/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v76/);
+  assert.match(sw, /lingua-platform-v77/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=56/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=57/);
 });
 
 
@@ -1085,6 +1085,44 @@ test("Every Pathway lesson provides a retake control after passing and resets on
   assert.match(source, /\$\("resetQuiz"\)\.onclick/);
 });
 
+
+test("A1-01 uses one continuous explanation, ordered examples, aligned Q&A and a final quiz", () => {
+  const source = read("pathway/js/app.js");
+  const rendererStart = source.indexOf("function buildA1Lesson01Content(l){");
+  const rendererEnd = source.indexOf("function buildA1Lesson01QA(){", rendererStart);
+  const renderer = source.slice(rendererStart, rendererEnd);
+  assert.ok(renderer.includes('class="lesson-explanation-window inner-study-window"'));
+  assert.ok(renderer.includes('class="lesson-examples-window inner-study-window"'));
+  assert.ok(renderer.includes("İlk tanışmada konuşmayı nasıl başlatırsın?"));
+  assert.ok(renderer.includes("Kimliğini ve durumunu anlatırken be fiilini kullanırsın."));
+  assert.ok(renderer.includes("Kişisel bilgileri verirken kalıpların anlamını birbirinden ayır."));
+  assert.ok(renderer.includes("Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir."));
+  assert.ok(renderer.includes("Soru sorarken be fiilini öznenin önüne al."));
+  assert.ok(!renderer.includes("AŞAMA"));
+  assert.ok(renderer.indexOf("İlk tanışmada konuşmayı nasıl başlatırsın?") < renderer.indexOf("Kimliğini ve durumunu anlatırken be fiilini kullanırsın."));
+  assert.ok(renderer.indexOf("Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir.") < renderer.indexOf("Soru sorarken be fiilini öznenin önüne al."));
+  assert.ok(renderer.includes('data-speak="'));
+  const qaStart = source.indexOf("function buildA1Lesson01QA(){");
+  const qaEnd = source.indexOf("function openLesson(id){", qaStart);
+  const qa = source.slice(qaStart, qaEnd);
+  assert.ok(qa.includes("Where are you from?"));
+  assert.ok(qa.includes("No, I'm not."));
+  assert.ok(!qa.includes("AŞAMA"));
+  const open = source.slice(source.indexOf("function openLesson(id){"));
+  assert.ok(open.includes('id==="a1-09"?buildA1Lesson01QA()'));
+  assert.ok(open.includes('if(l.id==="a1-09"){'));
+  assert.ok(open.includes('lessonIntro=id==="a1-09"'));
+  assert.ok(open.includes('const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l)'));
+  assert.ok(open.includes('const dialogues=id==="a1-09"?[]:'));
+  const orderStart = source.indexOf('const a1TeachingOrder=[');
+  const orderEnd = source.indexOf("];", orderStart);
+  assert.ok(source.slice(orderStart,orderEnd).includes('"a1-09"'));
+  const quizStart = source.indexOf('"a1-09":[', source.indexOf("const finalAssessmentExpansion"));
+  const quizEnd = source.indexOf('\n"a1-06"', quizStart);
+  const quiz = source.slice(quizStart, quizEnd);
+  assert.equal((quiz.match(/\{q:/g)||[]).length, 1, "A1-01 should retain its one additional reviewed quiz item");
+});
+
 test("Lesson subgroups render as separate inner windows and dialogue audio omits speaker labels", () => {
   const source = read("pathway/js/app.js");
   const dialogueStart = source.indexOf("const dialogueHtml=dialogues.length");
@@ -1139,7 +1177,7 @@ test("A1-10 professions are added to the shared Lexis vocabulary", () => {
 test("A1 lessons include a question-and-answer practice stage after lesson content", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /function buildQuestionAnswerPractice\(questions\)/);
-  assert.match(source, /const qaPracticeHtml=l\.level==="A1"\?buildQuestionAnswerPractice\(l\.conversationQA\|\|lessonQuiz\):""/);
+  assert.match(source, /const qaPracticeHtml=id==="a1-09"\?buildA1Lesson01QA\(\):\(l\.level==="A1"\?buildQuestionAnswerPractice/);
   assert.match(source, /data-qa-reveal/);
   assert.match(source, /Örnek cevabı göster/);
   assert.match(source, /Soru-cevap çalışması/);

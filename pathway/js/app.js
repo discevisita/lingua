@@ -2063,6 +2063,58 @@ function buildQuestionAnswerPractice(questions){
  }).join("")+'</section>';
 }
 
+
+function buildA1Lesson01Content(l){
+ const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const explanation=[
+  "<p><b>İlk tanışmada konuşmayı nasıl başlatırsın?</b> Önce kısa bir selam verirsin. <i>Hi</i> gündelik, <i>Hello</i> ise nötr ve her durumda güvenli bir selamdır. Ardından adını <i>I'm ...</i> veya <i>My name is ...</i> diyerek söylersin. Karşı tarafın adını öğrenmek için <i>What's your name?</i> diye sorabilirsin. İlk kez tanıştığında <i>Nice to meet you.</i> demek doğaldır. <i>I'm</i>, <i>I am</i> ifadesinin konuşmada çok kullanılan kısa biçimidir.</p>",
+  "<p><b>Kimliğini ve durumunu anlatırken be fiilini kullanırsın.</b> İngilizcede <i>be</i> fiilinin biçimi özneye göre değişir: <i>I am</i>, <i>you are</i>, <i>he / she / it is</i>, <i>we are</i> ve <i>they are</i>. Kısaltmalar günlük konuşmada yaygındır: <i>I'm, you're, he's, she's, we're, they're</i>. Be fiili İngilizce cümlede atlanmaz; bu nedenle <i>I'm from Turkey</i> dersin, <i>I from Turkey</i> demezsin.</p>",
+  "<p><b>Kişisel bilgileri verirken kalıpların anlamını birbirinden ayır.</b> Nereli olduğunu <i>I'm from + yer</i> ile, nerede yaşadığını <i>I live in + şehir</i> ile söylersin. Yaşını <i>I'm 28</i> veya <i>I'm 28 years old</i> biçiminde anlatırsın; Türkçedeki gibi <i>I have 28 years</i> denmez. Milliyet sıfatı tek başına kullanılır: <i>I'm Turkish</i>. Meslek veya öğrenci gibi tekil bir rolü isimle söylüyorsan <i>a / an</i> gerekir: <i>I'm a student</i>.</p>",
+  "<p><b>Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir.</b> Böylece <i>I'm not</i>, <i>he isn't</i>, <i>she isn't</i> ve <i>we aren't</i> gibi biçimler oluşur. Burada <i>do / does</i> kullanmazsın; çünkü cümlenin ana fiili be fiilidir. Örneğin <i>She isn't tired</i> doğrudur; <i>She doesn't be tired</i> yanlıştır.</p>",
+  "<p><b>Soru sorarken be fiilini öznenin önüne al.</b> <i>You are ready.</i> cümlesi <i>Are you ready?</i> olur. Bilgi sorularında soru sözcüğü en başta yer alır: <i>Where are you from?</i> ve <i>How old are you?</i> Kısa cevapta özneyle be fiilini korursun: <i>Yes, I am.</i> veya <i>No, I'm not.</i> <i>Yes, I'm</i> tek başına doğru kısa cevap değildir.</p>"
+ ].join("");
+ const examples=[
+  ["Hi!","Selam!"],
+  ["Hello, I'm Ece.","Merhaba, ben Ece."],
+  ["What's your name?","Adın ne?"],
+  ["Nice to meet you.","Tanıştığıma memnun oldum."],
+  ["I'm ready.","Hazırım."],
+  ["She's from Turkey.","O Türkiye'den."],
+  ["We're students.","Biz öğrenciyiz."],
+  ["They're here.","Onlar burada."],
+  ["I'm from Ankara.","Ankara'danım."],
+  ["I'm 28 years old.","28 yaşındayım."],
+  ["I live in Boston.","Boston'da yaşıyorum."],
+  ["I'm a student.","Öğrenciyim."],
+  ["I'm Turkish.","Türküm."],
+  ["I'm not from the US.","ABD'den değilim."],
+  ["She isn't tired.","O yorgun değil."],
+  ["Are you a student?","Öğrenci misin?"],
+  ["Yes, I am. / No, I'm not.","Evet. / Hayır."],
+  ["Where are you from?","Nerelisin?"],
+  ["How old are you?","Kaç yaşındasın?"]
+ ];
+ const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+safe(item[1])+'</span></article>').join("");
+ return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="a1Lesson01Explanation"><h3 id="a1Lesson01Explanation">Konu anlatımı</h3><p class="lesson-outcome"><b>Bu dersin sonunda:</b> '+safe(l.goal)+'</p>'+explanation+'</section>'+
+  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler ve Türkçe karşılıkları</h3><p class="lesson-window-intro">Örnekler, konu anlatımındaki sırayı izler. Her cümleyi önce kendin oku; ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+'</section>';
+}
+function buildA1Lesson01QA(){
+ const items=[
+  ["You meet someone for the first time. Give a natural greeting.","Hi! / Hello!","Hi gündelik, Hello nötr bir selamdır."],
+  ["Introduce yourself using your first name.","Hi, I'm Alex.","I'm ... kendini tanıtmanın kısa ve doğal yoludur."],
+  ["Ask the other person's name.","What's your name?","What's, What is ifadesinin doğal kısaltmasıdır."],
+  ["Complete: I ___ from Turkey.","am","I öznesiyle am kullanılır."],
+  ["Complete: She ___ my friend.","is","She öznesiyle is kullanılır."],
+  ["Complete: They ___ here.","are","They öznesiyle are kullanılır."],
+  ["Say that you are not from the United States.","I'm not from the United States.","Not, be fiilinden sonra gelir."],
+  ["Ask someone where they are from.","Where are you from?","Where soru sözcüğü başta, are ise öznenin önündedir."],
+  ["Ask someone's age.","How old are you?","Yaş sormanın doğal kalıbı How old are you? şeklindedir."],
+  ["Someone asks, “Are you a student?” Give a short negative answer.","No, I'm not.","Kısa cevapta özne ve be fiili korunur."]
+ ];
+ const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ return '<section class="lesson-qa-practice inner-study-window" aria-labelledby="a1Lesson01QA"><h3 id="a1Lesson01QA">Soru-cevap çalışması</h3><p>Her soruya önce kendin, mümkünse sesli cevap ver. Ardından örnek cevabı aç ve cümle yapısını incele.</p>'+items.map((item,i)=>'<article class="lesson-qa-item"><p class="lesson-qa-label">SORU '+(i+1)+'</p><p class="lesson-qa-question" lang="en-US">'+safe(item[0])+'</p><button type="button" class="btn secondary" data-qa-reveal aria-expanded="false" aria-controls="a1Lesson01Answer'+i+'">Örnek cevabı göster</button><div class="lesson-qa-answer" id="a1Lesson01Answer'+i+'" hidden><p><b>Örnek cevap:</b> <span lang="en-US">'+safe(item[1])+'</span></p><p>'+safe(item[2])+'</p></div></article>').join("")+'</section>';
+}
+
 function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
  const levelLessons=lessons.filter(x=>x.level===l.level);
@@ -2073,11 +2125,11 @@ function openLesson(id){
  activeLesson=id;syncGlobalBack();progress[id]=progress[id]||{};progress[id].started=true;save();
  const baseQuiz=getLessonQuiz(l);
   const lessonQuiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
- const phraseBank=phraseBanks[id]||[];
- const fourSkillHtml=buildFourSkillPractice(l);
- const qaPracticeHtml=l.level==="A1"?buildQuestionAnswerPractice(l.conversationQA||lessonQuiz):"";
- const dialogues=modelDialogues[id]||[];
- const listeningItems=listeningPractice[id]||[];
+ const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[]);
+ const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l);
+ const qaPracticeHtml=id==="a1-09"?buildA1Lesson01QA():(l.level==="A1"?buildQuestionAnswerPractice(l.conversationQA||lessonQuiz):"");
+ const dialogues=id==="a1-09"?[]:(modelDialogues[id]||[]);
+ const listeningItems=id==="a1-09"?[]:(listeningPractice[id]||[]);
  const listeningHtml=listeningItems.length?'<section class="listening-practice"><h3>Dinleme çalışması</h3>'+listeningItems.map((item,i)=>'<article class="listening-item"><b>Dinleme '+(i+1)+': '+item.title+'</b><div class="listening-transcript" lang="en-US" id="listenTranscript'+i+'">'+item.text+'</div><div class="listening-controls"><button type="button" data-listen-transcript="'+i+'" aria-expanded="true" aria-controls="listenTranscript'+i+'">Metni gizle</button><button type="button" data-listen-play="'+i+'">Dinle</button><button type="button" data-listen-answer="'+i+'" aria-expanded="false" aria-controls="listenAnswer'+i+'">Cevabı göster</button></div><p class="listening-question" lang="en-US">'+item.question+'</p><p class="listening-answer" lang="en-US" id="listenAnswer'+i+'" hidden>Kontrol: '+item.answer+'</p></article>').join("")+'</section>':"";
  const dialogueSpeechText=value=>{const text=String(value||"");const colon=text.indexOf(":");return colon>=0&&colon<32?text.slice(colon+1).trim():text.trim();};
  const dialogueHtml=dialogues.length
@@ -2093,14 +2145,20 @@ const phraseBankHtml=phraseBank.length
  const topicButtons=l.topics.map((t,i)=>'<button type="button" class="topic-button '+(i===0?"active":"")+'" data-lesson-topic="'+i+'" aria-pressed="'+(i===0?"true":"false")+'" aria-controls="lessonTopicContent">' +t+'</button>').join("");
  $("lessonDetail").classList.add("open");
  $("lessonDetail").setAttribute("aria-labelledby","lessonTitle");
- const lessonIntro=l.level==="A1"
-  ? '<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2><div class="lesson-opening"><b>Bu dersin sonunda</b><p>'+(l.goal||l.cardDescription)+'</p><p class="lesson-sequence-note">Önce açıklamayı oku, sonra örnekleri incele. Her adımın sonunda verilen görevi yap; en son ders testini çöz.</p></div>'
-  : '<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2><p><b>Ders hedefi:</b> '+l.goal+'</p><div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div>';
+ const lessonIntro=id==="a1-09"
+  ? '<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2>'
+  : l.level==="A1"
+   ? '<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2><div class="lesson-opening"><b>Bu dersin sonunda</b><p>'+(l.goal||l.cardDescription)+'</p><p class="lesson-sequence-note">Önce açıklamayı oku, sonra örnekleri incele. Her adımın sonunda verilen görevi yap; en son ders testini çöz.</p></div>'
+   : '<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div><h2 id="lessonTitle" tabindex="-1">'+l.title+'</h2><p><b>Ders hedefi:</b> '+l.goal+'</p><div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div>';
  const topicNavigation=l.level==="A1"?"":'<h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div>';
  $("lessonDetail").innerHTML=lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+qaPracticeHtml+phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml+'<div class="quiz"><h3>Ders sonu testi</h3><p>'+lessonQuiz.length+' çoktan seçmeli soru. Her soru eşit puan değerindedir; 70/100 başarı puanına ulaştığında ders tamamlanır.</p><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite"></div></div><button type="button" class="lesson-return bottom lesson-bottom-back" data-return-level><span class="return-corner return-corner-left"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span><span class="bottom-back-label">'+l.level+' derslerine dön</span><span class="return-corner return-corner-right"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span></button>';
  lessonPanel.scrollTop=0;
  $("lessonTitle").focus();
  function showTopic(index){
+  if(l.id==="a1-09"){
+   $("lessonTopicContent").innerHTML=buildA1Lesson01Content(l);
+   return;
+  }
   if(l.level==="A1"){
    const safeText=value=>String(value??"");
    const sections=[];
