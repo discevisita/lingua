@@ -1414,3 +1414,10 @@ html body>.module-shell{
 
 /* Revealable Turkish translations in A1/A2 lesson examples */
 .sentence-translation-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:8px}.sentence-translation-row .sentence-tr{margin:0}.translation-toggle{border:1px solid var(--line,#53647f);border-radius:8px;background:transparent;color:inherit;padding:6px 11px;font:inherit;font-size:.88em;cursor:pointer}.translation-toggle:focus-visible{outline:2px solid var(--accent,#8fb5e8);outline-offset:2px}
+
+/* The three A1/A2 lesson stages are sibling windows; no outer frame is added. */
+.lesson-explanation-window,.lesson-examples-window,.quiz{box-sizing:border-box;margin:14px 0;padding:16px;border:1px solid #52627e;border-radius:14px;background:linear-gradient(145deg,#252f46,#171e2c);box-shadow:0 7px 20px rgba(0,0,0,.16)}
+.lesson-explanation-window>h3,.lesson-examples-window>h3,.quiz>h3{margin:0 0 13px;color:#f5f7ff;font-size:17px;line-height:1.35}
+.lesson-explanation-window>p,.lesson-examples-window>p,.quiz>p{line-height:1.7}
+.lesson-practice-block{border:0;border-top:1px solid #465875;border-radius:0;background:transparent;box-shadow:none;padding:14px 0 0;margin-top:14px}
+.lesson-practice-block h4{font-size:14px;color:#c9d8ef}
