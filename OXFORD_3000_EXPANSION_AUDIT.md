@@ -9,7 +9,7 @@
 
 ## Curated batches
 
-Added 150 candidate headwords in three curated batches of 50. Each card includes:
+Added 175 candidate headwords in four curated batches (50, 50, 50 and 25). Each card includes:
 - American-English headword and Oxford CEFR level
 - reviewed Turkish meaning
 - natural American-English example sentence and accurate Turkish translation
@@ -20,12 +20,13 @@ Batch tags:
 - `2026-12-08`: first 50
 - `2026-12-08-02`: second 50
 - `2026-12-08-03`: third 50
+- `2026-12-08-04`: fourth 25
 
-The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 150-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
+The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 175-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
 
 ## Coverage baseline
 
-The current structured transcription contains 3,049 Oxford3000 keys, of which 2,979 are common-to-both-editions or US-specific after excluding UK-only records. A vocabulary-only comparison across Lexis words, verbs, spoken supplement, daily patterns, basic structures, pronoun cards and Context vocabulary found 1,370 missing candidates before batch 3. After adding the third batch, 1,320 candidates remain in that transcription.
+The current structured transcription contains 3,049 Oxford3000 keys, of which 2,979 are common-to-both-editions or US-specific after excluding UK-only records. A vocabulary-only comparison across Lexis words, verbs, spoken supplement, daily patterns, basic structures, pronoun cards and Context vocabulary found 1,370 missing candidates before batch 3. After adding the fourth batch, 1,293 candidates remain in the current shared-collection comparison (1,686 covered of 2,979).
 
 This is a provisional candidate-work count, not a certification of full Oxford coverage. The official American-English PDF is the authority. The 21-headword discrepancy between the transcription's US-eligible set and the official 3,000-word standard, as well as headword/sense, part-of-speech and spelling variants, remains open for final reconciliation. The earlier provisional 1,369 count is superseded by this reproducible 1,370 pre-batch figure.
 
@@ -37,3 +38,6 @@ This is a provisional candidate-work count, not a certification of full Oxford c
 4. Write a natural American-English example and an accurate Turkish translation.
 5. Add the correct Lexis category and SUBTLEX-US frequency count where available.
 6. Rebuild and test the frequency priority, uniqueness, data references, and asset cache versions.
+
+
+The fourth batch adds 25 additional missing high-frequency headwords. The official Oxford American-English PDF remains the final authority; the structured transcription's 21-headword discrepancy and sense/spelling reconciliation are still open, so coverage remains provisional.
