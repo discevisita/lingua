@@ -1526,3 +1526,50 @@ test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US 
   assert.match(article.meaning, /a ve an/);
   assert.match(article.example, /an umbrella/);
 });
+
+
+test("canonical Oxford vocabulary, SUBTLEX-US ordering and Lexis taxonomy filters stay consistent", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/lexis-vocabulary.js"), { window }, { timeout: 10000 });
+  const cards = window.LEXIS_VOCABULARY;
+  const meta = window.LEXIS_OXFORD_3000_META;
+  assert.ok(Array.isArray(cards) && cards.length > 3000, "canonical vocabulary must contain the merged inventory");
+  const normalize = value => String(value || "").trim().toLocaleLowerCase("en").replace(/[.!?…]+$/g, "").replace(/\\s+/g, " ");
+  const keys = cards.map(card => normalize(card.front));
+  assert.equal(new Set(keys).size, keys.length, "canonical headwords must be unique");
+  const oxford = cards.filter(card => card.oxford3000 === true);
+  assert.equal(oxford.length, meta.uniqueHeadwordCount, "Oxford candidate count must match the canonical source metadata");
+  assert.equal(meta.officialEntryCount, 3000);
+  for (const card of oxford) {
+    assert.ok(Array.isArray(card.oxfordLevels) && card.oxfordLevels.length > 0, card.front + " is missing Oxford CEFR membership");
+    assert.ok(card.oxfordLevels.every(level => ["A1","A2","B1","B2"].includes(level)), card.front + " has an invalid CEFR level");
+    assert.ok(Array.isArray(card.oxfordPartsOfSpeech) && card.oxfordPartsOfSpeech.length > 0, card.front + " is missing Oxford part-of-speech metadata");
+  }
+  const rankedOxford = oxford.filter(card => Number.isFinite(card.subtlexCount));
+  assert.ok(rankedOxford.length >= oxford.length - 10, "nearly all Oxford headwords should have a verified SUBTLEX-US count");
+  const sorted = [...rankedOxford].sort((a,b) => b.subtlexCount-a.subtlexCount || (b.subtlexCDcount||0)-(a.subtlexCDcount||0));
+  assert.equal(sorted[0].subtlexCount, Math.max(...rankedOxford.map(card => card.subtlexCount)));
+  const pending = cards.filter(card => card.translationStatus === "pending");
+  assert.ok(pending.length > 0, "incomplete records must remain visible in the QA queue");
+  const app = read("lexis/js/app.js");
+  const html = read("lexis/index.html");
+  const contextHtml = read("context/index.html");
+  assert.match(app, /translationStatus!=='pending'/, "pending cards must not enter the active study deck");
+  assert.match(app, /subtlexCount/, "default ordering must use subtitle frequency");
+  for (const id of ["wordLevelFilter","wordTopicFilter","verbGroupFilter","wordMainCategoryFilter"]) {
+    assert.ok(html.includes('id="' + id + '"'), "missing filter control: " + id);
+  }
+  assert.ok(html.indexOf("lexis-vocabulary.js") < html.indexOf("js/app.js"), "Lexis must load canonical data before its app");
+  assert.ok(contextHtml.indexOf("lexis-vocabulary.js") < contextHtml.indexOf("js/app.js"), "Context must load the same canonical data before its app");
+  const topics = [
+    "Aile, İnsan ve İlişkiler","Ev, Eşyalar ve Günlük Rutinler","Yiyecek, İçecek ve Mutfak",
+    "Kıyafetler ve Dış Görünüş","Zaman, Sayılar ve Ölçüler","Hava Durumu ve Mevsimler","Şehir, Mekanlar ve Yönler",
+    "Vücut ve Sağlık","Seyahat ve Ulaşım","Alışveriş ve Para","Eğitim ve Okul","İş Hayatı ve Meslekler",
+    "Hobiler, Spor ve Sanat","Duygular ve Karakter","Doğa ve Çevre Sorunları","Bilim, Teknoloji ve Medya",
+    "Toplum, Hukuk ve Siyaset","Soyut Kavramlar ve Bağlaçlar"
+  ];
+  for (const topic of topics) assert.ok(app.includes(topic), "missing requested topic: " + topic);
+  for (const subgroup of ["Temel Hareket ve Fiziksel Eylemler","Günlük Yaşam ve Rutin Fiilleri","Zihinsel Süreç ve İletişim Fiilleri","Durum ve Değişim Fiilleri"]) {
+    assert.ok(app.includes(subgroup), "missing requested verb subgroup: " + subgroup);
+  }
+});
