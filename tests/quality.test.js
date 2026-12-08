@@ -1273,7 +1273,7 @@ test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish
   assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
   assert.ok(source.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
   const firstPaneRender = source.indexOf("} showTopic(0);");
-  const titleFocus = source.indexOf('$("lessonTitle")?.focus();');
+  const titleFocus = source.indexOf('if($("lessonTitle"))$("lessonTitle").focus();');
   assert.ok(firstPaneRender >= 0 && titleFocus > firstPaneRender, "lesson title focus must happen only after A1/A2 explanation and example panes are inserted");
   assert.ok(source.includes('data-translation-toggle'));
   assert.ok(source.includes('Türkçeyi göster'));
