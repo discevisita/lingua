@@ -353,8 +353,9 @@
    if(type==='other')return card.otherGroup||(pos==='preposition'?'Prepositions':pos==='conjunction'?'Conjunctions & Linking Words':pos==='interjection'?'Interjections':pos==='grammar'?'Grammar & Function Words':'Other Items');
    return null;
   }
+  let semanticGroupsExpanded=true;
   function renderSemanticFilterGroups(){
-   const type=$('semanticFilterType').value,container=$('semanticFilterGroups');
+   const type=$('semanticFilterType').value,container=$('semanticFilterGroups'),toggle=$('semanticFilterGroupsToggle');
    if(!container)return;
    container.replaceChildren();
    const groups=semanticGroupsByType[type]||[];
@@ -365,7 +366,10 @@
     const caption=document.createElement('span');caption.textContent=group;
     label.append(input,caption);container.appendChild(label);
    });
-   container.style.display=type==='all'||!available.length?'none':'grid';
+   if(type!=='all')semanticGroupsExpanded=true;
+   const hasGroups=type!=='all'&&available.length>0;
+   container.style.display=hasGroups&&semanticGroupsExpanded?'grid':'none';
+   if(toggle){toggle.style.display=hasGroups?'inline-flex':'none';toggle.textContent=semanticGroupsExpanded?'Alt grupları gizle':'Alt grupları göster';toggle.setAttribute('aria-expanded',String(semanticGroupsExpanded));}
    const audit=$('semanticFilterAudit');
    if(audit&&type!=='all'&&!available.length)audit.textContent='Bu kelime türü için henüz alt grup bulunamadı.';
    else if(audit){const unresolved=combined.filter(card=>semanticPOS(card)==='unclassified').length;audit.textContent=unresolved?unresolved+' kelime türü doğrulanmayı bekliyor; tüm kelimeler görünümünde korunur.':'';}
@@ -472,7 +476,8 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-  $('semanticFilterType').addEventListener('change',()=>{selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
+  $('semanticFilterGroupsToggle').addEventListener('click',()=>{semanticGroupsExpanded=!semanticGroupsExpanded;const container=$('semanticFilterGroups'),toggle=$('semanticFilterGroupsToggle');container.style.display=semanticGroupsExpanded?'grid':'none';toggle.textContent=semanticGroupsExpanded?'Alt grupları gizle':'Alt grupları göster';toggle.setAttribute('aria-expanded',String(semanticGroupsExpanded))});
+  $('semanticFilterType').addEventListener('change',()=>{selectedSemanticGroups.clear();semanticGroupsExpanded=true;renderSemanticFilterGroups();idx=null;render()});
   $('semanticFilterGroups').addEventListener('change',e=>{if(!e.target.matches('input[type="checkbox"]'))return;const value=e.target.value;if(e.target.checked)selectedSemanticGroups.add(value);else selectedSemanticGroups.delete(value);idx=null;render()});
   $('semanticFilterClear').addEventListener('click',()=>{$('semanticFilterType').value='all';selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
   $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
