@@ -1141,11 +1141,11 @@ test("Lesson subgroups render as separate inner windows and dialogue audio omits
 test("PATHWAY lesson rendering omits the removed extra skill sections", () => {
   const source = read("pathway/js/app.js");
   const open = source.slice(source.indexOf("function openLesson(id){"));
-  assert.ok(open.includes("qaPracticeHtml+'<div class=\"quiz\"><h3>Ders sonu testi</h3>"), "Q&A must lead directly to the end-of-lesson test");
+  assert.ok(!open.includes("qaPracticeHtml"), "A1/A2 must not render a Q&A stage");
   assert.ok(!open.includes("phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml"), "removed sections must not appear between the four agreed stages");
   assert.ok(!open.includes("listeningHtml+fourSkillHtml"), "no listening or four-skill panel may be rendered");
   assert.ok(source.includes("function buildA1LessonContent(l){"), "A1 explanation and examples remain");
-  assert.ok(source.includes("function buildA1QuestionAnswerPractice(l){"), "A1 guided Q&A remains");
+  assert.ok(!source.includes("function buildA1QuestionAnswerPractice(l){"), "A1/A2 Q&A renderer is removed");
   assert.ok(source.includes("function checkQuiz(l){"), "the end-of-lesson test remains functional");
 });
 
@@ -1187,7 +1187,7 @@ test("A1-1 greeting lesson is first, focused, and has its own communicative prac
   }
 });
 
-test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage format", () => {
+test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed three-stage format", () => {
   const source = read("pathway/js/app.js");
   const dataStart = source.indexOf("const a2CoreLessons=") + "const a2CoreLessons=".length;
   const dataEnd = source.indexOf("];", dataStart) + 1;
@@ -1199,8 +1199,9 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage fo
   assert.ok(!source.includes("lesson.quiz.push"), "A2 assessments must not append generic cross-topic questions");
   for (const lesson of lessons) {
     assert.equal(lesson.units.length, 1, lesson.title + " should have a structured explanation unit");
-    assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m && lesson.units[0].t);
-    assert.equal(lesson.units[0].x.length, 4, lesson.title + " should have four bilingual examples");
+    assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m);
+    assert.ok(!("t" in lesson.units[0]), lesson.title + " must not retain a Q&A task");
+    assert.ok(lesson.units[0].x.length >= 4, lesson.title + " should have at least four bilingual examples");
     assert.equal(lesson.quiz.length, 5, lesson.title + " should have exactly five authored assessment questions");
     for (const question of lesson.quiz) {
       assert.ok(question.a >= 0 && question.a < question.opts.length);
@@ -1209,6 +1210,7 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage fo
     }
   }
   assert.ok(source.includes('const isCoreLesson=isA1||isA2;'), "A2 should use the same lesson content windows as A1");
-  assert.ok(source.includes('(isA2?buildA1QuestionAnswerPractice(l):"")'), "A2 should include guided question-and-answer practice");
+  assert.ok(!source.includes("buildA1QuestionAnswerPractice"), "A2 should not include a repeated Q&A stage");
+  assert.ok(!source.includes("Soru-cevap çalışması"), "A2 should not include a Q&A heading");
   assert.ok(source.includes('if(l.level==="A1"||l.level==="A2")'), "A2 should render the same explanation and example windows");
 });
