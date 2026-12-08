@@ -84,37 +84,21 @@ button:not(:disabled):active{transform:translateY(1px)}
 }
 @media(max-width:370px){.module-shell .course-grid{grid-template-columns:1fr}}
 
-/* Larger, clearly readable centered LINGUA logo band across all three modules. */
+/* Clickable LINGUA logo header shared by all learning modules. */
 .module-brand-bar{
-  position:relative;
-  left:50%;
-  width:100vw;
-  max-width:none;
-  min-height:0;
-  height:auto;
-  margin:0 0 18px;
-  padding:0;
-  transform:translateX(-50%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  line-height:0;
-  background:#061b4b;
-  border-bottom:1px solid rgba(145,184,255,.22);
-  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  position:relative;left:50%;width:100vw;max-width:none;margin:0 0 18px;padding:0;
+  transform:translateX(-50%);display:flex;align-items:center;justify-content:center;
+  line-height:0;background:#061b4b;border-bottom:1px solid rgba(145,184,255,.22);
+  box-shadow:0 8px 24px rgba(0,0,0,.18)
 }
+.module-brand-bar a{display:block;width:100%;text-align:center;line-height:0;text-decoration:none}
+.module-brand-bar a:focus-visible{outline:3px solid #9bbaff;outline-offset:-4px}
+.module-brand-bar a:hover img{filter:brightness(1.08)}
 .module-brand-bar img{
-  display:block;
-  width:auto;
-  height:auto;
-  max-width:min(47vw,280px);
-  max-height:75px;
-  margin:0;
-  object-fit:contain;
-  object-position:center;
+  display:block;width:auto;height:auto;max-width:min(94vw,780px);
+  max-height:clamp(100px,24vw,220px);margin:0 auto;object-fit:contain;object-position:center
 }
 @media(max-width:700px){
-  .module-brand-bar{min-height:0;height:auto;padding:0;margin-bottom:14px}
-  .module-brand-bar img{max-width:47vw;max-height:56px}
+  .module-brand-bar{margin-bottom:14px}
+  .module-brand-bar img{max-width:94vw;max-height:clamp(120px,28vw,210px)}
 }
-@media(max-width:370px){.module-brand-bar img{max-width:48vw;max-height:49px}}
