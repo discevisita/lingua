@@ -17,11 +17,11 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 
 ## Frequency ordering
 
-- `WORD_DISPLAY_PRIORITY` contains 2,345 unique entries after four Oxford batches.
+- `WORD_DISPLAY_PRIORITY` contains 2,370 unique entries after five Oxford batches.
 - Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
 - The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
-- The 2,007 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
+- The 2,032 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
 
 ## Duplicate and identity checks
 
@@ -55,7 +55,7 @@ A case-sensitive cross-check initially flagged `sunday` and `parmesan` as missin
 
 ## 8 December Oxford batch 3
 
-Added 50 further American-English Oxford 3000 candidate cards to Lexis, bringing the curated expansion total to 150 and the word deck to 1,533 records. Each new card has a reviewed Turkish meaning, a natural American-English example and translation, CEFR and part-of-speech metadata, plus a raw SUBTLEX-US count. The 50 terms were selected from the remaining US-eligible candidate transcription by descending SUBTLEX-US raw count. The 1,982 corpus-ranked single-word entries remained in descending raw-count order; the priority array contained 2,320 unique entries at the end of batch 3.
+Added 50 further American-English Oxford 3000 candidate cards to Lexis, bringing the curated expansion total to 150 and the word deck to 1,533 records. Each new card has a reviewed Turkish meaning, a natural American-English example and translation, CEFR and part-of-speech metadata, plus a raw SUBTLEX-US count. The 50 terms were selected from the remaining US-eligible candidate transcription by descending SUBTLEX-US raw count. The 2,032 corpus-ranked single-word entries remained in descending raw-count order; the priority array contained 2,320 unique entries at the end of batch 3.
 
 Coverage reconciliation is still provisional. The structured transcription currently exposes 2,979 entries marked common-to-both-editions or US-specific, while the official Oxford American-English PDF is described as the Oxford 3000. The vocabulary-only cross-check (word, verb, spoken, daily-pattern, structure, pronoun and Context vocabulary collections; excluding full-sentence fronts as evidence of standalone vocabulary coverage) found 1,370 missing candidates before batch 3 and 1,320 after it. This supersedes the earlier provisional 1,369 estimate by one candidate. The remaining difference between the transcription and the official 3,000-word standard, including headword/sense and spelling reconciliation, must be resolved before claiming complete Oxford coverage.
 
@@ -65,10 +65,17 @@ Coverage reconciliation is still provisional. The structured transcription curre
 - Added 25 further missing American-English Oxford headwords: `grab`, `art`, `fighting`, `favor`, `wall`, `force`, `normal`, `jump`, `nose`, `sun`, `professor`, `thousand`, `fear`, `tape`, `suit`, `holy`, `involved`, `nine`, `pop`, `whether`, `dirty`, `cat`, `prison`, `cry`, and `smoke`.
 - Each entry was checked against the Oxford headword/level/POS transcription and the SUBTLEX-US raw count, then given a reviewed Turkish meaning and example.
 - The shared-database coverage comparison rises from 1,661 to 1,686 of 2,979 US-eligible transcription headwords; 1,293 remain for review. This is a candidate coverage measure, not a claim of official-list completion.
-- The current Lexis word deck contains 1,558 records, including 175 Oxford-tagged cards. `WORD_DISPLAY_PRIORITY` contains 2,345 unique entries: 2,007 SUBTLEX-US-ranked single words, 17 single words absent from that corpus, and 321 multiword entries.
+- The current Lexis word deck contains 1,558 records, including 175 Oxford-tagged cards. `WORD_DISPLAY_PRIORITY` contains 2,345 unique entries: 2,032 SUBTLEX-US-ranked single words, 17 single words absent from that corpus, and 321 multiword entries.
 
 ### Official Oxford source check for batch 4
 
 All 25 batch-4 headwords were located in Oxford's official [American English Oxford 3000 by CEFR level PDF](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf). The CEFR level and selected part of speech on each card match the official entry: `grab` B2 verb; `art` A1 noun; `fighting` B1 noun; `favor` B1 noun; `wall` A1 noun; `force` B1 noun; `normal` A2 adjective; `jump` A2 verb; `nose` A1 noun; `sun` A1 noun; `professor` A2 noun; `thousand` A1 number; `fear` A2 noun; `tape` B1 noun; `suit` A2 noun; `holy` B2 adjective; `involved` B1 adjective; `nine` A1 number; `pop` A2 noun; `whether` B1 conjunction; `dirty` A1 adjective; `cat` A1 noun; `prison` A2 noun; `cry` A2 verb; and `smoke` A2 noun.
 
 The official PDF also lists alternate parts of speech for nine of these headwords: `favor` (B2 verb), `force` (B1 verb), `normal` (B1 noun), `jump` (A2 noun), `fear` (B1 verb), `suit` (B1 verb), `pop` (A2 adjective), `cry` (B2 noun), and `smoke` (A2 verb). The current single-card representation records the selected sense only. Full multi-sense / multi-POS coverage remains an open Stage 2 editorial and data-model task; these alternate senses must not be silently treated as already covered.
+
+
+## Oxford 3000 batch 5 — 8 December 2026
+
+- Added 25 headwords: `arm`, `tree`, `foot`, `south`, `hat`, `north`, `awful`, `sad`, `roll`, `beginning`, `grand`, `upon`, `twice`, `whose`, `chicken`, `spot`, `reading`, `detective`, `glass`, `type`, `west`, `wine`, `rid`, `arms`, and `arrest`.
+- The current word deck contains 1,583 cards; the five curated batches contain 200 Oxford-tagged records.
+- The current provisional comparison rises to 1,711 of 2,979 US-eligible candidate headwords, leaving 1,268 for editorial review and reconciliation.
