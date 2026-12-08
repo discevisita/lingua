@@ -79,6 +79,21 @@ test("canonical language data and Context stories have valid structure", () => {
   }
 });
 
+test("Lexis word filters use explicit categories and never infer part of speech from array positions", () => {
+  const source = read("lexis/js/app.js");
+  const html = read("lexis/index.html");
+  assert.match(source, /const explicitWordCategories=new Map\(\)/);
+  assert.match(source, /const verbFronts=new Set\(originalVerbs\.map/);
+  assert.match(source, /categoryOrder=\['noun','verb','adjective','adverb','preposition','phrasal','other'\]/);
+  assert.match(source, /searchable=norm\(\[x\.c\.front,x\.c\.meaning,x\.c\.example,x\.c\.translation\]/);
+  assert.doesNotMatch(source, /index>=462|index<=250|verbIndex>0/);
+  assert.match(html, /id="categoryFilter"/);
+  assert.match(html, /id="cardSearch"/);
+  assert.match(html, /id="alphaFilter"/);
+  assert.match(html, /id="wordSortFilter"/);
+  assert.match(source, /wordSortFilter.*alphabetical/);
+});
+
 test("shared learning store isolates modules, clones values, and migrates legacy progress", () => {
   const values = new Map();
   const localStorage = {
