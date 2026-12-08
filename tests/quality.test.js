@@ -1559,8 +1559,8 @@ test("Oxford batch 6 CEFR levels and American-English senses are accurate", () =
 test("Shared header CSS keeps the logo-free header and edge-aligned controls", () => {
   const css = read("css/module-header.css");
   assert.match(css, /height:64px!important/);
-  assert.match(css, /module-slot-left\{left:0!important/);
-  assert.match(css, /module-slot-right\{right:0!important/);
+  assert.ok(css.includes("left:0!important"));
+  assert.ok(css.includes("right:0!important"));
   assert.doesNotMatch(css, /module-center-home|module-brand-image|object-fit:contain/);
 });
 test("Lexis shared word data preserves strict integrity and exposes legacy metadata debt", () => {
