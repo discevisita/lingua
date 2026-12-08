@@ -19,7 +19,7 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 
 - `WORD_DISPLAY_PRIORITY` contains 2,445 unique entries after seven Oxford batches.
 - Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
-- The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
+- The 17 unranked single-word entries have no SUBTLEX-US match and retain their reviewed positions; the 321 multiword expressions are kept in their separate reviewed order.
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
 - The 2,107 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
 
@@ -108,7 +108,7 @@ The official PDF also lists alternate parts of speech for nine of these headword
 
 ## Batch 6 final CEFR/POS and American usage pass
 
-- Corrected Oxford levels for the selected senses: `note` A1 noun, `warm` A1 adjective, `treat` B2 verb, `van` B2 noun, and `tight` B2 adjective.
+- Corrected Oxford levels for the selected senses: `note` A1 noun, `warm` A1 adjective, `treat` B1 verb, `van` B2 noun, and `tight` B1 adjective.
 - Reworked `shop` as the A1 noun in the natural US expression `coffee shop`; the example and Turkish translation now match that use.
 - Added regression tests for these five CEFR corrections and the American-English example.
 
