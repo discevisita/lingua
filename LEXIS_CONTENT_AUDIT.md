@@ -144,3 +144,8 @@ This follow-up adds an explicit regression test to prevent future edits from ass
 - Preserved both existing stable card IDs and their positions in the shared display-priority array.
 - No SUBTLEX-US frequency count or CEFR/POS label was invented. These two corrected forms remain in the unscored review set until an exact corpus match and sense-level metadata can be verified from source data.
 - The nine unscored records therefore remain nine; the two spelling errors have been fixed, not falsely presented as frequency-resolved.
+
+
+### Official Oxford CEFR verification for corrected headwords
+
+The official American-English Oxford 3000 PDF lists both `maximum` and `minimum` with adjective and noun senses at B2. Their Lexis cards now carry B2 and the adjective category because the authored examples (`maximum capacity`, `minimum age`) teach the adjective use. The noun senses remain noted for clarity. This is a verified CEFR/POS correction; it does not assign an unverified SUBTLEX-US count.
