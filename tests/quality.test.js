@@ -1427,7 +1427,7 @@ test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-rank
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
-  assert.equal(cards.length, 225, "the five curated Oxford batches should contain 225 cards");
+  assert.equal(cards.length, 250, "the five curated Oxford batches should contain 225 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-03").length, 50, "the third curated Oxford batch should contain 50 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-04").length, 25, "the fourth curated Oxford batch should contain 25 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-05").length, 50, "the fifth curated Oxford batch should contain 50 cards");
@@ -1518,4 +1518,25 @@ test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US 
   assert.equal(article.id, "lingua-words-1kp5uex");
   assert.match(article.meaning, /a ve an/);
   assert.match(article.example, /an umbrella/);
+});
+
+
+test("Oxford 3000 batch 6 adds 25 complete American-English cards in SUBTLEX-US order", () => {
+  const window = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-06");
+  const expected = ["dancing","closed","bomb","note","shop","band","magic","copy","warm","pregnant","treat","everywhere","van","cup","taste","hardly","beg","duty","tight","bottle","flying","united","moon","hero","asleep"];
+  assert.deepEqual(Array.from(cards, card => card.front), expected);
+  assert.equal(cards.length, 25);
+  for (const card of cards) {
+    assert.equal(card.source, "Oxford 3000 (American English)");
+    assert.equal(card.oxford3000, true);
+    assert.ok(card.meaning && card.example && card.translation && card.category && card.level && card.id);
+    assert.ok(card.frequencyCount > 0 && card.frequencySource === "SUBTLEX-US");
+  }
+  const rank = new Map(window.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
+  const ordered = [...cards].sort((a,b) => b.frequencyCount-a.frequencyCount || a.front.localeCompare(b.front,"en"));
+  for (let i=1;i<ordered.length;i++) assert.ok(rank.get(ordered[i-1].front)<rank.get(ordered[i].front));
+  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\\s+/g," "));
+  assert.equal(new Set(fronts).size, fronts.length);
 });
