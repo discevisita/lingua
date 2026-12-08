@@ -2079,14 +2079,15 @@ function openLesson(id){
  const dialogues=modelDialogues[id]||[];
  const listeningItems=listeningPractice[id]||[];
  const listeningHtml=listeningItems.length?'<section class="listening-practice"><h3>Dinleme çalışması</h3>'+listeningItems.map((item,i)=>'<article class="listening-item"><b>Dinleme '+(i+1)+': '+item.title+'</b><div class="listening-transcript" lang="en-US" id="listenTranscript'+i+'">'+item.text+'</div><div class="listening-controls"><button type="button" data-listen-transcript="'+i+'" aria-expanded="true" aria-controls="listenTranscript'+i+'">Metni gizle</button><button type="button" data-listen-play="'+i+'">Dinle</button><button type="button" data-listen-answer="'+i+'" aria-expanded="false" aria-controls="listenAnswer'+i+'">Cevabı göster</button></div><p class="listening-question" lang="en-US">'+item.question+'</p><p class="listening-answer" lang="en-US" id="listenAnswer'+i+'" hidden>Kontrol: '+item.answer+'</p></article>').join("")+'</section>':"";
+ const dialogueSpeechText=value=>{const text=String(value||"");const colon=text.indexOf(":");return colon>=0&&colon<32?text.slice(colon+1).trim():text.trim();};
  const dialogueHtml=dialogues.length
-  ? '<section class="model-dialogues"><h3>Örnek diyaloglar</h3><p class="phrase-intro">Önce rolleri sırayla sesli oku. İkinci turda Türkçe satırları kapatıp konuşmayı kendin tamamla.</p>'+dialogues.map(d=>'<div class="model-dialogue"><h4>'+d.title+'</h4>'+d.turns.map(t=>'<div class="dialogue-turn"><div class="phrase-en" lang="en-US">'+t[0]+' <button type="button" class="speak-button" data-speak="'+t[0].replace(/"/g,'&quot;')+'" aria-label="Diyaloğu dinle">▶ Dinle</button></div><div class="phrase-tr" lang="tr">'+t[1]+'</div></div>').join("")+'</div>').join("")+'</section>'
+  ? '<section class="model-dialogues"><h3>Örnek diyaloglar</h3><p class="phrase-intro">Her konuşma ayrı bir çalışma penceresidir. Dinle düğmesi yalnızca İngilizce cümleyi okur.</p>'+dialogues.map(d=>'<article class="model-dialogue inner-study-window"><h4>'+d.title+'</h4>'+d.turns.map(t=>'<div class="dialogue-turn"><div class="phrase-en" lang="en-US">'+t[0]+' <button type="button" class="speak-button" data-speak="'+dialogueSpeechText(t[0]).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></div><div class="phrase-tr" lang="tr">'+t[1]+'</div></div>').join("")+'</article>').join("")+'</section>'
   : "";
 
  function getPathwayPhraseMeaning(phrase){const contentDB=window.LINGUA_DATA||window.LEXIS_SHARED_DB;const entry=contentDB&&contentDB.getVocabulary(phrase);return entry&&entry.meaning?entry.meaning:"Türkçe karşılık merkezî sözlükte bulunamadı";}
 
 const phraseBankHtml=phraseBank.length
-  ? '<section class="phrase-bank"><h3>Gerçek konuşmada kullanacağın kalıplar</h3><p class="phrase-intro">Tek tek kelime ezberlemek yerine bu ifadeleri bir bütün olarak öğren. Önce İngilizcesini sesli söyle, sonra Türkçesini kontrol et.</p>'+phraseBank.map((p,i)=>'<article class="phrase-item"><div class="phrase-en" lang="en-US">'+(i+1)+'. '+p[0]+' <button type="button" class="speak-button" data-speak="'+p[0].replace(/"/g,'&quot;')+'" aria-label="İngilizce ifadeyi dinle">▶ Dinle</button></div><div class="phrase-tr" lang="tr">'+getPathwayPhraseMeaning(p[0])+'</div><div class="phrase-context">'+p[2]+'</div></article>').join("")+'</section>'
+  ? '<section class="phrase-bank"><h3>Gerçek konuşmada kullanacağın kalıplar</h3><p class="phrase-intro">Tek tek kelime ezberlemek yerine bu ifadeleri bir bütün olarak öğren. Önce İngilizcesini sesli söyle, sonra Türkçesini kontrol et.</p>'+phraseBank.map((p,i)=>'<article class="phrase-item inner-study-window"><div class="phrase-en" lang="en-US">'+(i+1)+'. '+p[0]+' <button type="button" class="speak-button" data-speak="'+p[0].replace(/"/g,'&quot;')+'" aria-label="İngilizce ifadeyi dinle">▶ Dinle</button></div><div class="phrase-tr" lang="tr">'+getPathwayPhraseMeaning(p[0])+'</div>'+(p[2]&&String(p[2]).trim()&&p[2]!=="undefined"?'<div class="phrase-context">'+p[2]+'</div>':"")+'</article>').join("")+'</section>'
   : "";
 
  const topicButtons=l.topics.map((t,i)=>'<button type="button" class="topic-button '+(i===0?"active":"")+'" data-lesson-topic="'+i+'" aria-pressed="'+(i===0?"true":"false")+'" aria-controls="lessonTopicContent">' +t+'</button>').join("");
@@ -2107,10 +2108,10 @@ const phraseBankHtml=phraseBank.length
    if(units.length){
     units.forEach((u,i)=>{
      const examples=Array.isArray(u.x)?u.x:[];
-     sections.push('<section class="lesson-reading-stage"><h3>Adım '+(i+1)+' / '+units.length+' — '+safeText(u.topic||"Konu anlatımı")+'</h3><p>'+safeText(u.e)+'</p><div class="example"><b>Cümle kalıbı</b><p class="formula">'+safeText(u.f)+'</p></div><h4>Örnekler ve Türkçe karşılıkları</h4>'+examples.map(e=>{
+     sections.push('<section class="lesson-reading-stage inner-study-window"><h3>Adım '+(i+1)+' / '+units.length+' — '+safeText(u.topic||"Konu anlatımı")+'</h3><p>'+safeText(u.e)+'</p><div class="example"><b>Cümle kalıbı</b><p class="formula">'+safeText(u.f)+'</p></div><h4>Örnekler ve Türkçe karşılıkları</h4>'+examples.map(e=>{
       const en=Array.isArray(e)?e[0]:String(e||"").split(" — ")[0];
       const tr=Array.isArray(e)?e[1]:(String(e||"").includes(" — ")?String(e).split(" — ").slice(1).join(" — "):"");
-      return '<div class="example sentence-example"><b class="sentence-en" lang="en-US">'+en+' <button type="button" class="speak-button" data-speak="'+String(en).replace(/"/g,'&quot;')+'" aria-label="İngilizce örneği dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+tr+'</span></div>';
+      return '<div class="example sentence-example inner-study-window"><b class="sentence-en" lang="en-US">'+en+' <button type="button" class="speak-button" data-speak="'+String(en).replace(/"/g,'&quot;')+'" aria-label="İngilizce örneği dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+tr+'</span></div>';
      }).join("")+'<div class="example"><b>Önemli ayrım</b><p>'+safeText(u.c)+'</p><b>Sık yapılan hata</b><p>'+safeText(u.m)+'</p><b>Şimdi sen dene</b><p>'+safeText(u.t)+'</p></div></section>');
     });
    }else{
@@ -2125,10 +2126,10 @@ const phraseBankHtml=phraseBank.length
       return split>=0?[String(item).slice(0,split).trim(),String(item).slice(split+3).trim()]:[String(item),"Türkçe karşılık kontrol edilmeli"];
      });
      if(!examples.length&&i===0&&Array.isArray(l.examples))l.examples.forEach(item=>{if(Array.isArray(item))examples.push(item);});
-     sections.push('<section class="lesson-reading-stage"><h3>'+safeText(topic)+'</h3><p>'+(detail?.[0]||safeText(l.explain||l.goal))+'</p>'+(detail?.[1]?'<div class="example"><b class="formula">'+detail[1]+'</b></div>':'')+(topicClarity[l.id]?.[i]?'<p>'+topicClarity[l.id][i]+'</p>':'')+'<button type="button" class="btn secondary" data-speak-sequence="'+i+'">Örnekleri sırayla dinle</button><h4>Örnekler ve Türkçe karşılıkları</h4>'+examples.map(e=>'<div class="example sentence-example"><b class="sentence-en" lang="en-US">'+e[0]+' <button type="button" class="speak-button" data-speak="'+String(e[0]).replace(/"/g,'&quot;')+'" aria-label="İngilizce örneği dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+e[1]+'</span></div>').join("")+(coaching[1]?'<div class="example"><b>Sık yapılan hata</b><p>'+coaching[1]+'</p></div>':'')+'</section>');
+     sections.push('<section class="lesson-reading-stage inner-study-window"><h3>'+safeText(topic)+'</h3><p>'+(detail?.[0]||safeText(l.explain||l.goal))+'</p>'+(detail?.[1]?'<div class="example"><b class="formula">'+detail[1]+'</b></div>':'')+(topicClarity[l.id]?.[i]?'<p>'+topicClarity[l.id][i]+'</p>':'')+'<button type="button" class="btn secondary" data-speak-sequence="'+i+'">Örnekleri sırayla dinle</button><h4>Örnekler ve Türkçe karşılıkları</h4>'+examples.map(e=>'<div class="example sentence-example inner-study-window"><b class="sentence-en" lang="en-US">'+e[0]+' <button type="button" class="speak-button" data-speak="'+String(e[0]).replace(/"/g,'&quot;')+'" aria-label="İngilizce örneği dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+e[1]+'</span></div>').join("")+(coaching[1]?'<div class="example"><b>Sık yapılan hata</b><p>'+coaching[1]+'</p></div>':'')+'</section>');
     });
    }
-   if(!sections.length)sections.push('<section class="lesson-reading-stage"><h3>Konu anlatımı</h3><p>'+safeText(l.explain||l.goal)+'</p></section>');
+   if(!sections.length)sections.push('<section class="lesson-reading-stage inner-study-window"><h3>Konu anlatımı</h3><p>'+safeText(l.explain||l.goal)+'</p></section>');
    $("lessonTopicContent").innerHTML=sections.join("");
    return;
   }
@@ -2173,13 +2174,13 @@ const phraseBankHtml=phraseBank.length
   const clarity=topicClarity[l.id]?.[index]||"Önce cümlenin ne anlatmak istediğini belirle; sonra bu anlamı veren yapıyı seç.";
   const sequenceButton='<button type="button" class="btn secondary" data-speak-sequence="'+index+'">Örnekleri sırayla dinle</button>';
   $("lessonTopicContent").innerHTML=
-   '<div class="example"><div class="eyebrow">KONU ODAĞI</div><h3>'+topic+'</h3><p>'+detail[0]+'</p><p>'+clarity+'</p></div>'+
+   '<section class="topic-inner-window"><div class="example topic-subwindow"><div class="eyebrow">KONU ODAĞI</div><h3>'+topic+'</h3><p>'+detail[0]+'</p><p>'+clarity+'</p></div>'+
    '<h3>Cümle yapısı</h3><div class="example"><b class="formula">'+detail[1]+'</b><p>Formülü bir ezber listesi gibi değil, cümlenin iskeleti gibi düşün. Önce özneyi, sonra gereken yardımcı fiili, en son ana fiilin doğru biçimini yerleştir.</p></div>'+
    '<h3>Kullanım bağlamı</h3><div class="example"><p>'+(coaching[0]||"Yapıyı cümlenin anlamına ve konuşma bağlamına göre seç.")+'</p></div>'+
-   sequenceButton+'<h3>Örnekler ve Türkçe karşılıkları</h3>'+examples.map(e=>'<div class="example sentence-example"><b class="sentence-en" lang="en-US">'+e[0]+' <button type="button" class="speak-button" data-speak="'+e[0].replace(/"/g,'&quot;')+'" aria-label="Örnek cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+e[1]+'</span></div>').join("")+
+   sequenceButton+'<h3>Örnekler ve Türkçe karşılıkları</h3>'+examples.map(e=>'<div class="example sentence-example inner-study-window"><b class="sentence-en" lang="en-US">'+e[0]+' <button type="button" class="speak-button" data-speak="'+e[0].replace(/"/g,'&quot;')+'" aria-label="Örnek cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+e[1]+'</span></div>').join("")+
    '<h3>Sık yapılan hata</h3><div class="example"><p>'+(coaching[1]||"Yardımcı fiil ile ana fiilin görevlerini karıştırma; her ikisinin de biçimini ayrı ayrı kontrol et.")+'</p></div>'+
    
-   "";
+   '</section>';
  } showTopic(0);
  if($("lessonTopicFilters"))$("lessonTopicFilters").onclick=e=>{const btn=e.target.closest("[data-lesson-topic]");if(btn)showTopic(Number(btn.dataset.lessonTopic));};
  if(lessonQuiz.some(q=>!isValidAssessmentQuestion(q))){$("quizResult").textContent="Bu dersin testinde eksik veya hatalı soru verisi var. İçerik denetimi gerekiyor.";$("quizResult").style.color="var(--gold)";$("checkQuiz").disabled=true;}
