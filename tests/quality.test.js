@@ -1103,7 +1103,7 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 test("A1 lessons retain explanation and bilingual examples without repeated Q&A", () => {
   const source = read("pathway/js/app.js");
   assert.ok(source.includes("function buildA1LessonContent(l){"));
-  assert.ok(source.includes("Örnekler ve Türkçe karşılıkları"));
+  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
   assert.ok(source.includes("Ders sonu testi"));
   assert.ok(!source.includes("Soru-cevap çalışması"));
   assert.ok(!source.includes("lesson-qa-practice"));
@@ -1162,7 +1162,7 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /Soru-cevap çalışması|lesson-qa-practice|data-qa-reveal|conversationQA/);
   assert.doesNotMatch(source, /buildA1QuestionAnswerPractice|buildA1Lesson01QA/);
-  assert.match(source, /Örnekler ve Türkçe karşılıkları/);
+  assert.match(source, /<h3 id="a1LessonExamples">Örnekler<\\/h3>/);
   assert.match(source, /Ders sonu testi/);
 });
 
@@ -1263,4 +1263,22 @@ test("A1 practice prompts and the A2 five-sentence frequency task render within 
   assert.equal(source.split("buildLessonPracticeHtml(l,safe)").length - 1, 3, "A1 and A2 builders should share the application renderer");
   assert.ok(source.includes("unit?.t"), "A1 lesson application prompts must not be discarded");
   assert.ok(source.includes('<details class="practice-answer"><summary>Örnek cevabı göster</summary>'), "the A2 model answer should start hidden and be revealable");
+});
+
+
+test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish translations", () => {
+  const source = read("pathway/js/app.js");
+  const css = read("pathway/css/app.css");
+  assert.ok(source.includes('<h3 id="a1LessonExplanation">\'+safe(l.title)+\'</h3>') || source.includes('<h3 id="a1LessonExplanation">\'+safe(l.title)+\'</h3>'));
+  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
+  assert.ok(source.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
+  assert.ok(source.includes('data-translation-toggle'));
+  assert.ok(source.includes('Türkçeyi göster'));
+  assert.ok(source.includes('Türkçeyi gizle'));
+  assert.ok(source.includes('translation.hidden=!translation.hidden'));
+  assert.ok(css.includes('.sentence-translation-row'));
+  assert.ok(css.includes('.translation-toggle'));
+  assert.ok(source.includes('<h3>Ders sonu testi</h3>'));
+  assert.ok(source.includes('id="quizQuestions"'));
+  assert.ok(source.includes('id="checkQuiz"'));
 });
