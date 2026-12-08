@@ -1556,13 +1556,12 @@ test("Oxford batch 6 CEFR levels and American-English senses are accurate", () =
 });
 
 
-test("Shared header CSS keeps the logo contained and side controls above it", () => {
+test("Shared header CSS keeps the logo-free header and edge-aligned controls", () => {
   const css = read("css/module-header.css");
   assert.match(css, /height:64px!important/);
-  assert.match(css, /overflow:hidden!important/);
-  assert.match(css, /object-fit:contain!important/);
-  assert.match(css, /module-slot-left[\s\S]*?z-index:5!important/);
-  assert.match(css, /module-slot-right/);
+  assert.match(css, /module-slot-left\{left:0!important/);
+  assert.match(css, /module-slot-right\{right:0!important/);
+  assert.doesNotMatch(css, /module-center-home|module-brand-image|object-fit:contain/);
 });
 test("Lexis shared word data preserves strict integrity and exposes legacy metadata debt", () => {
   const lexicalWindow = {};
