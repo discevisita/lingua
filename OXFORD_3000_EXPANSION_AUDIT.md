@@ -74,3 +74,8 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - Each card includes a reviewed Turkish meaning, natural American-English example and translation, CEFR level, part-of-speech category, stable ID, and SUBTLEX-US raw count.
 - The records were added to the central Lexis word deck and frequency-priority list. The default sort remains subtitle frequency after search, initial-letter and part-of-speech filters.
 - The latest independent TXT comparison moves from 1,731 to 1,756 of 2,971 learning entries after treating `a/an` as one item; 1,215 candidates remain. This remains provisional and does not certify the official 3,000 word/sense records.
+
+
+## Batch-6 CEFR correction pass
+
+A final level check against the official American-English Oxford PDF corrected three batch-6 entries without changing their stable IDs or SUBTLEX-US priority: `note` is A1 noun, `warm` is A1 adjective, and `van` is B2 noun. The official list places `note` and `warm` in A1 and `van` in B2; regression assertions now protect these levels.
