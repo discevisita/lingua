@@ -127,10 +127,24 @@
   };
   const wordGroupIndex=makeMembershipIndex(filterTaxonomy.wordGroups);
   const verbGroupIndex=makeMembershipIndex(filterTaxonomy.verbGroups);
+  // Prefer reviewed shared metadata over heuristic POS guesses. This also fills verified
+  // CEFR and SUBTLEX fields for cards that originated in older source collections.
+  const reviewedFilterMetadata=window.LEXIS_FILTER_METADATA||{};
+  combined.forEach(card=>{
+   const metadata=reviewedFilterMetadata[normalize(card.front)];
+   if(!metadata)return;
+   if(metadata.category)card.category=metadata.category;
+   if(metadata.level)card.level=metadata.level;
+   if(Number.isFinite(metadata.frequencyCount)){
+    card.frequencyCount=metadata.frequencyCount;
+    card.frequencySource=metadata.frequencySource||'SUBTLEX-US';
+   }
+   if(metadata.verbGroup)card.verbGroup=metadata.verbGroup;
+  });
   phraseCards.forEach(card=>{const group=verbGroupIndex.get(normalize(card.front));if(group)card.verbGroup=group;});
   combined.forEach(card=>{
    const key=normalize(card.front);
-   if(verbFronts.has(key))card.verbGroup=verbGroupIndex.get(key)||null;
+   if(verbFronts.has(key))card.verbGroup=verbGroupIndex.get(key)||card.verbGroup||null;
    if(['noun','adjective','adverb'].includes(card.category)){
     card.wordGroup=wordGroupIndex.get(key)||null;
     card.wordBand=['A1','A2'].includes(card.level)?'A1-A2':['B1','B2'].includes(card.level)?'B1-B2':null;
