@@ -305,8 +305,8 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=36/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=36/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=37/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=37/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -751,8 +751,8 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v111"));
-  assert.match(sw, /language-data\.js\?v=36/);
+  assert.ok(sw.includes("lingua-platform-v112"));
+  assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
@@ -766,7 +766,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=36/);
+    assert.match(html, /language-data\.js\?v=37/);
   }
 });
 
@@ -825,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v111"));
+  assert.ok(sw.includes("lingua-platform-v112"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -978,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v111"));
+  assert.ok(sw.includes("lingua-platform-v112"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1506,6 +1506,14 @@ test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US 
   assert.equal(new Set(fronts).size, fronts.length);
   assert.equal(cards.find(card => card.front === "fellow").category, "adjective");
   assert.equal(cards.find(card => card.front === "type").level, "A1");
+  assert.equal(cards.find(card => card.front === "upon").level, "B2");
+  assert.equal(cards.find(card => card.front === "spot").level, "B1");
+  assert.equal(cards.find(card => card.front === "type").level, "A1");
+  assert.equal(cards.find(card => card.front === "within").level, "B2");
+  assert.equal(cards.find(card => card.front === "whose").category, "other");
+  assert.equal(cards.find(card => card.front === "fellow").category, "adjective");
+  assert.equal(cards.find(card => card.front === "pants").level, "A1");
+  assert.match(cards.find(card => card.front === "bear").example, /bear in the woods/);
   const article = window.DECKS.words.find(card => card.front === "a");
   assert.equal(article.id, "lingua-words-1kp5uex");
   assert.match(article.meaning, /a ve an/);

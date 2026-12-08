@@ -61,3 +61,8 @@ The fourth batch adds 25 additional missing high-frequency headwords. The offici
 - Current comparison against the independent American-English TXT transcription: 2,972 lines, or 2,971 learning entries after treating `a/an` as one article item. The shared vocabulary collections cover 1,731 of these entries; 1,240 candidates remain. This is a provisional comparison, not a claim that the official Oxford PDF has been fully reconciled.
 - An independent structured transcription of the American list differs from the earlier 2,979-candidate transcription by seven entries. The official Oxford American-English PDF remains the final authority; its 3,000 word/sense records, including repeated headwords with different parts of speech or senses, still need exact reconciliation before full coverage can be certified.
 - Next frequency-ranked candidates begin with `dancing`, `closed`, `bomb`, `note`, `shop`, `band`, `magic`, `copy`, `warm`, and `pregnant`.
+
+
+## Official American-English metadata reconciliation — batch 5
+
+A second pass against the official American-English Oxford PDF corrected the following batch-5 records: `upon` B2 preposition, `spot` B1 noun, `type` A1 noun, `within` B2 preposition, `whose` A2 (stored in the app's `other` category), `fellow` B2 adjective, and `pants` A1 noun. The `bear` card now uses the A2 animal noun as its primary entry and example; the B2 verb sense “dayanmak/katlanmak” is explicitly noted rather than mixing a verb example into a noun card. These changes improve CEFR/POS fidelity without adding duplicate headwords or changing card IDs.
