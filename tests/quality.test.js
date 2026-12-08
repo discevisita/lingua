@@ -90,6 +90,8 @@ test("Lexis word filters use explicit categories and never infer part of speech 
   assert.match(html, /id="categoryFilter"/);
   assert.match(html, /id="cardSearch"/);
   assert.match(html, /id="alphaFilter"/);
+  assert.match(html, /id="wordSortFilter"/);
+  assert.match(source, /wordSortFilter.*alphabetical/);
 });
 
 test("shared learning store isolates modules, clones values, and migrates legacy progress", () => {
