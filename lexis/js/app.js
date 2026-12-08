@@ -472,12 +472,14 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-  $('semanticFilterToggle').addEventListener('click',()=>{
-   const panel=$('semanticFilterPanel'),open=panel.hidden;
-   panel.hidden=!open;
+  function setSemanticFilterOpen(open){
+   $('semanticFilterPanel').hidden=!open;
    $('semanticFilterToggle').setAttribute('aria-expanded',String(open));
-   $('semanticFilterToggle').textContent=open?'Kelime filtrelerini gizle':'Kelime filtrelerini göster';
-  });
+   $('semanticFilterToggle').textContent=open?'Kelime filtreleri açık':'Kelime filtrelerini göster';
+   $('semanticFilterToggle').style.display=open?'none':'block';
+  }
+  $('semanticFilterToggle').addEventListener('click',()=>setSemanticFilterOpen(true));
+  $('semanticFilterClose').addEventListener('click',()=>setSemanticFilterOpen(false));
   $('semanticFilterType').addEventListener('change',()=>{selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
   $('semanticFilterGroups').addEventListener('change',e=>{if(!e.target.matches('input[type="checkbox"]'))return;const value=e.target.value;if(e.target.checked)selectedSemanticGroups.add(value);else selectedSemanticGroups.delete(value);idx=null;render()});
   $('semanticFilterClear').addEventListener('click',()=>{$('semanticFilterType').value='all';selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
