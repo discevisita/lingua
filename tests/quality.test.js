@@ -586,7 +586,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
     assert.match(css, /\.module-center-home\{[\s\S]*?justify-self:center!important/);
     assert.match(css, /\.active-lesson-badge\{[\s\S]*?border-radius:14px!important/);
   }
-  assert.match(read("lexis/index.html"), /app\.css\?v=9/);
+  assert.match(read("lexis/index.html"), /app\.css\?v=10/);
   assert.match(read("context/index.html"), /app\.css\?v=6/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1938,4 +1938,12 @@ test("Lexis word search is presented in a separate panel from word filters", () 
   assert.ok(css.includes(".word-search-control"));
   assert.ok(app.includes("wordSearchPanel.style.display=deck==='words'?'block':'none'"));
   assert.ok(app.includes("$('cardSearch').addEventListener('input'"));
+});
+
+
+test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
+  const html = read("lexis/index.html");
+  const sw = read("sw.js");
+  assert.ok(html.includes("./css/app.css?v=10"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=10"));
 });
