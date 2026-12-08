@@ -588,7 +588,9 @@ test("Pathway displays a persistent module label and the current level/lesson co
   const css = read("pathway/css/app.css");
   assert.match(html, /class="pathway-context-bar"/);
   assert.ok(html.includes("<strong>Pathway</strong>"));
-  assert.ok(html.includes('id="pathwayPageLabel" aria-live="polite">Seviyeler</span>'));
+  assert.ok(html.includes('class="pathway-context-badge">Pathway</span>'));
+  assert.ok(html.includes('class="pathway-context-badge" id="pathwayPageLabel" aria-live="polite">Seviyeler</span>'));
+  assert.match(css, /\.pathway-context-bar \.pathway-context-badge/);
   assert.match(app, /pageLabel\.textContent="Seviyeler"/);
   assert.match(app, /pageLabel\.textContent=selectedLevel\+" Dersleri"/);
   assert.match(app, /currentLesson\.level\+"-"\+\(sameLevel\.findIndex/);
@@ -758,7 +760,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v160"));
+  assert.ok(sw.includes("lingua-platform-v161"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
@@ -766,7 +768,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=13/);
-  assert.ok(sw.includes("pathway/css/app.css?v=29"));
+  assert.ok(sw.includes("pathway/css/app.css?v=30"));
   assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
