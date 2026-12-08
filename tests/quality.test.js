@@ -702,7 +702,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v76/);
+  assert.match(sw, /lingua-platform-v77/);
   assert.match(sw, /language-data\.js\?v=25/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
@@ -776,7 +776,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v76/);
+  assert.match(sw, /lingua-platform-v77/);
   assert.match(sw, /pathway\/js\/app\.js\?v=56/);
 });
 
@@ -929,7 +929,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=56/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v76/);
+  assert.match(sw, /lingua-platform-v77/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /pathway\/js\/app\.js\?v=56/);
 });
@@ -1093,30 +1093,34 @@ test("A1-01 uses one continuous explanation, ordered examples, aligned Q&A and a
   const renderer = source.slice(rendererStart, rendererEnd);
   assert.ok(renderer.includes('class="lesson-explanation-window inner-study-window"'));
   assert.ok(renderer.includes('class="lesson-examples-window inner-study-window"'));
-  assert.ok(renderer.includes("Present Simple ne zaman kullanılır?"));
-  assert.ok(renderer.includes("Olumlu cümle nasıl kurulur?"));
-  assert.ok(renderer.includes("Olumsuz cümle nasıl kurulur?"));
-  assert.ok(renderer.includes("Soru nasıl sorulur?"));
-  assert.ok(renderer.indexOf("Olumlu cümle nasıl kurulur?") < renderer.indexOf("He, she ve it ile ne değişir?"));
-  assert.ok(renderer.indexOf("Olumsuz cümle nasıl kurulur?") < renderer.indexOf("Soru nasıl sorulur?"));
-  assert.ok(renderer.indexOf("const examples=[") < renderer.indexOf("const exampleHtml="));
+  assert.ok(renderer.includes("İlk tanışmada konuşmayı nasıl başlatırsın?"));
+  assert.ok(renderer.includes("Kimliğini ve durumunu anlatırken be fiilini kullanırsın."));
+  assert.ok(renderer.includes("Kişisel bilgileri verirken kalıpların anlamını birbirinden ayır."));
+  assert.ok(renderer.includes("Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir."));
+  assert.ok(renderer.includes("Soru sorarken be fiilini öznenin önüne al."));
   assert.ok(!renderer.includes("AŞAMA"));
+  assert.ok(renderer.indexOf("İlk tanışmada konuşmayı nasıl başlatırsın?") < renderer.indexOf("Kimliğini ve durumunu anlatırken be fiilini kullanırsın."));
+  assert.ok(renderer.indexOf("Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir.") < renderer.indexOf("Soru sorarken be fiilini öznenin önüne al."));
+  assert.ok(renderer.includes('data-speak="'));
   const qaStart = source.indexOf("function buildA1Lesson01QA(){");
   const qaEnd = source.indexOf("function openLesson(id){", qaStart);
   const qa = source.slice(qaStart, qaEnd);
-  assert.ok(qa.includes("Doesn't üçüncü tekil kişi bilgisini taşır"));
-  assert.ok(qa.includes("Does your sister work here?"));
+  assert.ok(qa.includes("Where are you from?"));
+  assert.ok(qa.includes("No, I'm not."));
   assert.ok(!qa.includes("AŞAMA"));
   const open = source.slice(source.indexOf("function openLesson(id){"));
-  assert.ok(open.includes('id==="a1-01"?buildA1Lesson01QA()'));
-  assert.ok(open.includes('if(l.id==="a1-01"){'));
-  assert.ok(open.includes('lessonIntro=id==="a1-01"'));
-  const quizStart = source.indexOf('"a1-01":[', source.indexOf("const quizExtension"));
-  const quizEnd = source.indexOf('],"a1-02"', quizStart);
+  assert.ok(open.includes('id==="a1-09"?buildA1Lesson01QA()'));
+  assert.ok(open.includes('if(l.id==="a1-09"){'));
+  assert.ok(open.includes('lessonIntro=id==="a1-09"'));
+  assert.ok(open.includes('const fourSkillHtml=id==="a1-09"?"":buildFourSkillPractice(l)'));
+  assert.ok(open.includes('const dialogues=id==="a1-09"?[]:'));
+  const orderStart = source.indexOf('const a1TeachingOrder=[');
+  const orderEnd = source.indexOf("];", orderStart);
+  assert.ok(source.slice(orderStart,orderEnd).includes('"a1-09"'));
+  const quizStart = source.indexOf('"a1-09":[', source.indexOf("const finalAssessmentExpansion"));
+  const quizEnd = source.indexOf('],"a1-06"', quizStart);
   const quiz = source.slice(quizStart, quizEnd);
-  assert.equal((quiz.match(/\{q:/g)||[]).length, 6, "A1-01 should have six edited extension questions in addition to its core quiz");
-  assert.ok(quiz.includes("studies"));
-  assert.ok(quiz.includes("Do your parents live near the station?"));
+  assert.equal((quiz.match(/\{q:/g)||[]).length, 1, "A1-01 should retain its one additional reviewed quiz item");
 });
 
 test("Lesson subgroups render as separate inner windows and dialogue audio omits speaker labels", () => {
@@ -1173,7 +1177,7 @@ test("A1-10 professions are added to the shared Lexis vocabulary", () => {
 test("A1 lessons include a question-and-answer practice stage after lesson content", () => {
   const source = read("pathway/js/app.js");
   assert.match(source, /function buildQuestionAnswerPractice\(questions\)/);
-  assert.match(source, /const qaPracticeHtml=l\.level==="A1"\?buildQuestionAnswerPractice\(l\.conversationQA\|\|lessonQuiz\):""/);
+  assert.match(source, /const qaPracticeHtml=id==="a1-09"\?buildA1Lesson01QA\(\):\(l\.level==="A1"\?buildQuestionAnswerPractice/);
   assert.match(source, /data-qa-reveal/);
   assert.match(source, /Örnek cevabı göster/);
   assert.match(source, /Soru-cevap çalışması/);
