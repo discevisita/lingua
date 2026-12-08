@@ -752,7 +752,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v113"));
+  assert.ok(sw.includes("lingua-platform-v114"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
@@ -826,7 +826,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v113"));
+  assert.ok(sw.includes("lingua-platform-v114"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -979,7 +979,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v113"));
+  assert.ok(sw.includes("lingua-platform-v114"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1574,7 +1574,7 @@ test("PATHWAY logo stays contained inside the sticky module header", () => {
   assert.match(css, /object-fit:contain!important/);
   assert.match(html, /css\/app\.css\?v=28/);
   assert.match(sw, /css\/app\.css\?v=28/);
-  assert.match(sw, /lingua-platform-v113/);
+  assert.match(sw, /lingua-platform-v114/);
 });
 
 
