@@ -305,8 +305,8 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=33/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=33/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=34/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=34/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -752,7 +752,7 @@ test("Service worker cache matches current module assets and all entry points re
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
   assert.ok(sw.includes("lingua-platform-v109"));
-  assert.match(sw, /language-data\.js\?v=33/);
+  assert.match(sw, /language-data\.js\?v=34/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
@@ -766,7 +766,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=33/);
+    assert.match(html, /language-data\.js\?v=34/);
   }
 });
 
@@ -1426,7 +1426,7 @@ test("PATHWAY left and right header controls share fixed responsive dimensions",
 test("Oxford 3000 expansion adds 100 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
-  const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch) === "2026-12-08");
+  const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08") && card.expansionBatch !== "2026-12-08-batch-03");
   assert.equal(cards.length, 100, "the first two curated Oxford batches should contain 100 cards");
   for (const card of cards) {
     assert.ok(card.oxford3000, card.front + " should be marked as Oxford 3000");
