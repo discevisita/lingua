@@ -1457,7 +1457,7 @@ test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US 
   const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-05");
   assert.equal(cards.length, 50);
   const expected = ["arm","tree","foot","south","hat","north","awful","sad","roll","beginning","grand","upon","twice","whose","chicken","spot","reading","detective","glass","type","west","wine","rid","arms","arrest","neck","wind","within","impossible","bunch","pants","clock","tea","fellow","lay","hole","guard","bear","wild","beach","leg","worst","shooting","suddenly","writing","river","burn","aunt","queen","innocent"];
-  assert.deepEqual(cards.map(card => card.front), expected);
+  assert.deepEqual(Array.from(cards, card => card.front), expected);
   for (const card of cards) {
     assert.equal(card.source, "Oxford 3000 (American English)");
     assert.equal(card.oxford3000, true);
