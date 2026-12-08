@@ -1449,3 +1449,37 @@ test("Oxford 3000 expansion adds 150 complete bilingual cards and frequency-rank
   assert.ok(!cards.some(card => ["favourite", "colour", "centre", "neighbour", "programme"].includes(card.front.toLowerCase())),
     "American-English cards must not introduce British-only spellings");
 });
+
+
+test("Context story grammar focus labels match the structures actually used", () => {
+  const storyWindow = {};
+  vm.runInNewContext(read("context/stories.js"), { window: storyWindow }, { timeout: 10000 });
+  const stories = storyWindow.A2_STORIES;
+  const expected = {
+    76: "Past Continuous and Simple Past · background and main events",
+    78: "Past Perfect · earlier experiences before a past meeting",
+    82: "Past Simple · asking for and following directions",
+    83: "Past Simple · welcoming new neighbors and community",
+    84: "Past Simple and Past Perfect · writing a balanced review",
+    89: "Past Perfect and Past Simple · long-term goals and progress",
+    92: "Past Simple · advice, practice and progress",
+    94: "Would for future consequences · weighing a job offer",
+    90: "Past Simple and Past Perfect · hotel reservation problem solving",
+    98: "Could / might for polite possibility · negotiating options",
+    99: "Past Perfect · comparing past experiences and superlatives",
+    100: "Past Simple and future-in-the-past · hopes and plans"
+  };
+  for (const [number, focus] of Object.entries(expected)) {
+    assert.equal(stories[Number(number) - 1].focus, focus, "Incorrect grammar focus in Context story " + number);
+  }
+});
+
+test("Context Turkish translations preserve the intended meaning in reviewed passages", () => {
+  const storyWindow = {};
+  vm.runInNewContext(read("context/stories.js"), { window: storyWindow }, { timeout: 10000 });
+  const stories = storyWindow.A2_STORIES;
+  assert.ok(stories[3].tr.includes("yola çıkamayacak kadar kötü hissediyordu"));
+  assert.ok(stories[4].tr.includes("Palto üzerine tam oturdu"));
+  assert.ok(stories[10].tr.includes("dairenin boş olduğu konusunda hep ısrar etmişti"));
+  assert.ok(stories[11].tr.includes("büyükannesinin kendisinin yer aldığı tek fotoğrafı"));
+});
