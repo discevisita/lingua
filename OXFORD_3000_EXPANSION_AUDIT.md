@@ -120,3 +120,6 @@ This remains a draft implementation. The remaining translation/example review, t
 - The topic taxonomy exposes all 18 user-requested topics in Group A/B/C and all four verb subgroups. Topic assignments still labelled 'Diğer / Konu denetimi' remain an editorial backlog, not verified semantic classifications.
 - Added a regression test for canonical uniqueness, Oxford CEFR/POS metadata, SUBTLEX-US matching, pending-card exclusion, Lexis/Context shared-file loading, and all requested topic/verb filter labels.
 - The pull request remains a draft. No production deployment or full-browser verification is claimed until the pending content review and remaining topic/sense reconciliation are complete.
+
+
+CI trigger check: run the full repository quality workflow on this pull-request revision before merge.
