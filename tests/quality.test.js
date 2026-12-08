@@ -258,7 +258,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=25/);
   assert.match(read("context/index.html"), /language-data\.js\?v=25/);
-  assert.match(read("pathway/index.html"), /app\\.js\\?v=55/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=55/);
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -538,7 +538,7 @@ test("Lexis, Context, and Pathway share the same centered three-slot header geom
   }
   assert.match(read("lexis/index.html"), /app\.css\?v=8/);
   assert.match(read("context/index.html"), /app\.css\?v=5/);
-  assert.match(read("pathway/index.html"), /app\\.js\\?v=55/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=55/);
 });
 test("Pathway level badge shows selected level and lesson code", () => {
   const source = read("pathway/js/app.js");
@@ -706,11 +706,11 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /language-data\.js\?v=25/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\\.js\\?v=55/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=55/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=5/);
-  assert.match(sw, /pathway\\/css\\/app\\.css\\?v=12/);
+  assert.match(sw, /pathway\/css\/app\.css\?v=12/);
   assert.doesNotMatch(sw, /language-data\.js\?v=13|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -777,7 +777,7 @@ test("English and Turkish learning text declares its correct language for assist
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
   assert.match(sw, /lingua-platform-v75/);
-  assert.match(sw, /pathway\/js\/app\\.js\\?v=55/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=55/);
 });
 
 
@@ -926,12 +926,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.match(read("pathway/index.html"), /app\\.js\\?v=55/);
+  assert.match(read("pathway/index.html"), /app\.js\?v=55/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v75/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.match(sw, /pathway\/js\/app\\.js\\?v=55/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=55/);
 });
 
 
@@ -1024,7 +1024,7 @@ test("Pathway removes per-topic speaking assignments and puts lesson-specific ex
   assert.ok(!app.includes("Çevrendeki beş nesnenin tekil ve çoğul biçimini söyle."));
   assert.ok(!app.includes("6. Konuşma pratiği"));
   assert.match(app, /function buildFourSkillPractice\(l\)[\s\S]*?unit\.x/);
-  assert.match(app, /candidates\\.slice\\(0,8\\)/);
+  assert.match(app, /candidates\.slice\(0,8\)/);
   assert.match(app, /data-skill-listen/);
   assert.match(app, /coaching\[0\]/);
   assert.match(app, /coaching\[1\]/);
