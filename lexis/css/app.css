@@ -494,3 +494,40 @@ button.module-name-button{cursor:pointer}
  .filter-panel-heading{align-items:flex-start;flex-direction:column}
  .filter-search{grid-column:auto}
 }
+
+
+/* Kelime arama alanı, filtre kutusundan bağımsız bir paneldir. */
+.word-search-panel{
+ display:block;
+ margin:12px 0 10px;
+ padding:14px;
+ border:1px solid #687da8;
+ border-radius:16px;
+ background:linear-gradient(145deg,rgba(45,60,91,.96),rgba(27,37,57,.96));
+ box-shadow:0 8px 22px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.word-search-control{
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+ color:#f0f4ff;
+ font-size:13px;
+ font-weight:750;
+}
+.word-search-control input{
+ display:block!important;
+ width:100%;
+ min-width:0;
+ min-height:52px;
+ margin:0!important;
+ padding:12px 14px;
+ border:1px solid #7185ad;
+ border-radius:12px;
+ background:#151f32;
+ color:#fff;
+ font:inherit;
+ font-size:16px;
+}
+.word-search-control input::placeholder{color:#aab8d0}
+.word-search-control input:focus-visible{outline:2px solid #b8ceff;outline-offset:2px}
+@media(max-width:480px){.word-search-panel{padding:12px;margin:10px 0 8px}.word-search-control input{min-height:54px;font-size:16px}}
