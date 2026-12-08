@@ -208,7 +208,7 @@
   // Kelime kartları, fiil destesindeki aynı kelime yüzünden gizlenmez. İki deste ayrı çalışma hedefidir.
   function updateWordSubfilterVisibility(){
    const category=$('categoryFilter').value;
-   const showWordGroups=category==='all'||['noun','adjective','adverb'].includes(category);
+   const showWordGroups=category==='all'||category==='nominal';
    const showVerbGroups=category==='all'||category==='verb';
    $('wordGroupControl').style.display=showWordGroups?'flex':'none';
    $('wordBandControl').style.display=showWordGroups?'flex':'none';
@@ -235,13 +235,7 @@
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
    wordFilters.style.display=deck==='words'?'grid':'none';q.style.display='block';a.style.display='block';cat.style.display='block';frequency.style.display='block';wordSort.style.display='block';wordSort.value='priority';frequency.value='all';
-   const categoryLabels={noun:'İsimler',verb:'Fiiller',adjective:'Sıfatlar',adverb:'Zarflar',preposition:'Edatlar',phrasal:'Phrasal verbs',other:'Diğer kelimeler'};
-   const categoryOrder=['noun','verb','adjective','adverb','preposition','phrasal','other'];
-   const availableCategories=new Set(decks.words.map(card=>card.category).filter(Boolean));
-   cat.innerHTML='<option value="all">Tüm kelime türleri</option>';
-   categoryOrder.filter(key=>availableCategories.has(key)).forEach(key=>{
-    const option=document.createElement('option');option.value=key;option.textContent=categoryLabels[key]||key;cat.appendChild(option);
-   });
+   cat.innerHTML='<option value="all">Tüm kelimeler</option><option value="nominal">1. İsimler – Sıfatlar – Zarflar</option><option value="verb">2. Fiiller (Verbs)</option><option value="other">Diğer / henüz sınıflandırılmamış</option>';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
    q.value='';cat.value='all';a.innerHTML='<option value="all">Tüm harfler (A–Z)</option>';
@@ -343,7 +337,7 @@
       const groupMatch=group==='all'||(group==='unassigned'&&!x.c.wordGroup)||x.c.wordGroup===group;
       const bandMatch=band==='all'||(band==='unassigned'&&!x.c.wordBand)||x.c.wordBand===band;
       const verbGroupMatch=verbGroup==='all'||(verbGroup==='unassigned'&&!x.c.verbGroup)||x.c.verbGroup===verbGroup;
-      return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||x.c.category===category)&&frequencyMatch&&groupMatch&&bandMatch&&verbGroupMatch;
+      return (!q||searchable.includes(q))&&(letter==='all'||key.charAt(0).toUpperCase()===letter)&&(category==='all'||(category==='nominal'&&['noun','adjective','adverb'].includes(x.c.category))||(category==='verb'&&x.c.category==='verb')||(category==='other'&&!['noun','adjective','adverb','verb'].includes(x.c.category)))&&frequencyMatch&&groupMatch&&bandMatch&&verbGroupMatch;
     });
     const uniqueRows=uniqueFrontRows(rows);
     if($('wordSortFilter').value==='alphabetical')uniqueRows.sort((a,b)=>a.c.front.localeCompare(b.c.front,'en')||a.i-b.i);
