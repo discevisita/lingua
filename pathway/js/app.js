@@ -2104,29 +2104,31 @@ function buildA1Lesson01Content(l){
 }
 function buildA1LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const paragraphs=['<p class="lesson-outcome"><b>Bu dersin sonunda:</b> '+safe(l.goal||l.cardDescription||"")+'</p>'];
+ const paragraphs=[];
+ const goal=String(l.goal||l.cardDescription||"").trim();
+ if(goal)paragraphs.push('<p class="lesson-outcome"><b>Bu dersin sonunda:</b> '+safe(goal)+'</p>');
  const units=Array.isArray(l.units)?l.units:[];
  const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
+ const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
  if(units.length){
   units.forEach((unit,i)=>{
-   const heading=(Array.isArray(l.topics)?l.topics[i]:"")||unit.topic||"";
-   if(unit.e)paragraphs.push('<p>'+(heading?'<b>'+safe(heading)+'.</b> ':"")+safe(unit.e)+'</p>');
-   if(unit.f)paragraphs.push('<p><b>Cümle yapısı:</b> <span class="formula">'+safe(unit.f)+'</span></p>');
-   if(unit.c)paragraphs.push('<p><b>Önemli ayrım:</b> '+safe(unit.c)+'</p>');
-   if(unit.m)paragraphs.push('<p><b>Dikkat:</b> '+safe(unit.m)+'</p>');
+   if(unit?.e)paragraphs.push('<p>'+safe(unit.e)+'</p>');
+   if(unit?.f)paragraphs.push('<p><b>Cümle yapısı:</b> <span class="formula">'+safe(unit.f)+'</span></p>');
+   if(unit?.c)paragraphs.push('<p><b>Önemli ayrım:</b> '+safe(unit.c)+'</p>');
+   if(unit?.m)paragraphs.push('<p><b>Dikkat:</b> '+safe(unit.m)+'</p>');
   });
  }else if(details.length){
   details.forEach((detail,i)=>{
-   const heading=(Array.isArray(l.topics)?l.topics[i]:"")||"";
-   if(detail?.[0])paragraphs.push('<p>'+(heading?'<b>'+safe(heading)+'.</b> ':"")+safe(detail[0])+'</p>');
+   if(detail?.[0])paragraphs.push('<p>'+safe(detail[0])+'</p>');
    if(detail?.[1])paragraphs.push('<p><b>Cümle yapısı:</b> <span class="formula">'+safe(detail[1])+'</span></p>');
-   const coaching=topicCoaching[l.id]?.[i]||[];
-   if(coaching[0])paragraphs.push('<p><b>Kullanım notu:</b> '+safe(coaching[0])+'</p>');
-   if(coaching[1])paragraphs.push('<p><b>Dikkat:</b> '+safe(coaching[1])+'</p>');
+   const note=coaching[i]||[];
+   if(note[0])paragraphs.push('<p><b>Kullanım notu:</b> '+safe(note[0])+'</p>');
+   if(note[1])paragraphs.push('<p><b>Dikkat:</b> '+safe(note[1])+'</p>');
   });
  }else if(l.explain){
   paragraphs.push('<p>'+safe(l.explain)+'</p>');
  }
+ if(paragraphs.length===0)paragraphs.push('<p>'+safe(l.title)+' konusunu günlük iletişimde doğru ve doğal biçimde kullanmayı öğreneceksin.</p>');
  const examples=[],seen=new Set();
  const addExample=item=>{
   let pair=null;
@@ -2145,7 +2147,7 @@ function buildA1LessonContent(l){
   if(!en||!tr||!/[A-Za-z]/.test(en)||seen.has(key))return;
   seen.add(key);examples.push([en,tr]);
  };
- units.forEach(unit=>(Array.isArray(unit.x)?unit.x:[]).forEach(addExample));
+ units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><span class="sentence-tr" lang="tr">'+safe(item[1])+'</span></article>').join("");
