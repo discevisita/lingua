@@ -1208,7 +1208,7 @@ test("A1-1 greeting lesson is first, focused, and has its own communicative prac
 test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage format", () => {
   const source = read("pathway/js/app.js");
   const dataStart = source.indexOf("const a2Lessons=") + "const a2Lessons=".length;
-  const dataEnd = source.indexOf(";\\n", dataStart);
+  const dataEnd = source.indexOf("];", dataStart) + 1;
   assert.ok(dataStart >= "const a2Lessons=".length && dataEnd > dataStart, "the curated A2 lesson data should be present");
   const lessons = JSON.parse(source.slice(dataStart, dataEnd));
   assert.equal(lessons.length, 22, "A2 should contain only the 22 approved A2 topics");
