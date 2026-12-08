@@ -109,7 +109,8 @@ test("Lexis word filters use explicit categories and never infer part of speech 
   assert.match(html, /id="cardSearch"/);
   assert.match(html, /id="alphaFilter"/);
   assert.match(html, /id="wordSortFilter"/);
-  assert.ok(source.includes("wordSortFilter") && source.includes("alphabetical"));
+  assert.match(source, /wordSortFilter.*alphabetical|wordSortFilter.*alphabetical/s);
+  assert.match(html, /value="alphabetical"/);
 });
 
 test("shared learning store isolates modules, clones values, and migrates legacy progress", () => {
