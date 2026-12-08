@@ -702,7 +702,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.match(sw, /lingua-platform-v81/);
+  assert.match(sw, /lingua-platform-v82/);
   assert.match(sw, /language-data\.js\?v=25/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=16/);
@@ -776,7 +776,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.match(sw, /lingua-platform-v81/);
+  assert.match(sw, /lingua-platform-v82/);
   assert.match(sw, /pathway\/js\/app\.js\?v=61/);
 });
 
@@ -929,7 +929,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("pathway/index.html"), /app\.js\?v=61/);
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v81/);
+  assert.match(sw, /lingua-platform-v82/);
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /pathway\/js\/app\.js\?v=61/);
 });
@@ -1124,7 +1124,7 @@ test("A1 lessons use guided production Q&A distinct from the end-of-lesson quiz"
   assert.ok(qa.includes("unit.x"), "Q&A model answers must use the lesson's reviewed examples");
   assert.ok(qa.includes("Örnek cevabı göster"));
   const open = source.slice(source.indexOf("function openLesson(id){"));
-  assert.ok(open.includes('const qaPracticeHtml=isA1?(id==="a1-09"?buildA1Lesson01QA():buildA1QuestionAnswerPractice(l)):"";'));
+  assert.ok(open.includes('const qaPracticeHtml=isA1?(id==="a1-09"?buildA1Lesson01QA():buildA1QuestionAnswerPractice(l)):(isA2?buildA1QuestionAnswerPractice(l):"");'));
   assert.ok(!open.includes("l.conversationQA||lessonQuiz"), "Q&A must not duplicate the multiple-choice end test");
   assert.ok(source.includes('if(Object.keys(a1SystematicCourse).length!==20)'), "the authoritative course must retain all 20 A1 lesson definitions");
   assert.ok(source.includes('if(checks.length<5)'), "every A1 end test must retain at least five reviewed questions");
@@ -1207,7 +1207,7 @@ test("A1-1 greeting lesson is first, focused, and has its own communicative prac
 
 test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed four-stage format", () => {
   const source = read("pathway/js/app.js");
-  const dataStart = source.indexOf("const a2Lessons=") + "const a2Lessons=".length;
+  const dataStart = source.indexOf("const a2CoreLessons=") + "const a2CoreLessons=".length;
   const dataEnd = source.indexOf("];", dataStart) + 1;
   assert.ok(dataStart >= "const a2Lessons=".length && dataEnd > dataStart, "the curated A2 lesson data should be present");
   const lessons = JSON.parse(source.slice(dataStart, dataEnd));
