@@ -6,8 +6,8 @@ Counts are from the current `main` shared data source, not the earlier 6 Decembe
 
 | Collection | Records | Missing CEFR level | Missing category |
 |---|---:|---:|---:|
-| Words | 1,608 | 1,328 | 1,051 |
-| Verbs / verb patterns | 569 | 569 | 545 |
+| Words | 1,658 | 243 | 96 |
+| Verbs / verb patterns | 569 | 316 | 0 |
 | Full sentences | 1,788 | 1,783 | 1,788 |
 | Spoken supplement | 262 | 227 | 0 |
 | Daily patterns | 521 | 0 | 0 |
@@ -17,11 +17,11 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 
 ## Frequency ordering
 
-- `WORD_DISPLAY_PRIORITY` contains 2,395 unique entries after five Oxford batches.
+- `WORD_DISPLAY_PRIORITY` contains 2,445 unique entries after seven Oxford batches.
 - Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
 - The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
-- The 2,057 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
+- The 2,107 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
 
 ## Duplicate and identity checks
 
@@ -111,3 +111,12 @@ The official PDF also lists alternate parts of speech for nine of these headword
 - Corrected Oxford levels for the selected senses: `note` A1 noun, `warm` A1 adjective, `treat` B2 verb, `van` B2 noun, and `tight` B2 adjective.
 - Reworked `shop` as the A1 noun in the natural US expression `coffee shop`; the example and Turkish translation now match that use.
 - Added regression tests for these five CEFR corrections and the American-English example.
+
+
+## Legacy Lexis metadata backfill — 8 December 2026
+
+- Restored Oxford CEFR/POS metadata for 1,134 existing word cards. The 1,658-card word deck now has 243 entries without a verified CEFR level and 96 entries still needing a POS/category decision; no level was invented for unmatched headwords.
+- Corrected pronouns/determiners duplicated in the word deck (`I`, `it`, `he`, `you`, `they`, `we`, `her`, `she`) to the `other` category so they are not shown as nouns; their dedicated pronoun deck remains intact.
+- The 569-card verb collection now has a consistent category on every entry: 256 single-word verbs and 313 multiword/phrasal entries. Oxford CEFR levels were mapped for 253 verb cards; 316 still need an independently verified level.
+- Removed the unsupported combined level `B1–B2` from `ain't`; the informal American-English spoken entry is assigned B2.
+- The seven curated Oxford batches contain 275 new headwords; the active word deck contains 1,658 cards and the priority list contains 2,445 entries, including 2,107 SUBTLEX-US-ranked single words.
