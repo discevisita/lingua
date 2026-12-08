@@ -363,7 +363,7 @@
    return 'State & Change';
   }
   function classifyPOS(card){
-   if(['noun','adjective','adverb','verb'].includes(card.category))return card.category;
+   if(['noun','adjective','adverb','verb','other'].includes(card.category))return card.category;
    const key=normalizeSemantic(card.front),meaning=String(card.meaning||'');
    if(semanticVerbIndex.has(key)||/^Tür:\s*(Phrasal verb|Fiil)/i.test(meaning))return 'verb';
    if(/(\bto\s+\w+|\bdoing\b|\bmake\s+|\btake\s+|\bget\s+|\bput\s+|\bgive\s+|\bhave\s+|\bdo\s+)/i.test(key)&&key.includes(' '))return 'verb';
@@ -397,7 +397,7 @@
     const selectedGroups=[...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value);
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
-     const pos=x.c.category==='verb'?'verbs':'words';
+     const pos=x.c.category==='verb'?'verbs':['noun','adjective','adverb'].includes(x.c.category)?'words':'other';
      return (!q||searchable.includes(q))&&(selectedType==='all'||pos===selectedType)&&(selectedGroups.length===0||(pos==='verbs'?selectedGroups.includes(x.c.verbGroup):selectedGroups.includes(x.c.semanticGroup)));
     });
     const uniqueRows=uniqueFrontRows(rows);
