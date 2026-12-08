@@ -1105,6 +1105,7 @@ test("All A1 lessons share one systematic explanation and examples window, follo
   assert.ok(open.includes("buildA1LessonContent(l)"));
   assert.ok(open.includes('const dialogues=id==="a1-09"?[]:'));
   assert.ok(open.includes('const listeningItems=id==="a1-09"?[]:'));
+  assert.ok(!open.includes("qaPracticeHtml+phraseBankHtml+dialogueHtml+listeningHtml+fourSkillHtml"), "A1 lesson flow must not render the removed extra sections");
   const orderStart = source.indexOf("const a1TeachingOrder=[");
   const orderEnd = source.indexOf("];", orderStart);
   const order = source.slice(orderStart, orderEnd);
