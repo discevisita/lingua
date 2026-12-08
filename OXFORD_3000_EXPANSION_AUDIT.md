@@ -88,3 +88,18 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - Lexis and Context both load the canonical file; Context's shared vocabulary lookup is enriched from it.
 - UI controls and event handlers are present for CEFR, topic, and verb subgroup filters.
 - Full browser/device interaction tests and the final official-PDF sense/POS reconciliation remain outstanding; this branch is not being represented as a completed production release.
+
+
+### Follow-up integrity correction — pronouns and translation gate
+
+The first canonical QA pass found 81 previously active records without both a Turkish meaning and example translation. These have now been moved to the pending review state rather than left visible as incomplete cards. The 30 distinct headwords represented by the dedicated 35-card pronoun collection have also been merged into the canonical master as `pronounEntries`, while remaining excluded from the general word-card deck to preserve the separate pronoun-learning section.
+
+After this correction:
+- Canonical master remains 3,677 unique headwords.
+- 2,970 records are tagged as Oxford 3000 candidates; 3,291 CEFR memberships are retained.
+- 2,965 Oxford candidate headwords have SUBTLEX-US counts.
+- 1,331 records remain pending translation/example review.
+- 2,316 fully translated, non-pronoun headwords are eligible for the general word-card deck; pronouns remain in their dedicated deck.
+- All 81 incomplete legacy records are now withheld, not silently displayed as complete.
+
+This remains a draft implementation. The remaining translation/example review, the 5 unmatched Oxford/SUBTLEX forms, the 1,819 broad topic fallback assignments, and final official-PDF sense/POS reconciliation must be completed before release.
