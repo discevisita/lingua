@@ -305,8 +305,8 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=37/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=37/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=38/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=38/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -751,8 +751,8 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v113"));
-  assert.match(sw, /language-data\.js\?v=37/);
+  assert.ok(sw.includes("lingua-platform-v114"));
+  assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.match(sw, /lexis\/js\/app\.js\?v=18/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
@@ -766,7 +766,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=37/);
+    assert.match(html, /language-data\.js\?v=38/);
   }
 });
 
@@ -825,7 +825,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v113"));
+  assert.ok(sw.includes("lingua-platform-v114"));
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
 
@@ -978,7 +978,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v113"));
+  assert.ok(sw.includes("lingua-platform-v114"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=67"));
 });
@@ -1573,5 +1573,26 @@ test("PATHWAY logo stays contained inside the sticky module header", () => {
   assert.match(css, /object-fit:contain!important/);
   assert.match(html, /css\/app\.css\?v=28/);
   assert.match(sw, /css\/app\.css\?v=28/);
-  assert.match(sw, /lingua-platform-v113/);
+  assert.match(sw, /lingua-platform-v114/);
+});
+
+test("Oxford 3000 batch 7 uses reviewed American-English CEFR and POS metadata", () => {
+  const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-07");
+  assert.equal(cards.length, 25);
+  assert.deepEqual(cards.map(card => card.front), ["east","trial","spirit","willing","risk","possibly","rain","cousin","cream","excited","breathe","enemy","beauty","rule","victim","Friday","driver","trick","destroy","apart","pool","dressed","knife","weapon","restaurant"]);
+  const expected = {
+    east:["A1","noun"], trial:["B2","noun"], spirit:["B1","noun"], willing:["B2","adjective"],
+    risk:["B1","noun"], possibly:["B1","adverb"], rain:["A1","noun"], cousin:["A1","noun"],
+    cream:["A1","noun"], excited:["A1","adjective"], breathe:["B1","verb"], enemy:["B1","noun"],
+    beauty:["B1","noun"], rule:["A1","noun"], victim:["B1","noun"], Friday:["A1","noun"],
+    driver:["A1","noun"], trick:["B1","noun"], destroy:["A2","verb"], apart:["B1","adverb"],
+    pool:["A1","noun"], dressed:["B1","adjective"], knife:["A2","noun"], weapon:["B1","noun"],
+    restaurant:["A1","noun"]
+  };
+  for (const [front, [level, category]] of Object.entries(expected)) {
+    const card = cards.find(item => item.front === front);
+    assert.equal(card.level, level, front + " CEFR level");
+    assert.equal(card.category, category, front + " part of speech");
+  }
+  assert.ok(cards.every(card => card.meaning && card.example && card.translation && card.id && card.frequencySource === "SUBTLEX-US"));
 });
