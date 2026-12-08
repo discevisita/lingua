@@ -1898,3 +1898,21 @@ test("All three LINGUA module headers share the reference three-slot layout", ()
   assert.match(sw, /lingua-platform-v127/);
   assert.match(sw, /\.\/css\/theme\.css\?v=7/);
 });
+
+
+test("Lexis has one expandable two-mode semantic filter with all requested subgroups", () => {
+  const html=read("lexis/index.html"), app=read("lexis/js/app.js"), css=read("lexis/css/app.css"), sw=read("sw.js");
+  assert.match(html,/id="semanticFilterToggle"/);
+  assert.match(html,/id="semanticFilterType"/);
+  assert.match(html,/value="words">İsimler, Sıfatlar ve Zarflar/);
+  assert.match(html,/value="verbs">Fiiller/);
+  for(const group of ['Family & Relationships','Home & Daily Routines','Food & Drink','Clothes & Appearance','Time, Numbers & Measurements','Weather & Seasons','Town, Places & Directions','Body & Health','Travel & Transport','Shopping & Money','Education','Work & Career','Hobbies, Sports & Arts','Feelings & Personality','Nature & Environment','Science, Tech & Media','Society, Law & Politics','Abstract Concepts & Linking Words']) assert.ok(app.includes("'"+group+"'"),'missing '+group);
+  for(const group of ['Physical Actions','Daily Life','Mental & Communication','State & Change']) assert.ok(app.includes("'"+group+"'"),'missing '+group);
+  assert.match(app,/selectedGroups\.includes\(x\.c\.semanticGroup\)/);
+  assert.match(app,/selectedGroups\.includes\(x\.c\.verbGroup\)/);
+  assert.match(css,/\.semantic-filter-panel\[hidden\]\{display:none\}/);
+  assert.match(css,/@media\(max-width:480px\)/);
+  assert.match(sw,/lingua-platform-v128/);
+  assert.match(sw,/app\.css\?v=13/);
+  assert.match(sw,/app\.js\?v=28/);
+});
