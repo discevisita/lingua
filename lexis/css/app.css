@@ -510,3 +510,5 @@ button.module-name-button{cursor:pointer}
 .semantic-filter-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}
 .semantic-filter-actions button{min-height:35px;padding:6px 12px;border:1px solid #7185ad;border-radius:8px;background:#2c4162;color:white;font:inherit;font-size:13px}
 @media(max-width:480px){.semantic-filter-groups{grid-template-columns:1fr}.semantic-filter-panel{padding:8px}.semantic-filter-group{padding:8px}}
+
+.semantic-filter-audit{margin:8px 0 0;color:#d7c8a5;font-size:12px;line-height:1.45}
