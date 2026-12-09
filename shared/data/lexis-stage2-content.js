@@ -8,7 +8,8 @@
  additions.forEach(card=>{const key=normalize(card.front);if(key&&!existing.has(key)){words.push(card);existing.add(key);}});
  const reviewed={hidden:'adjective',toasted:'adjective',dressing:'noun',housekeeping:'noun',hiking:'noun',frustrated:'adjective',refreshed:'adjective',grilled:'adjective',icing:'noun'};
  words.forEach(card=>{const category=reviewed[normalize(card.front)];if(category)card.category=category;});
- const counts=new Map(words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US').map(card=>[normalize(card.front),card.frequencyCount]));
+ const allCards=Object.values(window.DECKS).flat().filter(card=>card&&typeof card==='object'&&Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US');
+ const counts=new Map(allCards.map(card=>[normalize(card.front),card.frequencyCount]));
  const priority=[...(window.WORD_DISPLAY_PRIORITY||[])],seen=new Set();
  const unique=priority.concat(additions.map(card=>card.front)).filter(front=>{const key=normalize(front);if(!key||seen.has(key))return false;seen.add(key);return true;});
  const ranked=unique.filter(front=>counts.has(normalize(front))).sort((a,b)=>counts.get(normalize(b))-counts.get(normalize(a)));
