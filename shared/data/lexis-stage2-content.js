@@ -24,7 +24,7 @@
   hiking:{category:'noun',example:'Hiking is a fun way to explore the area.',translation:'Doğa yürüyüşü bölgeyi keşfetmenin eğlenceli bir yoludur.'},
   frustrated:{category:'adjective',meaning:'Bunalmış; engellenmiş veya istediği sonuca ulaşamadığı için morali bozulmuş.',translation:'İki hafta sonra her yeni kelimeyi hatırlayamadığı için kendini yorgun ve bunalmış hissediyordu.'},
   refreshed:{category:'adjective'},
-  grilled:{category:'adjective',example:'The grilled chicken comes with rice.',translation:'Izgara tavuk pilavla servis ediliyor.'},
+  grilled:{category:'adjective',example:'We ordered grilled chicken and a side salad.',translation:'Izgara tavuk ve yanında salata söyledik.'},
   icing:{category:'noun',translation:'Evde Sophie kapağı kaldırıp kremanın üzerindeki yazıya baktı.'}
  };
  words.forEach(card=>{const patch=reviewed[normalize(card.front)];if(patch)Object.assign(card,patch);});
