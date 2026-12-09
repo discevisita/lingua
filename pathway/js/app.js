@@ -186,7 +186,7 @@ const topicClarity={
 "a1-03":[
 "Was/were, geçmişte bir eylem yapmak değil, geçmişte bir durumda/konumda/kimlikte olmak anlamı taşır. 'Neredeydin?', 'Nasıldın?', 'Hava nasıldı?' gibi sorular bu yapıyla kurulur.",
 "Olumsuzluk için was/were sonrasına not gelir. Özneyle uyum değişmez: I wasn't, she wasn't; you weren't, they weren't. Didn't kullanma; çünkü burada ana fiil be'dir.",
-"Be fiili soru yapmak için başa alınır: Were you at the airport? Eylem fiilleriyle kullanılan Did you go? kalıbıyla karıştırma. 'Yorgun muydun?' = Were you tired?; Did you tired? olmaz."
+"Be fiili geçmişte soru ve olumsuzluğu kendi başına kurar: You were tired → Were you tired? / You weren't tired. Did burada kullanılmaz. Did you were tired? yanlıştır. Did yalnızca eylem fiilleriyle kullanılır: Did you travel? (Seyahat ettin mi?)"
 ],
 "a1-04":[
 "Past Simple olumlu cümlede geçmiş biçimi (V2) kullanır. Düzenli fiiller çoğunlukla -ed alır; ancak yazım ve telaffuz değişebilir. -ed her zaman ayrı bir hece değildir: worked /t/, played /d/, wanted /ɪd/.",
@@ -248,7 +248,7 @@ const quizExtension={
 ],
 "a1-03":[
 {q:"(Anlamı seç) 'Uçuşumuz dün gece geç değildi.'",opts:["Our flight wasn't late last night.","Our flight didn't late last night.","Our flight weren't late last night."],a:0,why:"Late sıfattır; geçmişte be fiili was/were gerekir. Flight tekildir: was."},
-{q:"(Hatayı düzelt) 'Was you at the hotel?'",opts:["Did you at the hotel?","Were you at the hotel?","Did you were at the hotel?"],a:1,why:"You öznesiyle were kullanılır; be sorusunda yardımcı fiil başa geçer."},
+{q:"(Hatayı düzelt) 'Was you at the hotel?'",opts:["Did you stay at the hotel?","Were you at the hotel?","Did you were at the hotel?"],a:1,why:"You öznesiyle were kullanılır; be sorusunda yardımcı fiil başa geçer."},
 {q:"(Doğru kısa cevabı seç) 'Were the rooms clean?'",opts:["Yes, they was.","Yes, they did.","Yes, they were."],a:2,why:"Rooms = they; were sorusuna kısa cevapta were korunur."}
 ],
 "a1-04":[
