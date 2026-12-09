@@ -1,7 +1,7 @@
 # PATHWAY — Örnek ve Ders Sonu Testi Standardı
 
 **Durum:** Bağlayıcı içerik standardı  
-**Kapsam:** A1, A2 ve B1 seviyelerindeki bütün dersler. B2'ye, kullanıcı onaylı B2 konu listesini verdiğinde uygulanır.  
+**Kapsam:** A1, A2 ve B1 ders içeriklerinin tamamı. B2'nin mevcut müfredatı ve ders kayıtları değiştirilmez; B2 de uygulama düzeyinde aynı üç ana pencere mimarisini kullanır.  
 **Uygulama:** Yeni A1, A2 ve B1 dersleri bu standarda göre hazırlanır; mevcut dersler kalite denetiminde aynı eşiğe yükseltilir. B2 için konu listesi onaylanmadan ders veya konu yapısı oluşturulmaz.
 
 ## Ders pencereleri ve konu anlatımı
@@ -11,7 +11,7 @@
 - Paragraflar yalnızca kuralı sıralamaz; yapının anlamını, neden seçildiğini, doğal kullanım bağlamını ve benzer yapılardan farkını açıklar. Öğretim, öğrencinin gerçek bir konuşmada hangi ifadeyi neden seçeceğini anlamasını sağlar.
 - Konuda öğretilen İngilizce kelimeler, zamirler, yardımcı fiiller, zaman ifadeleri, bağlaçlar ve kalıplar açıklama içinde belirgin biçimde vurgulanır. Formül, kullanım farkı ve sık yapılan hata açıklamayı destekler; ezber listesine dönüşmez.
 - Gereksiz özet, tekrar eden tanım ve ezber listeleri kullanılmaz. Her paragraf kendi alt konusuna hizmet eder; örnekler ayrı pencerede kalır.
-- B2 konu listesi kullanıcı tarafından onaylandıktan sonra aynı üç pencereli yapı ve konu anlatımı yaklaşımı uygulanır.
+- B2'nin mevcut konu listesi, sıralaması ve ders içerikleri bu kalite çalışması kapsamında değiştirilmez. B2 ders ekranı da ortak renderer üzerinden yalnızca **Konu Anlatımı, Örnekler ve Ders Sonu Testi** pencerelerini kullanır.
 
 ## 1. Örnekler penceresi
 
@@ -27,7 +27,7 @@ Her ders en az **15 doğal İngilizce örnek** ve her örneğin doğru, anlamı 
 - Türkçe çeviri kişi, zaman, görünüş, olumsuzluk, kiplik, ton ve bağlamı korumalıdır.
 - Aynı cümle içinde hedef yapının kullanımı açıkça anlaşılmalıdır.
 
-Örneklerin Türkçesi mevcut göster/gizle kontrolüyle sunulur; İngilizce cümleler dinlenebilir. A1, A2 ve B1 seviyelerinde tam olarak üç ana pencere korunur: Konu Anlatımı, Örnekler ve Ders Sonu Testi. Özet ayrı bir pencere değildir; gerekiyorsa Konu Anlatımı penceresinin içinde doğal anlatımın sonuna eklenir. Konu anlatımı ezberlik kural/formül listesi gibi sunulmaz: öğretmen, yapının hangi iletişim ihtiyacında kullanıldığını açıklar; anlamı ve konuşanın seçimini bağlamla ilişkilendirir; İngilizce hedef sözcük ve kalıpları anlatımın içinde belirgin biçimde vurgular; ardından yapı, anlam farkı ve sık hata açıklamasını birbirine bağlı paragraflarla işler. Her alt konu kendi başlığı altında anlatılır. B2'nin yapısı, onaylı konu listesi gelene kadar değiştirilmez.
+Örneklerin Türkçesi mevcut göster/gizle kontrolüyle sunulur; İngilizce cümleler dinlenebilir. A1, A2 ve B1 seviyelerinde tam olarak üç ana pencere korunur: Konu Anlatımı, Örnekler ve Ders Sonu Testi. Ayrı bir özet penceresi veya kullanıcı istemedikçe ayrıca özet metni oluşturulmaz. Konu anlatımı ezberlik kural/formül listesi gibi sunulmaz: öğretmen, yapının hangi iletişim ihtiyacında kullanıldığını açıklar; anlamı ve konuşanın seçimini bağlamla ilişkilendirir; İngilizce hedef sözcük ve kalıpları anlatımın içinde belirgin biçimde vurgular; ardından yapı, anlam farkı ve sık hata açıklamasını birbirine bağlı paragraflarla işler. Her alt konu kendi başlığı altında anlatılır. B2'nin yapısı, onaylı konu listesi gelene kadar değiştirilmez.
 
 ## 2. Ders sonu testi
 
