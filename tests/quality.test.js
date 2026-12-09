@@ -1969,6 +1969,9 @@ test("PATHWAY A1 explanations read as continuous teaching paragraphs without rep
   const renderer = source.slice(start, end);
   assert.match(renderer, /joinNarrative/);
   assert.match(renderer, /paragraphs\.join\("+"\)/);
+  assert.ok(renderer.includes("Bu anlamı cümleye yerleştirirken şu yapıyı kullanırsın:"), "the formula must follow the explanation as a connected teaching step");
+  assert.ok(renderer.includes("Cümleyi kurarken şu noktaya dikkat et:"), "usage guidance must be explicitly linked to sentence construction");
+  assert.ok(renderer.includes("Böylece sık yapılan şu hatadan kaçınırsın:"), "the common error must follow from the usage guidance");
   assert.doesNotMatch(renderer, /Cümle yapısı:|Önemli ayrım:|Kullanım notu:|<b>Dikkat:<\/b>/);
 });
 
