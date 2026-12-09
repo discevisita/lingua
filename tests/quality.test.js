@@ -1319,7 +1319,11 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
 test("A1 lessons retain explanation and bilingual examples without repeated Q&A", () => {
   const source = read("pathway/js/app.js");
   assert.ok(source.includes("function buildA1LessonContent(l){"));
+  assert.ok(source.includes('const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"])'));
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  assert.match(source, /function buildB1B2LessonContent\\(l\\)/);
+  const b1b2Renderer = source.slice(source.indexOf("function buildB1B2LessonContent"), source.indexOf("\\nfunction openLesson", source.indexOf("function buildB1B2LessonContent")));
+  assert.match(b1b2Renderer, /return buildStandardLessonPanels/);
   assert.ok(source.includes("Ders sonu testi"));
   assert.ok(!source.includes("Soru-cevap çalışması"));
   assert.ok(!source.includes("lesson-qa-practice"));
@@ -3328,14 +3332,15 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   assert.ok(sandbox.result.includes('class="teaching-term">Present Simple</strong>'));
 });
 
-test("A1 and A2 teaching windows preserve the exact three-window lesson architecture", () => {
+test("A1, A2, B1 and B2 preserve the exact three-window lesson architecture", () => {
   const source = read("pathway/js/app.js");
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
   assert.ok(source.includes('PATHWAY_LESSON_WINDOWS[0]') && source.includes('PATHWAY_LESSON_WINDOWS[1]') && source.includes('PATHWAY_LESSON_WINDOWS[2]'));
   assert.doesNotMatch(source, /lesson-summary-window/);
   const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
   assert.match(standard, /A1, A2 ve B1 seviyelerinde tam olarak üç ana pencere/);
-  assert.match(standard, /Özet ayrı bir pencere değildir/);
+  assert.match(standard, /Ayrı bir özet penceresi veya kullanıcı istemedikçe ayrıca özet metni oluşturulmaz/);
+  assert.doesNotMatch(source, /lesson-summary-window|summaryHtml/);
 });
 
 
