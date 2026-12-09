@@ -1558,7 +1558,7 @@ test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US 
   const rank = new Map(window.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
   const ordered = [...cards].sort((a,b) => b.frequencyCount-a.frequencyCount || a.front.localeCompare(b.front,"en"));
   for (let i=1;i<ordered.length;i++) assert.ok(rank.get(ordered[i-1].front)<rank.get(ordered[i].front));
-  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\\s+/g," "));
+  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\s+/g," "));
   assert.equal(new Set(fronts).size, fronts.length);
   assert.equal(cards.find(card => card.front === "fellow").category, "adjective");
   assert.equal(cards.find(card => card.front === "type").level, "A1");
@@ -2421,5 +2421,5 @@ test("Lexis word and verb taxonomies agree with reviewed parts of speech",()=>{
  assert.ok(formCategories.has("verb")||decks.verbs.some(card=>normalize(card.front)==="form"),"the verb sense of form must remain available");
  const app=read("lexis/js/app.js");
  assert.match(app,/explicitWordCategoriesByFront/);
- assert.match(app,/pos===type\\|\\|categories\\.includes\\(type\\)/);
+ assert.match(app,/pos===type\|\|categories\.includes\(type\)/);
 });
