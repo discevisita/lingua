@@ -100,3 +100,5 @@ The Stage 2 CEFR gap review used the official American-English Oxford 3000 and O
 - Further Oxford 3000 lemma checks added `closer` (adverbial `close`, B1), `coins` (`coin`, B1) and `nuts` (`nut`, A2), retaining the source lemma and POS match.
 
 - A separate taught-example audit corrected nine remaining part-of-speech labels in the legacy vocabulary deck; these corrections do not change Oxford CEFR assignments or frequency order.
+
+- The follow-on Cambridge Dictionary review supplied 26 additional sense-matched CEFR levels (A2–B2) for entries not covered by the Oxford 3000/5000 headword lists. C1-only or ungraded entries remain unassigned rather than being forced into B2.
