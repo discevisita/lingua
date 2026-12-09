@@ -185,3 +185,25 @@ The four agreed verb subgroups now apply in both places where verb learning cont
 ## Lexis main category hierarchy
 
 The word-type filter is organized around two main study areas: (1) nouns, adjectives and adverbs together, with the document's Group A/B/C and A1–A2/B1–B2 filters; and (2) verbs as a separate main category, with exactly four use-based subgroups: Physical Actions, Daily Life Verbs, Mental & Communication Verbs, and State & Change Verbs. A separate catch-all preserves access to other or not-yet-classified records. Selecting one main category hides the unrelated subgroup controls and resets their stale selection, preventing cross-category filters from accidentally excluding cards.
+
+
+## 9 December 2026 — reconciled Stage 2 snapshot
+
+The following counts were recalculated from the current shared data and reviewed filter metadata on the reconciliation branch. They supersede the earlier inventory table above where counts differ.
+
+| Collection | Records | Missing source-verified CEFR | Missing category metadata |
+|---|---:|---:|---:|
+| Lexis words | 1,658 | 205 | 0 |
+| Verbs / verb patterns | 569 | 316 | 0 |
+| Full sentences | 1,788 | 1,783 | Not treated as lexical POS |
+| Spoken supplement | 262 | 55 | 0 |
+| Daily patterns | 521 | 0 | 0 |
+
+- All 569 verb/pattern records now have a reviewed category in shared metadata, including verb, phrasal, grammar, other and noun-sense records. No CEFR level was inferred from frequency.
+- The 162-entry POS audit register is fully reviewed: 88 nouns, 42 verbs, 21 adjectives, 7 adverbs, 2 prepositions and 2 function/other entries. No entry remains unclassified in that register.
+- A complete comparison of the 1,658 word cards against shared filter metadata now has **0 POS disagreements and 0 CEFR disagreements** wherever both sources provide a value.
+- Nine legacy POS labels were aligned with their taught examples: `hidden`, `toasted`, `dressing`, `housekeeping`, `hiking`, `frustrated`, `refreshed`, `grilled` and `icing`.
+- The 25 Oxford batch-7 cards are restored to the current shared deck; the seven curated Oxford batches now contain 275 cards. The display-priority array contains 2,445 unique entries, with the new batch inserted by descending SUBTLEX-US raw count.
+- The official Oxford American-English PDF remains authoritative. The independent candidate comparison is provisional at 1,781 of 2,971 learning entries; 1,190 candidate headwords remain for sense/spelling reconciliation. This does not certify complete official Oxford 3000 coverage.
+
+The remaining CEFR gaps require a source-backed, sense/example-level review against the official Oxford American-English reference or another explicitly documented CEFR source. Frequency is not a CEFR assignment method. Full bilingual native-speaker proofreading and physical-device verification remain separate release gates.
