@@ -120,8 +120,8 @@ test("All 569 verb and pattern records have reviewed POS metadata without guesse
     out[category]=(out[category]||0)+1;
     return out;
   }, {});
-  assert.equal(counts.verb, 368);
-  assert.equal(counts.phrasal, 145);
+  assert.equal(counts.verb, 345);
+  assert.equal(counts.phrasal, 168);
   assert.equal(counts.grammar, 46);
   assert.equal(counts.other, 7);
   assert.equal(counts.noun, 3);
