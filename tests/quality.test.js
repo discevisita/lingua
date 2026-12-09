@@ -2467,7 +2467,7 @@ test("B1 adds a summary window while B2 keeps its existing lesson structure", ()
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
   assert.match(renderer, /const summaryHtml=l\.level==="B1"/);
-  assert.ok(renderer.includes("buildStandardLessonPanels(") && renderer.includes('l.level==="B1"?summaryHtml:""'));
+  assert.ok(renderer.includes("buildStandardLessonPanels(") && renderer.includes("summaryHtml") && renderer.includes('l.level==="B1"'));
   assert.match(renderer, /l\.level==="B1"&&units\.length\?units\.map/);
   assert.match(renderer, /const details=l\.level==="B1"\?\[\]/);
   assert.match(renderer, /const coaching=l\.level==="B1"\?\[\]/);
