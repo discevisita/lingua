@@ -55,6 +55,7 @@ test("Stage 2 corrects twelve legacy card POS labels and all batch-7 taught sens
   const exampleChecks = {
     year: ["I was born in the year 1990.", "1990 yılında doğdum."],
     rack: ["Put your suitcase on the rack above your seat.", "Bavulunu koltuğunun üzerindeki rafa koy."],
+    roundabout: ["There’s a new roundabout at the entrance to the neighborhood.", "Mahallenin girişinde yeni bir döner kavşak var."],
     surprise: ["The news surprised everyone.", "Haber herkesi şaşırttı."],
     confirm: ["Please confirm your reservation by email.", "Lütfen rezervasyonunuzu e-postayla teyit edin."],
     up: ["Please stand up when your name is called.", "Adın söylendiğinde lütfen ayağa kalk."],
