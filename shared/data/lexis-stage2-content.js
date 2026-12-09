@@ -14,6 +14,11 @@
   up:{category:'adverb',example:'Please pick up your bag before you leave.',translation:'Gitmeden önce lütfen çantanı al.'},
 
   allergic:{category:'adjective',example:'I’m allergic to peanuts.',translation:'Yer fıstığına alerjim var.'},
+  rack:{category:'noun',example:'Put your suitcase on the rack above your seat.',translation:'Bavulunu koltuğunun üzerindeki rafa koy.'},
+  up:{category:'adverb',example:'Please stand up when your name is called.',translation:'Adın söylendiğinde lütfen ayağa kalk.'},
+  nut:{category:'noun',example:'He has a nut allergy, so he avoids peanut butter.',translation:'Kuruyemişe alerjisi var, bu yüzden fıstık ezmesinden kaçınıyor.'},
+  mist:{category:'noun',example:'A thin mist covered the hills this morning.',translation:'Bu sabah tepeleri ince bir sis kapladı.'},
+  cross:{category:'verb',example:'Look both ways before you cross the street.',translation:'Karşıya geçmeden önce iki yöne de bak.'},
   hidden:{category:'adjective',example:'The hidden note was under the book.',translation:'Gizli not kitabın altındaydı.'},
   beside:{category:'preposition'},
   toasted:{category:'adjective',example:'I like toasted bread with butter.',translation:'Tereyağlı kızarmış ekmeği severim.'},
