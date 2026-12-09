@@ -1964,15 +1964,17 @@ test("Lexis POS audit register is loaded and cached with the app",()=>{
 test("PATHWAY A1 explanations read as continuous teaching paragraphs without repeated subheadings", () => {
   const source = read("pathway/js/app.js");
   const start = source.indexOf("function buildA1LessonContent(l){");
-  const end = source.indexOf("\nfunction openLesson(id){", start);
+  const end = source.indexOf("\\nfunction openLesson(id){", start);
   assert.ok(start >= 0 && end > start, "A1 lesson renderer must remain identifiable");
   const renderer = source.slice(start, end);
-  assert.match(renderer, /joinNarrative/);
-  assert.match(renderer, /paragraphs\.join\("+"\)/);
+  assert.match(renderer, /addParagraph/);
+  assert.doesNotMatch(renderer, /joinNarrative/);
+  assert.match(renderer, /paragraphs\\.join\\("\+"\\)/);
+  assert.ok(renderer.includes("addParagraph(unit.e)"), "the communicative explanation must remain its own paragraph");
   assert.ok(renderer.includes("Bu anlamı cümleye yerleştirirken şu yapıyı kullanırsın:"), "the formula must follow the explanation as a connected teaching step");
   assert.ok(renderer.includes("Cümleyi kurarken şu noktaya dikkat et:"), "usage guidance must be explicitly linked to sentence construction");
-  assert.ok(renderer.includes("Böylece sık yapılan şu hatadan kaçınırsın:"), "the common error must follow from the usage guidance");
-  assert.doesNotMatch(renderer, /Cümle yapısı:|Önemli ayrım:|Kullanım notu:|<b>Dikkat:<\/b>/);
+  assert.ok(renderer.includes("Bu noktada sık yapılan hata şudur:"), "the common error must remain a distinct explanatory paragraph");
+  assert.doesNotMatch(renderer, /Cümle yapısı:|Önemli ayrım:|Kullanım notu:|<b>Dikkat:<\\/b>/);
 });
 
 
