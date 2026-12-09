@@ -31,8 +31,8 @@ Kullanıcının onayladığı B1 ana konu listesi **tam 17 başlıktan** oluşur
 Her ders, Pathway genel sistematiğine uygun olarak yalnızca şu üç ana pencereyi kullanır:
 
 1. **Konu Anlatımı** — konu ve alt konuların anlamı, kullanım amacı, yapı ve kelime dizilişi, gerekli karşılaştırmalar, yaygın hatalar ve yönlendirilmiş üretim.
-2. **Örnekler** — doğal İngilizce örnekler ve doğru Türkçe karşılıkları; Türkçe göster/gizle kontrolü.
-3. **Ders Sonu Testi** — ilgili dersin konularına dayanan altı soru ve açıklamalı geri bildirim.
+2. **Örnekler** — en az 15 doğal İngilizce örnek ve doğru Türkçe karşılıkları; Türkçe göster/gizle kontrolü.
+3. **Ders Sonu Testi** — ilgili dersin konularını farklı becerilerle ölçen en az 15 soru ve açıklamalı geri bildirim.
 
 Alt konu başlıkları dersin içinde açıklanabilir; fakat B1 ana ders listesinde 17'den fazla kart oluşturulamaz.
 

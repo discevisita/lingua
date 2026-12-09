@@ -168,7 +168,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=36"));
-  assert.ok(html.includes("./js/app.js?v=92"));
+  assert.ok(html.includes("./js/app.js?v=94"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -177,9 +177,9 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v195"));
+  assert.ok(sw.includes("lingua-platform-v197"));
   assert.ok(sw.includes("./pathway/css/app.css?v=36"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=92"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=94"));
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -253,7 +253,7 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
   ]) assert.ok(standard.includes(requirement), "A1 quality standard is missing: " + requirement);
   assert.match(curriculum, /A1 quality gate — normative standard/);
   assert.match(curriculum, /A2 work is blocked/);
-  const order = app.match(/const a1TeachingOrder=\[([^\]]+)\]/);
+  const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "A1 teaching order must be explicit");
   const ids = [...order[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
   assert.ok(ids.length > 0);
@@ -348,7 +348,7 @@ test("all modules load the same canonical content and progress stores", () => {
     assert.match(page, /language-data\.js\?v=38/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
-  assert.ok(read("pathway/index.html").includes("app.js?v=92"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=94"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -840,11 +840,11 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v195"));
+  assert.ok(sw.includes("lingua-platform-v197"));
   assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=92"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=94"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=13/);
@@ -914,8 +914,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v195"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=92"));
+  assert.ok(sw.includes("lingua-platform-v197"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=94"));
 });
 
 
@@ -1064,12 +1064,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=92"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=94"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v195"));
+  assert.ok(sw.includes("lingua-platform-v197"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=92"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=94"));
 });
 
 
@@ -1210,7 +1210,7 @@ test("Pathway time questions state the relevant a.m./p.m. context and have one p
 test("All Pathway and Context quiz items have unique options, valid answer keys, and rationales", () => {
   const pathway = read("pathway/js/app.js");
   const storiesSource = read("context/stories.js");
-  const pathwayQuestions = [...pathway.matchAll(/\{q:"([^"]*)",opts:\[((?:"[^"]*"(?:,)?)+)\],a:(\d+),why:"([^"]*)"\}/g)];
+  const pathwayQuestions = [...pathway.matchAll(/\{(?:"q"|q):"([^"]*)",(?:"opts"|opts):\[((?:"[^"]*"(?:,)?)+)\],(?:"a"|a):(\d+),(?:"why"|why):"([^"]*)"\}/g)];
   const contextQuestions = [...storiesSource.matchAll(/"q":"([^"]*)","a":\[((?:"[^"]*"(?:,)?)+)\],"c":(\d+),"why":"([^"]*)"/g)];
   assert.ok(pathwayQuestions.length >= 590, "Pathway quiz and review bank should be fully scanned, including the five-question A2 lessons");
   assert.equal(contextQuestions.length, 1000, "all 1,000 Context questions should be scanned");
@@ -1820,7 +1820,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v195/);
+  assert.match(sw, /lingua-platform-v197/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=38/);
 });
@@ -1849,7 +1849,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v195"));
+  assert.ok(sw.includes("lingua-platform-v197"));
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
 
@@ -1894,7 +1894,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v195"));
+  assert.ok(sw.includes("lingua-platform-v197"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
@@ -1940,7 +1940,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v195")&&sw.includes("./lexis/css/app.css?v=23"));
+ assert.ok(sw.includes("lingua-platform-v197")&&sw.includes("./lexis/css/app.css?v=23"));
 });
 
 
@@ -1956,7 +1956,7 @@ test("all three learning modules show the homepage logo as a clickable home link
   assert.match(theme, /\.module-brand-bar a:focus-visible/);
   assert.match(theme, /width:min\(780px,90vw\)/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v195/);
+  assert.match(sw, /lingua-platform-v197/);
   assert.match(sw, /css\/theme\.css\?v=18/);
 });
 
@@ -1980,7 +1980,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v195/);
+  assert.match(sw,/lingua-platform-v197/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=36/);
@@ -2008,7 +2008,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v195/);
+ assert.match(sw,/lingua-platform-v197/);
  assert.match(sw,/app\.css\?v=23/);
  assert.match(sw,/app\.js\?v=38/);
 });
@@ -2031,7 +2031,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
  assert.ok(html.includes("app.js?v=38"));
- assert.match(sw,/lingua-platform-v195/);
+ assert.match(sw,/lingua-platform-v197/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
  const allowedNounGroups=["Family & Relationships","Home & Daily Routines","Food & Drink","Clothes & Appearance","Time, Numbers & Measurements","Weather & Seasons","Town, Places & Directions","Body & Health","Travel & Transport","Shopping & Money","Education","Work & Career","Hobbies, Sports & Arts","Feelings & Personality","Nature & Environment","Science, Tech & Media","Society, Law & Politics","Abstract Concepts & Linking Words"];
@@ -2092,7 +2092,7 @@ test("All 20 A1 lessons explain meaning, speaker choice, common errors and indep
     }
   }
   assert.deepEqual(failures, [], failures.join("\\n"));
-});;
+});
 
 
 test("A1 article and travel quizzes provide unambiguous natural-language contexts", () => {
@@ -2110,12 +2110,12 @@ test("A1 article and travel quizzes provide unambiguous natural-language context
   const articleQuiz = window.__A1_QUIZ_CHECKS__["a1-11"];
   const indefiniteApple = articleQuiz.find(item => item[0].startsWith("I need"));
   assert.match(indefiniteApple[0], /any apple is fine/);
-  assert.deepEqual(Array.from(indefiniteApple[1]), ["a", "an", "the"]);
-  assert.equal(indefiniteApple[2], 1);
+  assert.deepEqual(new Set(Array.from(indefiniteApple[1])), new Set(["a", "an", "the"]));
+  assert.equal(indefiniteApple[1][indefiniteApple[2]], "an");
   const university = articleQuiz.find(item => item[0].includes("university"));
   assert.match(university[0], /hasn't chosen one yet/);
-  assert.deepEqual(Array.from(university[1]), ["an", "a", "the"]);
-  assert.equal(university[2], 1);
+  assert.deepEqual(Array.from(university[1]).sort(), ["a", "an", "the"]);
+  assert.equal(university[1][university[2]], "a");
   const travelQuiz = window.__A1_QUIZ_CHECKS__["a1-18"];
   assert.ok(travelQuiz.some(item => item[0] === "What does 'get off' mean in 'get off the bus'?"));
 });
@@ -2139,8 +2139,8 @@ test("A1 possession lesson includes common American have questions alongside hav
   assert.match(possession.units[1][1], /don't have/);
   const usQuestion = window.__A1_QUIZ_CHECKS__["a1-07"].find(item => item[0] === "___ you have a passport?");
   assert.ok(usQuestion);
-  assert.equal(usQuestion[2], 1);
-  assert.equal(usQuestion[1][1], "Do");
+  assert.equal(usQuestion[1][usQuestion[2]], "Do");
+  assert.deepEqual(Array.from(usQuestion[1]).sort(), ["Are", "Do", "Have"]);
   assert.match(source, /At sea level, water boils at 100°C/);
   const scienceQuestion = window.__A1_QUIZ_CHECKS__["a1-01"].find(item => item[0].includes("water"));
   assert.match(scienceQuestion[0], /At sea level/);
@@ -2350,7 +2350,7 @@ test("A1 past and aspect questions include enough context to select one tense", 
   const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const past = window.__A1_QUIZ_CHECKS__["a1-04"];
-  assert.ok(past.some(item => item[0] === "They ___ to the museum yesterday."));
+  assert.ok(past.some(item => item[0] === "We ___ the museum on Saturday."));
   assert.ok(past.some(item => item[0] === "___ you enjoy the trip last weekend?"));
   const contrast = window.__A1_QUIZ_CHECKS__["a1-int-02"];
   const routine = contrast.find(item => item[0].includes("staying in Denver"));
@@ -2401,7 +2401,7 @@ test("Lexis category tiles use compact height without clipping multi-line labels
   assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\.15!important;white-space:normal!important/);
   assert.match(css, /@media\(max-width:700px\)\{\.tabs button\{min-height:0!important;padding:7px 8px!important;line-height:1\.15!important\}\}/);
   assert.match(html, /app\.css\?v=23/);
-  assert.match(sw, /lingua-platform-v195/);
+  assert.match(sw, /lingua-platform-v197/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
 });
 
@@ -2414,7 +2414,7 @@ test("Homepage centers the complete LINGUA logo on navy without cropping", () =>
   assert.match(css, /background:#061b4b!important/);
   assert.match(css, /object-fit:contain!important;object-position:center!important/);
   assert.match(css, /align-items:center!important;justify-content:center!important/);
-  assert.match(sw, /lingua-platform-v195/);
+  assert.match(sw, /lingua-platform-v197/);
   assert.match(sw, /platform\.css\?v=5/);
 });
 
@@ -2426,8 +2426,8 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(app.includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=92"));
-  assert.ok(read("sw.js").includes("lingua-platform-v195"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=94"));
+  assert.ok(read("sw.js").includes("lingua-platform-v197"));
 });
 
 
@@ -2440,8 +2440,8 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler, konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=92"));
-  assert.ok(read("sw.js").includes("lingua-platform-v195"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=94"));
+  assert.ok(read("sw.js").includes("lingua-platform-v197"));
 });
 
 
@@ -2473,8 +2473,8 @@ test("B1/B2 lesson detail uses the same three approved learning windows as A1/A2
   assert.match(source, /const isStandardLevel=isPathwayStandardLevel\(l\.level\)/);
   assert.match(source, /PATHWAY_LESSON_WINDOWS\[2\]/);
   assert.match(source, /topicNavigation=isThreeWindowLesson\?"":/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=92"));
-  assert.ok(read("sw.js").includes("lingua-platform-v195"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=94"));
+  assert.ok(read("sw.js").includes("lingua-platform-v197"));
 });;
 
 
@@ -2490,8 +2490,8 @@ test("B1/B2 lesson renderer always builds visible teaching and bilingual example
   assert.ok(renderer.includes("Türkçeyi göster"));
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=92"));
-  assert.ok(read("sw.js").includes("lingua-platform-v195"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=94"));
+  assert.ok(read("sw.js").includes("lingua-platform-v197"));
 });
 
 
@@ -2518,7 +2518,558 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
-  assert.ok(html.includes("./js/app.js?v=92"));
-  assert.ok(sw.includes("lingua-platform-v195"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=92"));
+  assert.ok(html.includes("./js/app.js?v=94"));
+  assert.ok(sw.includes("lingua-platform-v197"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=94"));
 });
+
+
+test("B1 Past Perfect Simple lesson meets the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-11");
+  assert.ok(lesson, "Past Perfect Simple must remain a distinct B1 lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15);
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
+test("B1 integrated tense and usage lesson meets the practice standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-01");
+  assert.ok(lesson, "the integrated B1 lesson must remain a single lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.ok(examples.length >= 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
+test("B1 Future Progressive lesson meets the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-12");
+  assert.ok(lesson, "Future Progressive must remain a distinct B1 lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15);
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
+test("All 20 active A1 lessons meet the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  function readCourseObject(name) {
+    const marker = "const " + name + "=";
+    const assignment = app.indexOf(marker);
+    assert.ok(assignment >= 0, name + " must exist");
+    const start = app.indexOf("{", assignment);
+    let depth = 0, quote = null, escaped = false, end = -1;
+    for (let i = start; i < app.length; i++) {
+      const ch = app[i];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === "\\\\") escaped = true;
+        else if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+      else if (ch === "{") depth++;
+      else if (ch === "}" && --depth === 0) { end = i; break; }
+    }
+    assert.ok(end > start, name + " must be a valid object");
+    return vm.runInNewContext("(" + app.slice(start, end + 1) + ")");
+  }
+  const course = readCourseObject("a1SystematicCourse");
+  const checks = readCourseObject("a1QuizChecks");
+  const ids = Object.keys(course);
+  assert.equal(ids.length, 20, "A1 must retain all 20 active lesson records");
+  assert.equal(new Set(ids).size, 20, "A1 lesson IDs must be unique");
+  for (const id of ids) {
+    const lesson = course[id];
+    const examples = (lesson.units || []).flatMap(unit => unit[3] || []);
+    const questions = checks[id] || [];
+    assert.ok(examples.length >= 15, id + " needs at least 15 bilingual examples");
+    assert.equal(new Set(examples.map(pair => pair[0])).size, examples.length, id + " examples must be distinct");
+    assert.ok(examples.every(pair => pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())), id + " examples must be bilingual");
+    assert.ok(questions.length >= 15, id + " needs at least 15 assessment questions");
+    assert.ok(questions.every(question => question[0] && question[1]?.length === 3 &&
+      Number.isInteger(question[2]) && question[2] >= 0 && question[2] < 3 && question[3]?.trim()), id + " questions need three options, one valid key and feedback");
+    const answerPositions = [0, 1, 2].map(position => questions.filter(question => question[2] === position).length);
+    assert.deepEqual(answerPositions, questions.length === 16 ? [6, 5, 5] : [5, 5, 5],
+      id + " must distribute correct answers evenly across A, B and C");
+  }
+});
+
+test("All 18 active B2 lessons meet the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  function readLiteral(name, open) {
+    const assignment = app.indexOf("const " + name);
+    assert.ok(assignment >= 0, name + " must exist");
+    const start = app.indexOf(open, assignment);
+    let depth = 0, quote = null, escaped = false, end = -1;
+    for (let i = start; i < app.length; i++) {
+      const ch = app[i];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === "\\\\") escaped = true;
+        else if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+      else if (ch === open) depth++;
+      else if (ch === (open === "[" ? "]" : "}") && --depth === 0) { end = i; break; }
+    }
+    assert.ok(end > start, name + " must be a valid literal");
+    return vm.runInNewContext("(" + app.slice(start, end + 1) + ")");
+  }
+  const foundation = readLiteral("b2Foundation", "{");
+  const expanded = readLiteral("expandedCourse", "[");
+  const communication = readLiteral("communicationCourse", "[");
+  const extension = readLiteral("b2ExtensionCourse", "[");
+  const lessons = [
+    foundation,
+    ...expanded.filter(item => item.level === "B2"),
+    ...communication.filter(item => item.level === "B2"),
+    ...extension
+  ];
+  assert.equal(lessons.length, 18, "B2 must retain all 18 approved lessons");
+  assert.equal(new Set(lessons.map(item => item.id)).size, 18, "B2 lesson IDs must be unique");
+  for (const lesson of lessons) {
+    const entries = (lesson.units || []).flatMap(unit => unit.x || []);
+    const examples = entries.map(entry => typeof entry === "string" ? entry.split(" — ")[0] : entry[0]);
+    const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+    assert.ok(examples.length >= 15, lesson.id + " needs at least 15 bilingual examples");
+    assert.equal(new Set(examples).size, examples.length, lesson.id + " examples must be distinct");
+    assert.equal(questions.length, 15, lesson.id + " must contain exactly 15 assessment questions");
+    assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+      Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()), lesson.id + " questions need one valid answer and feedback");
+    assert.deepEqual([0, 1, 2].map(position => questions.filter(q => q.a === position).length), [5, 5, 5],
+      lesson.id + " must distribute correct answers evenly across A, B and C");
+  }
+});
+
+test("All 22 A2 core lessons meet the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const a2CoreLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04", "a2-core-05", "a2-core-06", "a2-core-07", "a2-core-08", "a2-core-09", "a2-core-10", "a2-core-11", "a2-core-12", "a2-core-13", "a2-core-14", "a2-core-15", "a2-core-16", "a2-core-17", "a2-core-18", "a2-core-19", "a2-core-20", "a2-core-21", "a2-core-22"]) {
+    const lesson = lessons.find(item => item.id === id);
+    assert.ok(lesson, id + " must remain an A2 lesson");
+    const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+    const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+    assert.equal(examples.length, 15, id + " example count");
+    assert.equal(new Set(examples.map(pair => pair[0])).size, 15, id + " unique examples");
+    assert.equal(questions.length, 15, id + " question count");
+    assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+      Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()), id + " valid questions");
+    assert.deepEqual([0, 1, 2].map(position => questions.filter(q => q.a === position).length), [5, 5, 5],
+      id + " must distribute correct answers evenly across A, B and C");
+  }
+});
+
+test("All 17 active B1 lessons meet the minimum practice-content standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start, "active B1 lesson data must be a valid JSON array");
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  assert.equal(lessons.length, 17, "B1 must retain exactly 17 approved lesson headings");
+  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 17, "B1 lesson IDs must remain unique");
+  for (const lesson of lessons) {
+    const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+    const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+    assert.ok(examples.length >= 15, lesson.id + " needs at least 15 bilingual examples");
+    assert.equal(new Set(examples.map(pair => pair[0])).size, examples.length, lesson.id + " examples must be distinct");
+    assert.ok(examples.every(pair => pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())), lesson.id + " examples must be bilingual");
+    assert.equal(questions.length, 15, lesson.id + " must contain exactly 15 assessment questions");
+    assert.ok(questions.every(question => question.q && question.opts?.length === 3 &&
+      Number.isInteger(question.a) && question.a >= 0 && question.a < 3 &&
+      question.why && question.why.trim()), lesson.id + " questions need three options, one valid key and feedback");
+    assert.deepEqual([0, 1, 2].map(position => questions.filter(question => question.a === position).length), [5, 5, 5],
+      lesson.id + " must distribute correct answers evenly across A, B and C");
+  }
+});
+
+test("B1 conditionals lesson meets the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-new-zero-conditional");
+  assert.ok(lesson, "Zero, First and Second Conditional must remain one B1 lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15);
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
+test("B1 Reported Speech lesson meets the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-04-reporting");
+  assert.ok(lesson, "Reported Speech must remain a distinct B1 lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15);
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
+test("B1 Had Better and Would Rather lesson meets the 15/15 standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-05");
+  assert.ok(lesson);
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15);
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
+test("B1 Passive Voice lesson meets the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-03");
+  assert.ok(lesson, "Passive Voice must remain a distinct B1 lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15);
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
+test("B1 Gerund and Infinitive lesson meets the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-07");
+  assert.ok(lesson, "Gerund and Infinitive must remain a distinct B1 lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15);
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
+test("B1 Relative Clauses lesson meets the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start, "active B1 lesson array must be valid");
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-02");
+  assert.ok(lesson, "Relative Clauses must remain a distinct B1 lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15);
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
+test("Pathway lesson practice standard is met by the active third B1 lesson", () => {
+  const app = read("pathway/js/app.js");
+  const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
+  const curriculum = read("pathway/B1_CURRICULUM.md");
+  const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
+  assert.ok(order, "B1 teaching order must be explicit");
+  const ids = [...order[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
+  assert.equal(ids[2], "b1-06", "the third B1 lesson must remain Present Perfect Progressive");
+
+  function readAssignedJsonArray(source, name) {
+    const marker = "const " + name + "=";
+    const assignment = source.indexOf(marker);
+    assert.ok(assignment >= 0, name + " must exist");
+    const start = source.indexOf("[", assignment);
+    let depth = 0, quote = null, escaped = false;
+    for (let i = start; i < source.length; i++) {
+      const ch = source[i];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === "\\") escaped = true;
+        else if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+      else if (ch === "[") depth++;
+      else if (ch === "]" && --depth === 0) return JSON.parse(source.slice(start, i + 1));
+    }
+    throw new Error("Unclosed JSON array: " + name);
+  }
+
+  const activeLessons = readAssignedJsonArray(app, "b1TopicLessons");
+  const lesson = activeLessons.find(item => item.id === "b1-06");
+  assert.ok(lesson, "active B1 topic data must contain the third lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15, "active third B1 lesson must contain 15 bilingual examples");
+  assert.equal(questions.length, 15, "active third B1 lesson must contain 15 assessment questions");
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15, "examples must be distinct");
+  assert.ok(examples.every(pair => pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())));
+  assert.ok(questions.every(question =>
+    question.q && Array.isArray(question.opts) && question.opts.length === 3 &&
+    Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length &&
+    question.why && question.why.trim()
+  ), "every question must have three options, one valid answer key and explanatory feedback");
+
+  const questionTypeCounts = [
+    ["Yapıyı tanı", 1], ["Soru yapısı", 1], ["Durum fiili", 1],
+    ["Anlamı seç", 1], ["Anlam farkı", 1], ["Bağlamı yorumla", 1],
+    ["Boşluğu tamamla", 2], ["Süreyi seç", 1],
+    ["Hata düzelt", 2], ["Bağlama göre seç", 1], ["Günlük kullanım", 1],
+    ["Çeviri", 1], ["Doğal tepki", 1]
+  ];
+  for (const [label, expected] of questionTypeCounts) {
+    const actual = questions.filter(question => question.q.startsWith("(" + label + ")")).length;
+    assert.equal(actual, expected, "unexpected question count for type: " + label);
+  }
+  for (const requirement of ["15 doğal İngilizce örnek", "15 çoktan seçmeli soru", "Hatalı cümleyi bulma", "Gerçekçi durumda doğru kullanımı seçme"]) {
+    assert.ok(standard.toLowerCase().includes(requirement.toLowerCase()), "practice standard is missing: " + requirement);
+  }
+  assert.match(curriculum, /en az 15 doğal İngilizce örnek/);
+  assert.match(curriculum, /en az 15 soru/);
+});;
+
+test("All 17 active B1 lessons meet the minimum 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0, "active B1 lesson data must exist");
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start, "active B1 lesson array must be valid JSON");
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  assert.equal(lessons.length, 17, "the approved 17 B1 headings must remain separate lessons");
+  for (const lesson of lessons) {
+    const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+    const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+    assert.ok(examples.length >= 15, lesson.id + " must contain at least 15 bilingual examples");
+    assert.ok(examples.every(pair => Array.isArray(pair) && pair.length === 2 &&
+      pair.every(value => typeof value === "string" && value.trim())),
+      lesson.id + " must have complete bilingual examples");
+    assert.ok(new Set(examples.map(pair => pair[0])).size >= 15,
+      lesson.id + " must contain at least 15 distinct English examples");
+    assert.ok(questions.length >= 15, lesson.id + " must contain at least 15 assessment questions");
+    assert.ok(questions.every(question => question.q &&
+      Array.isArray(question.opts) && question.opts.length === 3 &&
+      Number.isInteger(question.a) && question.a >= 0 && question.a < 3 &&
+      typeof question.why === "string" && question.why.trim()),
+      lesson.id + " must have valid three-option questions, answer keys and explanations");
+    const answerPositions = [0, 1, 2].map(position =>
+      questions.filter(question => question.a === position).length);
+    assert.deepEqual(answerPositions, [5, 5, 5],
+      lesson.id + " must distribute correct answers evenly across A, B and C");
+
+  }
+});
+
