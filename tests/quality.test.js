@@ -3430,3 +3430,24 @@ test("Past be questions are explicitly distinguished from did questions", () => 
   assert.match(standard, /Did you were tired\?/);
   assert.doesNotMatch(source, /Did you tired\? olmaz/);
 });
+
+
+test("A2 explains the choice between similar tense, habit, modal and future forms", () => {
+  const source = read("pathway/js/app.js");
+  assert.match(source, /this week, this year gibi/);
+  assert.match(source, /I saw him yesterday/);
+  assert.match(source, /I'm getting used to the new schedule/);
+  assert.match(source, /Be\\/get used to içindeki to edattır/);
+  assert.match(source, /Mustn't bir yasak koyar; don't have to zorunluluğu kaldırır/);
+  assert.match(source, /I'm meeting Alex at six/);
+  assert.match(source, /Bu ayrım mutlak değildir/);
+});
+
+test("B1 explains passive layers and Past Perfect with their reference point", () => {
+  const source = read("pathway/js/app.js");
+  assert.match(source, /Modal passive, modal \\+ be \\+ V3 biçimindedir/);
+  assert.match(source, /Present Perfect passive, have\\/has been \\+ V3/);
+  assert.match(source, /Modal Perfect passive, modal \\+ have been \\+ V3/);
+  assert.match(source, /By the time you called, I had gone home/);
+  assert.match(source, /Tek başına yesterday gibi bitmiş bir zaman ifadesi Past Perfect gerektirmez/);
+});
