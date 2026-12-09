@@ -2506,7 +2506,16 @@ test("B1 reference headings are separate lessons directly under the B1 level car
     assert.ok(app.includes(heading), "B1 runtime lesson must include " + heading);
   }
   assert.match(app, /const b1TopicLessons=/);
-  assert.match(app, /lessons\.splice\(0,lessons\.length/);
+  assert.match(app, /lessons\\.splice\\(0,lessons\\.length/);
+  const lessonBlock = app.match(/const b1TopicLessons=(\\[[\\s\\S]*?\\]);\\nlessons\\.splice/);
+  assert.ok(lessonBlock, "B1 lesson records must be a literal, reviewable list");
+  const b1Lessons = JSON.parse(lessonBlock[1]);
+  assert.equal(b1Lessons.length, 42, "every B1 reference heading must be its own lesson");
+  assert.equal(new Set(b1Lessons.map(lesson => lesson.id)).size, 42, "B1 lesson IDs must be unique");
+  assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.topics.length === 1 && lesson.units.length === 1));
+  assert.ok(b1Lessons.every(lesson => lesson.quiz.length >= 2 && lesson.examples.length >= 3));
+  assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
+  assert.match(app, /const levelOrder=\\["A1","A2","B1","B2"\\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.ok(html.includes("./js/app.js?v=90"));
   assert.ok(sw.includes("lingua-platform-v193"));
