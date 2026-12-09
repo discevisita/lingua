@@ -6,8 +6,23 @@
  const normalize=value=>String(value||'').trim().toLowerCase().replace(/\s+/g,' ');
  const words=window.DECKS.words,existing=new Set(words.map(card=>normalize(card.front)));
  additions.forEach(card=>{const key=normalize(card.front);if(key&&!existing.has(key)){words.push(card);existing.add(key);}});
- const reviewed={hidden:'adjective',toasted:'adjective',dressing:'noun',housekeeping:'noun',hiking:'noun',frustrated:'adjective',refreshed:'adjective',grilled:'adjective',icing:'noun'};
- words.forEach(card=>{const category=reviewed[normalize(card.front)];if(category)card.category=category;});
+ const reviewed={
+  hidden:{category:'adjective',example:'The hidden note was under the book.',translation:'Gizli not kitabın altındaydı.'},
+  beside:{category:'preposition'},
+  toasted:{category:'adjective',example:'I like toasted bread with butter.',translation:'Tereyağlı kızarmış ekmeği severim.'},
+  dressing:{category:'noun'},
+  housekeeping:{category:'noun'},
+  cathedral:{category:'noun',example:'The tour starts outside the main entrance of the cathedral.',translation:'Tur, katedralin ana girişinin dışında başlıyor.'},
+  chose:{category:'verb',example:'She chose her grandmother’s vegetable soup from the menu.',translation:'Menüden büyükannesinin sebze çorbasını seçti.'},
+  hiking:{category:'noun',example:'Hiking is a fun way to explore the area.',translation:'Doğa yürüyüşü bölgeyi keşfetmenin eğlenceli bir yoludur.'},
+  frustrated:{category:'adjective'},
+  refreshed:{category:'adjective'},
+  grilled:{category:'adjective',example:'The grilled vegetable plate is a good option if you want something vegetarian.',translation:'Vejetaryen bir şey istersen ızgara sebze tabağı iyi bir seçenek.'},
+  icing:{category:'noun',translation:'Evde Sophie kapağı kaldırıp kremanın üzerindeki yazıya baktı.'}
+ };
+ words.forEach(card=>{const patch=reviewed[normalize(card.front)];if(patch)Object.assign(card,patch);});
+ const levelCorrections={engineer:'A2',upon:'B1',within:'B1',treat:'B1',tight:'B1'};
+ words.forEach(card=>{const level=levelCorrections[normalize(card.front)];if(level)card.level=level;});
  const counts=new Map(words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US').map(card=>[normalize(card.front),card.frequencyCount]));
  const priority=[...(window.WORD_DISPLAY_PRIORITY||[])],seen=new Set();
  const unique=priority.concat(additions.map(card=>card.front)).filter(front=>{const key=normalize(front);if(!key||seen.has(key))return false;seen.add(key);return true;});
