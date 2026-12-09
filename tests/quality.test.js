@@ -177,7 +177,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v186"));
+  assert.ok(sw.includes("lingua-platform-v187"));
   assert.ok(sw.includes("./pathway/css/app.css?v=36"));
   assert.ok(sw.includes("./pathway/js/app.js?v=83"));
 });
@@ -843,7 +843,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(sw.includes("lingua-platform-v186"));
   assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=38"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=39"));
   assert.ok(read("pathway/index.html").includes("app.js?v=83"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -2023,14 +2023,14 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
  assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
  assert.match(audit,/uniqueUnclassifiedCount:0/);
- assert.equal(entries.length,161);
+ assert.equal(entries.length,162);
  assert.ok(entries.every(entry=>entry.status==="reviewed"&&["noun","verb","adjective","adverb","preposition","other"].includes(entry.category)));
  assert.ok(entries.every(entry=>reviewed[entry.front.toLowerCase()]?.category===entry.category));
  assert.ok(entries.filter(entry=>entry.category==="noun").every(entry=>Boolean(entry.group)));
  assert.ok(entries.filter(entry=>entry.category==="verb").every(entry=>Boolean(entry.group)));
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
- assert.ok(html.includes("app.js?v=38"));
+ assert.ok(html.includes("app.js?v=39"));
  assert.match(sw,/lingua-platform-v186/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
