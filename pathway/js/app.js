@@ -1458,8 +1458,8 @@ function buildA1LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const paragraphs=[];
  const units=Array.isArray(l.units)?l.units:[];
- const details=l.level==="B1"?[]:(Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[]);
- const coaching=l.level==="B1"?[]:(Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[]);
+ const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
+ const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
  const addParagraph=value=>{
   const paragraph=String(value||"").trim();
   if(paragraph)paragraphs.push("<p>"+safe(paragraph)+"</p>");
