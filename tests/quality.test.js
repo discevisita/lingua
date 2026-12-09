@@ -1821,7 +1821,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v174/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=21/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=22/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
 });
 
@@ -2001,7 +2001,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v174/);
- assert.match(sw,/app\.css\?v=21/);
+ assert.match(sw,/app\.css\?v=22/);
  assert.match(sw,/app\.js\?v=35/);
 });
 
