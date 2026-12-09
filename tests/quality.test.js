@@ -788,7 +788,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(sw.includes("lingua-platform-v174"));
   assert.match(sw, /language-data\.js\?v=39/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=35"));
+  assert.ok(sw.includes("./lexis/js/app\.js\?v=36"));
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -1839,7 +1839,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
   assert.ok(sw.includes("lingua-platform-v174"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=35"));
+  assert.ok(sw.includes("./lexis/js/app\.js\?v=36"));
 });
 
 
@@ -1893,12 +1893,12 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   const html = read("lexis/index.html");
   const app = read("lexis/js/app.js");
   const sw = read("sw.js");
-  assert.ok(html.includes("lexis-filter-metadata.js?v=3"));
+  assert.ok(html.includes("lexis-filter-metadata\.js\?v=4"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
   assert.ok(sw.includes("lingua-platform-v174"));
-  assert.ok(sw.includes("lexis-filter-metadata.js?v=3"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=35"));
+  assert.ok(sw.includes("lexis-filter-metadata\.js\?v=4"));
+  assert.ok(sw.includes("./lexis/js/app\.js\?v=36"));
 });
 
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
@@ -1978,7 +1978,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
   assert.match(sw,/lingua-platform-v174/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=35"));
+  assert.ok(sw.includes("./lexis/js/app\.js\?v=36"));
 });
 
 
