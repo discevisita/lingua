@@ -1210,8 +1210,8 @@ test("Pathway time questions state the relevant a.m./p.m. context and have one p
 test("All Pathway and Context quiz items have unique options, valid answer keys, and rationales", () => {
   const pathway = read("pathway/js/app.js");
   const storiesSource = read("context/stories.js");
-  const pathwayQuestions = [...pathway.matchAll(/\{q:"((?:\\.|[^"\])*)",opts:\[((?:"(?:\\.|[^"\])*"(?:,)?)+)\],a:(\d+),why:"((?:\\.|[^"\])*)"\}/g)];
-  const contextQuestions = [...storiesSource.matchAll(/"q":"((?:\\.|[^"\])*)","a":\[((?:"(?:\\.|[^"\])*"(?:,)?)+)\],"c":(\d+),"why":"((?:\\.|[^"\])*)"/g)];
+  const pathwayQuestions = [...pathway.matchAll(/\{q:"((?:\\.|[^"\\])*)",opts:\[((?:"(?:\\.|[^"\\])*"(?:,)?)+)\],a:(\d+),why:"((?:\\.|[^"\\])*)"\}/g)];
+  const contextQuestions = [...storiesSource.matchAll(/"q":"((?:\\.|[^"\\])*)","a":\[((?:"(?:\\.|[^"\\])*"(?:,)?)+)\],"c":(\d+),"why":"((?:\\.|[^"\\])*)"/g)];
   assert.ok(pathwayQuestions.length >= 590, "Pathway quiz and review bank should be fully scanned, including the five-question A2 lessons");
   assert.equal(contextQuestions.length, 1000, "all 1,000 Context questions should be scanned");
   for (const [source, questions] of [["Pathway", pathwayQuestions], ["Context", contextQuestions]]) {
