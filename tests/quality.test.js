@@ -345,7 +345,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the same canonical content and progress stores", () => {
   const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
   for (const [index, page] of pages.entries()) {
-    assert.match(page, /language-data\.js\?v=38/, "module " + index + " must load the shared language payload");
+    assert.match(page, /language-data\.js\?v=39/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
   assert.ok(read("pathway/index.html").includes("app.js?v=83"));
@@ -841,7 +841,7 @@ test("Service worker cache matches current module assets and all entry points re
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
   assert.ok(sw.includes("lingua-platform-v187"));
-  assert.match(sw, /language-data\.js\?v=38/);
+  assert.match(sw, /language-data\.js\?v=39/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=39"));
   assert.ok(read("pathway/index.html").includes("app.js?v=83"));
@@ -855,7 +855,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=38/);
+    assert.match(html, /language-data\.js\?v=39/);
   }
 });
 
@@ -1736,7 +1736,7 @@ test("SUBTLEX-US frequency metadata is populated from the published corpus witho
   const words = lexicalWindow.DECKS.words;
   const byFront = new Map(words.map(card => [String(card.front).toLocaleLowerCase("en"), card]));
 
-  assert.equal(words.filter(card => Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US").length, 1624);
+  assert.equal(words.filter(card => Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US").length, 1649);
   assert.equal(words.filter(card => !Number.isFinite(card.frequencyCount) || card.frequencySource !== "SUBTLEX-US").length, 9);
   assert.equal(byFront.get("you").frequencyCount, 2134713);
   assert.equal(byFront.get("i").frequencyCount, 2038529);
@@ -1822,7 +1822,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v187/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=38/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=39/);
 });
 
 test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
@@ -1982,7 +1982,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
   assert.match(sw,/lingua-platform-v187/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
-  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
+  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=39/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=36/);
 });
 
@@ -2010,7 +2010,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v187/);
  assert.match(sw,/app\.css\?v=23/);
- assert.match(sw,/app\.js\?v=38/);
+ assert.match(sw,/app\.js\?v=39/);
 });
 
 
