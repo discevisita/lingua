@@ -185,3 +185,12 @@ The four agreed verb subgroups now apply in both places where verb learning cont
 ## Lexis main category hierarchy
 
 The word-type filter is organized around two main study areas: (1) nouns, adjectives and adverbs together, with the document's Group A/B/C and A1–A2/B1–B2 filters; and (2) verbs as a separate main category, with exactly four use-based subgroups: Physical Actions, Daily Life Verbs, Mental & Communication Verbs, and State & Change Verbs. A separate catch-all preserves access to other or not-yet-classified records. Selecting one main category hides the unrelated subgroup controls and resets their stale selection, preventing cross-category filters from accidentally excluding cards.
+
+
+## 9 December — reviewed part-of-speech classification batch
+
+- Reviewed the 162 remaining unclassified Lexis entries (the previous 161 plus the additional `these` card) against the taught meaning, example, and source context.
+- Recorded 162 unique entries as reviewed: 88 nouns, 42 verbs, 21 adjectives, 7 adverbs, 2 prepositions, and 2 function/other entries. The shared filter metadata matches every audit category.
+- The 71 Context-sourced entries without inline examples/translations resolve to reviewed bilingual entries in `LEXIS_CONTEXT_EXAMPLES`; a regression test checks every one.
+- No CEFR levels or SUBTLEX-US counts were inferred or added. Those metadata gaps remain open for source-verified review; this batch closes only the POS classification register.
+- The batch is still subject to the full Stage 2 Lexis quality review and passing CI before it can be merged or called complete.
