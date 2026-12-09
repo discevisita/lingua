@@ -649,8 +649,6 @@ test("assessment results show only correct count, blank count, and wrong questio
   assert.match(context, /if\(blank>0\)return/);
 });
 
-test("Logo header removed: Pathway header contains only the logo; course layout remains functional",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
 test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
   const pages = [["index.html",19],["lexis/index.html",19],["context/index.html",19],["pathway/index.html",19]];
   for (const [file,version] of pages) {
@@ -676,10 +674,6 @@ test("module pages share a responsive desktop content width and grid standard", 
   assert.match(theme, /course-grid\.level-view\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
   assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
-
-test("Logo header removed: All four pages use the same reference-sized logo-only header",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
-test("Logo header removed: Pathway header has no module name, level label or back control",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
 
 test("Pathway lesson navigation does not depend on header controls",()=>{const source=read("pathway/js/app.js");assert.match(source,/classList\.toggle\("level-view"/);assert.doesNotMatch(source,/globalBackButton|globalBackLabel|pathwayPageLabel|activeLessonBadge|\$\("homeNav"\)/);});
 
@@ -1129,12 +1123,6 @@ test("Lexis frequency priority list contains no duplicate entries", () => {
   const normalized = priority.map((word) => String(word).trim().toLocaleLowerCase("en"));
   assert.equal(new Set(normalized).size, normalized.length);
 });
-
-test("Logo header removed: Homepage brand logo scales cleanly across desktop and iPhone widths",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
-test("Logo header removed: Homepage reproduces the approved LINGUA design with responsive functional module cards",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
-test("Logo header removed: LINGUA homepage emblem and compact responsive layout follow supplied reference",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
 
 test("Learning modules no longer render a clickable logo header", () => {
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
@@ -1944,8 +1932,6 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
 
 
 
-test("Logo header removed: Homepage and modules show only the large LINGUA logo in the header",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
 test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () => {
   const html=read("lexis/index.html"), app=read("lexis/js/app.js"), css=read("lexis/css/app.css"), sw=read("sw.js");
   assert.match(html,/id="semanticFilterToggle"[^>]*aria-expanded="false"/);
@@ -2390,8 +2376,6 @@ test("Lexis category tiles use compact height without clipping multi-line labels
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
 });
 
-
-test("Logo header removed: Homepage centers the complete LINGUA logo on navy without cropping",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
 
 test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () => {
   const app = read("pathway/js/app.js");
@@ -3271,8 +3255,6 @@ test("B1 lesson content uses neutral American English rather than British-specif
 });
 
 
-test("Logo header removed: Pathway header contains only the LINGUA logo",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
 test("B1 curriculum retains 17 complete lessons with audited examples and balanced end tests", () => {
   const lessons = readAssignedArrayForB1(read("pathway/js/app.js"));
   assert.equal(lessons.length, 17, "B1 must retain the 17 approved lesson records");
@@ -3467,19 +3449,6 @@ test("All 22 A2 lessons render all 15 authored questions in the actual lesson-te
       lesson.id + " must balance correct answers across A, B and C");
   }
 });
-
-
-test("Logo header removed: All four LINGUA pages share the exact Pathway logo frame and contain no legacy header overrides",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
-test("Logo header removed: All LINGUA pages show the full-size logo first with zero top gap and controls below it",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
-test("Logo header removed: Logo-only layout adjustment keeps the large logo first and removes top spacing without changing header controls",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
-test("Logo header removed: All four headers use the original JPEG logo with CSS crop rather than SVG embedding",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\.jpg|lingua-logo-banner\.svg/);assert.doesNotMatch(read("css/theme.css"),/lingua-site-header|lingua-logo-link/);});
-
-
-
-test("All four LINGUA pages remove the logo and its navy banner completely",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\\.jpg|lingua-logo-banner\\.svg/);const theme=read("css/theme.css"),sw=read("sw.js");assert.doesNotMatch(theme,/lingua-site-header|lingua-logo-link|background:#061b4b!important/);assert.match(sw,/lingua-platform-v219/);assert.doesNotMatch(sw,/lingua-logo\\.jpg|lingua-logo-banner\\.svg/);});
 
 
 test("All four LINGUA pages display the original logo in a full-width responsive top slot",()=>{
