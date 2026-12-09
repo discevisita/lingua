@@ -90,11 +90,15 @@
   }
   const explicitWordCategories=new Map(),explicitWordCategoriesByFront=new Map();
   [...originalWords,...originalVerbs,...spokenSupplement,...contextVocabulary].forEach(card=>{
-   if(!card||!card.category)return;
+   if(!card)return;
    const key=normalize(card.front);
-   if(!explicitWordCategories.has(key))explicitWordCategories.set(key,card.category);
    if(!explicitWordCategoriesByFront.has(key))explicitWordCategoriesByFront.set(key,new Set());
-   explicitWordCategoriesByFront.get(key).add(card.category);
+   if(card.category){
+    if(!explicitWordCategories.has(key))explicitWordCategories.set(key,card.category);
+    explicitWordCategoriesByFront.get(key).add(card.category);
+   }
+   const verbCategory=window.LEXIS_FILTER_METADATA&&window.LEXIS_FILTER_METADATA[key]&&window.LEXIS_FILTER_METADATA[key].verbCategory;
+   if(verbCategory)explicitWordCategoriesByFront.get(key).add(verbCategory);
   });
   const verbFronts=new Set(originalVerbs.map(card=>normalize(card.front)));
   combined.forEach(card=>{
