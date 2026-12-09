@@ -252,4 +252,4 @@ Reference: https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxf
 
 ## Additional Oxford inflected-form CEFR mappings — 9 December 2026
 
-Two further word cards have exact, source-backed inflection mappings: `discounted` inherits B2 from the Oxford 3000 American-English verb headword `discount`; `unfolded` inherits B2 from the Oxford 5000 American-English verb headword `unfold`. Both mappings record the exact source headword and do not use frequency as a CEFR proxy. The remaining effective A1–B2 gap is now 129 word cards and 316 verb/pattern records; the 21 C1 records remain explicitly out of scope.
+Two further word cards have exact, source-backed inflection mappings: `discounted` inherits B2 from the Oxford 3000 American-English verb headword `discount`; `unfolded` inherits B2 from the Oxford 5000 American-English verb headword `unfold`. Both mappings record the exact source headword and do not use frequency as a CEFR proxy. The remaining effective A1–B2 gap is now 129 word cards and 316 verb/pattern records; the 26 C1 records remain explicitly out of scope.
