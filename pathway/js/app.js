@@ -1415,9 +1415,8 @@ function buildFourSkillPractice(l){
 const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"]);
 const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"]);
 function isPathwayStandardLevel(level){return PATHWAY_STANDARD_LEVELS.includes(level);}
-function buildStandardLessonPanels(explanationContent,examplesContent,summaryContent=""){
+function buildStandardLessonPanels(explanationContent,examplesContent){
  return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'+PATHWAY_LESSON_WINDOWS[0]+'</h3>'+explanationContent+'</section>'+
-  (summaryContent?'<section class="lesson-summary-window inner-study-window" aria-labelledby="lessonSummaryTitle"><h3 id="lessonSummaryTitle">Özet</h3>'+summaryContent+'</section>':"")+
   '<section class="lesson-examples-window inner-study-window" aria-labelledby="lessonExamplesTitle"><h3 id="lessonExamplesTitle">'+PATHWAY_LESSON_WINDOWS[1]+'</h3>'+examplesContent+'</section>';
 }
 
@@ -1548,7 +1547,12 @@ function buildB1B2LessonContent(l){
  const explanationHtml=explanationParts.join("")+(explanationFallback&&l.explain?'<p>'+safe(l.explain)+'</p>':"");
  const exampleHtml=examples.length?examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join(""):'<p class="lesson-window-intro">Bu derse ait örnek cümleler içerik denetiminde tamamlanacak.</p>';
  const summaryHtml=l.level==="B1"&&Array.isArray(l.summary)&&l.summary.length?'<ul class="lesson-summary-list">'+l.summary.map(item=>'<li>'+safe(item)+'</li>').join("")+'</ul>':"";
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml,summaryHtml);
+ const standardHtml=buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml);
+ if(l.level==="B1"){
+  const summaryPanel='<section class="lesson-summary-window inner-study-window" aria-labelledby="lessonSummaryTitle"><h3 id="lessonSummaryTitle">Özet</h3>'+summaryHtml+'</section>';
+  return standardHtml.replace('<section class="lesson-examples-window',summaryPanel+'<section class="lesson-examples-window');
+ }
+ return standardHtml;
 }
 
 function openLesson(id){
