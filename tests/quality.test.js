@@ -3307,3 +3307,33 @@ test("Every B1 subtopic has a complete teaching and guided-practice record", () 
     }
   }
 });
+
+
+test("A1 and A2 use teacher-style topic paragraphs and emphasize English target terms", () => {
+  const source = read("pathway/js/app.js");
+  assert.ok(source.includes("function highlightTeachingTerms("));
+  const rendererStart = source.indexOf("function buildA1LessonContent(l){");
+  const rendererEnd = source.indexOf("\\nfunction buildB1B2LessonContent(l){", rendererStart);
+  assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
+  const renderer = source.slice(rendererStart, rendererEnd);
+  for (const phrase of ["class=\\"lesson-topic-explanation\\"", "highlightTeachingTerms(safe(teaching)", "Kullanım farkı:", "Sık yapılan hata:", "unit.topic", "buildStandardLessonPanels"]) {
+    assert.ok(renderer.includes(phrase), "A1/A2 teaching renderer should include " + phrase);
+  }
+  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  const boundary = source.indexOf("function buildA1Lesson01Content(l){");
+  const helper = source.slice(source.indexOf("function highlightTeachingTerms("), boundary);
+  const sandbox = {};
+  vm.runInNewContext(helper + "\\nsandbox.result = highlightTeachingTerms('<p>I usually work from home.</p>', {topic:'Present Simple',e:'I usually work.',f:'subject + V1'}, {});", {sandbox});
+  assert.match(sandbox.result, /class="teaching-term">usually<\\/strong>/i);
+  assert.match(sandbox.result, /class="teaching-term">Present Simple<\\/strong>/i);
+});
+
+test("A1 and A2 teaching windows preserve the exact three-window lesson architecture", () => {
+  const source = read("pathway/js/app.js");
+  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  assert.ok(source.includes("return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanationParts.join(\\"\\"),exampleHtml);"));
+  assert.doesNotMatch(source, /lesson-summary-window/);
+  const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
+  assert.match(standard, /A1, A2 ve B1 seviyelerinde tam olarak üç ana pencere/);
+  assert.match(standard, /Özet ayrı bir pencere değildir/);
+});
