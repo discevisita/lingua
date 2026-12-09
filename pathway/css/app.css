@@ -747,3 +747,7 @@ html body>.module-shell>#lessonDetail{
 .lesson-topic-explanation p:last-child{margin-bottom:0}
 .lesson-topic-explanation p.formula{padding:9px 12px;border-left:3px solid var(--accent,#9ab6df);border-radius:0 8px 8px 0;background:rgba(120,150,190,.09)}
 .teaching-term{font-weight:750;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.16em}
+
+/* Mobile controls: minimum 44px touch targets for reliable tapping. */
+.speak-button{min-width:44px;min-height:44px;touch-action:manipulation}
+.translation-toggle{min-width:44px;min-height:44px;touch-action:manipulation}
