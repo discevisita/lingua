@@ -15,6 +15,13 @@ test("Stage 2 restores all 25 reviewed Oxford 3000 batch-7 cards and frequency o
   const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-07");
   assert.equal(cards.length, 25);
   assert.equal(window.DECKS.words.length, 1658);
+  const examples=window.DECKS.words.map(card=>String(card.example||"").trim().toLowerCase().replace(/\\s+/g," ").replace(/[.!?…]+$/,"")).filter(Boolean);
+  assert.equal(new Set(examples).size,examples.length,"Word cards must not reuse the same example sentence");
+  const exampleByFront=new Map(window.DECKS.words.map(card=>[String(card.front).trim().toLowerCase(),card.example]));
+  assert.ok(exampleByFront.get("apartment")?.includes("apartment"));
+  assert.ok(exampleByFront.get("mist")?.includes("mist"));
+  assert.ok(exampleByFront.get("pronunciation")?.includes("pronunciation"));
+
   const fronts = window.DECKS.words.map(card => String(card.front).trim().toLowerCase());
   assert.equal(new Set(fronts).size, fronts.length);
   const ids = window.DECKS.words.map(card => card.id).filter(Boolean);
