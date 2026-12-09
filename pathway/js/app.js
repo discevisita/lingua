@@ -1512,18 +1512,22 @@ function buildB1B2LessonContent(l){
  const coaching=l.level==="B1"?[]:(Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[]);
  const topics=l.level==="B1"&&units.length?units.map((unit,index)=>unit?.topic||("Alt konu "+(index+1))):(Array.isArray(l.topics)&&l.topics.length?l.topics:units.map((unit,index)=>unit?.topic||("Konu "+(index+1))));
  const explanationParts=[],examples=[],seen=new Set();
- const b1TeachingTerms=["Present Simple","Present Progressive","Present Perfect","Past Simple","Past Progressive","Past Perfect","Future Progressive","Future Perfect","Past Perfect Progressive","Third Conditional","Second Conditional","First Conditional","Zero Conditional","Relative Clauses","Passive Voice","Reported Speech","Gerund","Infinitive","Causative","Participle Clauses","had better","would rather","should have","could have","might have","must have","have to","get used to","be used to","used to","although","even though","despite","in spite of","unless","as soon as","by the time","already","yet","ever","never","for","since","who","which","that","whose","where","when","because","however","therefore","as a result","so that","in order to","will be","have been","had been","to have","V-ing","V3"];
- const teachingStopWords=new Set(["the","and","for","with","from","that","this","when","then","into","after","before","same","more","less","than","both","each","every","some","many","much","one","two","use","used","using","form","forms","verb","verbs","noun","nouns","subject","object","clause","clauses","tense","tense","simple","progressive","perfect","voice","speech"]);
+ const b1TeachingTerms=[
+  "Present Simple","Present Progressive","Present Perfect Simple","Present Perfect Progressive","Past Simple","Past Progressive","Past Perfect Simple","Past Perfect Progressive","Future Progressive","Future Perfect",
+  "Stative Verbs","Adverbs of Frequency","Prepositions of Time","Time Linkers","Defining Relative Clauses","Non-defining Relative Clauses","Relative Clauses","Passive Voice","Reported Speech","Reported Requests","Gerund","Infinitive","Infinitive of Purpose","Participle Clauses","Present Participle","Perfect Infinitive","Third Conditional","Second Conditional","First Conditional","Zero Conditional","Clauses of Concession","Clauses of Result","Causative",
+  "had better","would rather","should have","could have","might have","must have","can't have","couldn't have","have to","get used to","be used to","used to","although","even though","despite","in spite of","unless","as soon as","by the time","so that","in order to","as long as","provided that","whether or not",
+  "always","usually","often","sometimes","occasionally","rarely","hardly ever","never","already","yet","ever","just","still","for","since","who","which","that","whose","where","when","while","before","after","until","because","however","therefore","as a result","such as","so...that","such...that","more and more","as...as","less than","better than","the best","V-ing","V3","to have + V3","have/has + V3","had + V3","will have + V3","will be + V-ing","had been + V-ing","have been + V-ing","have/get something done","have someone do","get someone to do"
+ ];
  const emphasize=(value,unit)=>{
   let html=safe(value);
   const topicLead=String(unit?.topic||"").split(/[:;–—]/)[0].trim();
-  const terms=[...(Array.isArray(unit?.keyTerms)?unit.keyTerms:[]),...(Array.isArray(unit?.vocab)?unit.vocab:[]),topicLead,...b1TeachingTerms]
+  const terms=[...(Array.isArray(unit?.targetTerms)?unit.targetTerms:[]),...(Array.isArray(unit?.keyTerms)?unit.keyTerms:[]),...(Array.isArray(unit?.vocab)?unit.vocab:[]),topicLead,...b1TeachingTerms]
    .map(term=>String(term||"").trim()).filter(term=>term.length>1)
    .filter((term,index,list)=>list.findIndex(other=>other.toLowerCase()===term.toLowerCase())===index)
    .sort((a,b)=>b.length-a.length);
-  for(const term of terms){
-   const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-   const pattern=new RegExp("(^|[^A-Za-z0-9])("+escaped+")(?=$|[^A-Za-z0-9])","gi");
+  const escapedTerms=terms.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  if(escapedTerms.length){
+   const pattern=new RegExp("(^|[^A-Za-z0-9])("+escapedTerms.join("|")+")(?=$|[^A-Za-z0-9])","gi");
    html=html.replace(pattern,(match,prefix,word)=>prefix+'<strong class="teaching-term">'+word+'</strong>');
   }
   return html;
