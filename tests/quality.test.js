@@ -2080,3 +2080,33 @@ test("Every A1 lesson has at least six complete, unambiguous authored quiz quest
     }
   }
 });
+
+
+test("Every A1 lesson has at least six valid, contextual formative questions", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_COURSE__ = a1SystematicCourse; window.__A1_QUIZZES__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const lessons = window.__A1_COURSE__;
+  const quizzes = window.__A1_QUIZZES__;
+  assert.equal(Object.keys(lessons).length, 20);
+  for (const id of Object.keys(lessons)) {
+    const questions = quizzes[id];
+    assert.ok(Array.isArray(questions), id + " must have an authored quiz");
+    assert.ok(questions.length >= 6, id + " must have at least six formative questions");
+    for (const [index, question] of questions.entries()) {
+      assert.ok(question[0].trim(), id + " question " + (index + 1) + " needs a prompt");
+      assert.ok(question[1].length >= 3, id + " question " + (index + 1) + " needs plausible options");
+      assert.equal(new Set(question[1]).size, question[1].length, id + " question " + (index + 1) + " options must be unique");
+      assert.ok(Number.isInteger(question[2]) && question[2] >= 0 && question[2] < question[1].length, id + " question " + (index + 1) + " answer key is invalid");
+      assert.ok(question[3].trim(), id + " question " + (index + 1) + " needs an explanation");
+    }
+  }
+});
