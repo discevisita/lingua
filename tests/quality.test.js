@@ -2488,6 +2488,9 @@ test("Stage 2 adds 25 Oxford 3000 American-English cards without duplicate front
  const fronts=window.DECKS.words.map(card=>String(card.front).trim().toLowerCase());
  assert.equal(new Set(fronts).size,fronts.length);
  assert.ok(cards.every(card=>card.source==="Oxford 3000 (American English)"&&card.frequencySource==="SUBTLEX-US"&&card.id));
+ const possibly=cards.find(card=>card.front==="possibly");
+ assert.equal(possibly.meaning,"Belki; muhtemelen; kibar rica ve sorularda acaba.");
+ assert.equal(possibly.translation,"Acaba beni daha sonra geri arayabilir misin?");
  const priority=window.WORD_DISPLAY_PRIORITY.map(value=>String(value).trim().toLowerCase());
  assert.equal(new Set(priority).size,priority.length);
  const counts=new Map(window.DECKS.words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==="SUBTLEX-US").map(card=>[String(card.front).trim().toLowerCase(),card.frequencyCount]));
