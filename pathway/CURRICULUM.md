@@ -201,3 +201,12 @@ A1 now has explicit practice across all four skill areas, but the platform still
 
 ### Stage 4 outcome
 The Pathway curriculum sequence and lesson-level four-skill practice have been strengthened and documented. The remaining assessment-validity limits are explicit in the learner experience and must be retained in future releases.
+
+
+## B1 one-topic-per-lesson correction — 9 December 2026
+
+The learner's B1 reference screenshot is now the authoritative B1 lesson map. The earlier grouped B1 workshop and 22-lesson arrangement are superseded for the active runtime. The B1 level card now leads directly to **17 separate topic lessons**, in the exact order documented in [B1_CURRICULUM.md](./B1_CURRICULUM.md). No topic headings are merged into a multi-topic lesson.
+
+The current active runtime count is **77 active lesson records**: **20 A1, 22 A2, 17 B1 and 18 B2**. Historical audit counts above describe earlier revisions and are not the current runtime count.
+
+Each B1 topic lesson has its own explanation, formula, bilingual examples, contextual guidance, common-error note, guided production task and six formative questions. The three standard Pathway windows remain unchanged: **Konu Anlatımı → Örnekler → Ders Sonu Testi**. The level overview and all non-B1 level content remain unchanged.
