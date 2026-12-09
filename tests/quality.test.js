@@ -1997,3 +1997,29 @@ test("All 20 A1 lessons explain meaning, speaker choice, common errors and indep
   }
   assert.deepEqual(failures, [], failures.join("\\n"));
 });;
+
+
+test("A1 article and travel quizzes provide unambiguous natural-language contexts", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const articleQuiz = window.__A1_QUIZ_CHECKS__["a1-11"];
+  const indefiniteApple = articleQuiz.find(item => item[0].startsWith("I need"));
+  assert.match(indefiniteApple[0], /any apple is fine/);
+  assert.deepEqual(Array.from(indefiniteApple[1]), ["a", "an", "the"]);
+  assert.equal(indefiniteApple[2], 1);
+  const university = articleQuiz.find(item => item[0].includes("university"));
+  assert.match(university[0], /hasn't chosen one yet/);
+  assert.deepEqual(Array.from(university[1]), ["an", "a", "the"]);
+  assert.equal(university[2], 1);
+  const travelQuiz = window.__A1_QUIZ_CHECKS__["a1-18"];
+  assert.ok(travelQuiz.some(item => item[0] === "What does 'get off' mean in 'get off the bus'?"));
+});
