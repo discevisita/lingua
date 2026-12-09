@@ -37,7 +37,7 @@ The earlier source-backed corrections remain in place: engineer A2; bar, truck a
 
 ## Confirmed C1 items — deliberately not mapped to A1–B2
 
-The official American Oxford 5000 by CEFR level places the following cards at C1: persistent, absence, establishment, glance, handful, logic, machinery, maintenance, marketplace, mechanism, membership, reflection, reform, acceptance, adaptation, admission, appreciation, beneath, citizenship, accessible, coastal, decision-making, meaningful and buddy.
+The official American Oxford 5000 by CEFR level places the following 29 cards at C1: persistent, absence, establishment, glance, handful, logic, machinery, maintenance, marketplace, mechanism, membership, reflection, reform, acceptance, adaptation, admission, appreciation, beneath, citizenship, accessible, coastal, decision-making, meaningful, buddy, bench, weed, reminder, lobby and overlooking.
 
 These are not mislabeled as B1 or B2. The current learning program is scoped to A1–B2; C1 treatment should be decided as a separate curriculum-scope change.
 
