@@ -256,13 +256,13 @@ test("Stage 2 app preserves distinct homograph meanings and multiple POS members
 });
 test("Stage 2 scripts load in all modules and are included in the service-worker cache", () => {
   assert.match(read("lexis/index.html"), /lexis-stage2-content\.js\?v=2/);
-  assert.match(read("context/index.html"), /lexis-stage2-content\.js\?v=1/);
-  assert.match(read("pathway/index.html"), /lexis-stage2-content\.js\?v=1/);
+  assert.match(read("context/index.html"), /lexis-stage2-content\.js\?v=2/);
+  assert.match(read("pathway/index.html"), /lexis-stage2-content\.js\?v=2/);
   const html = read("lexis/index.html"), sw = read("sw.js");
   assert.match(html, /lexis-stage2-metadata\.js\?v=2/);
   assert.match(html, /app\.js\?v=40/);
   assert.match(sw, /lingua-platform-v188/);
   assert.match(sw, /lexis-stage2-content\.js\?v=2/);
-  assert.match(sw, /lexis-stage2-content\.js\?v=1/);
+  assert.match(sw, /lexis-stage2-content\.js\?v=2/);
   assert.match(sw, /lexis-stage2-metadata\.js\?v=2/);
 });
