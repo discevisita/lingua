@@ -1,29 +1,49 @@
 #!/usr/bin/env node
 "use strict";
 
-// Read-only inventory for the shared Lexis word deck. Missing legacy metadata is
-// reported, not treated as an error; structural corruption is a hard failure.
+// Read-only audit of the runtime Lexis data, including reviewed shared metadata.
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
-const source = fs.readFileSync(path.join(root, "shared/data/language-data.js"), "utf8");
-const sandbox = { window: {} };
-vm.runInNewContext(source, sandbox, { timeout: 15000 });
-const words = sandbox.window.DECKS && sandbox.window.DECKS.words;
-if (!Array.isArray(words)) throw new Error("Shared Lexis word deck was not initialized");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const context = vm.createContext({ window: {} });
+for (const file of [
+  "shared/data/language-data.js",
+  "shared/data/lexis-stage2-content.js",
+  "shared/data/lexis-filter-metadata.js",
+  "shared/data/lexis-stage2-metadata.js"
+]) vm.runInContext(read(file), context, { timeout: 20000 });
 
-const normalize = value => String(value || "").trim().toLocaleLowerCase("en").replace(/\\s+/g, " ");
-const countMissing = key => words.filter(card => card[key] == null || card[key] === "").length;
-const histogram = key => words.reduce((out, card) => {
+const window = context.window;
+const words = window.DECKS && window.DECKS.words;
+const verbs = window.DECKS && window.DECKS.verbs;
+const metadata = window.LEXIS_FILTER_METADATA || {};
+if (!Array.isArray(words) || !Array.isArray(verbs)) throw new Error("Shared Lexis collections were not initialized");
+
+const normalize = value => String(value || "").trim().toLocaleLowerCase("en").replace(/\s+/g, " ");
+const metadataFor = card => metadata[normalize(card.front)] || {};
+const effective = card => {
+  const meta = metadataFor(card);
+  return {
+    ...card,
+    effectiveCategory: card.category || meta.category || "",
+    effectiveLevel: card.level || meta.level || "",
+    effectiveVerbGroup: card.verbGroup || meta.verbGroup || ""
+  };
+};
+const effectiveWords = words.map(effective);
+const effectiveVerbs = verbs.map(effective);
+const countMissing = (items, key) => items.filter(card => card[key] == null || card[key] === "").length;
+const histogram = (items, key) => items.reduce((out, card) => {
   const value = card[key] == null || card[key] === "" ? "(missing)" : String(card[key]);
   out[value] = (out[value] || 0) + 1;
   return out;
 }, {});
-const duplicates = keyFn => {
+const duplicates = (items, keyFn) => {
   const grouped = new Map();
-  for (const card of words) {
+  for (const card of items) {
     const key = keyFn(card);
     if (!key) continue;
     if (!grouped.has(key)) grouped.set(key, []);
@@ -34,7 +54,7 @@ const duplicates = keyFn => {
 };
 
 const allowedLevels = new Set(["A1", "A2", "B1", "B2"]);
-const allowedCategories = new Set(["noun", "verb", "adjective", "adverb", "preposition", "other", "phrasal"]);
+const allowedCategories = new Set(["noun", "verb", "adjective", "adverb", "preposition", "other", "phrasal", "grammar"]);
 const invalidLevels = words.filter(card => card.level && !allowedLevels.has(card.level))
   .map(card => ({ front: card.front, value: card.level }));
 const invalidCategories = words.filter(card => card.category && !allowedCategories.has(card.category))
@@ -48,30 +68,74 @@ const oxfordInvalid = words.filter(card => card.oxford3000 === true && (
   card.frequencySource !== "SUBTLEX-US"
 )).map(card => card.front);
 
+const priority = Array.isArray(window.WORD_DISPLAY_PRIORITY) ? window.WORD_DISPLAY_PRIORITY : [];
+const priorityRank = new Map(priority.map((front, index) => [normalize(front), index]));
+const missingPriority = words.filter(card => !/\s/.test(String(card.front || "")) && !priorityRank.has(normalize(card.front)))
+  .map(card => card.front);
+const frequencyCards = words.filter(card => Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US");
+const rankedFrequencyCards = [...frequencyCards].sort((a, b) =>
+  (priorityRank.get(normalize(a.front)) ?? Number.MAX_SAFE_INTEGER) -
+  (priorityRank.get(normalize(b.front)) ?? Number.MAX_SAFE_INTEGER));
+const frequencyOrderViolations = [];
+for (let i = 1; i < rankedFrequencyCards.length; i++) {
+  if (rankedFrequencyCards[i - 1].frequencyCount < rankedFrequencyCards[i].frequencyCount) {
+    frequencyOrderViolations.push({
+      previous: rankedFrequencyCards[i - 1].front,
+      previousCount: rankedFrequencyCards[i - 1].frequencyCount,
+      next: rankedFrequencyCards[i].front,
+      nextCount: rankedFrequencyCards[i].frequencyCount
+    });
+  }
+}
+
 const report = {
-  source: "shared/data/language-data.js",
+  source: "runtime shared Lexis data + reviewed metadata",
   generatedAt: new Date().toISOString(),
   totals: {
     words: words.length,
-    missingLevel: countMissing("level"),
-    missingCategory: countMissing("category"),
-    missingSource: countMissing("source"),
+    missingLevel: countMissing(words, "level"),
+    missingCategory: countMissing(words, "category"),
+    missingSource: countMissing(words, "source"),
     missingFrequency: missingFrequency.length,
+    effectiveMissingLevel: countMissing(effectiveWords, "effectiveLevel"),
+    effectiveMissingCategory: countMissing(effectiveWords, "effectiveCategory"),
     oxford3000Flagged: words.filter(card => card.oxford3000 === true).length
   },
+  verbs: {
+    total: verbs.length,
+    effectiveMissingCategory: countMissing(effectiveVerbs, "effectiveCategory"),
+    effectiveMissingLevel: countMissing(effectiveVerbs, "effectiveLevel"),
+    categoryDistribution: histogram(effectiveVerbs, "effectiveCategory"),
+    verbGroupMissing: effectiveVerbs.filter(card =>
+      ["verb", "phrasal"].includes(card.effectiveCategory) && !card.effectiveVerbGroup
+    ).length
+  },
+  metadata: {
+    keys: Object.keys(metadata).length,
+    categories: Object.values(metadata).filter(item => item.category).length,
+    levels: Object.values(metadata).filter(item => item.level).length
+  },
+  priority: {
+    entries: priority.length,
+    missingSingleWordCards: missingPriority,
+    frequencyOrderViolations
+  },
   distributions: {
-    level: histogram("level"),
-    category: histogram("category")
+    level: histogram(words, "level"),
+    category: histogram(words, "category"),
+    effectiveCategory: histogram(effectiveWords, "effectiveCategory")
   },
   missing: {
     level: words.filter(card => !card.level).map(card => card.front),
     category: words.filter(card => !card.category).map(card => card.front),
     source: words.filter(card => !card.source).map(card => card.front),
-    frequency: missingFrequency.map(card => card.front)
+    frequency: missingFrequency.map(card => card.front),
+    effectiveLevel: effectiveWords.filter(card => !card.effectiveLevel).map(card => card.front),
+    effectiveCategory: effectiveWords.filter(card => !card.effectiveCategory).map(card => card.front)
   },
   integrity: {
-    duplicateHeadwords: duplicates(card => normalize(card.front)),
-    duplicateIds: duplicates(card => card.id),
+    duplicateHeadwords: duplicates(words, card => normalize(card.front)),
+    duplicateIds: duplicates(words, card => card.id),
     invalidLevels,
     invalidCategories,
     invalidOxfordRecords: oxfordInvalid
@@ -85,11 +149,14 @@ if (json) {
   process.stdout.write([
     "Lexis metadata audit",
     "Words: " + report.totals.words,
-    "Missing CEFR: " + report.totals.missingLevel,
-    "Missing part of speech: " + report.totals.missingCategory,
-    "Missing source: " + report.totals.missingSource,
+    "Missing inline CEFR: " + report.totals.missingLevel,
+    "Missing effective CEFR after metadata fallback: " + report.totals.effectiveMissingLevel,
+    "Missing inline part of speech: " + report.totals.missingCategory,
+    "Missing effective part of speech after metadata fallback: " + report.totals.effectiveMissingCategory,
+    "Verb/pattern records: " + report.verbs.total,
+    "Verb/pattern records missing effective POS: " + report.verbs.effectiveMissingCategory,
+    "Verb/pattern records missing source-verified CEFR: " + report.verbs.effectiveMissingLevel,
     "Missing exact SUBTLEX-US count: " + report.totals.missingFrequency,
-    "Oxford 3000 flagged: " + report.totals.oxford3000Flagged,
     "Structural issues: " + Object.values(report.integrity).reduce((sum, items) => sum + items.length, 0)
   ].join("\n") + "\n");
 }
