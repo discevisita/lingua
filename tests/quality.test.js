@@ -657,7 +657,7 @@ test("Pathway lesson return control remains available without the removed header
   assert.match(app, /globalBackButton/);
 });
 test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
-  const pages = [["index.html",12],["lexis/index.html",18],["context/index.html",18],["pathway/index.html",18]];
+  const pages = [["index.html",19],["lexis/index.html",18],["context/index.html",18],["pathway/index.html",18]];
   for (const [file,version] of pages) {
     const html = read(file);
     assert.ok(html.includes("theme.css?v="+version), file + " must load the current shared theme after its module stylesheet");
@@ -699,7 +699,7 @@ test("All learning modules use the shared standardized LINGUA header and full-si
 test("Pathway places its live level label and back control in the standardized top rail", () => {
   const html=read("pathway/index.html"),app=read("pathway/js/app.js");
   assert.match(html,/class="lingua-header-rail"/);
-  assert.ok(html.includes('class="lingua-module-name">PATHWAY</span>'));
+  assert.match(html, /<a class="lingua-module-name" href="\\.\\/" aria-label="Pathway ana sayfasına dön">PATHWAY<\\/a>/);
   assert.match(html,/id="pathwayPageLabel" aria-live="polite">Seviyeler<\/span>/);
   assert.match(html,/id="globalBackButton" class="lesson-return global-back lingua-header-back"/);
   assert.match(app,/pageLabel\.textContent="Seviyeler"/);
@@ -896,7 +896,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /:focus-visible/);
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
-  for (const [html,version] of [[read("index.html"),12],[read("lexis/index.html"),18],[read("context/index.html"),18],[read("pathway/index.html"),18]]) {
+  for (const [html,version] of [[read("index.html"),19],[read("lexis/index.html"),18],[read("context/index.html"),18],[read("pathway/index.html"),18]]) {
     assert.ok(html.includes("theme.css?v="+version));
   }
 });
@@ -1174,18 +1174,18 @@ test("Lexis frequency priority list contains no duplicate entries", () => {
 test("Homepage brand logo scales cleanly across desktop and iPhone widths", () => {
   const root = read("index.html");
   const css = read("css/platform.css");
-  assert.match(root, /class="brand-horizontal-logo"/);
+  assert.match(root, /class="lingua-logo-link"/);
   assert.match(root, /LINGUA English Learning Platform/);
-  assert.match(css, /brand-horizontal-logo\{display:block!important;width:100%/);
+  assert.match(read("css/theme.css"), /\.lingua-logo-link img\{[\s\S]*?object-fit:contain/);
   assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.home-apps\{grid-template-columns:1fr;/);
-  assert.match(css, /\.brand-horizontal-logo/);
+  assert.match(read("css/theme.css"), /\.lingua-logo-link img/);
 });
 
 
 test("Homepage reproduces the approved LINGUA design with responsive functional module cards", () => {
   const html = read("index.html");
   const css = read("css/platform.css");
-  for (const token of ['home-brand','brand-horizontal-logo','home-apps','pathway-card','lexis-card','context-card','home-globe']) {
+  for (const token of ['lingua-site-header','lingua-logo-link','home-apps','pathway-card','lexis-card','context-card','home-globe']) {
     assert.ok(html.includes(token), "Missing homepage design element: " + token);
   }
   assert.match(html, /href="\.\/pathway\/index\.html"/);
