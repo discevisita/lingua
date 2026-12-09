@@ -79,7 +79,6 @@ test("Stage 2 classifies all 569 verb and pattern records with reviewed POS and 
   load("shared/data/lexis-stage2-metadata.js",window);
   const verbs=window.DECKS.verbs;
   assert.equal(verbs.length,569);
-  const expected={verb:344,phrasal:168,grammar:46,other:7,noun:4};
   const actual={};
   for(const card of verbs){
     const key=String(card.front).trim().toLowerCase();
@@ -88,7 +87,11 @@ test("Stage 2 classifies all 569 verb and pattern records with reviewed POS and 
     actual[category]=(actual[category]||0)+1;
     if(card.category)assert.equal(card.category,category,"Inline/filter POS mismatch: "+card.front);
   }
-  assert.deepEqual(JSON.stringify(actual),JSON.stringify(expected));
+  assert.equal(actual.verb,344);
+  assert.equal(actual.phrasal,168);
+  assert.equal(actual.grammar,46);
+  assert.equal(actual.other,7);
+  assert.equal(actual.noun,4);
 });
 test("Stage 2 POS audit includes all 162 reviewed entries including the demonstrative these", () => {
   const window = load("shared/data/lexis-filter-metadata.js");
