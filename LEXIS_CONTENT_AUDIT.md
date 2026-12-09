@@ -207,3 +207,15 @@ Stage 2 remains in progress until the current-head CI passes and the wider edito
 ## Verb and pattern POS coverage — 9 December 2026
 
 All 569 verb/pattern records now resolve to a reviewed POS category through the shared metadata layer. The primary shared-headword metadata counts are 342 `verb`, 168 `phrasal`, 46 `grammar`, 7 `other` and 6 `noun`; 27 shared headwords also retain both noun and verb memberships where the taught senses support both filters. For the verb/pattern dataset specifically, the separate `verbCategory` distribution is 348 `verb`, 168 `phrasal`, 46 `grammar` and 7 `other` (569 total). Six shared headwords retain `category: noun` for the word-card sense while exposing `verbCategory: verb` for the distinct verb-dataset sense. The four approved verb subgroups contain 365 unique curated memberships (Physical Actions 83, Daily Life 97, Mental & Communication 81, State & Change 104); the remaining 204 records stay in the ungrouped catch-all and remain accessible. No CEFR level is inferred for the 316 verb/pattern records that still lack a source-verified level.
+
+
+## Runtime data integrity verification — 9 December 2026
+
+The current shared runtime collections were checked after the Stage 2 overlays:
+
+- Word cards: 1,658; sentence cards: 1,788; verb/pattern cards: 569.
+- Across those three collections, every record has a meaning, English example, Turkish translation and stable ID; no duplicate normalized fronts or duplicate IDs were found within a collection.
+- The word-card inline POS and CEFR fields now agree with their filter metadata wherever both are present; no remaining word-card mismatch was found in the runtime overlay.
+- All 569 verb/pattern records have a reviewed verbCategory; 316 still lack source-verified CEFR and are deliberately left unlevelled rather than guessed. The word collection has 154 entries still lacking effective source-verified CEFR after metadata fallback.
+- The word-card collection contains 39 exact repeated-example clusters and 43 repeated-translation clusters. Many appear to be shared narrative contexts for related vocabulary; these are retained for editorial review rather than automatically rewritten and risking loss of context.
+- Current-head automated CI passed 152/152 tests after the latest content and regression-test corrections.
