@@ -267,7 +267,7 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
   const curriculum = read("pathway/CURRICULUM.md");
   const counts = {};
   for (const level of ["a1", "a2", "b1", "b2"]) {
-    const match = app.match(new RegExp("const " + level + "TeachingOrder=\\[([^\\]]+)\\]"));
+    const match = app.match(new RegExp("const " + level + "TeachingOrder=\[([^\]]+)\]"));
     assert.ok(match, level + " teaching order must exist");
     const ids = [...match[1].matchAll(/"([^"]+)"/g)].map(item => item[1]);
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
@@ -765,7 +765,7 @@ test("Context bus and Boston train stories keep US wording and grounded answers"
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.A2_STORIES;
-  assert.match(stories[60].text, /Does this bus go downtown\\?/);
+  assert.match(stories[60].text, /Does this bus go downtown\?/);
   assert.doesNotMatch(stories[60].text, /go to the downtown/);
   assert.match(stories[73].title, /Boston/);
   assert.match(stories[73].tr, /Boston'a tren bileti/);
@@ -1210,13 +1210,13 @@ test("Pathway time questions state the relevant a.m./p.m. context and have one p
 test("All Pathway and Context quiz items have unique options, valid answer keys, and rationales", () => {
   const pathway = read("pathway/js/app.js");
   const storiesSource = read("context/stories.js");
-  const pathwayQuestions = [...pathway.matchAll(/\{q:"((?:\\.|[^"\\])*)",opts:\[((?:"(?:\\.|[^"\\])*"(?:,)?)+)\],a:(\d+),why:"((?:\\.|[^"\\])*)"\}/g)];
-  const contextQuestions = [...storiesSource.matchAll(/"q":"((?:\\.|[^"\\])*)","a":\[((?:"(?:\\.|[^"\\])*"(?:,)?)+)\],"c":(\d+),"why":"((?:\\.|[^"\\])*)"/g)];
+  const pathwayQuestions = [...pathway.matchAll(/\{q:"((?:\\.|[^"\])*)",opts:\[((?:"(?:\\.|[^"\])*"(?:,)?)+)\],a:(\d+),why:"((?:\\.|[^"\])*)"\}/g)];
+  const contextQuestions = [...storiesSource.matchAll(/"q":"((?:\\.|[^"\])*)","a":\[((?:"(?:\\.|[^"\])*"(?:,)?)+)\],"c":(\d+),"why":"((?:\\.|[^"\])*)"/g)];
   assert.ok(pathwayQuestions.length >= 590, "Pathway quiz and review bank should be fully scanned, including the five-question A2 lessons");
   assert.equal(contextQuestions.length, 1000, "all 1,000 Context questions should be scanned");
   for (const [source, questions] of [["Pathway", pathwayQuestions], ["Context", contextQuestions]]) {
     for (const match of questions) {
-      const options = [...match[2].matchAll(/"((?:\\.|[^"\\])*)"/g)].map(item => item[1].trim().toLocaleLowerCase("en"));
+      const options = [...match[2].matchAll(/"((?:\\.|[^"\])*)"/g)].map(item => item[1].trim().toLocaleLowerCase("en"));
       const answerIndex = Number(match[3]);
       assert.equal(new Set(options).size, options.length, source + " has duplicate answer options: " + match[1]);
       assert.ok(answerIndex >= 0 && answerIndex < options.length, source + " has an invalid answer key: " + match[1]);
@@ -1570,7 +1570,7 @@ test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US 
   const rank = new Map(window.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
   const ordered = [...cards].sort((a,b) => b.frequencyCount-a.frequencyCount || a.front.localeCompare(b.front,"en"));
   for (let i=1;i<ordered.length;i++) assert.ok(rank.get(ordered[i-1].front)<rank.get(ordered[i].front));
-  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\\s+/g," "));
+  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\s+/g," "));
   assert.equal(new Set(fronts).size, fronts.length);
   assert.equal(cards.find(card => card.front === "fellow").category, "adjective");
   assert.equal(cards.find(card => card.front === "type").level, "A1");
@@ -1605,7 +1605,7 @@ test("Oxford 3000 batch 6 adds 25 complete American-English cards in SUBTLEX-US 
   const rank = new Map(window.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
   const ordered = [...cards].sort((a,b) => b.frequencyCount-a.frequencyCount || a.front.localeCompare(b.front,"en"));
   for (let i=1;i<ordered.length;i++) assert.ok(rank.get(ordered[i-1].front)<rank.get(ordered[i].front));
-  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\\s+/g," "));
+  const fronts = window.DECKS.words.map(card => String(card.front).toLowerCase().trim().replace(/\s+/g," "));
   assert.equal(new Set(fronts).size, fronts.length);
 });
 
@@ -2506,8 +2506,8 @@ test("B1 reference headings are separate lessons directly under the B1 level car
     assert.ok(app.includes(heading), "B1 runtime lesson must include " + heading);
   }
   assert.match(app, /const b1TopicLessons=/);
-  assert.match(app, /lessons\\.splice\\(0,lessons\\.length/);
-  const lessonBlock = app.match(/const b1TopicLessons=(\\[[\\s\\S]*?\\]);\\nlessons\\.splice/);
+  assert.match(app, /lessons\.splice\(0,lessons\\.length/);
+  const lessonBlock = app.match(/const b1TopicLessons=(\[[\s\\S]*?\]);\\nlessons\.splice/);
   assert.ok(lessonBlock, "B1 lesson records must be a literal, reviewable list");
   const b1Lessons = JSON.parse(lessonBlock[1]);
   assert.equal(b1Lessons.length, 17, "B1 must contain exactly the 17 approved lesson headings");
@@ -2515,7 +2515,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.topics.length === 1 && lesson.topics[0] === lesson.title && lesson.units.length >= 1));
   assert.ok(b1Lessons.every(lesson => lesson.quiz.length === 6 && lesson.examples.length >= 3));
   assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
-  assert.match(app, /const levelOrder=\\["A1","A2","B1","B2"\\]/);
+  assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);\n  assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(html.includes("./js/app.js?v=90"));
   assert.ok(sw.includes("lingua-platform-v193"));
