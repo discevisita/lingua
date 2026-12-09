@@ -2557,7 +2557,7 @@ test("Lexis remaining CEFR assignments are source-backed by Oxford American word
   these:"A1",mechanism:"B2",membership:"B2",hidden:"B2",unfolded:"B2",
   disagreed:"A2",removed:"A2",forgotten:"A1",downloaded:"A2",delayed:"B2",
   nearest:"A1",vegetables:"A1",strangers:"B1",curtains:"B1",seeds:"B1",
-  chose:"A1",fitted:"A2",shining:"B1",marked:"A2",quieter:"A1"
+  chose:"A1",fitted:"A2",shining:"B1",marked:"A2",quieter:"A1",closer:"B1",coins:"B1",nuts:"A2"
  };
  for(const [front,level] of Object.entries(expected)){
   const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
@@ -2567,7 +2567,7 @@ test("Lexis remaining CEFR assignments are source-backed by Oxford American word
   assert.ok(card?.levelSource&&item?.levelSource,front+" must retain source provenance");
   assert.ok(/Oxford 3000|Oxford 5000/.test(item.levelSource),front+" must cite an Oxford American wordlist");
  }
- const categories={nearest:"adjective",closer:"adverb",quieter:"adjective"};
+ const categories={nearest:"adjective",closer:"adverb",quieter:"adjective",coins:"noun",nuts:"noun"};
  for(const [front,pos] of Object.entries(categories)){
   const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
   assert.equal(card?.category,pos,front+" taught-sense POS");
