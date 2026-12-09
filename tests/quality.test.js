@@ -348,7 +348,7 @@ test("all modules load the same canonical content and progress stores", () => {
     assert.match(page, /language-data\.js\?v=38/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
-  assert.ok(read("pathway/index.html").includes("app.js?v=83"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=84"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -2049,7 +2049,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(Object.values(reviewed).filter(entry=>entry.levelSource).every(entry=>["Oxford 3000 (American English)","Oxford 5000 (American English)"].includes(entry.levelSource)));
  assert.ok(Object.values(reviewed).filter(entry=>entry.level).every(entry=>["A1","A2","B1","B2"].includes(entry.level)));
  assert.match(audit,/correctionCount:3/);
-});;
+});
 
 
 test("PATHWAY A1 explanations read as continuous teaching paragraphs without repeated subheadings", () => {
@@ -2427,7 +2427,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
   assert.ok(read("pathway/index.html").includes("app.js?v=83"));
-  assert.ok(read("sw.js").includes("lingua-platform-v186"));
+  assert.ok(read("sw.js").includes("lingua-platform-v187"));
 });
 
 
