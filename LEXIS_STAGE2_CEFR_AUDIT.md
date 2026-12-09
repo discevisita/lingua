@@ -9,12 +9,26 @@ The following six additional cards now use CEFR levels from the official America
 
 | Card | CEFR | Oxford headword used |
 |---|---:|---|
+| downloaded | A2 | download |
+| vegetables | A1 | vegetable |
 | coins | B1 | coin |
 | strangers | B1 | stranger |
 | curtains | B1 | curtain |
 | seeds | B1 | seed |
-| downloaded | A2 | download |
-| vegetables | A1 | vegetable |
+| forgotten | A1 | forget |
+| quieter | A1 | quiet |
+| chose | A1 | choose |
+| folded | B1 | fold |
+| ingredients | B1 | ingredient |
+| delayed | B2 | delay |
+| fitted | A2 | fit |
+| shining | B1 | shine |
+| disliked | B1 | dislike |
+| unfolded | B2 | unfold |
+| removed | A2 | remove |
+| marked | A2 | mark |
+| disagreed | A2 | disagree |
+| nearest | A1 | near |
 
 The earlier source-backed corrections remain in place: engineer A2; bar, truck and pants A1; upon, within, treat and tight B1; van B2; towel A2 in its sentence-card use. The app's level labels are not inferred from SUBTLEX frequency.
 
@@ -26,11 +40,11 @@ These are not mislabeled as B1 or B2. The current learning program is scoped to 
 
 ## Remaining unassigned CEFR labels
 
-After the six additional source-backed assignments, **148 of the 1,658 word cards still have no source-verified A1–B2 CEFR value**. This is a deliberate audit gap, not a guessed classification. Some entries are phrases, inflected forms, regional/specialized vocabulary, or headwords not yet matched against the official lists. They must be checked individually against an authoritative American-English CEFR source before a level is assigned.
+After the six additional source-backed assignments, **134 of the 1,658 word cards still have no source-verified A1–B2 CEFR value**. This is a deliberate audit gap, not a guessed classification. Some entries are phrases, inflected forms, regional/specialized vocabulary, or headwords not yet matched against the official lists. They must be checked individually against an authoritative American-English CEFR source before a level is assigned.
 
 ### Remaining word-card fronts
 
-persistent; nag; nagging; these; absence; establishment; glance; handful; housewife; logic; machinery; maintenance; manufacturer; marketplace; mechanism; membership; TV program; reflection; reform; acceptance; accessory; adaptation; admiration; admission; affordability; appreciation; attentive; baggage; baker; believable; beneath; bravery; breathless; calmness; carelessly; citizenship; classmate; dangerously; decision-making; discounted; exhausted; familiarity; gently; inexpensive; jealous; kindness; loneliness; messy; nervousness; buddy; feel like; takeout; ZIP code; roundabout; freeway; bakery; warmly; cheerfully; receptionist; hallway; melody; cough; pharmacist; cleaner; violinist; unfolded; guidebook; reminder; courtyard; wallet; priceless; brightened; removed; weeds; forgotten; safely; waved; waitress; tray; delayed; nearest; contactless; cappuccino; barista; toasted; terrace; allergies; escalator; vegetarian; parmesan; lobby; luggage; suitcase; mushroom; nuts; dressing; housekeeping; lounge; accessible; marked; buffet; yogurt; fountain; closer; quieter; porter; scanner; cathedral; postcard; mug; technician; chose; hiking; shining; aquarium; ingredients; inconvenient; surname; frustrated; refreshed; unsure; coastlines; hospitality; unfamiliar; sunset; fitted; sewn; folded; bench; garlic; foggy; inbox; smoothly; confidently; grilled; risotto; weekdays; politely; rack; meaningful; disagreed; overlooking; unwell; drawer; disliked; coastal; handmade; half past.
+persistent; nag; nagging; these; absence; establishment; glance; handful; housewife; logic; machinery; maintenance; manufacturer; marketplace; mechanism; membership; TV program; reflection; reform; acceptance; accessory; adaptation; admiration; admission; affordability; appreciation; attentive; baggage; baker; believable; beneath; bravery; breathless; calmness; carelessly; citizenship; classmate; dangerously; decision-making; discounted; exhausted; familiarity; gently; inexpensive; jealous; kindness; loneliness; messy; nervousness; buddy; feel like; takeout; ZIP code; roundabout; freeway; bakery; warmly; cheerfully; receptionist; hallway; melody; cough; pharmacist; cleaner; violinist; guidebook; reminder; courtyard; wallet; priceless; brightened; weeds; safely; waved; waitress; tray; contactless; cappuccino; barista; toasted; terrace; allergies; escalator; vegetarian; parmesan; lobby; luggage; suitcase; mushroom; nuts; dressing; housekeeping; lounge; accessible; buffet; yogurt; fountain; closer; porter; scanner; cathedral; postcard; mug; technician; hiking; aquarium; inconvenient; surname; frustrated; refreshed; unsure; coastlines; hospitality; unfamiliar; sunset; sewn; bench; garlic; foggy; inbox; smoothly; confidently; grilled; risotto; weekdays; politely; rack; meaningful; overlooking; unwell; drawer; coastal; handmade; half past..
 
 ## References and guardrails
 
