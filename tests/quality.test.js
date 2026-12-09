@@ -2133,6 +2133,17 @@ test("Every A1 lesson has four distinct, lesson-specific skills and two tasks pe
     }
     throw new Error("lesson object must close");
   };
+  const a10Start = source.indexOf('fourSkillData["a1-10"]={', dataStart);
+  assert.ok(a10Start >= dataStart && a10Start < rendererStart);
+  const a10 = extractObject(source, a10Start);
+  assert.match(a10, /My apartment is small/);
+  assert.match(a10, /There are two chairs/);
+  assert.doesNotMatch(a10, /Hi, I'm Jordan/);
+  const a16Start = source.indexOf('"a1-16":{', dataStart);
+  assert.ok(a16Start >= dataStart && a16Start < rendererStart);
+  const a16 = extractObject(source, a16Start);
+  assert.match(a16, /Ms\\. Lee is leading it/);
+  assert.match(a16, /Who is leading the meeting/);
   const ids = [
     "a1-09","a1-06","a1-11","a1-05","a1-07","a1-10","a1-01","a1-08","a1-15","a1-02",
     "a1-int-02","a1-16","a1-13","a1-12","a1-14","a1-int-01","a1-17","a1-18","a1-04","a1-03"
