@@ -2046,7 +2046,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  for(const word of ["certainty","panic","reckon","relieved"]){assert.equal(reviewed[word].level,"B2");assert.equal(reviewed[word].levelSource,"Oxford 5000 (American English)");}
  assert.equal(reviewed["all right"].level,"A2");
  assert.equal(reviewed["all right"].levelSource,"Oxford 3000 (American English)");
- assert.ok(Object.values(reviewed).filter(entry=>entry.levelSource).every(entry=>["Oxford 3000 (American English)","Oxford 5000 (American English)"].includes(entry.levelSource)));
+ assert.ok(Object.values(reviewed).filter(entry=>entry.levelSource).every(entry=>["Oxford 3000 (American English)","Oxford 5000 (American English)","Cambridge Dictionary (CEFR)"].includes(entry.levelSource)));
  assert.ok(Object.values(reviewed).filter(entry=>entry.level).every(entry=>["A1","A2","B1","B2"].includes(entry.level)));
  assert.match(audit,/correctionCount:3/);
 });;
