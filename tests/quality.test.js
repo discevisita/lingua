@@ -1270,6 +1270,52 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 });
 
 
+test("A1 and A2 explanations render each topic separately and emphasize taught English terms", () => {
+  const source = read("pathway/js/app.js");
+  const start = source.indexOf("function buildStandardLessonPanels(");
+  const end = source.indexOf("function buildB1B2LessonContent(l){", start);
+  assert.ok(start >= 0 && end > start);
+  const sandbox = {
+    PATHWAY_LESSON_WINDOWS: ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"],
+    topicDetails: {},
+    topicCoaching: {}
+  };
+  const code = source.slice(start, end) +
+    "\\nglobalThis.renderA1A2 = buildA1LessonContent;\\nglobalThis.renderA1Greeting = buildA1Lesson01Content;";
+  vm.runInNewContext(code, sandbox, { timeout: 5000 });
+  const a1 = sandbox.renderA1A2({
+    id: "a1-fixture", level: "A1", title: "Temel yapılar",
+    topics: ["Be fiilinin olumlu biçimleri", "Günlük rutinler"],
+    units: [
+      { topic: "Be fiilinin olumlu biçimleri", e: "Be fiili kimlik ve durum anlatır. I'm from Ankara kalıbını kullanırsın.", f: "I am / he is / they are", c: "Be fiili ana fiil olarak çalışır.", m: "I from Ankara yanlıştır." },
+      { topic: "Günlük rutinler", e: "Present Simple alışkanlıkları anlatır. usually ve often sıklık bildirir.", f: "subject + V1", c: "Rutin ile geçici durumu ayır.", m: "He work yanlıştır." }
+    ]
+  });
+  assert.ok(a1.includes("Be fiilinin olumlu biçimleri"));
+  assert.ok(a1.includes("Günlük rutinler"));
+  assert.equal((a1.match(/class="lesson-topic-explanation"/g) || []).length, 2);
+  assert.ok(a1.includes('class="teaching-term">Be</strong>'));
+  assert.ok(a1.includes('class="teaching-term">Present Simple</strong>'));
+  assert.ok(a1.includes('class="teaching-term">usually</strong>'));
+
+  const a2 = sandbox.renderA1A2({
+    id: "a2-fixture", level: "A2", title: "Present Simple: günlük kullanım",
+    topics: ["Present Simple: günlük kullanım ve sıklık"],
+    units: [{ e: "Present Simple alışkanlıkları ve genel gerçekleri anlatır. usually ve hardly ever sıklığı açıklar.", f: "subject + V1; do/does + subject + V1?", c: "Present Progressive geçici durumu anlatır.", m: "He don't work yanlıştır.", x: [["I usually take the train.", "Genellikle trene binerim."]] }]
+  });
+  assert.equal((a2.match(/class="lesson-topic-explanation"/g) || []).length, 1);
+  assert.ok(a2.includes("Present Simple: günlük kullanım ve sıklık"));
+  assert.ok(a2.includes('class="teaching-term">Present Simple</strong>'));
+  assert.ok(a2.includes('class="teaching-term">hardly ever</strong>'));
+
+  const greeting = sandbox.renderA1Greeting({ title: "Selamlaşma ve To Be", topics: [] });
+  assert.ok(greeting.includes('class="teaching-term">Nice to meet you</strong>'));
+  assert.ok(greeting.includes('class="teaching-term">I'm from</strong>'));
+  assert.equal((greeting.match(/lesson-explanation-window/g) || []).length, 1);
+  assert.equal((greeting.match(/lesson-examples-window/g) || []).length, 1);
+});
+
+
 test("A1 lessons retain explanation and bilingual examples without repeated Q&A", () => {
   const source = read("pathway/js/app.js");
   assert.ok(source.includes("function buildA1LessonContent(l){"));
