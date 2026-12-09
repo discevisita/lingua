@@ -250,6 +250,12 @@ test("Stage 2 keeps POS and Oxford CEFR aligned across words, verbs, sentences a
     const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
     assert.ok(!["A1","A2","B1","B2"].includes(card?.level),front+" must not be forced into A1-B2");
   }
+  for(const [front,headword,source] of [["discounted","discount",'Oxford 3000 American English; inflected form mapped to headword "discount"'],["unfolded","unfold",'Oxford 5000 American English; inflected form mapped to headword "unfold"']]){
+    const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+    assert.equal(card?.level,"B2",front+" CEFR from "+headword);
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.level,"B2",front+" metadata level");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.levelSource,source,front+" headword mapping provenance");
+  }
   for(const front of ["mechanism","membership"]){
     const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
     assert.equal(card?.level,"B2",front+" Oxford 5000 level");
