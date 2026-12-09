@@ -2021,6 +2021,16 @@ function buildFourSkillPractice(l){
   '<article class="skill-task writing-workshop"><h4>4. Writing</h4>'+writingHtml+'</article></section>';
 }
 
+// PATHWAY lesson contract: every A1/A2/B1/B2 lesson has exactly three learning windows.
+// The explanation contains the complete, logically ordered teaching; examples and the final test stay separate.
+const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"]);
+const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"]);
+function isPathwayStandardLevel(level){return PATHWAY_STANDARD_LEVELS.includes(level);}
+function buildStandardLessonPanels(explanationContent,examplesContent){
+ return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3>'+explanationContent+'</section>'+
+  '<section class="lesson-examples-window inner-study-window" aria-labelledby="lessonExamplesTitle"><h3 id="lessonExamplesTitle">Örnekler</h3>'+examplesContent+'</section>';
+}
+
 function buildA1Lesson01Content(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const explanation=[
@@ -2052,8 +2062,7 @@ function buildA1Lesson01Content(l){
   ["How old are you?","Kaç yaşındasın?"]
  ];
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3><h4>'+safe(l.title)+'</h4>'+explanation+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler</h3>'+exampleHtml+'</section>';
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
 }
 function buildA1LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -2106,8 +2115,7 @@ function buildA1LessonContent(l){
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3><h4>'+safe(l.title)+'</h4>'+paragraphs.join("")+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1LessonExamples"><h3 id="a1LessonExamples">Örnekler</h3>'+exampleHtml+'</section>';
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+paragraphs.join(""),exampleHtml);
 }
 
 function buildB1B2LessonContent(l){
@@ -2159,10 +2167,8 @@ function openLesson(id){
  activeLesson=id;syncGlobalBack();progress[id]=progress[id]||{};progress[id].started=true;save();
  const baseQuiz=getLessonQuiz(l);
   const lessonQuiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
- const isA1=l.level==="A1";
- const isA2=l.level==="A2";
- const isCoreLesson=isA1||isA2;
- const isThreeWindowLesson=isCoreLesson||l.level==="B1"||l.level==="B2";
+ const isStandardLevel=isPathwayStandardLevel(l.level);
+ const isThreeWindowLesson=isStandardLevel;
  const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[]);
  const fourSkillHtml=buildFourSkillPractice(l);
  const dialogues=id==="a1-09"?[]:(modelDialogues[id]||[]);
