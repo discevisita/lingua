@@ -273,10 +273,14 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
     "4. **Writing:**",
     "shared Lexis database",
     "Learner progress",
-    "do not start A2"
+    "three sibling windows",
+    "Reading, Listening, Speaking, and Writing are skill areas, not additional lesson windows",
+    "A2 and B1 work may proceed within their approved scope"
   ]) assert.ok(standard.includes(requirement), "A1 quality standard is missing: " + requirement);
   assert.match(curriculum, /A1 quality gate — normative standard/);
-  assert.match(curriculum, /A2 work is blocked/);
+  assert.match(curriculum, /exactly three sibling windows/);
+  assert.match(curriculum, /77 lesson records/);
+  assert.doesNotMatch(curriculum, /A2 work is blocked/);
   const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "A1 teaching order must be explicit");
   const ids = [...order[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);

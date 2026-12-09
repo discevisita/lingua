@@ -50,7 +50,7 @@ The active PATHWAY A2 grammar sequence contains only the following 22 A2-scope t
 21. Reflexive pronouns
 22. Exclamatory sentences: basic what/how patterns
 
-The A2 lesson format is fixed at four stages: systematic topic explanation; bilingual examples; guided question-and-answer practice; and an end-of-lesson test. Reading–Listening, Speaking and Writing panels are not part of these lessons.
+The A2 lesson format is fixed at exactly three sibling windows: **Konu Anlatımı**, **Örnekler**, and **Ders Sonu Testi**. Do not add a separate summary or guided question-and-answer window.
 
 ### Higher-level topics excluded from A2
 Present Perfect Progressive, indirect questions, defining relative clauses, relative pronouns as a dedicated grammar unit, question tags, passive voice, reported speech, Past Perfect, second conditional, wishes/unreal past and advanced result clauses are not in the A2 sequence. They are reserved for later-level curriculum review.
@@ -86,16 +86,16 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The runtime course is assembled from the core `lessons` array and all registered expansion modules in `expandedCourse`: **102 active lesson records** — **20 A1, 22 A2, 42 B1 and 18 B2**. Counts were rechecked against unique lesson IDs in the current source after the Stage 2 curriculum update.
+The approved active teaching sequence contains **77 lesson records** — **20 A1, 22 A2, 17 B1 and 18 B2**. These counts are taken from the explicit level teaching-order arrays and unique lesson IDs. Additional skill/practice records do not create extra topic lessons.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
 
 ## A1 quality gate — normative standard
 
-The acceptance criteria for every active A1 lesson are defined in [A1_QUALITY_STANDARD.md](./A1_QUALITY_STANDARD.md). This standard is the baseline for all later levels. A2 work is blocked until every active A1 lesson has passed the content, four-skill, assessment, American-English, Lexis, pronunciation, and data-integrity checks.
+The acceptance criteria for every active A1 lesson are defined in [A1_QUALITY_STANDARD.md](./A1_QUALITY_STANDARD.md). This standard is the baseline for all later levels. A1 remains subject to its own content, skill-practice, assessment, American-English, Lexis, pronunciation, and data-integrity sign-off. This quality gate does not block the already-approved A2 and B1 workstreams.
 
-The standard is a target and sign-off gate, not a claim that all current A1 lessons already comply. The current implementation has lesson-specific four-skill data for only a limited sample; other lessons still fall back to generic sentence-based practice. That gap must be closed lesson by lesson. The audit must also reconcile the active A1 teaching-order list with the curriculum's historical lesson-count notes before publishing a final A1 completion statement.
+The standard is a target and sign-off gate, not a claim that all current A1 lessons already comply. Skill practice is not the same as separately scored skill assessment; the platform must not claim validated reading, listening, speaking, or writing proficiency without appropriate evidence. The active A1 teaching order contains 20 unique lesson IDs; historical counts elsewhere in this document are dated snapshots, not current totals.
 
 ## Reference framework
 - Council of Europe, CEFR Companion Volume (2020): https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions
