@@ -2653,3 +2653,18 @@ test("Lexis core collections retain complete bilingual cards, stable IDs and uni
   assert.equal(new Set(fronts).size,fronts.length,name+" fronts must be unique");
  }
 });
+
+
+test("Lexis additional Cambridge noun CEFR levels match the taught senses",()=>{
+ const lexical={window:{}},metadata={window:{}};
+ vm.runInNewContext(read("shared/data/language-data.js"),lexical,{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),metadata,{timeout:10000});
+ const expected={maintenance:"B2",manufacturer:"B2",admiration:"B2",reflection:"B2",baggage:"B1",baker:"B1",bravery:"B2",kindness:"B2",takeout:"B1"};
+ for(const [front,level] of Object.entries(expected)){
+  const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+  const item=metadata.window.LEXIS_FILTER_METADATA[front];
+  assert.equal(card?.level,level,front+" CEFR");
+  assert.equal(item?.level,level,front+" metadata CEFR");
+  assert.equal(item?.levelSource,"Cambridge Dictionary",front+" source");
+ }
+});
