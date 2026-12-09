@@ -3455,9 +3455,15 @@ test("B1 everyday places and vacation examples use consistent American English",
 
 test("A2 temporary-stay assessment preserves the authored answer through rendering and feedback", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(app.includes(`"q":"I'm only visiting for a few days, so I ___ at my sister's this week."`));
-  assert.ok(app.includes(`"opts":["stay","am staying","stays"],"a":1`));
-  assert.ok(app.includes("Konuşan kişi yalnızca birkaç günlüğüne başka yerde kalıyor"));
+  const marker = '"q":"I\'m only visiting for a few days, so I ___ at my sister\'s this week."';
+  const markerIndex = app.indexOf(marker);
+  assert.ok(markerIndex >= 0, "A2 temporary-stay question must retain its reviewed wording");
+  const objectStart = app.lastIndexOf("{", markerIndex);
+  const objectEnd = app.indexOf("}", markerIndex) + 1;
+  const question = JSON.parse(app.slice(objectStart, objectEnd));
+  assert.deepEqual(question.opts, ["stay", "am staying", "stays"]);
+  assert.equal(question.opts[question.a], "am staying");
+  assert.match(question.why, /geçici düzenleme Present Progressive/);
   assert.match(app, /q\.opts\.map\(\(o,j\)=>/);
   assert.match(app, /q\.opts\[q\.a\]/);
 });
