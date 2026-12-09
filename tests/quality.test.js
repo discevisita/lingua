@@ -2700,9 +2700,11 @@ test("All 18 active B2 lessons meet the 15-example and 15-question standard", ()
     const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
     assert.ok(examples.length >= 15, lesson.id + " needs at least 15 bilingual examples");
     assert.equal(new Set(examples).size, examples.length, lesson.id + " examples must be distinct");
-    assert.ok(questions.length >= 15, lesson.id + " needs at least 15 assessment questions");
+    assert.equal(questions.length, 15, lesson.id + " must contain exactly 15 assessment questions");
     assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
       Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()), lesson.id + " questions need one valid answer and feedback");
+    assert.deepEqual([0, 1, 2].map(position => questions.filter(q => q.a === position).length), [5, 5, 5],
+      lesson.id + " must distribute correct answers evenly across A, B and C");
   }
 });
 
@@ -2769,10 +2771,12 @@ test("All 17 active B1 lessons meet the minimum practice-content standard", () =
     assert.ok(examples.length >= 15, lesson.id + " needs at least 15 bilingual examples");
     assert.equal(new Set(examples.map(pair => pair[0])).size, examples.length, lesson.id + " examples must be distinct");
     assert.ok(examples.every(pair => pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())), lesson.id + " examples must be bilingual");
-    assert.ok(questions.length >= 15, lesson.id + " needs at least 15 assessment questions");
+    assert.equal(questions.length, 15, lesson.id + " must contain exactly 15 assessment questions");
     assert.ok(questions.every(question => question.q && question.opts?.length === 3 &&
       Number.isInteger(question.a) && question.a >= 0 && question.a < 3 &&
       question.why && question.why.trim()), lesson.id + " questions need three options, one valid key and feedback");
+    assert.deepEqual([0, 1, 2].map(position => questions.filter(question => question.a === position).length), [5, 5, 5],
+      lesson.id + " must distribute correct answers evenly across A, B and C");
   }
 });
 
