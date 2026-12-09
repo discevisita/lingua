@@ -3542,10 +3542,10 @@ test("Pathway translation and speech controls meet mobile touch-target requireme
   const css = read("pathway/css/app.css");
   const html = read("pathway/index.html");
   const sw = read("sw.js");
-  assert.match(css, /\\.speak-button\\{[^}]*min-width:44px;min-height:44px/);
-  assert.match(css, /\\.translation-toggle\\{[^}]*min-width:44px;min-height:44px/);
-  assert.match(css, /\\.speak-button\\{[^}]*touch-action:manipulation/);
-  assert.match(css, /\\.translation-toggle\\{[^}]*touch-action:manipulation/);
+  assert.match(css, /\.speak-button\{[^}]*min-width:44px;min-height:44px/);
+  assert.match(css, /\.translation-toggle\{[^}]*min-width:44px;min-height:44px/);
+  assert.match(css, /\.speak-button\{[^}]*touch-action:manipulation/);
+  assert.match(css, /\.translation-toggle\{[^}]*touch-action:manipulation/);
   assert.ok(html.includes("./css/app.css?v=40"));
   assert.ok(sw.includes("lingua-platform-v206"));
   assert.ok(sw.includes("./pathway/css/app.css?v=40"));
