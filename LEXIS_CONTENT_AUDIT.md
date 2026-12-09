@@ -185,3 +185,16 @@ The four agreed verb subgroups now apply in both places where verb learning cont
 ## Lexis main category hierarchy
 
 The word-type filter is organized around two main study areas: (1) nouns, adjectives and adverbs together, with the document's Group A/B/C and A1–A2/B1–B2 filters; and (2) verbs as a separate main category, with exactly four use-based subgroups: Physical Actions, Daily Life Verbs, Mental & Communication Verbs, and State & Change Verbs. A separate catch-all preserves access to other or not-yet-classified records. Selecting one main category hides the unrelated subgroup controls and resets their stale selection, preventing cross-category filters from accidentally excluding cards.
+
+
+## Stage 2 Lexis reconciliation — 9 December 2026
+
+- Added the 25 Oxford 3000 American-English batch-7 cards to the shared word deck; the deck now contains 1,658 unique word fronts.
+- Completed the reviewed POS register for 162 entries, including the demonstrative `these`; zero entries remain unclassified in that register.
+- Reconciled 38 pre-existing inline-card/filter POS conflicts and nine pre-existing inline-card/filter CEFR conflicts. The checks now require zero mismatches rather than silently tolerating drift.
+- Corrected the taught-sense category on 12 legacy cards and improved examples/translations where the former example did not clearly demonstrate the assigned category (including `hidden`, `toasted`, `cathedral`, `chose`, `hiking`, `grilled` and `icing`).
+- Preserved existing CEFR/frequency provenance while correcting only source-backed fields; no SUBTLEX-US count was estimated or invented.
+- Added support for a single headword carrying multiple POS memberships across source decks, without collapsing distinct meanings into one longer replacement definition.
+- The shared batch-7 word records load in Lexis, Context and PATHWAY. The three-window PATHWAY lesson rule is unchanged.
+
+Stage 2 remains in progress until the current-head CI passes and the wider editorial review of daily/film-TV naturalness, bilingual accuracy, duplicate senses and residual source-verified CEFR gaps is complete. The Oxford coverage comparison remains provisional.
