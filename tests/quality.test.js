@@ -3097,7 +3097,7 @@ test("All 17 active B1 lessons meet the minimum 15-example and 15-question stand
 
 
 
-test("All B1 lessons render every subtopic, a separate summary, examples and a balanced final test", () => {
+test("All B1 lessons render each subtopic, separate teaching paragraphs, examples and a balanced final test", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const b1TopicLessons=");
   assert.ok(assignment >= 0);
@@ -3119,8 +3119,6 @@ test("All B1 lessons render every subtopic, a separate summary, examples and a b
   const lessons = JSON.parse(app.slice(start, end + 1));
   assert.equal(lessons.length, 17);
   for (const lesson of lessons) {
-    assert.ok(Array.isArray(lesson.summary) && lesson.summary.length === lesson.units.length && lesson.summary.length > 0,
-      lesson.id + " must have a separate, useful lesson summary");
     assert.ok(lesson.units.length > 0);
     for (const unit of lesson.units) {
       for (const field of ["topic", "e", "f", "c", "m", "t"]) {
@@ -3154,14 +3152,15 @@ test("All B1 lessons render every subtopic, a separate summary, examples and a b
   vm.runInNewContext("const PATHWAY_LESSON_WINDOWS=['Konu Anlatımı','Örnekler','Ders Sonu Testi'];\n" + isolated, sandbox, { timeout: 5000 });
   for (const lesson of lessons) {
     const html = sandbox.renderB1Lesson(lesson);
-    assert.ok(html.includes('class="lesson-summary-window'), lesson.id + " summary window missing");
-    assert.ok(html.includes('<h3 id="lessonSummaryTitle">Özet</h3>'));
+    assert.ok(!html.includes("lesson-summary-window"), lesson.id + " must not render a summary window");
+    assert.ok(!html.includes('<h3 id="lessonSummaryTitle">Özet</h3>'));
     if (lesson.id === "b1-01") {
       assert.ok(html.includes(lesson.units[0].e), "B1 must render its approved unit content rather than stale topicDetails");
       assert.ok(!html.includes("legacy explanation"));
     }
     assert.equal((html.match(/class="lesson-topic-explanation"/g) || []).length, lesson.units.length,
       lesson.id + " must render every subtopic explanation");
+    assert.ok(html.includes('class="teaching-term"'), lesson.id + " must emphasize target teaching terms");
     assert.equal((html.match(/class="example sentence-example"/g) || []).length,
       lesson.units.flatMap(unit => unit.x || []).length,
       lesson.id + " must render every bilingual example");
@@ -3255,7 +3254,6 @@ test("Every B1 lesson has a separate summary window covering each subtopic", () 
   const rendererEnd = app.indexOf("function openLesson(id){", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = app.slice(rendererStart, rendererEnd);
-  assert.ok(renderer.includes("lesson-summary-window"));
   assert.ok(renderer.includes('l.level==="B1"'));
   for (const lesson of readAssignedArrayForB1(app)) {
     assert.equal(lesson.summary.length, lesson.units.length, lesson.id + " summary must cover every subtopic");
