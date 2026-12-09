@@ -1,6 +1,6 @@
 # LINGUA A1 Lesson Quality Standard — v1.0
 
-**Status:** Normative acceptance standard. A1 is not signed off until every active A1 lesson passes every applicable gate below. This standard is the baseline for later levels; A2 work must not begin before A1 is audited and accepted.
+**Status:** Normative acceptance standard. A1 is not signed off until every active A1 lesson passes every applicable gate below. This standard is a quality baseline for later levels; it does not block work on the already-approved A2 and B1 curricula.
 
 ## 1. CEFR level and teaching sequence
 - Every lesson states a specific, observable A1 can-do outcome. The outcome describes communication, not merely naming a grammar rule.
@@ -40,15 +40,15 @@
 - Questions assess use in context as well as form recognition; do not let the quiz become a set of disconnected rule labels.
 - A quiz is formative practice, not a CEFR certificate or proof of mastery.
 
-## 6. Four separate skills — mandatory lesson structure
-Keep the four sections separate and in this order. They must not be combined or replaced with a generic list of example sentences.
+## 6. Four skill areas — within the approved three-window lesson structure
+The lesson interface must retain exactly three sibling windows, in this order: **Konu Anlatımı**, **Örnekler**, and **Ders Sonu Testi**. Reading, Listening, Speaking, and Writing are skill areas, not additional lesson windows. Do not add a separate summary, guided Q&A, or extra skill window.
 
 1. **Reading:** a short, level-appropriate, connected text with a clear real-world purpose and at least two comprehension tasks (e.g. gist and specific detail).
 2. **Listening:** a distinct spoken text, not simply the Reading text repeated, with at least two listening-for-meaning tasks. The transcript starts hidden. Browser text-to-speech is identified honestly as synthetic American-English practice, not authentic recorded speech.
 3. **Speaking:** a purposeful real-life prompt, clear expected output, useful starter language, and an opportunity to record and replay. Recording is for self-review; do not claim automatic scoring.
 4. **Writing:** a meaningful recipient/purpose, an A1-appropriate length, useful language support, and a simple self-check. Preserve the learner's draft across navigation and reloads.
 
-- Each skill task must practise the lesson outcome and use its own appropriate text or production prompt.
+- Where a skill task is provided, it must practise the lesson outcome and use its own appropriate text or production prompt. Place it inside the approved lesson content rather than creating a fourth sibling window.
 - Do not claim that a skill has been assessed or scored when the platform only provides practice.
 
 ## 7. Pronunciation and audio
@@ -59,7 +59,7 @@ Keep the four sections separate and in this order. They must not be combined or 
 
 ## 8. Interface, data integrity, and regression protection
 - Preserve the approved A1 single lesson-list navigation; do not reintroduce experimental unit navigation.
-- Preserve the four separate skill sections, lesson IDs, quiz history, writing drafts, completion state, and all existing learner progress.
+- Preserve exactly three sibling lesson windows, lesson IDs, quiz history, writing drafts, completion state, and all existing learner progress. Skill practice must not create extra windows.
 - Keep shared Lexis data consistent across Lexis, Context, and Pathway.
 - Any change to a lesson or shared data includes regression tests for content structure, answer-key integrity, and the affected interactions.
 - Test the built source before merge; after merge verify the Pages deployment before calling the change live.
@@ -77,4 +77,4 @@ An A1 lesson passes only when all applicable items below are verified:
 - [ ] Learner progress and all four skill interactions are preserved.
 - [ ] Automated checks pass and the changed lesson is manually reviewed.
 
-**Release rule:** Do not mark A1 complete and do not start A2 merely because the lesson count or automated tests pass. Every active A1 lesson must pass the editorial and functional gates above.
+**Release rule:** Do not mark A1 complete merely because the lesson count or automated tests pass. Every active A1 lesson must pass the editorial and functional gates above. A2 and B1 work may proceed within their approved scope; that does not imply A1 sign-off.
