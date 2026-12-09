@@ -89,6 +89,12 @@ test("Stage 2 corrects twelve legacy card POS labels and all batch-7 taught sens
     assert.equal(card?.category, category, front + " batch-7 card POS");
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.category, category, front + " batch-7 metadata POS");
   }
+  const batch7Levels = { east:"A1", trial:"B2", spirit:"B1", willing:"B2", risk:"B1", possibly:"B1", rain:"A1", cousin:"A1", cream:"A1", excited:"A1", breathe:"B1", enemy:"B1", beauty:"B1", rule:"A1", victim:"B1", friday:"A1", driver:"A1", trick:"B1", destroy:"A2", apart:"B1", pool:"A1", dressed:"B1", knife:"A2", weapon:"B1", restaurant:"A1" };
+  for (const [front, level] of Object.entries(batch7Levels)) {
+    const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+    assert.equal(card?.level,level,front+" Oxford CEFR level");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.level,level,front+" Oxford CEFR metadata");
+  }
   const posMismatches=window.DECKS.words.filter(card=>{const meta=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()];return meta?.category&&card.category&&meta.category!==card.category;});
   const cefrMismatches=window.DECKS.words.filter(card=>{const meta=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()];return meta?.level&&card.level&&meta.level!==card.level;});
   assert.equal(posMismatches.length,0,posMismatches.map(card=>card.front).join(", "));
