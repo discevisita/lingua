@@ -177,7 +177,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.ok(sw.includes("./pathway/css/app.css?v=35"));
   assert.ok(sw.includes("./pathway/js/app.js?v=77"));
 });
@@ -840,7 +840,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
@@ -914,7 +914,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
 
@@ -1067,7 +1067,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
@@ -1820,8 +1820,8 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v173/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=21/);
+  assert.match(sw, /lingua-platform-v174/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=22/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
 });
 
@@ -1849,7 +1849,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1894,7 +1894,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
@@ -1926,8 +1926,8 @@ test("Lexis search is independent and the word-filter panel is absent", () => {
 test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=21"));
-  assert.ok(sw.includes("./lexis/css/app.css?v=21"));
+  assert.ok(html.includes("./css/app.css?v=22"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=22"));
 });
 
 
@@ -1940,7 +1940,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v173")&&sw.includes("./lexis/css/app.css?v=21"));
+ assert.ok(sw.includes("lingua-platform-v174")&&sw.includes("./lexis/css/app.css?v=22"));
 });
 
 
@@ -1956,7 +1956,7 @@ test("all three learning modules show the homepage logo as a clickable home link
   assert.match(theme, /\.module-brand-bar a:focus-visible/);
   assert.match(theme, /width:min\(780px,90vw\)/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v173/);
+  assert.match(sw, /lingua-platform-v174/);
   assert.match(sw, /css\/theme\.css\?v=18/);
 });
 
@@ -1975,7 +1975,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   assert.ok(app.includes("$('semanticFilterGroups').addEventListener"));
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
-  assert.match(sw,/lingua-platform-v173/);
+  assert.match(sw,/lingua-platform-v174/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -2000,8 +2000,8 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v173/);
- assert.match(sw,/app\.css\?v=21/);
+ assert.match(sw,/lingua-platform-v174/);
+ assert.match(sw,/app\.css\?v=22/);
  assert.match(sw,/app\.js\?v=35/);
 });
 
@@ -2354,4 +2354,16 @@ test("A1 any-question context makes the intended neutral quantity choice clear",
   const question = window.__A1_QUIZ_CHECKS__["a1-14"].find(item => item[0].includes("milk"));
   assert.equal(question[0], "Do you have ___ milk at all?");
   assert.equal(question[1][question[2]], "any");
+});
+
+
+test("Lexis category tiles use compact height without clipping multi-line labels", () => {
+  const css = read("lexis/css/app.css");
+  const html = read("lexis/index.html");
+  const sw = read("sw.js");
+  assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\.15!important;white-space:normal!important/);
+  assert.match(css, /@media\(max-width:700px\)\{\.tabs button\{min-height:0!important;padding:7px 8px!important;line-height:1\.15!important\}\}/);
+  assert.match(html, /app\.css\?v=22/);
+  assert.match(sw, /lingua-platform-v174/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=22/);
 });

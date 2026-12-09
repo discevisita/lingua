@@ -195,3 +195,9 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 @media(max-width:480px){.semantic-filter-groups{grid-template-columns:1fr}.semantic-filter-group{padding:8px}}
 
 .semantic-filter-audit{margin:6px 0 0;color:#d7c8a5;font-size:12px;line-height:1.45}
+
+
+/* Compact category tiles: preserve two-line labels with content-driven height. */
+.tabs{margin:12px 0!important;gap:7px!important}
+.tabs button{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:normal;word-break:normal}
+@media(max-width:700px){.tabs button{min-height:0!important;padding:7px 8px!important;line-height:1.15!important}}
