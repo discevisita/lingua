@@ -3455,10 +3455,10 @@ test("B1 everyday places and vacation examples use consistent American English",
 
 test("A1 past be questions distinguish location from past actions", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(app.includes("Did you were...? yanlıştır; be fiili did ile kullanılmaz."));
+  assert.ok(app.includes("Did you were...? ve Did you tired...? yanlıştır."));
   assert.ok(app.includes("Were you at the hotel? (Otelde miydin?)."));
   assert.ok(app.includes("Did you stay at the hotel? (Otelde kaldın mı?)."));
-  assert.ok(app.includes("İlk soru nerede bulunduğunu, ikincisi kalma eylemini sorar."));
+  assert.ok(app.includes("İlk soru konumu, ikincisi eylemi sorar."));
 });
 
 test("A2 temporary-stay assessment preserves the authored answer through rendering and feedback", () => {
@@ -3474,4 +3474,30 @@ test("A2 temporary-stay assessment preserves the authored answer through renderi
   assert.match(question.why, /geçici düzenleme Present Progressive/);
   assert.match(app, /q\.opts\.map\(\(o,j\)=>/);
   assert.match(app, /q\.opts\[q\.a\]/);
+});
+
+
+test("A2 contrasts similar tense, habit, modal and future forms without absolute rules", () => {
+  const source = read("pathway/js/app.js");
+  for (const phrase of [
+    "this week, this year gibi",
+    "I saw him yesterday",
+    "I'm getting used to the new schedule",
+    "Be/get used to içindeki to edattır",
+    "Mustn't bir yasak koyar; don't have to zorunluluğu kaldırır",
+    "I'm meeting Alex at six",
+    "Bu ayrım mutlak değildir"
+  ]) assert.ok(source.includes(phrase), "Missing A2 contrast: " + phrase);
+});
+
+test("B1 explains Past Perfect reference points and distinct passive layers", () => {
+  const source = read("pathway/js/app.js");
+  for (const phrase of [
+    "Tek başına yesterday gibi bitmiş bir zaman ifadesi Past Perfect gerektirmez",
+    "By the time you called, I had gone home",
+    "Present Perfect passive, have/has been + V3",
+    "Modal Perfect passive, modal + have been + V3",
+    "The form should have been signed"
+  ]) assert.ok(source.includes(phrase), "Missing B1 distinction: " + phrase);
+  assert.ok(source.includes("Mağazanın hâlâ açık olup olmadığını sordum."));
 });
