@@ -2092,7 +2092,7 @@ test("All 20 A1 lessons explain meaning, speaker choice, common errors and indep
     }
   }
   assert.deepEqual(failures, [], failures.join("\\n"));
-});;
+});
 
 
 test("A1 article and travel quizzes provide unambiguous natural-language contexts", () => {
@@ -2528,7 +2528,7 @@ test("Pathway lesson practice standard is met by the active third B1 lesson", ()
   const app = read("pathway/js/app.js");
   const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
   const curriculum = read("pathway/B1_CURRICULUM.md");
-  const order = app.match(/const b1TeachingOrder=\\[([^\\]]+)\\]/);
+  const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "B1 teaching order must be explicit");
   const ids = [...order[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids[2], "b1-06", "the third B1 lesson must remain Present Perfect Progressive");
@@ -2543,7 +2543,7 @@ test("Pathway lesson practice standard is met by the active third B1 lesson", ()
       const ch = source[i];
       if (quote) {
         if (escaped) escaped = false;
-        else if (ch === "\\\\") escaped = true;
+        else if (ch === "\\") escaped = true;
         else if (ch === quote) quote = null;
         continue;
       }
