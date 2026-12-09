@@ -1831,6 +1831,9 @@ const finalAssessmentExpansion={
 {q:"Which expression adds another supporting point?",opts:["However","Although","In addition"],a:2,why:"In addition önceki bilgiye ek bir nokta getirir."}
 ]
 };
+// The rebuilt B1 workshop now owns its six-question assessment; discard superseded duplicate add-ons.
+quizExtension["b1-focus-grammar"]=[];
+delete finalAssessmentExpansion["b1-focus-grammar"];
 for(const [lessonId,questions] of Object.entries(finalAssessmentExpansion)){
  quizExtension[lessonId]=[...(quizExtension[lessonId]||[]),...questions];
 }
