@@ -18,7 +18,7 @@ Her ders en az **15 doğal İngilizce örnek** ve her örneğin doğru, anlamı 
 - Türkçe çeviri kişi, zaman, görünüş, olumsuzluk, kiplik, ton ve bağlamı korumalıdır.
 - Aynı cümle içinde hedef yapının kullanımı açıkça anlaşılmalıdır.
 
-Örneklerin Türkçesi mevcut göster/gizle kontrolüyle sunulmaya devam eder. Dinleme kontrolü ve mevcut üç pencereli ders düzeni korunur.
+Örneklerin Türkçesi mevcut göster/gizle kontrolüyle sunulur; İngilizce cümleler dinlenebilir. A1 ve A2'de konu anlatımı, örnekler ve ders sonu testi olmak üzere üç pencere korunur. B1'de bunlara konu anlatımı ile örnekler arasına yerleştirilen ayrı bir Özet penceresi eklenir; böylece B1 sırası Konu Anlatımı → Özet → Örnekler → Ders Sonu Testi olur. B2'nin yapısı, onaylı konu listesi gelene kadar değiştirilmez.
 
 ## 2. Ders sonu testi
 
@@ -49,7 +49,7 @@ Asgari soru dağılımı:
 - 15 örnek ve 15 soru asgari eşiktir; konu kapsamı gerektiriyorsa sayı artırılır.
 - Her alt konu örneklerde ve testte temsil edilmelidir.
 - Örnek ve soru havuzunda tekrar, çeviri uyuşmazlığı, birden fazla savunulabilir cevap ve konu dışı içerik denetlenmelidir.
-- Yeni içerik mevcut ders kimliklerini, ilerleme kayıtlarını, sınav geçmişini, üç pencere düzenini ve navigasyonu değiştirmemelidir.
+- Yeni içerik mevcut ders kimliklerini, ilerleme kayıtlarını, sınav geçmişini, seviye sırasını ve navigasyonu değiştirmemelidir. B1'de dört pencere düzeni korunmalı; A1/A2'nin üç pencereli yapısı ve henüz onaylanmamış B2 müfredatı etkilenmemelidir.
 - Her değişiklikten sonra veri/soru sayısı kontrolleri, JavaScript kalite testleri ve mobil görünüm kontrolü yapılmalıdır.
 
 **Yayın ilkesi:** Bir ders, yalnızca sayı eşiğini doldurduğu için kaliteli sayılmaz. Doğallık, anlam doğruluğu, konu kapsamı ve tek doğru cevap koşulları da sağlanmalıdır.
