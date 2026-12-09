@@ -309,11 +309,6 @@ const quizExtension={
 {q:"I ___ three emails so far today.",opts:["have sent","sent","send"],a:0,why:"So far today, henüz devam eden zaman dilimini ve bugüne kadarki sonucu anlatır; Present Perfect uygundur."},
 {q:"She ___ her passport last month, but she has it now.",opts:["has lost","lost","has lose"],a:1,why:"Last month belirli ve bitmiş geçmiş zamandır; Past Simple lost kullanılır."},
 {q:"Which sentence describes a life experience without saying when?",opts:["I visited Rome in 2022.","I visit Rome last year.","I've visited Rome twice."],a:2,why:"Zamanı belirtilmeyen yaşam deneyimi Present Perfect ile anlatılır."}
-],
-"b1-01":[
-{q:"(Anlamı seç) 'Yağmur yağarsa evde kalacağız.'",opts:["If it rains, we'll stay home.","If it will rain, we'll stay home.","If it rained, we'll stay home."],a:0,why:"First Conditional'da if bölümünde Present Simple, sonuçta will + V1 kullanılır."},
-{q:"(Hatayı düzelt) 'If she will be late, call me.'",opts:["If she late, call me.","If she is late, call me.","If she was late, call me."],a:1,why:"Geleceğe dönük koşul if bölümünde Present Simple ile kurulur."},
-{q:"(Bağlama göre seç) You know the flight is scheduled and expected. '___ I arrive, I'll call you.'",opts:["If","Unless","When"],a:2,why:"Varış beklenen/planlanan bir olay olarak sunuluyor; when = vardığımda."}
 ]
 };
 
@@ -1295,10 +1290,11 @@ function closeLesson(){
  if(returnTarget)returnTarget.focus();
 }
 function getLessonQuiz(lesson){
- // B1 authored review questions are part of its 15-question lesson test.
- // A2 review questions remain registered in quizExtension and must not be duplicated.
- const b1Review=lesson?.level==="B1"&&Array.isArray(lesson.review)?lesson.review:[];
- return [...(Array.isArray(lesson?.quiz)?lesson.quiz:[]),...b1Review,...(Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson?.id]:[])];
+ // B1 authored review questions complete its 15-question test; legacy B1 quizExtension items are excluded.
+ const authored=Array.isArray(lesson?.quiz)?lesson.quiz:[];
+ if(lesson?.level==="B1")return [...authored,...(Array.isArray(lesson.review)?lesson.review:[])];
+ // A2 review questions remain registered in quizExtension.
+ return [...authored,...(Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson.id]:[])];
 }
 function isValidAssessmentQuestion(q){
  return !!q&&typeof q.q==="string"&&q.q.trim().length>0&&Array.isArray(q.opts)&&q.opts.length>=2&&q.opts.every(option=>typeof option==="string"&&option.trim().length>0)&&new Set(q.opts.map(option=>option.trim().toLocaleLowerCase("en-US"))).size===q.opts.length&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length&&typeof q.why==="string"&&q.why.trim().length>0;
