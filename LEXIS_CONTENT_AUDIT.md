@@ -202,3 +202,14 @@ The word-type filter is organized around two main study areas: (1) nouns, adject
 - The current word deck contains 1,658 records; the seven curated batches contain 275 Oxford-tagged cards. `WORD_DISPLAY_PRIORITY` contains 2,445 unique entries, including 2,107 corpus-ranked single words.
 - Reconciled all 25 batch-7 POS categories in the shared filter metadata to the specific sense taught by each card; CEFR levels and SUBTLEX-US counts remain source-matched.
 - Provisional independent American-English transcription coverage is 1,781 of 2,971 learning entries, with 1,190 candidates remaining. This does not certify complete official Oxford word/sense coverage.
+
+
+## 9 December — card/filter metadata consistency correction
+
+- A direct comparison of all 1,658 single-word cards against the runtime filter metadata found 35 part-of-speech disagreements and 9 CEFR disagreements. These mismatches could silently change the taught category or level when the app enriched cards from the filter metadata.
+- Reconciled all 44 conflicts and added a regression assertion requiring inline card and filter metadata to agree whenever both values are present.
+- During the review, nine legacy card POS labels were also corrected against the actual taught sense and example: `hidden`, `toasted`, `dressing`, `housekeeping`, `hiking`, `frustrated`, `refreshed`, `grilled`, and `icing`. The corrected labels are adjective/noun according to the card's example; the metadata now matches those reviewed values.
+- Rechecked the complete word-card set: **0 remaining POS mismatches, 0 CEFR mismatches, and 0 SUBTLEX-US count mismatches** between inline cards and corresponding filter metadata.
+- No frequency values were added, no stable card IDs were changed, and the frequency-priority sequence was not modified.
+- Bumped the shared language-data asset from v38 to v39 in Lexis, Context and PATHWAY, and advanced the service-worker cache to v175 so clients do not retain stale metadata.
+- The new regression test and data corrections are committed on PR #364. A fresh GitHub Actions result for the latest head is still pending; this change is not yet CI-certified or approved for merge.
