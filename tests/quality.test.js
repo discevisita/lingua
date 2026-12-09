@@ -3454,7 +3454,7 @@ test("B1 everyday places and vacation examples use consistent American English",
 
 test("A2 temporary-stay assessment keeps its intended answer and rendered feedback aligned", () => {
   const app = read("pathway/js/app.js");
-  const lesson = app.match(/"q":"I'm only visiting for a few days, so I ___ at my sister's this week\.", "opts":\["stay","am staying","stays"\], "a":1/);
+  const lesson = app.match(/"q":"I'm only visiting for a few days, so I ___ at my sister's this week\\.","opts":\["stay","am staying","stays"\],"a":1/);
   assert.ok(lesson, "A2 temporary-stay question must retain its reviewed wording and answer key");
   assert.match(app, /q\.opts\.map\(\(o,j\)=>'<button[^']*data-answer=/);
   assert.match(app, /q\.opts\[q\.a\]/, "wrong-answer feedback must use the same authored answer key");
