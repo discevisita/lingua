@@ -2024,7 +2024,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(sw.includes("lexis-filter-metadata.js?v=5"));
  assert.match(audit,/uniqueUnclassifiedCount:0/);
  assert.equal(entries.length,162);
- assert.ok(entries.every(entry=>entry.status==="reviewed"&&["noun","verb","adjective","adverb","preposition","other"].includes(entry.category)));
+ assert.ok(entries.every(entry=>entry.status==="reviewed"&&["noun","verb","adjective","adverb","preposition","phrasal","grammar","other"].includes(entry.category)));
  assert.ok(entries.every(entry=>reviewed[entry.front.toLowerCase()]?.category===entry.category));
  assert.ok(entries.filter(entry=>entry.category==="noun").every(entry=>Boolean(entry.group)));
  assert.ok(entries.filter(entry=>entry.category==="verb").every(entry=>Boolean(entry.group)));
