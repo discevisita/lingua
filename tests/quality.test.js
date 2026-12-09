@@ -1884,7 +1884,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(frequencyMatched.length >= 1600, "SUBTLEX metadata should cover the majority of legacy single-word cards");
   assert.ok(levelMatched.length >= 1500, "verified CEFR metadata should cover the majority of legacy single-word cards");
   for (const [front, item] of Object.entries(metadata)) {
-    if (item.category) assert.ok(["noun", "verb", "adjective", "adverb", "preposition", "phrasal", "other"].includes(item.category), front + " category");
+    if (item.category) assert.ok(["noun", "verb", "adjective", "adverb", "preposition", "phrasal", "grammar", "other"].includes(item.category), front + " category");
     if (item.level) assert.ok(["A1", "A2", "B1", "B2"].includes(item.level), front + " CEFR level");
     if (item.frequencyCount !== undefined) {
       assert.ok(Number.isFinite(item.frequencyCount) && item.frequencyCount >= 0, front + " SUBTLEX count");
