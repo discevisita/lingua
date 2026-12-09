@@ -1765,7 +1765,10 @@ test("Lexis metadata audit report stays in sync with the shared database", () =>
   });
   const report = JSON.parse(output);
   const lexicalWindow = {};
-  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const context = vm.createContext({ window: lexicalWindow });
+  for (const file of ["shared/data/language-data.js","shared/data/lexis-stage2-content.js","shared/data/lexis-filter-metadata.js","shared/data/lexis-stage2-metadata.js"]) {
+    vm.runInContext(read(file), context, { timeout: 15000 });
+  }
   const words = lexicalWindow.DECKS.words;
   assert.equal(report.totals.words, words.length);
   assert.equal(report.totals.missingLevel, words.filter(card => !card.level).length);
@@ -1773,6 +1776,13 @@ test("Lexis metadata audit report stays in sync with the shared database", () =>
   assert.equal(report.totals.missingSource, words.filter(card => !card.source).length);
   assert.equal(report.totals.missingFrequency,
     words.filter(card => !Number.isFinite(card.frequencyCount) || card.frequencySource !== "SUBTLEX-US").length);
+  assert.equal(report.totals.effectiveMissingLevel, 154);
+  assert.equal(report.totals.effectiveMissingCategory, 0);
+  assert.equal(report.verbs.total, lexicalWindow.DECKS.verbs.length);
+  assert.equal(report.verbs.effectiveMissingCategory, 0);
+  assert.equal(report.verbs.effectiveMissingLevel, 316);
+  assert.equal(report.priority.missingSingleWordCards.length, 0);
+  assert.equal(report.priority.frequencyOrderViolations.length, 0);
   assert.deepEqual(report.integrity, {
     duplicateHeadwords: [],
     duplicateIds: [],
