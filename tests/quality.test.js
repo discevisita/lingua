@@ -3190,3 +3190,32 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
   assert.ok(read("pathway/index.html").includes("app.js?v=95"));
   assert.ok(read("sw.js").includes("lingua-platform-v198"));
 });
+
+
+test("B1 lesson summaries accurately condense each subtopic's structure and usage context", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch.charCodeAt(0) === 92) escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === String.fromCharCode(96)) quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  assert.equal(lessons.length, 17);
+  for (const lesson of lessons) {
+    for (const unit of lesson.units) {
+      assert.ok(lesson.summary.some(item =>
+        item.startsWith(unit.topic + ":") && item.includes(unit.f) && item.includes(unit.c)),
+        lesson.id + " summary must preserve " + unit.topic + "'s structure and usage context");
+    }
+  }
+});
