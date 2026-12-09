@@ -1987,11 +1987,13 @@ test("All 20 A1 lessons explain meaning, speaker choice, common errors and indep
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const lessons = window.__A1_SYSTEMATIC__;
   assert.equal(Object.keys(lessons).length, 20, "the A1 curriculum must contain all 20 authored lessons");
+  const failures = [];
   for (const [id, lesson] of Object.entries(lessons)) {
-    assert.ok(lesson.units.length >= 3, id + " needs its authored topic sequence");
+    if (lesson.units.length < 3) failures.push(id + ": needs at least three teaching topics");
     for (const [index, unit] of lesson.units.entries()) {
-      assert.ok(unit[1].length >= 150, id + " topic " + (index + 1) + " explanation is too compressed");
-      assert.ok(unit[4].trim() && unit[5].trim() && unit[6].trim(), id + " topic " + (index + 1) + " needs distinction, error note and transfer task");
+      if (unit[1].length < 150) failures.push(id + " topic " + (index + 1) + ": explanation too short (" + unit[1].length + " chars)");
+      if (!unit[4].trim() || !unit[5].trim() || !unit[6].trim()) failures.push(id + " topic " + (index + 1) + ": missing distinction, common error or transfer task");
     }
   }
+  assert.deepEqual(failures, [], failures.join("\\n"));
 });;
