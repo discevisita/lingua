@@ -9,7 +9,7 @@
 
 ## Curated batches
 
-Added 225 candidate headwords in five curated batches (50, 50, 50, 25 and 50). Each card includes:
+Added 275 candidate headwords in seven curated batches (50, 50, 50, 25, 50, 25 and 25). Each card includes:
 - American-English headword and Oxford CEFR level
 - reviewed Turkish meaning
 - natural American-English example sentence and accurate Turkish translation
@@ -22,6 +22,8 @@ Batch tags:
 - `2026-12-08-03`: third 50
 - `2026-12-08-04`: fourth 25
 - `2026-12-08-05`: fifth 50
+- `2026-12-08-06`: sixth 25
+- `2026-12-08-07`: seventh 25
 
 The third batch adds high-frequency remaining candidates including `honor`, `anywhere`, `swear`, `dress`, `window`, `totally`, `trip`, `radio`, `hungry`, `bus`, and `truck`. The full 225-card set is ordered by SUBTLEX-US raw count in the priority list, not alphabetically.
 
@@ -81,3 +83,11 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - A final sense-level check against the official American-English Oxford PDF corrected `note` to A1 noun, `warm` to A1 adjective, `treat` to B2 verb, `van` to B2 noun, and `tight` to B2 adjective.
 - The `shop` card uses the A1 noun sense in the natural American compound `coffee shop`; this avoids presenting a British-leaning standalone example as the default.
 - Regression tests now pin these choices so future edits cannot silently reintroduce the incorrect levels.
+
+
+## Oxford 3000 batch 7 — 9 December 2026
+
+- Added 25 further missing American-English headwords selected by descending SUBTLEX-US raw frequency: `east`, `trial`, `spirit`, `willing`, `risk`, `possibly`, `rain`, `cousin`, `cream`, `excited`, `breathe`, `enemy`, `beauty`, `rule`, `victim`, `Friday`, `driver`, `trick`, `destroy`, `apart`, `pool`, `dressed`, `knife`, `weapon`, and `restaurant`.
+- Each card retains its stable ID, reviewed Turkish meaning, natural American-English example and translation, taught-sense POS, Oxford CEFR level and SUBTLEX-US raw count.
+- Reconciled the corresponding shared filter metadata and inserted all 25 cards into the single-word priority sequence by descending corpus count without disturbing existing relative ordering.
+- The seven curated batches now contain 275 cards. Candidate coverage is provisionally 1,781 of 2,971 learning entries, leaving 1,190 candidates for review. This is not official-list completion certification; the official American-English PDF and sense-level reconciliation remain the release authority.
