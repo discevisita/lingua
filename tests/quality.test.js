@@ -482,6 +482,15 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
   assert.ok(Math.max(...answerPositions) - Math.min(...answerPositions) <= 1, "Pathway correct answers should be evenly distributed across three option positions: " + JSON.stringify(answerPositions));
 });
 
+test("A1 number lesson keeps phone, room, and price guidance in their proper contexts", () => {
+  const source = read("pathway/js/app.js");
+  assert.ok(source.includes("Telefon numarasını rakam rakam, gerekirse kısa gruplar hâlinde söyle; karşı tarafın doğru kaydettiğini teyit et."));
+  assert.ok(source.includes("Üç ayrı mini durumda sayıları sesli söyle: bir telefon numarası ver, otelde oda numaranı bildir ve bir biletin fiyatını belirt."));
+  assert.ok(source.includes("iletişim için telefon numaranı ver ve karşı tarafın doğru anladığını teyit et."));
+  assert.ok(!source.includes("oda numarası ile fiyatı karıştırma"));
+  assert.ok(!source.includes("telefon numaranı ve bir fiyatı da doğal biçimde söyle"));
+});
+
 test("Pathway renders the complete A1-B2 course in its authored teaching sequence", () => {
   const source = read("pathway/js/app.js");
   const boundary = source.indexOf('const $=id=>document.getElementById(id);');
