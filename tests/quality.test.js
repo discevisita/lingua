@@ -2547,3 +2547,30 @@ test("Lexis Oxford batch-7 cards are included in descending SUBTLEX-US display p
  for(const card of batch)assert.ok(rank.has(card.front.toLowerCase()),card.front+" must be ranked");
  for(let i=1;i<ordered.length;i++)assert.ok(rank.get(ordered[i-1].front.toLowerCase())<rank.get(ordered[i].front.toLowerCase()),"Batch-7 priority must follow SUBTLEX-US counts");
 });
+
+
+test("Lexis remaining CEFR assignments are source-backed by Oxford American wordlists",()=>{
+ const lexical={window:{}},metadata={window:{}};
+ vm.runInNewContext(read("shared/data/language-data.js"),lexical,{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),metadata,{timeout:10000});
+ const expected={
+  these:"A1",mechanism:"B2",membership:"B2",hidden:"B2",unfolded:"B2",
+  disagreed:"A2",removed:"A2",forgotten:"A1",downloaded:"A2",delayed:"B2",
+  nearest:"A1",vegetables:"A1",strangers:"B1",curtains:"B1",seeds:"B1",
+  chose:"A1",fitted:"A2",shining:"B1",marked:"A2",quieter:"A1"
+ };
+ for(const [front,level] of Object.entries(expected)){
+  const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+  const item=metadata.window.LEXIS_FILTER_METADATA[front];
+  assert.equal(card?.level,level,front+" card CEFR");
+  assert.equal(item?.level,level,front+" metadata CEFR");
+  assert.ok(card?.levelSource&&item?.levelSource,front+" must retain source provenance");
+  assert.ok(/Oxford 3000|Oxford 5000/.test(item.levelSource),front+" must cite an Oxford American wordlist");
+ }
+ const categories={nearest:"adjective",closer:"adverb",quieter:"adjective"};
+ for(const [front,pos] of Object.entries(categories)){
+  const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+  assert.equal(card?.category,pos,front+" taught-sense POS");
+  assert.equal(metadata.window.LEXIS_FILTER_METADATA[front]?.category,pos,front+" filter POS");
+ }
+});
