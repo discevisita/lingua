@@ -51,7 +51,7 @@ The following 41 additional cards now use CEFR levels from the official American
 | unwell | B1 | Cambridge Dictionary |
 | baggage | B1 | Cambridge Dictionary (US use) |
 
-The earlier source-backed corrections remain in place: engineer A2; bar, truck and pants A1; upon, within, treat and tight B1; van B2; towel A2 in its sentence-card use. The app's level labels are not inferred from SUBTLEX frequency. In American usage, baggage is preferred over luggage; the latter card is retained as a recognized synonym with an explicit usage note.
+The earlier source-backed corrections remain in place: engineer A2; bar, truck and pants A1; upon, within, treat and tight B1; van B2; towel A2 in its sentence-card use. The app's level labels are not inferred from SUBTLEX frequency. In American usage, baggage is preferred over luggage; the latter card is retained as a recognized synonym with an explicit usage note. The entry surname remains unassigned because American English normally uses last name; it should be replaced or retained only as a secondary recognition item.
 
 ## Confirmed C1 items — deliberately not mapped to A1–B2
 
