@@ -2540,6 +2540,17 @@ test("Pathway lesson practice standard is met by the third B1 lesson", () => {
   const questions = lesson.match(/\{q:/g) || [];
   assert.equal(examples.length, 15, "third B1 lesson must contain 15 distinct bilingual examples");
   assert.equal(questions.length, 15, "third B1 lesson must contain 15 end-of-lesson questions");
+  const questionTypeCounts = [
+    ["Yapıyı tanı", 1], ["Soru yapısı", 1], ["Durum fiili", 1],
+    ["Anlamı seç", 1], ["Anlam farkı", 1], ["Bağlamı yorumla", 1],
+    ["Boşluğu tamamla", 2], ["Süreyi seç", 1],
+    ["Hata düzelt", 2], ["Bağlama göre seç", 1], ["Günlük kullanım", 1],
+    ["Çeviri", 1], ["Doğal tepki", 1]
+  ];
+  for (const [label, expected] of questionTypeCounts) {
+    const actual = (lesson.match(new RegExp('\\\\{q:"\\\\(' + label + '\\\\)')) || []).length;
+    assert.equal(actual, expected, "unexpected question count for type: " + label);
+  }
   for (const requirement of ["15 doğal İngilizce örnek", "15 çoktan seçmeli soru", "Hatalı cümleyi bulma", "Bağlam içinde doğru biçimi seçme"]) {
     assert.ok(standard.toLowerCase().includes(requirement.toLowerCase()), "practice standard is missing: " + requirement);
   }
