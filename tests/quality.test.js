@@ -2486,3 +2486,20 @@ test("B1/B2 lesson detail uses the same three approved learning windows as A1/A2
   assert.ok(read("pathway/index.html").includes("app.js?v=84"));
   assert.ok(read("sw.js").includes("lingua-platform-v189"));
 });;
+
+
+test("B1/B2 lesson renderer always builds visible teaching and bilingual example windows", () => {
+  const source = read("pathway/js/app.js");
+  const start = source.indexOf("function buildB1B2LessonContent(l){");
+  const end = source.indexOf("function openLesson(id){", start);
+  assert.ok(start >= 0 && end > start, "B1/B2 renderer must exist");
+  const renderer = source.slice(start, end);
+  assert.ok(renderer.includes("buildStandardLessonPanels("));
+  assert.ok(renderer.includes("(unit&&unit.e)"));
+  assert.ok(renderer.includes("Array.isArray(unit.x)"));
+  assert.ok(renderer.includes("Türkçeyi göster"));
+  assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
+  assert.ok(source.includes("buildB1B2LessonContent(l)"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=84"));
+  assert.ok(read("sw.js").includes("lingua-platform-v189"));
+});
