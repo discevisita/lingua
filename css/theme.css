@@ -85,13 +85,17 @@ button:not(:disabled):active{transform:translateY(1px)}
 @media(max-width:370px){.module-shell .course-grid{grid-template-columns:1fr}}
 
 
-/* Reserved, empty top slot for the owner's future logo on every page. */
+
+
+/* Shared wide LINGUA logo: fill the top slot edge-to-edge without distortion. */
 .lingua-logo-slot{
   display:block;
-  width:min(100%,900px);
-  height:clamp(88px,16vw,170px);
+  width:100%;
+  max-width:none;
+  height:clamp(112px,20vw,220px);
   margin:0 auto 16px;
   padding:0;
+  overflow:hidden;
   border:0;
   border-radius:0;
   background:transparent;
@@ -102,9 +106,10 @@ button:not(:disabled):active{transform:translateY(1px)}
   display:block;
   width:100%;
   height:100%;
-  object-fit:contain;
-  object-position:center;
+  max-width:none;
+  object-fit:cover;
+  object-position:center 45%;
 }
 @media(max-width:680px){
-  .lingua-logo-slot{width:100%;height:clamp(84px,22vw,112px);margin-bottom:12px}
+  .lingua-logo-slot{height:clamp(104px,29vw,142px);margin-bottom:12px}
 }
