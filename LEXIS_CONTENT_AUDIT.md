@@ -226,7 +226,7 @@ The word-type filter is organized around two main study areas: (1) nouns, adject
 - Completed POS categories for all 569 verb/pattern records using the explicit type label in each record's meaning, retaining existing reviewed categories where present. Category totals: 344 verb, 168 phrasal, 46 grammar, 7 other and 4 noun-sense records.
 - Reconciled the 364 curated word-group entries with their reviewed POS metadata; no word-group entry is assigned to the wrong POS, and there are no duplicate memberships within either word or verb taxonomy.
 - Updated Lexis source merging so a headword appearing in multiple sources retains its distinct meanings and source-attested POS values. A card such as form can therefore remain discoverable under both noun and verb filters without duplicating its stable card identity.
-- The final integrated GitHub Actions run after verb-category completion and audit updates passed **149/149 tests** (run #1122, PR #386 head).
+- The final integrated GitHub Actions run after verb-category completion and audit updates passed **149/149 tests** (latest run #1138, PR #386 head).
 
 
 ## 9 December — Stage 2 integrated Oxford and POS verification
