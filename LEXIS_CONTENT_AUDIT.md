@@ -25,6 +25,8 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
 - All 1,649 word cards with SUBTLEX-US raw counts are ordered by descending raw count. The nine word cards without a corpus count retain their reviewed positions; phrase entries keep their separate order.
 
+- Stage 2 overlays currently produce zero inline-card/shared-metadata POS or CEFR mismatches across words, verbs, sentences and spoken supplement; regression tests protect this invariant.
+
 ## Duplicate and identity checks
 
 - No duplicate normalized fronts were found within the words, verbs, sentences, spoken supplement, daily patterns or Context vocabulary collections in this audit.
@@ -41,7 +43,7 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 
 ## Remaining editorial release gates — not safe to auto-fill
 
-The source still lacks CEFR metadata for 1,378 word cards, 569 verb/pattern cards, 1,783 sentence cards, 227 spoken-supplement cards and 1,017 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. The missing source category fields also remain extensive, although the Lexis runtime currently classifies cards for its filters.
+After applying source-reviewed metadata fallbacks, CEFR remains unassigned for 154 word cards, 316 verb/pattern cards, 1,783 sentence cards, 45 spoken-supplement cards and 732 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. Inline category fields remain blank in many legacy records, although runtime filters resolve the word, verb and spoken collections; sentence and Context category coverage still need editorial work.
 
 A complete bilingual native-speaker proofread of every card and every story is not certified by structural tests. Exact SUBTLEX-US numeric frequencies are also not stored in the priority array. These are editorial/data-provenance tasks and remain open until supported by traceable source evidence and review.
 
