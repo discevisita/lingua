@@ -71,9 +71,26 @@ test("canonical language data and Context stories have valid structure", () => {
     }
   }
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  assert.equal(window.LINGUA_DATA, window.LEXIS_SHARED_DB, "legacy and canonical facades must be the same shared API");
+  assert.equal(window.LINGUA_DATA.getDecks(), window.DECKS, "Lexis must expose the canonical deck object");
   const stories = window.LINGUA_DATA.getCollection("stories");
   assert.ok(Array.isArray(stories));
   assert.equal(stories.length, 100, "Context story collection should contain the 100 authored stories");
+  const registeredCollections = ["words","verbs","sentences","spokenSupplement","dailyPatterns","basicStructures","pronouns","pronounLessons","tenseLessons","contextVocabulary","stories"];
+  for (const name of registeredCollections) {
+    const collection = window.LINGUA_DATA.getCollection(name);
+    assert.ok(Array.isArray(collection), name + " must be registered in the shared content API");
+    const ids = collection.map(item => item.id);
+    assert.ok(ids.every(id => typeof id === "string" && id.length > 0), name + " records need stable runtime IDs");
+    assert.equal(new Set(ids).size, ids.length, name + " IDs must be unique within the collection");
+  }
+  const repeatedPronoun = window.LINGUA_DATA.getVocabularyAll("I");
+  assert.ok(repeatedPronoun.length >= 2, "all grammatical records for I must remain available");
+  assert.equal(window.LINGUA_DATA.getVocabulary("I"), repeatedPronoun[0], "legacy first-match lookup must remain stable");
+  const missingStoryLookups = stories.flatMap(story => story.words || [])
+    .map(item => Array.isArray(item) ? item[0] : item)
+    .filter(term => window.LINGUA_DATA.getVocabularyAll(term).length === 0);
+  assert.equal(missingStoryLookups.length, 0, "every Context story word must resolve through the shared vocabulary index");
   for (const [index, story] of stories.entries()) {
     assert.ok(story.title && story.text && story.tr, "story " + (index + 1) + " is missing title, English text, or Turkish translation");
     assert.ok(Array.isArray(story.questions) && story.questions.length > 0, "story " + (index + 1) + " has no comprehension questions");
@@ -160,7 +177,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v172"));
+  assert.ok(sw.includes("lingua-platform-v173"));
   assert.ok(sw.includes("./pathway/css/app.css?v=35"));
   assert.ok(sw.includes("./pathway/js/app.js?v=77"));
 });
@@ -325,9 +342,12 @@ test("American English examples avoid remaining British informal terms", () => {
   assert.match(pathway, /Hey there,/);
 });
 
-test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=37/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=37/);
+test("all modules load the same canonical content and progress stores", () => {
+  const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
+  for (const [index, page] of pages.entries()) {
+    assert.match(page, /language-data\.js\?v=38/, "module " + index + " must load the shared language payload");
+    assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
+  }
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
 
@@ -359,6 +379,32 @@ test("Pathway and Context core content consistently use American English spellin
   assert.match(examples, /driver's license/);
 });
 
+
+// PATHWAY phrase-bank items are teachable expressions and must remain searchable in Lexis.
+test("every Pathway speaking phrase-bank entry exists in the shared Lexis collections", () => {
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: key => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
+  assert.ok(boundary > 0, "Pathway content-data boundary should exist");
+  const harness = source.slice(0, boundary) + "\nwindow.__PATHWAY_PHRASE_BANKS__ = phraseBanks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const phraseBanks = window.__PATHWAY_PHRASE_BANKS__;
+  const normalize = value => String(value || "").toLocaleLowerCase("en").trim().replace(/[.!?…]+$/g, "").replace(/\s+/g, " ");
+  const sharedTerms = new Set([
+    ...window.DECKS.words, ...window.DECKS.verbs, ...window.DECKS.sentences,
+    ...window.SPOKEN_SUPPLEMENT, ...window.DAILY_PATTERNS, ...window.BASIC_STRUCTURES,
+    ...window.PRONOUN_CARDS, ...window.CONTEXT_VOCABULARY
+  ].map(card => normalize(card.front)));
+  const entries = Object.values(phraseBanks).flat();
+  const missing = entries.filter(([phrase]) => !sharedTerms.has(normalize(phrase)));
+  assert.equal(missing.length, 0, "Pathway phrase-bank terms missing from Lexis: " + missing.map(x => x[0]).join(", "));
+});
 test("Pathway airport check-in phrase has an exact shared Lexis translation", () => {
   const window = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
@@ -785,8 +831,8 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v172"));
-  assert.match(sw, /language-data\.js\?v=37/);
+  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
@@ -800,7 +846,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=37/);
+    assert.match(html, /language-data\.js\?v=38/);
   }
 });
 
@@ -859,7 +905,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v172"));
+  assert.ok(sw.includes("lingua-platform-v173"));
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
 
@@ -1012,7 +1058,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v172"));
+  assert.ok(sw.includes("lingua-platform-v173"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
@@ -1765,7 +1811,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v172/);
+  assert.match(sw, /lingua-platform-v173/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=21/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
 });
@@ -1794,7 +1840,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v172"));
+  assert.ok(sw.includes("lingua-platform-v173"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1839,7 +1885,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v172"));
+  assert.ok(sw.includes("lingua-platform-v173"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
@@ -1885,7 +1931,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v172")&&sw.includes("./lexis/css/app.css?v=21"));
+ assert.ok(sw.includes("lingua-platform-v173")&&sw.includes("./lexis/css/app.css?v=21"));
 });
 
 
@@ -1901,7 +1947,7 @@ test("all three learning modules show the homepage logo as a clickable home link
   assert.match(theme, /\.module-brand-bar a:focus-visible/);
   assert.match(theme, /width:min\(780px,90vw\)/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v172/);
+  assert.match(sw, /lingua-platform-v173/);
   assert.match(sw, /css\/theme\.css\?v=18/);
 });
 
@@ -1920,7 +1966,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   assert.ok(app.includes("$('semanticFilterGroups').addEventListener"));
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
-  assert.match(sw,/lingua-platform-v172/);
+  assert.match(sw,/lingua-platform-v173/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1945,7 +1991,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v172/);
+ assert.match(sw,/lingua-platform-v173/);
  assert.match(sw,/app\.css\?v=21/);
  assert.match(sw,/app\.js\?v=35/);
 });
