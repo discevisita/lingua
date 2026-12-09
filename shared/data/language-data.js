@@ -358,6 +358,13 @@ window.CONTEXT_VOCABULARY = [{"front":"museum","meaning":"Müze","source":"Lexis
  window.WORD_DISPLAY_PRIORITY=ranked.concat(unranked);
 })();
  
+/* Reviewed taught-sense POS corrections for the legacy word deck. */
+(function(){
+ const reviewed={hidden:"adjective",toasted:"adjective",dressing:"noun",housekeeping:"noun",hiking:"noun",frustrated:"adjective",refreshed:"adjective",grilled:"adjective",icing:"noun"};
+ const normalize=value=>String(value||"").trim().toLowerCase();
+ window.DECKS.words.forEach(card=>{const category=reviewed[normalize(card.front)];if(category)card.category=category;});
+})();
+ 
 /* === LINGUA SHARED CONTENT API ===
    Legacy globals remain available while Lexis, Context and Pathway migrate
    to this single content facade. Learner progress is stored separately. */
