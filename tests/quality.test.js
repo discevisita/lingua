@@ -178,7 +178,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
   assert.ok(sw.includes("lingua-platform-v175"));
-  assert.ok(sw.includes("./pathway/css/app.css?v=35"));
+  assert.ok(sw.includes("./pathway/css/app.css?v=36"));
   assert.ok(sw.includes("./pathway/js/app.js?v=77"));
 });
 
@@ -667,8 +667,8 @@ test("Pathway displays a persistent module label and the current level/lesson co
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   assert.match(html, /class="pathway-context-bar"/);
-  assert.ok(html.includes('class="pathway-context-badge">Pathway</span>'));
-  assert.ok(html.includes('class="pathway-context-badge">Pathway</span>'));
+  assert.ok(html.includes('class="pathway-context-badge" href="./" aria-label="Pathway ana sayfasına dön">Pathway</a>'));
+  assert.ok(html.includes('class="pathway-context-badge" href="./" aria-label="Pathway ana sayfasına dön">Pathway</a>'));
   assert.ok(html.includes('class="pathway-context-badge" id="pathwayPageLabel" aria-live="polite">Seviyeler</span>'));
   assert.match(css, /\.pathway-context-bar \.pathway-context-badge/);
   assert.match(app, /pageLabel\.textContent="Seviyeler"/);
