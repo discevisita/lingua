@@ -7,6 +7,7 @@
  const words=window.DECKS.words,existing=new Set(words.map(card=>normalize(card.front)));
  additions.forEach(card=>{const key=normalize(card.front);if(key&&!existing.has(key)){words.push(card);existing.add(key);}});
  const reviewed={
+  allergic:{category:'adjective',example:'I’m allergic to peanuts.',translation:'Yer fıstığına alerjim var.'},
   hidden:{category:'adjective',example:'The hidden note was under the book.',translation:'Gizli not kitabın altındaydı.'},
   beside:{category:'preposition',example:'I left my keys beside the door.',translation:'Anahtarlarımı kapının yanına bıraktım.'},
   toasted:{category:'adjective',example:'I like toasted bread with butter.',translation:'Tereyağlı kızarmış ekmeği severim.'},
