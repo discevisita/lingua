@@ -13,13 +13,20 @@ for (const file of [
   "shared/data/language-data.js",
   "shared/data/lexis-stage2-content.js",
   "shared/data/lexis-filter-metadata.js",
-  "shared/data/lexis-stage2-metadata.js"
+  "shared/data/lexis-stage2-metadata.js",
+  "shared/data/lexis-filter-taxonomy.js"
 ]) vm.runInContext(read(file), context, { timeout: 20000 });
 
 const window = context.window;
 const words = window.DECKS && window.DECKS.words;
 const verbs = window.DECKS && window.DECKS.verbs;
 const metadata = window.LEXIS_FILTER_METADATA || {};
+const normalize = value => String(value || "").trim().toLocaleLowerCase("en").replace(/\\s+/g, " ");
+const taxonomy = window.LEXIS_FILTER_TAXONOMY || {};
+const verbGroupByFront = new Map();
+for (const [group, fronts] of Object.entries(taxonomy.verbGroups || {})) {
+  for (const front of fronts) verbGroupByFront.set(normalize(front), group);
+}
 if (!Array.isArray(words) || !Array.isArray(verbs)) throw new Error("Shared Lexis collections were not initialized");
 
 const normalize = value => String(value || "").trim().toLocaleLowerCase("en").replace(/\s+/g, " ");
@@ -30,7 +37,7 @@ const effective = card => {
     ...card,
     effectiveCategory: card.category || meta.category || "",
     effectiveLevel: card.level || meta.level || "",
-    effectiveVerbGroup: card.verbGroup || meta.verbGroup || ""
+    effectiveVerbGroup: card.verbGroup || meta.verbGroup || verbGroupByFront.get(normalize(card.front)) || ""
   };
 };
 const effectiveWords = words.map(effective);
@@ -106,7 +113,9 @@ const report = {
     effectiveMissingCategory: countMissing(effectiveVerbs, "effectiveCategory"),
     effectiveMissingLevel: countMissing(effectiveVerbs, "effectiveLevel"),
     categoryDistribution: histogram(effectiveVerbs, "effectiveCategory"),
-    verbGroupMissing: effectiveVerbs.filter(card =>
+    taxonomyGroupDistribution: histogram(effectiveVerbs.filter(card => card.effectiveVerbGroup), "effectiveVerbGroup"),
+    taxonomyGrouped: effectiveVerbs.filter(card => card.effectiveVerbGroup).length,
+    ungrouped: effectiveVerbs.filter(card =>
       ["verb", "phrasal"].includes(card.effectiveCategory) && !card.effectiveVerbGroup
     ).length
   },
