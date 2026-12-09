@@ -1521,7 +1521,17 @@ function buildB1B2LessonContent(l){
  const emphasize=(value,unit)=>{
   let html=safe(value);
   const topicLead=String(unit?.topic||"").split(/[:;–—]/)[0].trim();
-  const terms=[...(Array.isArray(unit?.targetTerms)?unit.targetTerms:[]),...(Array.isArray(unit?.keyTerms)?unit.keyTerms:[]),...(Array.isArray(unit?.vocab)?unit.vocab:[]),topicLead,...b1TeachingTerms]
+  const topicText=String(unit?.topic||"").toLowerCase();
+  const contextTerms={
+   "always":/adverbs of frequency/i,"usually":/adverbs of frequency/i,"often":/adverbs of frequency/i,"sometimes":/adverbs of frequency/i,"occasionally":/adverbs of frequency/i,"rarely":/adverbs of frequency/i,"hardly ever":/adverbs of frequency/i,"never":/adverbs of frequency/i,
+   "already":/present perfect|past perfect/i,"yet":/present perfect/i,"ever":/present perfect/i,"just":/present perfect|past perfect/i,
+   "for":/for, since|time|duration|progressive/i,"since":/for, since|time|duration|progressive/i,
+   "who":/relative clause/i,"which":/relative clause/i,"that":/relative clause/i,"whose":/relative clause/i,"where":/relative clause/i,"when":/relative clause|time linker/i,"while":/time linker|past progressive/i,"before":/time linker|past perfect/i,"after":/time linker|past perfect/i,"until":/time linker/i,
+   "although":/concession/i,"even though":/concession/i,"despite":/concession/i,"in spite of":/concession/i,"unless":/conditional/i,"as soon as":/time linker/i,"by the time":/time linker|past perfect|future perfect/i,
+   "however":/cohesion|linking|discourse/i,"therefore":/cohesion|linking|discourse/i,"as a result":/result|cohesion|linking/i
+  };
+  const contextualTerms=b1TeachingTerms.filter(term=>!contextTerms[term]||contextTerms[term].test(topicText));
+  const terms=[...(Array.isArray(unit?.targetTerms)?unit.targetTerms:[]),...(Array.isArray(unit?.keyTerms)?unit.keyTerms:[]),...(Array.isArray(unit?.vocab)?unit.vocab:[]),topicLead,...contextualTerms]
    .map(term=>String(term||"").trim()).filter(term=>term.length>1)
    .filter((term,index,list)=>list.findIndex(other=>other.toLowerCase()===term.toLowerCase())===index)
    .sort((a,b)=>b.length-a.length);
