@@ -2155,7 +2155,7 @@ test("All 20 A1 lessons explain meaning, speaker choice, common errors and indep
       if (!unit[4].trim() || !unit[5].trim() || !unit[6].trim()) failures.push(id + " topic " + (index + 1) + ": missing distinction, common error or transfer task");
     }
   }
-  assert.deepEqual(failures, [], failures.join("\\n"));
+  assert.deepEqual(failures, [], failures.join("\n"));
 });
 
 
@@ -3314,7 +3314,7 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   const source = read("pathway/js/app.js");
   assert.ok(source.includes("function highlightTeachingTerms("));
   const rendererStart = source.indexOf("function buildA1LessonContent(l){");
-  const rendererEnd = source.indexOf("\\nfunction buildB1B2LessonContent(l){", rendererStart);
+  const rendererEnd = source.indexOf("\nfunction buildB1B2LessonContent(l){", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
   for (const phrase of ['class="lesson-topic-explanation"', "highlightTeachingTerms(safe(teaching)", "Kullanım farkı:", "Sık yapılan hata:", "unit.topic", "buildStandardLessonPanels"]) {
@@ -3324,7 +3324,7 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   const boundary = source.indexOf("function buildA1Lesson01Content(l){");
   const helper = source.slice(source.indexOf("function highlightTeachingTerms("), boundary);
   const sandbox = {};
-  vm.runInNewContext(helper + "\\nsandbox.result = highlightTeachingTerms('<p>I usually work from home.</p>', {topic:'Present Simple',e:'I usually work.',f:'subject + V1'}, {});", {sandbox});
+  vm.runInNewContext(helper + "\nsandbox.result = highlightTeachingTerms('<p>I usually work from home.</p>', {topic:'Present Simple',e:'I usually work.',f:'subject + V1'}, {});", {sandbox});
   assert.ok(sandbox.result.includes('class="teaching-term">usually</strong>'));
   assert.ok(sandbox.result.includes('class="teaching-term">Present Simple</strong>'));
 });
