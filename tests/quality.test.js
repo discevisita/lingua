@@ -206,6 +206,17 @@ test("obsolete voice and speaking-speed settings are absent while American playb
 });
 
 
+test("Pathway example translations can be shown and hidden", () => {
+  const html = read("pathway/index.html");
+  const app = read("pathway/js/app.js");
+  const css = read("pathway/css/app.css");
+  assert.match(html, /pathway\/css\/app\.css\?v=34/);
+  assert.match(app, /data-translation-toggle/);
+  assert.match(app, /translation\.hidden=!translation\.hidden/);
+  assert.match(app, /translationToggle\.setAttribute\("aria-expanded",String\(!translation\.hidden\)\)/);
+  assert.match(css, /\.sentence-example \.sentence-tr\[hidden\]\{display:none!important;\}/);
+});
+
 test("A1 quality standard is documented and A1 teaching order remains complete and unique", () => {
   const standard = read("pathway/A1_QUALITY_STANDARD.md");
   const curriculum = read("pathway/CURRICULUM.md");
