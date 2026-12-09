@@ -3352,3 +3352,9 @@ test("B1 lesson content uses neutral American English rather than British-specif
   assert.doesNotMatch(englishContent, /\b(on holiday|flat|whilst|rubbish|petrol|car park)\b/i);
   assert.doesNotMatch(englishContent, /\b(travelling|cancelled|colour|centre|organis(?:e|ed|ing|ation)|realis(?:e|ed|ing)|favourite|programme)\b/i);
 });
+
+
+test("Pathway badge opens the Pathway level homepage instead of leaving the module", () => {
+  const html = read("pathway/index.html");
+  assert.match(html, /<a class="pathway-context-badge" href="\\.\\/" aria-label="Pathway ana sayfasına dön">Pathway<\\/a>/);
+});
