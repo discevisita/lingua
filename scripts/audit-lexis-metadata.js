@@ -34,7 +34,7 @@ const duplicates = keyFn => {
 };
 
 const allowedLevels = new Set(["A1", "A2", "B1", "B2"]);
-const allowedCategories = new Set(["noun", "verb", "adjective", "adverb", "preposition", "other", "phrasal"]);
+const allowedCategories = new Set(["noun", "verb", "adjective", "adverb", "preposition", "other", "phrasal", "grammar"]);
 const invalidLevels = words.filter(card => card.level && !allowedLevels.has(card.level))
   .map(card => ({ front: card.front, value: card.level }));
 const invalidCategories = words.filter(card => card.category && !allowedCategories.has(card.category))
