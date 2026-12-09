@@ -3219,3 +3219,33 @@ test("B1 lesson summaries accurately condense each subtopic's structure and usag
     }
   }
 });
+
+test("B1 lesson content avoids British-specific everyday vocabulary after removing the British-English preference", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch.charCodeAt(0) === 92) escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === String.fromCharCode(96)) quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const allText = [];
+  const visit = value => {
+    if (typeof value === "string") allText.push(value);
+    else if (Array.isArray(value)) value.forEach(visit);
+    else if (value && typeof value === "object") Object.values(value).forEach(visit);
+  };
+  lessons.forEach(visit);
+  const englishContent = allText.join("\\n");
+  assert.doesNotMatch(englishContent, /\\bon holiday\\b|\\bflat\\b|\\bwhilst\\b|\\brubbish\\b|\\bpetrol\\b|\\bcar park\\b/i);
+  assert.doesNotMatch(englishContent, /\\btravelling\\b|\\bcancelled\\b|\\bcolour\\b|\\bcentre\\b|\\borganis(?:e|ed|ing|ation)\\b|\\brealis(?:e|ed|ing)\\b|\\bfavourite\\b|\\bprogramme\\b/i);
+});
