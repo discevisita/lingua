@@ -98,3 +98,5 @@ A second pass against the official American-English Oxford PDF corrected the fol
 The Stage 2 CEFR gap review used the official American-English Oxford 3000 and Oxford 5000 by CEFR level PDFs. The 3000 list covers A1–B2; the additional Oxford 5000 list contributes B2–C1 entries. Only the levels within this app's A1–B2 scope were applied. Three direct Oxford 5000 B2 entries (`hidden`, `mechanism`, `membership`) were added with explicit provenance. Transparent inflectional forms inherit the level of their listed lemma only when the taught part of speech and sense match. C1-only entries were not downgraded to B2.
 
 - Further Oxford 3000 lemma checks added `closer` (adverbial `close`, B1), `coins` (`coin`, B1) and `nuts` (`nut`, A2), retaining the source lemma and POS match.
+
+- A separate taught-example audit corrected nine remaining part-of-speech labels in the legacy vocabulary deck; these corrections do not change Oxford CEFR assignments or frequency order.
