@@ -17,6 +17,11 @@ test("Stage 2 restores all 25 reviewed Oxford 3000 batch-7 cards and frequency o
   assert.equal(window.DECKS.words.length, 1658);
   const examples=window.DECKS.words.map(card=>String(card.example||"").trim().toLowerCase().replace(/\\s+/g," ").replace(/[.!?…]+$/,"")).filter(Boolean);
   assert.equal(new Set(examples).size,examples.length,"Word cards must not reuse the same example sentence");
+  for (const deck of ["verbs","sentences"]) {
+    const normalized=window.DECKS[deck].map(card=>String(card.example||"").trim().toLowerCase().replace(/\\s+/g," ").replace(/[.!?…]+$/,"")).filter(Boolean);
+    assert.equal(new Set(normalized).size,normalized.length,deck+" cards must not reuse example sentences");
+  }
+
   const exampleByFront=new Map(window.DECKS.words.map(card=>[String(card.front).trim().toLowerCase(),card.example]));
   assert.ok(exampleByFront.get("apartment")?.includes("apartment"));
   assert.ok(exampleByFront.get("mist")?.includes("mist"));
