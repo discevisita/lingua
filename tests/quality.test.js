@@ -188,7 +188,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=38"));
-  assert.ok(html.includes("./js/app.js?v=98"));
+  assert.ok(html.includes("./js/app.js?v=99"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -199,7 +199,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
   assert.ok(sw.includes("lingua-platform-v201"));
   assert.ok(sw.includes("./pathway/css/app.css?v=38"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=98"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=99"));
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -368,7 +368,7 @@ test("all modules load the same canonical content and progress stores", () => {
     assert.match(page, /language-data\.js\?v=38/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -862,7 +862,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=13/);
@@ -933,7 +933,7 @@ test("English and Turkish learning text declares its correct language for assist
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
   assert.ok(sw.includes("lingua-platform-v201"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
 });
 
 
@@ -1082,12 +1082,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
   assert.ok(sw.includes("lingua-platform-v201"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
 });
 
 
@@ -2489,7 +2489,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(app.includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
   assert.ok(read("sw.js").includes("lingua-platform-v201"));
 });
 
@@ -2503,7 +2503,7 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler, konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
   assert.ok(read("sw.js").includes("lingua-platform-v201"));
 });
 
@@ -2536,7 +2536,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(renderer.includes('const coaching=l.level==="B1"?[]'));
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
   assert.ok(read("sw.js").includes("lingua-platform-v201"));
 });
 
@@ -2555,7 +2555,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window/);
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
   assert.ok(read("sw.js").includes("lingua-platform-v201"));
 });
 
@@ -2583,9 +2583,9 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
-  assert.ok(html.includes("./js/app.js?v=98"));
+  assert.ok(html.includes("./js/app.js?v=99"));
   assert.ok(sw.includes("lingua-platform-v201"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=98"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=99"));
 });
 
 
@@ -3249,7 +3249,7 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
   assert.ok(!first.units.some(unit => ["Future: Will ve Be Going To","Must, Have To ve Need To","Articles: A, An, The ve Zero Article"].includes(unit.topic)),
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
   assert.ok(app.includes('feedback.textContent=(ok?"Doğru. "'));
-  assert.ok(read("pathway/index.html").includes("app.js?v=98"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=99"));
   assert.ok(read("sw.js").includes("lingua-platform-v201"));
 });
 
