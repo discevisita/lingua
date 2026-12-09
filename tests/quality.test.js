@@ -2114,6 +2114,9 @@ test("Every A1 lesson has at least six valid, contextual formative questions", (
 
 test("Every A1 lesson has four distinct, lesson-specific skills and two tasks per receptive skill", () => {
   const source = read("pathway/js/app.js");
+  const dataStart = source.indexOf("let modelDialogues = {}, listeningPractice = {}, fourSkillData = {};");
+  const rendererStart = source.indexOf("function buildFourSkillPractice(l){", dataStart);
+  assert.ok(dataStart >= 0 && rendererStart > dataStart, "the four-skill data region must be identifiable");
   const extractObject = (text, start) => {
     const open = text.indexOf("{", start);
     assert.ok(open >= 0, "lesson object must open");
@@ -2122,9 +2125,9 @@ test("Every A1 lesson has four distinct, lesson-specific skills and two tasks pe
       const char = text[index];
       if (quote) {
         if (escaped) escaped = false;
-        else if (char === "\\\\") escaped = true;
+        else if (char === "\\") escaped = true;
         else if (char === quote) quote = null;
-      } else if (char === "\"" || char === "'" || char === "`") quote = char;
+      } else if (char === "\"" || char === "'" || char === "\`") quote = char;
       else if (char === "{") depth++;
       else if (char === "}" && --depth === 0) return text.slice(open, index + 1);
     }
@@ -2135,34 +2138,28 @@ test("Every A1 lesson has four distinct, lesson-specific skills and two tasks pe
     "a1-int-02","a1-16","a1-13","a1-12","a1-14","a1-int-01","a1-17","a1-18","a1-04","a1-03"
   ];
   for (const id of ids) {
-    let start = source.indexOf('"' + id + '":{');
-    if (start < 0) start = source.indexOf('fourSkillData["' + id + '"]={');
-    assert.ok(start >= 0, id + " needs its own four-skill content");
+    let start = source.indexOf('fourSkillData["' + id + '"]={', dataStart);
+    if (start < 0) start = source.indexOf('"' + id + '":{', dataStart);
+    assert.ok(start >= dataStart && start < rendererStart, id + " needs its own four-skill content");
     const lesson = extractObject(source, start);
+    const sections = {};
     for (const skill of ["reading","listening","speaking","writing"]) {
-      assert.match(lesson, new RegExp("\\b" + skill + "\\s*:\\s*\\{"), id + " needs " + skill);
+      const sectionStart = lesson.indexOf(skill + ":{");
+      assert.ok(sectionStart >= 0, id + " needs " + skill);
+      sections[skill] = extractObject(lesson, sectionStart);
     }
-    const readingStart = lesson.indexOf("reading:");
-    const listeningStart = lesson.indexOf("listening:");
-    const speakingStart = lesson.indexOf("speaking:");
-    const writingStart = lesson.indexOf("writing:");
-    const reading = extractObject(lesson, readingStart);
-    const listening = extractObject(lesson, listeningStart);
-    const speaking = extractObject(lesson, speakingStart);
-    const writing = extractObject(lesson, writingStart);
-    for (const [name, section] of [["Reading",reading],["Listening",listening]]) {
-      assert.match(section, /text:\\s*"/, id + " needs a " + name + " text");
-      assert.ok((section.match(/\\{q:/g) || []).length >= 2, id + " needs two " + name + " tasks");
+    for (const [name, section] of [["Reading",sections.reading],["Listening",sections.listening]]) {
+      assert.match(section, /text\s*:\s*"/, id + " needs a " + name + " text");
+      assert.ok((section.match(/\{q:/g) || []).length >= 2, id + " needs two " + name + " tasks");
     }
-    assert.match(speaking, /prompt:\\s*"/);
-    assert.match(speaking, /starter:\\s*"/);
-    assert.ok((speaking.match(/targets:\\s*\\[/) || []).length === 1);
-    assert.match(writing, /prompt:\\s*"/);
-    assert.match(writing, /starter:\\s*"/);
-    assert.match(writing, /checklist:\\s*\\[/);
+    assert.match(sections.speaking, /prompt\s*:\s*"/);
+    assert.match(sections.speaking, /starter\s*:\s*"/);
+    assert.match(sections.speaking, /targets\s*:\s*\[/);
+    assert.match(sections.writing, /prompt\s*:\s*"/);
+    assert.match(sections.writing, /starter\s*:\s*"/);
+    assert.match(sections.writing, /checklist\s*:\s*\[/);
   }
 });
-
 test("A1 four-skill renderer keeps Reading and Listening separate and hides Listening transcript initially", () => {
   const source = read("pathway/js/app.js");
   const rendererStart = source.indexOf("function buildFourSkillPractice(l){");
