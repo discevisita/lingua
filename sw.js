@@ -4,7 +4,7 @@ const FILES=[
  './shared/data/language-data.js?v=38','./shared/data/lexis-filter-taxonomy.js?v=2','./shared/data/lexis-filter-metadata.js?v=4','./shared/data/lexis-stage2-metadata.js?v=2','./shared/data/lexis-pos-audit.js?v=3','./shared/data/lexis-stage2-content.js?v=2','./shared/core/learning-store.js?v=2','./shared/core/american-speech.js?v=2',
  './lexis/','./lexis/index.html','./lexis/css/app.css?v=23','./lexis/js/app.js?v=40','./lexis/manifest.webmanifest','./shared/data/lexis-context-examples.js?v=4',
  './context/','./context/index.html','./context/css/app.css?v=13','./context/js/app.js?v=16','./context/stories.js?v=44',
- './pathway/','./pathway/index.html','./pathway/css/app.css?v=36','./pathway/js/app.js?v=83'
+ './pathway/','./pathway/index.html','./pathway/css/app.css?v=36','./pathway/js/app.js?v=84'
 ];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('ik-pwa-')||k.startsWith('lingua-platform-'))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
