@@ -228,3 +228,5 @@ The remaining CEFR gaps require a source-backed, sense/example-level review agai
 - Corrected a mismatched Turkish translation on `brightened`: the translation now matches the sentence about the speaker's face brightening when his daughter answers. The `roundabout` note now records the common US synonym `traffic circle`.
 
 - Ten further direct Cambridge Dictionary headword levels were verified and added: `roundabout` A2 (with the US synonym `traffic circle` noted), `dangerously` B1, `carelessly` B2, `safely` B1, `cheerfully` B2, `confidently` B2, `smoothly` B2, `politely` B1, `warmly` B2 and `gently` B2.
+
+- Structural completeness was rechecked across all current core collections: 1,658 word cards, 569 verb/pattern cards and 1,788 full-sentence cards have non-empty meaning, English example and Turkish translation fields; every card has a unique stable ID and each collection has unique normalized fronts.
