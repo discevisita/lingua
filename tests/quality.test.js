@@ -187,18 +187,22 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=39"));
+  assert.ok(html.includes("./css/app.css?v=40"));
   assert.ok(html.includes("./js/app.js?v=103"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
   assert.ok(app.includes("},true);"));
   assert.ok(css.includes(".sentence-example .sentence-tr[hidden]{display:none!important;}"));
+  assert.match(css, /\.speak-button\{[^}]*min-width:44px;min-height:44px/);
+  assert.match(css, /\.translation-toggle\{[^}]*min-width:44px;min-height:44px/);
+  assert.match(css, /\.speak-button\{[^}]*touch-action:manipulation/);
+  assert.match(css, /\.translation-toggle\{[^}]*touch-action:manipulation/);
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v205"));
-  assert.ok(sw.includes("./pathway/css/app.css?v=39"));
+  assert.ok(sw.includes("lingua-platform-v206"));
+  assert.ok(sw.includes("./pathway/css/app.css?v=40"));
   assert.ok(sw.includes("./pathway/js/app.js?v=103"));
 });
 
