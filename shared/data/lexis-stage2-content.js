@@ -15,7 +15,7 @@
 
   allergic:{category:'adjective',example:'I’m allergic to peanuts.',translation:'Yer fıstığına alerjim var.'},
   hidden:{category:'adjective',example:'The hidden note was under the book.',translation:'Gizli not kitabın altındaydı.'},
-  beside:{category:'preposition',example:'I left my keys beside the door.',translation:'Anahtarlarımı kapının yanına bıraktım.'},
+  beside:{category:'preposition'},
   toasted:{category:'adjective',example:'I like toasted bread with butter.',translation:'Tereyağlı kızarmış ekmeği severim.'},
   dressing:{category:'noun',example:'Would you like dressing on your salad?',translation:'Salatanızın üzerine sos ister misiniz?'},
   housekeeping:{category:'noun',example:'Housekeeping is still cleaning your room.',translation:'Kat hizmetleri odanızı hâlâ temizliyor.'},
