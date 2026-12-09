@@ -3348,7 +3348,7 @@ test("B1 lesson content uses neutral American English rather than British-specif
     else if (value && typeof value === "object") Object.values(value).forEach(visit);
   };
   lessons.forEach(visit);
-  const englishContent = allText.join("\\n");
-  assert.doesNotMatch(englishContent, /\\b(on holiday|flat|whilst|rubbish|petrol|car park)\\b/i);
-  assert.doesNotMatch(englishContent, /\\b(travelling|cancelled|colour|centre|organis(?:e|ed|ing|ation)|realis(?:e|ed|ing)|favourite|programme)\\b/i);
+  const englishContent = allText.join("\n");
+  assert.doesNotMatch(englishContent, /\b(on holiday|flat|whilst|rubbish|petrol|car park)\b/i);
+  assert.doesNotMatch(englishContent, /\b(travelling|cancelled|colour|centre|organis(?:e|ed|ing|ation)|realis(?:e|ed|ing)|favourite|programme)\b/i);
 });
