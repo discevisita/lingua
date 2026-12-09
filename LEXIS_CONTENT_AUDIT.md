@@ -193,7 +193,7 @@ The following counts were recalculated from the current shared data and reviewed
 
 | Collection | Records | Missing source-verified CEFR | Missing category metadata |
 |---|---:|---:|---:|
-| Lexis words | 1,658 | 135 | 0 |
+| Lexis words | 1,658 | 132 | 0 |
 | Verbs / verb patterns | 569 | 316 | 0 |
 | Full sentences | 1,788 | 1,783 | Not treated as lexical POS |
 | Spoken supplement | 262 | 55 | 0 |
@@ -216,4 +216,6 @@ The remaining CEFR gaps require a source-backed, sense/example-level review agai
 - Three direct Oxford 5000 American-English B2 entries were verified: `mechanism`, `membership`, and adjective `hidden`.
 - Card and filter metadata both retain `levelSource` provenance for each assignment. No level was assigned to a word merely because it seemed similar to another word.
 - Corrected three taught-sense POS errors discovered during this review: `nearest` adjective, `closer` adverb and `quieter` adjective.
-- The word-deck CEFR gap is now **135**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
+- The word-deck CEFR gap is now **132**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
+
+- Three further official Oxford 3000 mappings were verified: `closer` ← adverb `close` (B1), `coins` ← `coin` (B1), and `nuts` ← `nut` (A2). The lemma and source are stored separately from the normalized `levelSource` label.
