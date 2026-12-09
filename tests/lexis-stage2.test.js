@@ -83,6 +83,27 @@ test("Stage 2 POS audit includes all 162 reviewed entries including the demonstr
   assert.equal(window.LEXIS_FILTER_METADATA.these.category, "other");
   assert.ok(audit.entries.every(item => item.status === "reviewed"));
 });
+test("All 569 verb and pattern records have reviewed POS metadata without guessed CEFR", () => {
+  const window = load("shared/data/language-data.js");
+  load("shared/data/lexis-filter-metadata.js", window);
+  load("shared/data/lexis-stage2-metadata.js", window);
+  const verbs = window.DECKS.verbs;
+  assert.equal(verbs.length, 569);
+  const missing = verbs.filter(card => !window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]?.category);
+  assert.equal(missing.length, 0, missing.map(card=>card.front).join(", "));
+  const counts = verbs.reduce((out, card) => {
+    const category=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()].category;
+    out[category]=(out[category]||0)+1;
+    return out;
+  }, {});
+  assert.equal(counts.verb, 344);
+  assert.equal(counts.phrasal, 168);
+  assert.equal(counts.grammar, 46);
+  assert.equal(counts.other, 7);
+  assert.equal(counts.noun, 4);
+  const missingLevel = verbs.filter(card => !card.level && !window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]?.level);
+  assert.equal(missingLevel.length, 316);
+});
 test("Stage 2 app preserves distinct homograph meanings and multiple POS memberships", () => {
   const app = read("lexis/js/app.js");
   assert.match(app, /explicitWordCategoriesByFront/);
