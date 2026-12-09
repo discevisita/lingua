@@ -2492,7 +2492,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(renderer.includes('const details=l.level==="B1"?[]'));
   assert.ok(renderer.includes('const coaching=l.level==="B1"?[]'));
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
-  assert.match(source, /PATHWAY_LESSON_WINDOWS\\[2\\]/);
+  assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
   assert.ok(read("pathway/index.html").includes("app.js?v=97"));
   assert.ok(read("sw.js").includes("lingua-platform-v200"));
 });
