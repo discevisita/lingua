@@ -39,7 +39,7 @@ Asgari soru dağılımı:
 - Aynı soru farklı kelimelerle tekrar edilerek sayı tamamlanamaz.
 - Soru kökü açık, kısa ve tek bir beceriyi ölçer nitelikte olmalıdır.
 - Her soruda doğru cevabın neden doğru olduğunu açıklayan Türkçe geri bildirim bulunmalıdır.
-- 15 soruluk testte doğru cevap anahtarı dengeli dağıtılmalıdır: A, B ve C seçeneklerinin her biri 5 kez doğru cevap olmalıdır. Seçenek sırası, doğru cevabın konumu tahmin edilebilir bir örüntü oluşturmamalıdır.
+- 15 soruluk testte doğru cevap anahtarı dengeli dağıtılmalıdır: A, B ve C seçeneklerinin her biri 5 kez doğru cevap olmalıdır. 15'ten fazla sorusu olan testlerde dağılım olabildiğince eşit olmalı; seçenekler arasındaki fark en fazla 1 olmalıdır. Seçenek sırası, doğru cevabın konumu tahmin edilebilir bir örüntü oluşturmamalıdır.
 - Yanlış seçeneklerin hangi kural veya anlam nedeniyle uygun olmadığı, gerektiğinde geri bildirimde açıklanmalıdır.
 - Sorular dersin CEFR düzeyine uygun olmalı; B1/B2 içeriği daha alt düzey ezber sorularına indirgenmemelidir.
 - Test, ders anlatımında öğretilmeyen bir yapıyı ölçmemelidir.
