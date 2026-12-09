@@ -1390,6 +1390,14 @@ for(const [id,data] of Object.entries(b1SystematicCourse)){
  lesson.title=data.title; lesson.goal=data.goal;
  lesson.topics=data.units.map(unit=>unit.topic);
  lesson.units=data.units;
+ lesson.quiz=[
+  {q:"I usually work from home, but this week I ___ at the office.",opts:["work","am working","have worked"],a:1,why:"Bu hafta geçici olarak süren durum Present Progressive ile anlatılır."},
+  {q:"By the time we arrived, the film ___.",opts:["had started","has started","was starting"],a:0,why:"Biz varmadan önce tamamlanmış olay için Past Perfect kullanılır."},
+  {q:"You ___ have called me; I was waiting for your news.",opts:["should","should to","should have"],a:2,why:"Geçmişte yapılması beklenen ama yapılmayan eylem should have + V3 ile anlatılır."},
+  {q:"If they had left earlier, they ___ the train.",opts:["would catch","would have caught","will catch"],a:1,why:"Geçmişte gerçekleşmemiş koşul ve sonuç Third Conditional ile kurulur."},
+  {q:"I need to ___ my laptop repaired.",opts:["have","make","let"],a:0,why:"Have something done, bir işi başkasına yaptırmayı anlatır."},
+  {q:"___ it was late, we decided to continue.",opts:["Despite","Although","Because of"],a:1,why:"Although ardından özne ve fiil içeren tam cümle gelir."}
+ ];
  lesson.explain="Bu atölye, B1 konularını anlam ve kullanım ilişkilerine göre birleştirir; her bölüm önce iletişim amacını, sonra yapıyı ve bağlam içindeki seçimi açıklar.";
  lesson.minutes=Math.max(55,lesson.minutes||55);
  lesson.cardDescription=data.goal;
