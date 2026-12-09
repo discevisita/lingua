@@ -353,7 +353,7 @@ test("all modules load the same canonical content and progress stores", () => {
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
   const source = read("shared/data/language-data.js");
-  assert.doesNotMatch(source, /Britanya|British English|\\bBrE\\b/);
+  assert.doesNotMatch(source, /Britanya|British English|\bBrE\b/);
   for (const term of ["queue", "rubbish", "pavement", "timetable", "pushchair", "petrol", "motorway", "knackered", "chemist's", "postcode", "single ticket", "return ticket"]) {
     assert.equal(source.toLowerCase().includes(term.toLowerCase()), false, "British term remains: " + term);
   }
@@ -3245,7 +3245,7 @@ test("B1 lesson content avoids British-specific everyday vocabulary after removi
     else if (value && typeof value === "object") Object.values(value).forEach(visit);
   };
   lessons.forEach(visit);
-  const englishContent = allText.join("\\n");
-  assert.doesNotMatch(englishContent, /\\bon holiday\\b|\\bflat\\b|\\bwhilst\\b|\\brubbish\\b|\\bpetrol\\b|\\bcar park\\b/i);
-  assert.doesNotMatch(englishContent, /\\btravelling\\b|\\bcancelled\\b|\\bcolour\\b|\\bcentre\\b|\\borganis(?:e|ed|ing|ation)\\b|\\brealis(?:e|ed|ing)\\b|\\bfavourite\\b|\\bprogramme\\b/i);
+  const englishContent = allText.join("\n");
+  assert.doesNotMatch(englishContent, /\bon holiday\b|\bflat\b|\bwhilst\b|\brubbish\b|\bpetrol\b|\bcar park\b/i);
+  assert.doesNotMatch(englishContent, /\btravelling\b|\bcancelled\b|\bcolour\b|\bcentre\b|\borganis(?:e|ed|ing|ation)\b|\brealis(?:e|ed|ing)\b|\bfavourite\b|\bprogramme\b/i);
 });
