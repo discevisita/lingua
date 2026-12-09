@@ -1724,6 +1724,7 @@ test("SUBTLEX-US frequency metadata is populated from the published corpus witho
   const words = lexicalWindow.DECKS.words;
   const byFront = new Map(words.map(card => [String(card.front).toLocaleLowerCase("en"), card]));
 
+  // 1,624 previously ranked cards plus the 25 reviewed Oxford batch-7 cards.
   assert.equal(words.filter(card => Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US").length, 1649);
   assert.equal(words.filter(card => !Number.isFinite(card.frequencyCount) || card.frequencySource !== "SUBTLEX-US").length, 9);
   assert.equal(byFront.get("you").frequencyCount, 2134713);
