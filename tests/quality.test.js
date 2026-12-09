@@ -1822,7 +1822,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v184/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=37/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=38/);
 });
 
 test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
@@ -1982,7 +1982,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
   assert.match(sw,/lingua-platform-v184/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
-  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=37/);
+  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=36/);
 });
 
@@ -2010,7 +2010,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v184/);
  assert.match(sw,/app\.css\?v=23/);
- assert.match(sw,/app\.js\?v=37/);
+ assert.match(sw,/app\.js\?v=38/);
 });
 
 
@@ -2018,10 +2018,10 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  const html=read("lexis/index.html"),sw=read("sw.js"),audit=read("shared/data/lexis-pos-audit.js"),metadata=read("shared/data/lexis-filter-metadata.js"),app=read("lexis/js/app.js");
  const entries=JSON.parse(audit.match(/entries:(\[[\s\S]*\])\};/)[1]);
  const reviewed=JSON.parse(metadata.match(/window\.LEXIS_FILTER_METADATA=(\{[\s\S]*\});/)[1]);
- assert.match(html,/lexis-pos-audit\\.js\\?v=2/);
- assert.match(sw,/lexis-pos-audit\\.js\\?v=2/);
- assert.match(html,/lexis-filter-metadata\\.js\\?v=2/);
- assert.match(sw,/lexis-filter-metadata\\.js\\?v=2/);
+ assert.ok(html.includes("lexis-pos-audit.js?v=2"));
+ assert.ok(sw.includes("lexis-pos-audit.js?v=2"));
+ assert.ok(html.includes("lexis-filter-metadata.js?v=2"));
+ assert.ok(sw.includes("lexis-filter-metadata.js?v=2"));
  assert.match(audit,/uniqueUnclassifiedCount:0/);
  assert.equal(entries.length,161);
  assert.ok(entries.every(entry=>entry.status==="reviewed"&&["noun","verb","adjective","adverb","preposition","other"].includes(entry.category)));
@@ -2030,7 +2030,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(entries.filter(entry=>entry.category==="verb").every(entry=>Boolean(entry.group)));
  assert.match(app,/metadata\\.semanticGroup/);
  assert.match(app,/metadata\\.verbGroup/);
- assert.match(html,/app\\.js\\?v=38/);
+ assert.ok(html.includes("app.js?v=38"));
  assert.match(sw,/lingua-platform-v184/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
 });;
