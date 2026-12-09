@@ -2189,6 +2189,8 @@ test("A1 four-skill renderer keeps Reading and Listening separate and hides List
   assert.match(renderer, /data-reading-listening-text hidden/);
   assert.match(renderer, /data-skill-answer/);
   assert.match(source, /const fourSkillHtml=buildFourSkillPractice\(l\);/);
+  assert.ok(source.includes('const lessonContent = l.id === "a1-09" ? buildA1Lesson01Content(l) : buildA1LessonContent(l);'));
+  assert.ok(source.includes('$("lessonTopicContent").innerHTML = lessonContent + (l.level === "A1" ? fourSkillHtml : "");'), "A1 four-skill practice must be inserted into the rendered lesson, not merely constructed");
 });
 
 
