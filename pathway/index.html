@@ -8,26 +8,19 @@
 <title>PATHWAY | English Learning Platform</title>
 <link rel="stylesheet" href="./css/app.css?v=36">
 <link rel="stylesheet" href="../css/theme.css?v=18">
+<style>.lesson-summary-window{display:none!important}</style>
 </head>
 <body>
 <main class="module-shell">
 <header class="module-brand-bar"><a href="../" aria-label="LINGUA ana sayfasına dön"><img src="../lingua-logo.jpg" alt="LINGUA English Learning Platform"></a></header>
 <div class="pathway-context-bar" aria-label="Pathway konum bilgisi"><a class="pathway-context-badge" href="./" aria-label="Pathway ana sayfasına dön">Pathway</a><span class="pathway-context-badge" id="pathwayPageLabel" aria-live="polite">Seviyeler</span></div>
-
-
-
-
-
 <button type="button" id="globalBackButton" class="lesson-return global-back" hidden><span class="return-corner return-corner-left"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span><span id="globalBackLabel"></span><span class="return-corner return-corner-right"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span></button>
 <div class="course-grid" id="courseGrid"></div>
 <section class="panel detail" id="lessonDetail" aria-live="polite"></section>
-
 <footer class="foot">PATHWAY · Özgün ders içerikleri · Adım adım öğrenme</footer>
-
 </main>
 <script src="../shared/data/language-data.js?v=38"></script>
 <script src="../shared/core/learning-store.js?v=2"></script>
-
 <script src="../shared/core/american-speech.js?v=2"></script>
 <script src="./js/app.js?v=81"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));}</script>
