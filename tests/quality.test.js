@@ -2045,5 +2045,6 @@ test("A1 possession lesson includes common American have questions alongside hav
   assert.ok(usQuestion);
   assert.equal(usQuestion[2], 1);
   assert.equal(usQuestion[1][1], "Do");
-  assert.match(source, /At sea level, water boils at 100°C/);\n  const scienceQuestion = window.__A1_QUIZ_CHECKS__["a1-01"].find(item => item[0].includes("water"));\n  assert.match(scienceQuestion[0], /At sea level/);
+  assert.match(source, /At sea level, water boils at 100°C/);
+  const scienceQuestion = window.__A1_QUIZ_CHECKS__["a1-01"].find(item => item[0].includes("water"));\n  assert.match(scienceQuestion[0], /At sea level/);
 });
