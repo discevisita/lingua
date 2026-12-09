@@ -49,6 +49,7 @@ body{padding:16px;background:radial-gradient(circle at top,#202a42,#10131b 58%);
 .sentence-example{display:block;margin:9px 0;padding:12px 13px;border:1px solid #3d4b65;border-radius:12px;background:#1b2538;line-height:1.55}
 .sentence-example .sentence-en{display:block;font-size:16px;line-height:1.45;font-weight:750;overflow-wrap:anywhere}
 .sentence-example .sentence-tr{display:block;margin-top:6px;padding-top:6px;border-top:1px solid #35445d;color:#c5d1e4;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.sentence-example .sentence-tr[hidden]{display:none!important;}
 
 /* Daha kompakt ve dengeli kontrol boyutları */
 .lesson-button{min-height:132px;padding:10px!important;border-radius:13px!important}

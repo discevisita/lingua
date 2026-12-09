@@ -1912,11 +1912,12 @@ function playLessonSequence(button,sentences){
   utterance.lang="en-US";utterance.rate=.88;activeSpeechUtterance=utterance;
   utterance.onend=()=>{if(token===speechSequenceToken){index++;next();}};
   utterance.onerror=()=>{if(token===speechSequenceToken){index++;next();}};
-  if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.speak(utterance);else window.speechSynthesis.speak(utterance);
+  speakLessonUtterance(utterance);
  };
  next();
 }
-function toggleLessonSpeech(button,text,rate=0.86){if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;if(activeSpeechButton===button){stopLessonSpeech();return;}stopLessonSpeech();const utterance=window.LINGUA_SPEECH?window.LINGUA_SPEECH.create(text,{rate}):new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=rate;activeSpeechButton=button;activeSpeechUtterance=utterance;button.dataset.idleLabel=button.dataset.idleLabel||button.textContent;button.textContent="Durdur";utterance.onend=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};utterance.onerror=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.speak(utterance);else window.speechSynthesis.speak(utterance);}
+function speakLessonUtterance(utterance){const voice=window.LINGUA_SPEECH?.americanVoice?.();if(voice)utterance.voice=voice;window.speechSynthesis.speak(utterance);}
+function toggleLessonSpeech(button,text,rate=0.86){if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;if(activeSpeechButton===button){stopLessonSpeech();return;}stopLessonSpeech();const utterance=window.LINGUA_SPEECH?window.LINGUA_SPEECH.create(text,{rate}):new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=rate;activeSpeechButton=button;activeSpeechUtterance=utterance;button.dataset.idleLabel=button.dataset.idleLabel||button.textContent;button.textContent="Durdur";utterance.onend=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};utterance.onerror=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};speakLessonUtterance(utterance);}
 
 fourSkillData["a1-13"]={
  reading:{
@@ -2249,11 +2250,23 @@ function checkQuiz(l){
 }
 $("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
 
+// Capture translation-button clicks before nested lesson controls can intercept them.
+$("lessonDetail").addEventListener("click",e=>{
+ const target=e.target?.closest?.("[data-translation-toggle]");
+ if(!target)return;
+ const row=target.closest(".sentence-translation-row");
+ const translation=row?.querySelector(".sentence-tr");
+ if(!translation)return;
+ translation.hidden=!translation.hidden;
+ target.textContent=translation.hidden?"Türkçeyi göster":"Türkçeyi gizle";
+ target.setAttribute("aria-expanded",String(!translation.hidden));
+ e.preventDefault();
+ e.stopImmediatePropagation();
+},true);
+
 $("lessonDetail").addEventListener("input",e=>{const field=e.target.closest("[data-skill-writing]");if(field&&activeLesson){progress[activeLesson]={...(progress[activeLesson]||{}),writingDraft:field.value};save();const status=field.closest(".writing-workshop")?.querySelector("[data-writing-status]");if(status)status.textContent="Kaydedildi."; }});
 
 $("lessonDetail").addEventListener("click",e=>{
- const translationToggle=e.target.closest("[data-translation-toggle]");
- if(translationToggle){const row=translationToggle.closest(".sentence-translation-row"),translation=row?.querySelector(".sentence-tr");if(!translation)return;translation.hidden=!translation.hidden;translationToggle.textContent=translation.hidden?"Türkçeyi göster":"Türkçeyi gizle";translationToggle.setAttribute("aria-expanded",String(!translation.hidden));return;}
  const answer=e.target.closest("[data-skill-answer]");
  if(answer){const id=answer.getAttribute("aria-controls"),panel=id?$(id):null;if(!panel)return;panel.hidden=!panel.hidden;answer.textContent=panel.hidden?"Cevabı göster":"Cevabı gizle";answer.setAttribute("aria-expanded",String(!panel.hidden));return;}
  const transcript=e.target.closest("[data-skill-transcript]");
