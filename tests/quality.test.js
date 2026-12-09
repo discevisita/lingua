@@ -24,7 +24,7 @@ test("all repository JavaScript files parse", () => {
   const files = walk(ROOT).filter((file) => file.endsWith(".js"));
   assert.ok(files.length >= 8, "expected the app and shared JavaScript files to be included");
   for (const file of files) {
-    try { new vm.Script(fs.readFileSync(file, "utf8"), { filename: path.relative(ROOT, file) }); } catch (error) { throw new Error(path.relative(ROOT, file) + ": " + error.message); }
+    try { new vm.Script(fs.readFileSync(file, "utf8"), { filename: path.relative(ROOT, file) }); } catch (error) { throw new Error(path.relative(ROOT, file) + ": " + error.stack); }
   }
 });
 
