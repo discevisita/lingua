@@ -1425,7 +1425,7 @@ test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish
   assert.ok(source.includes('translation.hidden=!translation.hidden'));
   assert.ok(css.includes('.sentence-translation-row'));
   assert.ok(css.includes('.translation-toggle'));
-  assert.ok(source.includes('<h3>Ders sonu testi</h3>'));
+  assert.ok(source.includes('<h3>Ders Sonu Testi</h3>'));
   assert.ok(source.includes('id="quizQuestions"'));
   assert.ok(source.includes('id="checkQuiz"'));
 });
@@ -2393,7 +2393,7 @@ test("Homepage centers the complete LINGUA logo on navy without cropping", () =>
 
 test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(app.includes('<h3>Ders sonu testi</h3>'));
+  assert.ok(app.includes('<h3>Ders Sonu Testi</h3>'));
   assert.ok(app.includes('id="quizQuestions"'));
   assert.ok(app.includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
