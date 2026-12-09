@@ -21,7 +21,7 @@ const window = context.window;
 const words = window.DECKS && window.DECKS.words;
 const verbs = window.DECKS && window.DECKS.verbs;
 const metadata = window.LEXIS_FILTER_METADATA || {};
-const normalize = value => String(value || "").trim().toLocaleLowerCase("en").replace(/\\s+/g, " ");
+const normalize = value => String(value || "").trim().toLocaleLowerCase("en").replace(/\s+/g, " ");
 const taxonomy = window.LEXIS_FILTER_TAXONOMY || {};
 const verbGroupByFront = new Map();
 for (const [group, fronts] of Object.entries(taxonomy.verbGroups || {})) {
@@ -29,7 +29,7 @@ for (const [group, fronts] of Object.entries(taxonomy.verbGroups || {})) {
 }
 if (!Array.isArray(words) || !Array.isArray(verbs)) throw new Error("Shared Lexis collections were not initialized");
 
-const normalize = value => String(value || "").trim().toLocaleLowerCase("en").replace(/\s+/g, " ");
+
 const metadataFor = card => metadata[normalize(card.front)] || {};
 const effective = card => {
   const meta = metadataFor(card);
