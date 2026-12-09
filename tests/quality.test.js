@@ -1211,7 +1211,7 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   assert.ok(!open.includes("qaPracticeHtml"));
   assert.ok(open.includes("buildA1LessonContent(l)"));
   assert.ok(source.includes('if(Object.keys(a1SystematicCourse).length!==20)'));
-  assert.ok(source.includes('if(checks.length<5)'));
+  assert.ok(source.includes('if(checks.length<6)'));
 });
 
 
@@ -2114,7 +2114,7 @@ test("Every A1 lesson has at least six valid, contextual formative questions", (
 
 test("Every A1 lesson has four distinct, lesson-specific skills and two tasks per receptive skill", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0);
   const window = {};
   const values = new Map();
