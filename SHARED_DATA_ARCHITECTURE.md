@@ -1,3 +1,5 @@
+> **Güncel durum notu (9 Aralık 2026):** Bu belge, 6 Aralık tarihli mimari denetimin tarihsel kaydını korur. Geçerli dokuz aşamalı plan ve aşama durumları `LINGUA_QUALITY_GATES.md` içinde; Stage 1'in güncel doğrulama sonuçları `STAGE_1_DATA_INTEGRITY_AUDIT.md` içindedir. Eski sayısal envanterler güncel sayım yerine kullanılmamalıdır.
+
 # LINGUA Shared Content Architecture
 
 **Status:** Stage 1 architecture and structural validation complete; editorial metadata gaps carried into later stages  
