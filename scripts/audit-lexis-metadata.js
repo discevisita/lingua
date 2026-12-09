@@ -42,7 +42,7 @@ const effective = card => {
   };
 };
 const effectiveWords = words.map(effective);
-const effectiveVerbs = verbs.map(effective);
+const effectiveVerbs = verbs.map(card => { const meta=metadataFor(card); return { ...card, effectiveCategory: card.category || meta.verbCategory || meta.category || "", effectiveLevel: card.level || meta.level || "", effectiveVerbGroup: card.verbGroup || meta.verbGroup || verbGroupByFront.get(normalize(card.front)) || "" }; });
 const countMissing = (items, key) => items.filter(card => card[key] == null || card[key] === "").length;
 const histogram = (items, key) => items.reduce((out, card) => {
   const value = card[key] == null || card[key] === "" ? "(missing)" : String(card[key]);
