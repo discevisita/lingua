@@ -2424,3 +2424,9 @@ test("Lexis word and verb taxonomies agree with reviewed parts of speech",()=>{
  assert.match(app,/explicitWordCategoriesByFront/);
  assert.match(app,/pos===type\|\|categories\.includes\(type\)/);
 });
+
+
+test("Lexis metadata audit accepts explicit grammar/function-word categories", () => {
+  const script = read("scripts/audit-lexis-metadata.js");
+  assert.match(script, /allowedCategories = new Set\(\["noun", "verb", "adjective", "adverb", "preposition", "other", "phrasal", "grammar"\]\)/);
+});
