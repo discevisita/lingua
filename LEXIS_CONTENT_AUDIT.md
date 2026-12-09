@@ -193,7 +193,7 @@ The following counts were recalculated from the current shared data and reviewed
 
 | Collection | Records | Missing source-verified CEFR | Missing category metadata |
 |---|---:|---:|---:|
-| Lexis words | 1,658 | 92 | 0 |
+| Lexis words | 1,658 | 83 | 0 |
 | Verbs / verb patterns | 569 | 316 | 0 |
 | Full sentences | 1,788 | 1,783 | Not treated as lexical POS |
 | Spoken supplement | 262 | 55 | 0 |
@@ -216,7 +216,7 @@ The remaining CEFR gaps require a source-backed, sense/example-level review agai
 - Three direct Oxford 5000 American-English B2 entries were verified: `mechanism`, `membership`, and adjective `hidden`.
 - Card and filter metadata both retain `levelSource` provenance for each assignment. No level was assigned to a word merely because it seemed similar to another word.
 - Corrected three taught-sense POS errors discovered during this review: `nearest` adjective, `closer` adverb and `quieter` adjective.
-- The word-deck CEFR gap is now **92**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
+- The word-deck CEFR gap is now **83**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
 
 - Three further official Oxford 3000 mappings were verified: `closer` ← adverb `close` (B1), `coins` ← `coin` (B1), and `nuts` ← `nut` (A2). The lemma and source are stored separately from the normalized `levelSource` label.
 
@@ -230,3 +230,5 @@ The remaining CEFR gaps require a source-backed, sense/example-level review agai
 - Ten further direct Cambridge Dictionary headword levels were verified and added: `roundabout` A2 (with the US synonym `traffic circle` noted), `dangerously` B1, `carelessly` B2, `safely` B1, `cheerfully` B2, `confidently` B2, `smoothly` B2, `politely` B1, `warmly` B2 and `gently` B2.
 
 - Structural completeness was rechecked across all current core collections: 1,658 word cards, 569 verb/pattern cards and 1,788 full-sentence cards have non-empty meaning, English example and Turkish translation fields; every card has a unique stable ID and each collection has unique normalized fronts.
+
+- Nine further Cambridge Dictionary noun mappings were verified: `maintenance` B2, `manufacturer` B2, `admiration` B2, `reflection` B2 (mirror-image sense), `baggage` B1, `baker` B1, `bravery` B2, `kindness` B2 and `takeout` B1.
