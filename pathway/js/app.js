@@ -2061,27 +2061,24 @@ function buildA1LessonContent(l){
  const units=Array.isArray(l.units)?l.units:[];
  const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
  const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
- const joinNarrative=parts=>parts.map(value=>String(value||"").trim()).filter(Boolean).join(" ");
+ const addParagraph=value=>{
+  const paragraph=String(value||"").trim();
+  if(paragraph)paragraphs.push("<p>"+safe(paragraph)+"</p>");
+ };
  if(units.length){
   units.forEach(unit=>{
-   const parts=[];
-   if(unit?.e)parts.push(unit.e);
-   if(unit?.f)parts.push("Bu anlamı cümleye yerleştirirken şu yapıyı kullanırsın: "+unit.f+".");
-   if(unit?.c)parts.push("Cümleyi kurarken şu noktaya dikkat et: "+unit.c);
-   if(unit?.m)parts.push("Böylece sık yapılan şu hatadan kaçınırsın: "+unit.m);
-   const narrative=joinNarrative(parts);
-   if(narrative)paragraphs.push("<p>"+safe(narrative)+"</p>");
+   if(unit?.e)addParagraph(unit.e);
+   if(unit?.f)addParagraph("Bu anlamı cümleye yerleştirirken şu yapıyı kullanırsın: "+unit.f+".");
+   if(unit?.c)addParagraph("Cümleyi kurarken şu noktaya dikkat et: "+unit.c);
+   if(unit?.m)addParagraph("Bu noktada sık yapılan hata şudur: "+unit.m);
   });
  }else if(details.length){
   details.forEach((detail,i)=>{
-   const parts=[];
-   if(detail?.[0])parts.push(detail[0]);
-   if(detail?.[1])parts.push("Bunu şu biçimde kurarsın: "+detail[1]+".");
+   if(detail?.[0])addParagraph(detail[0]);
+   if(detail?.[1])addParagraph("Bunu şu biçimde kurarsın: "+detail[1]+".");
    const note=coaching[i]||[];
-   if(note[0])parts.push(note[0]);
-   if(note[1])parts.push(note[1]);
-   const narrative=joinNarrative(parts);
-   if(narrative)paragraphs.push("<p>"+safe(narrative)+"</p>");
+   if(note[0])addParagraph(note[0]);
+   if(note[1])addParagraph("Bu noktada sık yapılan hata şudur: "+note[1]);
   });
  }else if(l.explain){
   paragraphs.push("<p>"+safe(l.explain)+"</p>");
