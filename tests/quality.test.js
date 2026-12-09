@@ -2506,3 +2506,15 @@ test("Lexis preserves separate source-attested senses and filters homographs by 
  assert.match(app,/categories\.has\('verb'\)\|\|categories\.has\('phrasal'\)/);
  assert.match(app,/categories\.has\('noun'\)/);
 });
+
+
+test("Lexis word-card inline POS and CEFR metadata have no conflicts",()=>{
+ const lexical={window:{}},metadata={window:{}};
+ vm.runInNewContext(read("shared/data/language-data.js"),lexical,{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),metadata,{timeout:10000});
+ const cards=lexical.window.DECKS.words,reviewed=metadata.window.LEXIS_FILTER_METADATA;
+ const posConflicts=cards.filter(card=>card.category&&reviewed[String(card.front).trim().toLowerCase()]?.category&&card.category!==reviewed[String(card.front).trim().toLowerCase()].category);
+ const levelConflicts=cards.filter(card=>card.level&&reviewed[String(card.front).trim().toLowerCase()]?.level&&card.level!==reviewed[String(card.front).trim().toLowerCase()].level);
+ assert.deepEqual(posConflicts.map(card=>card.front),[]);
+ assert.deepEqual(levelConflicts.map(card=>card.front),[]);
+});
