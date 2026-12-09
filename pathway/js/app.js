@@ -2115,7 +2115,7 @@ function buildB1B2LessonContent(l){
  const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
  const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
  const topics=Array.isArray(l.topics)?l.topics:[];
- const explanationParts=[],examples=[],seen=new Set();
+ const explanationParts=[],summaryParts=[],examples=[],seen=new Set();
  const addExample=item=>{
   let pair=null;
   if(Array.isArray(item)&&item.length>=2)pair=[item[0],item[1]];
@@ -2140,12 +2140,14 @@ function buildB1B2LessonContent(l){
   const context=coaching[index]?.[0]||(unit&&unit.c)||"";
   const mistake=coaching[index]?.[1]||(unit&&unit.m)||"";
   explanationParts.push('<article class="lesson-topic-explanation"><h4>'+safe(topic)+'</h4>'+(teach?'<p>'+safe(teach)+'</p>':"")+(formula?'<p class="formula">'+safe(formula)+'</p>':"")+(context?'<p><b>Kullanım bağlamı:</b> '+safe(context)+'</p>':"")+(mistake?'<p><b>Sık yapılan hata:</b> '+safe(mistake)+'</p>':"")+'</article>');
+  summaryParts.push('<article class="lesson-topic-summary"><h4>'+safe(topic)+'</h4>'+(formula?'<p><b>Temel yapı:</b> '+safe(formula)+'</p>':"")+(context?'<p><b>Ne zaman kullanılır?</b> '+safe(context)+'</p>':(teach?'<p>'+safe(teach)+'</p>':""))+(mistake?'<p><b>Unutma:</b> '+safe(mistake)+'</p>':"")+'</article>');
   const topicExamples=detail&&Array.isArray(detail[2])?detail[2]:(unit&&Array.isArray(unit.x)?unit.x:[]);
   topicExamples.forEach(addExample);
  });
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
  return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3><h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationParts.join("")+'</section>'+
+  '<section class="lesson-summary-window inner-study-window" aria-labelledby="b1B2LessonSummary"><h3 id="b1B2LessonSummary">Özetler</h3>'+summaryParts.join("")+'</section>'+
   '<section class="lesson-examples-window inner-study-window" aria-labelledby="b1B2LessonExamples"><h3 id="b1B2LessonExamples">Örnekler</h3>'+exampleHtml+'</section>';
 }
 
