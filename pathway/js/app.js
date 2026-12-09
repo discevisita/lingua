@@ -1223,6 +1223,8 @@ for(const [index,lesson] of b1TopicLessons.entries()){
  topicDetails[lesson.id]=[[units.map(unit=>unit.e).filter(Boolean).join(" "),units.map(unit=>unit.f).filter(Boolean).join(" · "),units.flatMap(unit=>unit.x||[])]];
  topicClarity[lesson.id]=[units.map(unit=>unit.c).filter(Boolean).join(" ")];
  topicCoaching[lesson.id]=[[units.map(unit=>unit.c).filter(Boolean).join(" "),units.map(unit=>unit.m).filter(Boolean).join(" ")]];
+ // Remove legacy add-on questions from the retired grouped B1 course; the authored quiz + review are authoritative.
+ quizExtension[lesson.id]=[];
 }
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
