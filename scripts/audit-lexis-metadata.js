@@ -107,7 +107,8 @@ const report = {
     missingFrequency: missingFrequency.length,
     effectiveMissingLevel: countMissing(effectiveWords, "effectiveLevel"),
     effectiveMissingCategory: countMissing(effectiveWords, "effectiveCategory"),
-    oxford3000Flagged: words.filter(card => card.oxford3000 === true).length
+    oxford3000Flagged: words.filter(card => card.oxford3000 === true).length,
+    outOfScopeC1: Object.values(metadata).filter(item => item.officialCefr === "C1").length
   },
   verbs: {
     total: verbs.length,
