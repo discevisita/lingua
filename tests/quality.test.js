@@ -3453,6 +3453,14 @@ test("B1 everyday places and vacation examples use consistent American English",
 
 
 
+test("A1 past be questions distinguish location from past actions", () => {
+  const app = read("pathway/js/app.js");
+  assert.ok(app.includes("Did you were...? yanlıştır; be fiili did ile kullanılmaz."));
+  assert.ok(app.includes("Were you at the hotel? (Otelde miydin?)."));
+  assert.ok(app.includes("Did you stay at the hotel? (Otelde kaldın mı?)."));
+  assert.ok(app.includes("İlk soru nerede bulunduğunu, ikincisi kalma eylemini sorar."));
+});
+
 test("A2 temporary-stay assessment preserves the authored answer through rendering and feedback", () => {
   const app = read("pathway/js/app.js");
   const marker = '"q":"I\'m only visiting for a few days, so I ___ at my sister\'s this week."';
