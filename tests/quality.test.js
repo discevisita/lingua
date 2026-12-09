@@ -1272,7 +1272,7 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 
 test("A1 and A2 explanations render each topic separately and emphasize taught English terms", () => {
   const source = read("pathway/js/app.js");
-  const start = source.indexOf("function buildStandardLessonPanels(");
+  const start = source.indexOf("function highlightTeachingTerms(");
   const end = source.indexOf("function buildB1B2LessonContent(l){", start);
   assert.ok(start >= 0 && end > start);
   const sandbox = {
