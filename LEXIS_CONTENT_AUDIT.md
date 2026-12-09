@@ -222,7 +222,7 @@ The current shared runtime collections were checked after the Stage 2 overlays:
 - Word cards: 1,658; sentence cards: 1,788; verb/pattern cards: 569.
 - Across those three collections, every record has a meaning, English example, Turkish translation and stable ID; no duplicate normalized fronts or duplicate IDs were found within a collection.
 - The word-card inline POS and CEFR fields now agree with their filter metadata wherever both are present; no remaining word-card mismatch was found in the runtime overlay.
-- All 569 verb/pattern records have a reviewed verbCategory; 316 still lack source-verified CEFR and are deliberately left unlevelled rather than guessed. The word collection has 131 entries still lacking effective CEFR metadata after metadata fallback.
+- All 569 verb/pattern records have a reviewed verbCategory; 316 still lack source-verified CEFR and are deliberately left unlevelled rather than guessed. The word collection has 129 entries still lacking effective CEFR metadata after metadata fallback.
 - The 39 exact repeated-example clusters previously found in the word deck were resolved with 50 distinct, reviewed example/translation overrides. The one duplicate example in the verb/pattern deck and the one duplicate in the sentence deck were also resolved. Runtime checks now find zero duplicate normalized example sentences within the 1,658-word, 569-verb/pattern and 1,788-sentence collections; regression tests enforce this.
 - Five repeated Turkish translations remain among synonym or near-synonym cards (for example, everyone/everybody); these are semantically equivalent translations rather than copied English examples and remain under bilingual editorial review.
 - Current-head automated CI passed 153/153 tests after the duplicate-example and POS corrections.
@@ -240,7 +240,7 @@ The current shared runtime collections were checked after the Stage 2 overlays:
 
 ## Oxford 5000 B2 level completion — 9 December 2026
 
-The noun senses of `mechanism` and `membership` are listed at B2 in the official American-English Oxford 5000 by CEFR level. Their shared metadata now records B2 with explicit `levelSource: Oxford 5000 (American English)` provenance. The remaining 131 word cards and 316 verb/pattern records remain unlevelled until an applicable source-backed level is confirmed; C1 entries are not forced into the A1–B2 range.
+The noun senses of `mechanism` and `membership` are listed at B2 in the official American-English Oxford 5000 by CEFR level. Their shared metadata now records B2 with explicit `levelSource: Oxford 5000 (American English)` provenance. The remaining 129 word cards and 316 verb/pattern records remain unlevelled until an applicable source-backed level is confirmed; C1 entries are not forced into the A1–B2 range.
 
 
 ## Oxford 5000 out-of-range CEFR findings — 9 December 2026
@@ -248,3 +248,8 @@ The noun senses of `mechanism` and `membership` are listed at B2 in the official
 The official American-English Oxford 5000 by CEFR level places the following currently unlevelled word cards at C1 (recorded as `officialCefr: C1` without entering the A1–B2 filter): `absence`, `acceptance`, `adaptation`, `admission`, `appreciation`, `beneath`, `citizenship`, `establishment`, `glance`, `handful`, `logic`, `machinery`, `maintenance`, `marketplace` and `persistent`. These are not assigned a fabricated A1–B2 level. They are explicitly above the platform's current A1–B2 learning range and should remain out of the level sort until a C1 pathway is designed.
 
 Reference: https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_5000_by_CEFR_level.pdf
+
+
+## Additional Oxford inflected-form CEFR mappings — 9 December 2026
+
+Two further word cards have exact, source-backed inflection mappings: `discounted` inherits B2 from the Oxford 3000 American-English verb headword `discount`; `unfolded` inherits B2 from the Oxford 5000 American-English verb headword `unfold`. Both mappings record the exact source headword and do not use frequency as a CEFR proxy. The remaining effective A1–B2 gap is now 129 word cards and 316 verb/pattern records; the 21 C1 records remain explicitly out of scope.
