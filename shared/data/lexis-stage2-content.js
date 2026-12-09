@@ -7,6 +7,12 @@
  const words=window.DECKS.words,existing=new Set(words.map(card=>normalize(card.front)));
  additions.forEach(card=>{const key=normalize(card.front);if(key&&!existing.has(key)){words.push(card);existing.add(key);}});
  const reviewed={
+   year:{category:'noun',example:'I was born in the year 1990.',translation:'1990 yılında doğdum.'},
+  rack:{category:'noun',example:'Hang your coat on the rack by the door.',translation:'Montunu kapının yanındaki askılığa as.'},
+  surprise:{category:'verb',example:'The news surprised everyone.',translation:'Haber herkesi şaşırttı.'},
+  confirm:{category:'verb',example:'Please confirm your reservation by email.',translation:'Lütfen rezervasyonunuzu e-postayla teyit edin.'},
+  up:{category:'adverb',example:'Please pick up your bag before you leave.',translation:'Gitmeden önce lütfen çantanı al.'},
+
   allergic:{category:'adjective',example:'I’m allergic to peanuts.',translation:'Yer fıstığına alerjim var.'},
   hidden:{category:'adjective',example:'The hidden note was under the book.',translation:'Gizli not kitabın altındaydı.'},
   beside:{category:'preposition',example:'I left my keys beside the door.',translation:'Anahtarlarımı kapının yanına bıraktım.'},
