@@ -2574,3 +2574,16 @@ test("Lexis remaining CEFR assignments are source-backed by Oxford American word
   assert.equal(metadata.window.LEXIS_FILTER_METADATA[front]?.category,pos,front+" filter POS");
  }
 });
+
+
+test("Lexis remaining vocabulary POS labels match their taught examples",()=>{
+ const lexical={window:{}},metadata={window:{}};
+ vm.runInNewContext(read("shared/data/language-data.js"),lexical,{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),metadata,{timeout:10000});
+ const expected={vegetarian:"adjective",inconvenient:"adjective",unfamiliar:"adjective",sewn:"adjective",folded:"adjective",garlic:"noun",unsure:"adjective",unwell:"adjective",handmade:"adjective"};
+ for(const [front,pos] of Object.entries(expected)){
+  const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+  assert.equal(card?.category,pos,front+" taught-example POS");
+  assert.equal(metadata.window.LEXIS_FILTER_METADATA[front]?.category,pos,front+" filter POS");
+ }
+});
