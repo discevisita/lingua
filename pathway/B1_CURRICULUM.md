@@ -1,20 +1,14 @@
-# B1 — Individual Lesson Curriculum
+# B1 — One topic per lesson
 
-**Authoritative source:** the learner-provided B1 topic list and the CEFR level-placement reference screenshot.
-**Core architecture:** all topics appear as separate lessons inside the existing single **B1** level card shown on the Pathway overview. There are no new level cards or combined grammar mega-lessons.
+## Governing rule
 
-## Course organisation
+The B1 curriculum is taught as **one independently selectable lesson per topic heading**. Every heading below appears as its own lesson directly under the single B1 level card. Topics must not be combined into a shared workshop, unit lesson or intermediate navigation screen.
 
-- One topic heading = one lesson.
-- All lessons are opened from the existing B1 level card.
-- The B1 overview card's lesson count and completion progress are generated from the active B1 lesson records.
-- Each lesson follows the approved three-window structure: **Konu Anlatımı → Örnekler → Ders Sonu Testi**.
-- Related topics may refer back to one another, but must not be merged into a single lesson.
-- The courseBand metadata distinguishes **B1 temel**, **B1 temel / genişletme**, **B1+**, and **B1+ / B2 geçişi**. These labels do not create additional level cards.
+The main Pathway overview remains the four level cards (A1, A2, B1, B2). Selecting B1 opens the direct B1 lesson list. Selecting a topic opens that lesson's own content. This revision changes B1 only; A1, A2 and B2 are preserved.
 
 ## Ordered B1 lesson list
 
-| # | Separate lesson | Course band |
+| # | Lesson title | Curriculum band |
 |---:|---|---|
 | 1 | Present Simple | B1 temel |
 | 2 | Present Progressive | B1 temel |
@@ -59,18 +53,25 @@
 | 41 | Third Conditional | B1+ / B2 geçişi |
 | 42 | Wishes in the Past | B1+ / B2 geçişi |
 
-## Teaching and assessment rules
+## Common lesson structure
 
-Each lesson must teach its own heading as a complete, independent learning objective. The explanation should establish the communicative purpose, meaning, form, natural context, contrast with likely confusions and a practical transfer task. Examples must be natural contemporary American English with accurate Turkish equivalents. The end-of-lesson test must assess that lesson's target, with one defensible correct answer and feedback that explains why.
+Every B1 lesson independently follows the same three approved windows used across Pathway:
 
-The CEFR band is a curriculum placement guide, not a certificate. Topics marked B1+ or B1+/B2 transition remain visible as separate lessons under the B1 card because that is the requested course architecture; they should be taught with prerequisite scaffolding and must not be used alone to claim B1 mastery.
+1. **Konu Anlatımı** — communicative purpose, meaning, form and word order, relevant contrast, common Turkish-speaker error, and guided production.
+2. **Örnekler** — natural English model sentences with faithful Turkish equivalents. The translation reveal control remains available.
+3. **Ders Sonu Testi** — six lesson-specific formative questions with valid answer keys and explanatory feedback.
+
+Each lesson's teaching content is organised in this order: meaning and communicative purpose → form → examples → contrast and common error → guided use. The examples window is separate from the explanation window.
+
+## Level calibration
+
+The curriculum bands are retained as course-planning guidance. Topics labelled B1+ or B2 transition are introduced with clear prerequisites and limited communicative functions. The presence of an advanced grammar structure alone does not certify B1 or B2 proficiency.
 
 ## Implementation safeguards
 
-- Keep the existing Pathway overview and the four level cards (A1, A2, B1, B2).
-- Do not create separate cards for B1+ or B2-transition topics.
-- Do not combine separate source headings into a single lesson.
-- Preserve A1, A2 and B2 lesson content and learner progress keys.
-- Keep B1 lesson IDs stable where an existing lesson already represented the same topic; use durable new IDs only for genuinely new separate topics.
-- Keep the three approved lesson windows and the existing shared learning-progress store.
-- Reconcile the B1 dashboard lesson count, lesson order and completion progress against the active B1 records.
+- Preserve stable IDs for matching existing topics and learner progress.
+- Keep one B1 topic heading per lesson; do not merge or omit headings.
+- The B1 lesson count must be generated from the 42 active B1 lesson records.
+- The B1 teaching-order array must contain the same 42 unique IDs in the displayed order.
+- Keep the Pathway overview and direct level-card navigation.
+- Do not change A1, A2 or B2 content while applying this B1 rule.
