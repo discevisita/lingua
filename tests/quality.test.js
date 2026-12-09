@@ -2092,7 +2092,7 @@ test("Every A1 lesson has at least six valid, contextual formative questions", (
     getItem: (key) => values.has(key) ? values.get(key) : null,
     setItem: (key, value) => values.set(key, String(value))
   };
-  const harness = source.slice(0, boundary) + "\\nwindow.__A1_COURSE__ = a1SystematicCourse; window.__A1_QUIZZES__ = a1QuizChecks;";
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_COURSE__ = a1SystematicCourse; window.__A1_QUIZZES__ = a1QuizChecks;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const lessons = window.__A1_COURSE__;
   const quizzes = window.__A1_QUIZZES__;
@@ -2122,7 +2122,7 @@ test("Every A1 lesson has four distinct, lesson-specific skills and two tasks pe
     getItem: (key) => values.has(key) ? values.get(key) : null,
     setItem: (key, value) => values.set(key, String(value))
   };
-  const harness = source.slice(0, boundary) + "\\nwindow.__A1_FOUR_SKILLS__ = fourSkillData;";
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_FOUR_SKILLS__ = fourSkillData;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const skills = window.__A1_FOUR_SKILLS__;
   const ids = [
