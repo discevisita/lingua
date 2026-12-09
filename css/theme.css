@@ -112,37 +112,14 @@ button:not(:disabled):active{transform:translateY(1px)}
  .lingua-header-back{padding:6px 27px!important;font-size:11px!important}
 }
 
-/* Logo-first header: the approved large brand mark is the first visible item on every page. */
-body{padding-top:0!important}
+
+
+/* Logo placement only: flush to the top edge, full-size, on every LINGUA page. */
+html,body{margin-top:0!important;padding-top:0!important}
 body.home-page{padding-top:0!important}
-.lingua-site-header{
- display:flex!important;
- flex-direction:column!important;
- align-items:stretch!important;
- justify-content:flex-start!important;
- gap:0!important;
- margin-top:0!important;
- padding-top:0!important;
-}
-.lingua-logo-link{
- order:0!important;
- flex:0 0 auto!important;
- width:min(780px,90vw)!important;
- height:clamp(112px,24vw,200px)!important;
- margin:0 auto!important;
-}
-.lingua-logo-link img{
- width:100%!important;
- height:100%!important;
- max-height:100%!important;
- object-fit:contain!important;
- object-position:center!important;
-}
-.lingua-header-rail{
- order:1!important;
- width:100%!important;
- margin:0!important;
-}
-@media(max-width:370px){
- .lingua-logo-link{width:90vw!important;height:clamp(100px,27vw,120px)!important}
-}
+.module-shell{margin-top:0!important;padding-top:0!important}
+.lingua-site-header{margin-top:0!important;padding-top:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+.lingua-logo-link{order:0!important;flex:0 0 auto!important;width:min(780px,90vw)!important;height:clamp(112px,24vw,200px)!important;margin:0 auto!important;padding:0!important}
+.lingua-logo-link img{width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
+.lingua-header-rail{order:1!important;width:100%!important;margin:0!important}
+@media(max-width:370px){.lingua-logo-link{width:90vw!important;height:clamp(100px,27vw,120px)!important}}
