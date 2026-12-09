@@ -1981,7 +1981,7 @@ test("PATHWAY A1 explanations read as continuous teaching paragraphs without rep
 });
 
 
-test("A1 first eight lessons explain meaning and speaker choice in every topic", () => {
+test("All 20 A1 lessons explain meaning, speaker choice, common errors and independent use", () => {
   const source = read("pathway/js/app.js");
   const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
   assert.ok(boundary > 0);
@@ -1991,15 +1991,15 @@ test("A1 first eight lessons explain meaning and speaker choice in every topic",
     getItem: (key) => values.has(key) ? values.get(key) : null,
     setItem: (key, value) => values.set(key, String(value))
   };
-  const harness = source.slice(0, boundary) + "\\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse;";
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const lessons = window.__A1_SYSTEMATIC__;
-  for (const id of ["a1-01","a1-02","a1-03","a1-04","a1-05","a1-06","a1-07","a1-08"]) {
-    assert.ok(lessons[id], "missing A1 lesson " + id);
-    assert.ok(lessons[id].units.length >= 3, id + " needs its authored topic sequence");
-    for (const [index, unit] of lessons[id].units.entries()) {
+  assert.equal(Object.keys(lessons).length, 20, "the A1 curriculum must contain all 20 authored lessons");
+  for (const [id, lesson] of Object.entries(lessons)) {
+    assert.ok(lesson.units.length >= 3, id + " needs its authored topic sequence");
+    for (const [index, unit] of lesson.units.entries()) {
       assert.ok(unit[1].length >= 150, id + " topic " + (index + 1) + " explanation is too compressed");
       assert.ok(unit[4].trim() && unit[5].trim() && unit[6].trim(), id + " topic " + (index + 1) + " needs distinction, error note and transfer task");
     }
   }
-});
+});;
