@@ -3519,7 +3519,7 @@ test("All four LINGUA pages share the exact Pathway logo frame and contain no le
     assert.match(html, /class="lingua-logo-link"/, file + " must use the shared logo frame");
     assert.match(html, /theme\.css\?v=21/, file + " must load the current shared header stylesheet");
   }
-  assert.match(theme, /aspect-ratio:3\\.54\\/1!important/);
+  assert.match(theme,/aspect-ratio:3\\.54\\/1!important/);
   assert.match(theme, /\.lingua-logo-link img\{[\s\S]*?object-fit:contain;object-position:center/);
   assert.doesNotMatch(theme, /home-site-header|module-brand-bar/);
   assert.doesNotMatch(platform, /brand-lockup|brand-horizontal-logo|home-brand|brand-header/);
@@ -3560,7 +3560,7 @@ test("Logo-only layout adjustment keeps the large logo first and removes top spa
  assert.match(theme,/\.lingua-logo-link\{order:0!important/);
  assert.doesNotMatch(theme,/\.lingua-header-rail\{order:1!important/);
   assert.match(theme, /aspect-ratio:3\\.54\\/1!important/);
- assert.match(theme,/object-fit:contain!important/);
+ assert.match(theme,/object-fit:cover!important/);
  assert.match(sw,/lingua-platform-v215/);
 });
 
@@ -3569,9 +3569,9 @@ test("Logo-only layout adjustment keeps the large logo first and removes top spa
 
 test("All four headers use the original JPEG logo with CSS crop rather than SVG embedding",()=>{
  const theme=read("css/theme.css"),sw=read("sw.js");
- for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]) assert.match(read(file),/lingua-logo\\.jpg/);
+ for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]) assert.match(read(file),/lingua-logo\.jpg/);
  assert.match(theme,/object-fit:cover!important/);
  assert.match(theme,/object-position:center 45%!important/);
  assert.match(sw,/lingua-platform-v215/);
- assert.doesNotMatch(sw,/lingua-logo-banner\\.svg/);
+ assert.doesNotMatch(sw,/lingua-logo-banner\.svg/);
 });
