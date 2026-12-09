@@ -177,7 +177,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v186"));
+  assert.ok(sw.includes("lingua-platform-v187"));
   assert.ok(sw.includes("./pathway/css/app.css?v=36"));
   assert.ok(sw.includes("./pathway/js/app.js?v=83"));
 });
@@ -1980,7 +1980,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v186/);
+  assert.match(sw,/lingua-platform-v187/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=36/);
@@ -2513,8 +2513,12 @@ test("Stage 2 metadata corrects Oxford batch-7 taught senses without changing CE
  vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),{window},{timeout:15000});
  const before=Object.fromEntries(["east","trial","spirit","willing","risk","possibly","rain","cousin","cream","excited","breathe","enemy","beauty","rule","victim","friday","driver","trick","destroy","apart","pool","dressed","knife","weapon","restaurant"].map(key=>[key,{level:window.LEXIS_FILTER_METADATA[key]?.level,frequencyCount:window.LEXIS_FILTER_METADATA[key]?.frequencyCount,frequencySource:window.LEXIS_FILTER_METADATA[key]?.frequencySource}]));
  vm.runInNewContext(read("shared/data/lexis-stage2-metadata.js"),{window},{timeout:15000});
+ const Oxford5000B2=new Set(["certainty","panic","reckon","relieved"]);
  for(const [key,value] of Object.entries(before)){
-  assert.equal(window.LEXIS_FILTER_METADATA[key].level,value.level,key+" CEFR unchanged");
+  if(Oxford5000B2.has(key)){
+   assert.equal(window.LEXIS_FILTER_METADATA[key].level,"B2",key+" Oxford 5000 CEFR");
+   assert.equal(window.LEXIS_FILTER_METADATA[key].levelSource,"Oxford 5000 (American English)",key+" CEFR source");
+  }else assert.equal(window.LEXIS_FILTER_METADATA[key].level,value.level,key+" CEFR unchanged");
   assert.equal(window.LEXIS_FILTER_METADATA[key].frequencyCount,value.frequencyCount,key+" frequency unchanged");
   assert.equal(window.LEXIS_FILTER_METADATA[key].frequencySource,value.frequencySource,key+" source unchanged");
   assert.notEqual(window.LEXIS_FILTER_METADATA[key].category,"other",key+" should have a reviewed POS");
@@ -2539,7 +2543,14 @@ test("Stage 2 scripts are loaded in order and cached across all modules",()=>{
  }
  const lexis=read("lexis/index.html"),sw=read("sw.js");
  assert.match(lexis,/lexis-stage2-metadata\.js\?v=1[\s\S]*lexis-stage2-content\.js\?v=1[\s\S]*lexis-pos-audit\.js\?v=3/);
- assert.match(sw,/lingua-platform-v186/);
+ assert.match(sw,/lingua-platform-v187/);
  assert.match(sw,/lexis-stage2-content\.js\?v=1/);
  assert.match(sw,/lexis-stage2-metadata\.js\?v=1/);
+});
+
+test("Four Oxford 5000 American-English B2 CEFR updates remain source-attributed",()=>{
+ const window={};
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),{window},{timeout:15000});
+ vm.runInNewContext(read("shared/data/lexis-stage2-metadata.js"),{window},{timeout:15000});
+ for(const word of ["certainty","panic","reckon","relieved"]){assert.equal(window.LEXIS_FILTER_METADATA[word].level,"B2");assert.equal(window.LEXIS_FILTER_METADATA[word].levelSource,"Oxford 5000 (American English)");}
 });
