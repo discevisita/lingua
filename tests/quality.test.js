@@ -2471,7 +2471,7 @@ test("A1/A2 lesson detail uses the shared three approved learning windows", () =
   const generalBuilder = source.slice(source.indexOf("function buildA1LessonContent"), source.indexOf("function buildB1B2LessonContent"));
   assert.match(source, /const PATHWAY_STANDARD_LEVELS=Object\.freeze\(\["A1","A2","B1","B2"\]\)/);
   assert.match(source, /const PATHWAY_LESSON_WINDOWS=Object\.freeze\(\["Konu Anlatımı","Örnekler","Ders Sonu Testi"\]\)/);
-  assert.match(source, /function buildStandardLessonPanels\(explanationContent,examplesContent(?:,summaryContent="")?\)/);
+  assert.match(source, /function buildStandardLessonPanels\(explanationContent,examplesContent\)/);
   assert.match(explanationBuilder, /buildStandardLessonPanels\(/);
   assert.match(generalBuilder, /buildStandardLessonPanels\(/);
   assert.match(source, /<section class="quiz inner-study-window"[\s\S]*?PATHWAY_LESSON_WINDOWS\[2\]/);
