@@ -117,11 +117,11 @@ test("All 569 verb and pattern records have reviewed POS metadata without guesse
     out[category]=(out[category]||0)+1;
     return out;
   }, {});
-  assert.equal(counts.verb, 344);
-  assert.equal(counts.phrasal, 168);
+  assert.equal(counts.verb, 368);
+  assert.equal(counts.phrasal, 145);
   assert.equal(counts.grammar, 46);
   assert.equal(counts.other, 7);
-  assert.equal(counts.noun, 4);
+  assert.equal(counts.noun, 3);
   const missingLevel = verbs.filter(card => !card.level && !window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]?.level);
   assert.equal(missingLevel.length, 316);
 });
