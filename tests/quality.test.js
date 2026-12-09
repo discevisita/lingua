@@ -10,6 +10,26 @@ const { execFileSync } = require("node:child_process");
 const ROOT = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
+function readAssignedArrayForB1(app) {
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) return JSON.parse(app.slice(start, i + 1));
+  }
+  throw new Error("Unclosed B1 lesson array");
+}
+
 function walk(dir, result = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if ([".git", "node_modules"].includes(entry.name)) continue;
@@ -3216,6 +3236,57 @@ test("B1 lesson summaries accurately condense each subtopic's structure and usag
       assert.ok(lesson.summary.some(item =>
         item.startsWith(unit.topic + ":") && item.includes(unit.f) && item.includes(unit.c)),
         lesson.id + " summary must preserve " + unit.topic + "'s structure and usage context");
+    }
+  }
+});
+
+
+test("B1 runtime preserves and renders all 15 authored assessment questions", () => {
+  const app = read("pathway/js/app.js");
+  const metadataStart = app.indexOf("/* Apply shared lesson metadata without replacing the authored B1 assessment bank. */");
+  const metadataEnd = app.indexOf("const $=id=>document.getElementById(id);", metadataStart);
+  assert.ok(metadataStart >= 0 && metadataEnd > metadataStart);
+  assert.equal(app.slice(metadataStart, metadataEnd).includes("lesson.quiz="), false,
+    "B1 metadata setup must not overwrite authored lesson questions");
+  const getterStart = app.indexOf("function getLessonQuiz(lesson)");
+  const getterEnd = app.indexOf("function isValidAssessmentQuestion", getterStart);
+  assert.ok(getterStart >= 0 && getterEnd > getterStart);
+  const getter = app.slice(getterStart, getterEnd);
+  assert.ok(getter.includes('lesson?.level==="B1"'));
+  assert.ok(getter.includes("lesson.review"));
+  for (const lesson of readAssignedArrayForB1(app)) {
+    const runtimeQuestions = [...lesson.quiz, ...lesson.review];
+    assert.equal(runtimeQuestions.length, 15, lesson.id + " must render 15 authored questions");
+    assert.deepEqual([0, 1, 2].map(position => runtimeQuestions.filter(q => q.a === position).length), [5, 5, 5],
+      lesson.id + " rendered assessment must retain balanced answer positions");
+  }
+});
+
+test("Every B1 lesson has a separate summary window covering each subtopic", () => {
+  const app = read("pathway/js/app.js");
+  const rendererStart = app.indexOf("function buildB1B2LessonContent(l){");
+  const rendererEnd = app.indexOf("function openLesson(id){", rendererStart);
+  assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
+  const renderer = app.slice(rendererStart, rendererEnd);
+  assert.ok(renderer.includes("lesson-summary-window"));
+  assert.ok(renderer.includes('l.level==="B1"'));
+  for (const lesson of readAssignedArrayForB1(app)) {
+    assert.equal(lesson.summary.length, lesson.units.length, lesson.id + " summary must cover every subtopic");
+    assert.ok(lesson.summary.every(item => item.trim()), lesson.id + " summary items must not be empty");
+  }
+});
+
+test("Every B1 subtopic has a complete teaching and guided-practice record", () => {
+  const app = read("pathway/js/app.js");
+  for (const lesson of readAssignedArrayForB1(app)) {
+    assert.ok(lesson.units.length > 0, lesson.id + " needs subtopics");
+    for (const [index, unit] of lesson.units.entries()) {
+      assert.ok(unit.topic?.trim(), lesson.id + " subtopic " + index + " needs a title");
+      assert.ok(unit.e?.trim(), lesson.id + " subtopic " + index + " needs an explanation");
+      assert.ok(unit.f?.trim(), lesson.id + " subtopic " + index + " needs a form/usage pattern");
+      assert.ok(unit.c?.trim(), lesson.id + " subtopic " + index + " needs usage guidance");
+      assert.ok(unit.m?.trim(), lesson.id + " subtopic " + index + " needs a common-error note");
+      assert.ok(unit.t?.trim(), lesson.id + " subtopic " + index + " needs a guided task");
     }
   }
 });
