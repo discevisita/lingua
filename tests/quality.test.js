@@ -2114,13 +2114,16 @@ test("Every A1 lesson has at least six valid, contextual formative questions", (
 
 test("Every A1 lesson has four distinct, lesson-specific skills and two tasks per receptive skill", () => {
   const source = read("pathway/js/app.js");
-  const dataStart = source.indexOf("Object.assign(fourSkillData,{");
-  const rendererStart = source.indexOf("function buildFourSkillPractice(l){", dataStart);
-  const dataEnd = source.indexOf("\\n});", dataStart);
-  assert.ok(dataStart >= 0 && rendererStart > dataStart && dataEnd > dataStart, "the four-skill data block must be identifiable");
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
+  assert.ok(boundary > 0, "the A1 skill data must be declared before DOM initialization");
   const window = {};
-  const harness = "const fourSkillData = {};\\n" + source.slice(dataStart, dataEnd + 4) + "\\nwindow.__A1_FOUR_SKILLS__ = fourSkillData;";
-  vm.runInNewContext(harness, { window }, { timeout: 10000 });
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_FOUR_SKILLS__ = fourSkillData;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const skills = window.__A1_FOUR_SKILLS__;
   const ids = [
     "a1-09","a1-06","a1-11","a1-05","a1-07","a1-10","a1-01","a1-08","a1-15","a1-02",
@@ -2140,7 +2143,6 @@ test("Every A1 lesson has four distinct, lesson-specific skills and two tasks pe
     assert.ok(Array.isArray(lesson.writing.checklist) && lesson.writing.checklist.length >= 2, id + " needs a Writing self-check");
   }
 });
-
 test("A1 four-skill renderer keeps Reading and Listening separate and hides Listening transcript initially", () => {
   const source = read("pathway/js/app.js");
   const rendererStart = source.indexOf("function buildFourSkillPractice(l){");
