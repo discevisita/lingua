@@ -1460,9 +1460,9 @@ function buildA1LessonContent(l){
   const record={...source,topic:topic||source.topic||l.title,e:teaching,f:formula};
   const paragraphs=[];
   if(teaching)paragraphs.push('<p>'+highlightTeachingTerms(safe(teaching),record,l)+'</p>');
-  if(formula)paragraphs.push('<p class="formula">Bu anlamı cümleye yerleştirirken şu yapıyı kullanırsın: '+highlightTeachingTerms(safe(formula),record,l)+'.</p>');
-  if(context)paragraphs.push('<p><b>Kullanım farkı:</b> '+highlightTeachingTerms(safe(context),record,l)+'</p>');
-  if(mistake)paragraphs.push('<p><b>Sık yapılan hata:</b> '+highlightTeachingTerms(safe(mistake),record,l)+'</p>');
+  if(formula)paragraphs.push('<p class="formula">Bu düşünceyi İngilizce cümleye dönüştürürken şu biçimi kullanırsın: '+highlightTeachingTerms(safe(formula),record,l)+'.</p>');
+  if(context)paragraphs.push('<p>'+highlightTeachingTerms(safe(context),record,l)+'</p>');
+  if(mistake)paragraphs.push('<p>Burada dikkat etmen gereken nokta şu: '+highlightTeachingTerms(safe(mistake),record,l)+'</p>');
   if(paragraphs.length)explanationParts.push('<article class="lesson-topic-explanation"><h4>'+safe(topic||l.title)+'</h4>'+paragraphs.join("")+'</article>');
  };
  if(units.length){
