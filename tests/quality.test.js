@@ -273,9 +273,9 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
     counts[level] = ids.length;
   }
-  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 42, b2: 18 });
-  assert.match(curriculum, /102 active lesson records/);
-  assert.match(curriculum, /20 A1, 22 A2, 42 B1 and 18 B2/);
+  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 17, b2: 18 });
+  assert.match(curriculum, /77 active lesson records/);
+  assert.match(curriculum, /20 A1, 22 A2, 17 B1 and 18 B2/);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
