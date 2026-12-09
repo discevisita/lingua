@@ -2227,12 +2227,12 @@ test("A1 preference and Wh-question assessments stay within taught grammar and s
   const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks; window.__A1_SYSTEMATIC__ = a1SystematicCourse;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const preference = window.__A1_QUIZ_CHECKS__["a1-15"].at(-1);
-  assert.equal(preference[0], "Which sentence compares two preferences correctly?");
-  assert.equal(preference[1][preference[2]], "I prefer tea to coffee.");
+  assert.equal(preference[0], "I love ___ to music on my way to work.");
+  assert.equal(preference[1][preference[2]], "listening");
   assert.match(window.__A1_SYSTEMATIC__["a1-15"].units[1][1], /enjoy.*-ing/i);
   assert.match(window.__A1_SYSTEMATIC__["a1-15"].units[1][2], /enjoy \+ verb-ing/);
   const whQuestion = window.__A1_QUIZ_CHECKS__["a1-16"].at(-1);
-  assert.equal(whQuestion[0], "___ do you call after work?");
-  assert.equal(whQuestion[1][whQuestion[2]], "Who");
+  assert.equal(whQuestion[0], "___ does the movie start?");
+  assert.equal(whQuestion[1][whQuestion[2]], "What time");
   assert.doesNotMatch(whQuestion[0], /did|last night/i);
 });
