@@ -2527,3 +2527,10 @@ test("B1 curriculum reference is grouped and its advanced grammar workshop is po
   assert.ok(sw.includes("lingua-platform-v191"));
   assert.ok(sw.includes("./pathway/js/app.js?v=87"));
 });
+
+
+test("Oxford batch 7 wording uses natural directional English and contextual adverb glosses", () => {
+  const overlay = read("shared/data/lexis-stage2-content.js");
+  assert.ok(overlay.includes('"front":"east","meaning":"Doğu; doğu yönü veya bölgesi.","example":"The east gets more rain than the west.","translation":"Doğu, batıya göre daha fazla yağmur alır."'));
+  assert.ok(overlay.includes('"front":"possibly","meaning":"Belki; muhtemelen; rica ve sorularda acaba / mümkün mü anlamı verir."'));
+});
