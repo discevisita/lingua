@@ -65,7 +65,7 @@ The fourth batch adds 25 additional missing high-frequency headwords. The offici
 
 ## Official American-English metadata reconciliation — batch 5
 
-A second pass against the official American-English Oxford PDF corrected the following batch-5 records: `upon` B2 preposition, `spot` B1 noun, `type` A1 noun, `within` B2 preposition, `whose` A2 (stored in the app's `other` category), `fellow` B2 adjective, and `pants` A1 noun. The `bear` card now uses the A2 animal noun as its primary entry and example; the B2 verb sense “dayanmak/katlanmak” is explicitly noted rather than mixing a verb example into a noun card. These changes improve CEFR/POS fidelity without adding duplicate headwords or changing card IDs.
+A second pass against the official American-English Oxford PDF corrected the following batch-5 records: `upon` B1 preposition, `spot` B1 noun, `type` A1 noun, `within` B1 preposition, `whose` A2 (stored in the app's `other` category), `fellow` B2 adjective, and `pants` A1 noun. The `bear` card now uses the A2 animal noun as its primary entry and example; the B2 verb sense “dayanmak/katlanmak” is explicitly noted rather than mixing a verb example into a noun card. These changes improve CEFR/POS fidelity without adding duplicate headwords or changing card IDs.
 
 
 ## Oxford 3000 batch 6 — 8 December 2026
@@ -78,6 +78,23 @@ A second pass against the official American-English Oxford PDF corrected the fol
 
 ## Batch 6 official CEFR/POS correction — 8 December 2026
 
-- A final sense-level check against the official American-English Oxford PDF corrected `note` to A1 noun, `warm` to A1 adjective, `treat` to B2 verb, `van` to B2 noun, and `tight` to B2 adjective.
+- A final sense-level check against the official American-English Oxford PDF corrected `note` to A1 noun, `warm` to A1 adjective, `treat` to B1 verb, `van` to B2 noun, and `tight` to B1 adjective.
 - The `shop` card uses the A1 noun sense in the natural American compound `coffee shop`; this avoids presenting a British-leaning standalone example as the default.
 - Regression tests now pin these choices so future edits cannot silently reintroduce the incorrect levels.
+
+
+## Official American-English CEFR reconciliation — 9 December 2026
+
+A cross-check against the official American-English Oxford 3000 PDF resolved nine inline-card/filter-level conflicts: `engineer` is A2; `bar`, `truck` and `pants` are A1; `upon`, `within`, `treat` and `tight` are B1; and `van` is B2. The card or metadata side that disagreed was corrected. This also supersedes the earlier mistaken B2 labels for `upon`, `within`, `treat` and `tight` in the older batch notes. The official PDF places these four entries before its B2 heading; `van` appears in the B2 section.
+
+## Oxford 3000 batch 7 — 9 December 2026
+
+Added 25 further American-English headwords, each with a stable card ID, Oxford CEFR level, reviewed taught-sense POS, Turkish meaning, natural American-English example, accurate Turkish translation and exact SUBTLEX-US raw count: `east`, `trial`, `spirit`, `willing`, `risk`, `possibly`, `rain`, `cousin`, `cream`, `excited`, `breathe`, `enemy`, `beauty`, `rule`, `victim`, `Friday`, `driver`, `trick`, `destroy`, `apart`, `pool`, `dressed`, `knife`, `weapon` and `restaurant`. The batch tag is `2026-12-08-07`. The independent American-English transcription comparison moves from 1,756 to 1,781 covered entries out of 2,971; 1,190 candidates remain. This remains a provisional candidate comparison, not a certification of full official Oxford coverage.
+
+
+## Inflected-form CEFR inheritance — 9 December 2026
+
+The Oxford American-English CEFR list was used to map 21 inflected or comparative forms to exact listed headwords. The source headword is recorded per metadata entry; derivational forms were not assigned levels by analogy. This is a narrowly scoped inheritance rule, not a claim that the derivative itself is separately listed in Oxford 3000.
+
+
+The nine cross-batch corrections are stored with per-record `levelSource` provenance in the runtime metadata overlay. Twenty-one inflected forms also carry an explicit mapping to the Oxford headword from which their CEFR level was taken.
