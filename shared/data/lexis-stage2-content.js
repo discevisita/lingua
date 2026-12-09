@@ -17,13 +17,13 @@
   hidden:{category:'adjective',example:'The hidden note was under the book.',translation:'Gizli not kitabın altındaydı.'},
   beside:{category:'preposition',example:'I left my keys beside the door.',translation:'Anahtarlarımı kapının yanına bıraktım.'},
   toasted:{category:'adjective',example:'I like toasted bread with butter.',translation:'Tereyağlı kızarmış ekmeği severim.'},
-  dressing:{category:'noun'},
-  housekeeping:{category:'noun'},
+  dressing:{category:'noun',example:'Would you like dressing on your salad?',translation:'Salatanızın üzerine sos ister misiniz?'},
+  housekeeping:{category:'noun',example:'Housekeeping is still cleaning your room.',translation:'Kat hizmetleri odanızı hâlâ temizliyor.'},
   cathedral:{category:'noun',example:'The tour starts outside the main entrance of the cathedral.',translation:'Tur, katedralin ana girişinin dışında başlıyor.'},
-  chose:{category:'verb',example:'She chose her grandmother’s vegetable soup from the menu.',translation:'Menüden büyükannesinin sebze çorbasını seçti.'},
+  chose:{category:'verb',example:'She chose the vegetable soup instead of the chicken sandwich.',translation:'Tavuklu sandviç yerine sebze çorbasını seçti.'},
   hiking:{category:'noun',example:'Hiking is a fun way to explore the area.',translation:'Doğa yürüyüşü bölgeyi keşfetmenin eğlenceli bir yoludur.'},
   frustrated:{category:'adjective',meaning:'Bunalmış; engellenmiş veya istediği sonuca ulaşamadığı için morali bozulmuş.',translation:'İki hafta sonra her yeni kelimeyi hatırlayamadığı için kendini yorgun ve bunalmış hissediyordu.'},
-  refreshed:{category:'adjective'},
+  refreshed:{category:'adjective',example:'After a good night’s sleep, I felt refreshed.',translation:'İyi bir gece uykusundan sonra kendimi yenilenmiş hissettim.'},
   grilled:{category:'adjective',example:'We ordered grilled chicken and a side salad.',translation:'Izgara tavuk ve yanında salata söyledik.'},
   icing:{category:'noun',translation:'Evde Sophie kapağı kaldırıp kremanın üzerindeki yazıya baktı.'}
  };
