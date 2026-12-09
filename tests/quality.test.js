@@ -3420,10 +3420,13 @@ test("B1 date and time-linker examples preserve American usage and avoid unintro
 
 test("Past be questions are explicitly distinguished from did questions", () => {
   const source = read("pathway/js/app.js");
+  const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
   assert.match(source, /Düz cümle You were tired → soru Were you tired\?/);
   assert.match(source, /Did you were tired\? yanlıştır/);
   assert.match(source, /Did yalnızca eylem fiiliyle kullanılır: Did you travel\?/);
   assert.match(source, /Were you tired\? \(durum\) \/ Did you work\? \(eylem\)/);
   assert.match(source, /Eylem sorusu: Did you go to the airport\?/);
+  assert.match(standard, /doğru biçimler yan yana karşılaştırılır/);
+  assert.match(standard, /Did you were tired\?/);
   assert.doesNotMatch(source, /Did you tired\? olmaz/);
 });
