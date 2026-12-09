@@ -17,6 +17,11 @@ test("Stage 2 restores all 25 reviewed Oxford 3000 batch-7 cards and frequency o
   assert.equal(window.DECKS.words.length, 1658);
   const fronts = window.DECKS.words.map(card => String(card.front).trim().toLowerCase());
   assert.equal(new Set(fronts).size, fronts.length);
+  const ids = window.DECKS.words.map(card => card.id).filter(Boolean);
+  assert.equal(new Set(ids).size, ids.length);
+  const singleWordFronts = window.DECKS.words.filter(card => !/\\s/.test(card.front)).map(card => card.front.toLowerCase());
+  const prioritySet = new Set(priority);
+  assert.ok(singleWordFronts.every(front => prioritySet.has(front)), "Every single-word card must have a priority entry");
   assert.ok(cards.every(card => card.source === "Oxford 3000 (American English)" && card.frequencySource === "SUBTLEX-US" && card.id));
   const priority = window.WORD_DISPLAY_PRIORITY.map(value => String(value).trim().toLowerCase());
   assert.equal(new Set(priority).size, priority.length);
@@ -34,6 +39,18 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
     assert.equal(card?.category, category, front + " card POS");
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.category, category, front + " metadata POS");
+  }
+  const exampleChecks = {
+    hidden: ["The hidden note was under the book.", "Gizli not kitabın altındaydı."],
+    toasted: ["I like toasted bread with butter.", "Tereyağlı kızarmış ekmeği severim."],
+    cathedral: ["The tour starts outside the main entrance of the cathedral.", "Tur, katedralin ana girişinin dışında başlıyor."],
+    hiking: ["Hiking is a fun way to explore the area.", "Doğa yürüyüşü bölgeyi keşfetmenin eğlenceli bir yoludur."],
+    icing: ["At home, Sophie lifted the lid and stared at the words on the icing.", "Evde Sophie kapağı kaldırıp kremanın üzerindeki yazıya baktı."]
+  };
+  for (const [front, [example, translation]] of Object.entries(exampleChecks)) {
+    const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+    assert.equal(card?.example, example, front + " example");
+    assert.equal(card?.translation, translation, front + " Turkish translation");
   }
   const batch7 = { east:"noun", trial:"noun", spirit:"noun", willing:"adjective", risk:"noun", possibly:"adverb", rain:"noun", cousin:"noun", cream:"noun", excited:"adjective", breathe:"verb", enemy:"noun", beauty:"noun", rule:"noun", victim:"noun", friday:"noun", driver:"noun", trick:"noun", destroy:"verb", apart:"adverb", pool:"noun", dressed:"adjective", knife:"noun", weapon:"noun", restaurant:"noun" };
   for (const [front, category] of Object.entries(batch7)) {
