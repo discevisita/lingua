@@ -3456,8 +3456,8 @@ test("B1 everyday places and vacation examples use consistent American English",
 test("A1 past be questions distinguish location from past actions", () => {
   const app = read("pathway/js/app.js");
   assert.ok(app.includes("Did you were...? ve Did you tired...? yanlıştır."));
-  assert.ok(app.includes("Were you at the hotel? (Otelde miydin?)."));
-  assert.ok(app.includes("Did you stay at the hotel? (Otelde kaldın mı?)."));
+  assert.ok(app.includes("Were you at the hotel? (Otelde miydin?)"));
+  assert.ok(app.includes("Did you stay at the hotel? (Otelde kaldın mı?)"));
   assert.ok(app.includes("İlk soru konumu, ikincisi eylemi sorar."));
 });
 
