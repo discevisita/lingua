@@ -145,21 +145,24 @@ test("shared learning store isolates modules, clones values, and migrates legacy
   assert.equal(db.getModule("pathway")["a2-core-01"].completed, true, "malformed shared data should fall back to the legacy progress key");
 });
 
-test("Pathway example translation controls respond and preserve hidden state", () => {
+test("Pathway example translations and first-tap speech controls work", () => {
   const html = read("pathway/index.html");
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.match(html, /pathway\/css\/app\.css\?v=33/);
-  assert.match(html, /pathway\/js\/app\.js\?v=69/);
+  assert.match(html, /pathway\\/css\\/app\\.css\\?v=34/);
+  assert.match(html, /pathway\\/js\\/app\\.js\\?v=70/);
   assert.match(app, /data-translation-toggle/);
-  assert.match(app, /translation\.hidden=!translation\.hidden/);
-  assert.match(app, /e\.stopImmediatePropagation\(\)/);
-  assert.match(app, /\},true\);/);
-  assert.match(css, /\.sentence-example \.sentence-tr\[hidden\]\{display:none!important;\}/);
-  assert.match(sw, /lingua-platform-v164/);
-  assert.match(sw, /pathway\/css\/app\.css\?v=33/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=69/);
+  assert.match(app, /translation\\.hidden=!translation\\.hidden/);
+  assert.match(app, /e\\.stopImmediatePropagation\\(\\)/);
+  assert.match(app, /\\},true\\);/);
+  assert.match(css, /\\.sentence-example \\.sentence-tr\\[hidden\\]\\{display:none!important;\\}/);
+  assert.match(app, /function speakLessonUtterance\\(utterance\\)/);
+  assert.match(app, /window\\.speechSynthesis\\.speak\\(utterance\\)/);
+  assert.doesNotMatch(app, /LINGUA_SPEECH\\.speak\\(utterance\\)/);
+  assert.match(sw, /lingua-platform-v165/);
+  assert.match(sw, /pathway\\/css\\/app\\.css\\?v=34/);
+  assert.match(sw, /pathway\\/js\\/app\\.js\\?v=70/);
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
