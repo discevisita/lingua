@@ -168,7 +168,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=36"));
-  assert.ok(html.includes("./js/app.js?v=83"));
+  assert.ok(html.includes("./js/app.js?v=84"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -177,7 +177,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v186"));
+  assert.ok(sw.includes("lingua-platform-v187"));
   assert.ok(sw.includes("./pathway/css/app.css?v=36"));
   assert.ok(sw.includes("./pathway/js/app.js?v=83"));
 });
@@ -2476,3 +2476,17 @@ test("B1/B2 lesson detail uses the same three approved learning windows as A1/A2
   assert.ok(read("pathway/index.html").includes("app.js?v=83"));
   assert.ok(read("sw.js").includes("lingua-platform-v186"));
 });;
+
+
+test("B1/B2 lesson renderer always builds visible teaching and bilingual example windows", () => {
+  const source = read("pathway/js/app.js");
+  const start = source.indexOf("function buildB1B2LessonContent(l){");
+  const end = source.indexOf("\\nfunction openLesson(id){", start);
+  assert.ok(start >= 0 && end > start, "B1/B2 renderer must exist");
+  const renderer = source.slice(start, end);
+  assert.match(renderer, /buildStandardLessonPanels/);
+  assert.match(renderer, /unit&&unit\\.e/);
+  assert.match(renderer, /unit&&Array\\.isArray\\(unit\\.x\\)/);
+  assert.match(renderer, /Türkçeyi göster/);
+  assert.match(source, /if\\(l\\.level==="B1"\\|\\|l\\.level==="B2"\\)\\{\\s*\\$\\("lessonTopicContent"\\)\\.innerHTML=buildB1B2LessonContent\\(l\\)/);
+});
