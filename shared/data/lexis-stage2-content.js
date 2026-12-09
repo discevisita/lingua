@@ -8,7 +8,6 @@
  additions.forEach(card=>{const key=normalize(card.front);if(key&&!existing.has(key)){words.push(card);existing.add(key);}});
  const reviewed={
   year:{category:'noun',example:'I was born in the year 1990.',translation:'1990 yılında doğdum.'},
-  rack:{category:'noun',example:'Hang your coat on the rack by the door.',translation:'Montunu kapının yanındaki askılığa as.'},
   surprise:{category:'verb',example:'The news surprised everyone.',translation:'Haber herkesi şaşırttı.'},
   confirm:{category:'verb',example:'Please confirm your reservation by email.',translation:'Lütfen rezervasyonunuzu e-postayla teyit edin.'},
   up:{category:'adverb',example:'Please stand up when your name is called.',translation:'Adın söylendiğinde lütfen ayağa kalk.'},
