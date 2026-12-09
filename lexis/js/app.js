@@ -91,14 +91,20 @@
    if(allowed.includes(card.category))return card.category;
    return source==='verbs'?'verb':'unclassified';
   }
-  const explicitWordCategories=new Map();
+  const explicitWordCategories=new Map(),explicitWordCategoriesByFront=new Map();
   [...originalWords,...originalVerbs,...spokenSupplement,...contextVocabulary].forEach(card=>{
-   if(card&&card.category&&!explicitWordCategories.has(normalize(card.front)))explicitWordCategories.set(normalize(card.front),card.category);
+   if(!card||!card.category)return;
+   const key=normalize(card.front);
+   if(!explicitWordCategories.has(key))explicitWordCategories.set(key,card.category);
+   if(!explicitWordCategoriesByFront.has(key))explicitWordCategoriesByFront.set(key,new Set());
+   explicitWordCategoriesByFront.get(key).add(card.category);
   });
   const verbFronts=new Set(originalVerbs.map(card=>normalize(card.front)));
   combined.forEach(card=>{
    const key=normalize(card.front),explicit=explicitWordCategories.get(key);
    card.category=categoryOf({...card,category:explicit},verbFronts.has(key)?'verbs':'words',0);
+   // Keep every source-attested part of speech for homographs such as form and book.
+   card.categories=[...(explicitWordCategoriesByFront.get(key)||new Set([card.category]))];
   });
   // Bağlaç ve ünlem kartları ayrı filtre yerine Diğer kelimeler grubunda tutulur.
   combined.forEach(c=>{if(['conjunction','interjection'].includes(c.category))c.category='other';});
@@ -132,7 +138,7 @@
   combined.forEach(card=>{
    const key=normalize(card.front);
    if(verbFronts.has(key))card.verbGroup=verbGroupIndex.get(key)||card.verbGroup||null;
-   if(['noun','adjective','adverb'].includes(card.category)){
+   if(['noun','adjective','adverb'].includes(card.category)||card.categories?.some(value=>['noun','adjective','adverb'].includes(value))){
     card.wordGroup=wordGroupIndex.get(key)||null;
     card.wordBand=['A1','A2'].includes(card.level)?'A1-A2':['B1','B2'].includes(card.level)?'B1-B2':null;
    }
@@ -345,10 +351,10 @@
    return pos==='phrasal'?'verb':pos;
   }
   function matchesSemanticType(card,type){
-   const pos=semanticPOS(card);
+   const pos=semanticPOS(card),categories=Array.isArray(card.categories)?card.categories:[];
    if(type==='all')return true;
-   if(type==='other')return ['other','preposition','conjunction','interjection','grammar'].includes(pos);
-   return pos===type;
+   if(type==='other')return ['other','preposition','conjunction','interjection','grammar'].includes(pos)||categories.some(value=>['other','preposition','conjunction','interjection','grammar'].includes(value));
+   return pos===type||categories.includes(type);
   }
   function semanticGroupFor(card,type){
    const pos=semanticPOS(card);
@@ -399,7 +405,7 @@
   }
   combined.forEach(card=>{
    card.category=classifyPOS(card);
-   if(card.category==='verb')card.verbGroup=card.verbGroup||verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);
+   if(card.category==='verb'||card.categories?.includes('verb'))card.verbGroup=card.verbGroup||verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);
    else if(card.category==='noun'){
     const hay=card.front+' '+(card.meaning||''),rule=semanticRules.find(([,re])=>re.test(hay));
     card.semanticGroup=(rule?rule[0]:null)||'Other Nouns';
