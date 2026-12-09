@@ -2248,7 +2248,7 @@ test("A1 past and aspect questions include enough context to select one tense", 
     getItem: (key) => values.has(key) ? values.get(key) : null,
     setItem: (key, value) => values.set(key, String(value))
   };
-  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const past = window.__A1_QUIZ_CHECKS__["a1-04"];
   assert.ok(past.some(item => item[0] === "They ___ to the museum yesterday."));
