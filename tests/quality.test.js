@@ -2114,7 +2114,7 @@ test("Every A1 lesson has at least six valid, contextual formative questions", (
 
 test("Every A1 lesson has four distinct, lesson-specific skills and two tasks per receptive skill", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf("function buildA1Lesson01Content(l){");');
+  const boundary = source.indexOf("function buildA1Lesson01Content(l){");
   assert.ok(boundary > 0);
   const window = {};
   const values = new Map();
