@@ -219,3 +219,5 @@ The remaining CEFR gaps require a source-backed, sense/example-level review agai
 - The word-deck CEFR gap is now **132**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
 
 - Three further official Oxford 3000 mappings were verified: `closer` ← adverb `close` (B1), `coins` ← `coin` (B1), and `nuts` ← `nut` (A2). The lemma and source are stored separately from the normalized `levelSource` label.
+
+- A further taught-example POS pass corrected nine remaining word-card labels: `vegetarian`, `inconvenient`, `unfamiliar`, `sewn`, `folded`, `garlic`, `unsure`, `unwell` and `handmade`. Both card and filter metadata now reflect the actual part of speech used in each example.
