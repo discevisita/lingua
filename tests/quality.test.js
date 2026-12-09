@@ -2114,7 +2114,7 @@ test("A1 article and travel quizzes provide unambiguous natural-language context
   assert.equal(indefiniteApple[1][indefiniteApple[2]], "an");
   const university = articleQuiz.find(item => item[0].includes("university"));
   assert.match(university[0], /hasn't chosen one yet/);
-  assert.deepEqual(new Set(Array.from(university[1])), new Set(["an", "a", "the"]));
+  assert.deepEqual(Array.from(university[1]).sort(), ["a", "an", "the"]);
   assert.equal(university[1][university[2]], "a");
   const travelQuiz = window.__A1_QUIZ_CHECKS__["a1-18"];
   assert.ok(travelQuiz.some(item => item[0] === "What does 'get off' mean in 'get off the bus'?"));
@@ -2140,7 +2140,7 @@ test("A1 possession lesson includes common American have questions alongside hav
   const usQuestion = window.__A1_QUIZ_CHECKS__["a1-07"].find(item => item[0] === "___ you have a passport?");
   assert.ok(usQuestion);
   assert.equal(usQuestion[1][usQuestion[2]], "Do");
-  assert.deepEqual(new Set(Array.from(usQuestion[1])), new Set(["Do", "Have", "Are"]));
+  assert.deepEqual(Array.from(usQuestion[1]).sort(), ["Are", "Do", "Have"]);
   assert.match(source, /At sea level, water boils at 100°C/);
   const scienceQuestion = window.__A1_QUIZ_CHECKS__["a1-01"].find(item => item[0].includes("water"));
   assert.match(scienceQuestion[0], /At sea level/);
@@ -2350,7 +2350,7 @@ test("A1 past and aspect questions include enough context to select one tense", 
   const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const past = window.__A1_QUIZ_CHECKS__["a1-04"];
-  assert.ok(past.some(item => item[0] === "They ___ to the museum yesterday."));
+  assert.ok(past.some(item => item[0] === "We ___ the museum on Saturday."));
   assert.ok(past.some(item => item[0] === "___ you enjoy the trip last weekend?"));
   const contrast = window.__A1_QUIZ_CHECKS__["a1-int-02"];
   const routine = contrast.find(item => item[0].includes("staying in Denver"));
