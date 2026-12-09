@@ -3482,18 +3482,18 @@ test("Logo header removed: All four headers use the original JPEG logo with CSS 
 test("All four LINGUA pages remove the logo and its navy banner completely",()=>{for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])assert.doesNotMatch(read(file),/lingua-site-header|lingua-logo-link|lingua-logo\\.jpg|lingua-logo-banner\\.svg/);const theme=read("css/theme.css"),sw=read("sw.js");assert.doesNotMatch(theme,/lingua-site-header|lingua-logo-link|background:#061b4b!important/);assert.match(sw,/lingua-platform-v218/);assert.doesNotMatch(sw,/lingua-logo\\.jpg|lingua-logo-banner\\.svg/);});
 
 
-test("All four LINGUA pages reserve the same responsive empty logo slot at the top",()=>{
+test("All four LINGUA pages display the original logo in a full-width responsive top slot",()=>{
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   const html=read(file);
-  assert.match(html,/<div class="lingua-logo-slot" aria-label="Logo için ayrılmış boş alan"><\/div>/,file);
-  assert.match(html,/theme\\.css\\?v=25/,file);
+  assert.match(html,/lingua-logo\\.jpg/);
+  assert.match(html,/class="lingua-logo-slot"><img/);
+  assert.match(html,/theme\\.css\\?v=26/);
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/\.lingua-logo-slot\{[\\s\\S]*?width:min\(100%,900px\)/);
- assert.match(theme,/height:clamp\(88px,16vw,170px\)/);
- assert.match(theme,/object-fit:contain/);
+ assert.match(theme,/width:100%;[\\s\\S]*?object-fit:cover/);
+ assert.match(theme,/height:clamp\\(112px,20vw,220px\\)/);
  assert.match(sw,/lingua-platform-v218/);
- assert.match(sw,/css\/theme\.css\\?v=25/);
+ assert.match(sw,/css\\/theme\\.css\\?v=26/);
 });
 
 
