@@ -36,7 +36,7 @@ test("Stage 2 restores all 25 reviewed Oxford 3000 batch-7 cards and frequency o
   const ranked = priority.filter(front => counts.has(front));
   for (let i = 1; i < ranked.length; i++) assert.ok(counts.get(ranked[i - 1]) >= counts.get(ranked[i]), "SUBTLEX-US order must be descending");
 });
-test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught senses", () => {
+test("Stage 2 corrects twelve legacy card POS labels and all batch-7 taught senses", () => {
   const window = load("shared/data/language-data.js");
   load("shared/data/lexis-stage2-content.js", window);
   load("shared/data/lexis-filter-metadata.js", window);
@@ -55,6 +55,10 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
     confirm: ["Please confirm your reservation by email.", "Lütfen rezervasyonunuzu e-postayla teyit edin."],
     up: ["Please pick up your bag before you leave.", "Gitmeden önce lütfen çantanı al."],
     hidden: ["The hidden note was under the book.", "Gizli not kitabın altındaydı."],
+    dressing: ["Would you like dressing on the salad?", "Salatanın üzerine sos ister misiniz?"],
+    housekeeping: ["I’m afraid housekeeping is still preparing your room.", "Maalesef kat hizmetleri odanızı hâlâ hazırlıyor."],
+    chose: ["She chose her grandmother’s vegetable soup.", "Büyükannesinin sebze çorbasını seçti."],
+    refreshed: ["Grace returned home tired but refreshed.", "Grace eve yorgun ama yenilenmiş olarak döndü."],
     beside: ["I left my keys beside the door.", "Anahtarlarımı kapının yanına bıraktım."],
     toasted: ["I like toasted bread with butter.", "Tereyağlı kızarmış ekmeği severim."],
     frustrated: ["After two weeks, he felt tired and frustrated because he could not remember every new word.", "İki hafta sonra her yeni kelimeyi hatırlayamadığı için kendini yorgun ve bunalmış hissediyordu."],
