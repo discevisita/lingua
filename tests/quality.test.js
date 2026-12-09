@@ -2660,6 +2660,52 @@ test("All 20 active A1 lessons meet the 15-example and 15-question standard", ()
   }
 });
 
+test("All 18 active B2 lessons meet the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  function readLiteral(name, open) {
+    const assignment = app.search(new RegExp("const\\\\s+" + name + "\\\\s*="));
+    assert.ok(assignment >= 0, name + " must exist");
+    const start = app.indexOf(open, assignment);
+    let depth = 0, quote = null, escaped = false, end = -1;
+    for (let i = start; i < app.length; i++) {
+      const ch = app[i];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === "\\\\") escaped = true;
+        else if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+      else if (ch === open) depth++;
+      else if (ch === (open === "[" ? "]" : "}") && --depth === 0) { end = i; break; }
+    }
+    assert.ok(end > start, name + " must be a valid literal");
+    return vm.runInNewContext("(" + app.slice(start, end + 1) + ")");
+  }
+  const foundation = readLiteral("b2Foundation", "{");
+  const expanded = readLiteral("expandedCourse", "[");
+  const communication = readLiteral("communicationCourse", "[");
+  const extension = readLiteral("b2ExtensionCourse", "[");
+  const lessons = [
+    foundation,
+    ...expanded.filter(item => item.level === "B2"),
+    ...communication.filter(item => item.level === "B2"),
+    ...extension
+  ];
+  assert.equal(lessons.length, 18, "B2 must retain all 18 approved lessons");
+  assert.equal(new Set(lessons.map(item => item.id)).size, 18, "B2 lesson IDs must be unique");
+  for (const lesson of lessons) {
+    const entries = (lesson.units || []).flatMap(unit => unit.x || []);
+    const examples = entries.map(entry => typeof entry === "string" ? entry.split(" — ")[0] : entry[0]);
+    const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+    assert.ok(examples.length >= 15, lesson.id + " needs at least 15 bilingual examples");
+    assert.equal(new Set(examples).size, examples.length, lesson.id + " examples must be distinct");
+    assert.ok(questions.length >= 15, lesson.id + " needs at least 15 assessment questions");
+    assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+      Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()), lesson.id + " questions need one valid answer and feedback");
+  }
+});
+
 test("All 22 A2 core lessons meet the 15-example and 15-question standard", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const a2CoreLessons=");
