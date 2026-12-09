@@ -1286,6 +1286,33 @@ const a1QuizChecks={
 "a1-04":[["We ___ at home yesterday.",["was","were","are"],1,"We öznesiyle geçmiş be biçimi were kullanılır."],["She ___ tired last night.",["was","were","is"],0,"She öznesiyle was kullanılır."],["They ___ to the museum.",["go","went","gone"],1,"Go fiilinin Past Simple biçimi went'tir."],["He didn't ___ the message.",["saw","see","seen"],1,"Didn't sonrasında yalın fiil kullanılır."],["___ you enjoy the trip?",["Did","Were","Do"],0,"Eylem fiiliyle geçmiş soru did kullanır."],["We ___ a great time at the party last night.",["have","had","has"],1,"Last night geçmiş zamanı gösterir; have fiilinin Past Simple biçimi had olur."]],
 "a1-03":[["Complete: I'm from Ankara and I ___ in Istanbul.",["live","lives","living"],0,"I öznesiyle Simple Present fiili yalın kullanılır."],["Choose the polite request.",["Could you help me, please?","You help now.","Could you to help me?"],0,"Could you sonrasında yalın fiil gelir."],["Ask for the price of two items.",["How much are these?","How much is these?","How many are these money?"],0,"These çoğul olduğu için are kullanılır."],["Complete: We ___ at the hotel last night.",["was","were","are"],1,"We ile geçmiş be biçimi were kullanılır."],["Which sentence describes a current action?",["I work every day.","I'm working right now.","I worked yesterday."],1,"Right now devam eden eylemi Present Continuous ile anlatır."],["I usually ___ to work, but yesterday I ___ the bus.",["drive / took","drove / take","drives / took"],0,"Usually alışkanlık için Simple Present drive, yesterday için Past Simple took kullanılır."]]
 };
+const a1SixthQuizQuestions={
+"a1-09":["Choose the natural introduction.",["I'm Alex. Nice to meet you.","I Alex. Nice meet you.","I am from Alex."],0,"I'm + name ile kendini tanıtırsın; Nice to meet you ilk tanışmada doğal bir ifadedir."],
+"a1-06":["This is Maria. ___ brother is a doctor.",["She","Her","Hers"],1,"İsimden önce sahiplik bildiren iyelik sıfatı her kullanılır."],
+"a1-11":["I have two ___.",["childs","children","child"],1,"Child düzensiz çoğul yapar; doğru biçim children'dır."],
+"a1-05":["Look at the houses over there. ___ are beautiful.",["This","That","Those"],2,"Uzakta bulunan çoğul isimler için those kullanılır."],
+"a1-07":["Which sentence is a correct negative with have got?",["She hasn't got a car.","She doesn't got a car.","She isn't got a car."],0,"Have got olumsuzu hasn't got biçimindedir; do/does ile karıştırılmaz."],
+"a1-10":["There ___ any coffee left.",["isn't","aren't","don't"],0,"Coffee sayılamayan tekil isim gibi kullanılır; there isn't any coffee denir."],
+"a1-01":["My parents ___ dinner at home every night.",["has","have","having"],1,"My parents çoğul özne olduğu için Simple Present'ta have kullanılır."],
+"a1-08":["___ your brother work on Saturdays?",["Do","Does","Is"],1,"Brother üçüncü tekil şahıs olduğu için soru Does ile başlar; work yalın kalır."],
+"a1-15":["Which sentence expresses a preference naturally?",["I'd rather stay home tonight.","I rather staying home tonight.","I'd rather to stay home tonight."],0,"Would rather sonrasında to olmadan fiilin yalın biçimi kullanılır."],
+"a1-02":["Be quiet. The baby ___.",["sleeps","is sleeping","sleep"],1,"Konuşma anında devam eden eylem Present Continuous ile anlatılır."],
+"a1-int-02":["She usually takes the train, but this week she ___ the bus.",["takes","is taking","take"],1,"This week geçici ve mevcut döneme ait durumu gösterdiği için Present Continuous uygundur."],
+"a1-16":["___ did you call last night?",["Who","Where","When"],0,"Call fiilinin nesnesini sormak için who kullanılır."],
+"a1-13":["You want someone to open the window. Which is the polite request?",["Could you open the window, please?","Could you to open the window?","Do you could open the window?"],0,"Could you + yalın fiil nazik rica kurar."],
+"a1-12":["The store is open ___ weekdays.",["at","on","in"],1,"Belirli günler ve gün grupları için on kullanılır: on weekdays."],
+"a1-14":["We don't have ___ oranges, but we have ___ juice.",["any / some","some / any","much / many"],0,"Olumsuz çoğul sayılabilir isimle any; olumlu cümlede juice gibi sayılamayan isimle some kullanılır."],
+"a1-int-01":["You want to ask whether a meal is available without meat. What do you say?",["Does this dish come without meat?","Is this dish come without meat?","Do this dish comes without meat?"],0,"Does ile soru kurulduğunda ana fiil yalın biçimde come olur."],
+"a1-17":["The shoes are too small. Ask for a bigger size.",["Do you have these in a larger size?","Are you have these in larger size?","Do you has these in a larger size?"],0,"Do you have...? kalıbı ürünün başka bedenini sormanın doğal yoludur."],
+"a1-18":["You are at the station. Ask which train goes to Boston.",["Which train goes to Boston?","Which train do goes to Boston?","What train going Boston?"],0,"Which train öznesiyle üçüncü tekil fiil goes kullanılır; özne sorusunda do gerekmez."],
+"a1-04":["___ you at home yesterday?",["Was","Were","Are"],1,"You öznesinin geçmiş be biçimi were'dür."],
+"a1-03":["Choose the sentence that describes a past event.",["We visit our friends every Sunday.","We're visiting our friends now.","We visited our friends yesterday."],2,"Yesterday tamamlanmış geçmiş zamanı gösterir; visit fiilinin Past Simple biçimi visited'dir."]
+};
+for(const [id,question] of Object.entries(a1SixthQuizQuestions)){
+ if(!Array.isArray(a1QuizChecks[id])) throw new Error("Missing A1 quiz bank: "+id);
+ a1QuizChecks[id].push(question);
+}
+
 
 
 
