@@ -116,3 +116,15 @@ button:not(:disabled):active{transform:translateY(1px)}
 @media(max-width:680px){
   .lingua-logo-slot{height:clamp(104px,29vw,142px);margin-bottom:12px}
 }
+
+/* Persistent brand row: match Pathway's fixed-viewport behavior on every page. */
+.lingua-logo-slot{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  isolation:isolate;
+  background:#10131b;
+}
+body.home-page .lingua-logo-slot{
+  background:#061b4b;
+}
