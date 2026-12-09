@@ -1912,11 +1912,12 @@ function playLessonSequence(button,sentences){
   utterance.lang="en-US";utterance.rate=.88;activeSpeechUtterance=utterance;
   utterance.onend=()=>{if(token===speechSequenceToken){index++;next();}};
   utterance.onerror=()=>{if(token===speechSequenceToken){index++;next();}};
-  if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.speak(utterance);else window.speechSynthesis.speak(utterance);
+  speakLessonUtterance(utterance);
  };
  next();
 }
-function toggleLessonSpeech(button,text,rate=0.86){if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;if(activeSpeechButton===button){stopLessonSpeech();return;}stopLessonSpeech();const utterance=window.LINGUA_SPEECH?window.LINGUA_SPEECH.create(text,{rate}):new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=rate;activeSpeechButton=button;activeSpeechUtterance=utterance;button.dataset.idleLabel=button.dataset.idleLabel||button.textContent;button.textContent="Durdur";utterance.onend=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};utterance.onerror=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.speak(utterance);else window.speechSynthesis.speak(utterance);}
+function speakLessonUtterance(utterance){const voice=window.LINGUA_SPEECH?.americanVoice?.();if(voice)utterance.voice=voice;window.speechSynthesis.speak(utterance);}
+function toggleLessonSpeech(button,text,rate=0.86){if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;if(activeSpeechButton===button){stopLessonSpeech();return;}stopLessonSpeech();const utterance=window.LINGUA_SPEECH?window.LINGUA_SPEECH.create(text,{rate}):new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=rate;activeSpeechButton=button;activeSpeechUtterance=utterance;button.dataset.idleLabel=button.dataset.idleLabel||button.textContent;button.textContent="Durdur";utterance.onend=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};utterance.onerror=()=>{if(activeSpeechUtterance===utterance){button.textContent=button.dataset.idleLabel;activeSpeechButton=null;activeSpeechUtterance=null;}};speakLessonUtterance(utterance);}
 
 fourSkillData["a1-13"]={
  reading:{
