@@ -209,7 +209,7 @@ test("obsolete voice and speaking-speed settings are absent while American playb
     const app = read(file);
     if (file === "pathway/js/app.js") {
       assert.match(app, /window\.speechSynthesis\.speak\(utterance\)/);
-      assert.match(app, /window\.LINGUA_SPEECH\?\.create/);
+      assert.match(app, /window\.LINGUA_SPEECH\?window\.LINGUA_SPEECH\.create/);
     } else {
       assert.match(app, /LINGUA_SPEECH\.speak/);
     }
