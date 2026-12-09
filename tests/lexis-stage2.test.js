@@ -243,6 +243,13 @@ test("Stage 2 keeps POS and Oxford CEFR aligned across words, verbs, sentences a
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.category,category,front+" filter POS");
   }
   assert.equal(window.LEXIS_FILTER_METADATA.center.verbGroup,null);
+  const verifiedC1=["absence","acceptance","adaptation","admission","appreciation","beneath","citizenship","establishment","glance","handful","logic","machinery","maintenance","marketplace","persistent","reflection","reform","decision-making","buddy","melody","reminder"];
+  for(const front of verifiedC1){
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.officialCefr,"C1",front+" official Oxford 5000 CEFR");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.officialCefrSource,"Oxford 5000 (American English)",front+" C1 source provenance");
+    const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+    assert.ok(!["A1","A2","B1","B2"].includes(card?.level),front+" must not be forced into A1-B2");
+  }
   for(const front of ["mechanism","membership"]){
     const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
     assert.equal(card?.level,"B2",front+" Oxford 5000 level");
