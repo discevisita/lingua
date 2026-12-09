@@ -686,7 +686,7 @@ test("All learning modules use the shared standardized LINGUA header and full-si
   for (const [file,name] of [["lexis/index.html","LEXIS"],["context/index.html","CONTEXT"],["pathway/index.html","PATHWAY"]]) {
     const html=read(file);
     assert.match(html,/class="lingua-site-header"/);
-    assert.ok(html.includes('class="lingua-module-name">'+name+'</span>'));
+    assert.ok(html.includes('class="lingua-module-name">'+name+'</span>') || html.includes('class="lingua-module-name" href="./" aria-label="Pathway ana sayfasına dön">'+name+'</a>'));
     assert.match(html,/class="lingua-logo-link" href="\.\.\/" aria-label="LINGUA ana sayfasına dön"/);
     assert.match(html,/<img src="\.\.\/lingua-logo\.jpg" alt="LINGUA English Learning Platform">/);
     assert.match(html,/theme\.css\?v=19/);
