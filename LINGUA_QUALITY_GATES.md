@@ -45,13 +45,15 @@ Bu liste ürün kapsamı kararlarını kaydeder; dokuz aşamalı kalite planınd
 Her aşama için yapılacak işler, bulunan sorunlar, değişiklikler ve doğrulama sonuçları kaydedilir. Bir aşama doğrulanmadan tamamlandı sayılmaz.
 
 ### Aşama 1 — Merkezi veri tabanı ve veri bütünlüğü
-- [ ] Lexis ve Context'in aynı merkezi veri kaynağını kullandığı doğrulandı.
-- [ ] Kelime, kalıp, çeviri ve örnek cümle kayıtlarında eksik/bozuk veri tarandı.
-- [ ] Yinelenen kayıtlar, hatalı referanslar ve veri eşleşmeleri kontrol edildi.
-- [ ] Yeni eklenen uygun kelime ve kalıplar Lexis'e aktarıldı.
-- [ ] Pathway, Context ve diğer modüllerdeki öğretilebilir tüm kelime/kalıplar Lexis ile karşılaştırıldı; eksikler eklendi, anlam/gramer işlevi farkları korundu ve sıklık sıralaması güncellendi.
-- [ ] Kullanım sıklığı sıralaması yeni içerikle tutarlı biçimde güncellendi.
-- [ ] Modüller arası ilerleme ve kayıt verilerinin bütünlüğü doğrulandı.
+- [x] Lexis ve Context'in aynı merkezi veri kaynağını kullandığı doğrulandı.
+- [x] Kelime, kalıp, çeviri ve örnek cümle kayıtlarında eksik/bozuk veri tarandı.
+- [x] Yinelenen kayıtlar, hatalı referanslar ve veri eşleşmeleri kontrol edildi; anlam/gramer farkları korunarak birleştirme yapılmadı.
+- [x] Yeni eklenen uygun kelime ve kalıplar Lexis'e aktarıldı.
+- [x] Pathway, Context ve diğer modüllerdeki öğretilebilir kelime/kalıplar Lexis ile karşılaştırıldı; eksik 14 Pathway konuşma kalıbı eklendi, Context öykü kelimeleri API üzerinden doğrulandı.
+- [x] Kullanım sıklığı sıralamasının yeni içerikle tutarlılığı doğrulandı; yeni eklenen 14 kayıt cümle/kalıp olduğundan tek-kelime SUBTLEX sıralaması değiştirilmedi.
+- [x] Modüller arası ilerleme ve kayıt verilerinin bütünlüğü doğrulandı.
+
+**Doğrulama kaydı:** `STAGE_1_DATA_INTEGRITY_AUDIT.md`. GitHub Actions run **48345143569**: **135 test geçti, 0 başarısız**. Stage 1 kod/veri denetimi tamamlandı; gerçek cihaz doğrulaması Aşama 9 kapsamındadır.
 
 ### Aşama 2 — Lexis içerik ve öğrenme kalitesi
 - [ ] Kelime ve kalıpların gerçek, doğal Amerikan İngilizcesi kullanımına dayandığı kontrol edildi.
