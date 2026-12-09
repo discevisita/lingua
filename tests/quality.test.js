@@ -168,7 +168,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=36"));
-  assert.ok(html.includes("./js/app.js?v=90"));
+  assert.ok(html.includes("./js/app.js?v=91"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -177,7 +177,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v193"));
+  assert.ok(sw.includes("lingua-platform-v194"));
   assert.ok(sw.includes("./pathway/css/app.css?v=36"));
   assert.ok(sw.includes("./pathway/js/app.js?v=90"));
 });
@@ -504,7 +504,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 20, A2: 22, B1: 42, B2: 18 };
+  const expectedCounts = { A1: 20, A2: 22, B1: 17, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -2500,7 +2500,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   const app = read("pathway/js/app.js");
   const html = read("pathway/index.html");
   const sw = read("sw.js");
-  const headings = ["Present Simple", "Present Progressive", "Stative Verbs", "Adverbs of Frequency", "Past Simple", "Past Progressive", "Prepositions of Time", "Present Perfect Simple", "Present Perfect Progressive", "Comparisons", "Future: Will ve Be Going To", "Future Progressive", "Future Perfect", "Must, Have To ve Need To", "Defining Relative Clauses", "Non-defining Relative Clauses", "Zero Conditional", "First Conditional", "Second Conditional", "Articles: A, An, The ve Zero Article", "Past Perfect Simple", "Past Perfect Progressive", "Time Linkers", "Had Better", "Would Rather", "Should + Present Infinitive", "Should + Perfect Infinitive", "May, Might, Could ve Must", "Present and Perfect Infinitive", "Clauses of Concession", "Passive Voice 1: Temel Edilgen Yapı", "Present Participle", "Participle Clauses", "Infinitives and -ing Forms", "Passive Voice 2: Modal ve Perfect Passive", "Causative: Have / Get Something Done", "Infinitive of Purpose ve For + -ing", "Reported Speech", "Wishes and Unreal Past", "Clauses of Result", "Third Conditional", "Wishes in the Past"];
+  const headings = ["Present, Past ve Present Perfect", "Past Perfect Simple", "Present Perfect Progressive", "Relative Clauses", "Gerund ve Infinitive", "Passive Voice", "Reported Speech", "Zero, First, Second Conditional", "Future Progressive", "Had Better / Would Rather", "Perfect Infinitive", "Participle Clauses", "Causative", "Future Perfect", "Past Perfect Progressive", "Third Conditional", "Wishes in the Past"];
   for (const heading of headings) {
     assert.ok(curriculum.includes(heading), "B1 reference curriculum must include " + heading);
     assert.ok(app.includes(heading), "B1 runtime lesson must include " + heading);
@@ -2510,13 +2510,13 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   const lessonBlock = app.match(/const b1TopicLessons=(\\[[\\s\\S]*?\\]);\\nlessons\\.splice/);
   assert.ok(lessonBlock, "B1 lesson records must be a literal, reviewable list");
   const b1Lessons = JSON.parse(lessonBlock[1]);
-  assert.equal(b1Lessons.length, 42, "every B1 reference heading must be its own lesson");
-  assert.equal(new Set(b1Lessons.map(lesson => lesson.id)).size, 42, "B1 lesson IDs must be unique");
-  assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.topics.length === 1 && lesson.units.length === 1));
-  assert.ok(b1Lessons.every(lesson => lesson.quiz.length >= 2 && lesson.examples.length >= 3));
+  assert.equal(b1Lessons.length, 17, "B1 must contain exactly the 17 approved lesson headings");
+  assert.equal(new Set(b1Lessons.map(lesson => lesson.id)).size, 17, "B1 lesson IDs must be unique");
+  assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.topics.length === 1 && lesson.topics[0] === lesson.title && lesson.units.length >= 1));
+  assert.ok(b1Lessons.every(lesson => lesson.quiz.length === 6 && lesson.examples.length >= 3));
   assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
   assert.match(app, /const levelOrder=\\["A1","A2","B1","B2"\\]/);
-  assert.match(app, /const b1TeachingOrder=/);
+  assert.match(app, /const b1TeachingOrder=/);\n  assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(html.includes("./js/app.js?v=90"));
   assert.ok(sw.includes("lingua-platform-v193"));
   assert.ok(sw.includes("./pathway/js/app.js?v=90"));
