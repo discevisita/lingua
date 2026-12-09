@@ -1347,7 +1347,7 @@ test("A1 lesson examples avoid unnecessary exact repetition across lessons", () 
 test("PATHWAY lesson view omits the short application panel while preserving examples and the end-of-lesson test", () => {
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /function buildLessonPracticeHtml|lesson-practice-block|Kısa uygulama/);
-  assert.doesNotMatch(source, /buildLessonPracticeHtml\\s*\\(/);
+  assert.doesNotMatch(source, /buildLessonPracticeHtml\s*\(/);
   assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
   assert.ok(source.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
   assert.ok(source.includes('<h3>Ders sonu testi</h3>'));
