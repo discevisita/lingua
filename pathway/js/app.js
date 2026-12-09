@@ -1317,10 +1317,12 @@ function closeLesson(){
  if(returnTarget)returnTarget.focus();
 }
 function getLessonQuiz(lesson){
- // A2 review questions are already registered in quizExtension; B1 review questions live on the lesson record.
+ // A2 review questions are registered in quizExtension; B1 uses its own quiz + review arrays.
+ // Ignore the legacy B1 extension keyed to a reused lesson ID so old questions cannot leak into the approved curriculum.
  const authoredQuiz=Array.isArray(lesson?.quiz)?lesson.quiz:[];
  const b1Review=lesson?.level==="B1"&&Array.isArray(lesson?.review)?lesson.review:[];
- return [...authoredQuiz,...b1Review,...(Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson.id]:[])];
+ const extension=lesson?.level==="B1"?[]:(Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson.id]:[]);
+ return [...authoredQuiz,...b1Review,...extension];
 }
 function isValidAssessmentQuestion(q){
  return !!q&&typeof q.q==="string"&&q.q.trim().length>0&&Array.isArray(q.opts)&&q.opts.length>=2&&q.opts.every(option=>typeof option==="string"&&option.trim().length>0)&&new Set(q.opts.map(option=>option.trim().toLocaleLowerCase("en-US"))).size===q.opts.length&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.opts.length&&typeof q.why==="string"&&q.why.trim().length>0;
