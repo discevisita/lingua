@@ -80,7 +80,7 @@ A lesson cannot pass editorial review until all applicable checks are satisfied:
 
 ## 5. Initial source audit — findings to resolve
 
-This is a targeted first-pass source inspection, not a claim that all 99 active lessons have been fully reviewed.
+This is a targeted first-pass source inspection, not a claim that all 82 lessons in the current authored curriculum have been fully reviewed.
 
 ### Finding 1 — A2 modal verbs: duplicated teaching point
 The current a2-04 topic support contains four explanatory/coaching entries. The last two both teach the difference between mustn't (prohibition) and don't have to (no obligation). The distinction is important, but repeating it as a separate extra unit makes the lesson feel circular.
