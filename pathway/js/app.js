@@ -1331,6 +1331,81 @@ for(const [id,data] of Object.entries(a1SystematicCourse)){
  lesson.quiz=(a1QuizChecks[id]||[]).map(q=>({q:q[0],opts:q[1],a:q[2],why:q[3]}));
  lesson.cardDescription=data.goal;
 }
+/* B1 reference-list integration.
+   The dedicated workshop consolidates and extends the learner-provided B1 topic list.
+   Existing lesson IDs and learner records remain unchanged. */
+const b1SystematicCourse={
+ "b1-focus-grammar":{
+  title:"B1 · Zamanlar, kiplik ve karmaşık cümleler",
+  goal:"B1 boyunca öğrenilen zaman, modal, koşul, edilgen ve yan cümle yapılarını anlam ilişkilerine göre seçmek ve gerçek iletişimde kullanmak.",
+  units:[
+   {topic:"1. Şimdiki zaman, durum fiilleri, sıklık ve karşılaştırma",
+    e:"Bir kişinin alışkanlığını, genel gerçeği veya kalıcı durumunu anlatırken Present Simple; konuşma anında süren ya da geçici bir durumu anlatırken Present Progressive kullanılır. Know, believe, own ve seem gibi durum fiilleri genellikle continuous biçime girmez; ancak bazı fiiller anlam değiştirerek eylem bildirebilir: I think you're right (fikir) / I'm thinking about it (üzerinde düşünüyorum). Always, usually, often ve hardly ever gibi sıklık zarfları ana fiilden önce, be fiilinden sonra gelir. İki şeyi karşılaştırırken comparative yapı, en üst dereceyi belirtirken superlative kullanılır. A/an, the ve sıfır artikel seçimi ise ismin yeni, belirli veya genel olup olmadığına bağlıdır.",
+    f:"Present Simple: subject + V1(s) · Present Progressive: am/is/are + V-ing · comparative: -er / more ... than · superlative: the -est / the most ...",
+    x:[["I usually work from home, but I'm working at the office this week.","Genellikle evden çalışırım ama bu hafta ofiste çalışıyorum."],["She has always wanted to live abroad.","Yurt dışında yaşamayı hep istemiştir."],["This route is more convenient than the old one.","Bu rota eskisinden daha kullanışlı."],["I saw a dog outside. The dog was wearing a red collar.","Dışarıda bir köpek gördüm. Köpeğin kırmızı bir tasması vardı."]],
+    c:"Önce durumun rutin mi, geçici mi, yoksa şu anda devam eden bir eylem mi olduğunu belirle. Ardından karşılaştırma veya isim belirleme gerekiyorsa ilgili yapıyı ekle.",
+    m:"I am knowing him denmez; know çoğunlukla durum fiilidir: I know him. Sıklık zarfını ana fiilin arkasına gelişigüzel koyma: I often go, fakat I am often late.",
+    t:"Bir haftalık rutinini ve bu haftaki geçici değişiklikleri karşılaştır; iki şeyi comparative ile kıyasla ve bir nesneyi önce a/an, sonra the ile tanıt."},
+   {topic:"2. Geçmişte süre, önce-sonra ilişkisi ve zaman bağlayıcıları",
+    e:"Past Simple bitmiş olayı, Past Progressive geçmişte belirli bir anda sürmekte olan arka planı veya eylemi anlatır. Past Perfect Simple, geçmişteki başka bir olaydan daha önce tamamlanmış eylemi gösterir. Past Perfect Progressive ise o geçmiş noktaya kadar devam eden süreci veya süreyi vurgular. Olayların sırasını netleştirmek için before, after, by the time, while, as soon as ve until gibi time linkers kullanılır. Zaman edatları in, on ve at ise dönem, gün/tarih ve belirli saat ayrımına göre seçilir.",
+    f:"Past Simple: V2 · Past Progressive: was/were + V-ing · Past Perfect: had + V3 · Past Perfect Progressive: had been + V-ing",
+    x:[["I was driving when the phone rang.","Telefon çaldığında araba kullanıyordum."],["The train had left before we reached the station.","Biz istasyona ulaşmadan tren hareket etmişti."],["She had been waiting for an hour when the doctor called her.","Doktor onu çağırdığında bir saattir bekliyordu."],["By the time we arrived, the meeting had already started.","Biz vardığımızda toplantı çoktan başlamıştı."]],
+    c:"Hikâyeyi anlatırken üç soruyu sırayla sor: Olay ne zaman oldu? O sırada ne sürüyordu? Ondan daha önce ne olmuştu? Süre vurgusu varsa perfect progressive düşün.",
+    m:"Past Perfect her geçmiş cümlede kullanılmaz. Yalnızca başka bir geçmiş referans noktasından daha önceki olayı belirtmek gerektiğinde kullan; geçmişteki iki olayı sırf biri önce diye gereksiz yere had ile kurma.",
+    t:"Geç kaldığın bir günü anlat: arka plan için Past Progressive, olaylar için Past Simple, daha önce tamamlanan veya sürmüş bir eylem için Past Perfect kullan."},
+   {topic:"3. Modal anlamlar ve present/perfect infinitive",
+    e:"May, might ve could olasılık bildirir; must güçlü çıkarım veya zorunluluk, have to dış koşuldan doğan gereklilik, need to ihtiyaç, should tavsiye anlatır. Had better daha güçlü ve çoğu zaman olumsuz sonucu ima eden tavsiyedir. Would rather konuşanın tercihidir. Modal yapılardan sonra çoğunlukla to'suz yalın fiil gelir. Should + have + V3 geçmişte yapılması daha doğru olacak bir davranışa ilişkin eleştiri veya pişmanlık bildirir; must have + V3 geçmişe yönelik güçlü çıkarımdır. Bu nedenle present infinitive ile perfect infinitive arasındaki fark zaman referansıdır.",
+    f:"may/might/could/must + V1 · had better + V1 · would rather + V1 · should + V1 · should/must/might + have + V3",
+    x:[["You should talk to your manager.","Müdürünle konuşmalısın."],["You should have told me earlier.","Bana daha önce söylemeliydin."],["She might be at home.","Evde olabilir."],["He must have forgotten the meeting.","Toplantıyı unutmuş olmalı."],["I'd rather stay in tonight.","Bu akşam evde kalmayı tercih ederim."]],
+    c:"Önce konuşanın tavsiye mi, zorunluluk mu, olasılık mı, yoksa geçmişe dönük değerlendirme mi yaptığını belirle. Geçmişe ait çıkarım veya eleştiride perfect infinitive kullan.",
+    m:"You should to go yanlıştır; should'dan sonra to gelmez. You should have went de yanlıştır; have sonrasında V3 gerekir: should have gone.",
+    t:"Bir arkadaşına üç tavsiye ver; sonra geçmişte yaptığı bir seçim hakkında should have + V3 ile bir değerlendirme yap."},
+   {topic:"4. Koşullar, varsayımlar ve geçmişe dönük dilekler",
+    e:"Zero Conditional genel gerçekleri; First Conditional gelecekte gerçekleşmesi mümkün sonuçları; Second Conditional şimdiki veya gelecekteki hayalî/düşük olasılıklı durumları anlatır. Third Conditional ise geçmişte gerçekleşmemiş bir koşulun gerçekleşmemiş sonucunu kurar. Wish + Past Simple mevcut durumdan memnuniyetsizlik veya farklı bir şimdiki durum isteği; wish + Past Perfect ise geçmişte farklı olmuş olmasını istediğimiz bir durumu anlatır. If I were you tavsiye verirken kullanılan yerleşik varsayımsal kalıptır.",
+    f:"Zero: if + Present, Present · First: if + Present, will + V1 · Second: if + Past, would + V1 · Third: if + had + V3, would have + V3 · wish + Past / Past Perfect",
+    x:[["If you heat ice, it melts.","Buzu ısıtırsan erir."],["If I have time, I'll call you.","Vaktim olursa seni arayacağım."],["If I lived closer, I'd visit more often.","Daha yakında yaşasaydım daha sık ziyaret ederdim."],["If we'd left earlier, we wouldn't have missed the train.","Daha erken çıksaydık treni kaçırmazdık."],["I wish I had booked the tickets sooner.","Keşke biletleri daha erken ayırtmış olsaydım."]],
+    c:"Koşulun gerçek, gelecekte mümkün, varsayımsal mı yoksa geçmişte artık değiştirilemez mi olduğuna karar ver. Bu zaman ilişkisi koşul yapısını belirler.",
+    m:"Third Conditional'da if bölümüne would have koyma: If we had left earlier doğrudur. Wish I would have known yerine geçmiş pişmanlık için I wish I had known kullanılır.",
+    t:"Bir gerçek, bir olası gelecek, bir hayalî şimdiki durum ve geçmişte farklı olmasını dilediğin bir olay hakkında cümle kur."},
+   {topic:"5. Edilgen yapı, causative ve participle clauses",
+    e:"Passive Voice, eylemi yapan kişiden çok eylemin kendisi, sonucu veya etkilenen kişi/nesneyi öne çıkarmak istediğinde kullanılır. Temel yapı be + V3'tür; zaman değiştikçe be fiilinin biçimi değişir. Daha ileri edilgen biçimlerde modal, perfect ve continuous yapılarla passive birleşebilir. Causative have/get something done, işi kendimizin yapmadığını, bir başkasına yaptırdığımızı veya hizmet aldığımızı anlatır. Present participle (-ing) ve participle clauses ise özne aynı olduğunda neden, zaman veya eşzamanlılık bilgisini daha kısa biçimde ekleyebilir.",
+    f:"Passive: be + V3 · modal passive: modal + be + V3 · perfect passive: have/has been + V3 · causative: have/get + object + V3 · participle clause: V-ing / V3 phrase",
+    x:[["The documents are checked before boarding.","Belgeler uçağa binmeden önce kontrol edilir."],["The road has been closed because of the snow.","Yol kar nedeniyle kapatıldı."],["I had my phone repaired yesterday.","Dün telefonumu tamir ettirdim."],["Walking into the room, I noticed that everyone was quiet.","Odaya girerken herkesin sessiz olduğunu fark ettim."],["Built in the  nineteenth century, the house is now a museum.","On dokuzuncu yüzyılda inşa edilen ev artık müze."]],
+    c:"Passive seçerken yapan kişinin önemli olup olmadığını sor. Causative'de hizmeti kimin sağladığını; participle clause'da ise kısaltılan yan cümlenin ana cümleyle özne ilişkisinin doğru olup olmadığını kontrol et.",
+    m:"I repaired my phone ile I had my phone repaired aynı değildir: ikincisi tamiri başkasına yaptırdığını anlatır. Participle clause kullanırken örtük öznenin ana cümlenin öznesiyle aynı olmasına dikkat et.",
+    t:"Bir hizmet sürecini passive ile anlat; ardından yaptırdığın bir işi causative kullanarak açıkla ve iki cümleyi participle clause ile kısalt."},
+   {topic:"6. Fiil kalıpları, amaç ve bağlaçlarla anlam ilişkisi",
+    e:"Bazı fiillerden sonra -ing, bazılarından sonra to-infinitive gelir; bazı fiillerde iki biçim anlamı değiştirir. Perfect infinitive (to have + V3), ana fiilden önce gerçekleşmiş eylemi belirtir. Amaç bildirirken to-infinitive veya in order to kullanılır; for + -ing ise çoğunlukla bir şeyin kullanım amacını/fonksiyonunu açıklar. Complex sentences kurarken although/even though ve despite/in spite of ile concession (beklenene rağmen), so/such ... that ile result (sonuç) anlatılır. Although bir cümle alır; despite genellikle isim veya -ing yapısıyla kullanılır.",
+    f:"verb + -ing · verb + to + V1 · to have + V3 · to/in order to + V1 · for + noun/-ing · although + clause · despite + noun/-ing · so/such ... that",
+    x:[["I stopped to get some water.","Su almak için durdum."],["I stopped drinking coffee last year.","Geçen yıl kahve içmeyi bıraktım."],["She seems to have missed the email.","E-postayı kaçırmış gibi görünüyor."],["This button is used for opening the door.","Bu düğme kapıyı açmak için kullanılır."],["Although it was raining, we went for a walk.","Yağmur yağıyor olmasına rağmen yürüyüşe çıktık."],["The traffic was so heavy that we missed the start.","Trafik o kadar yoğundu ki başlangıcı kaçırdık."]],
+    c:"Fiil kalıbını tek tek Türkçeye çevirerek seçme; önceki fiilin hangi tamamlayıcıyı istediğini ve iki yapının anlam farkını öğren. Bağlaçta ise ardından tam cümle mi yoksa isim/-ing mi geldiğini kontrol et.",
+    m:"Despite it was raining yanlıştır; despite the rain veya despite it raining denir. Although it was raining ise tam cümle alır. Stop to do (başka bir amaç için durmak) ile stop doing (eylemi bırakmak) anlamlarını karıştırma.",
+    t:"Bir amacı to-infinitive ile, bir aracın işlevini for + -ing ile anlat; ardından although ve despite kullanarak aynı zıtlık ilişkisini iki farklı yapıyla ifade et."}
+  ]
+ }
+};
+for(const [id,data] of Object.entries(b1SystematicCourse)){
+ const lesson=lessons.find(item=>item.id===id);
+ if(!lesson) throw new Error("Missing B1 lesson ID: "+id);
+ lesson.title=data.title; lesson.goal=data.goal;
+ lesson.topics=data.units.map(unit=>unit.topic);
+ lesson.units=data.units;
+ lesson.quiz=[
+  {q:"I usually work from home, but this week I ___ at the office.",opts:["work","am working","have worked"],a:1,why:"Bu hafta geçici olarak süren durum Present Progressive ile anlatılır."},
+  {q:"By the time we arrived, the film ___.",opts:["had started","has started","was starting"],a:0,why:"Biz varmadan önce tamamlanmış olay için Past Perfect kullanılır."},
+  {q:"You ___ have called me; I was waiting for your news.",opts:["should","should to","should have"],a:2,why:"Geçmişte yapılması beklenen ama yapılmayan eylem should have + V3 ile anlatılır."},
+  {q:"If they had left earlier, they ___ the train.",opts:["would catch","would have caught","will catch"],a:1,why:"Geçmişte gerçekleşmemiş koşul ve sonuç Third Conditional ile kurulur."},
+  {q:"I need to ___ my laptop repaired.",opts:["have","make","let"],a:0,why:"Have something done, bir işi başkasına yaptırmayı anlatır."},
+  {q:"___ it was late, we decided to continue.",opts:["Despite","Although","Because of"],a:1,why:"Although ardından özne ve fiil içeren tam cümle gelir."}
+ ];
+ lesson.explain="Bu atölye, B1 konularını anlam ve kullanım ilişkilerine göre birleştirir; her bölüm önce iletişim amacını, sonra yapıyı ve bağlam içindeki seçimi açıklar.";
+ lesson.minutes=Math.max(55,lesson.minutes||55);
+ lesson.cardDescription=data.goal;
+ topicDetails[id]=data.units.map(unit=>[unit.e,unit.f,unit.x]);
+ topicClarity[id]=data.units.map(unit=>unit.c);
+ topicCoaching[id]=data.units.map(unit=>[unit.c,unit.m]);
+}
+
 // Keep all A1 topic representations aligned with the authoritative systematic lesson units.
 for(const id of Object.keys(a1SystematicCourse)){
  const lesson=lessons.find(item=>item.id===id);
@@ -1756,6 +1831,9 @@ const finalAssessmentExpansion={
 {q:"Which expression adds another supporting point?",opts:["However","Although","In addition"],a:2,why:"In addition önceki bilgiye ek bir nokta getirir."}
 ]
 };
+// The rebuilt B1 workshop now owns its six-question assessment; discard superseded duplicate add-ons.
+quizExtension["b1-focus-grammar"]=[];
+delete finalAssessmentExpansion["b1-focus-grammar"];
 for(const [lessonId,questions] of Object.entries(finalAssessmentExpansion)){
  quizExtension[lessonId]=[...(quizExtension[lessonId]||[]),...questions];
 }
