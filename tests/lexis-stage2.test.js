@@ -80,9 +80,9 @@ test("Stage 2 Lexis scripts are loaded and service-worker cached across the modu
   const html = read("lexis/index.html");
   const sw = read("sw.js");
   assert.ok(html.includes("lexis-pos-audit.js?v=3"));
-  assert.ok(html.includes("lexis-filter-metadata.js?v=5"));
+  assert.ok(html.includes("lexis-filter-metadata.js?v=6"));
   assert.ok(html.includes("lexis-filter-taxonomy.js?v=3"));
   assert.match(html, /app\.js\?v=38/);
-  assert.match(sw, /lingua-platform-v186/);
+  assert.match(sw, /lingua-platform-v188/);
   assert.match(sw, /lexis-stage2-content\.js\?v=1/);
 });
