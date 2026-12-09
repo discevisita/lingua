@@ -1,0 +1,79 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const root = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+function load(file, window = {}) {
+  vm.runInNewContext(read(file), { window }, { timeout: 15000 });
+  return window;
+}
+test("Stage 2 restores all 25 reviewed Oxford 3000 batch-7 cards and frequency order", () => {
+  const window = load("shared/data/language-data.js");
+  load("shared/data/lexis-stage2-content.js", window);
+  const cards = window.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-07");
+  assert.equal(cards.length, 25);
+  assert.equal(window.DECKS.words.length, 1658);
+  const fronts = window.DECKS.words.map(card => String(card.front).trim().toLowerCase());
+  assert.equal(new Set(fronts).size, fronts.length);
+  assert.ok(cards.every(card => card.source === "Oxford 3000 (American English)" && card.frequencySource === "SUBTLEX-US" && card.id));
+  const priority = window.WORD_DISPLAY_PRIORITY.map(value => String(value).trim().toLowerCase());
+  assert.equal(new Set(priority).size, priority.length);
+  const counts = new Map(window.DECKS.words.filter(card => Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US").map(card => [String(card.front).trim().toLowerCase(), card.frequencyCount]));
+  const ranked = priority.filter(front => counts.has(front));
+  for (let i = 1; i < ranked.length; i++) assert.ok(counts.get(ranked[i - 1]) >= counts.get(ranked[i]), "SUBTLEX-US order must be descending");
+});
+test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught senses", () => {
+  const window = load("shared/data/language-data.js");
+  load("shared/data/lexis-stage2-content.js", window);
+  load("shared/data/lexis-filter-metadata.js", window);
+  load("shared/data/lexis-stage2-metadata.js", window);
+  const expected = { hidden: "adjective", toasted: "adjective", dressing: "noun", housekeeping: "noun", hiking: "noun", frustrated: "adjective", refreshed: "adjective", grilled: "adjective", icing: "noun" };
+  for (const [front, category] of Object.entries(expected)) {
+    const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
+    assert.equal(card?.category, category, front + " card POS");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.category, category, front + " metadata POS");
+  }
+  const batch7 = { east:"noun", trial:"noun", spirit:"noun", willing:"adjective", risk:"noun", possibly:"adverb", rain:"noun", cousin:"noun", cream:"noun", excited:"adjective", breathe:"verb", enemy:"noun", beauty:"noun", rule:"noun", victim:"noun", friday:"noun", driver:"noun", trick:"noun", destroy:"verb", apart:"adverb", pool:"noun", dressed:"adjective", knife:"noun", weapon:"noun", restaurant:"noun" };
+  for (const [front, category] of Object.entries(batch7)) {
+    const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
+    assert.equal(card?.category, category, front + " batch-7 card POS");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.category, category, front + " batch-7 metadata POS");
+  }
+  for (const card of window.DECKS.words) {
+    const metadata = window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()];
+    if (metadata?.category && card.category) assert.equal(card.category, metadata.category, card.front + " inline/filter POS agreement");
+    if (metadata?.level && card.level) assert.equal(card.level, metadata.level, card.front + " inline/filter CEFR agreement");
+  }
+});
+test("Stage 2 POS audit includes all 162 reviewed entries including the demonstrative these", () => {
+  const window = load("shared/data/lexis-filter-metadata.js");
+  load("shared/data/lexis-stage2-metadata.js", window);
+  load("shared/data/lexis-pos-audit.js", window);
+  const audit = window.LEXIS_POS_AUDIT;
+  assert.equal(audit.uniqueUnclassifiedCount, 0);
+  assert.equal(audit.reviewedCount, 162);
+  assert.equal(audit.entries.length, 162);
+  assert.equal(new Set(audit.entries.map(item => item.front.toLowerCase())).size, 162);
+  const these = audit.entries.find(item => item.front.toLowerCase() === "these");
+  assert.equal(these?.category, "other");
+  assert.equal(window.LEXIS_FILTER_METADATA.these.category, "other");
+  assert.ok(audit.entries.every(item => item.status === "reviewed"));
+});
+test("Stage 2 app preserves distinct homograph meanings and multiple POS memberships", () => {
+  const app = read("lexis/js/app.js");
+  assert.match(app, /explicitWordCategoriesByFront/);
+  assert.match(app, /card\.categories=/);
+  assert.match(app, /categories\.includes\(type\)/);
+  assert.match(app, /Ayrıca fiil kullanımında:/);
+});
+test("Stage 2 scripts load in all modules and are included in the service-worker cache", () => {
+  for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) assert.match(read(file), /lexis-stage2-content\.js\?v=1/);
+  const html = read("lexis/index.html"), sw = read("sw.js");
+  assert.match(html, /lexis-stage2-metadata\.js\?v=1/);
+  assert.match(html, /app\.js\?v=39/);
+  assert.match(sw, /lingua-platform-v187/);
+  assert.match(sw, /lexis-stage2-content\.js\?v=1/);
+  assert.match(sw, /lexis-stage2-metadata\.js\?v=1/);
+});
