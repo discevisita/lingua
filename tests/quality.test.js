@@ -178,7 +178,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
   assert.ok(sw.includes("lingua-platform-v198"));
-  assert.ok(sw.includes("./pathway/css/app.css?v=36"));
+  assert.ok(sw.includes("./pathway/css/app.css?v=37"));
   assert.ok(sw.includes("./pathway/js/app.js?v=95"));
 });
 
@@ -1413,7 +1413,7 @@ test("PATHWAY lesson view omits the short application panel while preserving exa
 test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish translations", () => {
   const source = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
-  assert.ok(source.includes('function buildStandardLessonPanels(explanationContent,examplesContent)') && source.includes('PATHWAY_LESSON_WINDOWS[0]'));
+  assert.ok(source.includes('function buildStandardLessonPanels(explanationContent,examplesContent,summaryContent="")') && source.includes('PATHWAY_LESSON_WINDOWS[0]'));
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
   assert.ok(source.includes('buildStandardLessonPanels') && source.includes('PATHWAY_LESSON_WINDOWS[1]'));
   const firstPaneRender = source.indexOf("} showTopic(0);");
@@ -2488,7 +2488,8 @@ test("B1/B2 renderer builds visible teaching and bilingual examples without leak
   assert.ok(renderer.includes("(unit&&unit.e)"));
   assert.ok(renderer.includes("Array.isArray(unit.x)"));
   assert.ok(renderer.includes("Türkçeyi göster"));
-  assert.ok(renderer.includes("lesson-summary-window"));
+  assert.ok(renderer.includes("summaryHtml"));
+  assert.ok(source.includes("lesson-summary-window"));
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
   assert.ok(read("pathway/index.html").includes("app.js?v=95"));
