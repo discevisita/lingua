@@ -235,6 +235,13 @@ test("Stage 2 keeps POS and Oxford CEFR aligned across words, verbs, sentences a
     assert.equal(card?.level,level,front+" official Oxford CEFR");
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.level,level,front+" filter CEFR");
   }
+  const cambridgeLevels = { jealous:"B2", drawer:"A2", suitcase:"A2", exhausted:"B1", waitress:"A1", luggage:"A2", sunset:"B1", kindness:"B2", tray:"B2", wallet:"A2", cough:"B1" };
+  for(const [front,level] of Object.entries(cambridgeLevels)){
+    const card=collections.find(item=>item.front.toLowerCase()===front);
+    assert.equal(card?.level,level,front+" Cambridge CEFR");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.level,level,front+" Cambridge metadata CEFR");
+    assert.ok(window.LEXIS_FILTER_METADATA[front]?.levelSource?.startsWith("Cambridge"),front+" source provenance");
+  }
   assert.equal(window.LEXIS_FILTER_METADATA.whenever.level,"B2");
   assert.equal(window.LEXIS_FILTER_METADATA.though.level,"B2");
   for(const [front,category] of Object.entries({center:"noun",damn:"interjection",whenever:"conjunction",though:"conjunction"})){
