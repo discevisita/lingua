@@ -2009,7 +2009,7 @@ test("A1 article and travel quizzes provide unambiguous natural-language context
     getItem: (key) => values.has(key) ? values.get(key) : null,
     setItem: (key, value) => values.set(key, String(value))
   };
-  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const articleQuiz = window.__A1_QUIZ_CHECKS__["a1-11"];
   const indefiniteApple = articleQuiz.find(item => item[0].startsWith("I need"));
@@ -2035,7 +2035,7 @@ test("A1 possession lesson includes common American have questions alongside hav
     getItem: (key) => values.has(key) ? values.get(key) : null,
     setItem: (key, value) => values.set(key, String(value))
   };
-  const harness = source.slice(0, boundary) + "\\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse; window.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse; window.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const possession = window.__A1_SYSTEMATIC__["a1-07"];
   assert.match(possession.units[0][1], /I have a car/);
