@@ -2414,3 +2414,17 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(read("pathway/index.html").includes("app.js?v=79"));
   assert.ok(read("sw.js").includes("lingua-platform-v179"));
 });
+
+
+test("A1/A2 lesson detail uses exactly the three approved learning windows", () => {
+  const source = read("pathway/js/app.js");
+  const explanationBuilder = source.slice(source.indexOf("function buildA1Lesson01Content"), source.indexOf("function buildA1LessonContent"));
+  const generalBuilder = source.slice(source.indexOf("function buildA1LessonContent"), source.indexOf("function openLesson"));
+  for (const builder of [explanationBuilder, generalBuilder]) {
+    assert.match(builder, /lesson-explanation-window[\s\S]*?Konu Anlatımı[\s\S]*?<h4>/);
+    assert.match(builder, /lesson-examples-window[\s\S]*?Örnekler/);
+  }
+  assert.match(source, /<section class="quiz inner-study-window"[\s\S]*?Ders Sonu Testi/);
+  assert.match(source, /\$\("lessonTopicContent"\)\.innerHTML = lessonContent;/);
+  assert.doesNotMatch(source, /lessonContent \+ \(l\.level === "A1" \? fourSkillHtml/);
+});
