@@ -241,3 +241,10 @@ The current shared runtime collections were checked after the Stage 2 overlays:
 ## Oxford 5000 B2 level completion — 9 December 2026
 
 The noun senses of `mechanism` and `membership` are listed at B2 in the official American-English Oxford 5000 by CEFR level. Their shared metadata now records B2 with explicit `levelSource: Oxford 5000 (American English)` provenance. The remaining 131 word cards and 316 verb/pattern records remain unlevelled until an applicable source-backed level is confirmed; C1 entries are not forced into the A1–B2 range.
+
+
+## Oxford 5000 out-of-range CEFR findings — 9 December 2026
+
+The official American-English Oxford 5000 by CEFR level places the following currently unlevelled word cards at C1: `absence`, `acceptance`, `adaptation`, `admission`, `appreciation`, `beneath`, `citizenship`, `establishment`, `glance`, `handful`, `logic`, `machinery`, `maintenance`, `marketplace` and `persistent`. These are not assigned a fabricated A1–B2 level. They are explicitly above the platform's current A1–B2 learning range and should remain out of the level sort until a C1 pathway is designed.
+
+Reference: https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_5000_by_CEFR_level.pdf
