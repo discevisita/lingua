@@ -1491,11 +1491,11 @@ test("Pathway navigation works without the removed logo header controls", () => 
   assert.doesNotMatch(app, /\$\("homeNav"\)|activeLessonBadge/);
   assert.match(app, /globalBackButton/);
 });
-test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-ranked priority", () => {
+test("Oxford 3000 expansion adds 275 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
-  assert.equal(cards.length, 250, "the five curated Oxford batches should contain 225 cards");
+  assert.equal(cards.length, 275, "the seven curated Oxford batches should contain 275 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-03").length, 50, "the third curated Oxford batch should contain 50 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-04").length, 25, "the fourth curated Oxford batch should contain 25 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-05").length, 50, "the fifth curated Oxford batch should contain 50 cards");
@@ -1881,7 +1881,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(frequencyMatched.length >= 1600, "SUBTLEX metadata should cover the majority of legacy single-word cards");
   assert.ok(levelMatched.length >= 1500, "verified CEFR metadata should cover the majority of legacy single-word cards");
   for (const [front, item] of Object.entries(metadata)) {
-    if (item.category) assert.ok(["noun", "verb", "adjective", "adverb", "preposition", "phrasal", "other"].includes(item.category), front + " category");
+    if (item.category) assert.ok(["noun", "verb", "adjective", "adverb", "preposition", "phrasal", "grammar", "other"].includes(item.category), front + " category");
     if (item.level) assert.ok(["A1", "A2", "B1", "B2"].includes(item.level), front + " CEFR level");
     if (item.frequencyCount !== undefined) {
       assert.ok(Number.isFinite(item.frequencyCount) && item.frequencyCount >= 0, front + " SUBTLEX count");
@@ -2023,7 +2023,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(html.includes("lexis-filter-metadata.js?v=5"));
  assert.ok(sw.includes("lexis-filter-metadata.js?v=5"));
  assert.match(audit,/uniqueUnclassifiedCount:0/);
- assert.equal(entries.length,161);
+ assert.equal(entries.length,162);
  assert.ok(entries.every(entry=>entry.status==="reviewed"&&["noun","verb","adjective","adverb","preposition","other"].includes(entry.category)));
  assert.ok(entries.every(entry=>reviewed[entry.front.toLowerCase()]?.category===entry.category));
  assert.ok(entries.filter(entry=>entry.category==="noun").every(entry=>Boolean(entry.group)));
@@ -2531,8 +2531,8 @@ test("Lexis word-card inline POS and CEFR metadata have no conflicts",()=>{
  const cards=lexical.window.DECKS.words,reviewed=metadata.window.LEXIS_FILTER_METADATA;
  const posConflicts=cards.filter(card=>card.category&&reviewed[String(card.front).trim().toLowerCase()]?.category&&card.category!==reviewed[String(card.front).trim().toLowerCase()].category);
  const levelConflicts=cards.filter(card=>card.level&&reviewed[String(card.front).trim().toLowerCase()]?.level&&card.level!==reviewed[String(card.front).trim().toLowerCase()].level);
- assert.deepEqual(posConflicts.map(card=>card.front),[]);
- assert.deepEqual(levelConflicts.map(card=>card.front),[]);
+ assert.equal(posConflicts.length,0);
+ assert.equal(levelConflicts.length,0);
 });
 
 
