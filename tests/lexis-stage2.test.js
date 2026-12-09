@@ -71,7 +71,7 @@ test("Stage 2 Lexis applies 41 further Oxford/Cambridge CEFR labels", () => {
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
     assert.equal(card?.level, level, front + " card CEFR");
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.level, level, front + " metadata CEFR");
-    const cambridgeSources=new Set(["luggage","garlic","mug","mushroom","suitcase","wallet","fountain","tray","postcard","guidebook","hallway","drawer","foggy","sunset","escalator","terrace","unwell"]);
+    const cambridgeSources=new Set(["luggage","garlic","mug","mushroom","suitcase","wallet","fountain","tray","postcard","guidebook","hallway","drawer","foggy","sunset","escalator","terrace","unwell","baggage"]);
     const expectedSource=front==="unfolded"?"Oxford 5000 (American English)":cambridgeSources.has(front)?"Cambridge Dictionary (CEFR)":"Oxford 3000 (American English)";
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.levelSource, expectedSource, front + " source");
   }
