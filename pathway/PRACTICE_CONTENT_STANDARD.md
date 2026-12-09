@@ -1,0 +1,54 @@
+# PATHWAY — Örnek ve Ders Sonu Testi Standardı
+
+**Durum:** Bağlayıcı içerik standardı  
+**Kapsam:** A1, A2, B1 ve B2 seviyelerindeki bütün dersler  
+**Uygulama:** Yeni dersler bu standarda göre hazırlanır; mevcut dersler kalite denetiminde aynı eşiğe yükseltilir.
+
+## 1. Örnekler penceresi
+
+Her ders en az **15 doğal İngilizce örnek** ve her örneğin doğru, anlamı koruyan Türkçe karşılığını içermelidir.
+
+Örnekler:
+- Dersin bütün ana alt konularını dengeli biçimde kapsamalı; tek bir alt konuda yığılmamalıdır.
+- Olumlu, olumsuz ve soru biçimlerini, konuya uygunsa farklı kişi ve zamanları göstermelidir.
+- Kuralı tek başına göstermekle kalmamalı; günlük konuşma, seyahat, iş, sosyal yaşam ve gerçekçi durumlarda nasıl kullanıldığını göstermelidir.
+- Kolaydan daha karmaşık kullanıma doğru ilerlemelidir.
+- Birbirinin yalnızca öznesi veya kelimeleri değiştirilmiş tekrarları olmamalıdır.
+- İngilizce cümleler güncel, doğal ve konuşanın amacına uygun olmalıdır.
+- Türkçe çeviri kişi, zaman, görünüş, olumsuzluk, kiplik, ton ve bağlamı korumalıdır.
+- Aynı cümle içinde hedef yapının kullanımı açıkça anlaşılmalıdır.
+
+Örneklerin Türkçesi mevcut göster/gizle kontrolüyle sunulmaya devam eder. Dinleme kontrolü ve mevcut üç pencereli ders düzeni korunur.
+
+## 2. Ders sonu testi
+
+Her ders en az **15 çoktan seçmeli soru** içermelidir. Test, dersin tüm ana alt konularını ölçmeli ve yalnızca biçim ezberini sınamamalıdır.
+
+Asgari soru dağılımı:
+1. Yapıyı tanıma — 3 soru
+2. Anlam ve kullanım — 3 soru
+3. Bağlam içinde doğru biçimi seçme / boşluk tamamlama — 3 soru
+4. Hatalı cümleyi bulma veya düzeltme — 2 soru
+5. Yakın yapılar arasındaki anlam farkını ayırt etme — 2 soru
+6. Günlük iletişimde uygulama veya Türkçeden doğru İngilizceyi seçme — 2 soru
+
+## 3. Soru kalitesi ve geri bildirim
+
+- Her sorunun yalnızca bir doğru cevabı bulunmalıdır.
+- Çeldiriciler makul öğrenci hatalarına dayanmalı; başka bir bağlamda doğru olabilecek seçenekler sorunun bağlamı nedeniyle açıkça elenebilmelidir.
+- Aynı soru farklı kelimelerle tekrar edilerek sayı tamamlanamaz.
+- Soru kökü açık, kısa ve tek bir beceriyi ölçer nitelikte olmalıdır.
+- Her soruda doğru cevabın neden doğru olduğunu açıklayan Türkçe geri bildirim bulunmalıdır.
+- Yanlış seçeneklerin hangi kural veya anlam nedeniyle uygun olmadığı, gerektiğinde geri bildirimde açıklanmalıdır.
+- Sorular dersin CEFR düzeyine uygun olmalı; B1/B2 içeriği daha alt düzey ezber sorularına indirgenmemelidir.
+- Test, ders anlatımında öğretilmeyen bir yapıyı ölçmemelidir.
+
+## 4. İçerik dengesi ve denetim
+
+- 15 örnek ve 15 soru asgari eşiktir; konu kapsamı gerektiriyorsa sayı artırılır.
+- Her alt konu örneklerde ve testte temsil edilmelidir.
+- Örnek ve soru havuzunda tekrar, çeviri uyuşmazlığı, birden fazla savunulabilir cevap ve konu dışı içerik denetlenmelidir.
+- Yeni içerik mevcut ders kimliklerini, ilerleme kayıtlarını, sınav geçmişini, üç pencere düzenini ve navigasyonu değiştirmemelidir.
+- Her değişiklikten sonra veri/soru sayısı kontrolleri, JavaScript kalite testleri ve mobil görünüm kontrolü yapılmalıdır.
+
+**Yayın ilkesi:** Bir ders, yalnızca sayı eşiğini doldurduğu için kaliteli sayılmaz. Doğallık, anlam doğruluğu, konu kapsamı ve tek doğru cevap koşulları da sağlanmalıdır.
