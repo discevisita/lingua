@@ -1310,7 +1310,7 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
 
   const greeting = sandbox.renderA1Greeting({ title: "Selamlaşma ve To Be", topics: [] });
   assert.ok(greeting.includes('class="teaching-term">Nice to meet you</strong>'));
-  assert.ok(greeting.includes('class="teaching-term">I'm from</strong>'));
+  assert.ok(greeting.includes("class=\"teaching-term\">I'm from</strong>"));
   assert.equal((greeting.match(/lesson-explanation-window/g) || []).length, 1);
   assert.equal((greeting.match(/lesson-examples-window/g) || []).length, 1);
 });
