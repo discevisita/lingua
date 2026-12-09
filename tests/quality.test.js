@@ -2936,6 +2936,11 @@ test("All 17 active B1 lessons meet the minimum 15-example and 15-question stand
       Number.isInteger(question.a) && question.a >= 0 && question.a < 3 &&
       typeof question.why === "string" && question.why.trim()),
       lesson.id + " must have valid three-option questions, answer keys and explanations");
+    const answerPositions = [0, 1, 2].map(position =>
+      questions.filter(question => question.a === position).length);
+    assert.deepEqual(answerPositions, [5, 5, 5],
+      lesson.id + " must distribute correct answers evenly across A, B and C");
+
   }
 });
 
