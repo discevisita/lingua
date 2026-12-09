@@ -2258,3 +2258,20 @@ test("A1 past and aspect questions include enough context to select one tense", 
   assert.match(routine[0], /usually/);
   assert.equal(routine[1][routine[2]], "lives");
 });
+
+
+test("A1 demonstrative and preposition questions state the spatial context", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  assert.ok(window.__A1_QUIZ_CHECKS__["a1-05"].some(item => item[0] === "___ are my keys here."));
+  assert.ok(window.__A1_QUIZ_CHECKS__["a1-10"].some(item => item[0].includes("on its top surface")));
+});
