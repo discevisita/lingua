@@ -657,7 +657,7 @@ test("Pathway lesson return control remains available without the removed header
   assert.match(app, /globalBackButton/);
 });
 test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
-  const pages = [["index.html",19],["lexis/index.html",18],["context/index.html",18],["pathway/index.html",18]];
+  const pages = [["index.html",19],["lexis/index.html",19],["context/index.html",19],["pathway/index.html",19]];
   for (const [file,version] of pages) {
     const html = read(file);
     assert.ok(html.includes("theme.css?v="+version), file + " must load the current shared theme after its module stylesheet");
@@ -896,7 +896,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /:focus-visible/);
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
-  for (const [html,version] of [[read("index.html"),19],[read("lexis/index.html"),18],[read("context/index.html"),18],[read("pathway/index.html"),18]]) {
+  for (const [html,version] of [[read("index.html"),19],[read("lexis/index.html"),19],[read("context/index.html"),19],[read("pathway/index.html"),19]]) {
     assert.ok(html.includes("theme.css?v="+version));
   }
 });
