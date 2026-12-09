@@ -3099,7 +3099,7 @@ test("All B1 lessons render every subtopic, a separate summary, examples and a b
   const lessons = JSON.parse(app.slice(start, end + 1));
   assert.equal(lessons.length, 17);
   for (const lesson of lessons) {
-    assert.ok(Array.isArray(lesson.summary) && lesson.summary.length >= 3,
+    assert.ok(Array.isArray(lesson.summary) && lesson.summary.length === lesson.units.length && lesson.summary.length > 0,
       lesson.id + " must have a separate, useful lesson summary");
     assert.ok(lesson.units.length > 0);
     for (const unit of lesson.units) {
