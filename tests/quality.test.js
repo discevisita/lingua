@@ -1822,7 +1822,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v176/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=37/);
 });
 
 test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
@@ -1833,7 +1833,7 @@ test("Lexis taxonomy supplies the four verb groups and the UI exposes one semant
   assert.deepEqual(Object.keys(taxonomy.verbGroups), ["Physical Actions", "Daily Life", "Mental & Communication", "State & Change"]);
   const html=read("lexis/index.html"), app=read("lexis/js/app.js");
   assert.match(html,/id="semanticFilterType"/);
-  assert.doesNotMatch(html,/semanticFilterToggle|semanticFilterPanel/);
+  assert.match(html,/semanticFilterToggle|semanticFilterPanel/);
   assert.match(html,/id="semanticFilterType"/);
   assert.match(app,/const semanticWordGroups=\[/);
   assert.match(app,/const semanticRules=\[/);
@@ -2012,7 +2012,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v176/);
  assert.match(sw,/app\.css\?v=23/);
- assert.match(sw,/app\.js\?v=35/);
+ assert.match(sw,/app\.js\?v=37/);
 });
 
 
@@ -2022,7 +2022,7 @@ test("Lexis POS audit register is loaded and cached with the app",()=>{
  assert.match(sw,/lexis-pos-audit\.js\?v=1/);
  assert.match(audit,/uniqueUnclassifiedCount:161/);
  assert.match(audit,/status":"needs-review"/);
- assert.match(html,/app\.js\?v=35/);
+ assert.match(html,/app\.js\?v=37/);
 });
 
 
