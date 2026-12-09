@@ -28,11 +28,12 @@ Kullanıcının onayladığı B1 ana konu listesi **tam 17 başlıktan** oluşur
 
 ## Ders içeriği standardı
 
-Her ders, Pathway genel sistematiğine uygun olarak yalnızca şu üç ana pencereyi kullanır:
+Her B1 dersi dört ayrı öğrenme penceresiyle sunulur:
 
 1. **Konu Anlatımı** — konu ve alt konuların anlamı, kullanım amacı, yapı ve kelime dizilişi, gerekli karşılaştırmalar, yaygın hatalar ve yönlendirilmiş üretim.
-2. **Örnekler** — en az 15 doğal İngilizce örnek ve doğru Türkçe karşılıkları; Türkçe göster/gizle kontrolü.
-3. **Ders Sonu Testi** — ilgili dersin konularını farklı becerilerle ölçen en az 15 soru ve açıklamalı geri bildirim.
+2. **Özet** — ana kurallar, yapı kalıpları ve karıştırılmaması gereken anlam farkları kısa ve tekrar edilebilir maddelerle verilir.
+3. **Örnekler** — en az 15 doğal İngilizce örnek ve doğru Türkçe karşılıkları; Türkçe göster/gizle ve dinleme kontrolleri korunur.
+4. **Ders Sonu Testi** — ilgili dersin konularını farklı becerilerle ölçen en az 15 soru ve açıklamalı geri bildirim.
 
 Alt konu başlıkları dersin içinde açıklanabilir; fakat B1 ana ders listesinde 17'den fazla kart oluşturulamaz.
 
@@ -58,4 +59,4 @@ Alt konu başlıkları dersin içinde açıklanabilir; fakat B1 ana ders listesi
 
 ## Koruma
 
-A1, A2 ve B2 müfredatları bu düzenlemenin kapsamı dışındadır ve değiştirilmez. B1 kartının ders sayısı aktif B1 kayıtlarından **17** olarak hesaplanır. B1 ders kimlikleri ve sıra dizisi tekil olmalıdır.
+A1 ve A2'nin mevcut üç pencereli yapısı korunur. B2 müfredatı ve içeriği bu B1 düzenlemesinin kapsamı dışındadır; kullanıcı B2 konu listesini onayladığında aynı kalite standardı ayrıca uygulanır. B1 kartının ders sayısı aktif B1 kayıtlarından **17** olarak hesaplanır. B1 ders kimlikleri ve sıra dizisi tekil olmalıdır.
