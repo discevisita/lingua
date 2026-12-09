@@ -2373,10 +2373,10 @@ test("Homepage centers the complete LINGUA logo on navy without cropping", () =>
   const html = read("index.html");
   const css = read("css/platform.css");
   const sw = read("sw.js");
-  assert.match(html, /platform\\.css\\?v=5/);
+  assert.match(html, /platform\.css\?v=5/);
   assert.match(css, /background:#061b4b!important/);
   assert.match(css, /object-fit:contain!important;object-position:center!important/);
   assert.match(css, /align-items:center!important;justify-content:center!important/);
   assert.match(sw, /lingua-platform-v176/);
-  assert.match(sw, /platform\\.css\\?v=5/);
+  assert.match(sw, /platform\.css\?v=5/);
 });
