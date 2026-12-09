@@ -2066,9 +2066,9 @@ function buildA1LessonContent(l){
   units.forEach(unit=>{
    const parts=[];
    if(unit?.e)parts.push(unit.e);
-   if(unit?.f)parts.push("Bu yapıyı şu kalıpla kurarsın: "+unit.f+".");
-   if(unit?.c)parts.push(unit.c);
-   if(unit?.m)parts.push(unit.m);
+   if(unit?.f)parts.push("Bu anlamı cümleye yerleştirirken şu yapıyı kullanırsın: "+unit.f+".");
+   if(unit?.c)parts.push("Cümleyi kurarken şu noktaya dikkat et: "+unit.c);
+   if(unit?.m)parts.push("Böylece sık yapılan şu hatadan kaçınırsın: "+unit.m);
    const narrative=joinNarrative(parts);
    if(narrative)paragraphs.push("<p>"+safe(narrative)+"</p>");
   });
