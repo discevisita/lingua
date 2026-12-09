@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+(function(){
 "use strict";
 
 // Read-only audit of the runtime Lexis data, including reviewed shared metadata.
@@ -172,3 +173,4 @@ if (json) {
 
 const structuralIssues = Object.values(report.integrity).reduce((sum, items) => sum + items.length, 0);
 if (structuralIssues) process.exitCode = 1;
+})();
