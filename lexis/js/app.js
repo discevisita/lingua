@@ -123,6 +123,7 @@
    const metadata=reviewedFilterMetadata[normalize(card.front)];
    if(!metadata)return;
    if(metadata.category)card.category=metadata.category;
+   if(Array.isArray(metadata.categories))card.categories=[...new Set([...(Array.isArray(card.categories)?card.categories:[]),...metadata.categories])];
    if(metadata.level)card.level=metadata.level;
    if(Number.isFinite(metadata.frequencyCount)){
     card.frequencyCount=metadata.frequencyCount;
