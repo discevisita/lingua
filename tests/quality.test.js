@@ -3119,6 +3119,7 @@ test("All B1 lessons render each subtopic, separate teaching paragraphs, example
   const lessons = JSON.parse(app.slice(start, end + 1));
   assert.equal(lessons.length, 17);
   for (const lesson of lessons) {
+    assert.ok(!("summary" in lesson), lesson.id + " must not retain unused summary data");
     assert.ok(lesson.units.length > 0);
     for (const unit of lesson.units) {
       for (const field of ["topic", "e", "f", "c", "m", "t"]) {
