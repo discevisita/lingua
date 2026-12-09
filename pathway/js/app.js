@@ -1500,13 +1500,13 @@ function buildB1B2LessonContent(l){
    .filter((term,index,list)=>list.findIndex(other=>other.toLowerCase()===term.toLowerCase())===index)
    .sort((a,b)=>b.length-a.length);
   for(const term of terms){
-   const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,"\\ const explanationParts=[],examples=[],seen=new Set();");
+   const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
    const pattern=new RegExp("(^|[^A-Za-z0-9])("+escaped+")(?=$|[^A-Za-z0-9])","gi");
    html=html.replace(pattern,(match,prefix,word)=>prefix+'<strong class="teaching-term">'+word+'</strong>');
   }
   return html;
  };
- const teachingParagraphs=value=>String(value||"").trim().split(/(?<=[.!?])\\s+(?=[A-ZÇĞİÖŞÜ])/u).filter(Boolean);
+ const teachingParagraphs=value=>String(value||"").trim().split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ])/u).filter(Boolean);
  const addExample=item=>{
   let pair=null;
   if(Array.isArray(item)&&item.length>=2)pair=[item[0],item[1]];
