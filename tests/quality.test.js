@@ -1975,7 +1975,10 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(app,/const semanticGroupsByType=\{noun:semanticWordGroups,verb:\[/);
   assert.match(app,/const text=normalizeSemantic\(card\.front\)/);
   assert.match(app,/const hay=normalizeSemantic\(card\.front\),rule=semanticRules\.find/);
-  assert.match(app,/return null;/);
+  assert.match(app,/return 'Other Verbs';/);
+  assert.match(app,/return card\.semanticGroup\|\|'Other Nouns'/);
+  assert.match(app,/card\.semanticGroup=\(rule\?rule\[0\]:null\)\|\|'Other Nouns'/);
+  assert.match(app,/'Other Verbs'/);
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
