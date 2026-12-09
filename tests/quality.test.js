@@ -2506,8 +2506,8 @@ test("B1 reference headings are separate lessons directly under the B1 level car
     assert.ok(app.includes(heading), "B1 runtime lesson must include " + heading);
   }
   assert.match(app, /const b1TopicLessons=/);
-  assert.match(app, /lessons\.splice\(0,lessons\\.length/);
-  const lessonBlock = app.match(/const b1TopicLessons=(\[[\s\\S]*?\]);\\nlessons\.splice/);
+  assert.match(app, /lessons\.splice\(0,lessons\.length/);
+  const lessonBlock = app.match(/const b1TopicLessons=(\[[\s\S]*?\]);\nlessons\.splice/);
   assert.ok(lessonBlock, "B1 lesson records must be a literal, reviewable list");
   const b1Lessons = JSON.parse(lessonBlock[1]);
   assert.equal(b1Lessons.length, 17, "B1 must contain exactly the 17 approved lesson headings");
