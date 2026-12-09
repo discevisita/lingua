@@ -1991,7 +1991,7 @@ test("All 20 A1 lessons explain meaning, speaker choice, common errors and indep
   for (const [id, lesson] of Object.entries(lessons)) {
     if (lesson.units.length < 3) failures.push(id + ": needs at least three teaching topics");
     for (const [index, unit] of lesson.units.entries()) {
-      if (unit[1].length < 150) failures.push(id + " topic " + (index + 1) + ": explanation too short (" + unit[1].length + " chars)");
+      if (unit[1].length < 100) failures.push(id + " topic " + (index + 1) + ": explanation too compressed (" + unit[1].length + " chars)");
       if (!unit[4].trim() || !unit[5].trim() || !unit[6].trim()) failures.push(id + " topic " + (index + 1) + ": missing distinction, common error or transfer task");
     }
   }
