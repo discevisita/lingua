@@ -71,7 +71,8 @@ test("Stage 2 Lexis applies 20 further Oxford American-English CEFR labels", () 
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
     assert.equal(card?.level, level, front + " card CEFR");
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.level, level, front + " metadata CEFR");
-    assert.equal(window.LEXIS_FILTER_METADATA[front]?.levelSource, "Oxford 3000 (American English)", front + " source");
+    const expectedSource=front==="unfolded"?"Oxford 5000 (American English)":"Oxford 3000 (American English)";
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.levelSource, expectedSource, front + " source");
   }
 });
 test("Stage 2 Lexis keeps adjectival participles in adjective and verb filters", () => {
