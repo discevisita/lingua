@@ -707,8 +707,6 @@ html body>.module-shell{
 .lesson-explanation-window,.lesson-examples-window,.quiz{box-sizing:border-box;margin:14px 0;padding:16px;border:1px solid #52627e;border-radius:14px;background:linear-gradient(145deg,#252f46,#171e2c);box-shadow:0 7px 20px rgba(0,0,0,.16)}
 .lesson-explanation-window>h3,.lesson-examples-window>h3,.quiz>h3{margin:0 0 13px;color:#f5f7ff;font-size:17px;line-height:1.35}
 .lesson-explanation-window>p,.lesson-examples-window>p,.quiz>p{line-height:1.7}
-.lesson-practice-block{border:0;border-top:1px solid #465875;border-radius:0;background:transparent;box-shadow:none;padding:14px 0 0;margin-top:14px}
-.lesson-practice-block h4{font-size:14px;color:#c9d8ef}
 html body>.module-shell>#globalBackButton,
 html body>.module-shell>#courseGrid,
 html body>.module-shell>#lessonDetail{
