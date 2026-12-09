@@ -6,8 +6,11 @@
  const normalize=value=>String(value||'').trim().toLowerCase().replace(/\s+/g,' ');
  const words=window.DECKS.words,existing=new Set(words.map(card=>normalize(card.front)));
  additions.forEach(card=>{const key=normalize(card.front);if(key&&!existing.has(key)){words.push(card);existing.add(key);}});
- const reviewed={hidden:'adjective',toasted:'adjective',dressing:'noun',housekeeping:'noun',hiking:'noun',frustrated:'adjective',refreshed:'adjective',grilled:'adjective',icing:'noun'};
+ const reviewed={"maximum":"adjective","minimum":"adjective","hidden":"adjective","beside":"preposition","toasted":"adjective","dressing":"noun","housekeeping":"noun","cathedral":"noun","chose":"verb","hiking":"noun","frustrated":"adjective","refreshed":"adjective","grilled":"adjective","icing":"noun","dancing":"noun","closed":"adjective","bomb":"noun","note":"noun","shop":"noun","band":"noun","magic":"noun","copy":"noun","warm":"adjective","pregnant":"adjective","treat":"verb","everywhere":"adverb","van":"noun","cup":"noun","taste":"verb","beg":"verb","duty":"noun","tight":"adjective","bottle":"noun","flying":"noun","united":"adjective","moon":"noun","hero":"noun","asleep":"adjective"};
  words.forEach(card=>{const category=reviewed[normalize(card.front)];if(category)card.category=category;});
+ const reviewedLevels={"engineer":"A2","bar":"A1","truck":"A1","upon":"B1","within":"B1","pants":"A1","treat":"B1","van":"B2","tight":"B1"};
+ words.forEach(card=>{const level=reviewedLevels[normalize(card.front)];if(level){card.level=level;card.levelSource='Oxford 3000 (American English)';}});
+ (window.DECKS.sentences||[]).forEach(card=>{if(normalize(card.front)==='towel'){card.level='A2';card.levelSource='Oxford 3000 (American English)';}});
  const counts=new Map(words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US').map(card=>[normalize(card.front),card.frequencyCount]));
  const priority=[...(window.WORD_DISPLAY_PRIORITY||[])],seen=new Set();
  const unique=priority.concat(additions.map(card=>card.front)).filter(front=>{const key=normalize(front);if(!key||seen.has(key))return false;seen.add(key);return true;});
