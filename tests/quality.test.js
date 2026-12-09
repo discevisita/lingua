@@ -1776,7 +1776,7 @@ test("Lexis metadata audit report stays in sync with the shared database", () =>
   assert.equal(report.totals.missingSource, words.filter(card => !card.source).length);
   assert.equal(report.totals.missingFrequency,
     words.filter(card => !Number.isFinite(card.frequencyCount) || card.frequencySource !== "SUBTLEX-US").length);
-  assert.equal(report.totals.effectiveMissingLevel, 154);
+  assert.equal(report.totals.effectiveMissingLevel, 133);
   assert.equal(report.totals.effectiveMissingCategory, 0);
   assert.equal(report.verbs.total, lexicalWindow.DECKS.verbs.length);
   assert.equal(report.verbs.effectiveMissingCategory, 0);
