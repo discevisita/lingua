@@ -2616,6 +2616,39 @@ test("B1 Future Progressive lesson meets the 15-example and 15-question standard
     Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
 });
 
+test("A2 core lessons 1–4 meet the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const a2CoreLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04"]) {
+    const lesson = lessons.find(item => item.id === id);
+    assert.ok(lesson, id + " must remain an A2 lesson");
+    const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+    const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+    assert.equal(examples.length, 15, id + " example count");
+    assert.equal(new Set(examples.map(pair => pair[0])).size, 15, id + " unique examples");
+    assert.equal(questions.length, 15, id + " question count");
+    assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+      Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()), id + " valid questions");
+  }
+});
+
 test("All 17 active B1 lessons meet the minimum practice-content standard", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const b1TopicLessons=");
