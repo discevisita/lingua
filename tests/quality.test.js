@@ -2023,3 +2023,27 @@ test("A1 article and travel quizzes provide unambiguous natural-language context
   const travelQuiz = window.__A1_QUIZ_CHECKS__["a1-18"];
   assert.ok(travelQuiz.some(item => item[0] === "What does 'get off' mean in 'get off the bus'?"));
 });
+
+
+test("A1 possession lesson includes common American have questions alongside have got", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse; window.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const possession = window.__A1_SYSTEMATIC__["a1-07"];
+  assert.match(possession.units[0][1], /I have a car/);
+  assert.match(possession.units[1][1], /Do you have/);
+  assert.match(possession.units[1][1], /don't have/);
+  const usQuestion = window.__A1_QUIZ_CHECKS__["a1-07"].find(item => item[0] === "___ you have a passport?");
+  assert.ok(usQuestion);
+  assert.equal(usQuestion[2], 1);
+  assert.equal(usQuestion[1][1], "Do");
+  assert.match(source, /At sea level, water boils at 100°C/);
+});
