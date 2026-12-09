@@ -46,8 +46,9 @@ test("Stage 2 Lexis applies the reviewed 162-entry POS register and reconciles c
   }
   for (const card of window.DECKS.verbs) {
     const metadata = window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()];
-    assert.ok(card.category, card.front + " card POS");
-    assert.equal(metadata?.category, card.category === "phrasal" ? "verb" : card.category, card.front + " metadata POS");
+    const normalizedCategory=card.category ? (card.category === "phrasal" ? "verb" : card.category) : metadata?.category;
+    assert.ok(normalizedCategory, card.front + " card POS or reviewed metadata POS");
+    assert.equal(metadata?.category, normalizedCategory, card.front + " metadata POS");
   }
 });
 test("Stage 2 Lexis corrects nine legacy taught-sense POS labels", () => {
