@@ -2147,14 +2147,14 @@ test("Every A1 lesson has four distinct, lesson-specific skills and two tasks pe
 test("A1 four-skill renderer keeps Reading and Listening separate and hides Listening transcript initially", () => {
   const source = read("pathway/js/app.js");
   const rendererStart = source.indexOf("function buildFourSkillPractice(l){");
-  const rendererEnd = source.indexOf("\\n\\nfunction buildA1Lesson01Content", rendererStart);
+  const rendererEnd = source.indexOf("\n\nfunction buildA1Lesson01Content", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
-  assert.match(renderer, /<h4>1\\. Reading<\\/h4>/);
-  assert.match(renderer, /<h4>2\\. Listening<\\/h4>/);
-  assert.match(renderer, /<h4>3\\. Speaking<\\/h4>/);
-  assert.match(renderer, /<h4>4\\. Writing<\\/h4>/);
+  assert.match(renderer, /<h4>1\. Reading<\/h4>/);
+  assert.match(renderer, /<h4>2\. Listening<\/h4>/);
+  assert.match(renderer, /<h4>3\. Speaking<\/h4>/);
+  assert.match(renderer, /<h4>4\. Writing<\/h4>/);
   assert.match(renderer, /data-reading-listening-text hidden/);
   assert.match(renderer, /data-skill-answer/);
-  assert.match(source, /const fourSkillHtml=buildFourSkillPractice\\(l\\);/);
+  assert.match(source, /const fourSkillHtml=buildFourSkillPractice\(l\);/);
 });
