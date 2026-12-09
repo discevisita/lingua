@@ -843,7 +843,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(sw.includes("lingua-platform-v184"));
   assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=37"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=38"));
   assert.ok(read("pathway/index.html").includes("app.js?v=83"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -1850,7 +1850,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
   assert.ok(sw.includes("lingua-platform-v184"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=37"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
 
 
@@ -1891,12 +1891,12 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   const html = read("lexis/index.html");
   const app = read("lexis/js/app.js");
   const sw = read("sw.js");
-  assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
+  assert.ok(html.includes("lexis-filter-metadata.js?v=2"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
   assert.ok(sw.includes("lingua-platform-v184"));
-  assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=37"));
+  assert.ok(sw.includes("lexis-filter-metadata.js?v=2"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
 
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
@@ -2016,8 +2016,8 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
 
 test("Lexis POS audit classifies all reviewed entries and applies their subgroups",()=>{
  const html=read("lexis/index.html"),sw=read("sw.js"),audit=read("shared/data/lexis-pos-audit.js"),metadata=read("shared/data/lexis-filter-metadata.js"),app=read("lexis/js/app.js");
- const entries=JSON.parse(audit.match(/entries:(\\[[\\s\\S]*\\])\\};/)[1]);
- const reviewed=JSON.parse(metadata.match(/window\\.LEXIS_FILTER_METADATA=(\\{[\\s\\S]*\\});/)[1]);
+ const entries=JSON.parse(audit.match(/entries:(\[[\s\S]*\])\};/)[1]);
+ const reviewed=JSON.parse(metadata.match(/window\.LEXIS_FILTER_METADATA=(\{[\s\S]*\});/)[1]);
  assert.match(html,/lexis-pos-audit\\.js\\?v=2/);
  assert.match(sw,/lexis-pos-audit\\.js\\?v=2/);
  assert.match(html,/lexis-filter-metadata\\.js\\?v=2/);
