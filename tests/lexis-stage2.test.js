@@ -54,6 +54,11 @@ test("Stage 2 corrects twelve legacy card POS labels and all batch-7 taught sens
   }
   const exampleChecks = {
     allergic: ["I’m allergic to peanuts.", "Yer fıstığına alerjim var."],
+    rack: ["Put your suitcase on the rack above your seat.", "Bavulunu koltuğunun üzerindeki rafa koy."],
+    up: ["Please stand up when your name is called.", "Adın söylendiğinde lütfen ayağa kalk."],
+    nut: ["He has a nut allergy, so he avoids peanut butter.", "Kuruyemişe alerjisi var, bu yüzden fıstık ezmesinden kaçınıyor."],
+    mist: ["A thin mist covered the hills this morning.", "Bu sabah tepeleri ince bir sis kapladı."],
+    cross: ["Look both ways before you cross the street.", "Karşıya geçmeden önce iki yöne de bak."],
     year: ["I was born in the year 1990.", "1990 yılında doğdum."],
     rack: ["Hang your coat on the rack by the door.", "Montunu kapının yanındaki askılığa as."],
     surprise: ["The news surprised everyone.", "Haber herkesi şaşırttı."],
