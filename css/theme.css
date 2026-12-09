@@ -84,24 +84,6 @@ button:not(:disabled):active{transform:translateY(1px)}
 }
 @media(max-width:370px){.module-shell .course-grid{grid-template-columns:1fr}}
 
-/* Clickable LINGUA logo header shared by all learning modules. */
-.module-brand-bar{
-  position:relative;left:50%;width:90vw;max-width:90vw;margin:0 0 18px;padding:0;
-  transform:translateX(-50%);display:flex;align-items:center;justify-content:center;
-  line-height:0;background:#061b4b;border-bottom:1px solid rgba(145,184,255,.22);
-  box-shadow:0 8px 24px rgba(0,0,0,.18)
-}
-.module-brand-bar a{display:flex;align-items:center;justify-content:center;width:min(780px,90vw);height:clamp(112px,24vw,200px);text-align:center;line-height:0;text-decoration:none;overflow:hidden;border-radius:8px}
-.module-brand-bar a:focus-visible{outline:3px solid #9bbaff;outline-offset:-4px}
-.module-brand-bar a:hover img{filter:brightness(1.08)}
-.module-brand-bar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 51%}
-@media(max-width:680px){
-  .module-brand-bar{margin-bottom:14px}
-  .module-brand-bar a{width:min(780px,90vw);height:clamp(112px,24vw,200px)}
-}
-@media(max-width:370px){.module-brand-bar a{width:90vw;height:clamp(100px,27vw,120px)}}
-
-
 /* LINGUA standard top row: controls above a full-size, centered, uncropped logo. */
 .lingua-site-header{width:min(100%,1180px);margin:0 auto clamp(12px,1.8vw,18px);padding:0}
 .lingua-header-rail{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding:0 clamp(4px,1vw,12px);box-sizing:border-box}
@@ -116,7 +98,6 @@ button:not(:disabled):active{transform:translateY(1px)}
 .lingua-logo-link:hover img{filter:brightness(1.06)}
 .lingua-header-back{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:7px 32px!important;border-radius:10px!important;font-size:12px!important;white-space:nowrap}
 .lingua-header-back[hidden]{display:none!important}
-.home-site-header .lingua-header-rail{min-height:38px}
 @media(max-width:680px){
  .lingua-site-header{width:100%;margin-bottom:14px}
  .lingua-header-rail{min-height:34px;padding:0 4px;gap:8px}
@@ -129,25 +110,4 @@ button:not(:disabled):active{transform:translateY(1px)}
  .lingua-logo-link{width:90vw;height:clamp(100px,27vw,120px);padding:5px 10px}
  .lingua-header-rail{gap:5px}
  .lingua-header-back{padding:6px 27px!important;font-size:11px!important}
-}
-
-
-/* Homepage logo artwork must fill the same visible frame as the Pathway reference. */
-.home-site-header .lingua-logo-link{
-  width:min(780px,90vw)!important;
-  height:clamp(112px,24vw,200px)!important;
-  padding:0!important;
-}
-.home-site-header .lingua-logo-link img{
-  width:100%!important;
-  height:100%!important;
-  max-height:none!important;
-  object-fit:cover!important;
-  object-position:center 51%!important;
-}
-@media(max-width:680px){
-  .home-site-header .lingua-logo-link{width:min(780px,90vw)!important;height:clamp(112px,24vw,200px)!important;padding:0!important}
-}
-@media(max-width:370px){
-  .home-site-header .lingua-logo-link{width:90vw!important;height:clamp(100px,27vw,120px)!important}
 }
