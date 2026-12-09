@@ -3459,3 +3459,13 @@ test("A2 temporary-stay assessment keeps its intended answer and rendered feedba
   assert.match(app, /q\.opts\.map\(\(o,j\)=>'<button[^']*data-answer=/);
   assert.match(app, /q\.opts\[q\.a\]/, "wrong-answer feedback must use the same authored answer key");
 });
+
+
+test("A2 temporary-stay assessment preserves the authored answer through rendering and feedback", () => {
+  const app = read("pathway/js/app.js");
+  assert.ok(app.includes('"q":"I\'m only visiting for a few days, so I ___ at my sister\'s this week."'));
+  assert.ok(app.includes('"opts":["stay","am staying","stays"],"a":1'));
+  assert.ok(app.includes("Konuşan kişi yalnızca birkaç günlüğüne başka yerde kalıyor"));
+  assert.match(app, /q\.opts\.map\(\(o,j\)=>'<button[\s\S]*?data-answer=/);
+  assert.match(app, /q\.opts\[q\.a\]/);
+});
