@@ -1417,7 +1417,8 @@ const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders 
 function isPathwayStandardLevel(level){return PATHWAY_STANDARD_LEVELS.includes(level);}
 function buildStandardLessonPanels(explanationContent,examplesContent,summaryContent=""){
  return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'+PATHWAY_LESSON_WINDOWS[0]+'</h3>'+explanationContent+'</section>'+
-  (summaryContent?'<section class="lesson-summary-window inner-study-window" aria-labelledby="lessonSummaryTitle"><h3 id="lessonSummaryTitle">Özet</h3>'+summaryContent+'</section>':"")+\n  '<section class="lesson-examples-window inner-study-window" aria-labelledby="lessonExamplesTitle"><h3 id="lessonExamplesTitle">'+PATHWAY_LESSON_WINDOWS[1]+'</h3>'+examplesContent+'</section>';
+  (summaryContent?'<section class="lesson-summary-window inner-study-window" aria-labelledby="lessonSummaryTitle"><h3 id="lessonSummaryTitle">Özet</h3>'+summaryContent+'</section>':"")+
+  '<section class="lesson-examples-window inner-study-window" aria-labelledby="lessonExamplesTitle"><h3 id="lessonExamplesTitle">'+PATHWAY_LESSON_WINDOWS[1]+'</h3>'+examplesContent+'</section>';
 }
 
 function buildA1Lesson01Content(l){
