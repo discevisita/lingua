@@ -1,50 +1,76 @@
-# B1 — One topic per lesson
+# B1 — Individual Lesson Curriculum
 
-## Governing rule
+**Authoritative source:** the learner-provided B1 topic list and the CEFR level-placement reference screenshot.
+**Core architecture:** all topics appear as separate lessons inside the existing single **B1** level card shown on the Pathway overview. There are no new level cards or combined grammar mega-lessons.
 
-The learner-provided B1 reference screenshot is the authoritative lesson-title and classification source for this revision. **Every listed heading is a separate lesson directly under the B1 level card.** Do not merge headings into a shared unit, workshop, or intermediate navigation screen. The B1 level card opens the ordinary lesson list; selecting a lesson opens its own learning content.
+## Course organisation
 
-The existing Pathway level overview remains the general system: four level cards (A1, A2, B1, B2), each showing its lesson count and description. This revision changes only the B1 lesson list and B1 content. It does not alter A1, A2 or B2.
+- One topic heading = one lesson.
+- All lessons are opened from the existing B1 level card.
+- The B1 overview card's lesson count and completion progress are generated from the active B1 lesson records.
+- Each lesson follows the approved three-window structure: **Konu Anlatımı → Örnekler → Ders Sonu Testi**.
+- Related topics may refer back to one another, but must not be merged into a single lesson.
+- The courseBand metadata distinguishes **B1 temel**, **B1 temel / genişletme**, **B1+**, and **B1+ / B2 geçişi**. These labels do not create additional level cards.
 
 ## Ordered B1 lesson list
 
-| # | Lesson title | Reference classification |
+| # | Separate lesson | Course band |
 |---:|---|---|
-| 1 | Present, Past ve Present Perfect | B1 temel |
-| 2 | Past Perfect Simple | B1 temel |
-| 3 | Present Perfect Progressive | B1 temel / genişletme |
-| 4 | Relative Clauses | B1 temel |
-| 5 | Gerund ve Infinitive | B1 temel |
-| 6 | Passive Voice | B1 temel |
-| 7 | Reported Speech | B1 temel |
-| 8 | Zero, First, Second Conditional | B1 temel |
-| 9 | Future Progressive | B1 temel / genişletme |
-| 10 | Had Better / Would Rather | B1+ |
-| 11 | Perfect Infinitive | B1+ |
-| 12 | Participle Clauses | B1+ |
-| 13 | Causative | B1+ |
-| 14 | Future Perfect | B1+ / B2 geçişi |
-| 15 | Past Perfect Progressive | B1+ / B2 geçişi |
-| 16 | Third Conditional | B1+ / B2 geçişi |
-| 17 | Wishes in the Past | B1+ / B2 geçişi |
+| 1 | Present Simple | B1 temel |
+| 2 | Present Progressive | B1 temel |
+| 3 | Stative Verbs | B1 temel |
+| 4 | Adverbs of Frequency | B1 temel |
+| 5 | Past Simple | B1 temel |
+| 6 | Past Progressive | B1 temel |
+| 7 | Prepositions of Time | B1 temel |
+| 8 | Present Perfect Simple | B1 temel / genişletme |
+| 9 | Present Perfect Progressive | B1 temel / genişletme |
+| 10 | Comparisons | B1 temel |
+| 11 | Future: Will ve Be Going To | B1 temel |
+| 12 | Future Progressive | B1 temel / genişletme |
+| 13 | Future Perfect | B1+ / B2 geçişi |
+| 14 | Must, Have To ve Need To | B1 temel |
+| 15 | Defining Relative Clauses | B1 temel |
+| 16 | Non-defining Relative Clauses | B1 temel / genişletme |
+| 17 | Zero Conditional | B1 temel |
+| 18 | First Conditional | B1 temel |
+| 19 | Second Conditional | B1 temel |
+| 20 | Articles: A, An, The ve Zero Article | B1 temel |
+| 21 | Past Perfect Simple | B1 temel |
+| 22 | Past Perfect Progressive | B1+ / B2 geçişi |
+| 23 | Time Linkers | B1 temel |
+| 24 | Had Better | B1+ |
+| 25 | Would Rather | B1+ |
+| 26 | Should + Present Infinitive | B1 temel |
+| 27 | Should + Perfect Infinitive | B1+ |
+| 28 | May, Might, Could ve Must | B1 temel / genişletme |
+| 29 | Present and Perfect Infinitive | B1+ |
+| 30 | Clauses of Concession | B1+ |
+| 31 | Passive Voice 1: Temel Edilgen Yapı | B1 temel |
+| 32 | Present Participle | B1+ |
+| 33 | Participle Clauses | B1+ / B2 geçişi |
+| 34 | Infinitives and -ing Forms | B1 temel |
+| 35 | Passive Voice 2: Modal ve Perfect Passive | B1+ |
+| 36 | Causative: Have / Get Something Done | B1+ |
+| 37 | Infinitive of Purpose ve For + -ing | B1 temel / genişletme |
+| 38 | Reported Speech | B1 temel / genişletme |
+| 39 | Wishes and Unreal Past | B1+ |
+| 40 | Clauses of Result | B1+ |
+| 41 | Third Conditional | B1+ / B2 geçişi |
+| 42 | Wishes in the Past | B1+ / B2 geçişi |
 
-The classification labels above are preserved from the supplied reference. They are course-planning labels, not independent CEFR certification claims.
+## Teaching and assessment rules
 
-## Lesson content contract
+Each lesson must teach its own heading as a complete, independent learning objective. The explanation should establish the communicative purpose, meaning, form, natural context, contrast with likely confusions and a practical transfer task. Examples must be natural contemporary American English with accurate Turkish equivalents. The end-of-lesson test must assess that lesson's target, with one defensible correct answer and feedback that explains why.
 
-Each of the 17 lessons must independently contain the same three approved windows:
+The CEFR band is a curriculum placement guide, not a certificate. Topics marked B1+ or B1+/B2 transition remain visible as separate lessons under the B1 card because that is the requested course architecture; they should be taught with prerequisite scaffolding and must not be used alone to claim B1 mastery.
 
-1. **Konu Anlatımı** — communicative purpose, meaning, form, contextual contrast, common Turkish-speaker error and a guided production task.
-2. **Örnekler** — natural English examples with faithful Turkish equivalents and working translation reveal controls.
-3. **Ders Sonu Testi** — lesson-specific questions with valid answer keys and explanatory feedback.
+## Implementation safeguards
 
-A lesson may refer back to another lesson as a prerequisite or contrast, but it must not absorb that topic into its own title or lesson content as a substitute for a separate lesson.
-
-## Implementation and preservation
-
-- Reuse stable IDs for topics that already had a matching B1 lesson ID so learner progress remains attached where possible.
-- Give newly introduced lesson topics stable, unique IDs.
-- The B1 card's displayed lesson count is generated from the active B1 lesson records.
-- The B1 teaching-order array must contain exactly these 17 lesson IDs in the order above, with no duplicates or missing records.
-- Keep the standard Pathway level-card overview and direct lesson-list navigation.
-- Do not modify A1, A2 or B2 as part of this B1 revision.
+- Keep the existing Pathway overview and the four level cards (A1, A2, B1, B2).
+- Do not create separate cards for B1+ or B2-transition topics.
+- Do not combine separate source headings into a single lesson.
+- Preserve A1, A2 and B2 lesson content and learner progress keys.
+- Keep B1 lesson IDs stable where an existing lesson already represented the same topic; use durable new IDs only for genuinely new separate topics.
+- Keep the three approved lesson windows and the existing shared learning-progress store.
+- Reconcile the B1 dashboard lesson count, lesson order and completion progress against the active B1 records.
