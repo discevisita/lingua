@@ -6,12 +6,12 @@ Counts are from the Stage 2 branch's current shared data source, including its r
 
 | Collection | Records | Missing CEFR after metadata fallback | Missing inline category |
 |---|---:|---:|---:|
-| Words | 1,658 | 154 | 1,078 |
+| Words | 1,658 | 122 | 1,077 |
 | Verbs / verb patterns | 569 | 316 | 545 |
 | Full sentences | 1,788 | 1,783 | 1,788 |
 | Spoken supplement | 262 | 45 | 0 |
 | Daily patterns | 521 | 0 | 0 |
-| Context vocabulary | 1,280 | 732 | 1,276 |
+| Context vocabulary | 1,280 | 703 | 1,276 |
 | Basic structures | 66 | 0 | 0 |
 | Pronouns | 35 | 0 | 35 |
 
@@ -26,6 +26,10 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 - All 1,649 word cards with SUBTLEX-US raw counts are ordered by descending raw count. The nine word cards without a corpus count retain their reviewed positions; phrase entries keep their separate order.
 
 - Stage 2 overlays currently produce zero inline-card/shared-metadata POS or CEFR mismatches across words, verbs, sentences and spoken supplement; regression tests protect this invariant.
+
+## Cambridge CEFR fallback — 9 December 2026
+
+For headwords not assigned a source-verified level by the Oxford lists, a small set of exact-sense Cambridge dictionary levels was added with provenance retained in `levelSource`: `jealous` B2 (the card example now specifies jealousy of another person's success), `drawer` A2, `suitcase` A2, `exhausted` B1, `waitress` A1, `luggage` A2, `sunset` B1, `kindness` B2, `tray` B2, `wallet` A2 and `cough` B1. These assignments use the Cambridge sense labels and do not infer CEFR from frequency. The current unresolved word-card CEFR gap is 122, down from 154.
 
 ## Duplicate and identity checks
 
@@ -43,7 +47,7 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 
 ## Remaining editorial release gates — not safe to auto-fill
 
-After applying source-reviewed metadata fallbacks, CEFR remains unassigned for 154 word cards, 316 verb/pattern cards, 1,783 sentence cards, 45 spoken-supplement cards and 732 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. Inline category fields remain blank in many legacy records, although runtime filters resolve the word, verb and spoken collections; sentence and Context category coverage still need editorial work.
+After applying source-reviewed metadata fallbacks, CEFR remains unassigned for 122 word cards, 316 verb/pattern cards, 1,783 sentence cards, 45 spoken-supplement cards and 703 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. Inline category fields remain blank in many legacy records, although runtime filters resolve the word, verb and spoken collections; sentence and Context category coverage still need editorial work.
 
 A complete bilingual native-speaker proofread of every card and every story is not certified by structural tests. Exact SUBTLEX-US numeric frequencies are also not stored in the priority array. These are editorial/data-provenance tasks and remain open until supported by traceable source evidence and review.
 
