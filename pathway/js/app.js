@@ -1171,6 +1171,21 @@ for(const lesson of b1TopicLessons){
  topicClarity[lesson.id]=lesson.units.map(unit=>unit.c);
  topicCoaching[lesson.id]=lesson.units.map(unit=>[unit.c,unit.m]);
 }
+for(const [index,lesson] of b1TopicLessons.entries()){
+ const unit=lesson.units[0];
+ const others=b1TopicLessons.filter((item,i)=>i!==index);
+ const distractor=(field)=>others.map(item=>item.units[0][field]).filter(Boolean).slice(0,2);
+ const wrongForms=["have/has + V3","be + V3","will + V1","had + V3","would + V1","have/has been + V-ing"].filter(form=>form!==unit.f);
+ lesson.quiz=[
+  {q:"Which form belongs to "+lesson.title+"?",opts:[unit.f,wrongForms[0],wrongForms[1]],a:0,why:"Bu dersin hedef yapısı: "+unit.f+"."},
+  {q:"What is the main communicative purpose of "+lesson.title+"?",opts:[lesson.goal,...distractor("goal")],a:0,why:unit.c},
+  {q:"Which common mistake should you avoid?",opts:[unit.m,...distractor("m")],a:0,why:unit.m},
+  {q:"Which decision helps you choose the structure correctly?",opts:[unit.c,...distractor("c")],a:0,why:unit.c},
+  {q:"Which task practises the target structure in context?",opts:[unit.t,...distractor("t")],a:0,why:unit.t},
+  {q:"Which rule is central to this lesson?",opts:[unit.e,...distractor("e")],a:0,why:unit.e}
+ ];
+ quizExtension[lesson.id]=[];
+}
 quizExtension["b1-new-perfect-infinitive"]=[
  {q:"She seems ___ the appointment.",opts:["to have forgotten","to has forgotten","to have forget"],a:0,why:"Perfect infinitive: to have + V3; forget fiilinin V3 biçimi forgotten."},
  {q:"Which form refers to an event before the main verb?",opts:["to have finished","to finish tomorrow","finishing now"],a:0,why:"To have finished, ana fiilin zamanından önce tamamlanmış eylemi gösterir."},
