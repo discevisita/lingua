@@ -3356,5 +3356,5 @@ test("B1 lesson content uses neutral American English rather than British-specif
 
 test("Pathway badge opens the Pathway level homepage instead of leaving the module", () => {
   const html = read("pathway/index.html");
-  assert.match(html, /<a class="pathway-context-badge" href="\\.\\/" aria-label="Pathway ana sayfasına dön">Pathway<\\/a>/);
+  assert.match(html, /<a class="pathway-context-badge" href="\.\/" aria-label="Pathway ana sayfasına dön">Pathway<\/a>/);
 });
