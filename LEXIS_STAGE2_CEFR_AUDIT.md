@@ -5,7 +5,7 @@
 
 ## Verified corrections
 
-The following six additional cards now use CEFR levels from the official American-English Oxford 3000 list:
+The following 20 additional cards now use CEFR levels from the official American-English Oxford 3000/5000 lists:
 
 | Card | CEFR | Oxford headword used |
 |---|---:|---|
@@ -24,7 +24,7 @@ The following six additional cards now use CEFR levels from the official America
 | fitted | A2 | fit |
 | shining | B1 | shine |
 | disliked | B1 | dislike |
-| unfolded | B2 | unfold |
+| unfolded | B2 | unfold (Oxford 5000) |
 | removed | A2 | remove |
 | marked | A2 | mark |
 | disagreed | A2 | disagree |
