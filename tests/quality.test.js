@@ -2111,11 +2111,11 @@ test("A1 article and travel quizzes provide unambiguous natural-language context
   const indefiniteApple = articleQuiz.find(item => item[0].startsWith("I need"));
   assert.match(indefiniteApple[0], /any apple is fine/);
   assert.deepEqual(Array.from(indefiniteApple[1]), ["a", "an", "the"]);
-  assert.equal(indefiniteApple[2], 1);
+  assert.equal(indefiniteApple[1][indefiniteApple[2]], "an");
   const university = articleQuiz.find(item => item[0].includes("university"));
   assert.match(university[0], /hasn't chosen one yet/);
   assert.deepEqual(Array.from(university[1]), ["an", "a", "the"]);
-  assert.equal(university[2], 1);
+  assert.equal(university[1][university[2]], "a");
   const travelQuiz = window.__A1_QUIZ_CHECKS__["a1-18"];
   assert.ok(travelQuiz.some(item => item[0] === "What does 'get off' mean in 'get off the bus'?"));
 });
@@ -2139,7 +2139,7 @@ test("A1 possession lesson includes common American have questions alongside hav
   assert.match(possession.units[1][1], /don't have/);
   const usQuestion = window.__A1_QUIZ_CHECKS__["a1-07"].find(item => item[0] === "___ you have a passport?");
   assert.ok(usQuestion);
-  assert.equal(usQuestion[2], 1);
+  assert.equal(usQuestion[1][usQuestion[2]], "Do");
   assert.equal(usQuestion[1][1], "Do");
   assert.match(source, /At sea level, water boils at 100°C/);
   const scienceQuestion = window.__A1_QUIZ_CHECKS__["a1-01"].find(item => item[0].includes("water"));
@@ -2654,6 +2654,9 @@ test("All 20 active A1 lessons meet the 15-example and 15-question standard", ()
     assert.ok(questions.length >= 15, id + " needs at least 15 assessment questions");
     assert.ok(questions.every(question => question[0] && question[1]?.length === 3 &&
       Number.isInteger(question[2]) && question[2] >= 0 && question[2] < 3 && question[3]?.trim()), id + " questions need three options, one valid key and feedback");
+    const answerPositions = [0, 1, 2].map(position => questions.filter(question => question[2] === position).length);
+    assert.deepEqual(answerPositions, questions.length === 16 ? [6, 5, 5] : [5, 5, 5],
+      id + " must distribute correct answers evenly across A, B and C");
   }
 });
 
@@ -2687,6 +2690,8 @@ test("All 22 A2 core lessons meet the 15-example and 15-question standard", () =
     assert.equal(questions.length, 15, id + " question count");
     assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
       Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()), id + " valid questions");
+    assert.deepEqual([0, 1, 2].map(position => questions.filter(q => q.a === position).length), [5, 5, 5],
+      id + " must distribute correct answers evenly across A, B and C");
   }
 });
 
