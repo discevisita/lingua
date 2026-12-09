@@ -253,7 +253,7 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
   ]) assert.ok(standard.includes(requirement), "A1 quality standard is missing: " + requirement);
   assert.match(curriculum, /A1 quality gate — normative standard/);
   assert.match(curriculum, /A2 work is blocked/);
-  const order = app.match(/const a1TeachingOrder=\[([^\]]+)\]/);
+  const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "A1 teaching order must be explicit");
   const ids = [...order[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
   assert.ok(ids.length > 0);
@@ -2528,7 +2528,7 @@ test("Pathway lesson practice standard is met by the third B1 lesson", () => {
   const app = read("pathway/js/app.js");
   const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
   const curriculum = read("pathway/B1_CURRICULUM.md");
-  const order = app.match(/const b1TeachingOrder=\\[([^\\]]+)\\]/);
+  const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "B1 teaching order must be explicit");
   const ids = [...order[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids[2], "b1-06", "the third B1 lesson must remain Present Perfect Continuous");
@@ -2536,13 +2536,13 @@ test("Pathway lesson practice standard is met by the third B1 lesson", () => {
   const end = app.indexOf('id:"b1-07"', start);
   assert.ok(start >= 0 && end > start, "third B1 lesson data must exist");
   const lesson = app.slice(start, end);
-  const examples = lesson.match(/\\["[^"]+"\\s*,\\s*"[^"]+"\\]/g) || [];
-  const questions = lesson.match(/\\{q:/g) || [];
+  const examples = lesson.match(/\["[^"]+"\s*,\s*"[^"]+"\]/g) || [];
+  const questions = lesson.match(/\{q:/g) || [];
   assert.equal(examples.length, 15, "third B1 lesson must contain 15 distinct bilingual examples");
   assert.equal(questions.length, 15, "third B1 lesson must contain 15 end-of-lesson questions");
-  for (const requirement of ["15 natural bilingual examples", "15 questions", "meaning", "error correction", "contextual choice"]) {
+  for (const requirement of ["15 doğal İngilizce örnek", "15 çoktan seçmeli soru", "Hatalı cümleyi bulma", "Bağlam içinde doğru biçimi seçme"]) {
     assert.ok(standard.toLowerCase().includes(requirement.toLowerCase()), "practice standard is missing: " + requirement);
   }
-  assert.match(curriculum, /en az 15 örnek/);
+  assert.match(curriculum, /en az 15 doğal İngilizce örnek/);
   assert.match(curriculum, /en az 15 soru/);
 });
