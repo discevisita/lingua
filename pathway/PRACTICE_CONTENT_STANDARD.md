@@ -7,9 +7,10 @@
 ## Ders pencereleri ve konu anlatımı
 
 - A1, A2 ve B1 dersleri yalnızca üç ana pencereden oluşur: **Konu Anlatımı, Örnekler ve Ders Sonu Testi**. Ayrı bir özet penceresi oluşturulmaz.
-- B1 konu anlatımında onaylı her alt konu kendi başlığı altında, ayrı ve anlaşılır paragraflarla öğretilir. Paragraflar yalnızca kuralı sıralamaz; yapının anlamını, neden seçildiğini, kullanım bağlamını ve benzer yapılardan farkını açıklar.
-- Konuda öğretilen İngilizce kelimeler, bağlaçlar ve kalıplar açıklama içinde belirgin biçimde vurgulanır. Formül, kullanım bağlamı ve sık yapılan hata açıklamayı destekler; konu anlatımının yerini almaz.
-- Gereksiz özet, tekrar eden tanım ve ezber listeleri kullanılmaz. Her paragraf kendi alt konusuna hizmet eder.
+- A1, A2 ve B1 konu anlatımlarında her alt konu kendi başlığı altında, ayrı ve anlaşılır paragraflarla öğretilir. A1/A2'de her dersin onaylı konu başlıkları; B1'de 17 dersin her birindeki alt konu başlıkları korunur.
+- Paragraflar yalnızca kuralı sıralamaz; yapının anlamını, neden seçildiğini, doğal kullanım bağlamını ve benzer yapılardan farkını açıklar. Öğretim, öğrencinin gerçek bir konuşmada hangi ifadeyi neden seçeceğini anlamasını sağlar.
+- Konuda öğretilen İngilizce kelimeler, zamirler, yardımcı fiiller, zaman ifadeleri, bağlaçlar ve kalıplar açıklama içinde belirgin biçimde vurgulanır. Formül, kullanım farkı ve sık yapılan hata açıklamayı destekler; ezber listesine dönüşmez.
+- Gereksiz özet, tekrar eden tanım ve ezber listeleri kullanılmaz. Her paragraf kendi alt konusuna hizmet eder; örnekler ayrı pencerede kalır.
 - B2 konu listesi kullanıcı tarafından onaylandıktan sonra aynı üç pencereli yapı ve konu anlatımı yaklaşımı uygulanır.
 
 ## 1. Örnekler penceresi
