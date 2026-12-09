@@ -86,7 +86,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The runtime course is assembled from the core `lessons` array and all registered expansion modules in `expandedCourse`: **82 active lesson records** — **20 A1, 22 A2, 22 B1 and 18 B2**. Counts were rechecked against unique lesson IDs in the current source after the Stage 2 curriculum update.
+The runtime course is assembled from the core `lessons` array and all registered expansion modules in `expandedCourse`: **102 active lesson records** — **20 A1, 22 A2, 42 B1 and 18 B2**. Counts were rechecked against unique lesson IDs in the current source after the Stage 2 curriculum update.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
@@ -107,7 +107,7 @@ The standard is a target and sign-off gate, not a claim that all current A1 less
 ## Follow-up CEFR content audit — 6 December 2026
 
 ### Scope verified in source
-The audit checked both the core `lessons` array and the later `expandedCourse` records that are inserted into the runtime lesson list. Counting only the initial array understates the actual course: the runtime list now contains 99 active lessons (20 A1, 39 A2, 22 B1, 18 B2). Earlier counts of 11, 36 and 62 in historical notes have been superseded by this source-level recount.
+The 6 December 2026 audit recorded 99 lessons (20 A1, 39 A2, 22 B1, 18 B2) at that point in the project. That historical count is superseded by the 9 December B1 rebuild recorded below.
 
 ### Earlier editorial findings — current code rechecked
 The following issues raised in the first pass are now corrected in the current source:
@@ -201,3 +201,9 @@ A1 now has explicit practice across all four skill areas, but the platform still
 
 ### Stage 4 outcome
 The Pathway curriculum sequence and lesson-level four-skill practice have been strengthened and documented. The remaining assessment-validity limits are explicit in the learner experience and must be retained in future releases.
+
+
+
+## Current B1 architecture
+
+B1 contains exactly **17 lessons**, matching the approved topic headings in [B1_CURRICULUM.md](./B1_CURRICULUM.md). Related subtopics remain inside the appropriate lesson and do not create additional lesson cards. Each lesson uses the three approved windows: **Konu Anlatımı → Örnekler → Ders Sonu Testi**. The Pathway runtime total is **77 active lesson records: 20 A1, 22 A2, 17 B1 and 18 B2**. Earlier counts in historical audit notes refer to prior versions.

@@ -1,67 +1,61 @@
-# B1 — Systematic Curriculum Rebuild
+# B1 Müfredatı — 17 derslik kesin yapı
 
-**Source basis:** the learner-provided B1 topic list (9 December 2026).  
-**Design rule:** merge topics by communicative function and prerequisite knowledge, not by superficial similarity. Preserve all existing lesson IDs, progress keys, quiz history and the shared Lexis database.
+## Bağlayıcı kural
 
-## Curriculum architecture
+Kullanıcının onayladığı B1 ana konu listesi **tam 17 başlıktan** oluşur. Pathway ana ekranındaki B1 kartına dokunulduğunda bu 17 ders doğrudan listelenir. Her başlık tek bir ders kartıdır; alt konular ayrı ders kartlarına bölünmez. İlişkili alt konular ilgili dersin konu anlatımı ve örneklerinde alt başlıklar olarak işlenir.
 
-The source list is reorganised into the following coherent units. Closely related forms are taught together, but their meanings are contrasted explicitly. A topic is not repeated as a separate lesson unless the later lesson adds a new communicative purpose or a higher level of complexity.
+## B1 ders sıralaması
 
-| Unit | Integrated title | Topics grouped from the source list | Teaching purpose |
-|---|---|---|---|
-| 1 | Present time, habits and states | Present Simple; Present Progressive; stative verbs; adverbs of frequency | Describe routines, current/temporary activity and changing situations; distinguish states from actions. |
-| 2 | Past events and narrative time | Past Simple; Past Progressive; Past Perfect Simple; Past Perfect Progressive; time prepositions; time linkers | Build a clear timeline, distinguish background/action/completed-before-another-past-event, and narrate duration. |
-| 3 | Experience, result and duration up to now | Present Perfect Simple; Present Perfect Progressive | Contrast completed result/experience with ongoing or recently visible activity; use for/since and time reference accurately. |
-| 4 | Plans, predictions and future viewpoints | will; going to; Future Progressive; Future Perfect | Choose a future form according to intention, evidence, arrangement, schedule, activity in progress or completion by a future point. |
-| 5 | Modals for advice, obligation, possibility and preference | must; have to; need to; may; might; could; had better; would rather; should + present infinitive; should + perfect infinitive; present and perfect infinitives | Express degrees of certainty, duty, advice, regret/criticism and preference; distinguish present/future reference from past evaluation. |
-| 6 | Real, possible and unreal conditions | Zero, First, Second and Third Conditionals; wishes and unreal past; wishes in the past | Move from facts to real future possibilities and hypothetical/past counterfactual situations. Third Conditional and past wishes are introduced as a carefully scaffolded B1+ extension. |
-| 7 | Comparing and identifying things precisely | Comparisons; articles (a/an, the, zero article) | Compare people/things and make clear whether a noun is general, new, known or specific. |
-| 8 | Relative and participle clauses | Defining and non-defining relative clauses; present participle; participle clauses | Add identifying and non-essential information, then compress familiar clause patterns without losing the relationship between ideas. |
-| 9 | Verb patterns and purpose | Infinitives; perfect infinitives; -ing forms; infinitive of purpose; for + -ing | Choose the form after verbs/adjectives and express purpose; distinguish a purpose infinitive from a gerund after a preposition. |
-| 10 | Passive meaning and causative structures | Passive Voice 1 and 2; causative | Shift focus from agent to action/result, extend passive forms, and explain when someone arranges for a service to be done. |
-| 11 | Reporting what people say and ask | Reported speech | Report statements, questions and requests; manage pronouns, tense choices and time/place expressions according to context. |
-| 12 | Linking complex ideas | Time linkers; clauses of concession; clauses of result | Connect events and arguments with accurate time, contrast and consequence relationships. |
-| 13 | Integrated communication and text organisation | Recycle the grammar above in speaking, reading, listening and writing | Use the forms to tell stories, explain choices, give opinions and write coherent messages rather than practise isolated transformations. |
+| Sıra | Ders başlığı |
+|---:|---|
+| 1 | Present, Past ve Present Perfect |
+| 2 | Past Perfect Simple |
+| 3 | Present Perfect Progressive |
+| 4 | Relative Clauses |
+| 5 | Gerund ve Infinitive |
+| 6 | Passive Voice |
+| 7 | Reported Speech |
+| 8 | Zero, First, Second Conditional |
+| 9 | Future Progressive |
+| 10 | Had Better / Would Rather |
+| 11 | Perfect Infinitive |
+| 12 | Participle Clauses |
+| 13 | Causative |
+| 14 | Future Perfect |
+| 15 | Past Perfect Progressive |
+| 16 | Third Conditional |
+| 17 | Wishes in the Past |
 
-## Recommended progression
+## Ders içeriği standardı
 
-1. Establish present-time reference and state/action contrasts (Unit 1).
-2. Build a reliable past timeline before adding perfect forms (Unit 2).
-3. Contrast present-perfect result and duration (Unit 3).
-4. Extend the same time-reference logic to future viewpoints (Unit 4).
-5. Teach modal meaning by strength and time reference (Unit 5).
-6. Teach conditionals from factual to counterfactual (Unit 6).
-7. Strengthen noun reference and comparison (Unit 7).
-8. Teach clause expansion before clause compression (Unit 8).
-9. Teach verb patterns through meaning and complementation (Unit 9).
-10. Teach passive before causative (Unit 10).
-11. Teach reporting after learners can manage tense and pronoun reference (Unit 11).
-12. Consolidate sentence relations and discourse (Unit 12).
-13. Require integrated production (Unit 13).
+Her ders, Pathway genel sistematiğine uygun olarak yalnızca şu üç ana pencereyi kullanır:
 
-## Editorial contract for every B1 lesson
+1. **Konu Anlatımı** — konu ve alt konuların anlamı, kullanım amacı, yapı ve kelime dizilişi, gerekli karşılaştırmalar, yaygın hatalar ve yönlendirilmiş üretim.
+2. **Örnekler** — doğal İngilizce örnekler ve doğru Türkçe karşılıkları; Türkçe göster/gizle kontrolü.
+3. **Ders Sonu Testi** — ilgili dersin konularına dayanan altı soru ve açıklamalı geri bildirim.
 
-Each lesson's **Konu Anlatımı** must follow this logic:
+Alt konu başlıkları dersin içinde açıklanabilir; fakat B1 ana ders listesinde 17'den fazla kart oluşturulamaz.
 
-1. A realistic communicative situation and what the learner needs to express.
-2. Meaning and speaker intention before grammar terminology.
-3. Form and word order, with affirmative, negative and question forms where relevant.
-4. Contextual contrast with the nearest confusing structure.
-5. Natural contemporary American-English examples with faithful Turkish equivalents.
-6. A Turkish-speaker alert explaining why a likely error occurs.
-7. A short decision rule and guided transfer to real communication.
+## Alt konu yerleşimi
 
-The **Örnekler** window contains the model sentences and their Turkish equivalents, separately from the explanation. The **Ders Sonu Testi** checks meaning-in-context, form and choice; distractors must not be defensible in the supplied context.
+- **Present, Past ve Present Perfect:** Present Simple, Present Progressive, stative verbs, frequency adverbs, Past Simple, Past Progressive, time prepositions, Present Perfect Simple ve zaman/karşılaştırma destekleri.
+- **Past Perfect Simple:** Past Perfect kullanımı ve geçmişte olay sıralaması.
+- **Present Perfect Progressive:** Süreç ve süre vurgusu.
+- **Relative Clauses:** Defining ve non-defining relative clauses.
+- **Gerund ve Infinitive:** -ing / to-infinitive seçimi ve amaç bildiren infinitive / for + -ing.
+- **Passive Voice:** Temel passive, modal passive ve perfect passive.
+- **Reported Speech:** Bildirilen ifadeler ve sorular.
+- **Zero, First, Second Conditional:** Üç koşul yapısı; bağlamı tamamlayan concession/result clause örnekleri.
+- **Future Progressive:** Gelecekte belirli bir anda devam ediyor olacak eylemler.
+- **Had Better / Would Rather:** Güçlü tavsiye, tercih ve ilişkili should kalıpları.
+- **Perfect Infinitive:** Perfect infinitive ve geçmişe dönük modal çıkarım.
+- **Participle Clauses:** Present participle ve kısaltılmış participle clauses.
+- **Causative:** Have/get something done.
+- **Future Perfect:** Gelecekte belirli bir zamana kadar tamamlanma.
+- **Past Perfect Progressive:** Geçmiş referans noktasına kadar süren eylem.
+- **Third Conditional:** Geçmişte gerçekleşmemiş koşul ve sonuç.
+- **Wishes in the Past:** Geçmiş pişmanlık ve unreal past kullanımı.
 
-## Scope and level calibration
+## Koruma
 
-The learner's source list includes several structures that are often treated as B1+ or early B2 depending on the course framework (notably Future Perfect, Past Perfect Progressive, Third Conditional, past wishes, perfect infinitives and participle clauses). They are retained because they are explicitly requested, but introduced with clear prerequisites, limited functions and realistic contexts. Their presence must not be used by itself to claim that a learner has achieved B1 or B2.
-
-## Implementation safeguards
-
-- Keep stable IDs and existing learner progress.
-- Do not change A1, A2 or B2 content while rebuilding B1.
-- Keep the three approved learner windows: **Konu Anlatımı → Örnekler → Ders Sonu Testi**.
-- Do not duplicate a topic across multiple lessons without a stated retrieval, contrast or extension purpose.
-- Preserve all existing formative assessment records and revise only where an answer or explanation becomes inconsistent with the rebuilt teaching.
-- Verify every source-list topic against the final lesson map before sign-off.
+A1, A2 ve B2 müfredatları bu düzenlemenin kapsamı dışındadır ve değiştirilmez. B1 kartının ders sayısı aktif B1 kayıtlarından **17** olarak hesaplanır. B1 ders kimlikleri ve sıra dizisi tekil olmalıdır.
