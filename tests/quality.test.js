@@ -2518,3 +2518,16 @@ test("Lexis word-card inline POS and CEFR metadata have no conflicts",()=>{
  assert.deepEqual(posConflicts.map(card=>card.front),[]);
  assert.deepEqual(levelConflicts.map(card=>card.front),[]);
 });
+
+
+test("Lexis Oxford batch-7 cards are included in descending SUBTLEX-US display priority",()=>{
+ const sandbox={window:{}};
+ vm.runInNewContext(read("shared/data/language-data.js"),sandbox,{timeout:10000});
+ const words=sandbox.window.DECKS.words,priority=sandbox.window.WORD_DISPLAY_PRIORITY;
+ const batch=words.filter(card=>card.expansionBatch==="2026-12-08-07");
+ assert.equal(batch.length,25);
+ const rank=new Map(priority.map((front,index)=>[String(front).toLowerCase(),index]));
+ const ordered=batch.slice().sort((a,b)=>b.frequencyCount-a.frequencyCount);
+ for(const card of batch)assert.ok(rank.has(card.front.toLowerCase()),card.front+" must be ranked");
+ for(let i=1;i<ordered.length;i++)assert.ok(rank.get(ordered[i-1].front.toLowerCase())<rank.get(ordered[i].front.toLowerCase()),"Batch-7 priority must follow SUBTLEX-US counts");
+});
