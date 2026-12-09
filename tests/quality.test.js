@@ -2275,3 +2275,21 @@ test("A1 demonstrative and preposition questions state the spatial context", () 
   assert.ok(window.__A1_QUIZ_CHECKS__["a1-05"].some(item => item[0] === "___ are my keys here."));
   assert.ok(window.__A1_QUIZ_CHECKS__["a1-10"].some(item => item[0].includes("on its top surface")));
 });
+
+
+test("A1 any-question context makes the intended neutral quantity choice clear", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const question = window.__A1_QUIZ_CHECKS__["a1-14"].find(item => item[0].includes("milk"));
+  assert.equal(question[0], "Do you have ___ milk at all?");
+  assert.equal(question[1][question[2]], "any");
+});
