@@ -1287,6 +1287,35 @@ const a1QuizChecks={
 "a1-03":[["Complete: I'm from Ankara and I ___ in Istanbul.",["live","lives","living"],0,"I öznesiyle Simple Present fiili yalın kullanılır."],["Choose the polite request.",["Could you help me, please?","You help now.","Could you to help me?"],0,"Could you sonrasında yalın fiil gelir."],["Ask for the price of two items.",["How much are these?","How much is these?","How many are these money?"],0,"These çoğul olduğu için are kullanılır."],["Complete: We ___ at the hotel last night.",["was","were","are"],1,"We ile geçmiş be biçimi were kullanılır."],["Which sentence describes a current action?",["I work every day.","I'm working right now.","I worked yesterday."],1,"Right now devam eden eylemi Present Continuous ile anlatır."],["I usually ___ to work, but yesterday I ___ the bus.",["drive / took","drove / take","drives / took"],0,"Usually alışkanlık için Simple Present drive, yesterday için Past Simple took kullanılır."]]]
 };
 
+const a1SixthQuizChecks={
+"a1-09":["Complete the introduction: I'm ___ Seattle.",["from","at","to"],0,"From ile kişinin nereli olduğu belirtilir."],
+"a1-06":["Choose the correct sentence.",["She is my sister.","Her is my sister.","Hers is my sister."],0,"İsimden önce iyelik sıfatı my/her gibi biçimler kullanılır; she özne zamiridir."],
+"a1-11":["There are three ___ in the room.",["person","people","peoples"],1,"Person sözcüğünün yaygın düzensiz çoğulu people'dır."],
+"a1-05":["Which phrase describes one nearby item?",["these book","this book","those book"],1,"Yakındaki tekil isim this ile kullanılır."],
+"a1-07":["Choose the correct negative with have got.",["She hasn't got a car.","She doesn't got a car.","She isn't got a car."],0,"Have got olumsuzu has/have + not + got biçimindedir."],
+"a1-10":["There ___ any milk in the fridge.",["isn't","aren't","don't"],0,"Milk sayılamayan tekil isim gibi ele alınır; there isn't kullanılır."],
+"a1-01":["My parents ___ in a hospital.",["works","work","working"],1,"Çoğul özneyle Simple Present olumlu cümlede fiil yalın biçimdedir."],
+"a1-08":["___ he work on Saturdays?",["Do","Does","Is"],1,"He öznesiyle Simple Present sorusu does ile kurulur; ana fiil yalın kalır."],
+"a1-15":["I enjoy ___ with my friends.",["cook","cooking","to cooking"],1,"Enjoy fiilinden sonra -ing biçimi kullanılır."],
+"a1-02":["Listen! The baby ___.",["cries","is crying","cry"],1,"Listen! bağlamı şu anda devam eden eylemi gösterir; Present Continuous kullanılır."],
+"a1-int-02":["She usually takes the bus, but today she ___.",["is driving","drives","drive"],0,"Today bağlamındaki geçici/bugüne özgü durum Present Continuous ile anlatılır."],
+"a1-16":["___ does the movie start?",["What time","Where","Who"],0,"Başlangıç saatini sormak için What time kullanılır."],
+"a1-13":["You ___ park here; it's prohibited.",["can't","don't can","aren't can"],0,"Can'in olumsuzu can't biçimindedir ve izin/yasak bildirebilir."],
+"a1-12":["The store opens ___ 8 a.m.",["in","on","at"],2,"Kesin saatlerden önce at kullanılır."],
+"a1-14":["How ___ rice do we need?",["many","much","few"],1,"Rice sayılamayan isimdir; miktar sorusunda how much kullanılır."],
+"a1-int-01":["Ask the server for water politely.",["Could we have some water, please?","We are water, please.","Do we have water yesterday?"],0,"Could we have ...? nazik sipariş/rica kalıbıdır."],
+"a1-17":["The shoes are too small. Ask for a bigger pair.",["Do you have these in a larger size?","How much size are these?","Can I pay by size?"],0,"Beden değiştirme isteği Do you have these in a larger size? ile doğal biçimde sorulur."],
+"a1-18":["Ask where to wait for your train.",["Which platform does the train leave from?","Where does the train from platform?","What platform is leave?"],0,"Trenin kalktığı peronu sormak için Which platform ... leave from? kullanılır."],
+"a1-04":["We ___ a great time yesterday.",["have","had","has"],1,"Have fiilinin Past Simple biçimi had'dir."],
+"a1-03":["You didn't ___ your keys.",["found","find","finding"],1,"Didn't sonrasında ana fiilin yalın biçimi find kullanılır."]
+};
+for(const [id,question] of Object.entries(a1SixthQuizChecks)){
+ const existing=a1QuizChecks[id];
+ if(!Array.isArray(existing))throw new Error("Missing A1 quiz: "+id);
+ existing.push(question);
+}
+
+
 
 
 /* A1 explanation revision: replace compressed summaries with meaning-first teacher explanations. */
@@ -1774,33 +1803,6 @@ for(const lesson of lessons){
  }
 }
 let topicFilter="all",activeLesson=null;
-const a1SixthQuizChecks={
-"a1-09":["Complete the introduction: I'm ___ Seattle.",["from","at","to"],0,"From ile kişinin nereli olduğu belirtilir."],
-"a1-06":["Choose the correct sentence.",["She is my sister.","Her is my sister.","Hers is my sister."],0,"İsimden önce iyelik sıfatı my/her gibi biçimler kullanılır; she özne zamiridir."],
-"a1-11":["There are three ___ in the room.",["person","people","peoples"],1,"Person sözcüğünün yaygın düzensiz çoğulu people'dır."],
-"a1-05":["Which phrase describes one nearby item?",["these book","this book","those book"],1,"Yakındaki tekil isim this ile kullanılır."],
-"a1-07":["Choose the correct negative with have got.",["She hasn't got a car.","She doesn't got a car.","She isn't got a car."],0,"Have got olumsuzu has/have + not + got biçimindedir."],
-"a1-10":["There ___ any milk in the fridge.",["isn't","aren't","don't"],0,"Milk sayılamayan tekil isim gibi ele alınır; there isn't kullanılır."],
-"a1-01":["My parents ___ in a hospital.",["works","work","working"],1,"Çoğul özneyle Simple Present olumlu cümlede fiil yalın biçimdedir."],
-"a1-08":["___ he work on Saturdays?",["Do","Does","Is"],1,"He öznesiyle Simple Present sorusu does ile kurulur; ana fiil yalın kalır."],
-"a1-15":["I enjoy ___ with my friends.",["cook","cooking","to cooking"],1,"Enjoy fiilinden sonra -ing biçimi kullanılır."],
-"a1-02":["Listen! The baby ___.",["cries","is crying","cry"],1,"Listen! bağlamı şu anda devam eden eylemi gösterir; Present Continuous kullanılır."],
-"a1-int-02":["She usually takes the bus, but today she ___.",["is driving","drives","drive"],0,"Today bağlamındaki geçici/bugüne özgü durum Present Continuous ile anlatılır."],
-"a1-16":["___ does the movie start?",["What time","Where","Who"],0,"Başlangıç saatini sormak için What time kullanılır."],
-"a1-13":["You ___ park here; it's prohibited.",["can't","don't can","aren't can"],0,"Can'in olumsuzu can't biçimindedir ve izin/yasak bildirebilir."],
-"a1-12":["The store opens ___ 8 a.m.",["in","on","at"],2,"Kesin saatlerden önce at kullanılır."],
-"a1-14":["How ___ rice do we need?",["many","much","few"],1,"Rice sayılamayan isimdir; miktar sorusunda how much kullanılır."],
-"a1-int-01":["Ask the server for water politely.",["Could we have some water, please?","We are water, please.","Do we have water yesterday?"],0,"Could we have ...? nazik sipariş/rica kalıbıdır."],
-"a1-17":["The shoes are too small. Ask for a bigger pair.",["Do you have these in a larger size?","How much size are these?","Can I pay by size?"],0,"Beden değiştirme isteği Do you have these in a larger size? ile doğal biçimde sorulur."],
-"a1-18":["Ask where to wait for your train.",["Which platform does the train leave from?","Where does the train from platform?","What platform is leave?"],0,"Trenin kalktığı peronu sormak için Which platform ... leave from? kullanılır."],
-"a1-04":["We ___ a great time yesterday.",["have","had","has"],1,"Have fiilinin Past Simple biçimi had'dir."],
-"a1-03":["You didn't ___ your keys.",["found","find","finding"],1,"Didn't sonrasında ana fiilin yalın biçimi find kullanılır."]
-};
-for(const [id,question] of Object.entries(a1SixthQuizChecks)){
- const existing=a1QuizChecks[id];
- if(!Array.isArray(existing))throw new Error("Missing A1 quiz: "+id);
- existing.push(question);
-}
 
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
