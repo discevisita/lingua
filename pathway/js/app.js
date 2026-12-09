@@ -1548,8 +1548,8 @@ function buildB1B2LessonContent(l){
  const explanationHtml=explanationParts.join("")+(explanationFallback&&l.explain?'<p>'+safe(l.explain)+'</p>':"");
  const exampleHtml=examples.length?examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join(""):'<p class="lesson-window-intro">Bu derse ait örnek cümleler içerik denetiminde tamamlanacak.</p>';
  const summaryHtml=l.level==="B1"&&Array.isArray(l.summary)&&l.summary.length?'<ul class="lesson-summary-list">'+l.summary.map(item=>'<li>'+safe(item)+'</li>').join("")+'</ul>':"";
- // B1 summary window is inserted by buildStandardLessonPanels; B2 remains on the original two-panel layout.
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml,l.level==="B1"?summaryHtml:"");
+ // The helper renders the dedicated lesson-summary-window for B1 only; B2 remains on its original layout.
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml,summaryHtml);
 }
 
 function openLesson(id){
