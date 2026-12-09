@@ -3143,7 +3143,7 @@ test("All B1 lessons render every subtopic, a separate summary, examples and a b
 
   const quizStart = app.indexOf("function getLessonQuiz(");
   const quizEnd = app.indexOf("function isValidAssessmentQuestion(", quizStart);
-  const quizSandbox = { quizExtension: {} };
+  const quizSandbox = { quizExtension: { "b1-01": [{ q: "Legacy question", opts: ["A", "B", "C"], a: 0, why: "Legacy" }] } };
   vm.runInNewContext(app.slice(quizStart, quizEnd) + "\nglobalThis.getLessonQuiz = getLessonQuiz;", quizSandbox);
   for (const lesson of lessons) {
     const runtimeQuestions = quizSandbox.getLessonQuiz(lesson);
