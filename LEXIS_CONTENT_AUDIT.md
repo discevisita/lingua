@@ -193,7 +193,7 @@ The following counts were recalculated from the current shared data and reviewed
 
 | Collection | Records | Missing source-verified CEFR | Missing category metadata |
 |---|---:|---:|---:|
-| Lexis words | 1,658 | 102 | 0 |
+| Lexis words | 1,658 | 92 | 0 |
 | Verbs / verb patterns | 569 | 316 | 0 |
 | Full sentences | 1,788 | 1,783 | Not treated as lexical POS |
 | Spoken supplement | 262 | 55 | 0 |
@@ -216,7 +216,7 @@ The remaining CEFR gaps require a source-backed, sense/example-level review agai
 - Three direct Oxford 5000 American-English B2 entries were verified: `mechanism`, `membership`, and adjective `hidden`.
 - Card and filter metadata both retain `levelSource` provenance for each assignment. No level was assigned to a word merely because it seemed similar to another word.
 - Corrected three taught-sense POS errors discovered during this review: `nearest` adjective, `closer` adverb and `quieter` adjective.
-- The word-deck CEFR gap is now **102**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
+- The word-deck CEFR gap is now **92**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
 
 - Three further official Oxford 3000 mappings were verified: `closer` ← adverb `close` (B1), `coins` ← `coin` (B1), and `nuts` ← `nut` (A2). The lemma and source are stored separately from the normalized `levelSource` label.
 
@@ -226,3 +226,5 @@ The remaining CEFR gaps require a source-backed, sense/example-level review agai
 
 - Five further Cambridge Dictionary sense-level mappings were verified (four closed additional gaps; one normalized existing metadata): `safe` A1, `inexpensive` B1, `jealous` B2 (the example now explicitly teaches envy of another person's success), `messy` B1 and `priceless` B2.
 - Corrected a mismatched Turkish translation on `brightened`: the translation now matches the sentence about the speaker's face brightening when his daughter answers. The `roundabout` note now records the common US synonym `traffic circle`.
+
+- Ten further direct Cambridge Dictionary headword levels were verified and added: `roundabout` A2 (with the US synonym `traffic circle` noted), `dangerously` B1, `carelessly` B2, `safely` B1, `cheerfully` B2, `confidently` B2, `smoothly` B2, `politely` B1, `warmly` B2 and `gently` B2.
