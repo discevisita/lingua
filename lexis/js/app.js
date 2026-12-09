@@ -121,6 +121,10 @@
     card.frequencySource=metadata.frequencySource||'SUBTLEX-US';
    }
    if(metadata.verbGroup)card.verbGroup=metadata.verbGroup;
+   if(metadata.semanticGroup)card.semanticGroup=metadata.semanticGroup;
+   if(metadata.adjectiveGroup)card.adjectiveGroup=metadata.adjectiveGroup;
+   if(metadata.adverbGroup)card.adverbGroup=metadata.adverbGroup;
+   if(metadata.otherGroup)card.otherGroup=metadata.otherGroup;
   });
   phraseCards.forEach(card=>{const group=verbGroupIndex.get(normalize(card.front));if(group)card.verbGroup=group;});
   combined.forEach(card=>{
@@ -400,10 +404,10 @@
    if(card.category==='verb')card.verbGroup=card.verbGroup||verbGroupIndex.get(normalizeSemantic(card.front))||classifyVerbGroup(card);
    else if(card.category==='noun'){
     const hay=normalizeSemantic(card.front),rule=semanticRules.find(([,re])=>re.test(hay));
-    card.semanticGroup=(rule?rule[0]:null)||'Other Nouns';
+    card.semanticGroup=card.semanticGroup||(rule?rule[0]:null)||'Other Nouns';
    }else if(card.category==='adjective'){
     const hay=normalizeSemantic(card.front);
-    card.adjectiveGroup=/\b(happy|sad|angry|afraid|worried|nervous|friendly|rude|polite|kind|honest|brave|shy|proud|jealous|lonely|excited|upset|calm|confident|anxious|scared|embarrassed|curious|disappointed)\b|duygu|mutlu|üzgün|kızgın|kork|endiş|nazik|kaba|dürüst|cesur|utangaç|gururlu|yalnız|heyecan|sakin|özgüven/i.test(hay)?'Feelings & Personality':
+    card.adjectiveGroup=card.adjectiveGroup||(/\b(happy|sad|angry|afraid|worried|nervous|friendly|rude|polite|kind|honest|brave|shy|proud|jealous|lonely|excited|upset|calm|confident|anxious|scared|embarrassed|curious|disappointed)\b|duygu|mutlu|üzgün|kızgın|kork|endiş|nazik|kaba|dürüst|cesur|utangaç|gururlu|yalnız|heyecan|sakin|özgüven/i.test(hay)?'Feelings & Personality':
      /\b(big|small|large|little|huge|tiny|tall|short|long|wide|narrow|high|low|heavy|light|many|much|few|several|enough|numerous|considerable|slight)\b|büyük|küçük|uzun|kısa|geniş|dar|yüksek|alçak|ağır|hafif|çok|az|birkaç|yeterli/i.test(hay)?'Size, Amount & Degree':
      /\b(old|new|young|modern|ancient|recent|early|late|temporary|permanent|daily|annual|current|former|future|past)\b|eski|yeni|genç|modern|antik|yakın tarihli|geçici|kalıcı|güncel|önceki|gelecek/i.test(hay)?'Age, Time & Condition':
      /\b(beautiful|pretty|handsome|ugly|clean|dirty|bright|dark|red|blue|green|black|white|blond|curly|straight|fashionable|elegant|attractive)\b|güzel|yakışıklı|çirkin|temiz|kirli|parlak|koyu|kırmızı|mavi|yeşil|siyah|beyaz|sarışın|kıvırcık|düz|şık/i.test(hay)?'Appearance & Description':
