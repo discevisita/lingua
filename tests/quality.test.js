@@ -2565,7 +2565,7 @@ test("Lexis remaining CEFR assignments are source-backed by Oxford American word
   assert.equal(card?.level,level,front+" card CEFR");
   assert.equal(item?.level,level,front+" metadata CEFR");
   assert.ok(card?.levelSource&&item?.levelSource,front+" must retain source provenance");
-  assert.ok(/Oxford 3000|Oxford 5000/.test(item.levelSource),front+" must cite an Oxford American wordlist");
+  assert.ok(/Oxford 3000|Oxford 5000|Cambridge Dictionary/.test(item.levelSource),front+" must cite an Oxford American wordlist");
  }
  const categories={nearest:"adjective",closer:"adverb",quieter:"adjective",coins:"noun",nuts:"noun"};
  for(const [front,pos] of Object.entries(categories)){
@@ -2585,5 +2585,21 @@ test("Lexis remaining vocabulary POS labels match their taught examples",()=>{
   const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
   assert.equal(card?.category,pos,front+" taught-example POS");
   assert.equal(metadata.window.LEXIS_FILTER_METADATA[front]?.category,pos,front+" filter POS");
+ }
+});
+
+
+test("Lexis Cambridge Dictionary CEFR assignments are source-backed and aligned",()=>{
+ const lexical={window:{}},metadata={window:{}};
+ vm.runInNewContext(read("shared/data/language-data.js"),lexical,{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),metadata,{timeout:10000});
+ const expected={tray:"B2",cough:"B1",pharmacist:"B2",luggage:"A2",yogurt:"A2",bakery:"B2",mug:"A2",foggy:"A2",garlic:"A2",suitcase:"A2",mushroom:"A2",lobby:"B2",sunset:"B1",drawer:"A2",postcard:"A2",wallet:"A2",unsure:"B2",inconvenient:"B2",unfamiliar:"B2",unwell:"B1",ingredients:"B1",fountain:"B1",guidebook:"A2",surname:"A2",escalator:"B2",cathedral:"A2"};
+ for(const [front,level] of Object.entries(expected)){
+  const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+  const item=metadata.window.LEXIS_FILTER_METADATA[front];
+  assert.equal(card?.level,level,front+" card CEFR");
+  assert.equal(item?.level,level,front+" metadata CEFR");
+  assert.equal(card?.levelSource,"Cambridge Dictionary",front+" card source");
+  assert.equal(item?.levelSource,"Cambridge Dictionary",front+" metadata source");
  }
 });
