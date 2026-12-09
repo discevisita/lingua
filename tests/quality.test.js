@@ -1405,7 +1405,7 @@ test("PATHWAY lesson view omits the short application panel while preserving exa
   assert.doesNotMatch(source, /buildLessonPracticeHtml\s*\(/);
   assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
   assert.ok(source.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
-  assert.ok(source.includes('<h3>Ders sonu testi</h3>'));
+  assert.ok(source.includes('<h3>Ders Sonu Testi</h3>'));
   assert.ok(source.includes('id="quizQuestions"'));
 });
 
@@ -1413,7 +1413,7 @@ test("PATHWAY lesson view omits the short application panel while preserving exa
 test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish translations", () => {
   const source = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
-  assert.ok(source.includes('aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'));
+  assert.ok(source.includes('aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3><h4>'));
   assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
   assert.ok(source.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
   const firstPaneRender = source.indexOf("} showTopic(0);");
@@ -1437,7 +1437,7 @@ test("A1/A2 lessons show the actual lesson title inside the first independent wi
   assert.ok(source.includes('aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'));
   assert.ok(!source.includes('<b>Bu dersin sonunda:</b>'));
   assert.ok(!source.includes('<h2 id="lessonTitle"'));
-  assert.ok(source.includes('<div class="quiz"><h3>Ders sonu testi</h3>'));
+  assert.ok(source.includes('<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>Ders Sonu Testi</h3>'));
   assert.ok(css.includes(".lesson-explanation-window,.lesson-examples-window,.quiz{") && css.includes("border:1px solid"));
   assert.doesNotMatch(css, /\.lesson-practice-block/);
 });
@@ -2253,7 +2253,8 @@ test("A1 four-skill renderer keeps Reading and Listening separate and hides List
   assert.match(renderer, /data-skill-answer/);
   assert.match(source, /const fourSkillHtml=buildFourSkillPractice\(l\);/);
   assert.ok(source.includes('const lessonContent = l.id === "a1-09" ? buildA1Lesson01Content(l) : buildA1LessonContent(l);'));
-  assert.ok(source.includes('$("lessonTopicContent").innerHTML = lessonContent + (l.level === "A1" ? fourSkillHtml : "");'), "A1 four-skill practice must be inserted into the rendered lesson, not merely constructed");
+  assert.ok(source.includes('$("lessonTopicContent").innerHTML = lessonContent;'), "A1/A2 lesson content must not append extra skill-practice windows");
+  assert.ok(!source.includes('$("lessonTopicContent").innerHTML = lessonContent + (l.level === "A1" ? fourSkillHtml : "");'));
 });
 
 
