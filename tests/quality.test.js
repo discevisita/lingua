@@ -3558,7 +3558,7 @@ test("Logo-only layout adjustment keeps the large logo first and removes top spa
  }
  assert.match(theme,/html,body\{margin-top:0!important;padding-top:0!important\}/);
  assert.match(theme,/\.lingua-logo-link\{order:0!important/);
- assert.match(theme,/\.lingua-header-rail\{order:1!important/);
+ assert.doesNotMatch(theme,/\.lingua-header-rail\{order:1!important/);
  assert.match(theme,/width:min\(780px,90vw\)!important/);
  assert.match(theme,/object-fit:contain!important/);
  assert.match(sw,/lingua-platform-v212/);
