@@ -2663,7 +2663,7 @@ test("All 20 active A1 lessons meet the 15-example and 15-question standard", ()
 test("All 18 active B2 lessons meet the 15-example and 15-question standard", () => {
   const app = read("pathway/js/app.js");
   function readLiteral(name, open) {
-    const assignment = app.indexOf("const " + name + "=");
+    const assignment = app.indexOf("const " + name);
     assert.ok(assignment >= 0, name + " must exist");
     const start = app.indexOf(open, assignment);
     let depth = 0, quote = null, escaped = false, end = -1;
