@@ -8,16 +8,16 @@
  additions.forEach(card=>{const key=normalize(card.front);if(key&&!existing.has(key)){words.push(card);existing.add(key);}});
  const reviewed={
   hidden:{category:'adjective',example:'The hidden note was under the book.',translation:'Gizli not kitabın altındaydı.'},
-  beside:{category:'preposition'},
+  beside:{category:'preposition',example:'I left my keys beside the door.',translation:'Anahtarlarımı kapının yanına bıraktım.'},
   toasted:{category:'adjective',example:'I like toasted bread with butter.',translation:'Tereyağlı kızarmış ekmeği severim.'},
   dressing:{category:'noun'},
   housekeeping:{category:'noun'},
   cathedral:{category:'noun',example:'The tour starts outside the main entrance of the cathedral.',translation:'Tur, katedralin ana girişinin dışında başlıyor.'},
   chose:{category:'verb',example:'She chose her grandmother’s vegetable soup from the menu.',translation:'Menüden büyükannesinin sebze çorbasını seçti.'},
   hiking:{category:'noun',example:'Hiking is a fun way to explore the area.',translation:'Doğa yürüyüşü bölgeyi keşfetmenin eğlenceli bir yoludur.'},
-  frustrated:{category:'adjective'},
+  frustrated:{category:'adjective',meaning:'Bunalmış; engellenmiş veya istediği sonuca ulaşamadığı için morali bozulmuş.',translation:'İki hafta sonra her yeni kelimeyi hatırlayamadığı için kendini yorgun ve bunalmış hissediyordu.'},
   refreshed:{category:'adjective'},
-  grilled:{category:'adjective',example:'The grilled vegetable plate is a good option if you want something vegetarian.',translation:'Vejetaryen bir şey istersen ızgara sebze tabağı iyi bir seçenek.'},
+  grilled:{category:'adjective',example:'The grilled chicken comes with rice.',translation:'Izgara tavuk pilavla servis ediliyor.'},
   icing:{category:'noun',translation:'Evde Sophie kapağı kaldırıp kremanın üzerindeki yazıya baktı.'}
  };
  words.forEach(card=>{const patch=reviewed[normalize(card.front)];if(patch)Object.assign(card,patch);});
