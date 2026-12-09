@@ -765,3 +765,13 @@ html body>.module-shell>#lessonDetail{
 .lesson-summary-list li::marker{color:#a9bfdc}
 
 .teaching-term{font-weight:750;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.16em;}
+
+
+/* Öğretmen anlatımı: her alt konu ayrı ve okunabilir bir anlatım akışı olarak görünür. */
+.lesson-topic-explanation{margin:0 0 20px;padding:0 0 16px;border-bottom:1px solid rgba(160,180,210,.2)}
+.lesson-topic-explanation:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.lesson-topic-explanation>h4{margin:0 0 10px;font-size:1.02rem;font-weight:750;line-height:1.45}
+.lesson-topic-explanation p{margin:0 0 10px;line-height:1.78}
+.lesson-topic-explanation p:last-child{margin-bottom:0}
+.lesson-topic-explanation p.formula{padding:9px 12px;border-left:3px solid var(--accent,#9ab6df);border-radius:0 8px 8px 0;background:rgba(120,150,190,.09)}
+.teaching-term{font-weight:750;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.16em}
