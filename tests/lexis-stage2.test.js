@@ -125,6 +125,18 @@ test("All 569 verb and pattern records have reviewed POS metadata without guesse
   assert.equal(counts.grammar, 46);
   assert.equal(counts.other, 7);
   assert.equal(counts.noun, 3);
+  const taxonomyWindow=load("shared/data/lexis-filter-taxonomy.js",window);
+  const groups=taxonomyWindow.LEXIS_FILTER_TAXONOMY.verbGroups;
+  const groupCounts=Object.fromEntries(Object.entries(groups).map(([name,fronts])=>[name,fronts.length]));
+  assert.equal(groupCounts["Physical Actions"],83);
+  assert.equal(groupCounts["Daily Life"],97);
+  assert.equal(groupCounts["Mental & Communication"],81);
+  assert.equal(groupCounts["State & Change"],104);
+  const groupedFronts=Object.values(groups).flat().map(front=>front.toLowerCase());
+  assert.equal(groupedFronts.length,365);
+  assert.equal(new Set(groupedFronts).size,365);
+  assert.ok(groupedFronts.every(front=>verbs.some(card=>card.front.toLowerCase()===front)));
+  assert.equal(verbs.filter(card=>!groupedFronts.includes(card.front.toLowerCase())).length,204);
   const missingLevel = verbs.filter(card => !card.level && !window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]?.level);
   assert.equal(missingLevel.length, 316);
 });
