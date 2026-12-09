@@ -700,18 +700,6 @@ html body>.module-shell{
   }
 }
 
-/* A1/A2 guided practice inside the bilingual examples stage. */
-.lesson-practice-block{margin-top:14px;padding:14px;border:1px solid #52627e;border-radius:13px;background:linear-gradient(145deg,#253651,#1b2940)}
-.lesson-practice-block h4{margin:0 0 10px;color:#f5f7ff;font-size:15px}
-.lesson-practice-block .practice-prompt>p{margin:8px 0;color:#e6edf8;line-height:1.65}
-.lesson-practice-block .practice-prompts{margin-top:12px;color:#dbe5f4;line-height:1.6}
-.lesson-practice-block li{margin:8px 0;color:#e6edf8;line-height:1.5}
-.lesson-practice-block .practice-answer{margin-top:10px;padding-top:10px;border-top:1px solid #465875}
-.lesson-practice-block .practice-answer summary{cursor:pointer;color:#b9c7dc;font-weight:700}
-.lesson-practice-block .practice-answer[open] summary:after{content:' · cevabı gizle';font-weight:500}
-.lesson-practice-block .practice-en,.lesson-practice-block .practice-tr{display:block;overflow-wrap:anywhere}
-.lesson-practice-block .practice-tr{margin-top:3px;color:#c5d1e4;font-size:13px}
-
 /* Revealable Turkish translations in A1/A2 lesson examples */
 .sentence-translation-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:8px}.sentence-translation-row .sentence-tr{margin:0}.translation-toggle{border:1px solid var(--line,#53647f);border-radius:8px;background:transparent;color:inherit;padding:6px 11px;font:inherit;font-size:.88em;cursor:pointer}.translation-toggle:focus-visible{outline:2px solid var(--accent,#8fb5e8);outline-offset:2px}
 
@@ -719,8 +707,6 @@ html body>.module-shell{
 .lesson-explanation-window,.lesson-examples-window,.quiz{box-sizing:border-box;margin:14px 0;padding:16px;border:1px solid #52627e;border-radius:14px;background:linear-gradient(145deg,#252f46,#171e2c);box-shadow:0 7px 20px rgba(0,0,0,.16)}
 .lesson-explanation-window>h3,.lesson-examples-window>h3,.quiz>h3{margin:0 0 13px;color:#f5f7ff;font-size:17px;line-height:1.35}
 .lesson-explanation-window>p,.lesson-examples-window>p,.quiz>p{line-height:1.7}
-.lesson-practice-block{border:0;border-top:1px solid #465875;border-radius:0;background:transparent;box-shadow:none;padding:14px 0 0;margin-top:14px}
-.lesson-practice-block h4{font-size:14px;color:#c9d8ef}
 html body>.module-shell>#globalBackButton,
 html body>.module-shell>#courseGrid,
 html body>.module-shell>#lessonDetail{
@@ -736,3 +722,14 @@ html body>.module-shell>#lessonDetail{
 .pathway-context-bar .pathway-context-badge{display:inline-flex;flex:0 0 auto!important;align-items:center;justify-content:center;width:max-content!important;min-width:0!important;max-width:fit-content!important;min-height:27px;padding:3px 10px;box-sizing:border-box;border:1px solid #7186a8;border-radius:999px;background:#263956;color:#e7efff;font-size:12px;font-weight:850;letter-spacing:.03em;line-height:1.1;text-align:center;white-space:nowrap}
 .pathway-context-bar .pathway-context-badge:first-child{min-height:29px;padding:3px 12px;font-size:13px}
 @media(max-width:370px){.pathway-context-bar{min-height:32px;gap:6px}.pathway-context-bar .pathway-context-badge{min-height:25px;padding:3px 8px;font-size:11px}.pathway-context-bar .pathway-context-badge:first-child{min-height:27px;padding:3px 10px;font-size:12px}}
+
+
+/* A1 four-skill tasks: each skill has its own clearly separated workspace. */
+.four-skill-practice{display:grid;gap:14px;margin-top:16px}
+.four-skill-practice>.skill-task{margin:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(24,39,63,.18)}
+.four-skill-practice>.skill-task>h4{margin:0 0 10px;font-size:1rem}
+.four-skill-practice .skill-question{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:9px;background:rgba(24,39,63,.16)}
+.four-skill-practice .skill-question button{margin:4px 0}
+.four-skill-practice .skill-answer{margin:8px 0 0;padding:8px;border-left:3px solid var(--accent);line-height:1.5}
+.four-skill-practice .skill-focus{color:var(--muted);line-height:1.5}
+.four-skill-practice .listening-workshop .skill-transcript[hidden]{display:none!important}

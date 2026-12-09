@@ -24,7 +24,7 @@ test("all repository JavaScript files parse", () => {
   const files = walk(ROOT).filter((file) => file.endsWith(".js"));
   assert.ok(files.length >= 8, "expected the app and shared JavaScript files to be included");
   for (const file of files) {
-    assert.doesNotThrow(() => new vm.Script(fs.readFileSync(file, "utf8"), { filename: path.relative(ROOT, file) }));
+    try { new vm.Script(fs.readFileSync(file, "utf8"), { filename: path.relative(ROOT, file) }); } catch (error) { throw new Error(path.relative(ROOT, file) + ": " + error.stack); }
   }
 });
 
@@ -150,8 +150,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=34"));
-  assert.ok(html.includes("./js/app.js?v=70"));
+  assert.ok(html.includes("./css/app.css?v=35"));
+  assert.ok(html.includes("./js/app.js?v=77"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -160,9 +160,9 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v165"));
-  assert.ok(sw.includes("./pathway/css/app.css?v=34"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=70"));
+  assert.ok(sw.includes("lingua-platform-v172"));
+  assert.ok(sw.includes("./pathway/css/app.css?v=35"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=77"));
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -207,7 +207,12 @@ test("obsolete voice and speaking-speed settings are absent while American playb
   assert.match(read("shared/core/american-speech.js"), /utterance\.rate=\.94/);
   for (const file of ["lexis/js/app.js", "context/js/app.js", "pathway/js/app.js"]) {
     const app = read(file);
-    assert.match(app, /LINGUA_SPEECH\.speak/);
+    if (file === "pathway/js/app.js") {
+      assert.match(app, /window\.speechSynthesis\.speak\(utterance\)/);
+      assert.match(app, /window\.LINGUA_SPEECH\?window\.LINGUA_SPEECH\.create/);
+    } else {
+      assert.match(app, /LINGUA_SPEECH\.speak/);
+    }
     assert.match(app, /LINGUA_SPEECH\.cancel/);
   }
 });
@@ -323,7 +328,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=37/);
   assert.match(read("context/index.html"), /language-data\.js\?v=37/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -390,7 +395,7 @@ test("A2 shopping and work assessments use natural, unambiguous English", () => 
 
 test("Pathway lesson assessments have valid, unambiguous questions and answer keys", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0, "lesson data boundary should exist");
   const window = {};
   const values = new Map();
@@ -433,7 +438,7 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
 
 test("Pathway renders the complete A1-B2 course in its authored teaching sequence", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0, "lesson data boundary should exist");
   const window = {};
   const values = new Map();
@@ -482,7 +487,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0);
   const window = {};
   const values = new Map();
@@ -780,15 +785,15 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v165"));
+  assert.ok(sw.includes("lingua-platform-v172"));
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=77"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=13/);
-  assert.ok(sw.includes("pathway/css/app.css?v=32"));
+  assert.ok(sw.includes("pathway/css/app.css?v=35"));
   assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -854,8 +859,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v165"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(sw.includes("lingua-platform-v172"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
 
 
@@ -1004,12 +1009,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=77"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v165"));
+  assert.ok(sw.includes("lingua-platform-v172"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
 
 
@@ -1206,7 +1211,7 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   assert.ok(!open.includes("qaPracticeHtml"));
   assert.ok(open.includes("buildA1LessonContent(l)"));
   assert.ok(source.includes('if(Object.keys(a1SystematicCourse).length!==20)'));
-  assert.ok(source.includes('if(checks.length<5)'));
+  assert.ok(source.includes('if(checks.length<6)'));
 });
 
 
@@ -1339,22 +1344,14 @@ test("A1 lesson examples avoid unnecessary exact repetition across lessons", () 
   assert.ok(lesson.includes('"Where is the bus stop?"'));
 });
 
-test("A1 practice prompts and the A2 five-sentence frequency task render within the examples stage", () => {
+test("PATHWAY lesson view omits the short application panel while preserving examples and the end-of-lesson test", () => {
   const source = read("pathway/js/app.js");
-  const dataStart = source.indexOf("const a2CoreLessons=") + "const a2CoreLessons=".length;
-  const dataEnd = source.indexOf("];", dataStart) + 1;
-  const lessons = JSON.parse(source.slice(dataStart, dataEnd));
-  const lesson = lessons.find(item => item.id === "a2-core-01");
-  assert.ok(lesson && lesson.practice, "A2-01 should contain its weekly-routine application");
-  assert.equal(lesson.practice.prompt, "Usually, often ve hardly ever ifadelerini kullanarak haftalık rutinini beş cümleyle anlat.");
-  assert.equal(lesson.practice.answer.length, 5, "the model answer must contain exactly five sentences");
-  assert.ok(lesson.practice.answer.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())), "each model sentence must have a Turkish equivalent");
-  const answer = lesson.practice.answer.map(pair => pair[0]).join(" ");
-  for (const expression of ["usually", "often", "hardly ever"]) assert.ok(answer.includes(expression), "model answer must use " + expression);
-  assert.ok(source.includes("function buildLessonPracticeHtml(l,safe)"));
-  assert.equal(source.split("buildLessonPracticeHtml(l,safe)").length - 1, 3, "A1 and A2 builders should share the application renderer");
-  assert.ok(source.includes("unit?.t"), "A1 lesson application prompts must not be discarded");
-  assert.ok(source.includes('<details class="practice-answer"><summary>Örnek cevabı göster</summary>'), "the A2 model answer should start hidden and be revealable");
+  assert.doesNotMatch(source, /function buildLessonPracticeHtml|lesson-practice-block|Kısa uygulama/);
+  assert.doesNotMatch(source, /buildLessonPracticeHtml\s*\(/);
+  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
+  assert.ok(source.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
+  assert.ok(source.includes('<h3>Ders sonu testi</h3>'));
+  assert.ok(source.includes('id="quizQuestions"'));
 });
 
 
@@ -1387,7 +1384,7 @@ test("A1/A2 lessons show the actual lesson title inside the first independent wi
   assert.ok(!source.includes('<h2 id="lessonTitle"'));
   assert.ok(source.includes('<div class="quiz"><h3>Ders sonu testi</h3>'));
   assert.ok(css.includes(".lesson-explanation-window,.lesson-examples-window,.quiz{") && css.includes("border:1px solid"));
-  assert.ok(css.includes(".lesson-practice-block{border:0"));
+  assert.doesNotMatch(css, /\.lesson-practice-block/);
 });
 
 
@@ -1768,7 +1765,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v165/);
+  assert.match(sw, /lingua-platform-v172/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=21/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
 });
@@ -1797,7 +1794,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v165"));
+  assert.ok(sw.includes("lingua-platform-v172"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1842,7 +1839,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v165"));
+  assert.ok(sw.includes("lingua-platform-v172"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
@@ -1888,7 +1885,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v165")&&sw.includes("./lexis/css/app.css?v=21"));
+ assert.ok(sw.includes("lingua-platform-v172")&&sw.includes("./lexis/css/app.css?v=21"));
 });
 
 
@@ -1904,7 +1901,7 @@ test("all three learning modules show the homepage logo as a clickable home link
   assert.match(theme, /\.module-brand-bar a:focus-visible/);
   assert.match(theme, /width:min\(780px,90vw\)/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v165/);
+  assert.match(sw, /lingua-platform-v172/);
   assert.match(sw, /css\/theme\.css\?v=18/);
 });
 
@@ -1923,7 +1920,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   assert.ok(app.includes("$('semanticFilterGroups').addEventListener"));
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
-  assert.match(sw,/lingua-platform-v165/);
+  assert.match(sw,/lingua-platform-v172/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1948,7 +1945,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v165/);
+ assert.match(sw,/lingua-platform-v172/);
  assert.match(sw,/app\.css\?v=21/);
  assert.match(sw,/app\.js\?v=35/);
 });
@@ -1961,4 +1958,345 @@ test("Lexis POS audit register is loaded and cached with the app",()=>{
  assert.match(audit,/uniqueUnclassifiedCount:161/);
  assert.match(audit,/status":"needs-review"/);
  assert.match(html,/app\.js\?v=35/);
+});
+
+
+test("PATHWAY A1 explanations read as continuous teaching paragraphs without repeated subheadings", () => {
+  const source = read("pathway/js/app.js");
+  const start = source.indexOf("function buildA1LessonContent(l){");
+  const end = source.indexOf("\nfunction openLesson(id){", start);
+  assert.ok(start >= 0 && end > start, "A1 lesson renderer must remain identifiable");
+  const renderer = source.slice(start, end);
+  assert.match(renderer, /addParagraph/);
+  assert.doesNotMatch(renderer, /joinNarrative/);
+  assert.match(renderer, /paragraphs\.join\("+"\)/);
+  assert.ok(renderer.includes("addParagraph(unit.e)"), "the communicative explanation must remain its own paragraph");
+  assert.ok(renderer.includes("Bu anlamı cümleye yerleştirirken şu yapıyı kullanırsın:"), "the formula must follow the explanation as a connected teaching step");
+  assert.ok(renderer.includes("Cümleyi kurarken şu noktaya dikkat et:"), "usage guidance must be explicitly linked to sentence construction");
+  assert.ok(renderer.includes("Bu noktada sık yapılan hata şudur:"), "the common error must remain a distinct explanatory paragraph");
+  assert.doesNotMatch(renderer, /Cümle yapısı:|Önemli ayrım:|Kullanım notu:/);
+});
+
+
+test("All 20 A1 lessons explain meaning, speaker choice, common errors and independent use", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const lessons = window.__A1_SYSTEMATIC__;
+  assert.equal(Object.keys(lessons).length, 20, "the A1 curriculum must contain all 20 authored lessons");
+  const failures = [];
+  for (const [id, lesson] of Object.entries(lessons)) {
+    if (lesson.units.length < 3) failures.push(id + ": needs at least three teaching topics");
+    for (const [index, unit] of lesson.units.entries()) {
+      if (unit[1].length < 100) failures.push(id + " topic " + (index + 1) + ": explanation too compressed (" + unit[1].length + " chars)");
+      if (!unit[4].trim() || !unit[5].trim() || !unit[6].trim()) failures.push(id + " topic " + (index + 1) + ": missing distinction, common error or transfer task");
+    }
+  }
+  assert.deepEqual(failures, [], failures.join("\\n"));
+});;
+
+
+test("A1 article and travel quizzes provide unambiguous natural-language contexts", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const articleQuiz = window.__A1_QUIZ_CHECKS__["a1-11"];
+  const indefiniteApple = articleQuiz.find(item => item[0].startsWith("I need"));
+  assert.match(indefiniteApple[0], /any apple is fine/);
+  assert.deepEqual(Array.from(indefiniteApple[1]), ["a", "an", "the"]);
+  assert.equal(indefiniteApple[2], 1);
+  const university = articleQuiz.find(item => item[0].includes("university"));
+  assert.match(university[0], /hasn't chosen one yet/);
+  assert.deepEqual(Array.from(university[1]), ["an", "a", "the"]);
+  assert.equal(university[2], 1);
+  const travelQuiz = window.__A1_QUIZ_CHECKS__["a1-18"];
+  assert.ok(travelQuiz.some(item => item[0] === "What does 'get off' mean in 'get off the bus'?"));
+});
+
+
+test("A1 possession lesson includes common American have questions alongside have got", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse; window.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const possession = window.__A1_SYSTEMATIC__["a1-07"];
+  assert.match(possession.units[0][1], /I have a car/);
+  assert.match(possession.units[1][1], /Do you have/);
+  assert.match(possession.units[1][1], /don't have/);
+  const usQuestion = window.__A1_QUIZ_CHECKS__["a1-07"].find(item => item[0] === "___ you have a passport?");
+  assert.ok(usQuestion);
+  assert.equal(usQuestion[2], 1);
+  assert.equal(usQuestion[1][1], "Do");
+  assert.match(source, /At sea level, water boils at 100°C/);
+  const scienceQuestion = window.__A1_QUIZ_CHECKS__["a1-01"].find(item => item[0].includes("water"));
+  assert.match(scienceQuestion[0], /At sea level/);
+});
+
+
+test("Every A1 lesson has at least six complete, unambiguous authored quiz questions", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const quizzes = window.__A1_QUIZ_CHECKS__;
+  const expectedIds = [
+    "a1-09","a1-06","a1-11","a1-05","a1-07","a1-10","a1-01","a1-08","a1-15","a1-02",
+    "a1-int-02","a1-16","a1-13","a1-12","a1-14","a1-int-01","a1-17","a1-18","a1-04","a1-03"
+  ];
+  assert.deepEqual(Object.keys(quizzes).sort(), expectedIds.slice().sort());
+  for (const id of expectedIds) {
+    assert.ok(quizzes[id].length >= 6, id + " must contain at least six authored questions");
+    for (const [index, question] of quizzes[id].entries()) {
+      assert.ok(question[0].trim(), id + " question " + (index + 1) + " needs a prompt");
+      assert.ok(Array.isArray(question[1]) && question[1].length >= 3, id + " question " + (index + 1) + " needs at least three options");
+      assert.equal(new Set(question[1].map(option => option.trim().toLowerCase())).size, question[1].length, id + " question " + (index + 1) + " options must be unique");
+      assert.ok(Number.isInteger(question[2]) && question[2] >= 0 && question[2] < question[1].length, id + " question " + (index + 1) + " answer key must be valid");
+      assert.ok(question[3].trim(), id + " question " + (index + 1) + " needs an explanation");
+    }
+  }
+});
+
+
+test("Every A1 lesson has at least six valid, contextual formative questions", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_COURSE__ = a1SystematicCourse; window.__A1_QUIZZES__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const lessons = window.__A1_COURSE__;
+  const quizzes = window.__A1_QUIZZES__;
+  assert.equal(Object.keys(lessons).length, 20);
+  for (const id of Object.keys(lessons)) {
+    const questions = quizzes[id];
+    assert.ok(Array.isArray(questions), id + " must have an authored quiz");
+    assert.ok(questions.length >= 6, id + " must have at least six formative questions");
+    for (const [index, question] of questions.entries()) {
+      assert.ok(question[0].trim(), id + " question " + (index + 1) + " needs a prompt");
+      assert.ok(question[1].length >= 3, id + " question " + (index + 1) + " needs plausible options");
+      assert.equal(new Set(question[1]).size, question[1].length, id + " question " + (index + 1) + " options must be unique");
+      assert.ok(Number.isInteger(question[2]) && question[2] >= 0 && question[2] < question[1].length, id + " question " + (index + 1) + " answer key is invalid");
+      assert.ok(question[3].trim(), id + " question " + (index + 1) + " needs an explanation");
+    }
+  }
+});
+
+
+test("Every A1 lesson has four distinct, lesson-specific skills and two tasks per receptive skill", () => {
+  const source = read("pathway/js/app.js");
+  const dataStart = source.indexOf("let modelDialogues = {}, listeningPractice = {}, fourSkillData = {};");
+  const rendererStart = source.indexOf("function buildFourSkillPractice(l){", dataStart);
+  assert.ok(dataStart >= 0 && rendererStart > dataStart, "the four-skill data region must be identifiable");
+  const extractObject = (text, start) => {
+    const open = text.indexOf("{", start);
+    assert.ok(open >= 0, "lesson object must open");
+    let depth = 0, quote = null, escaped = false;
+    for (let index = open; index < text.length; index++) {
+      const char = text[index];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (char === "\\") escaped = true;
+        else if (char === quote) quote = null;
+      } else if (char === "\"" || char === "'" || char === "\`") quote = char;
+      else if (char === "{") depth++;
+      else if (char === "}" && --depth === 0) return text.slice(open, index + 1);
+    }
+    throw new Error("lesson object must close");
+  };
+  const a10Start = source.indexOf('fourSkillData["a1-10"]={', dataStart);
+  assert.ok(a10Start >= dataStart && a10Start < rendererStart);
+  const a10 = extractObject(source, a10Start);
+  assert.match(a10, /My apartment is small/);
+  assert.match(a10, /There are two chairs/);
+  assert.doesNotMatch(a10, /Hi, I'm Jordan/);
+  const a16Start = source.indexOf('"a1-16":{', dataStart);
+  assert.ok(a16Start >= dataStart && a16Start < rendererStart);
+  const a16 = extractObject(source, a16Start);
+  assert.match(a16, /Ms\. Lee, is leading it/);
+  assert.match(a16, /Who is leading the meeting/);
+  const ids = [
+    "a1-09","a1-06","a1-11","a1-05","a1-07","a1-10","a1-01","a1-08","a1-15","a1-02",
+    "a1-int-02","a1-16","a1-13","a1-12","a1-14","a1-int-01","a1-17","a1-18","a1-04","a1-03"
+  ];
+  for (const id of ids) {
+    let start = source.indexOf('fourSkillData["' + id + '"]={', dataStart);
+    if (start < 0) start = source.indexOf('"' + id + '":{', dataStart);
+    assert.ok(start >= dataStart && start < rendererStart, id + " needs its own four-skill content");
+    const lesson = extractObject(source, start);
+    const sections = {};
+    for (const skill of ["reading","listening","speaking","writing"]) {
+      const sectionStart = lesson.indexOf(skill + ":{");
+      assert.ok(sectionStart >= 0, id + " needs " + skill);
+      sections[skill] = extractObject(lesson, sectionStart);
+    }
+    for (const [name, section] of [["Reading",sections.reading],["Listening",sections.listening]]) {
+      assert.match(section, /text\s*:\s*"/, id + " needs a " + name + " text");
+      assert.ok((section.match(/\{q:/g) || []).length >= 2, id + " needs two " + name + " tasks");
+    }
+    assert.match(sections.speaking, /prompt\s*:\s*"/);
+    assert.match(sections.speaking, /starter\s*:\s*"/);
+    assert.match(sections.speaking, /targets\s*:\s*\[/);
+    assert.match(sections.writing, /prompt\s*:\s*"/);
+    assert.match(sections.writing, /starter\s*:\s*"/);
+    assert.match(sections.writing, /checklist\s*:\s*\[/);
+  }
+});
+test("A1 four-skill renderer keeps Reading and Listening separate and hides Listening transcript initially", () => {
+  const source = read("pathway/js/app.js");
+  const rendererStart = source.indexOf("function buildFourSkillPractice(l){");
+  const rendererEnd = source.indexOf("\n\nfunction buildA1Lesson01Content", rendererStart);
+  assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
+  const renderer = source.slice(rendererStart, rendererEnd);
+  assert.match(renderer, /<h4>1\. Reading<\/h4>/);
+  assert.match(renderer, /<h4>2\. Listening<\/h4>/);
+  assert.match(renderer, /<h4>3\. Speaking<\/h4>/);
+  assert.match(renderer, /<h4>4\. Writing<\/h4>/);
+  assert.match(renderer, /data-reading-listening-text hidden/);
+  assert.match(renderer, /data-skill-answer/);
+  assert.match(source, /const fourSkillHtml=buildFourSkillPractice\(l\);/);
+  assert.ok(source.includes('const lessonContent = l.id === "a1-09" ? buildA1Lesson01Content(l) : buildA1LessonContent(l);'));
+  assert.ok(source.includes('$("lessonTopicContent").innerHTML = lessonContent + (l.level === "A1" ? fourSkillHtml : "");'), "A1 four-skill practice must be inserted into the rendered lesson, not merely constructed");
+});
+
+
+test("Every A1 lesson has at least six authored, valid and distinct assessment questions", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const quizzes = window.__A1_QUIZ_CHECKS__;
+  assert.equal(Object.keys(quizzes).length, 20, "all 20 A1 lessons must have an assessment bank");
+  for (const [id, questions] of Object.entries(quizzes)) {
+    assert.ok(questions.length >= 6, id + " must contain at least six authored questions");
+    for (const [index, question] of questions.entries()) {
+      assert.ok(question[0].trim(), id + " question " + (index + 1) + " needs a prompt");
+      assert.ok(Array.isArray(question[1]) && question[1].length >= 3, id + " question " + (index + 1) + " needs answer choices");
+      assert.equal(new Set(question[1].map(option => option.trim().toLowerCase())).size, question[1].length, id + " question " + (index + 1) + " has duplicate choices");
+      assert.ok(Number.isInteger(question[2]) && question[2] >= 0 && question[2] < question[1].length, id + " question " + (index + 1) + " has an invalid answer key");
+      assert.ok(question[3].trim(), id + " question " + (index + 1) + " needs an explanation");
+    }
+  }
+});
+
+
+test("A1 preference and Wh-question assessments stay within taught grammar and sequence", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks; window.__A1_SYSTEMATIC__ = a1SystematicCourse;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const preference = window.__A1_QUIZ_CHECKS__["a1-15"].at(-1);
+  assert.equal(preference[0], "I love ___ to music on my way to work.");
+  assert.equal(preference[1][preference[2]], "listening");
+  assert.match(window.__A1_SYSTEMATIC__["a1-15"].units[1][1], /enjoy.*-ing/i);
+  assert.match(window.__A1_SYSTEMATIC__["a1-15"].units[1][2], /enjoy \+ verb-ing/);
+  const whQuestion = window.__A1_QUIZ_CHECKS__["a1-16"].at(-1);
+  assert.equal(whQuestion[0], "___ does the movie start?");
+  assert.equal(whQuestion[1][whQuestion[2]], "What time");
+  assert.doesNotMatch(whQuestion[0], /did|last night/i);
+});
+
+
+test("A1 past and aspect questions include enough context to select one tense", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const past = window.__A1_QUIZ_CHECKS__["a1-04"];
+  assert.ok(past.some(item => item[0] === "They ___ to the museum yesterday."));
+  assert.ok(past.some(item => item[0] === "___ you enjoy the trip last weekend?"));
+  const contrast = window.__A1_QUIZ_CHECKS__["a1-int-02"];
+  const routine = contrast.find(item => item[0].includes("staying in Denver"));
+  assert.match(routine[0], /usually/);
+  assert.equal(routine[1][routine[2]], "lives");
+});
+
+
+test("A1 demonstrative and preposition questions state the spatial context", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  assert.ok(window.__A1_QUIZ_CHECKS__["a1-05"].some(item => item[0] === "___ are my keys here."));
+  assert.ok(window.__A1_QUIZ_CHECKS__["a1-10"].some(item => item[0].includes("on its top surface")));
+});
+
+
+test("A1 any-question context makes the intended neutral quantity choice clear", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const question = window.__A1_QUIZ_CHECKS__["a1-14"].find(item => item[0].includes("milk"));
+  assert.equal(question[0], "Do you have ___ milk at all?");
+  assert.equal(question[1][question[2]], "any");
 });
