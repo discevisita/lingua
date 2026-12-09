@@ -2047,7 +2047,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(sw,/lingua-platform-v201/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
-  assert.match(sw,/\.\/pathway\/css\/app\.css\?v=38/);
+  assert.match(sw,/\.\/pathway\/css\/app\.css\?v=39/);
 });
 
 
