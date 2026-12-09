@@ -1288,33 +1288,6 @@ const a1QuizChecks={
 };
 
 
-const a1SixthQuizChecks={
-"a1-09":["Complete the introduction: I'm ___ Seattle.",["from","at","to"],0,"From ile kişinin nereli olduğu belirtilir."],
-"a1-06":["Choose the correct sentence.",["She is my sister.","Her is my sister.","Hers is my sister."],0,"İsimden önce iyelik sıfatı my/her gibi biçimler kullanılır; she özne zamiridir."],
-"a1-11":["There are three ___ in the room.",["person","people","peoples"],1,"Person sözcüğünün yaygın düzensiz çoğulu people'dır."],
-"a1-05":["Which phrase describes one nearby item?",["these book","this book","those book"],1,"Yakındaki tekil isim this ile kullanılır."],
-"a1-07":["Choose the correct negative with have got.",["She hasn't got a car.","She doesn't got a car.","She isn't got a car."],0,"Have got olumsuzu has/have + not + got biçimindedir."],
-"a1-10":["There ___ any milk in the fridge.",["isn't","aren't","don't"],0,"Milk sayılamayan tekil isim gibi ele alınır; there isn't kullanılır."],
-"a1-01":["My parents ___ in a hospital.",["works","work","working"],1,"Çoğul özneyle Simple Present olumlu cümlede fiil yalın biçimdedir."],
-"a1-08":["___ he work on Saturdays?",["Do","Does","Is"],1,"He öznesiyle Simple Present sorusu does ile kurulur; ana fiil yalın kalır."],
-"a1-15":["I enjoy ___ with my friends.",["cook","cooking","to cooking"],1,"Enjoy fiilinden sonra -ing biçimi kullanılır."],
-"a1-02":["Listen! The baby ___.",["cries","is crying","cry"],1,"Listen! bağlamı şu anda devam eden eylemi gösterir; Present Continuous kullanılır."],
-"a1-int-02":["She usually takes the bus, but today she ___.",["is driving","drives","drive"],0,"Today bağlamındaki geçici/bugüne özgü durum Present Continuous ile anlatılır."],
-"a1-16":["___ does the movie start?",["What time","Where","Who"],0,"Başlangıç saatini sormak için What time kullanılır."],
-"a1-13":["You ___ park here; it's prohibited.",["can't","don't can","aren't can"],0,"Can'in olumsuzu can't biçimindedir ve izin/yasak bildirebilir."],
-"a1-12":["The store opens ___ 8 a.m.",["in","on","at"],2,"Kesin saatlerden önce at kullanılır."],
-"a1-14":["How ___ rice do we need?",["many","much","few"],1,"Rice sayılamayan isimdir; miktar sorusunda how much kullanılır."],
-"a1-int-01":["Ask the server for water politely.",["Could we have some water, please?","We are water, please.","Do we have water yesterday?"],0,"Could we have ...? nazik sipariş/rica kalıbıdır."],
-"a1-17":["The shoes are too small. Ask for a bigger pair.",["Do you have these in a larger size?","How much size are these?","Can I pay by size?"],0,"Beden değiştirme isteği Do you have these in a larger size? ile doğal biçimde sorulur."],
-"a1-18":["Ask where to wait for your train.",["Which platform does the train leave from?","Where does the train from platform?","What platform is leave?"],0,"Trenin kalktığı peronu sormak için Which platform ... leave from? kullanılır."],
-"a1-04":["We ___ a great time yesterday.",["have","had","has"],1,"Have fiilinin Past Simple biçimi had'dir."],
-"a1-03":["You didn't ___ your keys.",["found","find","finding"],1,"Didn't sonrasında ana fiilin yalın biçimi find kullanılır."]
-};
-for(const [id,question] of Object.entries(a1SixthQuizChecks)){
- const existing=a1QuizChecks[id];
- if(!Array.isArray(existing))throw new Error("Missing A1 quiz: "+id);
- existing.push(question);
-}
 
 /* A1 explanation revision: replace compressed summaries with meaning-first teacher explanations. */
 const a1MeaningFirstExplanations = {"a1-01":[[1,"Simple Present, konuşanın bir durumu genel veya tekrarlanan biçimde anlattığını gösterir. Günlük rutinler, alışkanlıklar, genel gerçekler ve düzenli programlar bu kapsamdadır. Eylemin tam konuşma anında sürmesi gerekmez; odak genel örüntüdür. Usually, often, sometimes ve never gibi sıklık zarfları bu örüntünün ne kadar sık olduğunu açıklar."],[1,"Olumlu Simple Present cümlesinde I, you, we ve they öznelerinden sonra fiilin yalın biçimi gelir. İngilizce fiil, Türkçedeki gibi her kişi için ayrı çekimlenmez. Özne + fiil + tamamlayıcı bilgi sırasını koru."],[1,"He, she, it veya bunların yerine geçen tekil bir isimle olumlu cümlede fiile genellikle -s eklenir. Bazı yazım biçimleri değişir: watch → watches, go → goes, study → studies; play → plays. Bu ek çoğul değil, özne-fiil uyumudur."]],"a1-02":[[1,"Present Continuous, konuşma anında devam eden eylemi gösterir. Konuşan eylemi genel alışkanlık olarak değil, o anda sürmekte olan süreç olarak sunar. Be fiili özneye göre seçilir; ana fiil -ing alır. Now, right now ve at the moment ipucu olabilir, ancak bağlam da yeterlidir."],[1,"Ana fiile -ing eklenir; yazımda bazı değişiklikler olur: make → making, run → running, lie → lying. Olumsuzlukta not, be fiilinden sonra gelir. Soruda am/is/are öznenin önüne geçer. Be yapının zorunlu parçası olduğu için do/does kullanılmaz."],[1,"Present Continuous yalnızca saniyelik eylemleri değil, bugünlerde veya belirli bir dönem boyunca geçici olarak süren durumları da anlatır. I'm staying with my parents this week, kalıcı ikamet değil bu haftaki geçici düzenlemeyi öne çıkarır. Bu nedenle now olmadan da kullanılabilir."]],"a1-03":[[1,"Kişisel kimlik ve durum bilgilerini be fiiliyle, günlük alışkanlıklarını Simple Present ile anlatırsın. Aynı paragrafta bu iki yapının yan yana gelmesi doğaldır; önemli olan cümlenin neyi bildirdiğini ayırt etmektir. I'm from Izmir kökeni, I live in Ankara yaşadığı yeri, I usually take the bus ise rutini anlatır."],[1,"İletişim amacını belirlemek doğru kalıbı seçmeyi kolaylaştırır. Yer veya bilgi sorarken Wh- soru; yardım isterken Could you...?; bir şey sipariş ederken I'd like... veya I'll have... kullanılır. Bu ifadeler birbirinin yerine geçmez: soru bilgi ister, rica bir eylem ister, sipariş ihtiyacını bildirir."],[1,"Geçmişteki durumları was/were, tamamlanmış eylemleri Past Simple ile anlatırsın. The flight was late bir durum bildirir; We arrived at the hotel bir eylemdir. İkisini aynı seyahat anlatısında kullanabilirsin; fiil türünü ve cümlenin anlamını kontrol et."],[1,"Kısa bir günlük anlatıda farklı zaman ve cümle türlerini birlikte kullan. Önce olayın şimdi mi, rutin mi, geçmişte tamamlanmış mı olduğunu belirle; sonra doğru yapıyı kur. Son kontrolde özneyi, yardımcı fiili ve ana fiil biçimini sırayla gözden geçir."]],"a1-04":[[1,"Be fiilinin geçmiş biçimleri was ve were'dür. Geçmişte nerede olduğunu, nasıl hissettiğini veya bir şeyin ne durumda olduğunu anlatır; ardından sıfat, isim veya yer ifadesi gelebilir. Özneye göre seçim yapılır: I/he/she/it ile was; you/we/they ile were."],[1,"Olumsuzluk was/were sonrasına not eklenerek kurulur: wasn't/weren't. Soruda was/were öznenin önüne geçer. Kısa cevapta aynı yardımcı fiil korunur. Be fiili kendi soru ve olumsuz yapısını kurduğu için did'e ihtiyaç duymaz."],[1,"Geçmişte tamamlanan eylemlerde olumlu cümle ana fiilin V2 biçimini alır. Düzenli fiiller çoğunlukla -ed ekler; düzensiz fiillerin biçimi değişebilir. Yesterday, last week ve two days ago gibi ifadeler sık ipucudur. -ed yazımı aynı olsa da telaffuzu /t/, /d/ veya /ɪd/ olabilir."],[1,"Eylem fiilleriyle olumsuzda didn't + yalın fiil; soruda Did + özne + yalın fiil kullanılır. Did geçmiş zamanı zaten gösterir, bu yüzden ana fiil V1'e döner. Olumlu cümlede ise did kullanılmadan V2 gelir."]]};
@@ -1801,6 +1774,34 @@ for(const lesson of lessons){
  }
 }
 let topicFilter="all",activeLesson=null;
+const a1SixthQuizChecks={
+"a1-09":["Complete the introduction: I'm ___ Seattle.",["from","at","to"],0,"From ile kişinin nereli olduğu belirtilir."],
+"a1-06":["Choose the correct sentence.",["She is my sister.","Her is my sister.","Hers is my sister."],0,"İsimden önce iyelik sıfatı my/her gibi biçimler kullanılır; she özne zamiridir."],
+"a1-11":["There are three ___ in the room.",["person","people","peoples"],1,"Person sözcüğünün yaygın düzensiz çoğulu people'dır."],
+"a1-05":["Which phrase describes one nearby item?",["these book","this book","those book"],1,"Yakındaki tekil isim this ile kullanılır."],
+"a1-07":["Choose the correct negative with have got.",["She hasn't got a car.","She doesn't got a car.","She isn't got a car."],0,"Have got olumsuzu has/have + not + got biçimindedir."],
+"a1-10":["There ___ any milk in the fridge.",["isn't","aren't","don't"],0,"Milk sayılamayan tekil isim gibi ele alınır; there isn't kullanılır."],
+"a1-01":["My parents ___ in a hospital.",["works","work","working"],1,"Çoğul özneyle Simple Present olumlu cümlede fiil yalın biçimdedir."],
+"a1-08":["___ he work on Saturdays?",["Do","Does","Is"],1,"He öznesiyle Simple Present sorusu does ile kurulur; ana fiil yalın kalır."],
+"a1-15":["I enjoy ___ with my friends.",["cook","cooking","to cooking"],1,"Enjoy fiilinden sonra -ing biçimi kullanılır."],
+"a1-02":["Listen! The baby ___.",["cries","is crying","cry"],1,"Listen! bağlamı şu anda devam eden eylemi gösterir; Present Continuous kullanılır."],
+"a1-int-02":["She usually takes the bus, but today she ___.",["is driving","drives","drive"],0,"Today bağlamındaki geçici/bugüne özgü durum Present Continuous ile anlatılır."],
+"a1-16":["___ does the movie start?",["What time","Where","Who"],0,"Başlangıç saatini sormak için What time kullanılır."],
+"a1-13":["You ___ park here; it's prohibited.",["can't","don't can","aren't can"],0,"Can'in olumsuzu can't biçimindedir ve izin/yasak bildirebilir."],
+"a1-12":["The store opens ___ 8 a.m.",["in","on","at"],2,"Kesin saatlerden önce at kullanılır."],
+"a1-14":["How ___ rice do we need?",["many","much","few"],1,"Rice sayılamayan isimdir; miktar sorusunda how much kullanılır."],
+"a1-int-01":["Ask the server for water politely.",["Could we have some water, please?","We are water, please.","Do we have water yesterday?"],0,"Could we have ...? nazik sipariş/rica kalıbıdır."],
+"a1-17":["The shoes are too small. Ask for a bigger pair.",["Do you have these in a larger size?","How much size are these?","Can I pay by size?"],0,"Beden değiştirme isteği Do you have these in a larger size? ile doğal biçimde sorulur."],
+"a1-18":["Ask where to wait for your train.",["Which platform does the train leave from?","Where does the train from platform?","What platform is leave?"],0,"Trenin kalktığı peronu sormak için Which platform ... leave from? kullanılır."],
+"a1-04":["We ___ a great time yesterday.",["have","had","has"],1,"Have fiilinin Past Simple biçimi had'dir."],
+"a1-03":["You didn't ___ your keys.",["found","find","finding"],1,"Didn't sonrasında ana fiilin yalın biçimi find kullanılır."]
+};
+for(const [id,question] of Object.entries(a1SixthQuizChecks)){
+ const existing=a1QuizChecks[id];
+ if(!Array.isArray(existing))throw new Error("Missing A1 quiz: "+id);
+ existing.push(question);
+}
+
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
 function renderBars(){const skills=["grammar","vocabulary","reading","listening","speaking","writing"];const vals=skills.map(s=>{const done=Object.values(progress).filter(p=>p.completed&&p.skills&&p.skills.includes(s)).length;return Math.min(100,done*25)});$("skillBars").innerHTML=skills.map((s,i)=>'<div class="barline"><span>'+labels[s]+'</span><div class="track"><i style="width:'+vals[i]+'%"></i></div><b>'+vals[i]+'%</b></div>').join("");const levels=["A1","A2","B1","B2"];$("levelBars").innerHTML=levels.map(l=>{const total=lessons.filter(x=>x.level===l).length,done=lessons.filter(x=>x.level===l&&progress[x.id]?.completed).length;return '<div class="barline"><span>'+l+'</span><div class="track"><i style="width:'+(total?done/total*100:0)+'%"></i></div><b>'+done+'/'+total+'</b></div>'}).join("");const completed=lessons.filter(x=>progress[x.id]?.completed).length,pct=Math.round(completed/lessons.length*100),scores=Object.values(progress).filter(p=>typeof p.score==="number").map(p=>p.score);$("doneCount").textContent=completed;$("totalCount").textContent=lessons.length;$("overallScore").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—";$("statusText").textContent=completed===0?"Başlangıç":completed===lessons.length?"Tamamlandı":"Devam ediyor";$("progressPct").textContent=pct+"%";$("progressRing").style.background="conic-gradient(var(--green) "+pct*3.6+"deg,#33445d 0deg)";$("progressCaption").textContent=completed+" / "+lessons.length+" ders tamamlandı. Küçük ama düzenli adımlarla ilerle."}
