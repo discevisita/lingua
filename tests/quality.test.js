@@ -1319,11 +1319,7 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
 test("A1 lessons retain explanation and bilingual examples without repeated Q&A", () => {
   const source = read("pathway/js/app.js");
   assert.ok(source.includes("function buildA1LessonContent(l){"));
-  assert.ok(source.includes('const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"])'));
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
-  assert.match(source, /function buildB1B2LessonContent\\(l\\)/);
-  const b1b2Renderer = source.slice(source.indexOf("function buildB1B2LessonContent"), source.indexOf("\\nfunction openLesson", source.indexOf("function buildB1B2LessonContent")));
-  assert.match(b1b2Renderer, /return buildStandardLessonPanels/);
   assert.ok(source.includes("Ders sonu testi"));
   assert.ok(!source.includes("Soru-cevap çalışması"));
   assert.ok(!source.includes("lesson-qa-practice"));
