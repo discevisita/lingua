@@ -187,6 +187,8 @@ test("Oxford 5000 American-English B2 entries use source-verified levels", () =>
   for (const front of ["mechanism", "membership"]) {
     const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
     const metadata=window.LEXIS_FILTER_METADATA[front];
+    assert.equal(card?.category,"noun",front+" taught-sense POS");
+    assert.equal(metadata?.category,"noun",front+" filter POS");
     assert.equal(card?.level,"B2",front+" inline CEFR");
     assert.equal(metadata?.level,"B2",front+" filter CEFR");
     assert.equal(metadata?.levelSource,"Oxford 5000 (American English)",front+" source");
