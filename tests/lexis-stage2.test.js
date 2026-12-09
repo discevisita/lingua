@@ -51,7 +51,7 @@ test("Stage 2 Lexis applies the reviewed 162-entry POS register and reconciles c
     if(metadata?.category&&normalizedCategory) assert.equal(metadata.category, normalizedCategory, card.front + " metadata POS");
   }
 });
-test("Stage 2 Lexis corrects 38 taught-sense POS labels", () => {
+test("Stage 2 Lexis corrects 39 taught-sense POS labels", () => {
   const window = load("shared/data/language-data.js");
   load("shared/data/lexis-stage2-content.js", window);
   const expected = {"maximum":"adjective","minimum":"adjective","hidden":"adjective","beside":"preposition","toasted":"adjective","dressing":"noun","housekeeping":"noun","cathedral":"noun","chose":"verb","hiking":"noun","frustrated":"adjective","refreshed":"adjective","grilled":"adjective","icing":"noun","dancing":"noun","closed":"adjective","bomb":"noun","note":"noun","shop":"noun","band":"noun","magic":"noun","copy":"noun","warm":"adjective","pregnant":"adjective","treat":"verb","everywhere":"adverb","van":"noun","cup":"noun","taste":"verb","beg":"verb","duty":"noun","tight":"adjective","bottle":"noun","flying":"noun","united":"adjective","moon":"noun","hero":"noun","asleep":"adjective"};
@@ -61,6 +61,13 @@ test("Stage 2 Lexis corrects 38 taught-sense POS labels", () => {
     const metadata = window.LEXIS_FILTER_METADATA?.[front];
     if (metadata?.category) assert.equal(metadata.category, category, front + " metadata");
   }
+});
+test("Stage 2 Lexis preserves noun and verb senses for fall", () => {
+  const window = load("shared/data/language-data.js");
+  load("shared/data/lexis-stage2-content.js", window);
+  const card = window.DECKS.words.find(item => item.front.toLowerCase() === "fall");
+  assert.equal(card?.category, "verb");
+  assert.deepEqual(Array.from(card?.categories||[]).sort(), ["noun","verb"]);
 });
 test("Stage 2 Lexis retains multi-part-of-speech homographs and distinct meanings", () => {
   const app = read("lexis/js/app.js");
@@ -83,9 +90,9 @@ test("Stage 2 Lexis scripts are loaded and service-worker cached across the modu
   const html = read("lexis/index.html");
   const sw = read("sw.js");
   assert.ok(html.includes("lexis-pos-audit.js?v=3"));
-  assert.ok(html.includes("lexis-filter-metadata.js?v=6"));
+  assert.ok(html.includes("lexis-filter-metadata.js?v=7"));
   assert.ok(html.includes("lexis-filter-taxonomy.js?v=3"));
   assert.match(html, /app\.js\?v=38/);
-  assert.match(sw, /lingua-platform-v188/);
+  assert.match(sw, /lingua-platform-v189/);
   assert.match(sw, /lexis-stage2-content\.js\?v=1/);
 });
