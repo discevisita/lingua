@@ -16,9 +16,9 @@
    else{
     const current=combined[target];
     if(source==='verbs'){
-     const richerMeaning=String(card.meaning||'').replace(/^Tür:\\s*Temel fiil\\.\\s*/,'').trim();
+     const richerMeaning=String(card.meaning||'').replace(/^Tür:\s*Temel fiil\.\s*/,'').trim();
      const currentMeaning=String(current.meaning||'').trim();
-     const meaningKey=value=>String(value||'').replace(/^Tür:\\s*[^.]*\\.\\s*/,'').trim().toLocaleLowerCase('tr').replace(/[.;]+$/,'').replace(/\\s+/g,' ');
+     const meaningKey=value=>String(value||'').replace(/^Tür:\s*[^.]*\.\s*/,'').trim().toLocaleLowerCase('tr').replace(/[.;]+$/,'').replace(/\s+/g,' ');
      if(richerMeaning&&currentMeaning&&meaningKey(richerMeaning)!==meaningKey(currentMeaning))current.meaning=currentMeaning+' Ayrıca fiil kullanımında: '+richerMeaning;
      else if(richerMeaning&&!currentMeaning)current.meaning=richerMeaning;
     }
