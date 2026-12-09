@@ -3501,3 +3501,38 @@ test("B1 explains Past Perfect reference points and distinct passive layers", ()
   ]) assert.ok(source.includes(phrase), "Missing B1 distinction: " + phrase);
   assert.ok(source.includes("Mağazanın hâlâ açık olup olmadığını sordum."));
 });
+
+
+test("A1-A2-B1 topic coverage explicitly teaches listed words, forms and examples", () => {
+  const app = read("pathway/js/app.js");
+  const required = [
+    "hate ise 'nefret etmek' anlamındadır",
+    "I hate cold coffee.",
+    "Nice to meet you.",
+    "Şirket adını değiştirdi.",
+    "There's a bench in front of the hotel.",
+    "The movie starts at 7:30 p.m.",
+    "Which seçenekler arasından hangisini, whose ise kimin",
+    "Can I try it on?",
+    "Get on the bus at Main Street.",
+    "Few ve little tek başına",
+    "I've lived here since 2021.",
+    "I'm used to driving on the left.",
+    "I'm meeting Alex at six tomorrow.",
+    "He stopped smoking last year.",
+    "He stopped to answer a phone call.",
+    "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+    "I'm feeling the fabric to check its quality.",
+    "This seat belongs to my sister.",
+    "I sometimes work from a café.",
+    "We have lived here since 2020.",
+    "This route is less crowded than the highway.",
+    "Wait here until I come back.",
+    "Where bir yerle, when ise bir zamanla",
+    "They suggested that we take a taxi.",
+    "Present Progressive passive, am/is/are being + V3"
+  ];
+  for (const phrase of required) {
+    assert.ok(app.includes(phrase), "Missing explicit teaching coverage: " + phrase);
+  }
+});
