@@ -2142,7 +2142,7 @@ test("Every A1 lesson has four distinct, lesson-specific skills and two tasks pe
   const a16Start = source.indexOf('"a1-16":{', dataStart);
   assert.ok(a16Start >= dataStart && a16Start < rendererStart);
   const a16 = extractObject(source, a16Start);
-  assert.match(a16, /Ms\\. Lee is leading it/);
+  assert.match(a16, /Ms\. Lee is leading it/);
   assert.match(a16, /Who is leading the meeting/);
   const ids = [
     "a1-09","a1-06","a1-11","a1-05","a1-07","a1-10","a1-01","a1-08","a1-15","a1-02",
