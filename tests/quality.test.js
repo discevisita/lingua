@@ -1991,7 +1991,7 @@ test("A1 first eight lessons explain meaning and speaker choice in every topic",
     getItem: (key) => values.has(key) ? values.get(key) : null,
     setItem: (key, value) => values.set(key, String(value))
   };
-  const harness = source.slice(0, boundary) + "\\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse;";
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const lessons = window.__A1_SYSTEMATIC__;
   for (const id of ["a1-01","a1-02","a1-03","a1-04","a1-05","a1-06","a1-07","a1-08"]) {
