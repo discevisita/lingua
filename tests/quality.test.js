@@ -2119,7 +2119,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
 test("A1/A2 topic explanations render as separate teacher-style paragraphs with highlighted English terms", () => {
   const source = read("pathway/js/app.js");
   const start = source.indexOf("function buildA1LessonContent(l){");
-  const end = source.indexOf("\\nfunction buildB1B2LessonContent(l){", start);
+  const end = source.indexOf("\nfunction buildB1B2LessonContent(l){", start);
   assert.ok(start >= 0 && end > start);
   const renderer = source.slice(start, end);
   assert.ok(renderer.includes("const addTopic="));
