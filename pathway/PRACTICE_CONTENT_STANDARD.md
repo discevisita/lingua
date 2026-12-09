@@ -4,6 +4,12 @@
 **Kapsam:** A1, A2 ve B1 seviyelerindeki bütün dersler. B2'ye, kullanıcı onaylı B2 konu listesini verdiğinde uygulanır.  
 **Uygulama:** Yeni A1, A2 ve B1 dersleri bu standarda göre hazırlanır; mevcut dersler kalite denetiminde aynı eşiğe yükseltilir. B2 için konu listesi onaylanmadan ders veya konu yapısı oluşturulmaz.
 
+## Ders pencereleri
+
+- A1 ve A2 derslerinde onaylı üç ana pencere korunur: Konu Anlatımı, Örnekler ve Ders Sonu Testi.
+- B1 derslerinde bunlara ek olarak, konu anlatımından sonra ve örneklerden önce ayrı bir **Ders Özeti** penceresi bulunur. Özet, ilgili dersin her alt konusunu ana yapı ve kullanım ilkesiyle kısa, taranabilir maddeler hâlinde kapsar.
+- B2'ye aynı özet penceresi ve içerik standardı, kullanıcı B2 konu listesini onayladıktan sonra uygulanır.
+
 ## 1. Örnekler penceresi
 
 Her ders en az **15 doğal İngilizce örnek** ve her örneğin doğru, anlamı koruyan Türkçe karşılığını içermelidir.
