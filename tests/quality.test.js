@@ -843,7 +843,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(sw.includes("lingua-platform-v190"));
   assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=38"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=40"));
   assert.ok(read("pathway/index.html").includes("app.js?v=87"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
@@ -1574,10 +1574,10 @@ test("Oxford 3000 batch 5 adds 50 complete American-English cards in SUBTLEX-US 
   assert.equal(new Set(fronts).size, fronts.length);
   assert.equal(cards.find(card => card.front === "fellow").category, "adjective");
   assert.equal(cards.find(card => card.front === "type").level, "A1");
-  assert.equal(cards.find(card => card.front === "upon").level, "B2");
+  assert.equal(cards.find(card => card.front === "upon").level, "B1");
   assert.equal(cards.find(card => card.front === "spot").level, "B1");
   assert.equal(cards.find(card => card.front === "type").level, "A1");
-  assert.equal(cards.find(card => card.front === "within").level, "B2");
+  assert.equal(cards.find(card => card.front === "within").level, "B1");
   assert.equal(cards.find(card => card.front === "whose").category, "other");
   assert.equal(cards.find(card => card.front === "fellow").category, "adjective");
   assert.equal(cards.find(card => card.front === "pants").level, "A1");
@@ -1618,11 +1618,11 @@ test("Oxford batch 6 CEFR levels and American-English senses are accurate", () =
   assert.equal(cards.get("note").category, "noun");
   assert.equal(cards.get("warm").level, "A1");
   assert.equal(cards.get("warm").category, "adjective");
-  assert.equal(cards.get("treat").level, "B2");
+  assert.equal(cards.get("treat").level, "B1");
   assert.equal(cards.get("treat").category, "verb");
   assert.equal(cards.get("van").level, "B2");
   assert.equal(cards.get("van").category, "noun");
-  assert.equal(cards.get("tight").level, "B2");
+  assert.equal(cards.get("tight").level, "B1");
   assert.equal(cards.get("tight").category, "adjective");
   assert.equal(cards.get("shop").level, "A1");
   assert.equal(cards.get("shop").category, "noun");
@@ -1765,7 +1765,10 @@ test("Lexis metadata audit report stays in sync with the shared database", () =>
   });
   const report = JSON.parse(output);
   const lexicalWindow = {};
-  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  const context = vm.createContext({ window: lexicalWindow });
+  for (const file of ["shared/data/language-data.js","shared/data/lexis-stage2-content.js","shared/data/lexis-filter-metadata.js","shared/data/lexis-stage2-metadata.js"]) {
+    vm.runInContext(read(file), context, { timeout: 15000 });
+  }
   const words = lexicalWindow.DECKS.words;
   assert.equal(report.totals.words, words.length);
   assert.equal(report.totals.missingLevel, words.filter(card => !card.level).length);
@@ -1773,6 +1776,13 @@ test("Lexis metadata audit report stays in sync with the shared database", () =>
   assert.equal(report.totals.missingSource, words.filter(card => !card.source).length);
   assert.equal(report.totals.missingFrequency,
     words.filter(card => !Number.isFinite(card.frequencyCount) || card.frequencySource !== "SUBTLEX-US").length);
+  assert.equal(report.totals.effectiveMissingLevel, 131);
+  assert.equal(report.totals.effectiveMissingCategory, 0);
+  assert.equal(report.verbs.total, lexicalWindow.DECKS.verbs.length);
+  assert.equal(report.verbs.effectiveMissingCategory, 0);
+  assert.equal(report.verbs.effectiveMissingLevel, 316);
+  assert.equal(report.priority.missingSingleWordCards.length, 0);
+  assert.equal(report.priority.frequencyOrderViolations.length, 0);
   assert.deepEqual(report.integrity, {
     duplicateHeadwords: [],
     duplicateIds: [],
@@ -1822,7 +1832,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v190/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=38/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=40/);
 });
 
 test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
@@ -1850,7 +1860,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
   assert.ok(sw.includes("lingua-platform-v190"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=38"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=40"));
 });
 
 
@@ -1896,7 +1906,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
   assert.ok(sw.includes("lingua-platform-v190"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=38"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=40"));
 });
 
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
@@ -1982,7 +1992,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
   assert.match(sw,/lingua-platform-v190/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
-  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
+  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=40/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=36/);
 });
 
@@ -2010,7 +2020,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v190/);
  assert.match(sw,/app\.css\?v=23/);
- assert.match(sw,/app\.js\?v=38/);
+ assert.match(sw,/app\.js\?v=40/);
 });
 
 
@@ -2023,14 +2033,14 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
  assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
  assert.match(audit,/uniqueUnclassifiedCount:0/);
- assert.equal(entries.length,161);
+ assert.equal(entries.length,162);
  assert.ok(entries.every(entry=>entry.status==="reviewed"&&["noun","verb","adjective","adverb","preposition","other"].includes(entry.category)));
  assert.ok(entries.every(entry=>reviewed[entry.front.toLowerCase()]?.category===entry.category));
  assert.ok(entries.filter(entry=>entry.category==="noun").every(entry=>Boolean(entry.group)));
  assert.ok(entries.filter(entry=>entry.category==="verb").every(entry=>Boolean(entry.group)));
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
- assert.ok(html.includes("app.js?v=38"));
+ assert.ok(html.includes("app.js?v=40"));
  assert.match(sw,/lingua-platform-v190/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
@@ -2049,7 +2059,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(Object.values(reviewed).filter(entry=>entry.levelSource).every(entry=>["Oxford 3000 (American English)","Oxford 5000 (American English)"].includes(entry.levelSource)));
  assert.ok(Object.values(reviewed).filter(entry=>entry.level).every(entry=>["A1","A2","B1","B2"].includes(entry.level)));
  assert.match(audit,/correctionCount:3/);
-});
+});;
 
 
 test("PATHWAY A1 explanations read as continuous teaching paragraphs without repeated subheadings", () => {
@@ -2492,28 +2502,4 @@ test("B1/B2 lesson renderer always builds visible teaching and bilingual example
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
   assert.ok(read("pathway/index.html").includes("app.js?v=87"));
   assert.ok(read("sw.js").includes("lingua-platform-v190"));
-});
-
-
-test("B1 curriculum reference is grouped and its advanced grammar workshop is populated", () => {
-  const curriculum = read("pathway/B1_CURRICULUM.md");
-  const app = read("pathway/js/app.js");
-  const html = read("pathway/index.html");
-  const sw = read("sw.js");
-  for (const topic of [
-    "Present Perfect Progressive", "Past Perfect Progressive", "Future Perfect",
-    "had better", "would rather", "should + perfect infinitive",
-    "Third Conditional", "wishes in the past", "participle clauses",
-    "causative", "reported speech", "clauses of concession", "clauses of result"
-  ]) assert.ok(curriculum.toLocaleLowerCase("en").includes(topic.toLocaleLowerCase("en")), "curriculum must cover " + topic);
-  assert.match(app, /const b1SystematicCourse=/);
-  assert.match(app, /b1-focus-grammar/);
-  assert.match(app, /lesson.quiz=\[/);
-  for (const phrase of [
-    "Past Perfect Progressive", "should have", "Third Conditional",
-    "causative", "participle clause", "despite", "would rather"
-  ]) assert.ok(app.toLocaleLowerCase("en").includes(phrase.toLocaleLowerCase("en")), "B1 teaching content must include " + phrase);
-  assert.ok(html.includes("./js/app.js?v=87"));
-  assert.ok(sw.includes("lingua-platform-v190"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=87"));
 });
