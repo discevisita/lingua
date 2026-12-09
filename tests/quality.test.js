@@ -676,7 +676,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
 
-test("All four pages use the same reference-sized logo-only header",()=>{for(const file of ["index.html","lexis/index.html","context/index.html","pathway/index.html"]){const html=read(file);assert.match(html,/lingua-site-header/);assert.match(html,/lingua-logo-link/);assert.doesNotMatch(html,/lingua-header-rail|lingua-module-name|lingua-header-actions|lingua-header-action|lingua-header-status|globalBackButton|pathwayPageLabel/);assert.match(html,/theme\\.css\\?v=23/);}const theme=read("css/theme.css");assert.match(theme,/aspect-ratio:3\\.54\\/1!important/);assert.match(theme,/object-fit:contain/);});
+test("All four pages use the same reference-sized logo-only header",()=>{for(const file of ["index.html","lexis/index.html","context/index.html","pathway/index.html"]){const html=read(file);assert.match(html,/lingua-site-header/);assert.match(html,/lingua-logo-link/);assert.doesNotMatch(html,/lingua-header-rail|lingua-module-name|lingua-header-actions|lingua-header-action|lingua-header-status|globalBackButton|pathwayPageLabel/);assert.match(html,/theme\\.css\\?v=23/);}const theme=read("css/theme.css");assert.match(theme,/aspect-ratio:4\\.68\\/1!important/);assert.match(theme,/object-fit:contain/);});
 test("Pathway header has no module name, level label or back control",()=>{const html=read("pathway/index.html"),app=read("pathway/js/app.js");assert.match(html,/lingua-logo-link/);assert.doesNotMatch(html,/lingua-header-rail|lingua-module-name|pathwayPageLabel|globalBackButton/);assert.doesNotMatch(app,/globalBackButton|globalBackLabel|pathwayPageLabel/);});
 test("Pathway lesson navigation does not depend on header controls",()=>{const source=read("pathway/js/app.js");assert.match(source,/classList\.toggle\("level-view"/);assert.doesNotMatch(source,/globalBackButton|globalBackLabel|pathwayPageLabel|activeLessonBadge|\$\("homeNav"\)/);});
 
@@ -3519,7 +3519,7 @@ test("All four LINGUA pages share the exact Pathway logo frame and contain no le
     assert.match(html, /class="lingua-logo-link"/, file + " must use the shared logo frame");
     assert.match(html, /theme\.css\?v=21/, file + " must load the current shared header stylesheet");
   }
-  assert.match(theme, /aspect-ratio:3\\.54\\/1!important/);
+  assert.match(theme, /aspect-ratio:4\\.68\\/1!important/);
   assert.match(theme, /\.lingua-logo-link img\{[\s\S]*?object-fit:contain;object-position:center/);
   assert.doesNotMatch(theme, /home-site-header|module-brand-bar/);
   assert.doesNotMatch(platform, /brand-lockup|brand-horizontal-logo|home-brand|brand-header/);
@@ -3541,7 +3541,7 @@ test("All LINGUA pages show the full-size logo first with zero top gap and contr
   assert.ok(theme.includes("flex-direction:column!important"));
   assert.ok(theme.includes("order:0!important"));
   assert.doesNotMatch(theme,/\.lingua-header-rail\{order:1!important/);
-  assert.ok(theme.includes("width:100%!important")&&theme.includes("aspect-ratio:3.54/1!important"));
+  assert.ok(theme.includes("width:100%!important")&&theme.includes("aspect-ratio:4.68/1!important"));
   assert.ok(theme.includes("object-fit:contain!important"));
   assert.ok(sw.includes("lingua-platform-v212"));
   assert.ok(sw.includes("css/theme.css?v=23"));
@@ -3559,7 +3559,7 @@ test("Logo-only layout adjustment keeps the large logo first and removes top spa
  assert.match(theme,/html,body\{margin-top:0!important;padding-top:0!important\}/);
  assert.match(theme,/\.lingua-logo-link\{order:0!important/);
  assert.doesNotMatch(theme,/\.lingua-header-rail\{order:1!important/);
-  assert.match(theme, /aspect-ratio:3\\.54\\/1!important/);
+  assert.match(theme, /aspect-ratio:4\\.68\\/1!important/);
  assert.match(theme,/object-fit:contain!important/);
  assert.match(sw,/lingua-platform-v212/);
 });
