@@ -285,7 +285,7 @@ test("Stage 2 scripts load in all modules and are included in the service-worker
   const html = read("lexis/index.html"), sw = read("sw.js");
   assert.match(html, /lexis-stage2-metadata\.js\?v=2/);
   assert.match(html, /app\.js\?v=40/);
-  assert.match(sw, /lingua-platform-v189/);
+  assert.match(sw, /lingua-platform-v191/);
   assert.match(sw, /lexis-stage2-content\.js\?v=2/);
   assert.match(sw, /lexis-stage2-content\.js\?v=2/);
   assert.match(sw, /lexis-stage2-metadata\.js\?v=2/);
