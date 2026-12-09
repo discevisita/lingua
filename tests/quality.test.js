@@ -2549,6 +2549,7 @@ test("Stage 2 scripts are loaded in order and cached across all modules",()=>{
  assert.match(lexis,/lexis-stage2-metadata\.js\?v=1[\s\S]*lexis-stage2-content\.js\?v=1[\s\S]*lexis-pos-audit\.js\?v=3/);
  assert.match(sw,/lingua-platform-v187/);
  assert.match(sw,/lexis-stage2-content\.js\?v=1/);
+ assert.equal((sw.match(/lexis-stage2-content\.js\?v=1/g)||[]).length,1,"shared content script is cached once");
  assert.match(sw,/lexis-stage2-metadata\.js\?v=1/);
 });
 
