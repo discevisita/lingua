@@ -19,11 +19,11 @@ test("Stage 2 restores all 25 reviewed Oxford 3000 batch-7 cards and frequency o
   assert.equal(new Set(fronts).size, fronts.length);
   const ids = window.DECKS.words.map(card => card.id).filter(Boolean);
   assert.equal(new Set(ids).size, ids.length);
-  const singleWordFronts = window.DECKS.words.filter(card => !/\\s/.test(card.front)).map(card => card.front.toLowerCase());
-  const prioritySet = new Set(priority);
-  assert.ok(singleWordFronts.every(front => prioritySet.has(front)), "Every single-word card must have a priority entry");
   assert.ok(cards.every(card => card.source === "Oxford 3000 (American English)" && card.frequencySource === "SUBTLEX-US" && card.id));
   const priority = window.WORD_DISPLAY_PRIORITY.map(value => String(value).trim().toLowerCase());
+  const prioritySet = new Set(priority);
+  const singleWordFronts = window.DECKS.words.filter(card => !/\s/.test(card.front)).map(card => card.front.toLowerCase());
+  assert.ok(singleWordFronts.every(front => prioritySet.has(front)), "Every single-word card must have a priority entry");
   assert.equal(new Set(priority).size, priority.length);
   const counts = new Map(window.DECKS.words.filter(card => Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US").map(card => [String(card.front).trim().toLowerCase(), card.frequencyCount]));
   const ranked = priority.filter(front => counts.has(front));
@@ -58,6 +58,10 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
     assert.equal(card?.category, category, front + " batch-7 card POS");
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.category, category, front + " batch-7 metadata POS");
   }
+  const posMismatches=window.DECKS.words.filter(card=>{const meta=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()];return meta?.category&&card.category&&meta.category!==card.category;});
+  const cefrMismatches=window.DECKS.words.filter(card=>{const meta=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()];return meta?.level&&card.level&&meta.level!==card.level;});
+  assert.equal(posMismatches.length,0,posMismatches.map(card=>card.front).join(", "));
+  assert.equal(cefrMismatches.length,0,cefrMismatches.map(card=>card.front).join(", "));
 });
 test("Stage 2 POS audit includes all 162 reviewed entries including the demonstrative these", () => {
   const window = load("shared/data/lexis-filter-metadata.js");
