@@ -3519,7 +3519,7 @@ test("All four LINGUA pages share the exact Pathway logo frame and contain no le
     assert.match(html, /class="lingua-logo-link"/, file + " must use the shared logo frame");
     assert.match(html, /theme\.css\?v=21/, file + " must load the current shared header stylesheet");
   }
-  assert.match(theme, /\.lingua-logo-link\{[\s\S]*?width:min\(780px,90vw\);height:clamp\(112px,24vw,200px\)/);
+  assert.match(theme, /aspect-ratio:3\\.54\\/1!important/);
   assert.match(theme, /\.lingua-logo-link img\{[\s\S]*?object-fit:contain;object-position:center/);
   assert.doesNotMatch(theme, /home-site-header|module-brand-bar/);
   assert.doesNotMatch(platform, /brand-lockup|brand-horizontal-logo|home-brand|brand-header/);
@@ -3559,7 +3559,7 @@ test("Logo-only layout adjustment keeps the large logo first and removes top spa
  assert.match(theme,/html,body\{margin-top:0!important;padding-top:0!important\}/);
  assert.match(theme,/\.lingua-logo-link\{order:0!important/);
  assert.doesNotMatch(theme,/\.lingua-header-rail\{order:1!important/);
- assert.match(theme,/width:min\(780px,90vw\)!important/);
+  assert.match(theme, /aspect-ratio:3\\.54\\/1!important/);
  assert.match(theme,/object-fit:contain!important/);
  assert.match(sw,/lingua-platform-v212/);
 });
