@@ -91,3 +91,8 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - Each card retains its stable ID, reviewed Turkish meaning, natural American-English example and translation, taught-sense POS, Oxford CEFR level and SUBTLEX-US raw count.
 - Reconciled the corresponding shared filter metadata and inserted all 25 cards into the single-word priority sequence by descending corpus count without disturbing existing relative ordering.
 - The seven curated batches now contain 275 cards. Candidate coverage is provisionally 1,781 of 2,971 learning entries, leaving 1,190 candidates for review. This is not official-list completion certification; the official American-English PDF and sense-level reconciliation remain the release authority.
+
+
+## Oxford CEFR source reconciliation — 9 December 2026
+
+The Stage 2 CEFR gap review used the official American-English Oxford 3000 and Oxford 5000 by CEFR level PDFs. The 3000 list covers A1–B2; the additional Oxford 5000 list contributes B2–C1 entries. Only the levels within this app's A1–B2 scope were applied. Three direct Oxford 5000 B2 entries (`hidden`, `mechanism`, `membership`) were added with explicit provenance. Transparent inflectional forms inherit the level of their listed lemma only when the taught part of speech and sense match. C1-only entries were not downgraded to B2.
