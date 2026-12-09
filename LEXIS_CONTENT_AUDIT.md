@@ -193,7 +193,7 @@ The following counts were recalculated from the current shared data and reviewed
 
 | Collection | Records | Missing source-verified CEFR | Missing category metadata |
 |---|---:|---:|---:|
-| Lexis words | 1,658 | 155 | 0 |
+| Lexis words | 1,658 | 135 | 0 |
 | Verbs / verb patterns | 569 | 316 | 0 |
 | Full sentences | 1,788 | 1,783 | Not treated as lexical POS |
 | Spoken supplement | 262 | 55 | 0 |
@@ -207,3 +207,13 @@ The following counts were recalculated from the current shared data and reviewed
 - The official Oxford American-English PDF remains authoritative. The independent candidate comparison is provisional at 1,781 of 2,971 learning entries; 1,190 candidate headwords remain for sense/spelling reconciliation. This does not certify complete official Oxford 3000 coverage.
 
 The remaining CEFR gaps require a source-backed, sense/example-level review against the official Oxford American-English reference or another explicitly documented CEFR source. Frequency is not a CEFR assignment method. Full bilingual native-speaker proofreading and physical-device verification remain separate release gates.
+
+
+## 9 December — source-backed CEFR gap review
+
+- Assigned CEFR levels to 20 additional word cards only where the taught headword or its transparent inflection matched an official Oxford American-English entry.
+- The 17 Oxford 3000 mappings are: `these` ← `this` (A1), `unfolded` ← `unfold` (B2), `disagreed` ← `disagree` (A2), `removed` ← `remove` (A2), `forgotten` ← `forget` (A1), `downloaded` ← `download` (A2), `delayed` ← `delay` (B2), `nearest` ← `near` (A1), `vegetables` ← `vegetable` (A1), `strangers` ← `stranger` (B1), `curtains` ← `curtain` (B1), `seeds` ← `seed` (B1), `chose` ← `choose` (A1), `fitted` ← `fit` (A2), `shining` ← `shine` (B1), `marked` ← `mark` (A2), and `quieter` ← `quiet` (A1).
+- Three direct Oxford 5000 American-English B2 entries were verified: `mechanism`, `membership`, and adjective `hidden`.
+- Card and filter metadata both retain `levelSource` provenance for each assignment. No level was assigned to a word merely because it seemed similar to another word.
+- Corrected three taught-sense POS errors discovered during this review: `nearest` adjective, `closer` adverb and `quieter` adjective.
+- The word-deck CEFR gap is now **135**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
