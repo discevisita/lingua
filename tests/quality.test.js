@@ -2524,6 +2524,37 @@ test("B1 reference headings are separate lessons directly under the B1 level car
 });
 
 
+test("B1 conditionals lesson meets the 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start);
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  const lesson = lessons.find(item => item.id === "b1-new-zero-conditional");
+  assert.ok(lesson, "Zero, First and Second Conditional must remain one B1 lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15);
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15);
+  assert.equal(questions.length, 15);
+  assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
+    Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
+});
+
 test("B1 Reported Speech lesson meets the 15-example and 15-question standard", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const b1TopicLessons=");
