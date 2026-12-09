@@ -1893,11 +1893,11 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   const html = read("lexis/index.html");
   const app = read("lexis/js/app.js");
   const sw = read("sw.js");
-  assert.ok(html.includes("lexis-filter-metadata.js?v=2"));
+  assert.ok(html.includes("lexis-filter-metadata.js?v=3"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
   assert.ok(sw.includes("lingua-platform-v174"));
-  assert.ok(sw.includes("lexis-filter-metadata.js?v=2"));
+  assert.ok(sw.includes("lexis-filter-metadata.js?v=3"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
