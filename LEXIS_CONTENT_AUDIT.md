@@ -193,7 +193,7 @@ The following counts were recalculated from the current shared data and reviewed
 
 | Collection | Records | Missing source-verified CEFR | Missing category metadata |
 |---|---:|---:|---:|
-| Lexis words | 1,658 | 106 | 0 |
+| Lexis words | 1,658 | 101 | 0 |
 | Verbs / verb patterns | 569 | 316 | 0 |
 | Full sentences | 1,788 | 1,783 | Not treated as lexical POS |
 | Spoken supplement | 262 | 55 | 0 |
@@ -216,10 +216,13 @@ The remaining CEFR gaps require a source-backed, sense/example-level review agai
 - Three direct Oxford 5000 American-English B2 entries were verified: `mechanism`, `membership`, and adjective `hidden`.
 - Card and filter metadata both retain `levelSource` provenance for each assignment. No level was assigned to a word merely because it seemed similar to another word.
 - Corrected three taught-sense POS errors discovered during this review: `nearest` adjective, `closer` adverb and `quieter` adjective.
-- The word-deck CEFR gap is now **106**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
+- The word-deck CEFR gap is now **101**, down from 155. Remaining forms absent from the official Oxford lists, C1-only entries, and derivational forms without a verified matching headword remain unassigned pending a separate documented source.
 
 - Three further official Oxford 3000 mappings were verified: `closer` ← adverb `close` (B1), `coins` ← `coin` (B1), and `nuts` ← `nut` (A2). The lemma and source are stored separately from the normalized `levelSource` label.
 
 - A further taught-example POS pass corrected nine remaining word-card labels: `vegetarian`, `inconvenient`, `unfamiliar`, `sewn`, `folded`, `garlic`, `unsure`, `unwell` and `handmade`. Both card and filter metadata now reflect the actual part of speech used in each example.
 
 - A further 26 CEFR levels were verified against Cambridge Dictionary entries with matching taught senses: `tray` B2, `cough` B1, `pharmacist` B2, `luggage` A2, `yogurt` A2, `bakery` B2, `mug` A2, `foggy` A2, `garlic` A2, `suitcase` A2, `mushroom` A2, `lobby` B2, `sunset` B1, `drawer` A2, `postcard` A2, `wallet` A2, `unsure` B2, `inconvenient` B2, `unfamiliar` B2, `unwell` B1, `ingredients` B1 (lemma `ingredient`), `fountain` B1, `guidebook` A2, `surname` A2, `escalator` B2 and `cathedral` A2. The source label and lemma are stored separately in metadata.
+
+- Five further Cambridge Dictionary sense-level assignments were verified: `safe` A1, `inexpensive` B1, `jealous` B2 (the example now explicitly teaches envy of another person's success), `messy` B1 and `priceless` B2.
+- Corrected a mismatched Turkish translation on `brightened`: the translation now matches the sentence about the speaker's face brightening when his daughter answers. The `roundabout` note now records the common US synonym `traffic circle`.
