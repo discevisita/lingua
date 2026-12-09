@@ -2212,3 +2212,27 @@ test("Every A1 lesson has at least six authored, valid and distinct assessment q
     }
   }
 });
+
+
+test("A1 preference and Wh-question assessments stay within taught grammar and sequence", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks; window.__A1_SYSTEMATIC__ = a1SystematicCourse;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const preference = window.__A1_QUIZ_CHECKS__["a1-15"].at(-1);
+  assert.equal(preference[0], "Which sentence compares two preferences correctly?");
+  assert.equal(preference[1][preference[2]], "I prefer tea to coffee.");
+  assert.match(window.__A1_SYSTEMATIC__["a1-15"].units[1][1], /Enjoy.*V-ing/);
+  assert.match(window.__A1_SYSTEMATIC__["a1-15"].units[1][2], /enjoy \+ verb-ing/);
+  const whQuestion = window.__A1_QUIZ_CHECKS__["a1-16"].at(-1);
+  assert.equal(whQuestion[0], "___ do you call after work?");
+  assert.equal(whQuestion[1][whQuestion[2]], "Who");
+  assert.doesNotMatch(whQuestion[0], /did|last night/i);
+});
