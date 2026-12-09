@@ -43,8 +43,8 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
   }
   const posMismatches = window.DECKS.words.filter(card => { const meta=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]; return meta?.category && card.category && meta.category!==card.category; });
   const cefrMismatches = window.DECKS.words.filter(card => { const meta=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]; return meta?.level && card.level && meta.level!==card.level; });
-  assert.deepEqual(posMismatches.map(card=>card.front), []);
-  assert.deepEqual(cefrMismatches.map(card=>card.front), []);
+  assert.equal(posMismatches.length, 0, posMismatches.map(card=>card.front).join(", "));
+  assert.equal(cefrMismatches.length, 0, cefrMismatches.map(card=>card.front).join(", "));
 });
 test("Stage 2 POS audit includes all 162 reviewed entries including the demonstrative these", () => {
   const window = load("shared/data/lexis-filter-metadata.js");
