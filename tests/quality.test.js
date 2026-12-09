@@ -3541,7 +3541,7 @@ test("All LINGUA pages show the full-size logo first with zero top gap and contr
   assert.ok(theme.includes("flex-direction:column!important"));
   assert.ok(theme.includes("order:0!important"));
   assert.doesNotMatch(theme,/\.lingua-header-rail\{order:1!important/);
-  assert.ok(theme.includes("width:min(780px,90vw)!important"));
+  assert.ok(theme.includes("width:100%!important")&&theme.includes("aspect-ratio:3.54/1!important"));
   assert.ok(theme.includes("object-fit:contain!important"));
   assert.ok(sw.includes("lingua-platform-v212"));
   assert.ok(sw.includes("css/theme.css?v=23"));
