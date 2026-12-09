@@ -168,7 +168,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=36"));
-  assert.ok(html.includes("./js/app.js?v=85"));
+  assert.ok(html.includes("./js/app.js?v=86"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -177,7 +177,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v188"));
+  assert.ok(sw.includes("lingua-platform-v189"));
   assert.ok(sw.includes("./pathway/css/app.css?v=36"));
   assert.ok(sw.includes("./pathway/js/app.js?v=84"));
 });
@@ -2508,6 +2508,7 @@ test("B1 curriculum reference is grouped and its advanced grammar workshop is po
   ]) assert.ok(curriculum.toLocaleLowerCase("en").includes(topic.toLocaleLowerCase("en")), "curriculum must cover " + topic);
   assert.match(app, /const b1SystematicCourse=/);
   assert.match(app, /b1-focus-grammar/);
+  assert.match(app, /lesson.quiz=\[/);
   for (const phrase of [
     "Past Perfect Progressive", "should have", "Third Conditional",
     "causative", "participle clause", "despite", "would rather"
