@@ -2070,7 +2070,7 @@ function buildA1LessonContent(l){
   details.forEach((detail,i)=>{
    const parts=[];
    if(detail?.[0])parts.push(detail[0]);
-   if(detail?.[1])parts.push("Cümle kalıbı: "+detail[1]+".");
+   if(detail?.[1])parts.push("Bunu şu biçimde kurarsın: "+detail[1]+".");
    const note=coaching[i]||[];
    if(note[0])parts.push(note[0]);
    if(note[1])parts.push(note[1]);
