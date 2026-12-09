@@ -763,3 +763,5 @@ html body>.module-shell>#lessonDetail{
 }
 .lesson-summary-list li{padding-left:3px}
 .lesson-summary-list li::marker{color:#a9bfdc}
+
+.teaching-term{font-weight:750;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.16em;}
