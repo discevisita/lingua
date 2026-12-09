@@ -2548,7 +2548,7 @@ test("Pathway lesson practice standard is met by the third B1 lesson", () => {
     ["Çeviri", 1], ["Doğal tepki", 1]
   ];
   for (const [label, expected] of questionTypeCounts) {
-    const actual = (lesson.match(new RegExp('\\\\{q:"\\\\(' + label + '\\\\)')) || []).length;
+    const actual = lesson.split('q:"(' + label + ')').length - 1;
     assert.equal(actual, expected, "unexpected question count for type: " + label);
   }
   for (const requirement of ["15 doğal İngilizce örnek", "15 çoktan seçmeli soru", "Hatalı cümleyi bulma", "Bağlam içinde doğru biçimi seçme"]) {
