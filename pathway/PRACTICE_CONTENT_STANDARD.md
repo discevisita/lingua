@@ -4,6 +4,15 @@
 **Kapsam:** A1, A2 ve B1 seviyelerindeki bütün dersler. B2'ye, kullanıcı onaylı B2 konu listesini verdiğinde uygulanır.  
 **Uygulama:** Yeni A1, A2 ve B1 dersleri bu standarda göre hazırlanır; mevcut dersler kalite denetiminde aynı eşiğe yükseltilir. B2 için konu listesi onaylanmadan ders veya konu yapısı oluşturulmaz.
 
+## Ders pencereleri ve konu anlatımı
+
+- A1, A2 ve B1 dersleri yalnızca üç ana pencereden oluşur: **Konu Anlatımı, Örnekler ve Ders Sonu Testi**. Ayrı bir özet penceresi oluşturulmaz.
+- A1, A2 ve B1 konu anlatımlarında her alt konu kendi başlığı altında, ayrı ve anlaşılır paragraflarla öğretilir. A1/A2'de her dersin onaylı konu başlıkları; B1'de 17 dersin her birindeki alt konu başlıkları korunur.
+- Paragraflar yalnızca kuralı sıralamaz; yapının anlamını, neden seçildiğini, doğal kullanım bağlamını ve benzer yapılardan farkını açıklar. Öğretim, öğrencinin gerçek bir konuşmada hangi ifadeyi neden seçeceğini anlamasını sağlar.
+- Konuda öğretilen İngilizce kelimeler, zamirler, yardımcı fiiller, zaman ifadeleri, bağlaçlar ve kalıplar açıklama içinde belirgin biçimde vurgulanır. Formül, kullanım farkı ve sık yapılan hata açıklamayı destekler; ezber listesine dönüşmez.
+- Gereksiz özet, tekrar eden tanım ve ezber listeleri kullanılmaz. Her paragraf kendi alt konusuna hizmet eder; örnekler ayrı pencerede kalır.
+- B2 konu listesi kullanıcı tarafından onaylandıktan sonra aynı üç pencereli yapı ve konu anlatımı yaklaşımı uygulanır.
+
 ## 1. Örnekler penceresi
 
 Her ders en az **15 doğal İngilizce örnek** ve her örneğin doğru, anlamı koruyan Türkçe karşılığını içermelidir.
@@ -18,7 +27,7 @@ Her ders en az **15 doğal İngilizce örnek** ve her örneğin doğru, anlamı 
 - Türkçe çeviri kişi, zaman, görünüş, olumsuzluk, kiplik, ton ve bağlamı korumalıdır.
 - Aynı cümle içinde hedef yapının kullanımı açıkça anlaşılmalıdır.
 
-Örneklerin Türkçesi mevcut göster/gizle kontrolüyle sunulur; İngilizce cümleler dinlenebilir. A1 ve A2'de konu anlatımı, örnekler ve ders sonu testi olmak üzere üç pencere korunur. B1'de bunlara konu anlatımı ile örnekler arasına yerleştirilen ayrı bir Özet penceresi eklenir; böylece B1 sırası Konu Anlatımı → Özet → Örnekler → Ders Sonu Testi olur. B2'nin yapısı, onaylı konu listesi gelene kadar değiştirilmez.
+Örneklerin Türkçesi mevcut göster/gizle kontrolüyle sunulur; İngilizce cümleler dinlenebilir. A1, A2 ve B1 seviyelerinde tam olarak üç ana pencere korunur: Konu Anlatımı, Örnekler ve Ders Sonu Testi. Özet ayrı bir pencere değildir; gerekiyorsa Konu Anlatımı penceresinin içinde doğal anlatımın sonuna eklenir. Konu anlatımı ezberlik kural/formül listesi gibi sunulmaz: öğretmen, yapının hangi iletişim ihtiyacında kullanıldığını açıklar; anlamı ve konuşanın seçimini bağlamla ilişkilendirir; İngilizce hedef sözcük ve kalıpları anlatımın içinde belirgin biçimde vurgular; ardından yapı, anlam farkı ve sık hata açıklamasını birbirine bağlı paragraflarla işler. Her alt konu kendi başlığı altında anlatılır. B2'nin yapısı, onaylı konu listesi gelene kadar değiştirilmez.
 
 ## 2. Ders sonu testi
 
@@ -49,7 +58,7 @@ Asgari soru dağılımı:
 - 15 örnek ve 15 soru asgari eşiktir; konu kapsamı gerektiriyorsa sayı artırılır.
 - Her alt konu örneklerde ve testte temsil edilmelidir.
 - Örnek ve soru havuzunda tekrar, çeviri uyuşmazlığı, birden fazla savunulabilir cevap ve konu dışı içerik denetlenmelidir.
-- Yeni içerik mevcut ders kimliklerini, ilerleme kayıtlarını, sınav geçmişini, seviye sırasını ve navigasyonu değiştirmemelidir. B1'de dört pencere düzeni korunmalı; A1/A2'nin üç pencereli yapısı ve henüz onaylanmamış B2 müfredatı etkilenmemelidir.
+- Yeni içerik mevcut ders kimliklerini, ilerleme kayıtlarını, sınav geçmişini, seviye sırasını ve navigasyonu değiştirmemelidir. A1, A2 ve B1'de üç pencere standardı korunmalı; henüz onaylanmamış B2 müfredatı etkilenmemelidir.
 - Her değişiklikten sonra veri/soru sayısı kontrolleri, JavaScript kalite testleri ve mobil görünüm kontrolü yapılmalıdır.
 
 **Yayın ilkesi:** Bir ders, yalnızca sayı eşiğini doldurduğu için kaliteli sayılmaz. Doğallık, anlam doğruluğu, konu kapsamı ve tek doğru cevap koşulları da sağlanmalıdır.
