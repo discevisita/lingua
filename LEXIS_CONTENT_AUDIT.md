@@ -2,26 +2,28 @@
 
 ## Current source inventory
 
-Counts are from the current `main` shared data source, not the earlier 6 December baseline.
+Counts are from the Stage 2 branch's current shared data source, including its reviewed runtime overlays. Missing CEFR counts include both inline card levels and shared metadata fallback; missing-category counts refer to blank inline card fields, not runtime-resolved filter categories.
 
-| Collection | Records | Missing CEFR level | Missing category |
+| Collection | Records | Missing CEFR after metadata fallback | Missing inline category |
 |---|---:|---:|---:|
-| Words | 1,608 | 1,328 | 1,051 |
-| Verbs / verb patterns | 569 | 569 | 545 |
+| Words | 1,658 | 154 | 1,078 |
+| Verbs / verb patterns | 569 | 316 | 545 |
 | Full sentences | 1,788 | 1,783 | 1,788 |
-| Spoken supplement | 262 | 227 | 0 |
+| Spoken supplement | 262 | 45 | 0 |
 | Daily patterns | 521 | 0 | 0 |
-| Context vocabulary | 1,280 | 1,017 | 1,276 |
+| Context vocabulary | 1,280 | 732 | 1,276 |
+| Basic structures | 66 | 0 | 0 |
+| Pronouns | 35 | 0 | 35 |
 
 Context vocabulary has 480 records without an inline example and 479 without an inline Turkish translation. All missing inline fields are covered by the reviewed `LEXIS_CONTEXT_EXAMPLES` fallback at runtime; no current Context vocabulary record with a missing inline example or translation is left without a fallback.
 
 ## Frequency ordering
 
-- `WORD_DISPLAY_PRIORITY` contains 2,395 unique entries after five Oxford batches.
-- Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
-- The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
+- `WORD_DISPLAY_PRIORITY` contains 2,445 unique entries after seven curated Oxford batches.
+- Every single-word card in the core Lexis word deck has a priority entry; phrase and pattern cards retain their separate reviewed ordering.
+- Entries without a SUBTLEX-US count retain their reviewed source order; multiword expressions are not assigned invented single-word frequency ranks.
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
-- The 2,057 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
+- All 1,649 word cards with SUBTLEX-US raw counts are ordered by descending raw count. The nine word cards without a corpus count retain their reviewed positions; phrase entries keep their separate order.
 
 ## Duplicate and identity checks
 
@@ -35,7 +37,7 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 2. Corrected the Lexis adjective classifier from the British spelling `favourite` to American `favorite`.
 3. Added regression tests for the three story-grounded examples, American spelling in the classifier, and frequency-priority sorting after filters.
 4. Aligned Lexis, Context, Pathway and service-worker asset versions.
-5. Added 175 curated Oxford 3000 American-English candidate headwords in four batches, with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
+5. Expanded the curated Oxford 3000 American-English candidate set through seven batches, including the latest 25-card batch, with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
 
 ## Remaining editorial release gates — not safe to auto-fill
 
