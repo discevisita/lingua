@@ -41,7 +41,7 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
   load("shared/data/lexis-stage2-content.js", window);
   load("shared/data/lexis-filter-metadata.js", window);
   load("shared/data/lexis-stage2-metadata.js", window);
-  const expected = { hidden: "adjective", toasted: "adjective", dressing: "noun", housekeeping: "noun", hiking: "noun", frustrated: "adjective", refreshed: "adjective", grilled: "adjective", icing: "noun" };
+  const expected = { hidden: "adjective", beside: "preposition", toasted: "adjective", dressing: "noun", housekeeping: "noun", cathedral: "noun", chose: "verb", hiking: "noun", frustrated: "adjective", refreshed: "adjective", grilled: "adjective", icing: "noun" };
   for (const [front, category] of Object.entries(expected)) {
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
     assert.equal(card?.category, category, front + " card POS");
@@ -166,6 +166,18 @@ test("All 569 verb and pattern records have reviewed POS metadata without guesse
   const allowedCategories=new Set(["verb","phrasal","grammar","other","noun"]);
   assert.ok(Object.keys(counts).every(category=>allowedCategories.has(category)),"Unexpected POS category: "+Object.keys(counts).join(", "));
   assert.equal(Object.values(counts).reduce((sum,count)=>sum+count,0),569);
+  const verbSenseCounts=verbs.reduce((out,card)=>{
+    const category=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]?.verbCategory;
+    assert.ok(category,"Missing verb-dataset POS: "+card.front);
+    out[category]=(out[category]||0)+1;
+    return out;
+  },{});
+  assert.deepEqual(verbSenseCounts,{verb:348,phrasal:168,grammar:46,other:7});
+  const nounHeadwordVerbSense=verbs.filter(card=>{
+    const meta=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()];
+    return meta.category==="noun"&&meta.verbCategory==="verb";
+  });
+  assert.equal(nounHeadwordVerbSense.length,6);
   const taxonomyWindow=load("shared/data/lexis-filter-taxonomy.js",window);
   const groups=taxonomyWindow.LEXIS_FILTER_TAXONOMY.verbGroups;
   const groupCounts=Object.fromEntries(Object.entries(groups).map(([name,fronts])=>[name,fronts.length]));
