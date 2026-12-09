@@ -102,4 +102,4 @@ The nine cross-batch corrections are stored with per-record `levelSource` proven
 
 ## Oxford 5000 B2 cross-check — 9 December 2026
 
-The official American-English Oxford 5000 list includes `mechanism` and `membership` in its B2 section (both are nouns). Their Lexis cards and filter metadata now carry B2 with `levelSource: Oxford 5000 (American English)`. Oxford 5000 C1 entries are not being forced into the application's A1–B2 range. After this source-backed correction, 132 word cards still lack an effective CEFR level; these remain unassigned rather than inferred from frequency.
+The official American-English Oxford 5000 list includes `mechanism` and `membership` in its B2 section (both are nouns). Their Lexis cards and filter metadata now carry B2 with `levelSource: Oxford 5000 (American English)`. Oxford 5000 C1 entries are not being forced into the application's A1–B2 range. After this source-backed correction, 131 word cards still lack an effective CEFR level; these remain unassigned rather than inferred from frequency.
