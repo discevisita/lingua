@@ -55,10 +55,10 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
     confirm: ["Please confirm your reservation by email.", "Lütfen rezervasyonunuzu e-postayla teyit edin."],
     up: ["Please pick up your bag before you leave.", "Gitmeden önce lütfen çantanı al."],
     hidden: ["The hidden note was under the book.", "Gizli not kitabın altındaydı."],
-    beside: ["I left my keys beside the door.", "Anahtarlarımı kapının yanına bıraktım."],
+    beside: ["She sat beside her brother during dinner.", "Akşam yemeğinde erkek kardeşinin yanına oturdu."],
     toasted: ["I like toasted bread with butter.", "Tereyağlı kızarmış ekmeği severim."],
     frustrated: ["After two weeks, he felt tired and frustrated because he could not remember every new word.", "İki hafta sonra her yeni kelimeyi hatırlayamadığı için kendini yorgun ve bunalmış hissediyordu."],
-    grilled: ["The grilled chicken comes with rice.", "Izgara tavuk pilavla servis ediliyor."],
+    grilled: ["We ordered grilled chicken and a side salad.", "Izgara tavuk ve yanında salata söyledik."],
     cathedral: ["The tour starts outside the main entrance of the cathedral.", "Tur, katedralin ana girişinin dışında başlıyor."],
     hiking: ["Hiking is a fun way to explore the area.", "Doğa yürüyüşü bölgeyi keşfetmenin eğlenceli bir yoludur."],
     icing: ["At home, Sophie lifted the lid and stared at the words on the icing.", "Evde Sophie kapağı kaldırıp kremanın üzerindeki yazıya baktı."]
