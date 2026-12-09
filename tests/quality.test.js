@@ -2126,8 +2126,8 @@ test("A1/A2 topic explanations render as separate teacher-style paragraphs with 
   assert.ok(renderer.includes('class="lesson-topic-explanation"'));
   assert.ok(renderer.includes("highlightTeachingTerms(safe(teaching)"));
   assert.ok(renderer.includes("unit?.topic"));
-  assert.ok(renderer.includes("Kullanım farkı:"));
-  assert.ok(renderer.includes("Sık yapılan hata:"));
+  assert.ok(renderer.includes("if(context)"));
+  assert.ok(renderer.includes("Burada dikkat etmen gereken nokta şu:"));
   assert.ok(renderer.includes("buildStandardLessonPanels("));
   assert.doesNotMatch(renderer, /addParagraph|joinNarrative/);
 });
@@ -3316,7 +3316,7 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   const rendererEnd = source.indexOf("\nfunction buildB1B2LessonContent(l){", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
-  for (const phrase of ['class="lesson-topic-explanation"', "highlightTeachingTerms(safe(teaching)", "Kullanım farkı:", "Sık yapılan hata:", "unit?.topic", "buildStandardLessonPanels"]) {
+  for (const phrase of ['class="lesson-topic-explanation"', "highlightTeachingTerms(safe(teaching)", "if(context)", "Burada dikkat etmen gereken nokta şu:", "unit?.topic", "buildStandardLessonPanels"]) {
     assert.ok(renderer.includes(phrase), "A1/A2 teaching renderer should include " + phrase);
   }
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
