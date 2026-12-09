@@ -2391,3 +2391,9 @@ test("Lexis POS-audited Context words resolve bilingual example fallbacks",()=>{
   assert.ok(fallback?.translation?.trim(),item.front+" must have a Turkish translation");
  }
 });
+
+test("Lexis keeps distinct word and verb meanings when source cards share a headword",()=>{
+ const source=read("lexis/js/app.js");
+ assert.match(source,/current\.meaning=currentMeaning\+' Ayrıca fiil kullanımında: '\+richerMeaning/);
+ assert.match(source,/meaningKey\(richerMeaning\)!==meaningKey\(currentMeaning\)/);
+});
