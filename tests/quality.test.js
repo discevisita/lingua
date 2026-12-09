@@ -380,6 +380,7 @@ test("Pathway and Context core content consistently use American English spellin
 });
 
 
+// PATHWAY phrase-bank items are teachable expressions and must remain searchable in Lexis.
 test("every Pathway speaking phrase-bank entry exists in the shared Lexis collections", () => {
   const window = {};
   const values = new Map();
