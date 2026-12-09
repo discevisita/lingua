@@ -5,7 +5,7 @@
 
 ## Verified corrections
 
-The following 22 additional cards now use CEFR levels from the official American-English Oxford 3000/5000 lists:
+The following 23 additional cards now use CEFR levels from the official American-English Oxford 3000/5000 lists:
 
 | Card | CEFR | Oxford headword used |
 |---|---:|---|
