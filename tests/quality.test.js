@@ -1832,7 +1832,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v188/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=39/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=40/);
 });
 
 test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
@@ -1992,7 +1992,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
   assert.match(sw,/lingua-platform-v188/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
-  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=39/);
+  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=40/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=36/);
 });
 
@@ -2020,7 +2020,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v188/);
  assert.match(sw,/app\.css\?v=23/);
- assert.match(sw,/app\.js\?v=39/);
+ assert.match(sw,/app\.js\?v=40/);
 });
 
 
