@@ -4,14 +4,18 @@
 
 Counts are from the current `main` shared data source, not the earlier 6 December baseline.
 
-| Collection | Records | Missing CEFR level | Missing category |
+| Collection | Records | Missing inline CEFR | Missing inline category |
 |---|---:|---:|---:|
-| Words | 1,658 | 1,278 | 1,001 |
-| Verbs / verb patterns | 569 | 569 | 545 |
+| Words | 1,658 | 1,355 | 1,078 |
+| Verbs / verb patterns | 569 | 569 | 0 |
 | Full sentences | 1,788 | 1,783 | 1,788 |
 | Spoken supplement | 262 | 227 | 0 |
 | Daily patterns | 521 | 0 | 0 |
+| Cümle kurma structures | 66 | 0 | 0 |
+| Pronouns | 35 | 0 | 35 |
 | Context vocabulary | 1,280 | 1,017 | 1,276 |
+
+Word and verb cards use the reviewed metadata fallback where inline fields are absent. After fallback, 205 word cards and 316 verb/pattern cards still have no source-verified CEFR level; these remain explicitly unassigned rather than being guessed. All 569 verb/pattern cards now have a POS category derived from their explicit type label or existing reviewed category.
 
 Context vocabulary has 480 records without an inline example and 479 without an inline Turkish translation. All missing inline fields are covered by the reviewed `LEXIS_CONTEXT_EXAMPLES` fallback at runtime; no current Context vocabulary record with a missing inline example or translation is left without a fallback.
 
@@ -39,7 +43,7 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 
 ## Remaining editorial release gates — not safe to auto-fill
 
-The source still lacks CEFR metadata for 1,278 word cards, 569 verb/pattern cards, 1,783 sentence cards, 227 spoken-supplement cards and 1,017 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. The missing source category fields also remain extensive, although the Lexis runtime currently classifies cards for its filters.
+After the reviewed metadata fallback, CEFR remains unassigned for 205 word cards, 316 verb/pattern cards, 1,783 full-sentence cards, 55 spoken-supplement cards and 745 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. Full sentences are not lexical headwords, so they should receive CEFR only through a reviewed sentence-level rubric. Word and verb POS metadata is now reconciled; remaining inline blanks in the legacy word deck are covered by the shared metadata fallback, while all verb/pattern records have explicit categories.
 
 A complete bilingual native-speaker proofread of every card and every story is not certified by structural tests. Exact SUBTLEX-US numeric frequencies are also not stored in the priority array. These are editorial/data-provenance tasks and remain open until supported by traceable source evidence and review.
 
@@ -213,3 +217,13 @@ The word-type filter is organized around two main study areas: (1) nouns, adject
 - No frequency values were added, no stable card IDs were changed, and the frequency-priority sequence was not modified.
 - Bumped the shared language-data asset from v38 to v39 in Lexis, Context and PATHWAY, and advanced the service-worker cache to v175 so clients do not retain stale metadata.
 - The new regression test and data corrections are committed on PR #364. A fresh GitHub Actions result for the latest head is still pending; this change is not yet CI-certified or approved for merge.
+
+
+## 9 December — full Lexis data reconciliation
+
+- Restored the 25 reviewed Oxford batch-7 word records and their SUBTLEX-US counts while retaining the 14 newer main-branch conversation structures. The merged shared word deck is 1,658 cards; the seven Oxford batches total 275 cards; 1,649 cards have SUBTLEX-US counts and the priority list contains 2,445 unique entries.
+- Corrected the nine legacy word-card POS labels to match their taught examples. The full word-card comparison now has **0 POS, 0 CEFR and 0 SUBTLEX count disagreements** between inline cards and filter metadata.
+- Completed POS categories for all 569 verb/pattern records using the explicit type label in each record's meaning, retaining existing reviewed categories where present. Category totals: 344 verb, 168 phrasal, 46 grammar, 7 other and 4 noun-sense records.
+- Reconciled the 364 curated word-group entries with their reviewed POS metadata; no word-group entry is assigned to the wrong POS, and there are no duplicate memberships within either word or verb taxonomy.
+- Updated Lexis source merging so a headword appearing in multiple sources retains its distinct meanings and source-attested POS values. A card such as form can therefore remain discoverable under both noun and verb filters without duplicating its stable card identity.
+- The latest fully passing automated quality run before verb-category completion passed **139/139 tests** (GitHub Actions run 48355060872). The new verb-category completion is covered by an additional required-category regression assertion; its final run is being verified separately.
