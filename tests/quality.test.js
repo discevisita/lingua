@@ -477,13 +477,14 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
   for (const lesson of lessons) {
     const questions = [
       ...(Array.isArray(lesson.quiz) ? lesson.quiz : []),
+      ...(["A2", "B1"].includes(lesson.level) && Array.isArray(lesson.review) ? lesson.review : []),
       ...(Array.isArray(quizExtension[lesson.id]) ? quizExtension[lesson.id] : [])
     ];
     const promptKeys = questions.map(q => String(q.q || "").trim().toLocaleLowerCase("en-US"));
     if (new Set(promptKeys).size !== promptKeys.length) failures.push(lesson.id + ": duplicate assessment prompts");
     const normalizedPromptKeys = promptKeys.map(prompt => prompt.replace(/^tekrar:\s*/, ""));
     if (new Set(normalizedPromptKeys).size !== normalizedPromptKeys.length) failures.push(lesson.id + ": repeated prompts hidden by a review prefix");
-    if (questions.length < (lesson.level === "A2" ? 5 : 6)) failures.push(lesson.id + ": too few assessment questions for " + lesson.level);
+    if (["A1", "A2", "B1"].includes(lesson.level) && questions.length < 15) failures.push(lesson.id + ": fewer than 15 active assessment questions for " + lesson.level);
     questions.forEach((q, index) => {
       const options = q && q.opts;
       if (!q || typeof q.q !== "string" || !q.q.trim()) failures.push(lesson.id + " Q" + (index + 1) + ": missing prompt");
@@ -546,9 +547,10 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
     seen.add(lesson.id);
     const questions = [
       ...(Array.isArray(lesson.quiz) ? lesson.quiz : []),
+      ...(["A2", "B1"].includes(lesson.level) && Array.isArray(lesson.review) ? lesson.review : []),
       ...(Array.isArray(data.quizExtension[lesson.id]) ? data.quizExtension[lesson.id] : [])
     ];
-    assert.ok(questions.length >= (lesson.level === "A2" ? 5 : 6), lesson.id + " needs the required assessment question count for " + lesson.level);
+    if (["A1", "A2", "B1"].includes(lesson.level)) assert.ok(questions.length >= 15, lesson.id + " needs at least 15 active assessment questions");
     for (const [index, question] of questions.entries()) {
       assert.ok(question.q && Array.isArray(question.opts) && question.opts.length >= 2, lesson.id + " Q" + (index + 1) + " has incomplete question data");
       assert.ok(Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length, lesson.id + " Q" + (index + 1) + " has an invalid answer key");
@@ -1418,8 +1420,10 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed three-stage f
     assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m);
     assert.ok(!("t" in lesson.units[0]), lesson.title + " must not retain a Q&A task");
     assert.ok(lesson.units[0].x.length >= 4, lesson.title + " should have at least four bilingual examples");
-    assert.equal(lesson.quiz.length, 5, lesson.title + " should have exactly five authored assessment questions");
-    for (const question of lesson.quiz) {
+    assert.equal(lesson.quiz.length, 5, lesson.title + " should keep five focused core questions");
+    assert.equal(lesson.review.length, 10, lesson.title + " must add ten lesson-specific review questions");
+    assert.equal(lesson.quiz.length + lesson.review.length, 15, lesson.title + " must provide fifteen questions in the displayed test");
+    for (const question of [...lesson.quiz, ...lesson.review]) {
       assert.ok(question.a >= 0 && question.a < question.opts.length);
       assert.equal(new Set(question.opts).size, question.opts.length, "answer choices must be distinct");
       assert.ok(question.why);
@@ -3282,7 +3286,7 @@ test("B1 runtime preserves and renders all 15 authored assessment questions", ()
   const getterEnd = app.indexOf("function isValidAssessmentQuestion", getterStart);
   assert.ok(getterStart >= 0 && getterEnd > getterStart);
   const getter = app.slice(getterStart, getterEnd);
-  assert.ok(getter.includes('lesson?.level==="B1"'));
+  assert.ok(getter.includes('["A2","B1"].includes(lesson?.level)'));
   assert.ok(getter.includes("lesson.review"));
   for (const lesson of readAssignedArrayForB1(app)) {
     const runtimeQuestions = [...lesson.quiz, ...lesson.review];
@@ -3534,5 +3538,29 @@ test("A1-A2-B1 topic coverage explicitly teaches listed words, forms and example
   ];
   for (const phrase of required) {
     assert.ok(app.includes(phrase), "Missing explicit teaching coverage: " + phrase);
+  }
+});
+
+
+test("All 22 A2 lessons render all 15 authored questions in the actual lesson-test getter", () => {
+  const app = read("pathway/js/app.js");
+  const marker = "const a2CoreLessons=";
+  const assignment = app.indexOf(marker);
+  assert.ok(assignment >= 0);
+  const dataStart = assignment + marker.length;
+  const dataEnd = app.indexOf("];", dataStart) + 1;
+  assert.ok(dataEnd > dataStart);
+  const lessons = JSON.parse(app.slice(dataStart, dataEnd));
+  const getterStart = app.indexOf("function getLessonQuiz(lesson){");
+  const getterEnd = app.indexOf("function isValidAssessmentQuestion", getterStart);
+  assert.ok(getterStart >= 0 && getterEnd > getterStart);
+  const sandbox = { quizExtension: {} };
+  vm.runInNewContext(app.slice(getterStart, getterEnd) + ";globalThis.getLessonQuiz = getLessonQuiz;", sandbox);
+  assert.equal(lessons.length, 22);
+  for (const lesson of lessons) {
+    const rendered = sandbox.getLessonQuiz(lesson);
+    assert.equal(rendered.length, 15, lesson.id + " must display five core + ten review questions");
+    assert.deepEqual([0, 1, 2].map(position => rendered.filter(question => question.a === position).length), [5, 5, 5],
+      lesson.id + " must balance correct answers across A, B and C");
   }
 });

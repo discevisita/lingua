@@ -1021,7 +1021,7 @@ Object.assign(modelDialogues,{
 // Balance correct-answer positions in the final, rendered lesson order (including supplemental A2/B1/B2 items).
 let assessmentPositionIndex=0;
 for(const lesson of lessons){
- const activeQuestions=[...(Array.isArray(lesson.quiz)?lesson.quiz:[]),...(lesson.level==="B1"&&Array.isArray(lesson.review)?lesson.review:[]),...(Array.isArray(quizExtension[lesson.id])?quizExtension[lesson.id]:[])];
+ const activeQuestions=[...(Array.isArray(lesson.quiz)?lesson.quiz:[]),...(["A2","B1"].includes(lesson.level)&&Array.isArray(lesson.review)?lesson.review:[]),...(Array.isArray(quizExtension[lesson.id])?quizExtension[lesson.id]:[])];
  for(const question of activeQuestions){
   if(!Array.isArray(question.opts)||question.opts.length!==3||!Number.isInteger(question.a)||question.a<0||question.a>=question.opts.length)continue;
   const target=assessmentPositionIndex%3;
@@ -1048,7 +1048,7 @@ for(const [lessonId,questions] of Object.entries(finalAssessmentExpansion)){
 // Rebalance the complete assessment bank after all supplemental questions have been appended.
 let finalAssessmentPosition=0;
 for(const lesson of lessons){
- const activeQuestions=[...(Array.isArray(lesson.quiz)?lesson.quiz:[]),...(lesson.level==="B1"&&Array.isArray(lesson.review)?lesson.review:[]),...(Array.isArray(quizExtension[lesson.id])?quizExtension[lesson.id]:[])];
+ const activeQuestions=[...(Array.isArray(lesson.quiz)?lesson.quiz:[]),...(["A2","B1"].includes(lesson.level)&&Array.isArray(lesson.review)?lesson.review:[]),...(Array.isArray(quizExtension[lesson.id])?quizExtension[lesson.id]:[])];
  for(const question of activeQuestions){
   if(!Array.isArray(question.opts)||question.opts.length!==3||!Number.isInteger(question.a)||question.a<0||question.a>=question.opts.length)continue;
   const target=finalAssessmentPosition%3;
@@ -1227,10 +1227,10 @@ function closeLesson(){
  if(returnTarget)returnTarget.focus();
 }
 function getLessonQuiz(lesson){
- // B1 authored review questions complete its 15-question test; legacy B1 quizExtension items are excluded.
+ // A2 and B1 use their authored quiz + review banks for the complete 15-question test.
  const authored=Array.isArray(lesson?.quiz)?lesson.quiz:[];
- if(lesson?.level==="B1")return [...authored,...(Array.isArray(lesson.review)?lesson.review:[])];
- // A2 review questions remain registered in quizExtension.
+ if(["A2","B1"].includes(lesson?.level))return [...authored,...(Array.isArray(lesson.review)?lesson.review:[])];
+ // A1 uses its authored 15-question bank; approved legacy add-ons remain supported.
  return [...authored,...(Array.isArray(quizExtension[lesson?.id])?quizExtension[lesson.id]:[])];
 }
 function isValidAssessmentQuestion(q){
