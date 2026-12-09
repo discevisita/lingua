@@ -2,26 +2,30 @@
 
 ## Current source inventory
 
-Counts are from the current `main` shared data source, not the earlier 6 December baseline.
+Counts are from the Stage 2 branch's current shared data source, including its reviewed runtime overlays. Missing CEFR counts include both inline card levels and shared metadata fallback; missing-category counts refer to blank inline card fields, not runtime-resolved filter categories.
 
-| Collection | Records | Missing CEFR level | Missing category |
+| Collection | Records | Missing CEFR after metadata fallback | Missing inline category |
 |---|---:|---:|---:|
-| Words | 1,608 | 1,328 | 1,051 |
-| Verbs / verb patterns | 569 | 569 | 545 |
+| Words | 1,658 | 154 | 1,078 |
+| Verbs / verb patterns | 569 | 316 | 545 |
 | Full sentences | 1,788 | 1,783 | 1,788 |
-| Spoken supplement | 262 | 227 | 0 |
+| Spoken supplement | 262 | 45 | 0 |
 | Daily patterns | 521 | 0 | 0 |
-| Context vocabulary | 1,280 | 1,017 | 1,276 |
+| Context vocabulary | 1,280 | 732 | 1,276 |
+| Basic structures | 66 | 0 | 0 |
+| Pronouns | 35 | 0 | 35 |
 
 Context vocabulary has 480 records without an inline example and 479 without an inline Turkish translation. All missing inline fields are covered by the reviewed `LEXIS_CONTEXT_EXAMPLES` fallback at runtime; no current Context vocabulary record with a missing inline example or translation is left without a fallback.
 
 ## Frequency ordering
 
-- `WORD_DISPLAY_PRIORITY` contains 2,395 unique entries after five Oxford batches.
-- Every single-word record in the Lexis word/verb/spoken/Context vocabulary sources has a priority entry.
-- The 22 unranked entries are multi-word expressions, which are displayed in the separate phrase deck and ordered by CEFR level and reviewed source order rather than being assigned unsupported single-word ranks.
+- `WORD_DISPLAY_PRIORITY` contains 2,445 unique entries after seven curated Oxford batches.
+- Every single-word card in the core Lexis word deck has a priority entry; phrase and pattern cards retain their separate reviewed ordering.
+- Entries without a SUBTLEX-US count retain their reviewed source order; multiword expressions are not assigned invented single-word frequency ranks.
 - The word deck applies search, initial-letter and part-of-speech filters before sorting the remaining cards by `WORD_DISPLAY_PRIORITY`. Alphabetical order is an explicit optional display mode; the default is frequency priority.
-- The 2,057 single-word entries found in SUBTLEX-US are now ordered by descending SUBTLEX-US raw count; 17 single-word entries absent from that corpus retain their reviewed positions in the sequence while corpus-ranked entries are sorted by descending count. The 321 multiword priority entries retain their separate order.
+- All 1,649 word cards with SUBTLEX-US raw counts are ordered by descending raw count. The nine word cards without a corpus count retain their reviewed positions; phrase entries keep their separate order.
+
+- Stage 2 overlays currently produce zero inline-card/shared-metadata POS or CEFR mismatches across words, verbs, sentences and spoken supplement; regression tests protect this invariant.
 
 ## Duplicate and identity checks
 
@@ -35,11 +39,11 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 2. Corrected the Lexis adjective classifier from the British spelling `favourite` to American `favorite`.
 3. Added regression tests for the three story-grounded examples, American spelling in the classifier, and frequency-priority sorting after filters.
 4. Aligned Lexis, Context, Pathway and service-worker asset versions.
-5. Added 175 curated Oxford 3000 American-English candidate headwords in four batches, with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
+5. Expanded the curated Oxford 3000 American-English candidate set through seven batches, including the latest 25-card batch, with CEFR levels, bilingual meanings/examples, POS categories, and SUBTLEX-US counts. Rebuilt the single-word priority order by SUBTLEX-US frequency. See `OXFORD_3000_EXPANSION_AUDIT.md` for the coverage method and remaining candidate work.
 
 ## Remaining editorial release gates — not safe to auto-fill
 
-The source still lacks CEFR metadata for 1,378 word cards, 569 verb/pattern cards, 1,783 sentence cards, 227 spoken-supplement cards and 1,017 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. The missing source category fields also remain extensive, although the Lexis runtime currently classifies cards for its filters.
+After applying source-reviewed metadata fallbacks, CEFR remains unassigned for 154 word cards, 316 verb/pattern cards, 1,783 sentence cards, 45 spoken-supplement cards and 732 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. Inline category fields remain blank in many legacy records, although runtime filters resolve the word, verb and spoken collections; sentence and Context category coverage still need editorial work.
 
 A complete bilingual native-speaker proofread of every card and every story is not certified by structural tests. Exact SUBTLEX-US numeric frequencies are also not stored in the priority array. These are editorial/data-provenance tasks and remain open until supported by traceable source evidence and review.
 
@@ -185,3 +189,50 @@ The four agreed verb subgroups now apply in both places where verb learning cont
 ## Lexis main category hierarchy
 
 The word-type filter is organized around two main study areas: (1) nouns, adjectives and adverbs together, with the document's Group A/B/C and A1–A2/B1–B2 filters; and (2) verbs as a separate main category, with exactly four use-based subgroups: Physical Actions, Daily Life Verbs, Mental & Communication Verbs, and State & Change Verbs. A separate catch-all preserves access to other or not-yet-classified records. Selecting one main category hides the unrelated subgroup controls and resets their stale selection, preventing cross-category filters from accidentally excluding cards.
+
+
+## Stage 2 Lexis reconciliation — 9 December 2026
+
+- Added the 25 Oxford 3000 American-English batch-7 cards to the shared word deck; the deck now contains 1,658 unique word fronts.
+- Completed the reviewed POS register for 162 entries, including the demonstrative `these`; zero entries remain unclassified in that register.
+- Reconciled 38 pre-existing inline-card/filter POS conflicts and nine pre-existing inline-card/filter CEFR conflicts. The checks now require zero mismatches rather than silently tolerating drift.
+- Corrected the taught-sense category on 12 legacy cards and improved examples/translations where the former example did not clearly demonstrate the assigned category (including `hidden`, `toasted`, `cathedral`, `chose`, `hiking`, `grilled` and `icing`).
+- Preserved existing CEFR/frequency provenance while correcting only source-backed fields; no SUBTLEX-US count was estimated or invented.
+- Added support for a single headword carrying multiple POS memberships across source decks, without collapsing distinct meanings into one longer replacement definition.
+- The shared batch-7 word records load in Lexis, Context and PATHWAY. The three-window PATHWAY lesson rule is unchanged.
+
+Stage 2 remains in progress until the current-head CI passes and the wider editorial review of daily/film-TV naturalness, bilingual accuracy, duplicate senses and residual source-verified CEFR gaps is complete. The Oxford coverage comparison remains provisional.
+
+
+## Cross-collection Oxford CEFR and POS reconciliation — 9 December 2026
+
+The official American-English Oxford 3000 by CEFR list was used to align the following Pathway sentence/spoken records and their shared metadata: `towel` A2, `unlikely` B2, `concern` B2, `respond` A2, `persuade` B1, `indicate` B1, `hesitate` B2 and `interrupt` B2. The conjunctions `though` and `whenever` are B2 in the same American-English list. The noun sense of `center` remains noun/A1; `damn` is classified as an interjection, and `though`/`whenever` as conjunctions. These are sense-level corrections; no frequency value or CEFR level is inferred from SUBTLEX-US.
+
+Reference: https://www.oxfordlearnersdictionaries.co.uk/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf
+
+## Verb and pattern POS coverage — 9 December 2026
+
+All 569 verb/pattern records now resolve to a reviewed POS category through the shared metadata layer. The primary shared-headword metadata counts are 342 `verb`, 168 `phrasal`, 46 `grammar`, 7 `other` and 6 `noun`; 27 shared headwords also retain both noun and verb memberships where the taught senses support both filters. For the verb/pattern dataset specifically, the separate `verbCategory` distribution is 348 `verb`, 168 `phrasal`, 46 `grammar` and 7 `other` (569 total). Six shared headwords retain `category: noun` for the word-card sense while exposing `verbCategory: verb` for the distinct verb-dataset sense. The four approved verb subgroups contain 365 unique curated memberships (Physical Actions 83, Daily Life 97, Mental & Communication 81, State & Change 104); the remaining 204 records stay in the ungrouped catch-all and remain accessible. No CEFR level is inferred for the 316 verb/pattern records that still lack a source-verified level.
+
+
+## Runtime data integrity verification — 9 December 2026
+
+The current shared runtime collections were checked after the Stage 2 overlays:
+
+- Word cards: 1,658; sentence cards: 1,788; verb/pattern cards: 569.
+- Across those three collections, every record has a meaning, English example, Turkish translation and stable ID; no duplicate normalized fronts or duplicate IDs were found within a collection.
+- The word-card inline POS and CEFR fields now agree with their filter metadata wherever both are present; no remaining word-card mismatch was found in the runtime overlay.
+- All 569 verb/pattern records have a reviewed verbCategory; 316 still lack source-verified CEFR and are deliberately left unlevelled rather than guessed. The word collection has 133 entries still lacking effective CEFR metadata after metadata fallback.
+- The 39 exact repeated-example clusters previously found in the word deck were resolved with 50 distinct, reviewed example/translation overrides. The one duplicate example in the verb/pattern deck and the one duplicate in the sentence deck were also resolved. Runtime checks now find zero duplicate normalized example sentences within the 1,658-word, 569-verb/pattern and 1,788-sentence collections; regression tests enforce this.
+- Five repeated Turkish translations remain among synonym or near-synonym cards (for example, everyone/everybody); these are semantically equivalent translations rather than copied English examples and remain under bilingual editorial review.
+- Current-head automated CI passed 152/152 tests after the duplicate-example and POS corrections.
+
+- Nine cross-batch CEFR corrections now carry explicit `levelSource` provenance to the official Oxford 3000 American-English PDF; 21 inflected forms also carry explicit headword-mapping provenance.
+
+
+## Oxford batch 7 source verification and example audit — 9 December 2026
+
+- The 25 batch-7 CEFR assignments are now individually asserted in regression tests against the official Oxford 3000 American-English by-CEFR list: A1 (east, rain, cousin, cream, excited, rule, Friday, driver, pool, restaurant), A2 (destroy, knife), B1 (spirit, risk, possibly, breathe, enemy, beauty, victim, trick, apart, dressed, weapon), and B2 (trial, willing).
+- Five existing headword examples were corrected because the sentence did not demonstrate the displayed item or taught sense: `rack`, `up`, `nut`, `mist` and `cross`. Their English examples and Turkish translations now demonstrate the target item directly.
+- A POS correction for `beside` retains its existing natural example rather than replacing it with a second, redundant example. The regression test checks the retained example.
+- The official source is Oxford University Press, *The Oxford 3000 by CEFR level (American English)*: https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf. Oxford describes the list as a learner-relevance and corpus-frequency selection aligned to CEFR, not a simple SUBTLEX frequency ranking.
