@@ -52,6 +52,12 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
     assert.equal(card?.example, example, front + " example");
     assert.equal(card?.translation, translation, front + " Turkish translation");
   }
+  const officialLevels = { engineer:"A2", bar:"A1", truck:"A1", upon:"B2", within:"B2", pants:"A1", treat:"B2", van:"B2", tight:"B2" };
+  for (const [front, level] of Object.entries(officialLevels)) {
+    const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+    assert.equal(card?.level, level, front + " Oxford CEFR");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.level, level, front + " filter CEFR");
+  }
   const batch7 = { east:"noun", trial:"noun", spirit:"noun", willing:"adjective", risk:"noun", possibly:"adverb", rain:"noun", cousin:"noun", cream:"noun", excited:"adjective", breathe:"verb", enemy:"noun", beauty:"noun", rule:"noun", victim:"noun", friday:"noun", driver:"noun", trick:"noun", destroy:"verb", apart:"adverb", pool:"noun", dressed:"adjective", knife:"noun", weapon:"noun", restaurant:"noun" };
   for (const [front, category] of Object.entries(batch7)) {
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
