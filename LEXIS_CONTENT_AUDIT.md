@@ -204,6 +204,12 @@ The word-type filter is organized around two main study areas: (1) nouns, adject
 Stage 2 remains in progress until the current-head CI passes and the wider editorial review of daily/film-TV naturalness, bilingual accuracy, duplicate senses and residual source-verified CEFR gaps is complete. The Oxford coverage comparison remains provisional.
 
 
+## Cross-collection Oxford CEFR and POS reconciliation — 9 December 2026
+
+The official American-English Oxford 3000 by CEFR list was used to align the following Pathway sentence/spoken records and their shared metadata: `towel` A2, `unlikely` B2, `concern` B2, `respond` A2, `persuade` B1, `indicate` B1, `hesitate` B2 and `interrupt` B2. The conjunctions `though` and `whenever` are B2 in the same American-English list. The noun sense of `center` remains noun/A1; `damn` is classified as an interjection, and `though`/`whenever` as conjunctions. These are sense-level corrections; no frequency value or CEFR level is inferred from SUBTLEX-US.
+
+Reference: https://www.oxfordlearnersdictionaries.co.uk/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf
+
 ## Verb and pattern POS coverage — 9 December 2026
 
 All 569 verb/pattern records now resolve to a reviewed POS category through the shared metadata layer. The primary shared-headword metadata counts are 342 `verb`, 168 `phrasal`, 46 `grammar`, 7 `other` and 6 `noun`; 27 shared headwords also retain both noun and verb memberships where the taught senses support both filters. For the verb/pattern dataset specifically, the separate `verbCategory` distribution is 348 `verb`, 168 `phrasal`, 46 `grammar` and 7 `other` (569 total). Six shared headwords retain `category: noun` for the word-card sense while exposing `verbCategory: verb` for the distinct verb-dataset sense. The four approved verb subgroups contain 365 unique curated memberships (Physical Actions 83, Daily Life 97, Mental & Communication 81, State & Change 104); the remaining 204 records stay in the ungrouped catch-all and remain accessible. No CEFR level is inferred for the 316 verb/pattern records that still lack a source-verified level.
