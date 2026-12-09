@@ -2197,7 +2197,7 @@ test("Every A1 lesson has at least six authored, valid and distinct assessment q
     getItem: (key) => values.has(key) ? values.get(key) : null,
     setItem: (key, value) => values.set(key, String(value))
   };
-  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const quizzes = window.__A1_QUIZ_CHECKS__;
   assert.equal(Object.keys(quizzes).length, 20, "all 20 A1 lessons must have an assessment bank");
