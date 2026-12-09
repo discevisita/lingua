@@ -3544,29 +3544,18 @@ test("A1-A2-B1 topic coverage explicitly teaches listed words, forms and example
 
 test("All 22 A2 lessons render all 15 authored questions in the actual lesson-test getter", () => {
   const app = read("pathway/js/app.js");
-  const assignment = app.indexOf("const a2CoreLessons=");
+  const marker = "const a2CoreLessons=";
+  const assignment = app.indexOf(marker);
   assert.ok(assignment >= 0);
-  const start = app.indexOf("[", assignment);
-  let depth = 0, quote = null, escaped = false, end = -1;
-  for (let i = start; i < app.length; i++) {
-    const ch = app[i];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
-      else if (ch === quote) quote = null;
-      continue;
-    }
-    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
-    else if (ch === "[") depth++;
-    else if (ch === "]" && --depth === 0) { end = i; break; }
-  }
-  assert.ok(end > start);
-  const lessons = JSON.parse(app.slice(start, end + 1));
+  const dataStart = assignment + marker.length;
+  const dataEnd = app.indexOf("];", dataStart) + 1;
+  assert.ok(dataEnd > dataStart);
+  const lessons = JSON.parse(app.slice(dataStart, dataEnd));
   const getterStart = app.indexOf("function getLessonQuiz(lesson){");
-  const getterEnd = app.indexOf("\\nfunction isValidAssessmentQuestion", getterStart);
+  const getterEnd = app.indexOf("function isValidAssessmentQuestion", getterStart);
   assert.ok(getterStart >= 0 && getterEnd > getterStart);
   const sandbox = { quizExtension: {} };
-  vm.runInNewContext(app.slice(getterStart, getterEnd) + "\\nglobalThis.getLessonQuiz = getLessonQuiz;", sandbox);
+  vm.runInNewContext(app.slice(getterStart, getterEnd) + ";globalThis.getLessonQuiz = getLessonQuiz;", sandbox);
   assert.equal(lessons.length, 22);
   for (const lesson of lessons) {
     const rendered = sandbox.getLessonQuiz(lesson);
