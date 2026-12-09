@@ -62,7 +62,7 @@ test("Stage 2 corrects twelve legacy card POS labels and all batch-7 taught sens
     hidden: ["The hidden note was under the book.", "Gizli not kitabın altındaydı."],
     dressing: ["Would you like dressing on your salad?", "Salatanızın üzerine sos ister misiniz?"],
     housekeeping: ["Housekeeping is still cleaning your room.", "Kat hizmetleri odanızı hâlâ temizliyor."],
-    chose: ["She chose her grandmother’s vegetable soup from the menu.", "Menüden büyükannesinin sebze çorbasını seçti."],
+    chose: ["She chose the vegetable soup instead of the chicken sandwich.", "Tavuklu sandviç yerine sebze çorbasını seçti."],
     refreshed: ["After a good night’s sleep, I felt refreshed.", "İyi bir gece uykusundan sonra kendimi yenilenmiş hissettim."],
     beside: ["She sat beside her brother during dinner.", "Akşam yemeğinde erkek kardeşinin yanına oturdu."],
     toasted: ["I like toasted bread with butter.", "Tereyağlı kızarmış ekmeği severim."],
