@@ -2386,10 +2386,10 @@ test("All learning modules share a 10-percent shorter responsive logo header", (
   const theme = read("css/theme.css");
   const sw = read("sw.js");
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
-    assert.match(read(file), /theme\\.css\\?v=19/);
+    assert.match(read(file), /theme\.css\?v=19/);
   }
-  assert.match(theme, /height:clamp\\(100px,21\\.6vw,180px\\)/);
-  assert.match(theme, /height:clamp\\(90px,24\\.3vw,108px\\)/);
+  assert.match(theme, /height:clamp\(100px,21\.6vw,180px\)/);
+  assert.match(theme, /height:clamp\(90px,24\.3vw,108px\)/);
   assert.match(sw, /lingua-platform-v177/);
-  assert.match(sw, /css\\/theme\\.css\\?v=19/);
+  assert.match(sw, /css\\/theme\.css\?v=19/);
 });
