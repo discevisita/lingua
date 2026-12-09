@@ -2623,3 +2623,18 @@ test("Lexis Cambridge CEFR senses for safe, inexpensive, jealous, messy and pric
  const brightened=lexical.window.DECKS.words.find(item=>item.front==="brightened");
  assert.equal(brightened.translation,"Kızı cevap verince yüzü aydınlandı.");
 });
+
+
+test("Lexis adverb CEFR levels use direct Cambridge Dictionary headword entries",()=>{
+ const lexical={window:{}},metadata={window:{}};
+ vm.runInNewContext(read("shared/data/language-data.js"),lexical,{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),metadata,{timeout:10000});
+ const expected={roundabout:"A2",dangerously:"B1",carelessly:"B2",safely:"B1",cheerfully:"B2",confidently:"B2",smoothly:"B2",politely:"B1",warmly:"B2",gently:"B2"};
+ for(const [front,level] of Object.entries(expected)){
+  const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+  const item=metadata.window.LEXIS_FILTER_METADATA[front];
+  assert.equal(card?.level,level,front+" CEFR");
+  assert.equal(item?.level,level,front+" metadata CEFR");
+  assert.equal(item?.levelSource,"Cambridge Dictionary",front+" source");
+ }
+});
