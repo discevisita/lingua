@@ -223,8 +223,9 @@ The current shared runtime collections were checked after the Stage 2 overlays:
 - Across those three collections, every record has a meaning, English example, Turkish translation and stable ID; no duplicate normalized fronts or duplicate IDs were found within a collection.
 - The word-card inline POS and CEFR fields now agree with their filter metadata wherever both are present; no remaining word-card mismatch was found in the runtime overlay.
 - All 569 verb/pattern records have a reviewed verbCategory; 316 still lack source-verified CEFR and are deliberately left unlevelled rather than guessed. The word collection has 133 entries still lacking effective CEFR metadata after metadata fallback.
-- The word-card collection contains 39 exact repeated-example clusters and 43 repeated-translation clusters. Many appear to be shared narrative contexts for related vocabulary; these are retained for editorial review rather than automatically rewritten and risking loss of context.
-- Current-head automated CI passed 152/152 tests after the latest content and regression-test corrections.
+- The 39 exact repeated-example clusters previously found in the word deck were resolved with 50 distinct, reviewed example/translation overrides. The one duplicate example in the verb/pattern deck and the one duplicate in the sentence deck were also resolved. Runtime checks now find zero duplicate normalized example sentences within the 1,658-word, 569-verb/pattern and 1,788-sentence collections; regression tests enforce this.
+- Five repeated Turkish translations remain among synonym or near-synonym cards (for example, everyone/everybody); these are semantically equivalent translations rather than copied English examples and remain under bilingual editorial review.
+- Current-head automated CI passed 152/152 tests after the duplicate-example and POS corrections.
 
 - Nine cross-batch CEFR corrections now carry explicit `levelSource` provenance to the official Oxford 3000 American-English PDF; 21 inflected forms also carry explicit headword-mapping provenance.
 
