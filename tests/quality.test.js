@@ -2638,3 +2638,18 @@ test("Lexis adverb CEFR levels use direct Cambridge Dictionary headword entries"
   assert.equal(item?.levelSource,"Cambridge Dictionary",front+" source");
  }
 });
+
+
+test("Lexis core collections retain complete bilingual cards, stable IDs and unique fronts",()=>{
+ const sandbox={window:{}};
+ vm.runInNewContext(read("shared/data/language-data.js"),sandbox,{timeout:10000});
+ for(const name of ["words","verbs","sentences"]){
+  const cards=sandbox.window.DECKS[name];
+  const ids=cards.map(card=>card.id);
+  const fronts=cards.map(card=>String(card.front).trim().toLowerCase().replace(/\\s+/g," "));
+  assert.ok(cards.every(card=>card.meaning?.trim()&&card.example?.trim()&&card.translation?.trim()),name+" cards must be complete");
+  assert.ok(ids.every(Boolean),name+" cards must retain stable IDs");
+  assert.equal(new Set(ids).size,ids.length,name+" IDs must be unique");
+  assert.equal(new Set(fronts).size,fronts.length,name+" fronts must be unique");
+ }
+});
