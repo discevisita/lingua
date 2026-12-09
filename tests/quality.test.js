@@ -2899,3 +2899,43 @@ test("Pathway lesson practice standard is met by the active third B1 lesson", ()
   assert.match(curriculum, /en az 15 doğal İngilizce örnek/);
   assert.match(curriculum, /en az 15 soru/);
 });;
+
+test("All 17 active B1 lessons meet the minimum 15-example and 15-question standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0, "active B1 lesson data must exist");
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start, "active B1 lesson array must be valid JSON");
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  assert.equal(lessons.length, 17, "the approved 17 B1 headings must remain separate lessons");
+  for (const lesson of lessons) {
+    const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+    const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+    assert.ok(examples.length >= 15, lesson.id + " must contain at least 15 bilingual examples");
+    assert.ok(examples.every(pair => Array.isArray(pair) && pair.length === 2 &&
+      pair.every(value => typeof value === "string" && value.trim())),
+      lesson.id + " must have complete bilingual examples");
+    assert.ok(new Set(examples.map(pair => pair[0])).size >= 15,
+      lesson.id + " must contain at least 15 distinct English examples");
+    assert.ok(questions.length >= 15, lesson.id + " must contain at least 15 assessment questions");
+    assert.ok(questions.every(question => question.q &&
+      Array.isArray(question.opts) && question.opts.length === 3 &&
+      Number.isInteger(question.a) && question.a >= 0 && question.a < 3 &&
+      typeof question.why === "string" && question.why.trim()),
+      lesson.id + " must have valid three-option questions, answer keys and explanations");
+  }
+});
+
