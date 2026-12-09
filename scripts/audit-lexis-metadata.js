@@ -38,7 +38,7 @@ const effective = card => {
     ...card,
     effectiveCategory: card.category || meta.category || "",
     effectiveLevel: card.level || meta.level || "",
-    effectiveVerbGroup: card.verbGroup || meta.verbGroup || verbGroupByFront.get(normalizeLexisAuditValue(card.front)) || ""
+    effectiveVerbGroup: verbGroupByFront.get(normalizeLexisAuditValue(card.front)) || card.verbGroup || meta.verbGroup || ""
   };
 };
 const effectiveWords = words.map(effective);
@@ -116,9 +116,8 @@ const report = {
     categoryDistribution: histogram(effectiveVerbs, "effectiveCategory"),
     taxonomyGroupDistribution: histogram(effectiveVerbs.filter(card => card.effectiveVerbGroup), "effectiveVerbGroup"),
     taxonomyGrouped: effectiveVerbs.filter(card => card.effectiveVerbGroup).length,
-    ungrouped: effectiveVerbs.filter(card =>
-      ["verb", "phrasal"].includes(card.effectiveCategory) && !card.effectiveVerbGroup
-    ).length
+    ungrouped: effectiveVerbs.filter(card => !card.effectiveVerbGroup).length,
+    ungroupedByCategory: histogram(effectiveVerbs.filter(card => !card.effectiveVerbGroup), "effectiveCategory")
   },
   metadata: {
     keys: Object.keys(metadata).length,
