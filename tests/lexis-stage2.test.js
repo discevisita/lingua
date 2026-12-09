@@ -243,6 +243,12 @@ test("Stage 2 keeps POS and Oxford CEFR aligned across words, verbs, sentences a
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.category,category,front+" filter POS");
   }
   assert.equal(window.LEXIS_FILTER_METADATA.center.verbGroup,null);
+  for(const front of ["mechanism","membership"]){
+    const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+    assert.equal(card?.level,"B2",front+" Oxford 5000 level");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.level,"B2",front+" metadata level");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.levelSource,"Oxford 5000 (American English)",front+" source provenance");
+  }
 });
 test("Stage 2 app preserves distinct homograph meanings and multiple POS memberships", () => {
   const app = read("lexis/js/app.js");
