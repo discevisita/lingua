@@ -692,14 +692,14 @@ test("All learning modules use the shared standardized LINGUA header and full-si
     assert.match(html,/theme\.css\?v=19/);
   }
   const theme=read("css/theme.css");
-  assert.match(theme,/\.lingua-logo-link\{[\s\S]*?width:min\(620px,82vw\);height:clamp\(112px,18vw,154px\)/);
+  assert.match(theme,/\.lingua-logo-link\{[\s\S]*?width:min\(780px,90vw\);height:clamp\(112px,24vw,200px\)/);
   assert.match(theme,/\.lingua-logo-link img\{[\s\S]*?object-fit:contain;object-position:center/);
-  assert.match(theme,/@media\(max-width:680px\)[\s\S]*?width:min\(560px,94vw\);height:clamp\(88px,24vw,126px\)/);
+  assert.match(theme,/@media\(max-width:680px\)[\s\S]*?width:min\(780px,90vw\);height:clamp\(112px,24vw,200px\)/);
 });
 test("Pathway places its live level label and back control in the standardized top rail", () => {
   const html=read("pathway/index.html"),app=read("pathway/js/app.js");
   assert.match(html,/class="lingua-header-rail"/);
-  assert.match(html, /<a class="lingua-module-name" href="\\.\\/" aria-label="Pathway ana sayfasına dön">PATHWAY<\\/a>/);
+  assert.match(html, /<a class="lingua-module-name" href="\.\/" aria-label="Pathway ana sayfasına dön">PATHWAY<\/a>/);
   assert.match(html,/id="pathwayPageLabel" aria-live="polite">Seviyeler<\/span>/);
   assert.match(html,/id="globalBackButton" class="lesson-return global-back lingua-header-back"/);
   assert.match(app,/pageLabel\.textContent="Seviyeler"/);
