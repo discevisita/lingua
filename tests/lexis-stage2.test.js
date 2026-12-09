@@ -51,10 +51,10 @@ test("Stage 2 Lexis applies the reviewed 162-entry POS register and reconciles c
     if(metadata?.category&&normalizedCategory) assert.equal(metadata.category, normalizedCategory, card.front + " metadata POS");
   }
 });
-test("Stage 2 Lexis corrects 47 taught-sense POS labels", () => {
+test("Stage 2 Lexis corrects 48 taught-sense POS labels", () => {
   const window = load("shared/data/language-data.js");
   load("shared/data/lexis-stage2-content.js", window);
-  const expected = {"maximum":"adjective","minimum":"adjective","hidden":"adjective","beside":"preposition","toasted":"adjective","dressing":"noun","housekeeping":"noun","cathedral":"noun","chose":"verb","hiking":"noun","frustrated":"adjective","refreshed":"adjective","grilled":"adjective","icing":"noun","dancing":"noun","closed":"adjective","bomb":"noun","note":"noun","shop":"noun","band":"noun","magic":"noun","copy":"noun","warm":"adjective","pregnant":"adjective","treat":"verb","everywhere":"adverb","van":"noun","cup":"noun","taste":"verb","beg":"verb","duty":"noun","tight":"adjective","bottle":"noun","flying":"noun","united":"adjective","moon":"noun","hero":"noun","asleep":"adjective","fall":"verb","quieter":"adjective","nearest":"adjective","folded":"adjective","marked":"adjective","closer":"adverb","garlic":"noun","foggy":"adjective","unwell":"adjective"};
+  const expected = {"maximum":"adjective","minimum":"adjective","hidden":"adjective","beside":"preposition","toasted":"adjective","dressing":"noun","housekeeping":"noun","cathedral":"noun","chose":"verb","hiking":"noun","frustrated":"adjective","refreshed":"adjective","grilled":"adjective","icing":"noun","dancing":"noun","closed":"adjective","bomb":"noun","note":"noun","shop":"noun","band":"noun","magic":"noun","copy":"noun","warm":"adjective","pregnant":"adjective","treat":"verb","everywhere":"adverb","van":"noun","cup":"noun","taste":"verb","beg":"verb","duty":"noun","tight":"adjective","bottle":"noun","flying":"noun","united":"adjective","moon":"noun","hero":"noun","asleep":"adjective","fall":"verb","quieter":"adjective","nearest":"adjective","folded":"adjective","marked":"adjective","closer":"adverb","garlic":"noun","foggy":"adjective","unwell":"adjective","baggage":"noun"};
   for (const [front, category] of Object.entries(expected)) {
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
     assert.equal(card?.category, category, front);
@@ -62,11 +62,11 @@ test("Stage 2 Lexis corrects 47 taught-sense POS labels", () => {
     if (metadata?.category) assert.equal(metadata.category, category, front + " metadata");
   }
 });
-test("Stage 2 Lexis applies 40 further Oxford/Cambridge CEFR labels", () => {
+test("Stage 2 Lexis applies 41 further Oxford/Cambridge CEFR labels", () => {
   const window = load("shared/data/language-data.js");
   load("shared/data/lexis-stage2-content.js", window);
   load("shared/data/lexis-filter-metadata.js", window);
-  const expected = {"coins":"B1","strangers":"B1","curtains":"B1","seeds":"B1","downloaded":"A2","vegetables":"A1","forgotten":"A1","quieter":"A1","chose":"A1","folded":"B1","ingredients":"B1","delayed":"B2","fitted":"A2","shining":"B1","disliked":"B1","unfolded":"B2","removed":"A2","marked":"A2","disagreed":"A2","nearest":"A1","these":"A1","nuts":"A2","closer":"B1","luggage":"A2","garlic":"A2","mug":"A2","mushroom":"A2","suitcase":"A2","wallet":"A2","fountain":"B1","tray":"B2","postcard":"A2","guidebook":"A2","hallway":"A2","drawer":"A2","foggy":"A2","sunset":"B1","escalator":"B2","terrace":"B2","unwell":"B1"};
+  const expected = {"coins":"B1","strangers":"B1","curtains":"B1","seeds":"B1","downloaded":"A2","vegetables":"A1","forgotten":"A1","quieter":"A1","chose":"A1","folded":"B1","ingredients":"B1","delayed":"B2","fitted":"A2","shining":"B1","disliked":"B1","unfolded":"B2","removed":"A2","marked":"A2","disagreed":"A2","nearest":"A1","these":"A1","nuts":"A2","closer":"B1","luggage":"A2","garlic":"A2","mug":"A2","mushroom":"A2","suitcase":"A2","wallet":"A2","fountain":"B1","tray":"B2","postcard":"A2","guidebook":"A2","hallway":"A2","drawer":"A2","foggy":"A2","sunset":"B1","escalator":"B2","terrace":"B2","unwell":"B1","baggage":"B1"};
   for (const [front, level] of Object.entries(expected)) {
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
     assert.equal(card?.level, level, front + " card CEFR");
@@ -84,6 +84,15 @@ test("Stage 2 Lexis keeps adjectival participles in adjective and verb filters",
     assert.equal(card?.category,"adjective");
     assert.deepEqual(Array.from(card?.categories||[]).sort(),["adjective","verb"]);
   }
+});
+test("Stage 2 Lexis marks baggage as the preferred US term over luggage", () => {
+  const window = load("shared/data/language-data.js");
+  load("shared/data/lexis-stage2-content.js", window);
+  const baggage=window.DECKS.words.find(item=>item.front.toLowerCase()==="baggage");
+  const luggage=window.DECKS.words.find(item=>item.front.toLowerCase()==="luggage");
+  assert.equal(baggage?.category,"noun");
+  assert.equal(baggage?.level,"B1");
+  assert.match(luggage?.meaning||"",/baggage/);
 });
 test("Stage 2 Lexis preserves noun and verb senses for fall", () => {
   const window = load("shared/data/language-data.js");
@@ -113,9 +122,9 @@ test("Stage 2 Lexis scripts are loaded and service-worker cached across the modu
   const html = read("lexis/index.html");
   const sw = read("sw.js");
   assert.ok(html.includes("lexis-pos-audit.js?v=3"));
-  assert.ok(html.includes("lexis-filter-metadata.js?v=12"));
+  assert.ok(html.includes("lexis-filter-metadata.js?v=13"));
   assert.ok(html.includes("lexis-filter-taxonomy.js?v=3"));
   assert.match(html, /app\.js\?v=38/);
-  assert.match(sw, /lingua-platform-v194/);
+  assert.match(sw, /lingua-platform-v195/);
   assert.match(sw, /lexis-stage2-content\.js\?v=1/);
 });
