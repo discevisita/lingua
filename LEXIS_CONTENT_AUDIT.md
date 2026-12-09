@@ -227,3 +227,11 @@ The current shared runtime collections were checked after the Stage 2 overlays:
 - Current-head automated CI passed 152/152 tests after the latest content and regression-test corrections.
 
 - Nine cross-batch CEFR corrections now carry explicit `levelSource` provenance to the official Oxford 3000 American-English PDF; 21 inflected forms also carry explicit headword-mapping provenance.
+
+
+## Oxford batch 7 source verification and example audit — 9 December 2026
+
+- The 25 batch-7 CEFR assignments are now individually asserted in regression tests against the official Oxford 3000 American-English by-CEFR list: A1 (east, rain, cousin, cream, excited, rule, Friday, driver, pool, restaurant), A2 (destroy, knife), B1 (spirit, risk, possibly, breathe, enemy, beauty, victim, trick, apart, dressed, weapon), and B2 (trial, willing).
+- Five existing headword examples were corrected because the sentence did not demonstrate the displayed item or taught sense: `rack`, `up`, `nut`, `mist` and `cross`. Their English examples and Turkish translations now demonstrate the target item directly.
+- A POS correction for `beside` retains its existing natural example rather than replacing it with a second, redundant example. The regression test checks the retained example.
+- The official source is Oxford University Press, *The Oxford 3000 by CEFR level (American English)*: https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf. Oxford describes the list as a learner-relevance and corpus-frequency selection aligned to CEFR, not a simple SUBTLEX frequency ranking.
