@@ -2129,7 +2129,7 @@ function buildB1B2LessonContent(l){
   let pair=null;
   if(Array.isArray(item)&&item.length>=2)pair=[item[0],item[1]];
   else if(typeof item==="string"){
-   const split=item.match(/\\s+[—–]\\s+/);
+   const split=item.match(/\s+[—–]\s+/);
    if(split){const at=item.indexOf(split[0]);pair=[item.slice(0,at).trim(),item.slice(at+split[0].length).trim()];}
   }else if(item&&typeof item==="object"){
    const en=item.english||item.en||item.front||"";
@@ -2154,7 +2154,7 @@ function buildB1B2LessonContent(l){
   (detailExamples.length?detailExamples:unitExamples).forEach(addExample);
  });
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const explanationFallback=!explanationParts.some(part=>/\\<p\\>/.test(part));
+ const explanationFallback=!explanationParts.some(part=>part.includes("<p>"));
  const explanationHtml=explanationParts.join("")+(explanationFallback&&l.explain?'<p>'+safe(l.explain)+'</p>':"");
  const exampleHtml=examples.length?examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join(""):'<p class="lesson-window-intro">Bu derse ait örnek cümleler içerik denetiminde tamamlanacak.</p>';
  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml);
