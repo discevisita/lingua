@@ -1962,3 +1962,15 @@ test("Lexis POS audit register is loaded and cached with the app",()=>{
  assert.match(audit,/status":"needs-review"/);
  assert.match(html,/app\.js\?v=35/);
 });
+
+
+test("PATHWAY A1 explanations read as continuous teaching paragraphs without repeated subheadings", () => {
+  const source = read("pathway/js/app.js");
+  const start = source.indexOf("function buildA1LessonContent(l){");
+  const end = source.indexOf("\\nfunction openLesson(id){", start);
+  assert.ok(start >= 0 && end > start, "A1 lesson renderer must remain identifiable");
+  const renderer = source.slice(start, end);
+  assert.match(renderer, /joinNarrative/);
+  assert.match(renderer, /paragraphs\\.join\\("")/);
+  assert.doesNotMatch(renderer, /Cümle yapısı:|Önemli ayrım:|Kullanım notu:|<b>Dikkat:<\\/b>/);
+});
