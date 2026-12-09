@@ -2355,3 +2355,15 @@ test("A1 any-question context makes the intended neutral quantity choice clear",
   assert.equal(question[0], "Do you have ___ milk at all?");
   assert.equal(question[1][question[2]], "any");
 });
+
+
+test("Lexis category tiles use compact height without clipping multi-line labels", () => {
+  const css = read("lexis/css/app.css");
+  const html = read("lexis/index.html");
+  const sw = read("sw.js");
+  assert.match(css, /\\.tabs button\\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\\.15!important;white-space:normal!important/);
+  assert.match(css, /@media\\(max-width:700px\\)\\{\\.tabs button\\{min-height:0!important;padding:7px 8px!important;line-height:1\\.15!important\\}\\}/);
+  assert.match(html, /app\\.css\\?v=22/);
+  assert.match(sw, /lingua-platform-v174/);
+  assert.match(sw, /\\.\\/lexis\\/css\\/app\\.css\\?v=22/);
+});
