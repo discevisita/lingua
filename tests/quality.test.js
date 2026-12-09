@@ -3416,3 +3416,27 @@ test("B1 date and time-linker examples preserve American usage and avoid unintro
   assert.match(content, /By the time we got there, the store was already closed\./);
   assert.doesNotMatch(content, /By the time we got there, the shop had closed\./);
 });
+
+
+test("B1 assessment items avoid ambiguous grammar readings and retain American forms", () => {
+  const lessons = readAssignedArrayForB1(read("pathway/js/app.js"));
+  const passive = lessons.find(lesson => lesson.id === "b1-03");
+  const passiveQuestion = [...passive.quiz, ...passive.review].find(question => question.q.includes("You expected the documents"));
+  assert.ok(passiveQuestion, "passive should-have question must state that the expected action did not happen");
+  assert.match(passiveQuestion.why, /gerçekleşmeyen edilgen eylem/);
+
+  const conditionals = lessons.find(lesson => lesson.id === "b1-new-zero-conditional");
+  const concessionQuestion = [...conditionals.quiz, ...conditionals.review].find(question => question.q.includes("(Hata düzelt) Which sentence is correct?"));
+  assert.ok(concessionQuestion);
+  assert.ok(concessionQuestion.opts.includes("Despite of being tired, she kept working."));
+  assert.ok(!concessionQuestion.opts.includes("Although being tired, she kept working."));
+
+  const pastPerfect = lessons.find(lesson => lesson.id === "b1-11");
+  const sequenceQuestion = [...pastPerfect.quiz, ...pastPerfect.review].find(question => question.q.includes("does NOT normally need Past Perfect"));
+  assert.ok(sequenceQuestion.opts.includes("I woke up, got dressed, and left for work."));
+
+  const thirdConditional = lessons.find(lesson => lesson.id === "b1-new-third-conditional");
+  assert.ok(JSON.stringify(thirdConditional).includes("would have gotten"));
+  const wishes = lessons.find(lesson => lesson.id === "b1-new-wishes-unreal");
+  assert.ok(JSON.stringify(wishes).includes("present state using wish + Past Simple"));
+});
