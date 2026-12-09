@@ -3286,7 +3286,7 @@ test("B1 runtime preserves and renders all 15 authored assessment questions", ()
   const getterEnd = app.indexOf("function isValidAssessmentQuestion", getterStart);
   assert.ok(getterStart >= 0 && getterEnd > getterStart);
   const getter = app.slice(getterStart, getterEnd);
-  assert.ok(getter.includes('lesson?.level==="B1"'));
+  assert.ok(getter.includes('["A2","B1"].includes(lesson?.level)'));
   assert.ok(getter.includes("lesson.review"));
   for (const lesson of readAssignedArrayForB1(app)) {
     const runtimeQuestions = [...lesson.quiz, ...lesson.review];
