@@ -14,7 +14,7 @@ Her ders en az **15 doğal İngilizce örnek** ve her örneğin doğru, anlamı 
 - Kuralı tek başına göstermekle kalmamalı; günlük konuşma, seyahat, iş, sosyal yaşam ve gerçekçi durumlarda nasıl kullanıldığını göstermelidir.
 - Kolaydan daha karmaşık kullanıma doğru ilerlemelidir.
 - Birbirinin yalnızca öznesi veya kelimeleri değiştirilmiş tekrarları olmamalıdır.
-- İngilizce cümleler güncel, doğal ve konuşanın amacına uygun olmalıdır.
+- İngilizce cümleler güncel, doğal ve konuşanın amacına uygun olmalıdır. Bölgesel farklılıklar dersin hedefi değilse geniş kullanımda doğal, nötr günlük İngilizce tercih edilmeli; yalnızca British English'e özgü kelime ve yazım biçimleri zorunlu olarak kullanılmamalıdır.
 - Türkçe çeviri kişi, zaman, görünüş, olumsuzluk, kiplik, ton ve bağlamı korumalıdır.
 - Aynı cümle içinde hedef yapının kullanımı açıkça anlaşılmalıdır.
 
