@@ -3440,3 +3440,13 @@ test("B1 assessment items avoid ambiguous grammar readings and retain American f
   const wishes = lessons.find(lesson => lesson.id === "b1-new-wishes-unreal");
   assert.ok(JSON.stringify(wishes).includes("present state using wish + Past Simple"));
 });
+
+
+test("B1 everyday places and vacation examples use consistent American English", () => {
+  const lessons = readAssignedArrayForB1(read("pathway/js/app.js"));
+  const content = JSON.stringify(lessons);
+  assert.doesNotMatch(content, /\\bshop\\b/i);
+  assert.doesNotMatch(content, /upcoming holiday/i);
+  assert.match(content, /upcoming vacation/i);
+  assert.match(content, /the store/i);
+});
