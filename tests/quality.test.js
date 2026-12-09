@@ -197,7 +197,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v202"));
+  assert.ok(sw.includes("lingua-platform-v203"));
   assert.ok(sw.includes("./pathway/css/app.css?v=39"));
   assert.ok(sw.includes("./pathway/js/app.js?v=100"));
 });
@@ -368,7 +368,7 @@ test("all modules load the same canonical content and progress stores", () => {
     assert.match(page, /language-data\.js\?v=38/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
-  assert.ok(read("pathway/index.html").includes("app.js?v=100"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=101"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
