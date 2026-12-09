@@ -2551,7 +2551,7 @@ test("Pathway lesson practice standard is met by the third B1 lesson", () => {
     const actual = lesson.split('q:"(' + label + ')').length - 1;
     assert.equal(actual, expected, "unexpected question count for type: " + label);
   }
-  for (const requirement of ["15 doğal İngilizce örnek", "15 çoktan seçmeli soru", "Hatalı cümleyi bulma", "Bağlam içinde doğru biçimi seçme"]) {
+  for (const requirement of ["15 doğal İngilizce örnek", "15 çoktan seçmeli soru", "Hatalı cümleyi bulma", "Gerçekçi durumda doğru kullanımı seçme"]) {
     assert.ok(standard.toLowerCase().includes(requirement.toLowerCase()), "practice standard is missing: " + requirement);
   }
   assert.match(curriculum, /en az 15 doğal İngilizce örnek/);
