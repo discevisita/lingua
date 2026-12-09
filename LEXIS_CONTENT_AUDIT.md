@@ -222,7 +222,7 @@ The current shared runtime collections were checked after the Stage 2 overlays:
 - Word cards: 1,658; sentence cards: 1,788; verb/pattern cards: 569.
 - Across those three collections, every record has a meaning, English example, Turkish translation and stable ID; no duplicate normalized fronts or duplicate IDs were found within a collection.
 - The word-card inline POS and CEFR fields now agree with their filter metadata wherever both are present; no remaining word-card mismatch was found in the runtime overlay.
-- All 569 verb/pattern records have a reviewed verbCategory; 316 still lack source-verified CEFR and are deliberately left unlevelled rather than guessed. The word collection has 133 entries still lacking effective CEFR metadata after metadata fallback.
+- All 569 verb/pattern records have a reviewed verbCategory; 316 still lack source-verified CEFR and are deliberately left unlevelled rather than guessed. The word collection has 131 entries still lacking effective CEFR metadata after metadata fallback.
 - The 39 exact repeated-example clusters previously found in the word deck were resolved with 50 distinct, reviewed example/translation overrides. The one duplicate example in the verb/pattern deck and the one duplicate in the sentence deck were also resolved. Runtime checks now find zero duplicate normalized example sentences within the 1,658-word, 569-verb/pattern and 1,788-sentence collections; regression tests enforce this.
 - Five repeated Turkish translations remain among synonym or near-synonym cards (for example, everyone/everybody); these are semantically equivalent translations rather than copied English examples and remain under bilingual editorial review.
 - Current-head automated CI passed 153/153 tests after the duplicate-example and POS corrections.
@@ -236,3 +236,8 @@ The current shared runtime collections were checked after the Stage 2 overlays:
 - Five existing headword examples were corrected because the sentence did not demonstrate the displayed item or taught sense: `rack`, `up`, `nut`, `mist` and `cross`. Their English examples and Turkish translations now demonstrate the target item directly.
 - A POS correction for `beside` retains its existing natural example rather than replacing it with a second, redundant example. The regression test checks the retained example.
 - The official source is Oxford University Press, *The Oxford 3000 by CEFR level (American English)*: https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/American_Oxford_3000_by_CEFR_level.pdf. Oxford describes the list as a learner-relevance and corpus-frequency selection aligned to CEFR, not a simple SUBTLEX frequency ranking.
+
+
+## Oxford 5000 B2 level completion — 9 December 2026
+
+The noun senses of `mechanism` and `membership` are listed at B2 in the official American-English Oxford 5000 by CEFR level. Their shared metadata now records B2 with explicit `levelSource: Oxford 5000 (American English)` provenance. The remaining 131 word cards and 316 verb/pattern records remain unlevelled until an applicable source-backed level is confirmed; C1 entries are not forced into the A1–B2 range.
