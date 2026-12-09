@@ -90,3 +90,8 @@ A cross-check against the official American-English Oxford 3000 PDF resolved nin
 ## Oxford 3000 batch 7 — 9 December 2026
 
 Added 25 further American-English headwords, each with a stable card ID, Oxford CEFR level, reviewed taught-sense POS, Turkish meaning, natural American-English example, accurate Turkish translation and exact SUBTLEX-US raw count: `east`, `trial`, `spirit`, `willing`, `risk`, `possibly`, `rain`, `cousin`, `cream`, `excited`, `breathe`, `enemy`, `beauty`, `rule`, `victim`, `Friday`, `driver`, `trick`, `destroy`, `apart`, `pool`, `dressed`, `knife`, `weapon` and `restaurant`. The batch tag is `2026-12-08-07`. The independent American-English transcription comparison moves from 1,756 to 1,781 covered entries out of 2,971; 1,190 candidates remain. This remains a provisional candidate comparison, not a certification of full official Oxford coverage.
+
+
+## Inflected-form CEFR inheritance — 9 December 2026
+
+The Oxford American-English CEFR list was used to map 21 inflected or comparative forms to exact listed headwords. The source headword is recorded per metadata entry; derivational forms were not assigned levels by analogy. This is a narrowly scoped inheritance rule, not a claim that the derivative itself is separately listed in Oxford 3000.
