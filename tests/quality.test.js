@@ -179,7 +179,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
   assert.ok(sw.includes("lingua-platform-v194"));
   assert.ok(sw.includes("./pathway/css/app.css?v=36"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=90"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=91"));
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -840,7 +840,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v193"));
+  assert.ok(sw.includes("lingua-platform-v194"));
   assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
@@ -2516,7 +2516,8 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.ok(b1Lessons.every(lesson => lesson.quiz.length === 6 && lesson.examples.length >= 3));
   assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
   assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
-  assert.match(app, /const b1TeachingOrder=/);\n  assert.match(app, /lesson\.topics=\[lesson\.title\]/);
+  assert.match(app, /const b1TeachingOrder=/);
+  assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(html.includes("./js/app.js?v=90"));
   assert.ok(sw.includes("lingua-platform-v193"));
   assert.ok(sw.includes("./pathway/js/app.js?v=90"));
