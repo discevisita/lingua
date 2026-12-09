@@ -1,8 +1,8 @@
 # PATHWAY — Örnek ve Ders Sonu Testi Standardı
 
 **Durum:** Bağlayıcı içerik standardı  
-**Kapsam:** A1, A2, B1 ve B2 seviyelerindeki bütün dersler  
-**Uygulama:** Yeni dersler bu standarda göre hazırlanır; mevcut dersler kalite denetiminde aynı eşiğe yükseltilir.
+**Kapsam:** A1, A2 ve B1 seviyelerindeki bütün dersler. B2'ye, kullanıcı onaylı B2 konu listesini verdiğinde uygulanır.  
+**Uygulama:** Yeni A1, A2 ve B1 dersleri bu standarda göre hazırlanır; mevcut dersler kalite denetiminde aynı eşiğe yükseltilir. B2 için konu listesi onaylanmadan ders veya konu yapısı oluşturulmaz.
 
 ## 1. Örnekler penceresi
 
