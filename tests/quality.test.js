@@ -2032,6 +2032,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.match(app,/metadata\\.verbGroup/);
  assert.match(html,/app\\.js\\?v=38/);
  assert.match(sw,/lingua-platform-v184/);
+ assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
 });;
 
 
