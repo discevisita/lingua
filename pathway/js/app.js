@@ -2153,8 +2153,7 @@ function buildB1B2LessonContent(l){
  });
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3><h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationParts.join("")+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="b1B2LessonExamples"><h3 id="b1B2LessonExamples">Örnekler</h3>'+exampleHtml+'</section>';
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationParts.join(""),exampleHtml);
 }
 
 function openLesson(id){
