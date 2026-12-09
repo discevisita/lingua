@@ -160,7 +160,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.ok(sw.includes("./pathway/css/app.css?v=35"));
   assert.ok(sw.includes("./pathway/js/app.js?v=77"));
 });
@@ -326,8 +326,8 @@ test("American English examples avoid remaining British informal terms", () => {
 });
 
 test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=37/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=37/);
+  assert.match(read("lexis/index.html"), /language-data\.js\?v=38/);
+  assert.match(read("context/index.html"), /language-data\.js\?v=38/);
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
 
@@ -785,8 +785,8 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v173"));
-  assert.match(sw, /language-data\.js\?v=37/);
+  assert.ok(sw.includes("lingua-platform-v174"));
+  assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
@@ -800,7 +800,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=37/);
+    assert.match(html, /language-data\.js\?v=38/);
   }
 });
 
@@ -859,7 +859,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
 
@@ -1012,7 +1012,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
@@ -1436,11 +1436,11 @@ test("Pathway navigation works without the removed logo header controls", () => 
   assert.doesNotMatch(app, /\$\("homeNav"\)|activeLessonBadge/);
   assert.match(app, /globalBackButton/);
 });
-test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-ranked priority", () => {
+test("Oxford 3000 expansion adds 275 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   const cards = lexicalWindow.DECKS.words.filter(card => String(card.expansionBatch).startsWith("2026-12-08"));
-  assert.equal(cards.length, 250, "the five curated Oxford batches should contain 225 cards");
+  assert.equal(cards.length, 275, "the seven curated Oxford batches should contain 275 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-03").length, 50, "the third curated Oxford batch should contain 50 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-04").length, 25, "the fourth curated Oxford batch should contain 25 cards");
   assert.equal(cards.filter(card => card.expansionBatch === "2026-12-08-05").length, 50, "the fifth curated Oxford batch should contain 50 cards");
@@ -1464,6 +1464,49 @@ test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-rank
     "American-English cards must not introduce British-only spellings");
 });
 
+
+
+test("Oxford 3000 batch 7 uses reviewed American-English CEFR, POS and frequency metadata", () => {
+  const lexicalWindow = {};
+  const metadataWindow = {};
+  vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
+  vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"), { window: metadataWindow }, { timeout: 10000 });
+  const cards = lexicalWindow.DECKS.words.filter(card => card.expansionBatch === "2026-12-08-07");
+  const expected = {
+    east:["A1","noun"], trial:["B2","noun"], spirit:["B1","noun"], willing:["B2","adjective"],
+    risk:["B1","noun"], possibly:["B1","adverb"], rain:["A1","noun"], cousin:["A1","noun"],
+    cream:["A1","noun"], excited:["A1","adjective"], breathe:["B1","verb"], enemy:["B1","noun"],
+    beauty:["B1","noun"], rule:["A1","noun"], victim:["B1","noun"], Friday:["A1","noun"],
+    driver:["A1","noun"], trick:["B1","noun"], destroy:["A2","verb"], apart:["B1","adverb"],
+    pool:["A1","noun"], dressed:["B1","adjective"], knife:["A2","noun"], weapon:["B1","noun"],
+    restaurant:["A1","noun"]
+  };
+  assert.equal(cards.length, 25);
+  assert.deepEqual(Array.from(cards, card => card.front), Object.keys(expected));
+  const rank = new Map(lexicalWindow.WORD_DISPLAY_PRIORITY.map((word, index) => [String(word).toLowerCase(), index]));
+  const ordered = [...cards].sort((a,b) => b.frequencyCount-a.frequencyCount || a.front.localeCompare(b.front,"en"));
+  for (const card of cards) {
+    const [level, category] = expected[card.front];
+    assert.equal(card.level, level, card.front + " Oxford CEFR level");
+    assert.equal(card.category, category, card.front + " taught-sense part of speech");
+    assert.equal(card.source, "Oxford 3000 (American English)");
+    assert.equal(card.oxford3000, true);
+    assert.ok(card.meaning && card.example && card.translation && card.id);
+    assert.ok(card.frequencyCount > 0 && card.frequencySource === "SUBTLEX-US");
+    const metadata = metadataWindow.LEXIS_FILTER_METADATA[card.front.toLowerCase()];
+    assert.equal(metadata?.category, category, card.front + " filter category");
+    assert.equal(metadata?.level, level, card.front + " filter CEFR level");
+    assert.equal(metadata?.frequencyCount, card.frequencyCount, card.front + " frequency count");
+    assert.equal(metadata?.frequencySource, "SUBTLEX-US");
+    assert.ok(rank.has(card.front.toLowerCase()), card.front + " must be present in display priority");
+  }
+  for (let i=1;i<ordered.length;i++) {
+    assert.ok(rank.get(ordered[i-1].front.toLowerCase()) < rank.get(ordered[i].front.toLowerCase()),
+      "Batch 7 must retain descending SUBTLEX-US order");
+  }
+  assert.ok(!lexicalWindow.DECKS.words.some(card => ["maximom","minimom"].includes(card.front.toLowerCase())),
+    "Do not import misspelled maximum/minimum replacements from the stale batch branch");
+});
 
 test("Context story grammar focus labels match the structures actually used", () => {
   const storyWindow = {};
@@ -1765,7 +1808,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v173/);
+  assert.match(sw, /lingua-platform-v174/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=21/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=35/);
 });
@@ -1794,7 +1837,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v173"));
+  assert.ok(sw.includes("lingua-platform-v174"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1836,11 +1879,11 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   const html = read("lexis/index.html");
   const app = read("lexis/js/app.js");
   const sw = read("sw.js");
-  assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
+  assert.ok(html.includes("lexis-filter-metadata.js?v=2"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v173"));
-  assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
+  assert.ok(sw.includes("lingua-platform-v174"));
+  assert.ok(sw.includes("lexis-filter-metadata.js?v=2"));
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1885,7 +1928,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v173")&&sw.includes("./lexis/css/app.css?v=21"));
+ assert.ok(sw.includes("lingua-platform-v174")&&sw.includes("./lexis/css/app.css?v=21"));
 });
 
 
@@ -1901,7 +1944,7 @@ test("all three learning modules show the homepage logo as a clickable home link
   assert.match(theme, /\.module-brand-bar a:focus-visible/);
   assert.match(theme, /width:min\(780px,90vw\)/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v173/);
+  assert.match(sw, /lingua-platform-v174/);
   assert.match(sw, /css\/theme\.css\?v=18/);
 });
 
@@ -1920,7 +1963,7 @@ test("Lexis shows all POS filters inline without an expandable toggle", () => {
   assert.ok(app.includes("$('semanticFilterGroups').addEventListener"));
   assert.match(css,/\.semantic-filter-controls/);
   assert.match(css,/@media\(max-width:480px\)/);
-  assert.match(sw,/lingua-platform-v173/);
+  assert.match(sw,/lingua-platform-v174/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
 });
 
@@ -1945,7 +1988,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v173/);
+ assert.match(sw,/lingua-platform-v174/);
  assert.match(sw,/app\.css\?v=21/);
  assert.match(sw,/app\.js\?v=35/);
 });
