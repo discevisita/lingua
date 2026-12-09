@@ -2392,11 +2392,11 @@ test("Homepage centers the complete LINGUA logo on navy without cropping", () =>
 
 test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () => {
   const app = read("pathway/js/app.js");
-  assert.match(app, /<h3>Ders sonu testi<\\/h3>/);
-  assert.match(app, /id="quizQuestions"/);
-  assert.match(app, /id="checkQuiz"/);
-  assert.doesNotMatch(app, /Her soru eşit puan değerindedir/);
-  assert.doesNotMatch(app, /70\\/100 başarı puanına ulaştığında ders tamamlanır/);
-  assert.match(read("pathway/index.html"), /app\\.js\\?v=78/);
-  assert.match(read("sw.js"), /lingua-platform-v178/);
+  assert.ok(app.includes('<h3>Ders sonu testi</h3>'));
+  assert.ok(app.includes('id="quizQuestions"'));
+  assert.ok(app.includes('id="checkQuiz"'));
+  assert.ok(!app.includes("Her soru eşit puan değerindedir"));
+  assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=78"));
+  assert.ok(read("sw.js").includes("lingua-platform-v178"));
 });
