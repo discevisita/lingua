@@ -78,3 +78,13 @@ Bu bölüm, sonraki tüm bakım ve içerik geliştirme çalışmalarında bağla
 - Kullanıcı daha önce verdiği talimatları tekrar etmek zorunda bırakılmaz; bu protokol otomatik uygulanır.
 - Bir sonraki aşamaya geçiş, kapsam genişletme veya ürün kararı gerekmiyorsa gereksiz onay soruları sorma.
 - Bir iş engellenirse yalnızca engeli ve gereken tek kararı açıkça belirt; yapılabilen güvenli işleri durdurma.
+
+## Sabit marka üst satırı — değiştirilemez proje kuralı
+
+Bu kural kullanıcı açıkça yeni bir talimat vererek değiştirmedikçe geçerlidir.
+
+- Ana sayfa, Pathway, Lexis ve Context aynı lingua-logo.jpg görselini, aynı .lingua-logo-slot sınıfını ve aynı ortak CSS ölçülerini kullanır.
+- Logo sayfanın kullanılabilir genişliğinin tamamını kaplar (width:100%, max-width:none). Paylaşılan yükseklik masaüstünde clamp(112px,20vw,220px), mobilde clamp(104px,29vw,142px) olarak kalır.
+- Görsel object-fit:cover ve object-position:center 45% ile gösterilir. Logo alanı, boyutları, kırpma konumu, oran davranışı veya üst boşluğu kullanıcı açıkça istemedikçe değiştirilmez; eski CSS kalıntıları veya modül bazlı istisnalar eklenmez.
+- Dört sayfada da logo bağlantısı ana sayfaya gider: kök sayfada ./, alt modüllerde ../. Alt sayfada logoya dokunmak ana sayfayı açmalıdır.
+- Bu sözleşme tests/quality.test.js içinde otomatik regresyon testiyle korunur. Logo değişikliği yapan her PR bu testi geçmek zorundadır.
