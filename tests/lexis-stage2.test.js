@@ -42,7 +42,10 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
   }
   const exampleChecks = {
     hidden: ["The hidden note was under the book.", "Gizli not kitabın altındaydı."],
+    beside: ["I left my keys beside the door.", "Anahtarlarımı kapının yanına bıraktım."],
     toasted: ["I like toasted bread with butter.", "Tereyağlı kızarmış ekmeği severim."],
+    frustrated: ["After two weeks, he felt tired and frustrated because he could not remember every new word.", "İki hafta sonra her yeni kelimeyi hatırlayamadığı için kendini yorgun ve bunalmış hissediyordu."],
+    grilled: ["The grilled chicken comes with rice.", "Izgara tavuk pilavla servis ediliyor."],
     cathedral: ["The tour starts outside the main entrance of the cathedral.", "Tur, katedralin ana girişinin dışında başlıyor."],
     hiking: ["Hiking is a fun way to explore the area.", "Doğa yürüyüşü bölgeyi keşfetmenin eğlenceli bir yoludur."],
     icing: ["At home, Sophie lifted the lid and stared at the words on the icing.", "Evde Sophie kapağı kaldırıp kremanın üzerindeki yazıya baktı."]
