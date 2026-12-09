@@ -2148,7 +2148,8 @@ const phraseBankHtml=phraseBank.length
  lessonPanel.scrollTop=0;
  function showTopic(index){
   if(l.level==="A1"||l.level==="A2"){
-   $("lessonTopicContent").innerHTML=l.id==="a1-09"?buildA1Lesson01Content(l):buildA1LessonContent(l);
+   const lessonContent = l.id === "a1-09" ? buildA1Lesson01Content(l) : buildA1LessonContent(l);
+   $("lessonTopicContent").innerHTML = lessonContent + (l.level === "A1" ? fourSkillHtml : "");
    return;
   }
   const topic=l.topics[index], unit=Array.isArray(l.units)?l.units[index]:null;
