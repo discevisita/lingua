@@ -190,7 +190,7 @@ The word-type filter is organized around two main study areas: (1) nouns, adject
 ## 9 December — reviewed part-of-speech classification batch
 
 - Reviewed the 162 remaining unclassified Lexis entries (the previous 161 plus the additional `these` card) against the taught meaning, example, and source context.
-- Recorded 162 unique entries as reviewed: 88 nouns, 42 verbs, 21 adjectives, 7 adverbs, 2 prepositions, and 2 function/other entries. The shared filter metadata matches every audit category.
+- Restored the category field for all 162 unique entries in the shared filter metadata: 88 nouns, 42 verbs, 21 adjectives, 7 adverbs, 2 prepositions, and 2 function/other entries. Ten entries that had no metadata key received only their reviewed category; no CEFR or frequency values were invented.
 - The 71 Context-sourced entries without inline examples/translations resolve to reviewed bilingual entries in `LEXIS_CONTEXT_EXAMPLES`; a regression test checks every one.
 - No CEFR levels or SUBTLEX-US counts were inferred or added. Those metadata gaps remain open for source-verified review; this batch closes only the POS classification register.
 - The batch is still subject to the full Stage 2 Lexis quality review and passing CI before it can be merged or called complete.
