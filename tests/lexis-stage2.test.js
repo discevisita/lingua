@@ -136,10 +136,10 @@ test("All 569 verb and pattern records have reviewed POS metadata without guesse
   load("shared/data/lexis-stage2-metadata.js", window);
   const verbs = window.DECKS.verbs;
   assert.equal(verbs.length, 569);
-  const missing = verbs.filter(card => !window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]?.category);
+  const missing = verbs.filter(card => !window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]?.verbCategory);
   assert.equal(missing.length, 0, missing.map(card=>card.front).join(", "));
   const counts = verbs.reduce((out, card) => {
-    const category=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()].category;
+    const category=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()].verbCategory;
     out[category]=(out[category]||0)+1;
     return out;
   }, {});
@@ -158,6 +158,10 @@ test("All 569 verb and pattern records have reviewed POS metadata without guesse
   assert.equal(new Set(groupedFronts).size,365);
   assert.ok(groupedFronts.every(front=>verbs.some(card=>card.front.toLowerCase()===front)));
   assert.equal(verbs.filter(card=>!groupedFronts.includes(card.front.toLowerCase())).length,204);
+  for (const front of ["offer","cover","point","place","form","train"]) {
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.verbCategory, "verb", front + " verb sense");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.category, "noun", front + " noun sense retained");
+  }
   const missingLevel = verbs.filter(card => !card.level && !window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]?.level);
   assert.equal(missingLevel.length, 316);
 });
@@ -191,6 +195,7 @@ test("Stage 2 keeps POS and Oxford CEFR aligned across words, verbs, sentences a
 test("Stage 2 app preserves distinct homograph meanings and multiple POS memberships", () => {
   const app = read("lexis/js/app.js");
   assert.match(app, /explicitWordCategoriesByFront/);
+  assert.match(app, /verbCategory=window\.LEXIS_FILTER_METADATA/);
   assert.match(app, /card\.categories=/);
   assert.match(app, /categories\.includes\(type\)/);
   assert.match(app, /Ayrıca fiil kullanımında:/);
