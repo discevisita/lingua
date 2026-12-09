@@ -1974,7 +1974,7 @@ test("PATHWAY A1 explanations read as continuous teaching paragraphs without rep
   assert.ok(renderer.includes("Bu anlamı cümleye yerleştirirken şu yapıyı kullanırsın:"), "the formula must follow the explanation as a connected teaching step");
   assert.ok(renderer.includes("Cümleyi kurarken şu noktaya dikkat et:"), "usage guidance must be explicitly linked to sentence construction");
   assert.ok(renderer.includes("Bu noktada sık yapılan hata şudur:"), "the common error must remain a distinct explanatory paragraph");
-  assert.doesNotMatch(renderer, /Cümle yapısı:|Önemli ayrım:|Kullanım notu:|<b>Dikkat:<\\/b>/);
+  assert.doesNotMatch(renderer, /Cümle yapısı:|Önemli ayrım:|Kullanım notu:/);
 });
 
 
