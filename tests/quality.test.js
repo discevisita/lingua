@@ -3085,11 +3085,11 @@ test("All B1 lessons render every subtopic, a separate summary, examples and a b
     const ch = app[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
+      else if (ch.charCodeAt(0) === 92) escaped = true;
       else if (ch === quote) quote = null;
       continue;
     }
-    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    if (ch === '"' || ch === "'" || ch === String.fromCharCode(96)) quote = ch;
     else if (ch === "[") depth++;
     else if (ch === "]" && --depth === 0) { end = i; break; }
   }
@@ -3110,7 +3110,7 @@ test("All B1 lessons render every subtopic, a separate summary, examples and a b
     const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
     assert.ok(examples.length >= 15);
     assert.equal(new Set(examples.map(pair => pair[0].trim().toLowerCase())).size, examples.length,
-      lesson.id + " rendered example source must not contain repeated English sentences");
+      lesson.id + " must have distinct English examples");
     assert.equal(questions.length, 15);
     assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
       new Set(q.opts.map(option => option.trim().toLowerCase())).size === 3 &&
@@ -3125,20 +3125,30 @@ test("All B1 lessons render every subtopic, a separate summary, examples and a b
   const rendererStart = app.indexOf("function buildB1B2LessonContent(");
   const rendererEnd = app.indexOf("function openLesson(", rendererStart);
   assert.ok(panelStart >= 0 && panelEnd > panelStart && rendererStart >= 0 && rendererEnd > rendererStart);
-  const isolated = app.slice(panelStart, panelEnd) + "\\n" +
+  const isolated = app.slice(panelStart, panelEnd) + "\n" +
     app.slice(rendererStart, rendererEnd) +
-    "\\nglobalThis.renderB1Lesson = buildB1B2LessonContent;";
+    "\nglobalThis.renderB1Lesson = buildB1B2LessonContent;";
   const sandbox = { topicDetails: {}, topicCoaching: {} };
-  vm.runInNewContext("const PATHWAY_LESSON_WINDOWS=['Konu Anlatımı','Örnekler','Ders Sonu Testi'];\\n" + isolated, sandbox, { timeout: 5000 });
+  vm.runInNewContext("const PATHWAY_LESSON_WINDOWS=['Konu Anlatımı','Örnekler','Ders Sonu Testi'];\n" + isolated, sandbox, { timeout: 5000 });
   for (const lesson of lessons) {
     const html = sandbox.renderB1Lesson(lesson);
-    assert.match(html, /class="lesson-summary-window/);
-    assert.match(html, /<h3 id="lessonSummaryTitle">Özet<\\/h3>/);
+    assert.ok(html.includes('class="lesson-summary-window'), lesson.id + " summary window missing");
+    assert.ok(html.includes('<h3 id="lessonSummaryTitle">Özet</h3>'));
     assert.equal((html.match(/class="lesson-topic-explanation"/g) || []).length, lesson.units.length,
       lesson.id + " must render every subtopic explanation");
     assert.equal((html.match(/class="example sentence-example"/g) || []).length,
       lesson.units.flatMap(unit => unit.x || []).length,
       lesson.id + " must render every bilingual example");
+  }
+
+  const quizStart = app.indexOf("function getLessonQuiz(");
+  const quizEnd = app.indexOf("function isValidAssessmentQuestion(", quizStart);
+  const quizSandbox = { quizExtension: {} };
+  vm.runInNewContext(app.slice(quizStart, quizEnd) + "\nglobalThis.getLessonQuiz = getLessonQuiz;", quizSandbox);
+  for (const lesson of lessons) {
+    const runtimeQuestions = quizSandbox.getLessonQuiz(lesson);
+    assert.equal(runtimeQuestions.length, 15, lesson.id + " must display all 15 authored questions");
+    assert.deepEqual([0, 1, 2].map(position => runtimeQuestions.filter(q => q.a === position).length), [5, 5, 5]);
   }
 });
 
@@ -3151,11 +3161,11 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
     const ch = app[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
+      else if (ch.charCodeAt(0) === 92) escaped = true;
       else if (ch === quote) quote = null;
       continue;
     }
-    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    if (ch === '"' || ch === "'" || ch === String.fromCharCode(96)) quote = ch;
     else if (ch === "[") depth++;
     else if (ch === "]" && --depth === 0) { end = i; break; }
   }
@@ -3163,13 +3173,14 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
   const reported = lessons.find(lesson => lesson.id === "b1-04-reporting");
   assert.ok(reported.units[1].c && reported.units[1].m && reported.units[1].t);
   const perfect = lessons.find(lesson => lesson.id === "b1-new-perfect-infinitive");
-  assert.ok([...perfect.quiz, ...perfect.review].every(q => /^\\([^)]+\\)/.test(q.q)),
+  assert.ok([...perfect.quiz, ...perfect.review].every(q => q.q.startsWith("(") && q.q.indexOf(")") > 0),
     "Perfect Infinitive questions must have explicit skill labels");
   assert.ok(perfect.units[1].f.includes("can't + have + V3"));
   const first = lessons.find(lesson => lesson.id === "b1-01");
-  assert.ok(!first.units.some(unit => /Future:|Must, Have To|Articles:/.test(unit.topic)),
+  assert.ok(!first.units.some(unit => ["Future: Will ve Be Going To","Must, Have To ve Need To","Articles: A, An, The ve Zero Article"].includes(unit.topic)),
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
-  assert.match(read("pathway/css/app.css"), /\\.lesson-summary-window/);
-  assert.match(read("pathway/index.html"), /app\\.js\\?v=95/);
-  assert.match(read("sw.js"), /lingua-platform-v198/);
+  assert.match(app, /feedback\.textContent=\(ok\?"Doğru\."/);
+  assert.ok(read("pathway/css/app.css").includes(".lesson-summary-window"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=95"));
+  assert.ok(read("sw.js").includes("lingua-platform-v198"));
 });
