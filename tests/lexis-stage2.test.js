@@ -73,6 +73,23 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
   assert.equal(posMismatches.length,0,posMismatches.map(card=>card.front).join(", "));
   assert.equal(cefrMismatches.length,0,cefrMismatches.map(card=>card.front).join(", "));
 });
+test("Stage 2 classifies all 569 verb and pattern records with reviewed POS and matching filter metadata", () => {
+  const window=load("shared/data/language-data.js");
+  load("shared/data/lexis-filter-metadata.js",window);
+  load("shared/data/lexis-stage2-metadata.js",window);
+  const verbs=window.DECKS.verbs;
+  assert.equal(verbs.length,569);
+  const expected={verb:344,phrasal:168,grammar:46,other:7,noun:4};
+  const actual={};
+  for(const card of verbs){
+    const key=String(card.front).trim().toLowerCase();
+    const category=window.LEXIS_FILTER_METADATA[key]?.category;
+    assert.ok(category,"Missing reviewed POS metadata: "+card.front);
+    actual[category]=(actual[category]||0)+1;
+    if(card.category)assert.equal(card.category,category,"Inline/filter POS mismatch: "+card.front);
+  }
+  assert.deepEqual(JSON.stringify(actual),JSON.stringify(expected));
+});
 test("Stage 2 POS audit includes all 162 reviewed entries including the demonstrative these", () => {
   const window = load("shared/data/lexis-filter-metadata.js");
   load("shared/data/lexis-stage2-metadata.js", window);
