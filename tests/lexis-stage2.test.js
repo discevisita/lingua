@@ -59,6 +59,7 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
     toasted: ["I like toasted bread with butter.", "Tereyağlı kızarmış ekmeği severim."],
     frustrated: ["After two weeks, he felt tired and frustrated because he could not remember every new word.", "İki hafta sonra her yeni kelimeyi hatırlayamadığı için kendini yorgun ve bunalmış hissediyordu."],
     grilled: ["We ordered grilled chicken and a side salad.", "Izgara tavuk ve yanında salata söyledik."],
+    chose: ["She chose her grandmother’s vegetable soup from the menu.", "Menüden büyükannesinin sebze çorbasını seçti."],
     cathedral: ["The tour starts outside the main entrance of the cathedral.", "Tur, katedralin ana girişinin dışında başlıyor."],
     hiking: ["Hiking is a fun way to explore the area.", "Doğa yürüyüşü bölgeyi keşfetmenin eğlenceli bir yoludur."],
     icing: ["At home, Sophie lifted the lid and stared at the words on the icing.", "Evde Sophie kapağı kaldırıp kremanın üzerindeki yazıya baktı."]
