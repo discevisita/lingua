@@ -2139,25 +2139,32 @@ function buildA1LessonContent(l){
  const units=Array.isArray(l.units)?l.units:[];
  const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
  const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
+ const joinNarrative=parts=>parts.map(value=>String(value||"").trim()).filter(Boolean).join(" ");
  if(units.length){
-  units.forEach((unit,i)=>{
-   if(unit?.e)paragraphs.push('<p>'+safe(unit.e)+'</p>');
-   if(unit?.f)paragraphs.push('<p><b>Cümle yapısı:</b> <span class="formula">'+safe(unit.f)+'</span></p>');
-   if(unit?.c)paragraphs.push('<p><b>Önemli ayrım:</b> '+safe(unit.c)+'</p>');
-   if(unit?.m)paragraphs.push('<p><b>Dikkat:</b> '+safe(unit.m)+'</p>');
+  units.forEach(unit=>{
+   const parts=[];
+   if(unit?.e)parts.push(unit.e);
+   if(unit?.f)parts.push("Bu yapıyı şu kalıpla kurarsın: "+unit.f+".");
+   if(unit?.c)parts.push(unit.c);
+   if(unit?.m)parts.push(unit.m);
+   const narrative=joinNarrative(parts);
+   if(narrative)paragraphs.push("<p>"+safe(narrative)+"</p>");
   });
  }else if(details.length){
   details.forEach((detail,i)=>{
-   if(detail?.[0])paragraphs.push('<p>'+safe(detail[0])+'</p>');
-   if(detail?.[1])paragraphs.push('<p><b>Cümle yapısı:</b> <span class="formula">'+safe(detail[1])+'</span></p>');
+   const parts=[];
+   if(detail?.[0])parts.push(detail[0]);
+   if(detail?.[1])parts.push("Cümle kalıbı: "+detail[1]+".");
    const note=coaching[i]||[];
-   if(note[0])paragraphs.push('<p><b>Kullanım notu:</b> '+safe(note[0])+'</p>');
-   if(note[1])paragraphs.push('<p><b>Dikkat:</b> '+safe(note[1])+'</p>');
+   if(note[0])parts.push(note[0]);
+   if(note[1])parts.push(note[1]);
+   const narrative=joinNarrative(parts);
+   if(narrative)paragraphs.push("<p>"+safe(narrative)+"</p>");
   });
  }else if(l.explain){
-  paragraphs.push('<p>'+safe(l.explain)+'</p>');
+  paragraphs.push("<p>"+safe(l.explain)+"</p>");
  }
- if(paragraphs.length===0)paragraphs.push('<p>'+safe(l.title)+' konusunu günlük iletişimde doğru ve doğal biçimde kullanmayı öğreneceksin.</p>');
+ if(paragraphs.length===0)paragraphs.push("<p>"+safe(l.title)+" konusunu günlük iletişimde doğru ve doğal biçimde kullanmayı öğreneceksin.</p>");
  const examples=[],seen=new Set();
  const addExample=item=>{
   let pair=null;
