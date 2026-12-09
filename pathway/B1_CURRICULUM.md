@@ -1,77 +1,61 @@
-# B1 — One topic per lesson
+# B1 Müfredatı — 17 derslik kesin yapı
 
-## Governing rule
+## Bağlayıcı kural
 
-The B1 curriculum is taught as **one independently selectable lesson per topic heading**. Every heading below appears as its own lesson directly under the single B1 level card. Topics must not be combined into a shared workshop, unit lesson or intermediate navigation screen.
+Kullanıcının onayladığı B1 ana konu listesi **tam 17 başlıktan** oluşur. Pathway ana ekranındaki B1 kartına dokunulduğunda bu 17 ders doğrudan listelenir. Her başlık tek bir ders kartıdır; alt konular ayrı ders kartlarına bölünmez. İlişkili alt konular ilgili dersin konu anlatımı ve örneklerinde alt başlıklar olarak işlenir.
 
-The main Pathway overview remains the four level cards (A1, A2, B1, B2). Selecting B1 opens the direct B1 lesson list. Selecting a topic opens that lesson's own content. This revision changes B1 only; A1, A2 and B2 are preserved.
+## B1 ders sıralaması
 
-## Ordered B1 lesson list
+| Sıra | Ders başlığı |
+|---:|---|
+| 1 | Present, Past ve Present Perfect |
+| 2 | Past Perfect Simple |
+| 3 | Present Perfect Progressive |
+| 4 | Relative Clauses |
+| 5 | Gerund ve Infinitive |
+| 6 | Passive Voice |
+| 7 | Reported Speech |
+| 8 | Zero, First, Second Conditional |
+| 9 | Future Progressive |
+| 10 | Had Better / Would Rather |
+| 11 | Perfect Infinitive |
+| 12 | Participle Clauses |
+| 13 | Causative |
+| 14 | Future Perfect |
+| 15 | Past Perfect Progressive |
+| 16 | Third Conditional |
+| 17 | Wishes in the Past |
 
-| # | Lesson title | Curriculum band |
-|---:|---|---|
-| 1 | Present Simple | B1 temel |
-| 2 | Present Progressive | B1 temel |
-| 3 | Stative Verbs | B1 temel |
-| 4 | Adverbs of Frequency | B1 temel |
-| 5 | Past Simple | B1 temel |
-| 6 | Past Progressive | B1 temel |
-| 7 | Prepositions of Time | B1 temel |
-| 8 | Present Perfect Simple | B1 temel / genişletme |
-| 9 | Present Perfect Progressive | B1 temel / genişletme |
-| 10 | Comparisons | B1 temel |
-| 11 | Future: Will ve Be Going To | B1 temel |
-| 12 | Future Progressive | B1 temel / genişletme |
-| 13 | Future Perfect | B1+ / B2 geçişi |
-| 14 | Must, Have To ve Need To | B1 temel |
-| 15 | Defining Relative Clauses | B1 temel |
-| 16 | Non-defining Relative Clauses | B1 temel / genişletme |
-| 17 | Zero Conditional | B1 temel |
-| 18 | First Conditional | B1 temel |
-| 19 | Second Conditional | B1 temel |
-| 20 | Articles: A, An, The ve Zero Article | B1 temel |
-| 21 | Past Perfect Simple | B1 temel |
-| 22 | Past Perfect Progressive | B1+ / B2 geçişi |
-| 23 | Time Linkers | B1 temel |
-| 24 | Had Better | B1+ |
-| 25 | Would Rather | B1+ |
-| 26 | Should + Present Infinitive | B1 temel |
-| 27 | Should + Perfect Infinitive | B1+ |
-| 28 | May, Might, Could ve Must | B1 temel / genişletme |
-| 29 | Present and Perfect Infinitive | B1+ |
-| 30 | Clauses of Concession | B1+ |
-| 31 | Passive Voice 1: Temel Edilgen Yapı | B1 temel |
-| 32 | Present Participle | B1+ |
-| 33 | Participle Clauses | B1+ / B2 geçişi |
-| 34 | Infinitives and -ing Forms | B1 temel |
-| 35 | Passive Voice 2: Modal ve Perfect Passive | B1+ |
-| 36 | Causative: Have / Get Something Done | B1+ |
-| 37 | Infinitive of Purpose ve For + -ing | B1 temel / genişletme |
-| 38 | Reported Speech | B1 temel / genişletme |
-| 39 | Wishes and Unreal Past | B1+ |
-| 40 | Clauses of Result | B1+ |
-| 41 | Third Conditional | B1+ / B2 geçişi |
-| 42 | Wishes in the Past | B1+ / B2 geçişi |
+## Ders içeriği standardı
 
-## Common lesson structure
+Her ders, Pathway genel sistematiğine uygun olarak yalnızca şu üç ana pencereyi kullanır:
 
-Every B1 lesson independently follows the same three approved windows used across Pathway:
+1. **Konu Anlatımı** — konu ve alt konuların anlamı, kullanım amacı, yapı ve kelime dizilişi, gerekli karşılaştırmalar, yaygın hatalar ve yönlendirilmiş üretim.
+2. **Örnekler** — doğal İngilizce örnekler ve doğru Türkçe karşılıkları; Türkçe göster/gizle kontrolü.
+3. **Ders Sonu Testi** — ilgili dersin konularına dayanan altı soru ve açıklamalı geri bildirim.
 
-1. **Konu Anlatımı** — communicative purpose, meaning, form and word order, relevant contrast, common Turkish-speaker error, and guided production.
-2. **Örnekler** — natural English model sentences with faithful Turkish equivalents. The translation reveal control remains available.
-3. **Ders Sonu Testi** — six lesson-specific formative questions with valid answer keys and explanatory feedback.
+Alt konu başlıkları dersin içinde açıklanabilir; fakat B1 ana ders listesinde 17'den fazla kart oluşturulamaz.
 
-Each lesson's teaching content is organised in this order: meaning and communicative purpose → form → examples → contrast and common error → guided use. The examples window is separate from the explanation window.
+## Alt konu yerleşimi
 
-## Level calibration
+- **Present, Past ve Present Perfect:** Present Simple, Present Progressive, stative verbs, frequency adverbs, Past Simple, Past Progressive, time prepositions, Present Perfect Simple ve zaman/karşılaştırma destekleri.
+- **Past Perfect Simple:** Past Perfect kullanımı ve geçmişte olay sıralaması.
+- **Present Perfect Progressive:** Süreç ve süre vurgusu.
+- **Relative Clauses:** Defining ve non-defining relative clauses.
+- **Gerund ve Infinitive:** -ing / to-infinitive seçimi ve amaç bildiren infinitive / for + -ing.
+- **Passive Voice:** Temel passive, modal passive ve perfect passive.
+- **Reported Speech:** Bildirilen ifadeler ve sorular.
+- **Zero, First, Second Conditional:** Üç koşul yapısı; bağlamı tamamlayan concession/result clause örnekleri.
+- **Future Progressive:** Gelecekte belirli bir anda devam ediyor olacak eylemler.
+- **Had Better / Would Rather:** Güçlü tavsiye, tercih ve ilişkili should kalıpları.
+- **Perfect Infinitive:** Perfect infinitive ve geçmişe dönük modal çıkarım.
+- **Participle Clauses:** Present participle ve kısaltılmış participle clauses.
+- **Causative:** Have/get something done.
+- **Future Perfect:** Gelecekte belirli bir zamana kadar tamamlanma.
+- **Past Perfect Progressive:** Geçmiş referans noktasına kadar süren eylem.
+- **Third Conditional:** Geçmişte gerçekleşmemiş koşul ve sonuç.
+- **Wishes in the Past:** Geçmiş pişmanlık ve unreal past kullanımı.
 
-The curriculum bands are retained as course-planning guidance. Topics labelled B1+ or B2 transition are introduced with clear prerequisites and limited communicative functions. The presence of an advanced grammar structure alone does not certify B1 or B2 proficiency.
+## Koruma
 
-## Implementation safeguards
-
-- Preserve stable IDs for matching existing topics and learner progress.
-- Keep one B1 topic heading per lesson; do not merge or omit headings.
-- The B1 lesson count must be generated from the 42 active B1 lesson records.
-- The B1 teaching-order array must contain the same 42 unique IDs in the displayed order.
-- Keep the Pathway overview and direct level-card navigation.
-- Do not change A1, A2 or B2 content while applying this B1 rule.
+A1, A2 ve B2 müfredatları bu düzenlemenin kapsamı dışındadır ve değiştirilmez. B1 kartının ders sayısı aktif B1 kayıtlarından **17** olarak hesaplanır. B1 ders kimlikleri ve sıra dizisi tekil olmalıdır.
