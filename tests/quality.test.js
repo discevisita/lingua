@@ -1891,11 +1891,11 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   const html = read("lexis/index.html");
   const app = read("lexis/js/app.js");
   const sw = read("sw.js");
-  assert.ok(html.includes("lexis-filter-metadata.js?v=3"));
+  assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
   assert.ok(sw.includes("lingua-platform-v185"));
-  assert.ok(sw.includes("lexis-filter-metadata.js?v=3"));
+  assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
 
@@ -2020,8 +2020,8 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  const reviewed=JSON.parse(metadata.match(/window\.LEXIS_FILTER_METADATA=(\{[\s\S]*\});/)[1]);
  assert.ok(html.includes("lexis-pos-audit.js?v=3"));
  assert.ok(sw.includes("lexis-pos-audit.js?v=3"));
- assert.ok(html.includes("lexis-filter-metadata.js?v=3"));
- assert.ok(sw.includes("lexis-filter-metadata.js?v=3"));
+ assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
+ assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
  assert.match(audit,/uniqueUnclassifiedCount:0/);
  assert.equal(entries.length,162);
  assert.ok(entries.every(entry=>entry.status==="reviewed"&&["noun","verb","adjective","adverb","preposition","other"].includes(entry.category)));
@@ -2549,6 +2549,13 @@ test("Stage 2 scripts are loaded in order and cached across all modules",()=>{
 });
 
 test("Four Oxford 5000 American-English B2 CEFR updates remain source-attributed",()=>{
+ const window={};
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),{window},{timeout:15000});
+ vm.runInNewContext(read("shared/data/lexis-stage2-metadata.js"),{window},{timeout:15000});
+ for(const word of ["certainty","panic","reckon","relieved"]){assert.equal(window.LEXIS_FILTER_METADATA[word].level,"B2");assert.equal(window.LEXIS_FILTER_METADATA[word].levelSource,"Oxford 5000 (American English)");}
+});
+
+test("Oxford 5000 American-English CEFR evidence for four B2 words is preserved",()=>{
  const window={};
  vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),{window},{timeout:15000});
  vm.runInNewContext(read("shared/data/lexis-stage2-metadata.js"),{window},{timeout:15000});
