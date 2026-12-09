@@ -2236,3 +2236,25 @@ test("A1 preference and Wh-question assessments stay within taught grammar and s
   assert.equal(whQuestion[1][whQuestion[2]], "What time");
   assert.doesNotMatch(whQuestion[0], /did|last night/i);
 });
+
+
+test("A1 past and aspect questions include enough context to select one tense", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const past = window.__A1_QUIZ_CHECKS__["a1-04"];
+  assert.ok(past.some(item => item[0] === "They ___ to the museum yesterday."));
+  assert.ok(past.some(item => item[0] === "___ you enjoy the trip last weekend?"));
+  const contrast = window.__A1_QUIZ_CHECKS__["a1-int-02"];
+  const routine = contrast.find(item => item[0].includes("staying in Denver"));
+  assert.match(routine[0], /usually/);
+  assert.equal(routine[1][routine[2]], "lives");
+});
