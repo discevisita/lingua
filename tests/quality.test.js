@@ -3448,6 +3448,7 @@ test("A2 explains the choice between similar tense, habit, modal and future form
 
 test("B1 explains passive layers and Past Perfect with their reference point", () => {
   const source = read("pathway/js/app.js");
+  const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
   for (const phrase of [
     "Modal passive, modal + be + V3 biçimindedir",
     "Present Perfect passive, have/has been + V3",
@@ -3455,4 +3456,7 @@ test("B1 explains passive layers and Past Perfect with their reference point", (
     "By the time you called, I had gone home",
     "Tek başına yesterday gibi bitmiş bir zaman ifadesi Past Perfect gerektirmez"
   ]) assert.ok(source.includes(phrase), "Missing B1 contrast: " + phrase);
+  for (const phrase of ["bitmiş zaman noktası ile hâlâ süren zaman dilimi", "alışkanlık, alışkın olma durumu ve alışma süreci", "referans anından önce tamamlanmış olayı", "modal + have been + V3"]) {
+    assert.ok(standard.includes(phrase), "Missing contrastive teaching standard: " + phrase);
+  }
 });
