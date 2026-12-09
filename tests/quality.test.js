@@ -2397,3 +2397,29 @@ test("Lexis keeps distinct word and verb meanings when source cards share a head
  assert.match(source,/current\.meaning=currentMeaning\+' Ayrıca fiil kullanımında: '\+richerMeaning/);
  assert.match(source,/meaningKey\(richerMeaning\)!==meaningKey\(currentMeaning\)/);
 });
+
+
+test("Lexis word and verb taxonomies agree with reviewed parts of speech",()=>{
+ const lexicalWindow={},metadataWindow={},taxonomyWindow={};
+ vm.runInNewContext(read("shared/data/language-data.js"),{window:lexicalWindow},{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),{window:metadataWindow},{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-filter-taxonomy.js"),{window:taxonomyWindow},{timeout:10000});
+ const decks=lexicalWindow.DECKS,metadata=metadataWindow.LEXIS_FILTER_METADATA,taxonomy=taxonomyWindow.LEXIS_FILTER_TAXONOMY;
+ const normalize=value=>String(value||"").trim().toLowerCase().replace(/\\s+/g," ");
+ const wordEntries=Object.values(taxonomy.wordGroups).flat().map(normalize);
+ const verbEntries=Object.values(taxonomy.verbGroups).flat().map(normalize);
+ assert.equal(new Set(wordEntries).size,wordEntries.length,"word taxonomy entries must be unique");
+ assert.equal(new Set(verbEntries).size,verbEntries.length,"verb taxonomy entries must be unique");
+ for(const front of wordEntries){
+  assert.ok(decks.words.some(card=>normalize(card.front)===front),"word taxonomy entry missing from shared deck: "+front);
+  assert.ok(["noun","adjective","adverb"].includes(metadata[front]?.category),"word taxonomy POS mismatch: "+front);
+ }
+ for(const front of verbEntries){
+  assert.ok(decks.verbs.some(card=>normalize(card.front)===front)||decks.words.some(card=>normalize(card.front)===front),"verb taxonomy entry missing from shared deck: "+front);
+ }
+ const formCategories=new Set([...(decks.words.find(card=>normalize(card.front)==="form")?.category?[decks.words.find(card=>normalize(card.front)==="form").category]:[]),...(decks.verbs.find(card=>normalize(card.front)==="form")?.category?[decks.verbs.find(card=>normalize(card.front)==="form").category]:[])]);
+ assert.ok(formCategories.has("verb")||decks.verbs.some(card=>normalize(card.front)==="form"),"the verb sense of form must remain available");
+ const app=read("lexis/js/app.js");
+ assert.match(app,/explicitWordCategoriesByFront/);
+ assert.match(app,/pos===type\\|\\|categories\\.includes\\(type\\)/);
+});
