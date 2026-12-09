@@ -41,6 +41,7 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
     assert.equal(window.LEXIS_FILTER_METADATA[front]?.category, category, front + " metadata POS");
   }
   const exampleChecks = {
+    allergic: ["I’m allergic to peanuts.", "Yer fıstığına alerjim var."],
     hidden: ["The hidden note was under the book.", "Gizli not kitabın altındaydı."],
     beside: ["I left my keys beside the door.", "Anahtarlarımı kapının yanına bıraktım."],
     toasted: ["I like toasted bread with butter.", "Tereyağlı kızarmış ekmeği severim."],
