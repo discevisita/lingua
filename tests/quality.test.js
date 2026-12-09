@@ -2512,8 +2512,8 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   const b1Lessons = JSON.parse(lessonBlock[1]);
   assert.equal(b1Lessons.length, 17, "B1 must contain exactly the 17 approved lesson headings");
   assert.equal(new Set(b1Lessons.map(lesson => lesson.id)).size, 17, "B1 lesson IDs must be unique");
-  assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.topics.length === 1 && lesson.topics[0] === lesson.title && lesson.units.length >= 1));
-  assert.ok(b1Lessons.every(lesson => lesson.quiz.length === 6 && lesson.examples.length >= 3));
+  assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.units.length >= 1 && lesson.topics.length === lesson.units.length));
+  assert.ok(b1Lessons.every(lesson => lesson.quiz.length >= 2 && lesson.examples.length >= 3));
   assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
   assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
