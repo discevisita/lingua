@@ -217,3 +217,10 @@ Each B1 topic lesson has its own explanation, formula, bilingual examples, conte
 The B1 overview remains one of the four existing level cards. Every heading in the learner's B1 reference list is implemented as an independent lesson beneath that single B1 card. The active course now contains **102 lessons: 20 A1, 22 A2, 42 B1 and 18 B2**. The 42 B1 lessons are ordered by learning prerequisites and retain separate B1/B1+/transition metadata. See [B1_CURRICULUM.md](./B1_CURRICULUM.md) for the exact lesson list and bands.
 
 No B1+ or B2-transition topic creates an additional dashboard card. The approved lesson windows remain **Konu Anlatımı → Örnekler → Ders Sonu Testi**.
+
+
+## Current B1 lesson architecture — 9 December 2026
+
+B1 now follows the one-topic-per-lesson rule: **42 separate B1 lessons** are listed directly under the B1 level card. Each lesson has its own explanation, formula, examples with Turkish equivalents, common-error guidance, guided production and six formative questions. The learner-facing lesson sequence uses exactly three windows: **Konu Anlatımı → Örnekler → Ders Sonu Testi**. See [B1_CURRICULUM.md](./B1_CURRICULUM.md) for the full ordered list and topic bands.
+
+Current active runtime count: **102 lesson records — 20 A1, 22 A2, 42 B1 and 18 B2**. Older stage notes above describe historical versions and are not the current counts.
