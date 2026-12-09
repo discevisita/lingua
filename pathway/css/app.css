@@ -700,18 +700,6 @@ html body>.module-shell{
   }
 }
 
-/* A1/A2 guided practice inside the bilingual examples stage. */
-.lesson-practice-block{margin-top:14px;padding:14px;border:1px solid #52627e;border-radius:13px;background:linear-gradient(145deg,#253651,#1b2940)}
-.lesson-practice-block h4{margin:0 0 10px;color:#f5f7ff;font-size:15px}
-.lesson-practice-block .practice-prompt>p{margin:8px 0;color:#e6edf8;line-height:1.65}
-.lesson-practice-block .practice-prompts{margin-top:12px;color:#dbe5f4;line-height:1.6}
-.lesson-practice-block li{margin:8px 0;color:#e6edf8;line-height:1.5}
-.lesson-practice-block .practice-answer{margin-top:10px;padding-top:10px;border-top:1px solid #465875}
-.lesson-practice-block .practice-answer summary{cursor:pointer;color:#b9c7dc;font-weight:700}
-.lesson-practice-block .practice-answer[open] summary:after{content:' · cevabı gizle';font-weight:500}
-.lesson-practice-block .practice-en,.lesson-practice-block .practice-tr{display:block;overflow-wrap:anywhere}
-.lesson-practice-block .practice-tr{margin-top:3px;color:#c5d1e4;font-size:13px}
-
 /* Revealable Turkish translations in A1/A2 lesson examples */
 .sentence-translation-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:8px}.sentence-translation-row .sentence-tr{margin:0}.translation-toggle{border:1px solid var(--line,#53647f);border-radius:8px;background:transparent;color:inherit;padding:6px 11px;font:inherit;font-size:.88em;cursor:pointer}.translation-toggle:focus-visible{outline:2px solid var(--accent,#8fb5e8);outline-offset:2px}
 
