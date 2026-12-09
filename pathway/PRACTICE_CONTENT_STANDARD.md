@@ -25,12 +25,12 @@ Her ders en az **15 doğal İngilizce örnek** ve her örneğin doğru, anlamı 
 Her ders en az **15 çoktan seçmeli soru** içermelidir. Test, dersin tüm ana alt konularını ölçmeli ve yalnızca biçim ezberini sınamamalıdır.
 
 Asgari soru dağılımı:
-1. Yapıyı tanıma — 3 soru
-2. Anlam ve kullanım — 3 soru
-3. Bağlam içinde doğru biçimi seçme / boşluk tamamlama — 3 soru
+1. Yapı ve biçimi tanıma — 3 soru
+2. Anlam, kullanım ve yakın yapılar arasındaki fark — 3 soru
+3. Bağlam içinde boşluk tamamlama — 3 soru
 4. Hatalı cümleyi bulma veya düzeltme — 2 soru
-5. Yakın yapılar arasındaki anlam farkını ayırt etme — 2 soru
-6. Günlük iletişimde uygulama veya Türkçeden doğru İngilizceyi seçme — 2 soru
+5. Gerçekçi durumda doğru kullanımı seçme — 2 soru
+6. Günlük iletişim ve Türkçeden İngilizceye uygulama — 2 soru
 
 ## 3. Soru kalitesi ve geri bildirim
 
