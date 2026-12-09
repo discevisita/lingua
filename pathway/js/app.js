@@ -1878,14 +1878,33 @@ Object.assign(fourSkillData,{
 /* Apply the common lesson metadata and assessment standard to every independent B1 topic. */
 for(const [index,lesson] of b1TopicLessons.entries()){
  const units=lesson.units||[];
+ lesson.topics=[lesson.title];
  topicDetails[lesson.id]=units.map(unit=>[unit.e,unit.f,unit.x]);
  topicClarity[lesson.id]=units.map(unit=>unit.c);
  topicCoaching[lesson.id]=units.map(unit=>[unit.c,unit.m]);
- lesson.quiz=(lesson.quiz||[]).slice(0,6);
- while(lesson.quiz.length<6){
-  const unit=units[lesson.quiz.length%Math.max(1,units.length)]||{};
-  lesson.quiz.push({q:"Which explanation best matches "+lesson.title+"?",opts:[unit.e||lesson.goal,unit.c||lesson.goal,unit.m||lesson.goal],a:0,why:unit.e||lesson.goal});
- }
+ const unit=units[0]||{};
+ const otherLessons=b1TopicLessons.filter((item,i)=>i!==index);
+ const distract=(field,offset)=>otherLessons[(index+offset)%otherLessons.length]?.units?.[0]?.[field]||"Bu yapı farklı bir zaman veya iletişim amacı ifade eder.";
+ const rotate=(items,correct)=>{const at=index%3;const out=items.slice();const value=out.splice(correct,1)[0];out.splice(at,0,value);return {opts:out,a:at};};
+ const forms=[unit.f||"have/has + V3","will + V1","be + V-ing"];
+ const meanings=[unit.e||lesson.goal,distract("e",0),distract("e",1)];
+ const example=unit.x?.[0]||lesson.examples?.[0]||["I use this structure in context.","Bu yapıyı bağlam içinde kullanırım."];
+ const wrongExampleA=example[0].replace(/\b(am|is|are|was|were|have|has|had|will)\b/i,"do");
+ const wrongExampleB=example[0].replace(/\b(\w+)\b/,"Yesterday, $1");
+ const errors=[unit.m||"Yardımcı fiil ve ana fiil biçimini karıştırma.","Fiilin zamanını bağlama göre seçmemek.","Cümle dizilişini ana cümleyle karıştırmak."];
+ const purposes=[unit.c||lesson.goal,distract("c",2),distract("t",3)];
+ const task=unit.t||lesson.goal;
+ const translation=example[1]||"Bu cümle hedef yapının bağlam içindeki anlamını gösterir.";
+ const translations=[translation,"Bu cümle farklı bir zaman ilişkisi anlatır.","Bu cümle hedef yapının anlamını vermez."];
+ const q1=rotate(forms,0),q2=rotate(meanings,0),q3=rotate([example[0],wrongExampleA,wrongExampleB],0),q4=rotate(errors,0),q5=rotate(purposes,0),q6=rotate(translations,0);
+ lesson.quiz=[
+  {q:"Which form belongs to "+lesson.title+"?",...q1,why:"Bu dersin hedef biçimi: "+(unit.f||lesson.formula)+"."},
+  {q:"Which explanation best describes the topic?",...q2,why:unit.e||lesson.goal},
+  {q:"Choose the correctly formed model sentence.",...q3,why:example[0]+" — "+translation},
+  {q:"Which common mistake should you avoid?",...q4,why:unit.m||"Yapıyı bağlamına uygun biçimde kullan."},
+  {q:"Which principle helps you use this structure correctly?",...q5,why:unit.c||lesson.goal},
+  {q:"What does the model sentence mean?",...q6,why:translation}
+ ];
  quizExtension[lesson.id]=[];
 }
 const $=id=>document.getElementById(id);
