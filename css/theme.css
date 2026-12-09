@@ -114,11 +114,10 @@ button:not(:disabled):active{transform:translateY(1px)}
 
 
 
-/* Logo placement only: flush to the top edge, full-size, on every LINGUA page. */
+/* Shared reference-sized logo: full header width, native wide-banner proportions, flush to top. */
 html,body{margin-top:0!important;padding-top:0!important}
 body.home-page{padding-top:0!important}
 .module-shell{margin-top:0!important;padding-top:0!important}
-.lingua-site-header{margin-top:0!important;padding-top:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
-.lingua-logo-link{order:0!important;flex:0 0 auto!important;width:min(780px,90vw)!important;height:clamp(112px,24vw,200px)!important;margin:0 auto!important;padding:0!important}
-.lingua-logo-link img{width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
-@media(max-width:370px){.lingua-logo-link{width:90vw!important;height:clamp(100px,27vw,120px)!important}}
+.lingua-site-header{width:min(100%,1180px)!important;margin:0 auto clamp(12px,1.8vw,18px)!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+.lingua-logo-link{order:0!important;flex:0 0 auto!important;width:100%!important;max-width:1180px!important;height:auto!important;aspect-ratio:3.54/1!important;margin:0 auto!important;padding:0!important;box-sizing:border-box!important}
+.lingua-logo-link img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
