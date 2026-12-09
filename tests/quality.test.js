@@ -2025,7 +2025,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
 test("Homepage and learning modules use the same centered, uncropped LINGUA logo treatment", () => {
   const home=read("index.html"),theme=read("css/theme.css"),sw=read("sw.js");
   assert.match(home,/class="lingua-site-header home-site-header"/);
-  assert.match(home,/class="lingua-logo-link" href="\." aria-label="LINGUA ana sayfaya dön"/);
+  assert.match(home,/class="lingua-logo-link" href="\.\/" aria-label="LINGUA ana sayfaya dön"/);
   for(const file of ["pathway/index.html","lexis/index.html","context/index.html"]){
     const html=read(file);
     assert.match(html,/class="lingua-logo-link" href="\.\.\/" aria-label="LINGUA ana sayfasına dön"/);
@@ -3372,9 +3372,9 @@ test("B1 lesson content uses neutral American English rather than British-specif
 });
 
 
-test("Pathway badge opens the Pathway level homepage instead of leaving the module", () => {
+test("Pathway module label in the shared top rail returns to the Pathway home", () => {
   const html = read("pathway/index.html");
-  assert.match(html, /<a class="pathway-context-badge" href="\.\/" aria-label="Pathway ana sayfasına dön">Pathway<\/a>/);
+  assert.match(html, /<a class="lingua-module-name" href="\.\/" aria-label="Pathway ana sayfasına dön">PATHWAY<\/a>/);
 });
 
 
