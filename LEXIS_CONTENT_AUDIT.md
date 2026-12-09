@@ -15,7 +15,7 @@ Counts are from the current `main` shared data source, not the earlier 6 Decembe
 | Pronouns | 35 | 0 | 35 |
 | Context vocabulary | 1,280 | 1,017 | 1,276 |
 
-Word and verb cards use the reviewed metadata fallback where inline fields are absent. After fallback, 205 word cards and 316 verb/pattern cards still have no source-verified CEFR level; these remain explicitly unassigned rather than being guessed. All 569 verb/pattern cards now have a POS category derived from their explicit type label or existing reviewed category.
+Word and verb cards use the reviewed metadata fallback where inline fields are absent. After the latest main-branch metadata and Stage 2 runtime fallback, 154 word cards and 316 verb/pattern cards still have no CEFR value; these remain explicitly unassigned rather than being guessed. All 569 verb/pattern cards now have a POS category derived from their explicit type label or existing reviewed category.
 
 Context vocabulary has 480 records without an inline example and 479 without an inline Turkish translation. All missing inline fields are covered by the reviewed `LEXIS_CONTEXT_EXAMPLES` fallback at runtime; no current Context vocabulary record with a missing inline example or translation is left without a fallback.
 
@@ -43,7 +43,7 @@ Context vocabulary has 480 records without an inline example and 479 without an 
 
 ## Remaining editorial release gates — not safe to auto-fill
 
-After the reviewed metadata fallback, CEFR remains unassigned for 205 word cards, 316 verb/pattern cards, 1,783 full-sentence cards, 55 spoken-supplement cards and 745 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. Full sentences are not lexical headwords, so they should receive CEFR only through a reviewed sentence-level rubric. Word and verb POS metadata is now reconciled; remaining inline blanks in the legacy word deck are covered by the shared metadata fallback, while all verb/pattern records have explicit categories.
+After the reviewed metadata fallback, CEFR remains unassigned after runtime metadata fallback for 154 word cards, 316 verb/pattern cards, 1,783 full-sentence cards, 45 spoken-supplement cards and 732 Context vocabulary records. These need sense/example-level editorial assignment against a documented CEFR vocabulary reference; frequency alone is not a CEFR level. Full sentences are not lexical headwords, so they should receive CEFR only through a reviewed sentence-level rubric. Word and verb POS metadata is now reconciled; remaining inline blanks in the legacy word deck are covered by the shared metadata fallback, while all verb/pattern records have explicit categories.
 
 A complete bilingual native-speaker proofread of every card and every story is not certified by structural tests. Exact SUBTLEX-US numeric frequencies are also not stored in the priority array. These are editorial/data-provenance tasks and remain open until supported by traceable source evidence and review.
 
@@ -238,3 +238,6 @@ The word-type filter is organized around two main study areas: (1) nouns, adject
 - The metadata update uses per-record field merging so POS corrections do not erase existing CEFR or SUBTLEX provenance. The four source-verified Oxford 5000 B2 entries `certainty`, `panic`, `reckon`, and `relieved` remain B2 with explicit source attribution.
 - Lexis, Context and PATHWAY load the shared Stage 2 vocabulary update; Lexis also loads the reviewed POS metadata. The service-worker cache is refreshed to v187.
 - GitHub Actions run #1122 passed **149/149 tests, 0 failures** on PR #386. The PR remains a draft and is not merged. Broader editorial review of remaining CEFR gaps, daily/film-TV naturalness, bilingual accuracy and full official Oxford coverage is still open.
+
+
+The post-fallback counts above were recalculated against the latest main-branch metadata plus the 25 batch-7 records and the Stage 2 metadata patch. They count the presence of a CEFR value after normalized-headword lookup; they do not certify the provenance or editorial correctness of every pre-existing CEFR value. Those source/sense checks remain part of the open editorial gate.
