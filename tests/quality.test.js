@@ -1384,7 +1384,7 @@ test("A1/A2 lessons show the actual lesson title inside the first independent wi
   assert.ok(!source.includes('<h2 id="lessonTitle"'));
   assert.ok(source.includes('<div class="quiz"><h3>Ders sonu testi</h3>'));
   assert.ok(css.includes(".lesson-explanation-window,.lesson-examples-window,.quiz{") && css.includes("border:1px solid"));
-  assert.ok(css.includes(".lesson-practice-block{border:0"));
+  assert.doesNotMatch(css, /\.lesson-practice-block/);
 });
 
 
