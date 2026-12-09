@@ -16,8 +16,14 @@
    else{
     const current=combined[target];
     if(source==='verbs'){
-     const richerMeaning=String(card.meaning||'').replace(/^Tür:\s*Temel fiil\.\s*/,'');
-     if(richerMeaning.length>String(current.meaning||'').length+8)current.meaning=richerMeaning;
+     const richerMeaning=String(card.meaning||'').replace(/^Tür:\s*Temel fiil\.\s*/,'').trim();
+     const currentMeaning=String(current.meaning||'').trim();
+     const meaningKey=value=>String(value||'').replace(/^Tür:\s*[^.]*\.\s*/,'').trim().toLocaleLowerCase('tr').replace(/[.;]+$/,'').replace(/\s+/g,' ');
+     // Aynı yazılışa sahip kartlarda fiil anlamı daha uzun diye mevcut anlamı ezme.
+     // İki kaynak farklı bir anlam öğretiyorsa ikisini de tek kartta koru.
+     if(richerMeaning&&currentMeaning&&meaningKey(richerMeaning)!==meaningKey(currentMeaning)){
+      current.meaning=currentMeaning+' Ayrıca fiil kullanımında: '+richerMeaning;
+     }else if(richerMeaning&&!currentMeaning)current.meaning=richerMeaning;
     }
     // Aynı kelimenin başka kaynağında daha dolu örnek varsa boş alanları tamamla.
     ['meaning','example','translation'].forEach(field=>{if(!String(current[field]||'').trim()&&String(card[field]||'').trim())current[field]=card[field];});
