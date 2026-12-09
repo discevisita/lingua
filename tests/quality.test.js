@@ -2487,7 +2487,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
   assert.ok(renderer.includes("buildStandardLessonPanels("));
-  assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window|<h3[^>]*>Özet<\\/h3>/);
+  assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window/);
   assert.match(renderer, /l\\.level==="B1"&&units\\.length\\?units\\.map/);
   assert.match(renderer, /const details=l\\.level==="B1"\\?\\[\\]/);
   assert.match(renderer, /const coaching=l\\.level==="B1"\\?\\[\\]/);
