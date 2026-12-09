@@ -1,7 +1,7 @@
-const CACHE='lingua-platform-v219';
+const CACHE='lingua-platform-v220';
 const FILES=[
  './','./index.html','./css/platform.css?v=6','./css/theme.css?v=26','./lingua-logo.jpg',
- './shared/data/language-data.js?v=38','./shared/data/lexis-filter-taxonomy.js?v=2','./shared/data/lexis-filter-metadata.js?v=4','./shared/data/lexis-pos-audit.js?v=3','./shared/core/learning-store.js?v=2','./shared/core/american-speech.js?v=2',
+ './shared/data/language-data.js?v=38','./shared/data/lexis-filter-taxonomy.js?v=2','./shared/data/lexis-filter-metadata.js?v=4','./shared/data/lexis-pos-audit.js?v=3','./shared/data/lexis-stage2-metadata.js?v=1','./shared/data/lexis-stage2-content.js?v=1','./shared/core/learning-store.js?v=2','./shared/core/american-speech.js?v=2',
  './lexis/','./lexis/index.html','./lexis/css/app.css?v=23','./lexis/js/app.js?v=38','./lexis/manifest.webmanifest','./shared/data/lexis-context-examples.js?v=4',
  './context/','./context/index.html','./context/css/app.css?v=13','./context/js/app.js?v=16','./context/stories.js?v=44',
  './pathway/','./pathway/index.html','./pathway/css/app.css?v=40','./pathway/js/app.js?v=103'
