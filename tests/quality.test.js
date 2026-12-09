@@ -2393,7 +2393,7 @@ test("Homepage centers the complete LINGUA logo on navy without cropping", () =>
 
 test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(app.includes('<h3>Ders Sonu Testi</h3>'));
+  assert.ok(app.includes("PATHWAY_LESSON_WINDOWS[2]"));
   assert.ok(app.includes('id="quizQuestions"'));
   assert.ok(app.includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
@@ -2405,8 +2405,8 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
 
 test("Pathway examples omit introductory guidance while retaining example controls", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(app.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
-  assert.ok(app.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
+  assert.ok(app.includes("buildStandardLessonPanels") && app.includes("PATHWAY_LESSON_WINDOWS[1]"));
+  assert.ok(app.includes("buildStandardLessonPanels") && app.includes("PATHWAY_LESSON_WINDOWS[1]"));
   assert.ok(app.includes('class="speak-button" data-speak='));
   assert.ok(app.includes('class="translation-toggle" data-translation-toggle'));
   assert.ok(!app.includes("Örnekler, konu anlatımındaki sırayı izler"));
@@ -2432,21 +2432,19 @@ test("A1/A2 lesson detail uses the shared three approved learning windows", () =
 });
 
 
-test("B1/B2 lesson detail uses exactly the three approved learning windows", () => {
+test("B1/B2 lesson detail uses the same three approved learning windows as A1/A2", () => {
   const source = read("pathway/js/app.js");
   const rendererStart = source.indexOf("function buildB1B2LessonContent(l){");
   const rendererEnd = source.indexOf("function openLesson(id){", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
-  assert.match(renderer, /lesson-explanation-window[\s\S]*?Konu Anlatımı/);
-  assert.match(renderer, /lesson-summary-window[\s\S]*?Özetler/);
-  assert.match(renderer, /lesson-examples-window[\s\S]*?Örnekler/);
-  assert.match(renderer, /summaryParts\.push/);
+  assert.match(renderer, /buildStandardLessonPanels\(/);
+  assert.doesNotMatch(renderer, /lesson-summary-window|summaryParts|Özetler/);
   assert.match(renderer, /data-translation-toggle/);
   assert.match(source, /if\(l\.level==="B1"\|\|l\.level==="B2"\)\{[\s\S]*?buildB1B2LessonContent\(l\)/);
-  assert.match(source, /const isThreeWindowLesson=isCoreLesson\|\|l\.level==="B1"\|\|l\.level==="B2";/);
-  assert.match(source, /<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>Ders Sonu Testi<\/h3>/);
+  assert.match(source, /const isStandardLevel=isPathwayStandardLevel\(l\.level\)/);
+  assert.match(source, /PATHWAY_LESSON_WINDOWS\[2\]/);
   assert.match(source, /topicNavigation=isThreeWindowLesson\?"":/);
   assert.ok(read("pathway/index.html").includes("app.js?v=83"));
   assert.ok(read("sw.js").includes("lingua-platform-v183"));
-});
+});;
