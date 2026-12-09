@@ -167,7 +167,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=35"));
+  assert.ok(html.includes("./css/app.css?v=36"));
   assert.ok(html.includes("./js/app.js?v=77"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
