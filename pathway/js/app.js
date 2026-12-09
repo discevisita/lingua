@@ -1511,8 +1511,8 @@ function buildA1LessonContent(l){
 function buildB1B2LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const units=Array.isArray(l.units)?l.units:[];
- const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
- const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
+ const details=l.level==="B1"?[]:(Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[]);
+ const coaching=l.level==="B1"?[]:(Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[]);
  const topics=l.level==="B1"&&units.length?units.map((unit,index)=>unit?.topic||("Alt konu "+(index+1))):(Array.isArray(l.topics)&&l.topics.length?l.topics:units.map((unit,index)=>unit?.topic||("Konu "+(index+1))));
  const explanationParts=[],examples=[],seen=new Set();
  const addExample=item=>{
