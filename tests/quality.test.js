@@ -207,7 +207,12 @@ test("obsolete voice and speaking-speed settings are absent while American playb
   assert.match(read("shared/core/american-speech.js"), /utterance\.rate=\.94/);
   for (const file of ["lexis/js/app.js", "context/js/app.js", "pathway/js/app.js"]) {
     const app = read(file);
-    assert.match(app, /LINGUA_SPEECH\.speak/);
+    if (file === "pathway/js/app.js") {
+      assert.match(app, /window\.speechSynthesis\.speak\(utterance\)/);
+      assert.match(app, /window\.LINGUA_SPEECH\?\.create/);
+    } else {
+      assert.match(app, /LINGUA_SPEECH\.speak/);
+    }
     assert.match(app, /LINGUA_SPEECH\.cancel/);
   }
 });
@@ -323,7 +328,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the latest shared American English vocabulary", () => {
   assert.match(read("lexis/index.html"), /language-data\.js\?v=37/);
   assert.match(read("context/index.html"), /language-data\.js\?v=37/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=70"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -784,7 +789,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /language-data\.js\?v=37/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=35"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=70"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=13/);
@@ -855,7 +860,7 @@ test("English and Turkish learning text declares its correct language for assist
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
   assert.ok(sw.includes("lingua-platform-v165"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=70"));
 });
 
 
@@ -1004,12 +1009,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=70"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
   assert.ok(sw.includes("lingua-platform-v165"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=68"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=70"));
 });
 
 
@@ -1973,4 +1978,28 @@ test("PATHWAY A1 explanations read as continuous teaching paragraphs without rep
   assert.match(renderer, /joinNarrative/);
   assert.match(renderer, /paragraphs\.join\("+"\)/);
   assert.doesNotMatch(renderer, /Cümle yapısı:|Önemli ayrım:|Kullanım notu:|<b>Dikkat:<\/b>/);
+});
+
+
+test("A1 first eight lessons explain meaning and speaker choice in every topic", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_SYSTEMATIC__ = a1SystematicCourse;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const lessons = window.__A1_SYSTEMATIC__;
+  for (const id of ["a1-01","a1-02","a1-03","a1-04","a1-05","a1-06","a1-07","a1-08"]) {
+    assert.ok(lessons[id], "missing A1 lesson " + id);
+    assert.ok(lessons[id].units.length >= 3, id + " needs its authored topic sequence");
+    for (const [index, unit] of lessons[id].units.entries()) {
+      assert.ok(unit[1].length >= 150, id + " topic " + (index + 1) + " explanation is too compressed");
+      assert.ok(unit[4].trim() && unit[5].trim() && unit[6].trim(), id + " topic " + (index + 1) + " needs distinction, error note and transfer task");
+    }
+  }
 });
