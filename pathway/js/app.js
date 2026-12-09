@@ -2053,7 +2053,7 @@ function buildA1Lesson01Content(l){
  ];
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
  return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'+safe(l.title)+'</h3>'+explanation+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler</h3><p class="lesson-window-intro">Örnekler, konu anlatımındaki sırayı izler. Her cümleyi önce kendin oku; ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+'</section>';
+  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler</h3>'+exampleHtml+'</section>';
 }
 function buildA1LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -2107,7 +2107,7 @@ function buildA1LessonContent(l){
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
  return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'+safe(l.title)+'</h3>'+paragraphs.join("")+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1LessonExamples"><h3 id="a1LessonExamples">Örnekler</h3><p class="lesson-window-intro">Örnekler konu anlatımındaki sırayı izler. Önce kendin oku, ardından Dinle düğmesiyle yalnızca İngilizce cümleyi dinle.</p>'+exampleHtml+'</section>';
+  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1LessonExamples"><h3 id="a1LessonExamples">Örnekler</h3>'+exampleHtml+'</section>';
 }
 function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
