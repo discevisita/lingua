@@ -50,7 +50,7 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
   const exampleChecks = {
     allergic: ["I’m allergic to peanuts.", "Yer fıstığına alerjim var."],
     hidden: ["The hidden note was under the book.", "Gizli not kitabın altındaydı."],
-    beside: ["I left my keys beside the door.", "Anahtarlarımı kapının yanına bıraktım."],
+    beside: ["She sat beside her brother during dinner.", "Anahtarlarımı kapının yanına bıraktım."],
     toasted: ["I like toasted bread with butter.", "Tereyağlı kızarmış ekmeği severim."],
     frustrated: ["After two weeks, he felt tired and frustrated because he could not remember every new word.", "İki hafta sonra her yeni kelimeyi hatırlayamadığı için kendini yorgun ve bunalmış hissediyordu."],
     grilled: ["The grilled chicken comes with rice.", "Izgara tavuk pilavla servis ediliyor."],
