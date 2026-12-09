@@ -59,7 +59,7 @@ test("Stage 2 corrects twelve legacy card POS labels and all batch-7 taught sens
     housekeeping: ["I’m afraid housekeeping is still preparing your room.", "Maalesef kat hizmetleri odanızı hâlâ hazırlıyor."],
     chose: ["She chose her grandmother’s vegetable soup.", "Büyükannesinin sebze çorbasını seçti."],
     refreshed: ["Grace returned home tired but refreshed.", "Grace eve yorgun ama yenilenmiş olarak döndü."],
-    beside: ["I left my keys beside the door.", "Anahtarlarımı kapının yanına bıraktım."],
+    beside: ["She sat beside her brother during dinner.", "Akşam yemeğinde erkek kardeşinin yanına oturdu."],
     toasted: ["I like toasted bread with butter.", "Tereyağlı kızarmış ekmeği severim."],
     frustrated: ["After two weeks, he felt tired and frustrated because he could not remember every new word.", "İki hafta sonra her yeni kelimeyi hatırlayamadığı için kendini yorgun ve bunalmış hissediyordu."],
     grilled: ["The grilled chicken comes with rice.", "Izgara tavuk pilavla servis ediliyor."],
