@@ -21,7 +21,7 @@
   icing:{category:'noun',translation:'Evde Sophie kapağı kaldırıp kremanın üzerindeki yazıya baktı.'}
  };
  words.forEach(card=>{const patch=reviewed[normalize(card.front)];if(patch)Object.assign(card,patch);});
- const levelCorrections={engineer:'A2',upon:'B2',within:'B2',treat:'B2',tight:'B2'};
+ const levelCorrections={engineer:'A2',upon:'B1',within:'B1',treat:'B1',tight:'B1'};
  words.forEach(card=>{const level=levelCorrections[normalize(card.front)];if(level)card.level=level;});
  const counts=new Map(words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US').map(card=>[normalize(card.front),card.frequencyCount]));
  const priority=[...(window.WORD_DISPLAY_PRIORITY||[])],seen=new Set();
