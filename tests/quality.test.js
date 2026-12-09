@@ -71,9 +71,26 @@ test("canonical language data and Context stories have valid structure", () => {
     }
   }
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  assert.equal(window.LINGUA_DATA, window.LEXIS_SHARED_DB, "legacy and canonical facades must be the same shared API");
+  assert.equal(window.LINGUA_DATA.getDecks(), window.DECKS, "Lexis must expose the canonical deck object");
   const stories = window.LINGUA_DATA.getCollection("stories");
   assert.ok(Array.isArray(stories));
   assert.equal(stories.length, 100, "Context story collection should contain the 100 authored stories");
+  const registeredCollections = ["words","verbs","sentences","spokenSupplement","dailyPatterns","basicStructures","pronouns","pronounLessons","tenseLessons","contextVocabulary","stories"];
+  for (const name of registeredCollections) {
+    const collection = window.LINGUA_DATA.getCollection(name);
+    assert.ok(Array.isArray(collection), name + " must be registered in the shared content API");
+    const ids = collection.map(item => item.id);
+    assert.ok(ids.every(id => typeof id === "string" && id.length > 0), name + " records need stable runtime IDs");
+    assert.equal(new Set(ids).size, ids.length, name + " IDs must be unique within the collection");
+  }
+  const repeatedPronoun = window.LINGUA_DATA.getVocabularyAll("I");
+  assert.ok(repeatedPronoun.length >= 2, "all grammatical records for I must remain available");
+  assert.equal(window.LINGUA_DATA.getVocabulary("I"), repeatedPronoun[0], "legacy first-match lookup must remain stable");
+  const missingStoryLookups = stories.flatMap(story => story.words || [])
+    .map(item => Array.isArray(item) ? item[0] : item)
+    .filter(term => window.LINGUA_DATA.getVocabularyAll(term).length === 0);
+  assert.equal(missingStoryLookups.length, 0, "every Context story word must resolve through the shared vocabulary index");
   for (const [index, story] of stories.entries()) {
     assert.ok(story.title && story.text && story.tr, "story " + (index + 1) + " is missing title, English text, or Turkish translation");
     assert.ok(Array.isArray(story.questions) && story.questions.length > 0, "story " + (index + 1) + " has no comprehension questions");
@@ -325,9 +342,12 @@ test("American English examples avoid remaining British informal terms", () => {
   assert.match(pathway, /Hey there,/);
 });
 
-test("all modules load the latest shared American English vocabulary", () => {
-  assert.match(read("lexis/index.html"), /language-data\.js\?v=37/);
-  assert.match(read("context/index.html"), /language-data\.js\?v=37/);
+test("all modules load the same canonical content and progress stores", () => {
+  const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
+  for (const [index, page] of pages.entries()) {
+    assert.match(page, /language-data\.js\?v=37/, "module " + index + " must load the shared language payload");
+    assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
+  }
   assert.ok(read("pathway/index.html").includes("app.js?v=77"));
 });
 
@@ -359,6 +379,31 @@ test("Pathway and Context core content consistently use American English spellin
   assert.match(examples, /driver's license/);
 });
 
+
+test("every Pathway speaking phrase-bank entry exists in the shared Lexis collections", () => {
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: key => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
+  assert.ok(boundary > 0, "Pathway content-data boundary should exist");
+  const harness = source.slice(0, boundary) + "\nwindow.__PATHWAY_PHRASE_BANKS__ = phraseBanks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const phraseBanks = window.__PATHWAY_PHRASE_BANKS__;
+  const normalize = value => String(value || "").toLocaleLowerCase("en").trim().replace(/[.!?…]+$/g, "").replace(/\s+/g, " ");
+  const sharedTerms = new Set([
+    ...window.DECKS.words, ...window.DECKS.verbs, ...window.DECKS.sentences,
+    ...window.SPOKEN_SUPPLEMENT, ...window.DAILY_PATTERNS, ...window.BASIC_STRUCTURES,
+    ...window.PRONOUN_CARDS, ...window.CONTEXT_VOCABULARY
+  ].map(card => normalize(card.front)));
+  const entries = Object.values(phraseBanks).flat();
+  const missing = entries.filter(([phrase]) => !sharedTerms.has(normalize(phrase)));
+  assert.equal(missing.length, 0, "Pathway phrase-bank terms missing from Lexis: " + missing.map(x => x[0]).join(", "));
+});
 test("Pathway airport check-in phrase has an exact shared Lexis translation", () => {
   const window = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
