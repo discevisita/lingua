@@ -2616,7 +2616,7 @@ test("B1 Future Progressive lesson meets the 15-example and 15-question standard
     Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
 });
 
-test("A2 core lessons 1–16 meet the 15-example and 15-question standard", () => {
+test("A2 core lessons 1–20 meet the 15-example and 15-question standard", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const a2CoreLessons=");
   assert.ok(assignment >= 0);
@@ -2636,7 +2636,7 @@ test("A2 core lessons 1–16 meet the 15-example and 15-question standard", () =
   }
   assert.ok(end > start);
   const lessons = JSON.parse(app.slice(start, end + 1));
-  for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04", "a2-core-05", "a2-core-06", "a2-core-07", "a2-core-08", "a2-core-09", "a2-core-10", "a2-core-11", "a2-core-12", "a2-core-13", "a2-core-14", "a2-core-15", "a2-core-16"]) {
+  for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04", "a2-core-05", "a2-core-06", "a2-core-07", "a2-core-08", "a2-core-09", "a2-core-10", "a2-core-11", "a2-core-12", "a2-core-13", "a2-core-14", "a2-core-15", "a2-core-16", "a2-core-17", "a2-core-18", "a2-core-19", "a2-core-20"]) {
     const lesson = lessons.find(item => item.id === id);
     assert.ok(lesson, id + " must remain an A2 lesson");
     const examples = (lesson.units || []).flatMap(unit => unit.x || []);
