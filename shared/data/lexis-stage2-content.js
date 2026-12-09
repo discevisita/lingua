@@ -10,7 +10,7 @@
  words.forEach(card=>{const category=reviewed[normalize(card.front)];if(category)card.category=category;});
  words.filter(card=>normalize(card.front)==='fall').forEach(card=>{card.category='verb';card.categories=['verb','noun'];});
  (window.DECKS.verbs||[]).filter(card=>normalize(card.front)==='fall').forEach(card=>{card.category='verb';card.categories=['verb','noun'];});
- const reviewedLevels={"engineer":"A2","bar":"A1","truck":"A1","upon":"B1","within":"B1","pants":"A1","treat":"B1","van":"B2","tight":"B1"};
+ const reviewedLevels={"engineer":"A2","bar":"A1","truck":"A1","upon":"B1","within":"B1","pants":"A1","treat":"B1","van":"B2","tight":"B1","coins":"B1","strangers":"B1","curtains":"B1","seeds":"B1","downloaded":"A2","vegetables":"A1"};
  words.forEach(card=>{const level=reviewedLevels[normalize(card.front)];if(level){card.level=level;card.levelSource='Oxford 3000 (American English)';}});
  (window.DECKS.sentences||[]).forEach(card=>{if(normalize(card.front)==='towel'){card.level='A2';card.levelSource='Oxford 3000 (American English)';}});
  const counts=new Map(words.filter(card=>Number.isFinite(card.frequencyCount)&&card.frequencySource==='SUBTLEX-US').map(card=>[normalize(card.front),card.frequencyCount]));
