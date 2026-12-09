@@ -51,10 +51,10 @@ test("Stage 2 Lexis applies the reviewed 162-entry POS register and reconciles c
     if(metadata?.category&&normalizedCategory) assert.equal(metadata.category, normalizedCategory, card.front + " metadata POS");
   }
 });
-test("Stage 2 Lexis corrects 43 taught-sense POS labels", () => {
+test("Stage 2 Lexis corrects 44 taught-sense POS labels", () => {
   const window = load("shared/data/language-data.js");
   load("shared/data/lexis-stage2-content.js", window);
-  const expected = {"maximum":"adjective","minimum":"adjective","hidden":"adjective","beside":"preposition","toasted":"adjective","dressing":"noun","housekeeping":"noun","cathedral":"noun","chose":"verb","hiking":"noun","frustrated":"adjective","refreshed":"adjective","grilled":"adjective","icing":"noun","dancing":"noun","closed":"adjective","bomb":"noun","note":"noun","shop":"noun","band":"noun","magic":"noun","copy":"noun","warm":"adjective","pregnant":"adjective","treat":"verb","everywhere":"adverb","van":"noun","cup":"noun","taste":"verb","beg":"verb","duty":"noun","tight":"adjective","bottle":"noun","flying":"noun","united":"adjective","moon":"noun","hero":"noun","asleep":"adjective","fall":"verb","quieter":"adjective","nearest":"adjective","folded":"adjective","marked":"adjective"};
+  const expected = {"maximum":"adjective","minimum":"adjective","hidden":"adjective","beside":"preposition","toasted":"adjective","dressing":"noun","housekeeping":"noun","cathedral":"noun","chose":"verb","hiking":"noun","frustrated":"adjective","refreshed":"adjective","grilled":"adjective","icing":"noun","dancing":"noun","closed":"adjective","bomb":"noun","note":"noun","shop":"noun","band":"noun","magic":"noun","copy":"noun","warm":"adjective","pregnant":"adjective","treat":"verb","everywhere":"adverb","van":"noun","cup":"noun","taste":"verb","beg":"verb","duty":"noun","tight":"adjective","bottle":"noun","flying":"noun","united":"adjective","moon":"noun","hero":"noun","asleep":"adjective","fall":"verb","quieter":"adjective","nearest":"adjective","folded":"adjective","marked":"adjective","closer":"adverb"};
   for (const [front, category] of Object.entries(expected)) {
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
     assert.equal(card?.category, category, front);
@@ -62,11 +62,11 @@ test("Stage 2 Lexis corrects 43 taught-sense POS labels", () => {
     if (metadata?.category) assert.equal(metadata.category, category, front + " metadata");
   }
 });
-test("Stage 2 Lexis applies 22 further Oxford American-English CEFR labels", () => {
+test("Stage 2 Lexis applies 23 further Oxford American-English CEFR labels", () => {
   const window = load("shared/data/language-data.js");
   load("shared/data/lexis-stage2-content.js", window);
   load("shared/data/lexis-filter-metadata.js", window);
-  const expected = {"coins":"B1","strangers":"B1","curtains":"B1","seeds":"B1","downloaded":"A2","vegetables":"A1","forgotten":"A1","quieter":"A1","chose":"A1","folded":"B1","ingredients":"B1","delayed":"B2","fitted":"A2","shining":"B1","disliked":"B1","unfolded":"B2","removed":"A2","marked":"A2","disagreed":"A2","nearest":"A1","these":"A1","nuts":"A2"};
+  const expected = {"coins":"B1","strangers":"B1","curtains":"B1","seeds":"B1","downloaded":"A2","vegetables":"A1","forgotten":"A1","quieter":"A1","chose":"A1","folded":"B1","ingredients":"B1","delayed":"B2","fitted":"A2","shining":"B1","disliked":"B1","unfolded":"B2","removed":"A2","marked":"A2","disagreed":"A2","nearest":"A1","these":"A1","nuts":"A2","closer":"B1"};
   for (const [front, level] of Object.entries(expected)) {
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
     assert.equal(card?.level, level, front + " card CEFR");
@@ -112,9 +112,9 @@ test("Stage 2 Lexis scripts are loaded and service-worker cached across the modu
   const html = read("lexis/index.html");
   const sw = read("sw.js");
   assert.ok(html.includes("lexis-pos-audit.js?v=3"));
-  assert.ok(html.includes("lexis-filter-metadata.js?v=10"));
+  assert.ok(html.includes("lexis-filter-metadata.js?v=11"));
   assert.ok(html.includes("lexis-filter-taxonomy.js?v=3"));
   assert.match(html, /app\.js\?v=38/);
-  assert.match(sw, /lingua-platform-v192/);
+  assert.match(sw, /lingua-platform-v193/);
   assert.match(sw, /lexis-stage2-content\.js\?v=1/);
 });
