@@ -2224,7 +2224,7 @@ test("A1 preference and Wh-question assessments stay within taught grammar and s
     getItem: (key) => values.has(key) ? values.get(key) : null,
     setItem: (key, value) => values.set(key, String(value))
   };
-  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks; window.__A1_SYSTEMATIC__ = a1SystematicCourse;";
+  const harness = source.slice(0, boundary) + "\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks; window.__A1_SYSTEMATIC__ = a1SystematicCourse;";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const preference = window.__A1_QUIZ_CHECKS__["a1-15"].at(-1);
   assert.equal(preference[0], "Which sentence compares two preferences correctly?");
