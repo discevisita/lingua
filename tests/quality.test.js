@@ -2116,7 +2116,7 @@ test("Every A1 lesson has four distinct, lesson-specific skills and two tasks pe
   const source = read("pathway/js/app.js");
   const dataStart = source.indexOf("Object.assign(fourSkillData,{");
   const rendererStart = source.indexOf("function buildFourSkillPractice(l){", dataStart);
-  const dataEnd = source.lastIndexOf("\\n});", rendererStart);
+  const dataEnd = source.indexOf("\\n});", dataStart);
   assert.ok(dataStart >= 0 && rendererStart > dataStart && dataEnd > dataStart, "the four-skill data block must be identifiable");
   const window = {};
   const harness = "const fourSkillData = {};\\n" + source.slice(dataStart, dataEnd + 4) + "\\nwindow.__A1_FOUR_SKILLS__ = fourSkillData;";
