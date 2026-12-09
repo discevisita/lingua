@@ -28,7 +28,6 @@ test("Stage 2 Lexis applies the reviewed 162-entry POS register and reconciles c
   const window = load("shared/data/language-data.js");
   load("shared/data/lexis-stage2-content.js", window);
   load("shared/data/lexis-filter-metadata.js", window);
-  load("shared/data/lexis-stage2-metadata.js", window);
   load("shared/data/lexis-pos-audit.js", window);
   const audit = window.LEXIS_POS_AUDIT;
   assert.equal(audit.uniqueUnclassifiedCount, 0);
@@ -81,10 +80,8 @@ test("Stage 2 Lexis scripts are loaded and service-worker cached across the modu
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) assert.match(read(file), /lexis-stage2-content\.js\?v=1/);
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.match(html, /lexis-stage2-metadata\.js\?v=1/);
   assert.match(html, /lexis-pos-audit\.js\?v=2/);
   assert.match(html, /app\.js\?v=38/);
   assert.match(sw, /lingua-platform-v184/);
   assert.match(sw, /lexis-stage2-content\.js\?v=1/);
-  assert.match(sw, /lexis-stage2-metadata\.js\?v=1/);
 });
