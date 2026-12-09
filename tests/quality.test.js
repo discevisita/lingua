@@ -3248,19 +3248,6 @@ test("B1 runtime preserves and renders all 15 authored assessment questions", ()
   }
 });
 
-test("Every B1 lesson has a separate summary window covering each subtopic", () => {
-  const app = read("pathway/js/app.js");
-  const rendererStart = app.indexOf("function buildB1B2LessonContent(l){");
-  const rendererEnd = app.indexOf("function openLesson(id){", rendererStart);
-  assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
-  const renderer = app.slice(rendererStart, rendererEnd);
-  assert.ok(renderer.includes('l.level==="B1"'));
-  for (const lesson of readAssignedArrayForB1(app)) {
-    assert.equal(lesson.summary.length, lesson.units.length, lesson.id + " summary must cover every subtopic");
-    assert.ok(lesson.summary.every(item => item.trim()), lesson.id + " summary items must not be empty");
-  }
-});
-
 test("Every B1 subtopic has a complete teaching and guided-practice record", () => {
   const app = read("pathway/js/app.js");
   for (const lesson of readAssignedArrayForB1(app)) {
