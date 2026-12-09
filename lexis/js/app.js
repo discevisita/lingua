@@ -90,11 +90,12 @@
   }
   const explicitWordCategories=new Map(),explicitWordCategoriesByFront=new Map();
   [...originalWords,...originalVerbs,...spokenSupplement,...contextVocabulary].forEach(card=>{
-   if(!card||!card.category)return;
-   const key=normalize(card.front);
-   if(!explicitWordCategories.has(key))explicitWordCategories.set(key,card.category);
+   if(!card)return;
+   const key=normalize(card.front),categories=[...new Set([card.category,...(Array.isArray(card.categories)?card.categories:[])].filter(Boolean))];
+   if(!categories.length)return;
+   if(!explicitWordCategories.has(key))explicitWordCategories.set(key,categories[0]);
    if(!explicitWordCategoriesByFront.has(key))explicitWordCategoriesByFront.set(key,new Set());
-   explicitWordCategoriesByFront.get(key).add(card.category);
+   categories.forEach(category=>explicitWordCategoriesByFront.get(key).add(category));
   });
   const verbFronts=new Set(originalVerbs.map(card=>normalize(card.front)));
   combined.forEach(card=>{
