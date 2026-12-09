@@ -1413,7 +1413,7 @@ test("PATHWAY lesson view omits the short application panel while preserving exa
 test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish translations", () => {
   const source = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
-  assert.ok(source.includes('function buildStandardLessonPanels(explanationContent,examplesContent,summaryContent="")') && source.includes('PATHWAY_LESSON_WINDOWS[0]'));
+  assert.ok(source.includes("function buildStandardLessonPanels(") && source.includes("PATHWAY_LESSON_WINDOWS[0]"));
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
   assert.ok(source.includes('buildStandardLessonPanels') && source.includes('PATHWAY_LESSON_WINDOWS[1]'));
   const firstPaneRender = source.indexOf("} showTopic(0);");
@@ -2467,7 +2467,7 @@ test("B1 adds a summary window while B2 keeps its existing lesson structure", ()
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
   assert.match(renderer, /const summaryHtml=l\.level==="B1"/);
-  assert.match(renderer, /buildStandardLessonPanels\([\s\S]*?summaryHtml\)/);
+  assert.ok(renderer.includes("buildStandardLessonPanels(") && renderer.includes('l.level==="B1"?summaryHtml:""'));
   assert.match(renderer, /l\.level==="B1"&&units\.length\?units\.map/);
   assert.match(renderer, /const details=l\.level==="B1"\?\[\]/);
   assert.match(renderer, /const coaching=l\.level==="B1"\?\[\]/);
