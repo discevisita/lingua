@@ -150,8 +150,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.match(html, /pathway\\/css\\/app\\.css\\?v=34/);
-  assert.match(html, /pathway\\/js\\/app\\.js\\?v=70/);
+  assert.match(html, /\.\\/css\\/app\\.css\\?v=34/);
+  assert.match(html, /\.\\/js\\/app\\.js\\?v=70/);
   assert.match(app, /data-translation-toggle/);
   assert.match(app, /translation\\.hidden=!translation\\.hidden/);
   assert.match(app, /e\\.stopImmediatePropagation\\(\\)/);
@@ -161,8 +161,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.match(app, /window\\.speechSynthesis\\.speak\\(utterance\\)/);
   assert.doesNotMatch(app, /LINGUA_SPEECH\\.speak\\(utterance\\)/);
   assert.match(sw, /lingua-platform-v165/);
-  assert.match(sw, /pathway\\/css\\/app\\.css\\?v=34/);
-  assert.match(sw, /pathway\\/js\\/app\\.js\\?v=70/);
+  assert.match(sw, /\.\\/css\\/app\\.css\\?v=34/);
+  assert.match(sw, /\.\\/js\\/app\\.js\\?v=70/);
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
