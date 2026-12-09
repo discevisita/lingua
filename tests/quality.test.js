@@ -2524,22 +2524,51 @@ test("B1 reference headings are separate lessons directly under the B1 level car
 });
 
 
-test("Pathway lesson practice standard is met by the third B1 lesson", () => {
+test("Pathway lesson practice standard is met by the active third B1 lesson", () => {
   const app = read("pathway/js/app.js");
   const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
   const curriculum = read("pathway/B1_CURRICULUM.md");
-  const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
+  const order = app.match(/const b1TeachingOrder=\\[([^\\]]+)\\]/);
   assert.ok(order, "B1 teaching order must be explicit");
   const ids = [...order[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
-  assert.equal(ids[2], "b1-06", "the third B1 lesson must remain Present Perfect Continuous");
-  const start = app.indexOf('id:"b1-06"');
-  const end = app.indexOf('id:"b1-07"', start);
-  assert.ok(start >= 0 && end > start, "third B1 lesson data must exist");
-  const lesson = app.slice(start, end);
-  const examples = lesson.match(/\["[^"]+"\s*,\s*"[^"]+"\]/g) || [];
-  const questions = lesson.match(/\{q:/g) || [];
-  assert.equal(examples.length, 15, "third B1 lesson must contain 15 distinct bilingual examples");
-  assert.equal(questions.length, 15, "third B1 lesson must contain 15 end-of-lesson questions");
+  assert.equal(ids[2], "b1-06", "the third B1 lesson must remain Present Perfect Progressive");
+
+  function readAssignedJsonArray(source, name) {
+    const marker = "const " + name + "=";
+    const assignment = source.indexOf(marker);
+    assert.ok(assignment >= 0, name + " must exist");
+    const start = source.indexOf("[", assignment);
+    let depth = 0, quote = null, escaped = false;
+    for (let i = start; i < source.length; i++) {
+      const ch = source[i];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === "\\\\") escaped = true;
+        else if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+      else if (ch === "[") depth++;
+      else if (ch === "]" && --depth === 0) return JSON.parse(source.slice(start, i + 1));
+    }
+    throw new Error("Unclosed JSON array: " + name);
+  }
+
+  const activeLessons = readAssignedJsonArray(app, "b1TopicLessons");
+  const lesson = activeLessons.find(item => item.id === "b1-06");
+  assert.ok(lesson, "active B1 topic data must contain the third lesson");
+  const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+  const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+  assert.equal(examples.length, 15, "active third B1 lesson must contain 15 bilingual examples");
+  assert.equal(questions.length, 15, "active third B1 lesson must contain 15 assessment questions");
+  assert.equal(new Set(examples.map(pair => pair[0])).size, 15, "examples must be distinct");
+  assert.ok(examples.every(pair => pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())));
+  assert.ok(questions.every(question =>
+    question.q && Array.isArray(question.opts) && question.opts.length === 3 &&
+    Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length &&
+    question.why && question.why.trim()
+  ), "every question must have three options, one valid answer key and explanatory feedback");
+
   const questionTypeCounts = [
     ["Yapıyı tanı", 1], ["Soru yapısı", 1], ["Durum fiili", 1],
     ["Anlamı seç", 1], ["Anlam farkı", 1], ["Bağlamı yorumla", 1],
@@ -2548,7 +2577,7 @@ test("Pathway lesson practice standard is met by the third B1 lesson", () => {
     ["Çeviri", 1], ["Doğal tepki", 1]
   ];
   for (const [label, expected] of questionTypeCounts) {
-    const actual = lesson.split('q:"(' + label + ')').length - 1;
+    const actual = questions.filter(question => question.q.startsWith("(" + label + ")")).length;
     assert.equal(actual, expected, "unexpected question count for type: " + label);
   }
   for (const requirement of ["15 doğal İngilizce örnek", "15 çoktan seçmeli soru", "Hatalı cümleyi bulma", "Gerçekçi durumda doğru kullanımı seçme"]) {
@@ -2556,4 +2585,4 @@ test("Pathway lesson practice standard is met by the third B1 lesson", () => {
   }
   assert.match(curriculum, /en az 15 doğal İngilizce örnek/);
   assert.match(curriculum, /en az 15 soru/);
-});
+});;
