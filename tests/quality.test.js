@@ -1272,7 +1272,7 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 
 test("A1 and A2 explanations render each topic separately and emphasize taught English terms", () => {
   const source = read("pathway/js/app.js");
-  const start = source.indexOf("function highlightTeachingTerms(");
+  const start = source.indexOf("function buildStandardLessonPanels(");
   const end = source.indexOf("function buildB1B2LessonContent(l){", start);
   assert.ok(start >= 0 && end > start);
   const sandbox = {
@@ -2047,7 +2047,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(sw,/lingua-platform-v201/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
-  assert.match(sw,/\.\/pathway\/css\/app\.css\?v=37/);
+  assert.match(sw,/\.\/pathway\/css\/app\.css\?v=38/);
 });
 
 
