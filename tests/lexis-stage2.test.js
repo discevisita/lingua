@@ -179,6 +179,19 @@ test("Stage 2 POS audit includes all 162 reviewed entries including the demonstr
   assert.equal(window.LEXIS_FILTER_METADATA.these.category, "other");
   assert.ok(audit.entries.every(item => item.status === "reviewed"));
 });
+test("Oxford 5000 American-English B2 entries use source-verified levels", () => {
+  const window = load("shared/data/language-data.js");
+  load("shared/data/lexis-stage2-content.js", window);
+  load("shared/data/lexis-filter-metadata.js", window);
+  load("shared/data/lexis-stage2-metadata.js", window);
+  for (const front of ["mechanism", "membership"]) {
+    const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+    const metadata=window.LEXIS_FILTER_METADATA[front];
+    assert.equal(card?.level,"B2",front+" inline CEFR");
+    assert.equal(metadata?.level,"B2",front+" filter CEFR");
+    assert.equal(metadata?.levelSource,"Oxford 5000 (American English)",front+" source");
+  }
+});
 test("All 569 verb and pattern records have reviewed POS metadata without guessed CEFR", () => {
   const window = load("shared/data/language-data.js");
   load("shared/data/lexis-filter-metadata.js", window);
