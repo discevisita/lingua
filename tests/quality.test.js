@@ -1852,6 +1852,15 @@ test("Lexis POS and verb-group metadata remain internal without manual filters",
 });
 
 test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBTLEX filters", () => {
+  // The app enriches legacy cards from this metadata. When both sources carry
+  // a taught-sense value, they must agree rather than silently changing the card.
+  for (const card of lexicalWindow.DECKS.words) {
+    const item = metadata[String(card.front).trim().toLowerCase()];
+    if (!item) continue;
+    if (card.category && item.category) assert.equal(item.category, card.category, card.front + " POS must match the taught card sense");
+    if (card.level && item.level) assert.equal(item.level, card.level, card.front + " CEFR metadata must match the reviewed card");
+  }
+
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"), { window: lexicalWindow }, { timeout: 10000 });
