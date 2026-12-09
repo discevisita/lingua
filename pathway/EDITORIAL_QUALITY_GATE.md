@@ -57,6 +57,8 @@ Move from recognition to controlled choice, then to a short real-life production
 - Avoid duplicate explanations across adjacent units. A revisit must deepen the communicative task or add a meaningful contrast.
 - Never use a translation that changes the speaker's intention, tone, certainty, politeness, or time reference.
 - Examples must be plausible utterances, not Turkish sentences translated word-for-word.
+- Keep each instruction, example, and production task within a coherent communicative situation. Do not join unrelated number types, objects, or purposes merely because they share a grammar point; when several contexts are intentionally compared, separate and label them clearly.
+- Check that every coaching sentence actually follows from the lesson objective and the example immediately before it. A warning must identify a plausible learner error in that context, not introduce an unrelated topic.
 - A distractor may be grammatically possible in another context; if so, the question must provide enough context to make the intended answer uniquely defensible.
 - Do not use the same example sentence repeatedly within a lesson or neighboring lessons unless it is intentional retrieval practice.
 
