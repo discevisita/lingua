@@ -395,7 +395,7 @@ test("A2 shopping and work assessments use natural, unambiguous English", () => 
 
 test("Pathway lesson assessments have valid, unambiguous questions and answer keys", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0, "lesson data boundary should exist");
   const window = {};
   const values = new Map();
@@ -438,7 +438,7 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
 
 test("Pathway renders the complete A1-B2 course in its authored teaching sequence", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0, "lesson data boundary should exist");
   const window = {};
   const values = new Map();
@@ -487,7 +487,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0);
   const window = {};
   const values = new Map();
@@ -1975,7 +1975,7 @@ test("PATHWAY A1 explanations read as continuous teaching paragraphs without rep
 
 test("All 20 A1 lessons explain meaning, speaker choice, common errors and independent use", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0);
   const window = {};
   const values = new Map();
@@ -2001,7 +2001,7 @@ test("All 20 A1 lessons explain meaning, speaker choice, common errors and indep
 
 test("A1 article and travel quizzes provide unambiguous natural-language contexts", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0);
   const window = {};
   const values = new Map();
@@ -2027,7 +2027,7 @@ test("A1 article and travel quizzes provide unambiguous natural-language context
 
 test("A1 possession lesson includes common American have questions alongside have got", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0);
   const window = {};
   const values = new Map();
@@ -2053,7 +2053,7 @@ test("A1 possession lesson includes common American have questions alongside hav
 
 test("Every A1 lesson has at least six complete, unambiguous authored quiz questions", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0);
   const window = {};
   const values = new Map();
@@ -2084,7 +2084,7 @@ test("Every A1 lesson has at least six complete, unambiguous authored quiz quest
 
 test("Every A1 lesson has at least six valid, contextual formative questions", () => {
   const source = read("pathway/js/app.js");
-  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  const boundary = source.indexOf('const $=id=>document.getElementById(id);');
   assert.ok(boundary > 0);
   const window = {};
   const values = new Map();
