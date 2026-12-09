@@ -9,6 +9,7 @@
  const reviewed={
   year:{category:'noun',example:'I was born in the year 1990.',translation:'1990 yılında doğdum.'},
   rack:{category:'noun',example:'Put your suitcase on the rack above your seat.',translation:'Bavulunu koltuğunun üzerindeki rafa koy.'},
+  roundabout:{category:'noun',example:'There’s a new roundabout at the entrance to the neighborhood.',translation:'Mahallenin girişinde yeni bir döner kavşak var.'},
   surprise:{category:'verb',example:'The news surprised everyone.',translation:'Haber herkesi şaşırttı.'},
   confirm:{category:'verb',example:'Please confirm your reservation by email.',translation:'Lütfen rezervasyonunuzu e-postayla teyit edin.'},
   up:{category:'adverb',example:'Please stand up when your name is called.',translation:'Adın söylendiğinde lütfen ayağa kalk.'},
