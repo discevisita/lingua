@@ -154,3 +154,45 @@ a.home-app{min-height:clamp(245px,27vw,330px);padding:clamp(18px,2vw,28px) clamp
 }
 @media(max-width:680px){.home-brand .brand-lockup{width:min(560px,94vw)!important;height:clamp(88px,24vw,126px)!important;padding:6px 12px!important}}
 @media(max-width:370px){.home-brand .brand-lockup{width:96vw!important;height:88px!important;padding:5px 10px!important}}
+
+
+/* Homepage brand header matches the Pathway module-brand-bar dimensions and logo scale. */
+.home-brand{
+  width:90vw;
+  max-width:90vw;
+  margin:0 0 18px;
+  padding:0!important;
+  align-self:center;
+  background:#061b4b;
+  border-bottom:1px solid rgba(145,184,255,.22);
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.home-brand .brand-lockup{
+  width:min(780px,90vw)!important;
+  height:clamp(112px,24vw,200px)!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:8px!important;
+  background:#061b4b!important;
+}
+.home-brand .brand-horizontal-logo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center 51%!important;
+}
+@media(max-width:680px){
+  .home-brand{margin-bottom:14px;padding:0!important}
+  .home-brand .brand-lockup{
+    width:min(780px,90vw)!important;
+    height:clamp(112px,24vw,200px)!important;
+  }
+}
+@media(max-width:370px){
+  .home-brand .brand-lockup{
+    width:90vw!important;
+    height:clamp(100px,27vw,120px)!important;
+  }
+}
