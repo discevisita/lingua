@@ -2603,3 +2603,23 @@ test("Lexis Cambridge Dictionary CEFR assignments are source-backed and aligned"
   assert.equal(item?.levelSource,"Cambridge Dictionary",front+" metadata source");
  }
 });
+
+
+test("Lexis Cambridge CEFR senses for safe, inexpensive, jealous, messy and priceless are explicit",()=>{
+ const lexical={window:{}},metadata={window:{}};
+ vm.runInNewContext(read("shared/data/language-data.js"),lexical,{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-filter-metadata.js"),metadata,{timeout:10000});
+ const expected={safe:"A1",inexpensive:"B1",jealous:"B2",messy:"B1",priceless:"B2"};
+ for(const [front,level] of Object.entries(expected)){
+  const card=lexical.window.DECKS.words.find(item=>item.front.toLowerCase()===front);
+  const item=metadata.window.LEXIS_FILTER_METADATA[front];
+  assert.equal(card?.level,level,front+" CEFR");
+  assert.equal(item?.level,level,front+" filter CEFR");
+  assert.equal(item?.levelSource,"Cambridge Dictionary");
+ }
+ const jealous=lexical.window.DECKS.words.find(item=>item.front==="jealous");
+ assert.match(jealous.example,/brother's success/);
+ assert.match(jealous.translation,/başarısını kıskanıyordu/);
+ const brightened=lexical.window.DECKS.words.find(item=>item.front==="brightened");
+ assert.equal(brightened.translation,"Kızı cevap verince yüzü aydınlandı.");
+});
