@@ -16,8 +16,14 @@
    else{
     const current=combined[target];
     if(source==='verbs'){
-     const richerMeaning=String(card.meaning||'').replace(/^Tür:\s*Temel fiil\.\s*/,'');
-     if(richerMeaning.length>String(current.meaning||'').length+8)current.meaning=richerMeaning;
+     const richerMeaning=String(card.meaning||'').replace(/^Tür:\s*Temel fiil\.\s*/,'').trim();
+     const currentMeaning=String(current.meaning||'').trim();
+     const meaningKey=value=>String(value||'').replace(/^Tür:\s*[^.]*\.\s*/,'').trim().toLocaleLowerCase('tr').replace(/[.;]+$/,'').replace(/\s+/g,' ');
+     // Aynı yazılışa sahip kartlarda fiil anlamı daha uzun diye mevcut anlamı ezme.
+     // İki kaynak farklı bir anlam öğretiyorsa ikisini de tek kartta koru.
+     if(richerMeaning&&currentMeaning&&meaningKey(richerMeaning)!==meaningKey(currentMeaning)){
+      current.meaning=currentMeaning+' Ayrıca fiil kullanımında: '+richerMeaning;
+     }else if(richerMeaning&&!currentMeaning)current.meaning=richerMeaning;
     }
     // Aynı kelimenin başka kaynağında daha dolu örnek varsa boş alanları tamamla.
     ['meaning','example','translation'].forEach(field=>{if(!String(current[field]||'').trim()&&String(card[field]||'').trim())current[field]=card[field];});
@@ -85,14 +91,20 @@
    if(allowed.includes(card.category))return card.category;
    return source==='verbs'?'verb':'unclassified';
   }
-  const explicitWordCategories=new Map();
+  const explicitWordCategories=new Map(),explicitWordCategoriesByFront=new Map();
   [...originalWords,...originalVerbs,...spokenSupplement,...contextVocabulary].forEach(card=>{
-   if(card&&card.category&&!explicitWordCategories.has(normalize(card.front)))explicitWordCategories.set(normalize(card.front),card.category);
+   if(!card||!card.category)return;
+   const key=normalize(card.front);
+   if(!explicitWordCategories.has(key))explicitWordCategories.set(key,card.category);
+   if(!explicitWordCategoriesByFront.has(key))explicitWordCategoriesByFront.set(key,new Set());
+   explicitWordCategoriesByFront.get(key).add(card.category);
   });
   const verbFronts=new Set(originalVerbs.map(card=>normalize(card.front)));
   combined.forEach(card=>{
    const key=normalize(card.front),explicit=explicitWordCategories.get(key);
    card.category=categoryOf({...card,category:explicit},verbFronts.has(key)?'verbs':'words',0);
+   // Aynı yazılışın kaynaklarda doğrulanmış farklı türlerini birlikte koru.
+   card.categories=[...(explicitWordCategoriesByFront.get(key)||new Set([card.category]))];
   });
   // Bağlaç ve ünlem kartları ayrı filtre yerine Diğer kelimeler grubunda tutulur.
   combined.forEach(c=>{if(['conjunction','interjection'].includes(c.category))c.category='other';});
@@ -130,7 +142,7 @@
   combined.forEach(card=>{
    const key=normalize(card.front);
    if(verbFronts.has(key))card.verbGroup=verbGroupIndex.get(key)||card.verbGroup||null;
-   if(['noun','adjective','adverb'].includes(card.category)){
+   if(['noun','adjective','adverb'].includes(card.category)||card.categories?.some(value=>['noun','adjective','adverb'].includes(value))){
     card.wordGroup=wordGroupIndex.get(key)||null;
     card.wordBand=['A1','A2'].includes(card.level)?'A1-A2':['B1','B2'].includes(card.level)?'B1-B2':null;
    }
@@ -345,8 +357,11 @@
   function matchesSemanticType(card,type){
    const pos=semanticPOS(card);
    if(type==='all')return true;
-   if(type==='other')return ['other','preposition','conjunction','interjection','grammar'].includes(pos);
-   return pos===type;
+   const categories=new Set([pos,...(Array.isArray(card.categories)?card.categories:[])]);
+   if(type==='verb')return categories.has('verb')||categories.has('phrasal');
+   if(type==='noun')return categories.has('noun');
+   if(type==='other')return ['other','preposition','conjunction','interjection','grammar'].some(value=>categories.has(value));
+   return categories.has(type);
   }
   function semanticGroupFor(card,type){
    const pos=semanticPOS(card);
