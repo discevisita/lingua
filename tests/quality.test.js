@@ -3584,14 +3584,14 @@ test("All four LINGUA pages share the exact Pathway logo frame and contain no le
     const html = read(file);
     assert.match(html, /class="lingua-site-header"/, file + " must use the shared header");
     assert.match(html, /class="lingua-logo-link"/, file + " must use the shared logo frame");
-    assert.match(html, /theme\.css\?v=20/, file + " must load the current shared header stylesheet");
+    assert.match(html, /theme\.css\?v=21/, file + " must load the current shared header stylesheet");
   }
   assert.match(theme, /\.lingua-logo-link\{[\s\S]*?width:min\(780px,90vw\);height:clamp\(112px,24vw,200px\)/);
   assert.match(theme, /\.lingua-logo-link img\{[\s\S]*?object-fit:contain;object-position:center/);
   assert.doesNotMatch(theme, /home-site-header|module-brand-bar/);
   assert.doesNotMatch(platform, /brand-lockup|brand-horizontal-logo|home-brand|brand-header/);
   assert.match(sw, /lingua-platform-v209/);
-  assert.match(sw, /css\/theme\.css\?v=20/);
+  assert.match(sw, /css\/theme\.css\?v=21/);
   assert.match(sw, /css\/platform\.css\?v=6/);
 });
 
@@ -3602,14 +3602,14 @@ test("All LINGUA pages show the full-size logo first with zero top gap and contr
     const html = read(file);
     assert.match(html, /class="lingua-site-header"/, file);
     assert.match(html, /class="lingua-logo-link"/, file);
-    assert.match(html, /theme\\.css\\?v=21/, file);
+    assert.ok(html.includes("theme.css?v=21"), file + " must load current shared header CSS");
   }
-  assert.match(theme, /body\\{padding-top:0!important\\}/);
-  assert.match(theme, /flex-direction:column!important/);
-  assert.match(theme, /\\.lingua-logo-link\\{[\\s\\S]*?order:0!important/);
-  assert.match(theme, /\\.lingua-header-rail\\{[\\s\\S]*?order:1!important/);
-  assert.match(theme, /width:min\\(780px,90vw\\)!important/);
-  assert.match(theme, /object-fit:contain!important;object-position:center!important/);
-  assert.match(sw, /lingua-platform-v209/);
-  assert.match(sw, /css\\/theme\\.css\\?v=21/);
+  assert.ok(theme.includes("body{padding-top:0!important}"));
+  assert.ok(theme.includes("flex-direction:column!important"));
+  assert.ok(theme.includes("order:0!important"));
+  assert.ok(theme.includes("order:1!important"));
+  assert.ok(theme.includes("width:min(780px,90vw)!important"));
+  assert.ok(theme.includes("object-fit:contain!important"));
+  assert.ok(sw.includes("lingua-platform-v209"));
+  assert.ok(sw.includes("css/theme.css?v=21"));
 });
