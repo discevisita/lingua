@@ -2429,3 +2429,21 @@ test("A1/A2 lesson detail uses exactly the three approved learning windows", () 
   assert.match(source, /\$\("lessonTopicContent"\)\.innerHTML = lessonContent;/);
   assert.doesNotMatch(source, /lessonContent \+ \(l\.level === "A1" \? fourSkillHtml/);
 });
+
+
+test("B1/B2 lesson detail uses exactly the three approved learning windows", () => {
+  const source = read("pathway/js/app.js");
+  const rendererStart = source.indexOf("function buildB1B2LessonContent(l){");
+  const rendererEnd = source.indexOf("function openLesson(id){", rendererStart);
+  assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
+  const renderer = source.slice(rendererStart, rendererEnd);
+  assert.match(renderer, /lesson-explanation-window[\s\S]*?Konu Anlatımı/);
+  assert.match(renderer, /lesson-examples-window[\s\S]*?Örnekler/);
+  assert.match(renderer, /data-translation-toggle/);
+  assert.match(source, /if\(l\.level==="B1"\|\|l\.level==="B2"\)\{[\s\S]*?buildB1B2LessonContent\(l\)/);
+  assert.match(source, /const isThreeWindowLesson=isCoreLesson\|\|l\.level==="B1"\|\|l\.level==="B2";/);
+  assert.match(source, /<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>Ders Sonu Testi<\/h3>/);
+  assert.match(source, /topicNavigation=isThreeWindowLesson\?"":/);
+  assert.ok(read("pathway/index.html").includes("app.js?v=80"));
+  assert.ok(read("sw.js").includes("lingua-platform-v180"));
+});
