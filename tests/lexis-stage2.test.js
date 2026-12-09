@@ -90,6 +90,11 @@ test("Stage 2 classifies all 569 verb and pattern records with reviewed POS and 
   const allowed=new Set(["verb","phrasal","grammar","other","noun"]);
   assert.ok(Object.keys(actual).every(category=>allowed.has(category)),"Unexpected POS category: "+Object.keys(actual).join(", "));
   assert.equal(Object.values(actual).reduce((sum,count)=>sum+count,0),569);
+  assert.equal(actual.verb,342);
+  assert.equal(actual.phrasal,168);
+  assert.equal(actual.grammar,46);
+  assert.equal(actual.other,7);
+  assert.equal(actual.noun,6);
 });
 test("Stage 2 preserves noun and verb senses for shared headwords in both filters", () => {
   const window=load("shared/data/language-data.js");
