@@ -5,7 +5,7 @@
 
 ## Verified corrections
 
-The following 23 additional cards now use CEFR levels from the official American-English Oxford 3000/5000 lists:
+The following 40 additional cards now use CEFR levels from the official American-English Oxford 3000/5000 lists and Cambridge Dictionary CEFR labels:
 
 | Card | CEFR | Oxford headword used |
 |---|---:|---|
@@ -32,6 +32,23 @@ The following 23 additional cards now use CEFR levels from the official American
 | these | A1 | this (plural demonstrative) |
 | nuts | A2 | nut |
 | closer | B1 | close² (adverb) |
+| luggage | A2 | Cambridge Dictionary |
+| garlic | A2 | Cambridge Dictionary |
+| mug | A2 | Cambridge Dictionary |
+| mushroom | A2 | Cambridge Dictionary |
+| suitcase | A2 | Cambridge Dictionary |
+| wallet | A2 | Cambridge Dictionary |
+| fountain | B1 | Cambridge Dictionary |
+| tray | B2 | Cambridge Dictionary |
+| postcard | A2 | Cambridge Dictionary |
+| guidebook | A2 | Cambridge Dictionary |
+| hallway | A2 | Cambridge Dictionary |
+| drawer | A2 | Cambridge Dictionary |
+| foggy | A2 | Cambridge Dictionary |
+| sunset | B1 | Cambridge Dictionary |
+| escalator | B2 | Cambridge Dictionary |
+| terrace | B2 | Cambridge Dictionary |
+| unwell | B1 | Cambridge Dictionary |
 
 The earlier source-backed corrections remain in place: engineer A2; bar, truck and pants A1; upon, within, treat and tight B1; van B2; towel A2 in its sentence-card use. The app's level labels are not inferred from SUBTLEX frequency.
 
@@ -43,11 +60,11 @@ These are not mislabeled as B1 or B2. The current learning program is scoped to 
 
 ## Remaining unassigned CEFR labels
 
-After the six additional source-backed assignments, **131 of the 1,658 word cards still have no source-verified A1–B2 CEFR value**. This is a deliberate audit gap, not a guessed classification. Some entries are phrases, inflected forms, regional/specialized vocabulary, or headwords not yet matched against the official lists. They must be checked individually against an authoritative American-English CEFR source before a level is assigned.
+After the six additional source-backed assignments, **114 of the 1,658 word cards still have no source-verified A1–B2 CEFR value**. This is a deliberate audit gap, not a guessed classification. Some entries are phrases, inflected forms, regional/specialized vocabulary, or headwords not yet matched against the official lists. They must be checked individually against an authoritative American-English CEFR source before a level is assigned.
 
 ### Remaining word-card fronts
 
-persistent; nag; nagging; absence; establishment; glance; handful; housewife; logic; machinery; maintenance; manufacturer; marketplace; mechanism; membership; TV program; reflection; reform; acceptance; accessory; adaptation; admiration; admission; affordability; appreciation; attentive; baggage; baker; believable; beneath; bravery; breathless; calmness; carelessly; citizenship; classmate; dangerously; decision-making; discounted; exhausted; familiarity; gently; inexpensive; jealous; kindness; loneliness; messy; nervousness; buddy; feel like; takeout; ZIP code; roundabout; freeway; bakery; warmly; cheerfully; receptionist; hallway; melody; cough; pharmacist; cleaner; violinist; guidebook; reminder; courtyard; wallet; priceless; brightened; weeds; safely; waved; waitress; tray; contactless; cappuccino; barista; toasted; terrace; allergies; escalator; vegetarian; parmesan; lobby; luggage; suitcase; mushroom; dressing; housekeeping; lounge; accessible; buffet; yogurt; fountain; porter; scanner; cathedral; postcard; mug; technician; hiking; aquarium; inconvenient; surname; frustrated; refreshed; unsure; coastlines; hospitality; unfamiliar; sunset; sewn; bench; garlic; foggy; inbox; smoothly; confidently; grilled; risotto; weekdays; politely; rack; meaningful; overlooking; unwell; drawer; coastal; handmade; half past..
+persistent; nag; nagging; absence; establishment; glance; handful; housewife; logic; machinery; maintenance; manufacturer; marketplace; mechanism; membership; TV program; reflection; reform; acceptance; accessory; adaptation; admiration; admission; affordability; appreciation; attentive; baggage; baker; believable; beneath; bravery; breathless; calmness; carelessly; citizenship; classmate; dangerously; decision-making; discounted; exhausted; familiarity; gently; inexpensive; jealous; kindness; loneliness; messy; nervousness; buddy; feel like; takeout; ZIP code; roundabout; freeway; bakery; warmly; cheerfully; receptionist; melody; cough; pharmacist; cleaner; violinist; reminder; courtyard; priceless; brightened; weeds; safely; waved; waitress; contactless; cappuccino; barista; toasted; allergies; vegetarian; parmesan; lobby; dressing; housekeeping; lounge; accessible; buffet; yogurt; porter; scanner; cathedral; technician; hiking; aquarium; inconvenient; surname; frustrated; refreshed; unsure; coastlines; hospitality; unfamiliar; sewn; bench; inbox; smoothly; confidently; grilled; risotto; weekdays; politely; rack; meaningful; overlooking; coastal; handmade; half past..
 
 ## References and guardrails
 
