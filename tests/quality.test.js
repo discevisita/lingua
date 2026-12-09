@@ -3324,7 +3324,7 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   const boundary = source.indexOf("function buildA1Lesson01Content(l){");
   const helper = source.slice(source.indexOf("function highlightTeachingTerms("), boundary);
   const sandbox = {};
-  vm.runInNewContext(helper + "\nsandbox.result = highlightTeachingTerms('<p>I usually work from home.</p>', {topic:'Present Simple',e:'I usually work.',f:'subject + V1'}, {});", {sandbox});
+  vm.runInNewContext(helper + "\nsandbox.result = highlightTeachingTerms('<p>Present Simple: I usually work from home.</p>', {topic:'Present Simple',e:'I usually work.',f:'subject + V1'}, {});", {sandbox});
   assert.ok(sandbox.result.includes('class="teaching-term">usually</strong>'));
   assert.ok(sandbox.result.includes('class="teaching-term">Present Simple</strong>'));
 });
