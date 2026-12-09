@@ -2616,6 +2616,41 @@ test("B1 Future Progressive lesson meets the 15-example and 15-question standard
     Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()));
 });
 
+test("All 17 active B1 lessons meet the minimum practice-content standard", () => {
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  assert.ok(assignment >= 0);
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  assert.ok(end > start, "active B1 lesson data must be a valid JSON array");
+  const lessons = JSON.parse(app.slice(start, end + 1));
+  assert.equal(lessons.length, 17, "B1 must retain exactly 17 approved lesson headings");
+  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 17, "B1 lesson IDs must remain unique");
+  for (const lesson of lessons) {
+    const examples = (lesson.units || []).flatMap(unit => unit.x || []);
+    const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+    assert.ok(examples.length >= 15, lesson.id + " needs at least 15 bilingual examples");
+    assert.equal(new Set(examples.map(pair => pair[0])).size, examples.length, lesson.id + " examples must be distinct");
+    assert.ok(examples.every(pair => pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())), lesson.id + " examples must be bilingual");
+    assert.ok(questions.length >= 15, lesson.id + " needs at least 15 assessment questions");
+    assert.ok(questions.every(question => question.q && question.opts?.length === 3 &&
+      Number.isInteger(question.a) && question.a >= 0 && question.a < 3 &&
+      question.why && question.why.trim()), lesson.id + " questions need three options, one valid key and feedback");
+  }
+});
+
 test("B1 conditionals lesson meets the 15-example and 15-question standard", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const b1TopicLessons=");
