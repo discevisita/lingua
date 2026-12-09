@@ -1391,9 +1391,8 @@ function buildFourSkillPractice(l){
 const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"]);
 const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"]);
 function isPathwayStandardLevel(level){return PATHWAY_STANDARD_LEVELS.includes(level);}
-function buildStandardLessonPanels(explanationContent,examplesContent,summaryContent=""){
+function buildStandardLessonPanels(explanationContent,examplesContent){
  return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'+PATHWAY_LESSON_WINDOWS[0]+'</h3>'+explanationContent+'</section>'+
-  (summaryContent?'<section class="lesson-summary-window inner-study-window" aria-labelledby="lessonSummaryTitle"><h3 id="lessonSummaryTitle">Özet</h3>'+summaryContent+'</section>':"")+
   '<section class="lesson-examples-window inner-study-window" aria-labelledby="lessonExamplesTitle"><h3 id="lessonExamplesTitle">'+PATHWAY_LESSON_WINDOWS[1]+'</h3>'+examplesContent+'</section>';
 }
 
@@ -1491,6 +1490,23 @@ function buildB1B2LessonContent(l){
  const coaching=l.level==="B1"?[]:(Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[]);
  const topics=l.level==="B1"&&units.length?units.map((unit,index)=>unit?.topic||("Alt konu "+(index+1))):(Array.isArray(l.topics)&&l.topics.length?l.topics:units.map((unit,index)=>unit?.topic||("Konu "+(index+1))));
  const explanationParts=[],examples=[],seen=new Set();
+ const b1TeachingTerms=["Present Simple","Present Progressive","Present Perfect","Past Simple","Past Progressive","Past Perfect","Future Progressive","Future Perfect","Past Perfect Progressive","Third Conditional","Second Conditional","First Conditional","Zero Conditional","Relative Clauses","Passive Voice","Reported Speech","Gerund","Infinitive","Causative","Participle Clauses","had better","would rather","should have","could have","might have","must have","have to","get used to","be used to","used to","although","even though","despite","in spite of","unless","as soon as","by the time","already","yet","ever","never","for","since","who","which","that","whose","where","when","because","however","therefore","as a result","so that","in order to","will be","have been","had been","to have","V-ing","V3"];
+ const teachingStopWords=new Set(["the","and","for","with","from","that","this","when","then","into","after","before","same","more","less","than","both","each","every","some","many","much","one","two","use","used","using","form","forms","verb","verbs","noun","nouns","subject","object","clause","clauses","tense","tense","simple","progressive","perfect","voice","speech"]);
+ const emphasize=(value,unit)=>{
+  let html=safe(value);
+  const topicLead=String(unit?.topic||"").split(/[:;–—]/)[0].trim();
+  const terms=[...(Array.isArray(unit?.keyTerms)?unit.keyTerms:[]),...(Array.isArray(unit?.vocab)?unit.vocab:[]),topicLead,...b1TeachingTerms]
+   .map(term=>String(term||"").trim()).filter(term=>term.length>1)
+   .filter((term,index,list)=>list.findIndex(other=>other.toLowerCase()===term.toLowerCase())===index)
+   .sort((a,b)=>b.length-a.length);
+  for(const term of terms){
+   const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,"\\ const explanationParts=[],examples=[],seen=new Set();");
+   const pattern=new RegExp("(^|[^A-Za-z0-9])("+escaped+")(?=$|[^A-Za-z0-9])","gi");
+   html=html.replace(pattern,(match,prefix,word)=>prefix+'<strong class="teaching-term">'+word+'</strong>');
+  }
+  return html;
+ };
+ const teachingParagraphs=value=>String(value||"").trim().split(/(?<=[.!?])\\s+(?=[A-ZÇĞİÖŞÜ])/u).filter(Boolean);
  const addExample=item=>{
   let pair=null;
   if(Array.isArray(item)&&item.length>=2)pair=[item[0],item[1]];
@@ -1514,7 +1530,10 @@ function buildB1B2LessonContent(l){
   const formula=(detail&&detail[1])||(unit&&unit.f)||"";
   const context=(coaching[index]&&coaching[index][0])||(unit&&unit.c)||"";
   const mistake=(coaching[index]&&coaching[index][1])||(unit&&unit.m)||"";
-  explanationParts.push('<article class="lesson-topic-explanation"><h4>'+safe(topic)+'</h4>'+(teach?'<p>'+safe(teach)+'</p>':"")+(formula?'<p class="formula">'+safe(formula)+'</p>':"")+(context?'<p><b>Kullanım bağlamı:</b> '+safe(context)+'</p>':"")+(mistake?'<p><b>Sık yapılan hata:</b> '+safe(mistake)+'</p>':"")+'</article>');
+  const teachHtml=teachingParagraphs(teach).map(paragraph=>'<p>'+emphasize(paragraph,unit)+'</p>').join("");
+  const keyTerms=Array.isArray(unit?.vocab)?unit.vocab.filter(Boolean):[];
+  const keyTermsHtml=keyTerms.length?'<p class="lesson-key-vocabulary"><b>Öğretilen kelime ve kalıplar:</b> '+keyTerms.map(term=>'<strong class="teaching-term">'+safe(term)+'</strong>').join(" · ")+'</p>':"";
+  explanationParts.push('<article class="lesson-topic-explanation"><h4>'+safe(topic)+'</h4>'+teachHtml+keyTermsHtml+(formula?'<p class="formula">'+emphasize(formula,unit)+'</p>':"")+(context?'<p><b>Kullanım bağlamı:</b> '+emphasize(context,unit)+'</p>':"")+(mistake?'<p><b>Sık yapılan hata:</b> '+emphasize(mistake,unit)+'</p>':"")+'</article>');
   const detailExamples=detail&&Array.isArray(detail[2])?detail[2]:[];
   const unitExamples=unit&&Array.isArray(unit.x)?unit.x:[];
   (detailExamples.length?detailExamples:unitExamples).forEach(addExample);
@@ -1523,9 +1542,8 @@ function buildB1B2LessonContent(l){
  const explanationFallback=!explanationParts.some(part=>part.includes("<p>"));
  const explanationHtml=explanationParts.join("")+(explanationFallback&&l.explain?'<p>'+safe(l.explain)+'</p>':"");
  const exampleHtml=examples.length?examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join(""):'<p class="lesson-window-intro">Bu derse ait örnek cümleler içerik denetiminde tamamlanacak.</p>';
- const summaryHtml=l.level==="B1"&&Array.isArray(l.summary)&&l.summary.length?'<ul class="lesson-summary-list">'+l.summary.map(item=>'<li>'+safe(item)+'</li>').join("")+'</ul>':"";
- // The helper renders the dedicated lesson-summary-window for B1 only; B2 remains on its original layout.
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml,l.level==="B1"?summaryHtml:"");
+
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml);
 }
 
 function openLesson(id){
