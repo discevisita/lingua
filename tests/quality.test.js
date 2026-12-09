@@ -168,7 +168,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=36"));
-  assert.ok(html.includes("./js/app.js?v=81"));
+  assert.ok(html.includes("./js/app.js?v=83"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -177,9 +177,9 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v181"));
+  assert.ok(sw.includes("lingua-platform-v183"));
   assert.ok(sw.includes("./pathway/css/app.css?v=36"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=81"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=83"));
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -348,7 +348,7 @@ test("all modules load the same canonical content and progress stores", () => {
     assert.match(page, /language-data\.js\?v=38/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
-  assert.ok(read("pathway/index.html").includes("app.js?v=81"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=83"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -840,11 +840,11 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v181"));
+  assert.ok(sw.includes("lingua-platform-v183"));
   assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=37"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=81"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=83"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=13/);
@@ -914,8 +914,8 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v181"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=81"));
+  assert.ok(sw.includes("lingua-platform-v183"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=83"));
 });
 
 
@@ -1064,12 +1064,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=81"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=83"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v181"));
+  assert.ok(sw.includes("lingua-platform-v183"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=81"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=83"));
 });
 
 
@@ -1255,7 +1255,7 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 test("A1 lessons retain explanation and bilingual examples without repeated Q&A", () => {
   const source = read("pathway/js/app.js");
   assert.ok(source.includes("function buildA1LessonContent(l){"));
-  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
+  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
   assert.ok(source.includes("Ders sonu testi"));
   assert.ok(!source.includes("Soru-cevap çalışması"));
   assert.ok(!source.includes("lesson-qa-practice"));
@@ -1314,7 +1314,7 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /Soru-cevap çalışması|lesson-qa-practice|data-qa-reveal|conversationQA/);
   assert.doesNotMatch(source, /buildA1QuestionAnswerPractice|buildA1Lesson01QA/);
-  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
+  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
   assert.match(source, /Ders sonu testi/);
 });
 
@@ -1361,7 +1361,7 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed three-stage f
       assert.ok(question.why);
     }
   }
-  assert.ok(source.includes('const isCoreLesson=isA1||isA2;'), "A2 should use the same lesson content windows as A1");
+  assert.ok(source.includes('const isStandardLevel=isPathwayStandardLevel(l.level);'), "A2 should use the shared A1-B2 lesson window rule");
   assert.ok(!source.includes("buildA1QuestionAnswerPractice"), "A2 should not include a repeated Q&A stage");
   assert.ok(!source.includes("Soru-cevap çalışması"), "A2 should not include a Q&A heading");
   assert.ok(source.includes('if(l.level==="A1"||l.level==="A2")'), "A2 should render the same explanation and example windows");
@@ -1403,9 +1403,9 @@ test("PATHWAY lesson view omits the short application panel while preserving exa
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /function buildLessonPracticeHtml|lesson-practice-block|Kısa uygulama/);
   assert.doesNotMatch(source, /buildLessonPracticeHtml\s*\(/);
-  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
-  assert.ok(source.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
-  assert.ok(source.includes('<h3>Ders Sonu Testi</h3>'));
+  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  assert.ok(source.includes('buildStandardLessonPanels') && source.includes('PATHWAY_LESSON_WINDOWS[1]'));
+  assert.ok(source.includes('PATHWAY_LESSON_WINDOWS[2]'));
   assert.ok(source.includes('id="quizQuestions"'));
 });
 
@@ -1413,9 +1413,9 @@ test("PATHWAY lesson view omits the short application panel while preserving exa
 test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish translations", () => {
   const source = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
-  assert.ok(source.includes('aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3><h4>'));
-  assert.ok(source.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
-  assert.ok(source.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
+  assert.ok(source.includes('function buildStandardLessonPanels(explanationContent,examplesContent)') && source.includes('PATHWAY_LESSON_WINDOWS[0]'));
+  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  assert.ok(source.includes('buildStandardLessonPanels') && source.includes('PATHWAY_LESSON_WINDOWS[1]'));
   const firstPaneRender = source.indexOf("} showTopic(0);");
   const titleFocus = source.indexOf('if($("lessonTitle"))$("lessonTitle").focus();');
   assert.ok(firstPaneRender >= 0 && titleFocus > firstPaneRender, "lesson title focus must happen only after A1/A2 explanation and example panes are inserted");
@@ -1425,7 +1425,7 @@ test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish
   assert.ok(source.includes('translation.hidden=!translation.hidden'));
   assert.ok(css.includes('.sentence-translation-row'));
   assert.ok(css.includes('.translation-toggle'));
-  assert.ok(source.includes('<h3>Ders Sonu Testi</h3>'));
+  assert.ok(source.includes('PATHWAY_LESSON_WINDOWS[2]'));
   assert.ok(source.includes('id="quizQuestions"'));
   assert.ok(source.includes('id="checkQuiz"'));
 });
@@ -1434,10 +1434,10 @@ test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish
 test("A1/A2 lessons show the actual lesson title inside the first independent window and keep exactly three sibling stages", () => {
   const source = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
-  assert.ok(source.includes('aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'));
+  assert.ok(source.includes('function buildStandardLessonPanels') && source.includes('PATHWAY_LESSON_WINDOWS[0]'));
   assert.ok(!source.includes('<b>Bu dersin sonunda:</b>'));
   assert.ok(!source.includes('<h2 id="lessonTitle"'));
-  assert.ok(source.includes('<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>Ders Sonu Testi</h3>'));
+  assert.ok(source.includes('<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>\'+PATHWAY_LESSON_WINDOWS[2]'));
   assert.ok(css.includes(".lesson-explanation-window,.lesson-examples-window,.quiz{") && css.includes("border:1px solid"));
   assert.doesNotMatch(css, /\.lesson-practice-block/);
 });
@@ -1820,7 +1820,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v181/);
+  assert.match(sw, /lingua-platform-v183/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=37/);
 });
@@ -1849,7 +1849,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v181"));
+  assert.ok(sw.includes("lingua-platform-v183"));
   assert.ok(sw.includes("./lexis/js/app.js?v=37"));
 });
 
@@ -1894,7 +1894,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v181"));
+  assert.ok(sw.includes("lingua-platform-v183"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=1"));
   assert.ok(sw.includes("./lexis/js/app.js?v=37"));
 });
@@ -1940,7 +1940,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v181")&&sw.includes("./lexis/css/app.css?v=23"));
+ assert.ok(sw.includes("lingua-platform-v183")&&sw.includes("./lexis/css/app.css?v=23"));
 });
 
 
@@ -1956,7 +1956,7 @@ test("all three learning modules show the homepage logo as a clickable home link
   assert.match(theme, /\.module-brand-bar a:focus-visible/);
   assert.match(theme, /width:min\(780px,90vw\)/);
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v181/);
+  assert.match(sw, /lingua-platform-v183/);
   assert.match(sw, /css\/theme\.css\?v=18/);
 });
 
@@ -1980,7 +1980,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v181/);
+  assert.match(sw,/lingua-platform-v183/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=37/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=36/);
@@ -2008,7 +2008,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v181/);
+ assert.match(sw,/lingua-platform-v183/);
  assert.match(sw,/app\.css\?v=23/);
  assert.match(sw,/app\.js\?v=37/);
 });
@@ -2373,7 +2373,7 @@ test("Lexis category tiles use compact height without clipping multi-line labels
   assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\.15!important;white-space:normal!important/);
   assert.match(css, /@media\(max-width:700px\)\{\.tabs button\{min-height:0!important;padding:7px 8px!important;line-height:1\.15!important\}\}/);
   assert.match(html, /app\.css\?v=23/);
-  assert.match(sw, /lingua-platform-v181/);
+  assert.match(sw, /lingua-platform-v183/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
 });
 
@@ -2386,66 +2386,65 @@ test("Homepage centers the complete LINGUA logo on navy without cropping", () =>
   assert.match(css, /background:#061b4b!important/);
   assert.match(css, /object-fit:contain!important;object-position:center!important/);
   assert.match(css, /align-items:center!important;justify-content:center!important/);
-  assert.match(sw, /lingua-platform-v181/);
+  assert.match(sw, /lingua-platform-v183/);
   assert.match(sw, /platform\.css\?v=5/);
 });
 
 
 test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(app.includes('<h3>Ders Sonu Testi</h3>'));
+  assert.ok(app.includes("PATHWAY_LESSON_WINDOWS[2]"));
   assert.ok(app.includes('id="quizQuestions"'));
   assert.ok(app.includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=81"));
-  assert.ok(read("sw.js").includes("lingua-platform-v181"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=83"));
+  assert.ok(read("sw.js").includes("lingua-platform-v183"));
 });
 
 
 test("Pathway examples omit introductory guidance while retaining example controls", () => {
   const app = read("pathway/js/app.js");
-  assert.ok(app.includes('<h3 id="a1Lesson01Examples">Örnekler</h3>'));
-  assert.ok(app.includes('<h3 id="a1LessonExamples">Örnekler</h3>'));
+  assert.ok(app.includes("buildStandardLessonPanels") && app.includes("PATHWAY_LESSON_WINDOWS[1]"));
+  assert.ok(app.includes("buildStandardLessonPanels") && app.includes("PATHWAY_LESSON_WINDOWS[1]"));
   assert.ok(app.includes('class="speak-button" data-speak='));
   assert.ok(app.includes('class="translation-toggle" data-translation-toggle'));
   assert.ok(!app.includes("Örnekler, konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=81"));
-  assert.ok(read("sw.js").includes("lingua-platform-v181"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=83"));
+  assert.ok(read("sw.js").includes("lingua-platform-v183"));
 });
 
 
-test("A1/A2 lesson detail uses exactly the three approved learning windows", () => {
+test("A1/A2 lesson detail uses the shared three approved learning windows", () => {
   const source = read("pathway/js/app.js");
   const explanationBuilder = source.slice(source.indexOf("function buildA1Lesson01Content"), source.indexOf("function buildA1LessonContent"));
-  const generalBuilder = source.slice(source.indexOf("function buildA1LessonContent"), source.indexOf("function openLesson"));
-  for (const builder of [explanationBuilder, generalBuilder]) {
-    assert.match(builder, /lesson-explanation-window[\s\S]*?Konu Anlatımı[\s\S]*?<h4>/);
-    assert.match(builder, /lesson-examples-window[\s\S]*?Örnekler/);
-  }
-  assert.match(source, /<section class="quiz inner-study-window"[\s\S]*?Ders Sonu Testi/);
+  const generalBuilder = source.slice(source.indexOf("function buildA1LessonContent"), source.indexOf("function buildB1B2LessonContent"));
+  assert.match(source, /const PATHWAY_STANDARD_LEVELS=Object\.freeze\(\["A1","A2","B1","B2"\]\)/);
+  assert.match(source, /const PATHWAY_LESSON_WINDOWS=Object\.freeze\(\["Konu Anlatımı","Örnekler","Ders Sonu Testi"\]\)/);
+  assert.match(source, /function buildStandardLessonPanels\(explanationContent,examplesContent\)/);
+  assert.match(explanationBuilder, /buildStandardLessonPanels\(/);
+  assert.match(generalBuilder, /buildStandardLessonPanels\(/);
+  assert.match(source, /<section class="quiz inner-study-window"[\s\S]*?PATHWAY_LESSON_WINDOWS\[2\]/);
   assert.match(source, /\$\("lessonTopicContent"\)\.innerHTML = lessonContent;/);
-  assert.doesNotMatch(source, /lessonContent \+ \(l\.level === "A1" \? fourSkillHtml/);
+  assert.match(source, /const isStandardLevel=isPathwayStandardLevel\(l\.level\)/);
 });
 
 
-test("B1/B2 lesson detail uses exactly the three approved learning windows", () => {
+test("B1/B2 lesson detail uses the same three approved learning windows as A1/A2", () => {
   const source = read("pathway/js/app.js");
   const rendererStart = source.indexOf("function buildB1B2LessonContent(l){");
   const rendererEnd = source.indexOf("function openLesson(id){", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
-  assert.match(renderer, /lesson-explanation-window[\s\S]*?Konu Anlatımı/);
-  assert.match(renderer, /lesson-summary-window[\s\S]*?Özetler/);
-  assert.match(renderer, /lesson-examples-window[\s\S]*?Örnekler/);
-  assert.match(renderer, /summaryParts\.push/);
+  assert.match(renderer, /buildStandardLessonPanels\(/);
+  assert.doesNotMatch(renderer, /lesson-summary-window|summaryParts|Özetler/);
   assert.match(renderer, /data-translation-toggle/);
   assert.match(source, /if\(l\.level==="B1"\|\|l\.level==="B2"\)\{[\s\S]*?buildB1B2LessonContent\(l\)/);
-  assert.match(source, /const isThreeWindowLesson=isCoreLesson\|\|l\.level==="B1"\|\|l\.level==="B2";/);
-  assert.match(source, /<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>Ders Sonu Testi<\/h3>/);
+  assert.match(source, /const isStandardLevel=isPathwayStandardLevel\(l\.level\)/);
+  assert.match(source, /PATHWAY_LESSON_WINDOWS\[2\]/);
   assert.match(source, /topicNavigation=isThreeWindowLesson\?"":/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=81"));
-  assert.ok(read("sw.js").includes("lingua-platform-v181"));
-});
+  assert.ok(read("pathway/index.html").includes("app.js?v=83"));
+  assert.ok(read("sw.js").includes("lingua-platform-v183"));
+});;

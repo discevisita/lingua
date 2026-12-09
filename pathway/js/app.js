@@ -2021,6 +2021,16 @@ function buildFourSkillPractice(l){
   '<article class="skill-task writing-workshop"><h4>4. Writing</h4>'+writingHtml+'</article></section>';
 }
 
+// PATHWAY lesson contract: every A1/A2/B1/B2 lesson has exactly three learning windows.
+// The explanation contains the complete, logically ordered teaching; examples and the final test stay separate.
+const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"]);
+const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"]);
+function isPathwayStandardLevel(level){return PATHWAY_STANDARD_LEVELS.includes(level);}
+function buildStandardLessonPanels(explanationContent,examplesContent){
+ return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'+PATHWAY_LESSON_WINDOWS[0]+'</h3>'+explanationContent+'</section>'+
+  '<section class="lesson-examples-window inner-study-window" aria-labelledby="lessonExamplesTitle"><h3 id="lessonExamplesTitle">'+PATHWAY_LESSON_WINDOWS[1]+'</h3>'+examplesContent+'</section>';
+}
+
 function buildA1Lesson01Content(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const explanation=[
@@ -2052,8 +2062,7 @@ function buildA1Lesson01Content(l){
   ["How old are you?","Kaç yaşındasın?"]
  ];
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3><h4>'+safe(l.title)+'</h4>'+explanation+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1Lesson01Examples"><h3 id="a1Lesson01Examples">Örnekler</h3>'+exampleHtml+'</section>';
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
 }
 function buildA1LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -2106,8 +2115,7 @@ function buildA1LessonContent(l){
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3><h4>'+safe(l.title)+'</h4>'+paragraphs.join("")+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="a1LessonExamples"><h3 id="a1LessonExamples">Örnekler</h3>'+exampleHtml+'</section>';
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+paragraphs.join(""),exampleHtml);
 }
 
 function buildB1B2LessonContent(l){
@@ -2115,7 +2123,7 @@ function buildB1B2LessonContent(l){
  const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
  const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
  const topics=Array.isArray(l.topics)?l.topics:[];
- const explanationParts=[],summaryParts=[],examples=[],seen=new Set();
+ const explanationParts=[],examples=[],seen=new Set();
  const addExample=item=>{
   let pair=null;
   if(Array.isArray(item)&&item.length>=2)pair=[item[0],item[1]];
@@ -2140,15 +2148,12 @@ function buildB1B2LessonContent(l){
   const context=coaching[index]?.[0]||(unit&&unit.c)||"";
   const mistake=coaching[index]?.[1]||(unit&&unit.m)||"";
   explanationParts.push('<article class="lesson-topic-explanation"><h4>'+safe(topic)+'</h4>'+(teach?'<p>'+safe(teach)+'</p>':"")+(formula?'<p class="formula">'+safe(formula)+'</p>':"")+(context?'<p><b>Kullanım bağlamı:</b> '+safe(context)+'</p>':"")+(mistake?'<p><b>Sık yapılan hata:</b> '+safe(mistake)+'</p>':"")+'</article>');
-  summaryParts.push('<article class="lesson-topic-summary"><h4>'+safe(topic)+'</h4>'+(formula?'<p><b>Temel yapı:</b> '+safe(formula)+'</p>':"")+(context?'<p><b>Ne zaman kullanılır?</b> '+safe(context)+'</p>':(teach?'<p>'+safe(teach)+'</p>':""))+(mistake?'<p><b>Unutma:</b> '+safe(mistake)+'</p>':"")+'</article>');
   const topicExamples=detail&&Array.isArray(detail[2])?detail[2]:(unit&&Array.isArray(unit.x)?unit.x:[]);
   topicExamples.forEach(addExample);
  });
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">Konu Anlatımı</h3><h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationParts.join("")+'</section>'+
-  '<section class="lesson-summary-window inner-study-window" aria-labelledby="b1B2LessonSummary"><h3 id="b1B2LessonSummary">Özetler</h3>'+summaryParts.join("")+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="b1B2LessonExamples"><h3 id="b1B2LessonExamples">Örnekler</h3>'+exampleHtml+'</section>';
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationParts.join(""),exampleHtml);
 }
 
 function openLesson(id){
@@ -2161,10 +2166,8 @@ function openLesson(id){
  activeLesson=id;syncGlobalBack();progress[id]=progress[id]||{};progress[id].started=true;save();
  const baseQuiz=getLessonQuiz(l);
   const lessonQuiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
- const isA1=l.level==="A1";
- const isA2=l.level==="A2";
- const isCoreLesson=isA1||isA2;
- const isThreeWindowLesson=isCoreLesson||l.level==="B1"||l.level==="B2";
+ const isStandardLevel=isPathwayStandardLevel(l.level);
+ const isThreeWindowLesson=isStandardLevel;
  const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[]);
  const fourSkillHtml=buildFourSkillPractice(l);
  const dialogues=id==="a1-09"?[]:(modelDialogues[id]||[]);
@@ -2187,7 +2190,7 @@ const phraseBankHtml=phraseBank.length
  const lessonIntro='<div class="detail-head"><span class="pill">'+lessonCode+' · '+l.minutes+' dk</span></div>'+
   (isThreeWindowLesson?"":'<p><b>Ders hedefi:</b> '+l.goal+'</p><div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div>');
  const topicNavigation=isThreeWindowLesson?"":'<h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div>';
- $("lessonDetail").innerHTML=lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>Ders Sonu Testi</h3><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite"></div></section><button type="button" class="lesson-return bottom lesson-bottom-back" data-return-level><span class="return-corner return-corner-left"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span><span class="bottom-back-label">'+l.level+' derslerine dön</span><span class="return-corner return-corner-right"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span></button>';
+ $("lessonDetail").innerHTML=lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>'+PATHWAY_LESSON_WINDOWS[2]+'</h3><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite"></div></section><button type="button" class="lesson-return bottom lesson-bottom-back" data-return-level><span class="return-corner return-corner-left"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span><span class="bottom-back-label">'+l.level+' derslerine dön</span><span class="return-corner return-corner-right"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span></button>';
  lessonPanel.scrollTop=0;
  function showTopic(index){
   if(l.level==="A1"||l.level==="A2"){
