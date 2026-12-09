@@ -22,23 +22,23 @@ const window = context.window;
 const words = window.DECKS && window.DECKS.words;
 const verbs = window.DECKS && window.DECKS.verbs;
 const metadata = window.LEXIS_FILTER_METADATA || {};
-const normalize = value => String(value || "").trim().toLocaleLowerCase("en").replace(/\s+/g, " ");
+const normalizeLexisAuditValue = value => String(value || "").trim().toLocaleLowerCase("en").replace(/\s+/g, " ");
 const taxonomy = window.LEXIS_FILTER_TAXONOMY || {};
 const verbGroupByFront = new Map();
 for (const [group, fronts] of Object.entries(taxonomy.verbGroups || {})) {
-  for (const front of fronts) verbGroupByFront.set(normalize(front), group);
+  for (const front of fronts) verbGroupByFront.set(normalizeLexisAuditValue(front), group);
 }
 if (!Array.isArray(words) || !Array.isArray(verbs)) throw new Error("Shared Lexis collections were not initialized");
 
 
-const metadataFor = card => metadata[normalize(card.front)] || {};
+const metadataFor = card => metadata[normalizeLexisAuditValue(card.front)] || {};
 const effective = card => {
   const meta = metadataFor(card);
   return {
     ...card,
     effectiveCategory: card.category || meta.category || "",
     effectiveLevel: card.level || meta.level || "",
-    effectiveVerbGroup: card.verbGroup || meta.verbGroup || verbGroupByFront.get(normalize(card.front)) || ""
+    effectiveVerbGroup: card.verbGroup || meta.verbGroup || verbGroupByFront.get(normalizeLexisAuditValue(card.front)) || ""
   };
 };
 const effectiveWords = words.map(effective);
@@ -77,13 +77,13 @@ const oxfordInvalid = words.filter(card => card.oxford3000 === true && (
 )).map(card => card.front);
 
 const priority = Array.isArray(window.WORD_DISPLAY_PRIORITY) ? window.WORD_DISPLAY_PRIORITY : [];
-const priorityRank = new Map(priority.map((front, index) => [normalize(front), index]));
-const missingPriority = words.filter(card => !/\s/.test(String(card.front || "")) && !priorityRank.has(normalize(card.front)))
+const priorityRank = new Map(priority.map((front, index) => [normalizeLexisAuditValue(front), index]));
+const missingPriority = words.filter(card => !/\s/.test(String(card.front || "")) && !priorityRank.has(normalizeLexisAuditValue(card.front)))
   .map(card => card.front);
 const frequencyCards = words.filter(card => Number.isFinite(card.frequencyCount) && card.frequencySource === "SUBTLEX-US");
 const rankedFrequencyCards = [...frequencyCards].sort((a, b) =>
-  (priorityRank.get(normalize(a.front)) ?? Number.MAX_SAFE_INTEGER) -
-  (priorityRank.get(normalize(b.front)) ?? Number.MAX_SAFE_INTEGER));
+  (priorityRank.get(normalizeLexisAuditValue(a.front)) ?? Number.MAX_SAFE_INTEGER) -
+  (priorityRank.get(normalizeLexisAuditValue(b.front)) ?? Number.MAX_SAFE_INTEGER));
 const frequencyOrderViolations = [];
 for (let i = 1; i < rankedFrequencyCards.length; i++) {
   if (rankedFrequencyCards[i - 1].frequencyCount < rankedFrequencyCards[i].frequencyCount) {
@@ -144,7 +144,7 @@ const report = {
     effectiveCategory: effectiveWords.filter(card => !card.effectiveCategory).map(card => card.front)
   },
   integrity: {
-    duplicateHeadwords: duplicates(words, card => normalize(card.front)),
+    duplicateHeadwords: duplicates(words, card => normalizeLexisAuditValue(card.front)),
     duplicateIds: duplicates(words, card => card.id),
     invalidLevels,
     invalidCategories,
