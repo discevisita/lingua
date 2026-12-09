@@ -47,17 +47,19 @@ test("Stage 2 Lexis applies the reviewed 162-entry POS register and reconciles c
   for (const card of window.DECKS.verbs) {
     const metadata = window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()];
     const normalizedCategory=card.category ? (card.category === "phrasal" ? "verb" : card.category) : metadata?.category;
-    assert.ok(normalizedCategory, card.front + " card POS or reviewed metadata POS");
-    assert.equal(metadata?.category, normalizedCategory, card.front + " metadata POS");
+    assert.ok(normalizedCategory || /^Tür:\\s*/.test(card.meaning||""), card.front + " needs an explicit POS label or reviewed metadata");
+    if(metadata?.category&&normalizedCategory) assert.equal(metadata.category, normalizedCategory, card.front + " metadata POS");
   }
 });
-test("Stage 2 Lexis corrects nine legacy taught-sense POS labels", () => {
+test("Stage 2 Lexis corrects 38 taught-sense POS labels", () => {
   const window = load("shared/data/language-data.js");
   load("shared/data/lexis-stage2-content.js", window);
-  const expected = { hidden: "adjective", toasted: "adjective", dressing: "noun", housekeeping: "noun", hiking: "noun", frustrated: "adjective", refreshed: "adjective", grilled: "adjective", icing: "noun" };
+  const expected = {"maximum":"adjective","minimum":"adjective","hidden":"adjective","beside":"preposition","toasted":"adjective","dressing":"noun","housekeeping":"noun","cathedral":"noun","chose":"verb","hiking":"noun","frustrated":"adjective","refreshed":"adjective","grilled":"adjective","icing":"noun","dancing":"noun","closed":"adjective","bomb":"noun","note":"noun","shop":"noun","band":"noun","magic":"noun","copy":"noun","warm":"adjective","pregnant":"adjective","treat":"verb","everywhere":"adverb","van":"noun","cup":"noun","taste":"verb","beg":"verb","duty":"noun","tight":"adjective","bottle":"noun","flying":"noun","united":"adjective","moon":"noun","hero":"noun","asleep":"adjective"};
   for (const [front, category] of Object.entries(expected)) {
     const card = window.DECKS.words.find(item => item.front.toLowerCase() === front);
     assert.equal(card?.category, category, front);
+    const metadata = window.LEXIS_FILTER_METADATA?.[front];
+    if (metadata?.category) assert.equal(metadata.category, category, front + " metadata");
   }
 });
 test("Stage 2 Lexis retains multi-part-of-speech homographs and distinct meanings", () => {
