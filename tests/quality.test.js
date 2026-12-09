@@ -3328,14 +3328,20 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   assert.ok(sandbox.result.includes('class="teaching-term">Present Simple</strong>'));
 });
 
-test("A1 and A2 teaching windows preserve the exact three-window lesson architecture", () => {
+test("A1, A2, B1 and B2 preserve the exact three-window lesson architecture", () => {
   const source = read("pathway/js/app.js");
+  assert.ok(source.includes('const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"])'));
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
   assert.ok(source.includes('PATHWAY_LESSON_WINDOWS[0]') && source.includes('PATHWAY_LESSON_WINDOWS[1]') && source.includes('PATHWAY_LESSON_WINDOWS[2]'));
-  assert.doesNotMatch(source, /lesson-summary-window/);
+  assert.doesNotMatch(source, /lesson-summary-window|summaryHtml/);
+  const b1b2Start = source.indexOf("function buildB1B2LessonContent");
+  const b1b2End = source.indexOf("\nfunction openLesson", b1b2Start);
+  assert.ok(b1b2Start >= 0 && b1b2End > b1b2Start, "B1/B2 shared renderer must remain present");
+  assert.match(source.slice(b1b2Start, b1b2End), /return buildStandardLessonPanels/);
   const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
   assert.match(standard, /A1, A2 ve B1 seviyelerinde tam olarak üç ana pencere/);
-  assert.match(standard, /Özet ayrı bir pencere değildir/);
+  assert.match(standard, /Ayrı bir özet penceresi veya kullanıcı istemedikçe ayrıca özet metni oluşturulmaz/);
+  assert.doesNotMatch(source, /lesson-summary-window|summaryHtml/);
 });
 
 
@@ -3357,4 +3363,56 @@ test("B1 lesson content uses neutral American English rather than British-specif
 test("Pathway badge opens the Pathway level homepage instead of leaving the module", () => {
   const html = read("pathway/index.html");
   assert.match(html, /<a class="pathway-context-badge" href="\.\/" aria-label="Pathway ana sayfasına dön">Pathway<\/a>/);
+});
+
+
+test("B1 curriculum retains 17 complete lessons with audited examples and balanced end tests", () => {
+  const lessons = readAssignedArrayForB1(read("pathway/js/app.js"));
+  assert.equal(lessons.length, 17, "B1 must retain the 17 approved lesson records");
+  const ids = lessons.map(lesson => lesson.id);
+  assert.equal(new Set(ids).size, 17, "B1 lesson IDs must remain unique");
+
+  const allExamples = [];
+  for (const lesson of lessons) {
+    assert.ok(Array.isArray(lesson.units) && lesson.units.length > 0, lesson.id + " must retain separate topic explanations");
+    const topics = lesson.units.map(unit => unit.topic);
+    assert.equal(new Set(topics).size, topics.length, lesson.id + " topic headings must be unique");
+
+    const lessonExamples = lesson.units.flatMap(unit => {
+      assert.ok(unit.topic && unit.e && unit.c && unit.m && unit.t, lesson.id + " has an incomplete teaching unit");
+      assert.ok(Array.isArray(unit.x) && unit.x.length >= 2, lesson.id + " / " + unit.topic + " needs at least two examples");
+      for (const example of unit.x) {
+        assert.ok(Array.isArray(example) && example.length === 2, lesson.id + " / " + unit.topic + " has a malformed example");
+        assert.ok(example[0].trim() && example[1].trim(), lesson.id + " / " + unit.topic + " has an empty English or Turkish example");
+        allExamples.push(example[0].trim().toLocaleLowerCase("en"));
+      }
+      return unit.x;
+    });
+    assert.ok(lessonExamples.length >= 15, lesson.id + " must contain at least 15 examples across its separate topics");
+
+    const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
+    assert.ok(questions.length >= 15, lesson.id + " must contain at least 15 end-test questions");
+    const stems = questions.map(question => String(question.q || "").trim().toLocaleLowerCase("en"));
+    assert.equal(new Set(stems).size, stems.length, lesson.id + " contains repeated question stems");
+    const answerCounts = [0, 0, 0];
+    for (const [index, question] of questions.entries()) {
+      assert.ok(question.q && Array.isArray(question.opts) && question.opts.length === 3, lesson.id + " question " + (index + 1) + " must have a stem and three options");
+      assert.equal(new Set(question.opts).size, 3, lesson.id + " question " + (index + 1) + " must have three distinct options");
+      assert.ok(Number.isInteger(question.a) && question.a >= 0 && question.a < 3, lesson.id + " question " + (index + 1) + " has an invalid answer index");
+      assert.ok(typeof question.why === "string" && question.why.trim().length >= 20, lesson.id + " question " + (index + 1) + " needs explanatory Turkish feedback");
+      answerCounts[question.a]++;
+    }
+    const highest = Math.max(...answerCounts), lowest = Math.min(...answerCounts);
+    assert.ok(highest - lowest <= 1, lesson.id + " answer keys must be evenly distributed across A/B/C");
+  }
+  assert.equal(new Set(allExamples).size, allExamples.length, "B1 examples must not be duplicated across lessons");
+});
+
+test("B1 date and time-linker examples preserve American usage and avoid unintroduced Past Perfect", () => {
+  const lessons = readAssignedArrayForB1(read("pathway/js/app.js"));
+  const content = JSON.stringify(lessons);
+  assert.match(content, /My birthday is on June 14\./);
+  assert.doesNotMatch(content, /My birthday is on 14 June\./);
+  assert.match(content, /By the time we got there, the store was already closed\./);
+  assert.doesNotMatch(content, /By the time we got there, the shop had closed\./);
 });
