@@ -52,7 +52,7 @@ test("Stage 2 corrects the nine legacy card POS labels and all batch-7 taught se
     assert.equal(card?.example, example, front + " example");
     assert.equal(card?.translation, translation, front + " Turkish translation");
   }
-  const officialLevels = { engineer:"A2", bar:"A1", truck:"A1", upon:"B2", within:"B2", pants:"A1", treat:"B2", van:"B2", tight:"B2" };
+  const officialLevels = { engineer:"A2", bar:"A1", truck:"A1", upon:"B1", within:"B1", pants:"A1", treat:"B1", van:"B2", tight:"B1" };
   for (const [front, level] of Object.entries(officialLevels)) {
     const card=window.DECKS.words.find(item=>item.front.toLowerCase()===front);
     assert.equal(card?.level, level, front + " Oxford CEFR");
