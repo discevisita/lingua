@@ -154,6 +154,33 @@ test("All 569 verb and pattern records have reviewed POS metadata without guesse
   const missingLevel = verbs.filter(card => !card.level && !window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]?.level);
   assert.equal(missingLevel.length, 316);
 });
+test("Stage 2 keeps POS and Oxford CEFR aligned across words, verbs, sentences and spoken cards", () => {
+  const window = load("shared/data/language-data.js");
+  load("shared/data/lexis-filter-metadata.js", window);
+  load("shared/data/lexis-stage2-content.js", window);
+  load("shared/data/lexis-stage2-metadata.js", window);
+  const collections = [...window.DECKS.words, ...window.DECKS.verbs, ...window.DECKS.sentences, ...window.SPOKEN_SUPPLEMENT];
+  const mismatches = collections.flatMap(card => {
+    const metadata=window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()]||{};
+    const issues=[];
+    if(metadata.category&&card.category&&metadata.category!==card.category)issues.push(card.front+" POS");
+    if(metadata.level&&card.level&&metadata.level!==card.level)issues.push(card.front+" CEFR");
+    return issues;
+  });
+  assert.deepEqual(mismatches, []);
+  const levels = { towel:"A2", unlikely:"B2", concern:"B2", respond:"A2", persuade:"B1", indicate:"B1", hesitate:"B2", interrupt:"B2" };
+  for(const [front,level] of Object.entries(levels)){
+    const card=collections.find(item=>item.front.toLowerCase()===front);
+    assert.equal(card?.level,level,front+" official Oxford CEFR");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.level,level,front+" filter CEFR");
+  }
+  for(const [front,category] of Object.entries({center:"noun",damn:"interjection",whenever:"conjunction",though:"conjunction"})){
+    const card=collections.find(item=>item.front.toLowerCase()===front);
+    assert.equal(card?.category,category,front+" taught-sense POS");
+    assert.equal(window.LEXIS_FILTER_METADATA[front]?.category,category,front+" filter POS");
+  }
+  assert.equal(window.LEXIS_FILTER_METADATA.center.verbGroup,null);
+});
 test("Stage 2 app preserves distinct homograph meanings and multiple POS memberships", () => {
   const app = read("lexis/js/app.js");
   assert.match(app, /explicitWordCategoriesByFront/);
