@@ -3128,12 +3128,16 @@ test("All B1 lessons render every subtopic, a separate summary, examples and a b
   const isolated = app.slice(panelStart, panelEnd) + "\n" +
     app.slice(rendererStart, rendererEnd) +
     "\nglobalThis.renderB1Lesson = buildB1B2LessonContent;";
-  const sandbox = { topicDetails: {}, topicCoaching: {} };
+  const sandbox = { topicDetails: { "b1-01": [["legacy explanation", "legacy formula", []]] }, topicCoaching: { "b1-01": [["legacy coaching", "legacy mistake"]] } };
   vm.runInNewContext("const PATHWAY_LESSON_WINDOWS=['Konu Anlatımı','Örnekler','Ders Sonu Testi'];\n" + isolated, sandbox, { timeout: 5000 });
   for (const lesson of lessons) {
     const html = sandbox.renderB1Lesson(lesson);
     assert.ok(html.includes('class="lesson-summary-window'), lesson.id + " summary window missing");
     assert.ok(html.includes('<h3 id="lessonSummaryTitle">Özet</h3>'));
+    if (lesson.id === "b1-01") {
+      assert.ok(html.includes(lesson.units[0].e), "B1 must render its approved unit content rather than stale topicDetails");
+      assert.ok(!html.includes("legacy explanation"));
+    }
     assert.equal((html.match(/class="lesson-topic-explanation"/g) || []).length, lesson.units.length,
       lesson.id + " must render every subtopic explanation");
     assert.equal((html.match(/class="example sentence-example"/g) || []).length,
