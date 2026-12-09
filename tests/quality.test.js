@@ -3334,9 +3334,14 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
 
 test("A1, A2, B1 and B2 preserve the exact three-window lesson architecture", () => {
   const source = read("pathway/js/app.js");
+  assert.ok(source.includes('const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"])'));
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
   assert.ok(source.includes('PATHWAY_LESSON_WINDOWS[0]') && source.includes('PATHWAY_LESSON_WINDOWS[1]') && source.includes('PATHWAY_LESSON_WINDOWS[2]'));
-  assert.doesNotMatch(source, /lesson-summary-window/);
+  assert.doesNotMatch(source, /lesson-summary-window|summaryHtml/);
+  const b1b2Start = source.indexOf("function buildB1B2LessonContent");
+  const b1b2End = source.indexOf("\nfunction openLesson", b1b2Start);
+  assert.ok(b1b2Start >= 0 && b1b2End > b1b2Start, "B1/B2 shared renderer must remain present");
+  assert.match(source.slice(b1b2Start, b1b2End), /return buildStandardLessonPanels/);
   const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
   assert.match(standard, /A1, A2 ve B1 seviyelerinde tam olarak üç ana pencere/);
   assert.match(standard, /Ayrı bir özet penceresi veya kullanıcı istemedikçe ayrıca özet metni oluşturulmaz/);
