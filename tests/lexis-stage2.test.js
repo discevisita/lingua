@@ -93,6 +93,19 @@ test("Stage 2 classifies all 569 verb and pattern records with reviewed POS and 
   assert.equal(actual.other,7);
   assert.equal(actual.noun,4);
 });
+test("Stage 2 preserves noun and verb senses for shared headwords in both filters", () => {
+  const window=load("shared/data/language-data.js");
+  load("shared/data/lexis-filter-metadata.js",window);
+  load("shared/data/lexis-stage2-metadata.js",window);
+  const dual=["answer","break","change","form","offer","order","place","point","train","watch","cover","fall","work","love","support","report","plan","return","turn","move","help","wish","show","call","act","dream","record"];
+  for(const front of dual){
+    const categories=window.LEXIS_FILTER_METADATA[front]?.categories;
+    assert.ok(Array.isArray(categories),front+" must preserve its reviewed multiple POS memberships");
+    assert.ok(categories.includes("noun")&&categories.includes("verb"),front+" must be searchable as noun and verb");
+  }
+  assert.equal(window.LEXIS_FILTER_METADATA.place.category,"noun");
+  assert.equal(window.LEXIS_FILTER_METADATA.train.category,"noun");
+});
 test("Stage 2 POS audit includes all 162 reviewed entries including the demonstrative these", () => {
   const window = load("shared/data/lexis-filter-metadata.js");
   load("shared/data/lexis-stage2-metadata.js", window);
