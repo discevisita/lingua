@@ -47,7 +47,7 @@ test("Stage 2 Lexis applies the reviewed 162-entry POS register and reconciles c
   for (const card of window.DECKS.verbs) {
     const metadata = window.LEXIS_FILTER_METADATA[String(card.front).trim().toLowerCase()];
     assert.ok(card.category, card.front + " card POS");
-    assert.equal(metadata?.category, card.category, card.front + " metadata POS");
+    assert.equal(metadata?.category, card.category === "phrasal" ? "verb" : card.category, card.front + " metadata POS");
   }
 });
 test("Stage 2 Lexis corrects nine legacy taught-sense POS labels", () => {
@@ -80,7 +80,7 @@ test("Stage 2 Lexis scripts are loaded and service-worker cached across the modu
   const html = read("lexis/index.html");
   const sw = read("sw.js");
   assert.ok(html.includes("lexis-pos-audit.js?v=3"));
-  assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
+  assert.ok(html.includes("lexis-filter-metadata.js?v=5"));
   assert.ok(html.includes("lexis-filter-taxonomy.js?v=3"));
   assert.match(html, /app\.js\?v=38/);
   assert.match(sw, /lingua-platform-v186/);
