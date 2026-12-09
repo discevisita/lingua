@@ -1281,7 +1281,7 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
     topicCoaching: {}
   };
   const code = source.slice(start, end) +
-    "\\nglobalThis.renderA1A2 = buildA1LessonContent;\\nglobalThis.renderA1Greeting = buildA1Lesson01Content;";
+    "\nglobalThis.renderA1A2 = buildA1LessonContent;\nglobalThis.renderA1Greeting = buildA1Lesson01Content;";
   vm.runInNewContext(code, sandbox, { timeout: 5000 });
   const a1 = sandbox.renderA1A2({
     id: "a1-fixture", level: "A1", title: "Temel yapılar",
