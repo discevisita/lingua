@@ -2318,3 +2318,19 @@ test("A1 any-question context makes the intended neutral quantity choice clear",
   assert.equal(question[0], "Do you have ___ milk at all?");
   assert.equal(question[1][question[2]], "any");
 });
+
+
+test("Lexis POS-audited Context words resolve bilingual example fallbacks",()=>{
+ const sandbox={window:{}};
+ vm.runInNewContext(read("shared/data/lexis-context-examples.js"),sandbox,{timeout:10000});
+ vm.runInNewContext(read("shared/data/lexis-pos-audit.js"),sandbox,{timeout:10000});
+ const audit=sandbox.window.LEXIS_POS_AUDIT;
+ const examples=sandbox.window.LEXIS_CONTEXT_EXAMPLES;
+ const contextual=audit.entries.filter(item=>item.source==="Context"&&(!item.example||!item.translation));
+ assert.equal(contextual.length,71);
+ for(const item of contextual){
+  const fallback=examples[item.front.toLocaleLowerCase("en")];
+  assert.ok(fallback?.example?.trim(),item.front+" must have a contextual English example");
+  assert.ok(fallback?.translation?.trim(),item.front+" must have a Turkish translation");
+ }
+});
