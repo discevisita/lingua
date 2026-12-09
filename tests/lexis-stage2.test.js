@@ -121,6 +121,21 @@ test("Stage 2 preserves noun and verb senses for shared headwords in both filter
   assert.equal(window.LEXIS_FILTER_METADATA.place.category,"noun");
   assert.equal(window.LEXIS_FILTER_METADATA.train.category,"noun");
 });
+test("Stage 2 fills only Oxford-verified CEFR levels for inflected word-card forms", () => {
+  const window=load("shared/data/lexis-filter-metadata.js");
+  load("shared/data/lexis-stage2-metadata.js",window);
+  const expected={
+    these:"A1",coins:"A2",curtains:"B1",seeds:"B1",strangers:"B1",vegetables:"A1",
+    nuts:"A2",ingredients:"B1",forgotten:"A1",downloaded:"A2",disagreed:"A2",
+    fitted:"A2",folded:"B1",marked:"A2",chose:"A1",removed:"B1",shining:"B1",
+    delayed:"B2",nearest:"A1",disliked:"B1",quieter:"A1"
+  };
+  for(const [front,level] of Object.entries(expected)){
+    const metadata=window.LEXIS_FILTER_METADATA[front];
+    assert.equal(metadata?.level,level,front+" Oxford CEFR");
+    assert.match(metadata?.levelSource||"",/Oxford 3000 American English/);
+  }
+});
 test("Stage 2 POS audit includes all 162 reviewed entries including the demonstrative these", () => {
   const window = load("shared/data/lexis-filter-metadata.js");
   load("shared/data/lexis-stage2-metadata.js", window);
