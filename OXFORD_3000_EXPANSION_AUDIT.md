@@ -95,3 +95,6 @@ Added 25 further American-English headwords, each with a stable card ID, Oxford 
 ## Inflected-form CEFR inheritance — 9 December 2026
 
 The Oxford American-English CEFR list was used to map 21 inflected or comparative forms to exact listed headwords. The source headword is recorded per metadata entry; derivational forms were not assigned levels by analogy. This is a narrowly scoped inheritance rule, not a claim that the derivative itself is separately listed in Oxford 3000.
+
+
+The nine cross-batch corrections are stored with per-record `levelSource` provenance in the runtime metadata overlay. Twenty-one inflected forms also carry an explicit mapping to the Oxford headword from which their CEFR level was taken.
