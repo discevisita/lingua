@@ -2028,8 +2028,8 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(entries.every(entry=>reviewed[entry.front.toLowerCase()]?.category===entry.category));
  assert.ok(entries.filter(entry=>entry.category==="noun").every(entry=>Boolean(entry.group)));
  assert.ok(entries.filter(entry=>entry.category==="verb").every(entry=>Boolean(entry.group)));
- assert.match(app,/metadata\\.semanticGroup/);
- assert.match(app,/metadata\\.verbGroup/);
+ assert.ok(app.includes("metadata.semanticGroup"));
+ assert.ok(app.includes("metadata.verbGroup"));
  assert.ok(html.includes("app.js?v=38"));
  assert.match(sw,/lingua-platform-v184/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
