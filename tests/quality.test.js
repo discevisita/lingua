@@ -2185,3 +2185,30 @@ test("A1 four-skill renderer keeps Reading and Listening separate and hides List
   assert.match(renderer, /data-skill-answer/);
   assert.match(source, /const fourSkillHtml=buildFourSkillPractice\(l\);/);
 });
+
+
+test("Every A1 lesson has at least six authored, valid and distinct assessment questions", () => {
+  const source = read("pathway/js/app.js");
+  const boundary = source.indexOf('let topicFilter="all",activeLesson=null;');
+  assert.ok(boundary > 0);
+  const window = {};
+  const values = new Map();
+  const localStorage = {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => values.set(key, String(value))
+  };
+  const harness = source.slice(0, boundary) + "\\nwindow.__A1_QUIZ_CHECKS__ = a1QuizChecks;";
+  vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
+  const quizzes = window.__A1_QUIZ_CHECKS__;
+  assert.equal(Object.keys(quizzes).length, 20, "all 20 A1 lessons must have an assessment bank");
+  for (const [id, questions] of Object.entries(quizzes)) {
+    assert.ok(questions.length >= 6, id + " must contain at least six authored questions");
+    for (const [index, question] of questions.entries()) {
+      assert.ok(question[0].trim(), id + " question " + (index + 1) + " needs a prompt");
+      assert.ok(Array.isArray(question[1]) && question[1].length >= 3, id + " question " + (index + 1) + " needs answer choices");
+      assert.equal(new Set(question[1].map(option => option.trim().toLowerCase())).size, question[1].length, id + " question " + (index + 1) + " has duplicate choices");
+      assert.ok(Number.isInteger(question[2]) && question[2] >= 0 && question[2] < question[1].length, id + " question " + (index + 1) + " has an invalid answer key");
+      assert.ok(question[3].trim(), id + " question " + (index + 1) + " needs an explanation");
+    }
+  }
+});
