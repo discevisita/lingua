@@ -3847,3 +3847,27 @@ test("Pathway and Context desktop reading measures improve legibility without ch
     assert.match(read(file), /desktop-adaptation\.css\?v=7/);
   }
 });
+
+
+test("Context vocabulary cards follow each story's first-appearance order", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
+  const stories = window.A2_STORIES;
+  const app = read("context/js/app.js");
+  assert.match(app, /const orderedWords=words\.map\(\(w,i\)=>\{const term=window\.getSharedStoryTerm\(w\);return \{w,term,i,pos:storyText\.indexOf\(String\(term\)\.toLocaleLowerCase\("en"\)\)\}\}\)\.sort\(\(a,b\)=>\{const ap=a\.pos<0\?Number\.MAX_SAFE_INTEGER:a\.pos;const bp=b\.pos<0\?Number\.MAX_SAFE_INTEGER:b\.pos;return ap-bp\|\|a\.i-b\.i;\}\);/,
+    "Context must sort vocabulary cards by the first occurrence of the displayed term, preserving source order for ties");
+
+  let sourceListsNeedingSort = 0;
+  let checkedCards = 0;
+  for (const story of stories) {
+    const text = String(story.text || "").toLocaleLowerCase("en");
+    const positions = story.words.map(([term]) => text.indexOf(String(term).toLocaleLowerCase("en")));
+    assert.ok(positions.every(position => position >= 0), story.title + " contains a vocabulary card not found in its story text");
+    const sorted = [...positions].sort((a, b) => a - b);
+    if (positions.some((position, index) => index > 0 && position < positions[index - 1])) sourceListsNeedingSort++;
+    checkedCards += positions.length;
+  }
+  assert.equal(stories.length, 110);
+  assert.equal(checkedCards, 1032);
+  assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
+});
