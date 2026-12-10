@@ -701,7 +701,7 @@ test("Context stories 61-80 keep translations, answers, and questions aligned", 
   assert.equal(stories[75].questions[1].a[stories[75].questions[1].c], "Dark clouds appeared");
   assert.match(stories[76].questions[1].why, /bagaj hizmetleri/);
   assert.equal(stories[76].questions[7].a[stories[76].questions[7].c], "Reported the same mistake");
-  assert.equal(stories[76].questions[8].a[stories[76].questions[8].c], "They continued their vacations");
+  assert.equal(stories[76].questions[8].a[stories[76].questions[8].c], "Their luggage tags.");
   assert.equal(stories[79].questions[6].a[stories[79].questions[6].c], "Before the bus arrived");
   assert.equal(stories[79].questions[8].a[stories[79].questions[8].c], "It made his morning much easier");
   assert.equal(stories[60].questions[3].q, "What does the passenger say about the bus?");
@@ -3889,9 +3889,9 @@ test("Context story QA fixes keep comprehension questions grounded in each story
   for (const story of stories) {
     assert.equal(story.questions.length, 10, story.title + " must retain exactly 10 questions");
   }
-  assert.match(read("context/index.html"), /stories\.js\?v=46/);
+  assert.match(read("context/index.html"), /stories\\.js\\?v=47/);
   assert.match(read("sw.js"), /lingua-platform-v239/);
-  assert.match(read("sw.js"), /context\/stories\.js\?v=46/);
+  assert.match(read("sw.js"), /context\/stories\\.js\\?v=47/);
 });
 
 
