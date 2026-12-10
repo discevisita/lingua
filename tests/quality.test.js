@@ -827,6 +827,24 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
+test("Context Story 1 vocabulary is grounded in the story and ordered by first appearance", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
+  const story = window.A2_STORIES[0];
+  const expected = ["museum", "map", "station", "in a hurry", "got on", "by mistake", "wrong direction", "asked the driver", "get off", "next stop", "arrived at"];
+  assert.deepEqual(story.words.map(item => item[0]), expected);
+  let previous = -1;
+  for (const [index, item] of story.words.entries()) {
+    const position = story.text.toLocaleLowerCase("en-US").indexOf(item[0].toLocaleLowerCase("en-US"));
+    assert.ok(position >= 0, "Story 1 vocabulary item " + (index + 1) + " must appear in the English story: " + item[0]);
+    assert.ok(position > previous, "Story 1 vocabulary must follow first-appearance order: " + item[0]);
+    assert.ok(item[1] && item[1].trim(), "Story 1 vocabulary needs a Turkish meaning: " + item[0]);
+    previous = position;
+  }
+  assert.equal(story.questions.length, 10);
+  assert.match(story.text, /wrong direction/);
+});
+
 test("Service worker cache matches current module assets and all entry points register it", () => {
   const sw = read("sw.js");
   const root = read("index.html");
