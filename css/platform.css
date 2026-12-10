@@ -27,6 +27,8 @@ body.home-page:after{left:auto;right:-28vw;top:auto;bottom:-27vw;transform:rotat
 .home-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(14px,1.6vw,26px);margin:0 auto;width:100%;max-width:1420px}
 a.home-app{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:clamp(300px,34vw,410px);padding:clamp(20px,2.5vw,36px) clamp(16px,2vw,30px);border:2px solid;border-radius:clamp(22px,2vw,34px);color:#fff;text-decoration:none;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .18s ease,filter .18s ease}
 a.home-app:hover{transform:translateY(-5px);filter:brightness(1.12)}
+/* Prevent Safari touch-hover from lifting the first card into the logo gap during Pathway navigation. */
+@media(hover:none) and (pointer:coarse){a.home-app.pathway-card:hover,a.home-app.pathway-card:active{transform:none!important;filter:none!important}}
 .pathway-card{border-color:#168dff!important;background:linear-gradient(145deg,rgba(0,105,231,.72),rgba(3,48,126,.86))!important}
 .lexis-card{border-color:#a35bff!important;background:linear-gradient(145deg,rgba(103,52,192,.78),rgba(49,28,116,.9))!important}
 .context-card{border-color:#00d5d9!important;background:linear-gradient(145deg,rgba(0,153,167,.78),rgba(0,78,112,.9))!important}
