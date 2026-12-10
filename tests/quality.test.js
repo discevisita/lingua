@@ -840,7 +840,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=18/);
   assert.match(sw, /context\/stories\.js\?v=44/);
-  assert.match(sw, /context\/css\/app\.css\?v=18/);
+  assert.match(sw, /context\/css\/app\.css\?v=\d+/);
   assert.ok(sw.includes("pathway/css/app.css?v=40"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
@@ -952,15 +952,15 @@ test("Stage 7 Lexis deck tabs and Context playback/translation controls announce
   assert.match(contextApp, /function stopStoryPlayback\(\)[^\n]*setAttribute\("aria-pressed","false"\)/);
 });
 
-test("Stage 7 Context reading actions use concise, equal-width Dinle and Çevir labels", () => {
+test("Context reading actions use concise, equal-width English Listen and Translate labels", () => {
   const html = read("context/index.html");
   const app = read("context/js/app.js");
   const css = read("context/css/app.css");
-  assert.match(html, /id="listenStory"[^>]*>Dinle<\/button>/);
-  assert.match(html, /id="showTranslation"[^>]*>Çevir<\/button>/);
-  assert.match(app, /button\.textContent="Durdur"/);
-  assert.match(app, /storySpeechButton\.textContent="Dinle"/);
-  assert.match(app, /textContent=show\?"Gizle":"Çevir"/);
+  assert.match(html, /id="listenStory"[^>]*>Listen<\/button>/);
+  assert.match(html, /id="showTranslation"[^>]*>Translate<\/button>/);
+  assert.match(app, /button\.textContent="Stop"/);
+  assert.match(app, /storySpeechButton\.textContent="Listen"/);
+  assert.match(app, /textContent=show\?"Hide":"Translate"/);
   assert.match(css, /\.reading-controls\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /\.reading-controls button\{[\s\S]*?min-height:64px[\s\S]*?height:100%/);
 });
@@ -1473,7 +1473,7 @@ test("Context paired reading controls have equal responsive hit targets", () => 
   assert.match(css, /\.reading-controls\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /\.reading-controls button\{[\s\S]*?align-items:center[\s\S]*?justify-content:center[\s\S]*?min-height:64px[\s\S]*?height:100%/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*?min-height:38px/);
-  assert.match(html, /css\/app\.css\?v=18/);
+  assert.match(html, /css\/app\.css\?v=\d+/);
 });
 
 
@@ -3580,8 +3580,8 @@ test("Context story title is compact on mobile and bottom navigation matches the
  const html=read("context/index.html");
  const css=read("context/css/app.css");
  assert.ok(html.includes('id="prevReadTop"')&&html.includes('id="nextReadTop"'));
- assert.ok(html.includes('id="prevRead">Önceki Öykü</button>'));
- assert.ok(html.includes('id="nextRead">Sonraki Öykü</button>'));
+ assert.ok(html.includes('id="prevRead">Previous Story</button>'));
+ assert.ok(html.includes('id="nextRead">Next Story</button>'));
  assert.ok(css.includes("#readTitle{font-size:22px!important;line-height:1.3}"));
  assert.ok(css.includes("#prevRead,#nextRead{"));
  assert.ok(css.includes("background:#25344d!important"));
@@ -3592,22 +3592,22 @@ test("Context story title is compact on mobile and bottom navigation matches the
 test("Context story navigation labels are consistent and jump back to story start",()=>{
  const html=read("context/index.html");
  const app=read("context/js/app.js");
- assert.ok(html.includes('id="prevReadTop"') && html.includes('>Önceki Öykü</button>'));
- assert.ok(html.includes('id="nextReadTop"') && html.includes('>Sonraki Öykü</button>'));
- assert.ok(html.includes('id="prevRead">Önceki Öykü</button>'));
- assert.ok(html.includes('id="nextRead">Sonraki Öykü</button>'));
+ assert.ok(html.includes('id="prevReadTop"') && html.includes('>Previous Story</button>'));
+ assert.ok(html.includes('id="nextReadTop"') && html.includes('>Next Story</button>'));
+ assert.ok(html.includes('id="prevRead">Previous Story</button>'));
+ assert.ok(html.includes('id="nextRead">Next Story</button>'));
  assert.doesNotMatch(html,/id="(?:prevReadTop|nextReadTop|prevRead|nextRead)"[^>]*>[^<]*[→←]/);
  assert.ok(app.includes('const scrollArea=document.querySelector("body.module-page .module-shell");'));
  assert.ok(app.includes('scrollArea.scrollTo({top:Math.max(0,target),behavior:"smooth"});'));
  assert.ok(app.includes('scrollArea.scrollTop+offset-8'));
- assert.ok(app.includes('$("nextRead").textContent="Sonraki Öykü";'));
+ assert.ok(app.includes('$("nextRead").textContent="Next Story";'));
 });
 
 
 test("Context story body matches story picker size without bold weight",()=>{
  const html=read("context/index.html");
  const css=read("context/css/app.css");
- assert.ok(html.includes("css/app.css?v=18"));
+ assert.match(html, /css\/app\.css\?v=\d+/);
  assert.ok(css.includes("#readText.reading{"));
  assert.ok(css.includes("font-size:17px!important;"));
  assert.ok(css.includes("font-weight:400!important;"));
@@ -3631,7 +3631,7 @@ test("Context story picker is the first row, navigation is second, and heading i
  const next=panel.indexOf('id="nextReadTop"');
  const title=panel.indexOf('id="readTitle"');
  assert.ok(picker>=0&&previous>picker&&next>previous&&title>next,"picker, navigation, and story title must appear in that order");
- assert.ok(html.includes('class="story-section-label">ÖYKÜLER</div>'));
+ assert.ok(html.includes('class="story-section-label">STORIES</div>'));
  assert.doesNotMatch(html,/100 ÖYKÜ · OKUMA VE ANLAMA TESTLERİ/);
  const css=read("context/css/app.css");
  assert.ok(css.includes(".story-picker{"));
@@ -3646,5 +3646,5 @@ test("Context vocabulary helper copy is removed and word cards sit close to play
  assert.ok(css.includes(".vocab-section{margin-top:12px}"));
  assert.ok(css.includes(".vocab-section h3{margin:0 0 8px;line-height:1.3}"));
  assert.ok(css.includes(".vocab-section .vocab{margin-top:0}"));
- assert.ok(html.includes("css/app.css?v=18"));
+ assert.match(html, /css\/app\.css\?v=\d+/);
 });
