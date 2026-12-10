@@ -164,6 +164,44 @@
   }
   body.context-page #storyQuestions .q { min-width: 0; }
   body.context-page #storyCheck { max-width: 320px; display: block; margin: 14px auto 0; }
+
+  /* Pathway: keep long-form teaching and assessment content within a comfortable reading measure. */
+  body.pathway-page #lessonTopicContent {
+    width: min(100%, 1040px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.pathway-page .detail > .quiz {
+    width: min(100%, 1040px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.pathway-page #quizQuestions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: start;
+  }
+  body.pathway-page #quizQuestions .q { min-width: 0; }
+
+  /* Context: three roomy vocabulary columns keep longer Turkish meanings legible on wide desktops. */
+  body.context-page .vocab {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 12px !important;
+  }
+  body.context-page .vocab-word {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-height: 92px;
+    text-align: left;
+  }
+  body.context-page .vocab-word span {
+    margin-top: 5px;
+    line-height: 1.45;
+  }
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {

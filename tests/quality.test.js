@@ -3801,8 +3801,12 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.lexis-page \.tabs \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.lexis-page \.tabs button \{[\s\S]*?font-size: 14px !important/);
   assert.match(desktopCss, /body\.home-page a\.home-app:last-child \{[\s\S]*?justify-self: center/);
+  assert.match(desktopCss, /body\.pathway-page #lessonTopicContent \{[\s\S]*?width: min\(100%, 1040px\)/);
+  assert.match(desktopCss, /body\.pathway-page #quizQuestions \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
+  assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=5/,
+    assert.match(read(file), /desktop-adaptation\.css\?v=6/,
       file + " must request the current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
