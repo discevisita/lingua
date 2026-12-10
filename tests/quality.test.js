@@ -830,7 +830,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Stories 1–80 vocabulary is grounded in each story and ordered by first appearance", () => {
+test("Context Stories 1–90 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
@@ -913,7 +913,17 @@ test("Context Stories 1–80 vocabulary is grounded in each story and ordered by
     ["suitcase", "realized", "someone else's", "You've got to be kidding me", "luggage", "baggage service desk", "I'm afraid", "explained", "staff member", "describe", "passenger", "exchange", "lobby", "both", "relieved"],
     ["call", "turned around", "touch", "free", "friendship", "familiar"],
     ["stopped working", "Sunday", "leave", "vegetables", "cooked", "suggested", "board game", "realized", "nearly", "as much as", "expected", "peaceful day"],
-    ["train station", "noticed", "confused", "somewhere", "too small", "That's very kind of you", "thanked her", "just as"]
+    ["train station", "noticed", "confused", "somewhere", "too small", "That's very kind of you", "thanked her", "just as"],
+    ["school trip", "museum", "guide", "shop sign", "great-grandfather", "exactly", "library", "surprised"],
+    ["main square", "narrow street", "realized", "owner", "past", "directions", "paper map"],
+    ["moved into", "upstairs", "knocked on their door", "explained", "moved from", "another", "same age as", "nearby"],
+    ["offered", "review", "neighborhood", "ingredients", "fresh", "fair", "main course", "thanked her", "honest", "decide", "book a table"],
+    ["teenager", "noticed", "around the corner", "same street", "both", "connection"],
+    ["pass by the window", "walking tour", "guide", "coastal town", "seafood dish", "expected", "waiter", "promised herself"],
+    ["passengers", "reached the gate", "gate", "announcement", "flight", "delayed", "because of", "information screen", "airline", "meal vouchers", "quiet", "delay", "until"],
+    ["another", "front door", "quietly", "photo album", "childhood", "spent the evening"],
+    ["traditional dishes", "community center", "at first", "worry", "recipe"],
+    ["arrived at", "reception", "searched", "booking", "surname", "entered under", "slightly different spelling", "Sorry about that", "No worries", "receptionist", "explained", "stayed calm", "thanked her", "upstairs"]
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
