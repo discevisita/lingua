@@ -8,9 +8,33 @@
 <title>PATHWAY | English Learning Platform</title>
 <link rel="stylesheet" href="./css/app.css?v=40">
 <link rel="stylesheet" href="../css/theme.css?v=30">
+<style>
+.pathway-back-rail{width:min(100%,1180px);min-height:38px;margin:0 auto 12px;padding:0 clamp(4px,1vw,12px);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pathway-rail-name{color:#f5f7ff;font-size:clamp(12px,1.25vw,16px);font-weight:850;letter-spacing:.13em;line-height:1.2;white-space:nowrap;text-decoration:none}
+.pathway-rail-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.pathway-rail-status{color:#aebbd1;font-size:11px;font-weight:650;letter-spacing:.04em;white-space:nowrap}
+.pathway-back-rail .global-back{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:6px 29px!important;border:1px solid #7186A8!important;border-radius:9px!important;background:#17243D!important;color:#f5f7ff!important;font-size:11px!important;font-weight:750!important;line-height:1.2;white-space:nowrap;position:relative!important;box-shadow:0 2px 7px rgba(0,0,0,.18)!important}
+.pathway-back-rail .global-back[hidden]{display:none!important}
+.pathway-back-rail .return-corner{position:absolute;display:flex;width:17px;height:17px;align-items:center;justify-content:center;pointer-events:none}
+.pathway-back-rail .return-corner svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:square;stroke-linejoin:miter}
+.pathway-back-rail .return-corner-left{top:8px;left:7px}
+.pathway-back-rail .return-corner-right{right:7px;bottom:8px}
+@media(max-width:370px){.pathway-back-rail{gap:5px;padding:0 4px}.pathway-rail-name{font-size:11px}.pathway-rail-status{font-size:10px}.pathway-back-rail .global-back{padding:6px 25px!important;font-size:10px!important}}
+</style>
 </head>
 <body>
 <a class="lingua-logo-slot" href="../" aria-label="LINGUA ana sayfasına dön"><img src="../lingua-logo.jpg" alt="LINGUA English Learning Platform"></a>
+<nav class="pathway-back-rail" aria-label="Pathway gezinme">
+ <a class="pathway-rail-name" href="./" aria-label="Pathway ana sayfasına dön">PATHWAY</a>
+ <div class="pathway-rail-actions">
+  <span class="pathway-rail-status" id="pathwayPageLabel" aria-live="polite">Seviyeler</span>
+  <button type="button" id="globalBackButton" class="global-back lingua-header-back" hidden>
+   <span class="return-corner return-corner-left" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span>
+   <span id="globalBackLabel">Önceki sayfa</span>
+   <span class="return-corner return-corner-right" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span>
+  </button>
+ </div>
+</nav>
 <main class="module-shell">
 <div class="course-grid" id="courseGrid"></div>
 <section class="panel detail" id="lessonDetail" aria-live="polite"></section>
@@ -19,6 +43,6 @@
 <script src="../shared/data/language-data.js?v=38"></script>
 <script src="../shared/core/learning-store.js?v=2"></script>
 <script src="../shared/core/american-speech.js?v=2"></script>
-<script src="./js/app.js?v=103"></script>
+<script src="./js/app.js?v=104"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));}</script>
 </body></html>
