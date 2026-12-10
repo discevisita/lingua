@@ -190,10 +190,12 @@ function navigateStory(delta){
  renderStory();
  const picker=$("storyPicker");
  if(picker)picker.value=String(state.read);
- const storyStart=document.querySelector(".story-section-label")||$("reading");
- if(storyStart){
-  const top=storyStart.getBoundingClientRect().top+window.scrollY-8;
-  window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+ const scrollArea=document.querySelector("body.module-page .module-shell");
+ const storyStart=scrollArea&&scrollArea.querySelector(".story-section-label");
+ if(scrollArea&&storyStart){
+  const offset=storyStart.getBoundingClientRect().top-scrollArea.getBoundingClientRect().top;
+  const target=scrollArea.scrollTop+offset-8;
+  scrollArea.scrollTo({top:Math.max(0,target),behavior:"smooth"});
  }
 }
 $("prevRead").onclick=()=>navigateStory(-1);
