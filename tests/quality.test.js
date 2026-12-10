@@ -3650,7 +3650,7 @@ test("Home visual locking cannot leak into Pathway, Lexis or Context", () => {
   const homeRules = css.slice(css.lastIndexOf("/* HOME ONLY: lock the page itself"));
   assert.ok(homeRules.includes("html:has(body.home-page)"));
   assert.doesNotMatch(homeRules, /body\\.(?:module-page|lexis-page|context-page|pathway-page)/);
-  assert.doesNotMatch(homeRules, /html(?::root)?\s*\{[^}]*overflow:hidden/s);
+  assert.doesNotMatch(homeRules, /html(?::root)?\\s*\\{[^}]*overflow:hidden/s);
   for (const file of ["pathway/index.html", "lexis/index.html", "context/index.html"]) {
     const html = read(file);
     assert.ok(!html.includes('class="home-page"'), file + " must not opt into home-only layout rules");
@@ -3749,7 +3749,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   }
 
   const desktopCss = read("css/desktop-adaptation.css");
-  const mediaQueries = [...desktopCss.matchAll(/@media\s*\\(([^)]*)\\)([^\{]*)\{/g)];
+  const mediaQueries = [...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{]*)\{/g)];
   assert.equal(mediaQueries.length, 2, "desktop adaptation should remain in its two explicit desktop breakpoints");
   for (const match of mediaQueries) {
     const condition = match[1] + match[2];
@@ -3758,6 +3758,6 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
     assert.match(condition, /pointer:\s*fine/);
   }
   assert.match(desktopCss, /object-position:\s*center 45% !important/);
-  assert.doesNotMatch(desktopCss, /@media\s*\\(max-width:/,
+  assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
 });
