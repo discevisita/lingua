@@ -3454,70 +3454,66 @@ test("All 22 A2 lessons render all 15 authored questions in the actual lesson-te
 test("All four LINGUA pages display the original logo in a full-width responsive top slot",()=>{
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   const html=read(file);
-  assert.match(html,/lingua-logo\\.jpg/);
-  assert.match(html,/class="lingua-logo-slot"><img/);
-  assert.match(html,/theme\\.css\\?v=30/);
+  assert.ok(html.includes("lingua-logo.jpg"));
+  assert.ok(html.includes('class="lingua-logo-slot"><img'));
+  assert.ok(html.includes("theme.css?v=30"));
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/width:100%;[\\s\\S]*?object-fit:cover/);
- assert.match(theme,/height:clamp\\(80\\.64px,14\\.4vw,158\\.4px\\)/);
- assert.match(theme,/height:clamp\\(74\\.88px,20\\.88vw,102\\.24px\\)/);
- assert.match(sw,/lingua-platform-v223/);
- assert.match(sw,/css\\/theme\\.css\\?v=30/);
+ assert.ok(theme.includes("width:100%")&&theme.includes("object-fit:cover"));
+ assert.ok(theme.includes("height:clamp(80.64px,14.4vw,158.4px)"));
+ assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
+ assert.ok(sw.includes("lingua-platform-v223"));
+ assert.ok(sw.includes("css/theme.css?v=30"));
 });
-
 
 test("Brand header contract is locked: exact shared logo dimensions and home navigation",()=>{
  const expected={"index.html":{href:"./",src:"./lingua-logo.jpg"},"pathway/index.html":{href:"../",src:"../lingua-logo.jpg"},"lexis/index.html":{href:"../",src:"../lingua-logo.jpg"},"context/index.html":{href:"../",src:"../lingua-logo.jpg"}};
- for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.match(html,/theme\\.css\\?v=30/);}
+ for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.ok(html.includes("theme.css?v=30"));}
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/width:100%;[\\s\\S]*?height:clamp\\(80\\.64px,14\\.4vw,158\\.4px\\)/);
- assert.match(theme,/height:clamp\\(74\\.88px,20\\.88vw,102\\.24px\\)/);
- assert.match(theme,/object-fit:cover;[\\s\\S]*?object-position:center 45%/);
- assert.match(theme,/\\.lingua-logo-slot\\{[\\s\\S]*?text-decoration:none/);
- assert.match(sw,/lingua-platform-v223/);
+ assert.ok(theme.includes("width:100%")&&theme.includes("height:clamp(80.64px,14.4vw,158.4px)"));
+ assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
+ assert.ok(theme.includes("object-fit:cover;")&&theme.includes("object-position:center 45%"));
+ assert.ok(theme.includes(".lingua-logo-slot{")&&theme.includes("text-decoration:none"));
+ assert.ok(sw.includes("lingua-platform-v223"));
 });
-
 
 test("All four LINGUA pages keep the logo visible while only the content area scrolls",()=>{
  const home=read("index.html"),lexis=read("lexis/index.html"),context=read("context/index.html"),pathway=read("pathway/index.html");
- assert.match(home,/<body class="home-page">/);
- assert.match(lexis,/<body class="module-page lexis-page">/);
- assert.match(context,/<body class="module-page context-page">/);
- for(const html of [home,lexis,context,pathway]) assert.match(html,/class="lingua-logo-slot"><img/);
- assert.match(home,/href="\\.\\/"/);
- for(const html of [lexis,context,pathway]) assert.match(html,/href="\\.\\.\\/"/);
+ assert.ok(home.includes('<body class="home-page">'));
+ assert.ok(lexis.includes('<body class="module-page lexis-page">'));
+ assert.ok(context.includes('<body class="module-page context-page">'));
+ for(const html of [home,lexis,context,pathway]) assert.ok(html.includes('class="lingua-logo-slot"><img'));
+ assert.ok(home.includes('href="./"'));
+ for(const html of [lexis,context,pathway]) assert.ok(html.includes('href="../"'));
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/body\\.home-page,[\\s\\S]*?body\\.module-page/);
- assert.match(theme,/position:fixed!important/);
- assert.match(theme,/overflow-y:auto!important/);
- assert.match(theme,/flex:0 0 auto!important/);
- assert.match(sw,/lingua-platform-v223/);
- assert.match(sw,/css\\/theme\\.css\\?v=30/);
+ assert.ok(theme.includes("body.home-page,")&&theme.includes("body.module-page"));
+ assert.ok(theme.includes("position:fixed!important"));
+ assert.ok(theme.includes("overflow-y:auto!important"));
+ assert.ok(theme.includes("flex:0 0 auto!important"));
+ assert.ok(sw.includes("lingua-platform-v223"));
+ assert.ok(sw.includes("css/theme.css?v=30"));
 });
-
 
 test("LEXIS keeps its shared logo fixed above an independently scrolling study area",()=>{
  const html=read("lexis/index.html"),theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(html,/<html lang="tr" class="lexis-document">/);
- assert.match(html,/<body class="module-page lexis-page">/);
- assert.match(html,/<a class="lingua-logo-slot" href="\.\.\/">);
- assert.match(html,/<main class="module-shell">/);
- assert.match(html,/theme\\.css\\?v=30/);
- assert.match(theme,/html\\.lexis-document[\\s\\S]*?overflow:hidden!important/);
- assert.match(theme,/body\\.lexis-page>\\.lingua-logo-slot[\\s\\S]*?flex:0 0 auto!important/);
- assert.match(theme,/body\\.lexis-page>main\\.module-shell[\\s\\S]*?overflow-y:auto!important/);
- assert.match(sw,/lingua-platform-v223/);
- assert.match(sw,/css\\/theme\\.css\\?v=30/);
+ assert.ok(html.includes('<html lang="tr" class="lexis-document">'));
+ assert.ok(html.includes('<body class="module-page lexis-page">'));
+ assert.ok(html.includes('<a class="lingua-logo-slot" href="../">'));
+ assert.ok(html.includes('<main class="module-shell">'));
+ assert.ok(html.includes("theme.css?v=30"));
+ assert.ok(theme.includes("html.lexis-document")&&theme.includes("overflow:hidden!important"));
+ assert.ok(theme.includes("body.lexis-page>.lingua-logo-slot")&&theme.includes("flex:0 0 auto!important"));
+ assert.ok(theme.includes("body.lexis-page>main.module-shell")&&theme.includes("overflow-y:auto!important"));
+ assert.ok(sw.includes("lingua-platform-v223"));
+ assert.ok(sw.includes("css/theme.css?v=30"));
 });
-
 
 test("All four LINGUA pages share the logo height reduced by a further 10 percent",()=>{
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/height:clamp\\(80\\.64px,14\\.4vw,158\\.4px\\)/);
- assert.match(theme,/height:clamp\\(74\\.88px,20\\.88vw,102\\.24px\\)/);
+ assert.ok(theme.includes("height:clamp(80.64px,14.4vw,158.4px)"));
+ assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
-  assert.match(read(file),/theme\\.css\\?v=30/);
- assert.match(sw,/lingua-platform-v223/);
- assert.match(sw,/css\\/theme\\.css\\?v=30/);
+  assert.ok(read(file).includes("theme.css?v=30"));
+ assert.ok(sw.includes("lingua-platform-v223"));
+ assert.ok(sw.includes("css/theme.css?v=30"));
 });
