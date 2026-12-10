@@ -3507,7 +3507,7 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
  assert.match(theme,/body\\.lexis-page>\\.lingua-logo-slot[\\s\\S]*?flex:0 0 auto!important/);
  assert.match(theme,/body\\.lexis-page>main\\.module-shell[\\s\\S]*?overflow-y:auto!important/);
  assert.match(sw,/lingua-platform-v223/);
- assert.match(sw,/css\\/theme\\.css\\?v=30/);
+ assert.ok(sw.includes("css/theme.css?v=30"));
 });
 
 
@@ -3518,5 +3518,5 @@ test("All four LINGUA pages share the logo height reduced by a further 10 percen
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
   assert.match(read(file),/theme\\.css\\?v=30/);
  assert.match(sw,/lingua-platform-v223/);
- assert.match(sw,/css\\/theme\\.css\\?v=30/);
+ assert.ok(sw.includes("css/theme.css?v=30"));
 });
