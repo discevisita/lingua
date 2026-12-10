@@ -128,12 +128,12 @@ function renderQuestion(){
   q.a.forEach((option,j)=>{const b=document.createElement("button");b.type="button";b.className="option";b.dataset.answer=String(j);const savedAnswer=state.storyDrafts?.[state.read]?.[i];if(Number(savedAnswer)===j){b.classList.add("selected");b.setAttribute("aria-pressed","true");}else b.setAttribute("aria-pressed","false");b.textContent=option;b.addEventListener("click",()=>{box.querySelectorAll(".option").forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false");});b.classList.add("selected");b.setAttribute("aria-pressed","true");if(!state.storyDrafts)state.storyDrafts={};if(!Array.isArray(state.storyDrafts[state.read]))state.storyDrafts[state.read]=[];state.storyDrafts[state.read][i]=j;if(state.storyAttempts)delete state.storyAttempts[state.read];save();});box.append(b)});
   const feedback=document.createElement("div");feedback.className="feedback";feedback.id="storyFeedback"+i;feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");feedback.setAttribute("aria-atomic","true");feedback.setAttribute("aria-label","Soru "+(i+1)+" geri bildirimi");box.append(feedback);root.append(box);
  });
- $("storyFeedback").textContent="";$("storyFeedback").setAttribute("role","status");$("storyFeedback").setAttribute("aria-live","polite");$("storyCheck").disabled=false;$("storyCheck").textContent="Testi değerlendir";
+ $("storyFeedback").textContent="";$("storyFeedback").setAttribute("role","status");$("storyFeedback").setAttribute("aria-live","polite");$("storyCheck").disabled=false;$("storyCheck").textContent="Check Answers";
  const completed=state.storyResults?.[state.read];
  const attempt=state.storyAttempts?.[state.read];
  if(completed?.complete){
   $("storyFeedback").textContent="Kaydedilmiş sonuç: "+completed.correct+"/"+completed.total+" doğru · %"+completed.score;
-  $("storyCheck").disabled=true;$("storyCheck").textContent="Test tamamlandı";
+  $("storyCheck").disabled=true;$("storyCheck").textContent="Test Completed";
   root.querySelectorAll(".option").forEach(button=>button.disabled=true);
  }else if(attempt){
   $("storyFeedback").textContent="Son deneme: Doğru "+attempt.correct+" · Boş "+attempt.blank+" · Yanlış "+(attempt.wrong.length?attempt.wrong.join("; "):"Yok")+" · Kalan soruları yanıtlayıp tekrar değerlendir.";
@@ -165,7 +165,7 @@ $("storyCheck").onclick=()=>{
  state.levelTrack.correct=completedResults.reduce((n,x)=>n+(Number.isFinite(Number(x.correct))?Number(x.correct):Math.round((Number(x.score)||0)*(Number(x.total)||0)/100)),0);
  state.answered=state.levelTrack.answered;state.correct=state.levelTrack.correct;
  markTask("read");touch();save();
- $("storyCheck").disabled=true;$("storyCheck").textContent="Test tamamlandı";
+ $("storyCheck").disabled=true;$("storyCheck").textContent="Test Completed";
  $("storyQuestions").querySelectorAll(".option").forEach(b=>b.disabled=true);
 };
 $("nextRead").onclick=()=>{state.read=(state.read+1)%lessons.length;save();renderRead()};
