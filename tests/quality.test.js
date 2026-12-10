@@ -1047,10 +1047,10 @@ test("Context restores story answers and saves incomplete attempts without marki
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.match(read("context/index.html"), /app\.js\?v=18/);
+  assert.match(read("context/index.html"), /app\.js\?v=19/);
   const sw = read("sw.js");
   assert.ok(sw.includes("lingua-platform-v237"));
-  assert.match(sw, /context\/js\/app\.js\?v=18/);
+  assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
 
