@@ -3575,3 +3575,16 @@ test("Home visual locking cannot leak into Pathway, Lexis or Context", () => {
     assert.ok(!html.includes('class="home-page"'), file + " must not opt into home-only layout rules");
   }
 });
+
+
+test("Context story title is compact on mobile and bottom navigation matches the top standard",()=>{
+ const html=read("context/index.html");
+ const css=read("context/css/app.css");
+ assert.ok(html.includes('id="prevReadTop"')&&html.includes('id="nextReadTop"'));
+ assert.match(html,/class="secondary context-story-nav" id="prevRead">Önceki<\/button>/);
+ assert.match(html,/class="secondary context-story-nav" id="nextRead">Sonraki<\/button>/);
+ assert.ok(css.includes("#readTitle{font-size:22px!important;line-height:1.3}"));
+ assert.ok(css.includes("#prevRead,#nextRead{"));
+ assert.ok(css.includes("background:#25344d!important"));
+ assert.ok(css.includes("min-height:38px"));
+});
