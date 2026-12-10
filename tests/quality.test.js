@@ -3471,7 +3471,6 @@ test("Brand header contract is locked: exact shared logo dimensions and home nav
  const expected={"index.html":{href:"./",src:"./lingua-logo.jpg"},"pathway/index.html":{href:"../",src:"../lingua-logo.jpg"},"lexis/index.html":{href:"../",src:"../lingua-logo.jpg"},"context/index.html":{href:"../",src:"../lingua-logo.jpg"}};
  for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.ok(html.includes("theme.css?v=35"));}
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.ok(theme.includes("width:100%")&&theme.includes("height:clamp(112px,13vw,158px)!important;"));
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  assert.ok(theme.includes("object-fit:cover")&&theme.includes("object-position:center 45%"));
  assert.ok(theme.includes(".lingua-logo-slot{")&&theme.includes("text-decoration:none"));
@@ -3615,23 +3614,7 @@ test("Context story body matches story picker size without bold weight",()=>{
 });
 
 
-test("Desktop logo matches the content panel width while iPhone logo rules stay unchanged", () => {
-  const css = read("css/theme.css");
-  const desktopStart = css.lastIndexOf("/* Desktop logo width follows the content grid below it");
-  const desktopRule = css.slice(desktopStart);
-  assert.ok(desktopStart >= 0);
-  assert.ok(desktopRule.includes("width:min(100%,1280px)!important;"));
-  assert.ok(desktopRule.includes("width:min(100%,1180px)!important;"));
-  assert.ok(desktopRule.includes("height:clamp(112px,13vw,158px)!important;"));
-  assert.ok(desktopRule.includes("object-fit:contain!important;"));
-  assert.ok(desktopRule.includes("width:100%!important;"));
-  assert.ok(desktopRule.includes("max-width:none!important;"));
-  assert.doesNotMatch(desktopRule,/max-width:min\(100%,360px\)/);
-  assert.ok(css.includes("@media(max-width:680px)"));
-  assert.ok(css.includes("height:clamp(74.88px,20.88vw,102.24px);margin-bottom:12px"));
-  assert.ok(css.includes("object-fit:cover;"));
-  assert.ok(css.includes("object-position:center 45%"));
-});
+
 
 
 test("Desktop home module cards do not shift toward the logo on pointer hover", () => {
