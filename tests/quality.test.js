@@ -722,7 +722,7 @@ test("Context train dialogue answers match the revised US route", () => {
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const story = window.A2_STORIES[34];
   assert.equal(story.questions[2].q, "Which track should the passenger use?");
-  assert.equal(story.questions[4].a[story.questions[4].c], "Get off at the next station");
+  assert.equal(story.questions[4].a[story.questions[4].c], "At the next station");
   assert.equal(story.questions[6].q, "What does the staff member say about the current ticket?");
   assert.match(story.text, /Boston/);
   assert.match(story.text, /Providence/);
@@ -1001,7 +1001,7 @@ test("Context questions are story-specific, complete, and balanced", () => {
   assert.equal(stories.reduce((sum, story) => sum + story.questions.length, 0), 1050, "Context should contain 1,050 questions");
   const stems = new Set();
   const answerCounts = [0, 0, 0];
-  for (const story of stories) {
+  for (const [storyIndex, story] of stories.entries()) {
     assert.ok(story.title && story.text && story.tr, "each story needs title, English text, and Turkish translation");
     assert.equal(story.questions.length, storyIndex < 100 ? 10 : 5, story.title + " has the expected question count");
     for (const question of story.questions) {
