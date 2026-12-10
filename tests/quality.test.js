@@ -607,6 +607,7 @@ test("Context story-comprehension questions have valid answer indexes and explan
   const answerPositions = [0, 0, 0];
   for (const [storyIndex, story] of stories.entries()) {
     const questions = story.questions;
+    const storyAnswerPositions = [0, 0, 0];
     if (!Array.isArray(questions) || questions.length < 3) {
       failures.push("Story " + (storyIndex + 1) + ": fewer than 3 questions");
       continue;
@@ -623,10 +624,12 @@ test("Context story-comprehension questions have valid answer indexes and explan
         const normalized = options.map(x => x.trim().toLocaleLowerCase("en-US"));
         if (new Set(normalized).size !== normalized.length) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": duplicate options");
         if (!Number.isInteger(Number(q.c)) || Number(q.c) < 0 || Number(q.c) >= options.length) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": answer index out of range");
-        else if (options.length === 3) answerPositions[Number(q.c)]++;
+        else if (options.length === 3) { answerPositions[Number(q.c)]++; storyAnswerPositions[Number(q.c)]++; }
       }
       if (typeof q.why !== "string" || !q.why.trim()) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": missing explanation");
     });
+    if (questions.length !== 10) failures.push("Story " + (storyIndex + 1) + ": expected exactly 10 questions");
+    if (Math.max(...storyAnswerPositions) - Math.min(...storyAnswerPositions) > 1) failures.push("Story " + (storyIndex + 1) + ": correct answers are not balanced across A/B/C");
   }
   assert.deepEqual(failures, [], failures.slice(0, 30).join("\n"));
   assert.ok(Math.max(...answerPositions) - Math.min(...answerPositions) <= 1, "Context correct answers should be evenly distributed across three option positions");
