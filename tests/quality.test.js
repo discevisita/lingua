@@ -3598,7 +3598,7 @@ test("Context story navigation labels are consistent and jump back to story star
  assert.ok(html.includes('id="prevRead">Önceki Öykü</button>'));
  assert.ok(html.includes('id="nextRead">Sonraki Öykü</button>'));
  assert.doesNotMatch(html,/id="(?:prevReadTop|nextReadTop|prevRead|nextRead)"[^>]*>[^<]*[→←]/);
- assert.ok(app.includes('const storyStart=$(".story-section-label")||$("reading");'));
+ assert.ok(app.includes('const storyStart=document.querySelector(".story-section-label")||$("reading");'));
  assert.ok(app.includes('window.scrollTo({top:Math.max(0,top),behavior:"smooth"});'));
  assert.ok(app.includes('$("nextRead").textContent="Sonraki Öykü";'));
 });
