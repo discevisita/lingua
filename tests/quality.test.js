@@ -858,7 +858,7 @@ test("Context Stories 1–30 vocabulary is grounded in each story and ordered by
     ["regional team", "preparing", "presentation", "figures", "laptop", "meeting-room screen", "searched", "panic", "Sorry to bother you", "inbox", "went smoothly", "automatic"],
     ["cupboard", "at the back of", "drawer", "teenager", "next to", "saved his pocket money", "second-hand", "several miles", "surprised", "cycling", "weekend rides", "wet road"],
     ["hurried", "realized", "coins", "notice", "customer", "earlier", "turned around", "too much change", "with relief", "come up short"],
-    ["practiced carrying", "tray", "first shift", "breakfast rush", "mixed up", "nearly", "group the order slips by table number", "stayed nearby", "customer", "pleased"],
+    ["practiced carrying", "tray", "first shift", "breakfast rush", "mixed up", "nearly", "customer", "group the order slips by table number", "stayed nearby", "pleased"],
     ["purpose of your visit", "on vacation", "booking confirmation", "ticket", "Sunday", "main sights", "carrying", "expenses", "credit cards", "cash"],
     ["waiter", "reservation", "a table for two", "by the window", "still water", "recommend", "doesn't eat meat", "grilled", "vegetables", "fish", "vegetarian", "side salad", "without the sauce", "start with", "soup", "to share"],
     ["receptionist", "reservation", "double room", "breakfast included", "I'm afraid", "check-in", "That'd be great", "first floor", "check-out", "departure", "key card holder", "around the corner", "on your left"],
