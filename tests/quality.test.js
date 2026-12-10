@@ -3826,14 +3826,14 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
 
 test("Pathway and Context desktop reading measures improve legibility without changing mobile", () => {
   const desktopCss = read("css/desktop-adaptation.css");
-  assert.match(desktopCss, /body\\.context-page \\.reading,[\\s\\S]*?max-width: 820px !important/);
-  assert.match(desktopCss, /body\\.context-page \\.reading,[\\s\\S]*?font-size: 18px !important/);
-  assert.match(desktopCss, /body\\.pathway-page \\.lesson-explanation-window p \\{[\\s\\S]*?font-size: 16px !important/);
-  assert.match(desktopCss, /body\\.pathway-page \\.lesson-examples-window \\.sentence-example \\.sentence-en \\{[\\s\\S]*?font-size: 17px !important/);
-  assert.match(desktopCss, /body\\.pathway-page \\.lesson-examples-window \\.sentence-example \\.sentence-tr \\{[\\s\\S]*?font-size: 15px !important/);
-  assert.equal([...desktopCss.matchAll(/@media\\s*\\(([^)]*)\\)([^{}]*)\\{/g)].length, 2);
-  assert.doesNotMatch(desktopCss, /@media\\s*\\(max-width:/);
+  assert.match(desktopCss, /body\.context-page \.reading,[\s\S]*?max-width: 820px !important/);
+  assert.match(desktopCss, /body\.context-page \.reading,[\s\S]*?font-size: 18px !important/);
+  assert.match(desktopCss, /body\.pathway-page \.lesson-explanation-window p \{[\s\S]*?font-size: 16px !important/);
+  assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-en \{[\s\S]*?font-size: 17px !important/);
+  assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-tr \{[\s\S]*?font-size: 15px !important/);
+  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 2);
+  assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\\.css\\?v=7/);
+    assert.match(read(file), /desktop-adaptation\.css\?v=7/);
   }
 });
