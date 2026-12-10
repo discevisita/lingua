@@ -1,163 +1,172 @@
 /*
- * LINGUA desktop adaptation — derived from the published iPhone experience.
- * This layer is deliberately desktop-only. Do not move rules into mobile styles.
+ * LINGUA desktop adaptation — compact proportional layout.
+ * Derived from the canonical iPhone experience. Desktop-only; never alter mobile.
  */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   html, body { min-width: 0; }
+
   body.home-page,
   body.module-page,
   body.lexis-page {
-    padding-left: clamp(32px, 4vw, 72px) !important;
-    padding-right: clamp(32px, 4vw, 72px) !important;
+    padding: 14px clamp(18px, 2.4vw, 36px) !important;
   }
 
   body.home-page > .lingua-logo-slot,
   body.module-page > .lingua-logo-slot,
   body.lexis-page > .lingua-logo-slot {
-    width: min(100%, 760px) !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    width: min(100%, 580px) !important;
+    max-height: clamp(112px, 19vh, 168px) !important;
+    margin: 0 auto 8px !important;
+  }
+  body.home-page > .lingua-logo-slot img,
+  body.module-page > .lingua-logo-slot img,
+  body.lexis-page > .lingua-logo-slot img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: inherit !important;
+    object-fit: contain !important;
   }
 
   body.home-page > .home-shell {
-    width: min(100%, 1480px) !important;
+    width: min(100%, 1180px) !important;
     margin: 0 auto !important;
   }
   body.home-page .home-apps {
     width: 100% !important;
-    max-width: 1480px !important;
+    max-width: 1180px !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: clamp(22px, 2.2vw, 36px) !important;
+    gap: clamp(14px, 1.5vw, 22px) !important;
   }
   body.home-page a.home-app {
-    height: clamp(300px, 31vh, 390px) !important;
-    min-height: clamp(300px, 31vh, 390px) !important;
+    height: clamp(210px, 29vh, 285px) !important;
+    min-height: clamp(210px, 29vh, 285px) !important;
     max-height: none !important;
-    padding: clamp(28px, 2.8vw, 44px) clamp(22px, 2vw, 34px) !important;
-    border-radius: 28px !important;
+    padding: clamp(18px, 1.8vw, 26px) clamp(14px, 1.5vw, 22px) !important;
+    border-radius: 22px !important;
   }
   body.home-page .module-icon {
-    width: clamp(64px, 5vw, 82px) !important;
-    height: clamp(64px, 5vw, 82px) !important;
+    width: clamp(46px, 3.8vw, 62px) !important;
+    height: clamp(46px, 3.8vw, 62px) !important;
   }
-  body.home-page .home-app strong { font-size: clamp(30px, 2.4vw, 40px) !important; }
+  body.home-page .home-app strong { font-size: clamp(22px, 1.8vw, 29px) !important; }
   body.home-page .home-app p {
-    max-width: 460px !important;
-    font-size: clamp(16px, 1.2vw, 19px) !important;
-    line-height: 1.6 !important;
+    max-width: 360px !important;
+    font-size: clamp(13px, .95vw, 15px) !important;
+    line-height: 1.45 !important;
   }
   body.home-page .home-app-action {
-    width: min(100%, 300px) !important;
-    min-height: 54px !important;
-    font-size: 17px !important;
+    width: min(100%, 240px) !important;
+    min-height: 44px !important;
+    padding: 9px 12px !important;
+    font-size: 14px !important;
   }
   body.home-page .home-globe {
-    flex-basis: clamp(100px, 15vh, 190px) !important;
-    min-height: 100px !important;
-    margin-top: 24px !important;
+    flex-basis: clamp(48px, 8vh, 78px) !important;
+    min-height: 48px !important;
+    margin-top: 10px !important;
   }
 
   body.module-page > .module-shell {
-    width: min(100%, 1480px) !important;
-    max-width: 1480px !important;
+    width: min(100%, 1180px) !important;
+    max-width: 1180px !important;
     margin: 0 auto !important;
   }
 
-  /* Pathway: preserve the lesson flow; give the level and lesson cards room. */
-  body.pathway-page .course-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 18px !important;
-  }
+  /* Pathway: compact cards and restrained lesson typography. */
+  body.pathway-page .course-grid,
   body.pathway-page .course-grid.level-view {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
   }
   body.pathway-page .lesson-button {
-    min-height: 190px !important;
-    padding: 20px !important;
+    min-height: 148px !important;
+    padding: 15px !important;
   }
-  body.pathway-page .lesson-button h3 { font-size: 17px !important; }
-  body.pathway-page .lesson-button p { font-size: 14px !important; }
+  body.pathway-page .lesson-button h3 { font-size: 15px !important; }
+  body.pathway-page .lesson-button p { font-size: 12px !important; }
   body.pathway-page .detail,
   body.pathway-page .panel.detail {
-    padding: clamp(22px, 2.4vw, 36px) !important;
+    padding: clamp(16px, 1.8vw, 24px) !important;
   }
-  body.pathway-page .detail .detail-head h2 { font-size: 27px !important; }
+  body.pathway-page .detail .detail-head h2 { font-size: 22px !important; }
   body.pathway-page .detail .examples,
   body.pathway-page .detail .lesson-examples {
-    max-width: 1120px;
+    max-width: 980px;
     margin-left: auto;
     margin-right: auto;
   }
 
-  /* Lexis: keep the same six study areas and card interactions. */
+  /* Lexis: retain all six study areas, with compact controls and cards. */
   body.lexis-page > .module-shell {
-    width: min(100%, 1480px) !important;
-    max-width: 1480px !important;
+    width: min(100%, 1180px) !important;
+    max-width: 1180px !important;
     margin: 0 auto !important;
   }
   body.lexis-page .tabs {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    gap: 12px !important;
-    margin: 20px 0 24px !important;
+    gap: 8px !important;
+    margin: 12px 0 16px !important;
   }
   body.lexis-page .tabs button {
-    min-height: 58px !important;
-    padding: 12px 10px !important;
-    font-size: 14px !important;
-    line-height: 1.35 !important;
+    min-height: 44px !important;
+    padding: 8px 7px !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
   }
   body.lexis-page .word-search-panel,
   body.lexis-page .stats,
   body.lexis-page .card,
   body.lexis-page .actions,
   body.lexis-page .nav {
-    width: min(100%, 1040px);
+    width: min(100%, 900px);
     margin-left: auto;
     margin-right: auto;
   }
-  body.lexis-page .word-search-panel { margin-top: 18px; }
-  body.lexis-page .inner { height: 360px; }
-  body.lexis-page .word { font-size: 30px; }
-  body.lexis-page .meaning { font-size: 30px; }
-  body.lexis-page .example { font-size: 20px; }
-  body.lexis-page .semantic-filter-panel { max-width: 1040px; }
+  body.lexis-page .word-search-panel { margin-top: 12px; }
+  body.lexis-page .inner { height: 300px; }
+  body.lexis-page .word { font-size: 25px; }
+  body.lexis-page .meaning { font-size: 25px; }
+  body.lexis-page .example { font-size: 17px; }
+  body.lexis-page .semantic-filter-panel { max-width: 900px; }
 
-  /* Context: retain the reading → translation → vocabulary → quiz sequence. */
+  /* Context: narrower reading measure and denser vocabulary/quiz layout. */
   body.context-page > .module-shell {
-    width: min(100%, 1320px) !important;
-    max-width: 1320px !important;
+    width: min(100%, 1120px) !important;
+    max-width: 1120px !important;
     margin: 0 auto !important;
   }
   body.context-page #reading > .panel {
-    padding: clamp(26px, 3vw, 44px) !important;
+    padding: clamp(18px, 2vw, 28px) !important;
   }
-  body.context-page #readTitle { font-size: clamp(28px, 2.2vw, 36px) !important; }
+  body.context-page #readTitle { font-size: clamp(23px, 1.8vw, 29px) !important; }
   body.context-page .reading,
   body.context-page .translation {
-    max-width: 1120px;
+    max-width: 940px;
     margin-left: auto;
     margin-right: auto;
-    font-size: 21px !important;
-    line-height: 1.85 !important;
-    padding: 22px 26px !important;
+    font-size: 17px !important;
+    line-height: 1.7 !important;
+    padding: 16px 18px !important;
   }
   body.context-page .vocab {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 9px !important;
   }
   body.context-page #storyQuestions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
+    column-gap: 18px;
     align-items: start;
   }
   body.context-page #storyQuestions .q { min-width: 0; }
-  body.context-page #storyCheck { max-width: 360px; display: block; margin: 20px auto 0; }
+  body.context-page #storyCheck { max-width: 320px; display: block; margin: 14px auto 0; }
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
-  body.lexis-page .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {
+  body.home-page .home-apps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body.home-page a.home-app { height: clamp(205px, 27vh, 255px) !important; min-height: clamp(205px, 27vh, 255px) !important; }
   body.pathway-page .course-grid,
   body.pathway-page .course-grid.level-view { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body.lexis-page .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   body.context-page .vocab { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
