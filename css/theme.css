@@ -190,3 +190,22 @@ body.lexis-page>main.module-shell{
   overscroll-behavior:contain!important;
   -webkit-overflow-scrolling:touch!important;
 }
+
+
+/* Desktop-only logo safeguard: show the complete brand artwork without cropping.
+   The existing mobile rules remain untouched below 680px. */
+@media(min-width:681px){
+  body.home-page .lingua-logo-slot,
+  body.module-page .lingua-logo-slot{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  body.home-page .lingua-logo-slot img,
+  body.module-page .lingua-logo-slot img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+}

@@ -31,3 +31,11 @@
 - Logo dosyası, boyutları, oranı, kırpması, konumu ve tıklanınca ana sayfaya dönme davranışı mevcut üst satır sözleşmesine tabidir. Ana sayfa kartları için yapılan değişiklikler logoyu yeniden boyutlandıramaz veya yerinden oynatamaz.
 - Bu sözleşmedeki ölçüler ve seçiciler `tests/quality.test.js` içinde otomatik denetlenir. Testler başarısızsa görsel değişiklik tamamlanmış veya yayına hazır sayılmaz.
 
+
+
+## Masaüstü ve iPhone logo koruma kuralı
+
+- Masaüstü (viewport genişliği 681px ve üzeri): Ana sayfa, Pathway, Lexis ve Context üst satırındaki .`lingua-logo-slot` görseli `object-fit:contain` ile bütünüyle gösterilir. Kitap, dünya ve LINGUA yazısının hiçbir bölümü kırpılamaz; görsel oranı bozulamaz.
+- iPhone/mobil (viewport genişliği 680px ve altı): Mevcut yayındaki logo yüksekliği, `object-fit:cover` davranışı, konumu ve tüm ölçüleri aynen korunur. Masaüstü düzeltmesi mobil CSS'e uygulanamaz.
+- Bu ayrım yalnızca `@media(min-width:681px)` kapsamındadır. Mobil görünümü etkileyen ortak seçici veya genel kural eklenemez.
+- Testler hem masaüstü `contain` kuralının varlığını hem de mobil `cover` kuralının korunmasını denetler. Herhangi bir mobil regresyon görülürse değişiklik geri alınır.
