@@ -190,7 +190,7 @@ function navigateStory(delta){
  renderStory();
  const picker=$("storyPicker");
  if(picker)picker.value=String(state.read);
- const storyStart=$(".story-section-label")||$("reading");
+ const storyStart=document.querySelector(".story-section-label")||$("reading");
  if(storyStart){
   const top=storyStart.getBoundingClientRect().top+window.scrollY-8;
   window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
