@@ -650,10 +650,10 @@ test("assessment results show only correct count, blank count, and wrong questio
 });
 
 test("all LINGUA pages share the same dark canvas, including iOS Safari overscroll", () => {
-  const pages = [["index.html",19],["lexis/index.html",19],["context/index.html",19],["pathway/index.html",19]];
-  for (const [file,version] of pages) {
+  const pages = ["index.html","lexis/index.html","context/index.html","pathway/index.html"];
+  for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v="+version), file + " must load the current shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=30), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -840,7 +840,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
-  assert.match(sw, /context\/css\/app\.css\?v=13/);
+  assert.match(sw, /context\/css\/app\.css\?v=14/);
   assert.ok(sw.includes("pathway/css/app.css?v=40"));
   assert.doesNotMatch(sw, /language-data\.js\?v=14|language-data\.js\?v=17|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
@@ -861,7 +861,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const [html,version] of [[read("index.html"),30],[read("lexis/index.html"),30],[read("context/index.html"),30],[read("pathway/index.html"),30]]) {
-    assert.ok(html.includes("theme.css?v="+version));
+    assert.ok(html.includes("theme.css?v=30));
   }
 });
 
