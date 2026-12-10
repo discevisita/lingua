@@ -3607,7 +3607,7 @@ test("Context story navigation labels are consistent and jump back to story star
 test("Context story body matches story picker size without bold weight",()=>{
  const html=read("context/index.html");
  const css=read("context/css/app.css");
- assert.ok(html.includes("css/app.css?v=15"));
+ assert.ok(html.includes("css/app.css?v=16"));
  assert.ok(css.includes("#readText.reading{"));
  assert.ok(css.includes("font-size:17px!important;"));
  assert.ok(css.includes("font-weight:400!important;"));
@@ -3621,4 +3621,19 @@ test("Desktop home module cards do not shift toward the logo on pointer hover", 
   const css = read("css/platform.css");
   assert.match(css, /@media\s*\(min-width:\s*681px\)\s*and\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)[\s\S]*?body\.home-page a\.home-app:hover,[\s\S]*?transform:none!important/);
   assert.match(css, /a\.home-app:hover\{transform:translateY\(-5px\);filter:brightness\(1\.12\)\}/);
+});
+
+test("Context story picker is the first row, navigation is second, and heading is simplified",()=>{
+ const html=read("context/index.html");
+ const panel=html.slice(html.indexOf('<section id="reading"'),html.indexOf('</section>',html.indexOf('<section id="reading"')));
+ const picker=panel.indexOf('id="storyPicker"');
+ const previous=panel.indexOf('id="prevReadTop"');
+ const next=panel.indexOf('id="nextReadTop"');
+ const title=panel.indexOf('id="readTitle"');
+ assert.ok(picker>=0&&previous>picker&&next>previous&&title>next,"picker, navigation, and story title must appear in that order");
+ assert.ok(html.includes('class="story-section-label">ÖYKÜLER</div>'));
+ assert.doesNotMatch(html,/100 ÖYKÜ · OKUMA VE ANLAMA TESTLERİ/);
+ const css=read("context/css/app.css");
+ assert.ok(css.includes(".story-picker{"));
+ assert.ok(css.includes(".story-top-navigation{"));
 });
