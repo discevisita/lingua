@@ -827,23 +827,36 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Story 1 vocabulary is grounded in the story and ordered by first appearance", () => {
+test("Context Stories 1–10 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
-  const story = window.A2_STORIES[0];
-  const expected = ["museum", "map", "station", "in a hurry", "got on", "by mistake", "wrong direction", "asked the driver", "get off", "next stop", "arrived at"];
-  assert.deepEqual(story.words.map(item => item[0]), expected);
-  let previous = -1;
-  for (const [index, item] of story.words.entries()) {
-    const position = story.text.toLocaleLowerCase("en-US").indexOf(item[0].toLocaleLowerCase("en-US"));
-    assert.ok(position >= 0, "Story 1 vocabulary item " + (index + 1) + " must appear in the English story: " + item[0]);
-    assert.ok(position > previous, "Story 1 vocabulary must follow first-appearance order: " + item[0]);
-    assert.ok(item[1] && item[1].trim(), "Story 1 vocabulary needs a Turkish meaning: " + item[0]);
-    previous = position;
+  const expectedByStory = [
+    ["museum", "map", "station", "in a hurry", "got on", "by mistake", "wrong direction", "asked the driver", "get off", "next stop", "arrived at"],
+    ["invited", "Sunday", "bakery", "You didn't have to", "even though", "at first", "board game", "cupboard", "by the time", "relaxed"],
+    ["checked into", "sunset", "key", "receptionist", "harbor", "tune", "unfamiliar"],
+    ["headache", "sore throat", "cough", "important meeting", "manager", "pharmacy", "fever", "pharmacist", "suggested", "plenty", "medicine", "canceled"],
+    ["second-hand", "perfectly", "expensive", "noticed", "button", "sewn inside", "folded", "address", "belonged to", "elderly woman", "immediately", "recognized", "given it away", "explained", "offered", "invited"],
+    ["stayed late", "by the time", "station", "was due", "realized", "ticket machine", "bank card", "panic", "cleaner", "nearby", "noticed", "explained what had happened", "caught the train", "coins", "I wanted to"],
+    ["moved into", "next door", "hallway", "offered to carry", "moved from", "nearby", "community center", "library", "evening classes"],
+    ["kitchen", "smaller apartment", "wooden spoon", "stove", "Sunday", "soup", "one more", "mentioned"],
+    ["wrong turn", "quiet", "behind", "beside", "museum", "folded", "hand-drawn", "route", "used bookstore", "travel diaries", "violinist"],
+    ["Sunday", "fruit", "cold drinks", "before noon", "table", "Actually", "by the end of"]
+  ];
+  for (const [storyIndex, expected] of expectedByStory.entries()) {
+    const story = window.A2_STORIES[storyIndex];
+    assert.deepEqual(story.words.map(item => item[0]), expected, "Story " + (storyIndex + 1) + " vocabulary list");
+    let previous = -1;
+    for (const [index, item] of story.words.entries()) {
+      const position = story.text.toLocaleLowerCase("en-US").indexOf(item[0].toLocaleLowerCase("en-US"));
+      assert.ok(position >= 0, "Story " + (storyIndex + 1) + " vocabulary item " + (index + 1) + " must appear in the English story: " + item[0]);
+      assert.ok(position > previous, "Story " + (storyIndex + 1) + " vocabulary must follow first-appearance order: " + item[0]);
+      assert.ok(item[1] && item[1].trim(), "Story " + (storyIndex + 1) + " vocabulary needs a Turkish meaning: " + item[0]);
+      previous = position;
+    }
+    assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
-  assert.equal(story.questions.length, 10);
-  assert.match(story.text, /wrong direction/);
 });
+
 
 test("Service worker cache matches current module assets and all entry points register it", () => {
   const sw = read("sw.js");
