@@ -14,3 +14,5 @@
 - Dört sayfanın logo alanı tıklanabilir ana sayfa bağlantısıdır. Ana sayfada hedef ./, alt sayfalarda ../ olur.
 - Logo boyutunu veya konumunu değiştirmek için kullanıcının açık talimatı gerekir.
 - tests/quality.test.js bu ölçüleri ve ana sayfa bağlantılarını korur. Test başarısızsa değişiklik tamamlanmış sayılmaz.
+
+- LEXIS için ek güvence: `html.lexis-document` kaydırmayı kök belgede kapatır; `body.lexis-page` sabit ekran çerçevesidir; yalnızca `main.module-shell` dikey kaydırılır. Logo, kaydırma alanının dışında kalır.
