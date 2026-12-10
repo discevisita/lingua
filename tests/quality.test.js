@@ -3485,8 +3485,8 @@ test("All four LINGUA pages keep the logo visible while only the content area sc
  assert.match(lexis,/<body class="module-page lexis-page">/);
  assert.match(context,/<body class="module-page context-page">/);
  for(const html of [home,lexis,context,pathway]) assert.match(html,/class="lingua-logo-slot"><img/);
- assert.match(home,/href="\\.\\/"/);
- for(const html of [lexis,context,pathway]) assert.match(html,/href="\\.\\.\\/"/);
+ assert.ok(home.includes('href="./"'));
+ for(const html of [lexis,context,pathway]) assert.ok(html.includes('href="../"'));
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.match(theme,/body\\.home-page,[\\s\\S]*?body\\.module-page/);
  assert.match(theme,/position:fixed!important/);
