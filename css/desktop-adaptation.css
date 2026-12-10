@@ -15,7 +15,8 @@
   body.module-page > .lingua-logo-slot,
   body.lexis-page > .lingua-logo-slot {
     width: min(100%, 1180px) !important;
-    height: clamp(105px, 14.5vh, 142.5px) !important;
+    aspect-ratio: 5.04 / 1 !important;
+    height: auto !important;
     max-height: none !important;
     margin: 0 auto 8px !important;
     overflow: hidden !important;
