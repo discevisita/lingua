@@ -91,3 +91,77 @@ html:has(body.home-page){height:100%!important;overflow:hidden!important;overscr
 body.home-page{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;overscroll-behavior:none!important}
 body.home-page>.lingua-logo-slot{position:relative!important;z-index:100!important;flex:0 0 auto!important;align-self:stretch!important}
 body.home-page>.home-shell{position:relative!important;isolation:isolate!important;flex:1 1 0!important;min-height:0!important;height:0!important;max-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;contain:paint!important;clip-path:inset(0)!important;touch-action:pan-y!important}
+
+
+/* HOME ONLY: lock the page itself; the three module cards remain equal and never scroll beneath the logo. */
+html:has(body.home-page){
+ position:fixed!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:100%!important;
+ overflow:hidden!important;
+ overscroll-behavior:none!important;
+}
+html:has(body.home-page) body.home-page{
+ position:fixed!important;
+ inset:0!important;
+ display:flex!important;
+ flex-direction:column!important;
+ width:100%!important;
+ height:100vh!important;
+ height:100dvh!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important;
+ overflow:hidden!important;
+ overscroll-behavior:none!important;
+}
+html:has(body.home-page) body.home-page>.lingua-logo-slot{
+ position:relative!important;
+ z-index:100!important;
+ flex:0 0 auto!important;
+ align-self:stretch!important;
+}
+html:has(body.home-page) body.home-page>.home-shell{
+ position:relative!important;
+ isolation:isolate!important;
+ display:flex!important;
+ flex:1 1 auto!important;
+ flex-direction:column!important;
+ min-height:0!important;
+ height:auto!important;
+ max-height:none!important;
+ overflow:hidden!important;
+ overscroll-behavior:none!important;
+ contain:paint!important;
+ clip-path:inset(0)!important;
+}
+html:has(body.home-page) .home-apps{
+ flex:0 0 auto!important;
+ align-items:stretch!important;
+}
+html:has(body.home-page) a.home-app{
+ height:clamp(220.5px,24.3vw,297px)!important;
+ min-height:clamp(220.5px,24.3vw,297px)!important;
+ max-height:clamp(220.5px,24.3vw,297px)!important;
+ flex:none!important;
+}
+@media(max-width:680px){
+ html:has(body.home-page) .home-apps{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-rows:171px!important;
+  gap:10px!important;
+ }
+ html:has(body.home-page) a.home-app{
+  height:171px!important;
+  min-height:171px!important;
+  max-height:171px!important;
+  padding:11.7px 16px 10.8px!important;
+ }
+ html:has(body.home-page) .home-globe{
+  flex:0 0 90px!important;
+  min-height:90px!important;
+  margin:16px -14px 0!important;
+ }
+}
