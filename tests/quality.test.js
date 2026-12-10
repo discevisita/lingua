@@ -981,7 +981,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
-  assert.match(sw, /context\/stories\.js\?v=45/);
+  assert.match(sw, /context\\/stories\\.js\\?v=46/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
   assert.ok(sw.includes("pathway/css/app.css?v=40"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
