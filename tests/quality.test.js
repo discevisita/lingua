@@ -607,6 +607,7 @@ test("Context story-comprehension questions have valid answer indexes and explan
   const answerPositions = [0, 0, 0];
   for (const [storyIndex, story] of stories.entries()) {
     const questions = story.questions;
+    const storyAnswerPositions = [0, 0, 0];
     if (!Array.isArray(questions) || questions.length < 3) {
       failures.push("Story " + (storyIndex + 1) + ": fewer than 3 questions");
       continue;
@@ -623,10 +624,12 @@ test("Context story-comprehension questions have valid answer indexes and explan
         const normalized = options.map(x => x.trim().toLocaleLowerCase("en-US"));
         if (new Set(normalized).size !== normalized.length) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": duplicate options");
         if (!Number.isInteger(Number(q.c)) || Number(q.c) < 0 || Number(q.c) >= options.length) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": answer index out of range");
-        else if (options.length === 3) answerPositions[Number(q.c)]++;
+        else if (options.length === 3) { answerPositions[Number(q.c)]++; storyAnswerPositions[Number(q.c)]++; }
       }
       if (typeof q.why !== "string" || !q.why.trim()) failures.push("Story " + (storyIndex + 1) + " Q" + (questionIndex + 1) + ": missing explanation");
     });
+    if (questions.length !== 10) failures.push("Story " + (storyIndex + 1) + ": expected exactly 10 questions");
+    if (Math.max(...storyAnswerPositions) - Math.min(...storyAnswerPositions) > 1) failures.push("Story " + (storyIndex + 1) + ": correct answers are not balanced across A/B/C");
   }
   assert.deepEqual(failures, [], failures.slice(0, 30).join("\n"));
   assert.ok(Math.max(...answerPositions) - Math.min(...answerPositions) <= 1, "Context correct answers should be evenly distributed across three option positions");
@@ -826,6 +829,37 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
     assert.ok(phrases.has(phrase), "Missing Lexis phrase: " + phrase);
   }
 });
+
+test("Context Stories 1–10 vocabulary is grounded in each story and ordered by first appearance", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
+  const expectedByStory = [
+    ["museum", "map", "station", "in a hurry", "got on", "by mistake", "wrong direction", "asked the driver", "get off", "next stop", "arrived at"],
+    ["invited", "Sunday", "bakery", "You didn't have to", "even though", "at first", "board game", "cupboard", "by the time", "relaxed"],
+    ["checked into", "sunset", "key", "receptionist", "harbor", "tune", "unfamiliar"],
+    ["headache", "sore throat", "cough", "important meeting", "manager", "pharmacy", "fever", "pharmacist", "suggested", "plenty", "medicine", "canceled"],
+    ["second-hand", "perfectly", "expensive", "noticed", "button", "sewn inside", "folded", "address", "belonged to", "elderly woman", "immediately", "recognized", "given it away", "explained", "offered", "invited"],
+    ["stayed late", "by the time", "station", "was due", "realized", "ticket machine", "bank card", "panic", "cleaner", "nearby", "noticed", "explained what had happened", "caught the train", "coins", "I wanted to"],
+    ["moved into", "next door", "hallway", "offered to carry", "moved from", "nearby", "community center", "library", "evening classes"],
+    ["kitchen", "smaller apartment", "wooden spoon", "stove", "Sunday", "soup", "one more", "mentioned"],
+    ["wrong turn", "quiet", "behind", "beside", "museum", "folded", "hand-drawn", "route", "used bookstore", "travel diaries", "violinist"],
+    ["Sunday", "fruit", "cold drinks", "before noon", "table", "Actually", "by the end of"]
+  ];
+  for (const [storyIndex, expected] of expectedByStory.entries()) {
+    const story = window.A2_STORIES[storyIndex];
+    assert.equal(JSON.stringify(story.words.map(item => item[0])), JSON.stringify(expected), "Story " + (storyIndex + 1) + " vocabulary list");
+    let previous = -1;
+    for (const [index, item] of story.words.entries()) {
+      const position = story.text.toLocaleLowerCase("en-US").indexOf(item[0].toLocaleLowerCase("en-US"));
+      assert.ok(position >= 0, "Story " + (storyIndex + 1) + " vocabulary item " + (index + 1) + " must appear in the English story: " + item[0]);
+      assert.ok(position > previous, "Story " + (storyIndex + 1) + " vocabulary must follow first-appearance order: " + item[0]);
+      assert.ok(item[1] && item[1].trim(), "Story " + (storyIndex + 1) + " vocabulary needs a Turkish meaning: " + item[0]);
+      previous = position;
+    }
+    assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
+  }
+});
+
 
 test("Service worker cache matches current module assets and all entry points register it", () => {
   const sw = read("sw.js");
