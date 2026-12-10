@@ -864,7 +864,7 @@ test("Context Stories 1–40 vocabulary is grounded in each story and ordered by
     ["receptionist", "reservation", "double room", "breakfast included", "I'm afraid", "check-in", "That'd be great", "first floor", "check out", "departure", "key card holder", "around the corner", "on your left"],
     ["British Museum", "until", "traffic lights", "turn left", "cross at", "walk past", "opposite", "library", "nearby", "main entrance", "one more", "ticket", "in advance", "helpful", "Enjoy your visit"],
     ["passenger", "city center", "further out", "main sights", "covers", "the subway", "as soon as", "date you select", "station", "yellow reader", "platforms", "gate", "member of staff", "Got it"],
-    ["delayed", "flight", "connecting flight", "airline", "connection", "desk", "opposite", "gate", "one more"],
+    ["flight", "delayed", "connecting flight", "airline", "connection", "desk", "opposite", "gate", "one more"],
     ["check out", "receptionist", "flight", "until", "I'm afraid", "That'd be great", "charge", "small fee", "Could I leave my bags here?", "luggage room", "front desk"],
     ["a table for two", "by the window", "free", "at the back", "quieter", "two glasses of water"],
     ["nearest", "subway", "station", "get there", "turn right", "travel card", "ticket machines", "entrance", "contactless", "next to", "newsstand"],
