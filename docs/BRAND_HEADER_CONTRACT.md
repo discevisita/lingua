@@ -16,3 +16,18 @@
 - tests/quality.test.js bu ölçüleri ve ana sayfa bağlantılarını korur. Test başarısızsa değişiklik tamamlanmış sayılmaz.
 
 - LEXIS için ek güvence: `html.lexis-document` kaydırmayı kök belgede kapatır; `body.lexis-page` sabit ekran çerçevesidir; yalnızca `main.module-shell` dikey kaydırılır. Logo, kaydırma alanının dışında kalır.
+
+## Yayındaki ana sayfa görsel düzeni — değiştirilemez temel
+
+**Aşağıdaki kurallar, mevcut yayındaki ana sayfa görünümünün kalıcı tasarım sözleşmesidir. Yeni bir görsel düzenleme bu sözleşmeyi ancak kullanıcı açıkça yeni talimat verirse değiştirebilir.**
+
+- Ana sayfanın logo alanı ekranın üstünde sabit kalır. Sayfa gövdesi kaydırılmaz; logo altındaki ana sayfa içeriği kendi alanının dışına taşamaz ve kartlar logo alanının arkasına kayamaz.
+- Bu sabitleme ve kırpma kuralları yalnızca `body.home-page` kapsamındadır. Pathway, Lexis ve Context modüllerinin mevcut yerleşimi, kaydırma davranışı ve ders/çalışma alanları ana sayfa düzenlemesinden etkilenmez.
+- Ana sayfada PATHWAY, LEXIS ve CONTEXT olmak üzere üç modül kartı bulunur. Kartların sırası, isimleri, bağlantıları, ikonları ve mevcut mavi/mor/turkuaz görsel kimlikleri korunur.
+- Üç kart aynı satırda gösterildiğinde aynı yüksekliğe sahip olur. Mobil görünümde tek sütunda her kartın yüksekliği tam olarak 171px, satır yüksekliği de 171px olur. Masaüstü görünümde kart yüksekliği `clamp(220.5px,24.3vw,297px)` değeridir. Kartlar içerik uzunluğu nedeniyle birbirinden farklı boyuta dönüşemez.
+- Kartların mevcut kenarlık, arka plan gradyanı, köşe yuvarlaklığı, gölge, metin hiyerarşisi, eylem düğmesi ve ikon oranları korunur. Kartların metinleri ve işlevleri değiştirilirken kart eşitliği ve taşma kontrolü bozulamaz.
+- Ana sayfanın mevcut koyu mavi arka planı, dekoratif küre/ızgara görseli ve üç kartlı kompozisyonu korunur. Yeni görsel öğeler bu hiyerarşiyi veya kartların okunabilirliğini bozamaz.
+- Ana sayfa CSS kuralları `html:has(body.home-page)` ve `body.home-page` ile sınırlandırılır; genel `html`, `body`, `main` veya modül seçicileri üzerinden modül sayfalarına yan etki oluşturulmaz.
+- Logo dosyası, boyutları, oranı, kırpması, konumu ve tıklanınca ana sayfaya dönme davranışı mevcut üst satır sözleşmesine tabidir. Ana sayfa kartları için yapılan değişiklikler logoyu yeniden boyutlandıramaz veya yerinden oynatamaz.
+- Bu sözleşmedeki ölçüler ve seçiciler `tests/quality.test.js` içinde otomatik denetlenir. Testler başarısızsa görsel değişiklik tamamlanmış veya yayına hazır sayılmaz.
+
