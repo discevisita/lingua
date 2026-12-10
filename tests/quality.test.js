@@ -3500,7 +3500,7 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
  const html=read("lexis/index.html"),theme=read("css/theme.css"),sw=read("sw.js");
  assert.match(html,/<html lang="tr" class="lexis-document">/);
  assert.match(html,/<body class="module-page lexis-page">/);
- assert.match(html,/<a class="lingua-logo-slot" href="\.\.\/">);
+ assert.ok(html.includes('<a class="lingua-logo-slot" href="../">'));
  assert.match(html,/<main class="module-shell">/);
  assert.match(html,/theme\\.css\\?v=30/);
  assert.match(theme,/html\\.lexis-document[\\s\\S]*?overflow:hidden!important/);
