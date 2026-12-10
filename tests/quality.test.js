@@ -3463,7 +3463,7 @@ test("All four LINGUA pages display the original logo in a full-width responsive
  assert.match(theme,/height:clamp\\(80\\.64px,14\\.4vw,158\\.4px\\)/);
  assert.match(theme,/height:clamp\\(74\\.88px,20\\.88vw,102\\.24px\\)/);
  assert.match(sw,/lingua-platform-v223/);
- assert.match(sw,/css\\/theme\\.css\\?v=30/);
+ assert.ok(sw.includes("css/theme.css?v=30"));
 });
 
 
