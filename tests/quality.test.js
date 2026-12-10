@@ -830,7 +830,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Stories 1–50 vocabulary is grounded in each story and ordered by first appearance", () => {
+test("Context Stories 1–60 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
@@ -883,7 +883,17 @@ test("Context Stories 1–50 vocabulary is grounded in each story and ordered by
     ["breakfast included", "served", "first floor", "finish", "vegetarian options", "fruit", "white", "table"],
     ["checked into", "receptionist", "would you mind", "don't mind", "extra", "fifth floor", "free", "until", "booking"],
     ["sightseeing bus", "ticket", "include", "walking tour", "audio guide", "get off", "hop on and off", "past"],
-    ["customer", "driver's license", "insurance", "included", "full cover", "extra", "space"]
+    ["customer", "driver's license", "insurance", "included", "full cover", "extra", "space"],
+    ["suitcase", "Sorry about that", "medium-sized", "baggage receipt", "deliver", "as soon as", "reference number", "appreciate"],
+    ["vegetarian dishes", "waiter", "mushroom risotto", "cheese", "Parmesan", "made with", "vegetable stock", "contain", "meat", "nuts", "side salad", "dressing"],
+    ["receptionist", "Sorry about that", "housekeeping", "somewhere", "wait", "comfortable", "lounge", "breakfast included", "served", "call", "certainly"],
+    ["won't connect", "receptionist", "network", "Actually", "opens at six", "free"],
+    ["shopping center", "free", "main entrance", "turn right", "next to", "information desk", "accessible", "clearly", "marked"],
+    ["breakfast included", "waiter", "help yourself", "buffet", "vegetarian options", "yogurt", "cheese", "cooked vegetables", "table"],
+    ["would you mind", "whole building", "fountain", "closer together", "Got it", "one more", "That'd be great"],
+    ["laundry service", "receptionist", "wash", "iron", "option", "three hours", "express service", "certainly", "leave", "laundry bag"],
+    ["I'm afraid", "noisy", "receptionist", "a lot of traffic", "quieter", "sixth floor", "away from the road", "extra charge", "I appreciate it"],
+    ["laptop", "separate tray", "I'm afraid", "leave", "line", "international flights", "wait", "scanner", "Got it"]
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
