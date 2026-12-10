@@ -15,17 +15,20 @@
   body.module-page > .lingua-logo-slot,
   body.lexis-page > .lingua-logo-slot {
     width: min(88vw, 900px) !important;
+    aspect-ratio: 3.4 / 1 !important;
     height: auto !important;
     max-height: none !important;
     margin: 0 auto 8px !important;
+    overflow: hidden !important;
   }
   body.home-page > .lingua-logo-slot img,
   body.module-page > .lingua-logo-slot img,
   body.lexis-page > .lingua-logo-slot img {
     width: 100% !important;
-    height: auto !important;
+    height: 100% !important;
     max-height: none !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
+    object-position: center center !important;
   }
 
   body.home-page > .home-shell {
