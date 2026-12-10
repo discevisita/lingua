@@ -81,3 +81,13 @@ a.home-app{min-height:clamp(220.5px,24.3vw,297px);padding:clamp(16.2px,1.8vw,25.
  .home-globe{flex:none;min-height:90px;margin:16px -14px 0}
 }
 @media(max-height:740px) and (min-width:681px){a.home-app{min-height:230px}.home-globe{flex-basis:90px;min-height:90px}}
+
+
+/* HOME ONLY: clip the independently scrolling content below the persistent logo. */
+@supports (overflow: clip){
+ html:has(body.home-page){height:100%!important;min-height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+}
+html:has(body.home-page){height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+body.home-page{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;overscroll-behavior:none!important}
+body.home-page>.lingua-logo-slot{position:relative!important;z-index:100!important;flex:0 0 auto!important;align-self:stretch!important}
+body.home-page>.home-shell{position:relative!important;isolation:isolate!important;flex:1 1 0!important;min-height:0!important;height:0!important;max-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;contain:paint!important;clip-path:inset(0)!important;touch-action:pan-y!important}
