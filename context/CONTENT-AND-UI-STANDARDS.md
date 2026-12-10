@@ -58,3 +58,12 @@ Do not reintroduce Turkish labels or create competing synonyms for these control
 - Verify canonical UI labels and logo/visual consistency.
 - Run the relevant data-integrity, rendering, and interaction tests.
 - Report test failures accurately; do not describe a change as fully validated unless the relevant checks pass.
+
+## 8. Desktop adaptation and visual parity
+- Treat the approved mobile experience as the visual reference for the desktop experience.
+- Preserve the same brand identity, logo artwork, navy background, color palette, typography hierarchy, component shapes, button treatments, labels, and content order.
+- Adapt only the desktop presentation to desktop criteria: use the available width intentionally, maintain readable line lengths, align content consistently, and use balanced spacing and grids where they improve desktop usability.
+- Desktop adaptations must not introduce a competing visual identity or redesign the mobile reference.
+- Keep desktop-only rules isolated behind desktop media queries and appropriate fine-pointer/hover conditions.
+- Do not modify mobile styles, responsive rules, markup behavior, or logo treatment while implementing desktop adaptations.
+- Verify that the desktop stylesheet is loaded by the relevant pages and that its desktop rules do not match mobile viewport conditions.
