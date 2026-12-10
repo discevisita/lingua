@@ -109,7 +109,7 @@ function renderStory(){
   if(!words.length)vocab.textContent="Bu hikâyenin kelime listesi yüklenemedi.";
  }catch(error){console.error("Kelime listesi çizilemedi:",error);vocab.textContent="Kelime listesi yüklenirken hata oluştu."}
  try{renderQuestion()}catch(error){console.error("Sorular çizilemedi:",error);$("storyQuestions").textContent="Sorular yüklenirken hata oluştu."}
- $("nextRead").textContent=state.read===lessons.length-1?"İlk öyküye dön":"Sonraki öykü →";
+ $("nextRead").textContent="Sonraki Öykü";
  
 }
 function getValidStoryQuestions(story){
