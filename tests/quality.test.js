@@ -830,7 +830,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Stories 1–30 vocabulary is grounded in each story and ordered by first appearance", () => {
+test("Context Stories 1–40 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
@@ -863,7 +863,17 @@ test("Context Stories 1–30 vocabulary is grounded in each story and ordered by
     ["waiter", "reservation", "a table for two", "by the window", "still water", "recommend", "doesn't eat meat", "grilled", "vegetables", "fish", "vegetarian", "side salad", "without the sauce", "start with", "soup", "to share"],
     ["receptionist", "reservation", "double room", "breakfast included", "I'm afraid", "check-in", "That'd be great", "first floor", "check out", "departure", "key card holder", "around the corner", "on your left"],
     ["British Museum", "until", "traffic lights", "turn left", "cross at", "walk past", "opposite", "library", "nearby", "main entrance", "one more", "ticket", "in advance", "helpful", "Enjoy your visit"],
-    ["passenger", "city center", "further out", "main sights", "covers", "the subway", "as soon as", "date you select", "station", "yellow reader", "platforms", "gate", "member of staff", "Got it"]
+    ["passenger", "city center", "further out", "main sights", "covers", "the subway", "as soon as", "date you select", "station", "yellow reader", "platforms", "gate", "member of staff", "Got it"],
+    ["delayed", "flight", "connecting flight", "airline", "connection", "desk", "opposite", "gate", "one more"],
+    ["check out", "receptionist", "flight", "until", "I'm afraid", "That'd be great", "charge", "small fee", "Could I leave my bags here?", "luggage room", "front desk"],
+    ["a table for two", "by the window", "free", "at the back", "quieter", "two glasses of water"],
+    ["nearest", "subway", "station", "get there", "turn right", "travel card", "ticket machines", "entrance", "contactless", "next to", "newsstand"],
+    ["passenger", "got on", "wrong train", "get off", "next station", "ticket", "valid", "route", "track"],
+    ["weekend", "assistant", "both", "indoors", "explore", "old town", "river cruise", "That sounds good", "boat trip", "per person", "walking tour", "recommend", "booking", "online", "especially"],
+    ["customer", "return", "assistant", "too small", "try it on", "changing rooms", "at the back", "next to", "exchange", "receipt"],
+    ["customer", "cappuccino", "barista", "medium", "oat milk", "anything to eat", "cheese", "toasted", "free", "terrace"],
+    ["customer", "headache", "recommend", "pharmacist", "allergies", "options", "label", "instructions", "before driving", "nearby", "medical center"],
+    ["passenger", "gate", "boarding", "fifteen minutes", "straight ahead", "take the escalator", "boarding pass", "opposite"]
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
