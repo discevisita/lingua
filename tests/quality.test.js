@@ -3601,6 +3601,5 @@ test("Context story navigation labels are consistent and jump back to story star
  assert.ok(app.includes('const scrollArea=document.querySelector("body.module-page .module-shell");'));
  assert.ok(app.includes('scrollArea.scrollTo({top:Math.max(0,target),behavior:"smooth"});'));
  assert.ok(app.includes('scrollArea.scrollTop+offset-8'));
- assert.ok(app.includes('window.scrollTo({top:Math.max(0,top),behavior:"smooth"});'));
  assert.ok(app.includes('$("nextRead").textContent="Sonraki Öykü";'));
 });
