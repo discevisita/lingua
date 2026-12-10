@@ -35,8 +35,8 @@
 
 ## Masaüstü ve iPhone logo koruma kuralı
 
-- Masaüstü (viewport genişliği 681px ve üzeri): Logo görseli üst satırın tamamını soldan sağa doldurur. `object-fit:fill` kullanılır; görsel yatay ve dikey yönde alanı kaplar, kenarlarda boşluk veya kırpılma bırakmaz.
-
-- iPhone/mobil (viewport genişliği 680px ve altı): Mevcut yayındaki logo yüksekliği, `object-fit:cover` davranışı, konumu ve tüm ölçüleri aynen korunur. Masaüstü düzeltmesi mobil CSS'e uygulanamaz.
+- Masaüstü (viewport genişliği 681px ve üzeri): Ana sayfada logo alanı modül kartlarının kapsayıcı genişliğiyle (en fazla 1280px), Pathway, Lexis ve Context sayfalarında ise ders/içerik alanıyla (en fazla 1180px) aynı genişlikte ve ortalıdır. Üst logo ile altındaki içerik aynı sol ve sağ hizaya oturur.
+- Masaüstünde logo görseli `object-fit:contain` ile kendi oranı korunarak bütünüyle gösterilir; ekran kenarlarına taşmaz, kırpılmaz ve esnetilmez.
+- iPhone/mobil (viewport genişliği 680px ve altı): Mevcut yayındaki logo yüksekliği, genişliği, konumu ve `object-fit:cover` davranışı aynen korunur. Masaüstü düzeltmesi mobil CSS'e uygulanamaz.
 - Bu ayrım yalnızca `@media(min-width:681px)` kapsamındadır. Mobil görünümü etkileyen ortak seçici veya genel kural eklenemez.
-- Testler hem masaüstü `contain` kuralının varlığını hem de mobil `cover` kuralının korunmasını denetler. Herhangi bir mobil regresyon görülürse değişiklik geri alınır.
+- Testler masaüstü hizalama/contain kuralını ve mobil cover kuralının korunmasını denetler.
