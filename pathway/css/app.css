@@ -141,7 +141,7 @@ body{padding:16px;background:radial-gradient(circle at top,#202a42,#10131b 58%);
 .course-grid.level-view{align-items:stretch;align-content:start;grid-auto-rows:max-content;gap:12px!important;padding:14px 12px 24px!important}
 .course-grid.level-view .lesson-button{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
- height:auto!important;min-height:184px!important;max-height:none!important;
+ height:auto!important;min-height:160px!important;max-height:none!important;
  padding:13px!important;box-sizing:border-box!important;min-width:0!important;
  overflow:hidden!important;border-radius:16px!important;
 }
@@ -518,7 +518,7 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-flow: row !important;
-    grid-auto-rows: minmax(184px, auto) !important;
+    grid-auto-rows: minmax(160px, auto) !important;
     align-items: stretch !important;
     align-content: start !important;
     column-gap: 14px !important;
@@ -535,7 +535,7 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
     min-width: 0 !important;
     max-width: 100% !important;
     height: 100% !important;
-    min-height: 184px !important;
+    min-height: 160px !important;
     margin: 0 !important;
     box-sizing: border-box !important;
   }
