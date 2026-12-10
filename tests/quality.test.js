@@ -830,7 +830,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Stories 1–90 vocabulary is grounded in each story and ordered by first appearance", () => {
+test("Context Stories 1–100 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
@@ -923,7 +923,17 @@ test("Context Stories 1–90 vocabulary is grounded in each story and ordered by
     ["passengers", "reached the gate", "gate", "announcement", "flight", "delayed", "because of", "information screen", "airline", "meal vouchers", "quiet", "delay", "until"],
     ["another", "front door", "quietly", "photo album", "childhood", "spent the evening"],
     ["traditional dishes", "community center", "at first", "worry", "recipe"],
-    ["arrived at", "reception", "searched", "booking", "surname", "entered under", "slightly different spelling", "Sorry about that", "No worries", "receptionist", "explained", "stayed calm", "thanked her", "upstairs"]
+    ["arrived at", "reception", "searched", "booking", "surname", "entered under", "slightly different spelling", "Sorry about that", "No worries", "receptionist", "explained", "stayed calm", "thanked her", "upstairs"],
+    ["art gallery", "wait", "beside", "street musician", "used to", "recorded a short video", "straight away"],
+    ["improve", "frustrated", "practiced", "confident", "earlier"],
+    ["countryside", "straight away", "path", "exactly what", "stone bridge"],
+    ["offered", "another", "away from", "responsibilities", "decide", "straight away", "in the end", "accepted", "offer", "at first", "fitted", "nervous", "change"],
+    ["doorbell rang", "family friend", "earlier than expected", "quite", "cooked", "journey", "ordinary"],
+    ["small business", "online", "honest feedback", "order", "safely"],
+    ["abroad", "wallet", "boarding pass", "leave", "behind", "during the flight", "looked through", "quiet", "coastlines", "best part"],
+    ["both", "photography course", "organizer", "another", "I'm afraid", "Actually", "different", "to share", "in the end"],
+    ["straight away", "expensive", "spent in a small village", "local family", "traditions", "plenty", "taught her more about", "everyday life", "hospitality", "guidebook"],
+    ["future self", "another", "somewhere", "grateful for", "promised herself", "stay curious", "open to change", "worry"]
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
