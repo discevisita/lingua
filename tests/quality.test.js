@@ -830,7 +830,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Stories 1–100 vocabulary is grounded in each story and ordered by first appearance", () => {
+test("Context Stories 1–110 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
@@ -933,7 +933,17 @@ test("Context Stories 1–100 vocabulary is grounded in each story and ordered b
     ["abroad", "wallet", "boarding pass", "leave", "behind", "during the flight", "looked through", "quiet", "coastlines", "best part"],
     ["both", "photography course", "organizer", "another", "I'm afraid", "Actually", "different", "to share", "in the end"],
     ["straight away", "expensive", "spent in a small village", "local family", "traditions", "plenty", "taught her more about", "everyday life", "hospitality", "guidebook"],
-    ["future self", "another", "somewhere", "grateful for", "promised herself", "stay curious", "open to change", "worry"]
+    ["future self", "another", "somewhere", "grateful for", "promised herself", "stay curious", "open to change", "worry"],
+    ["call you back", "Nothing urgent", "straight away", "What's up?", "totally forgot", "Don't be late", "bring anything"],
+    ["packed", "a line out the door", "What can I get for you?", "to go", "a couple of minutes", "I'm running late", "Actually", "for here"],
+    ["It's your turn", "take turns", "You're right", "I completely forgot", "rolled up his sleeves", "That'd be great", "chores"],
+    ["How far are we?", "We're not going to make it", "parking lot", "around the corner", "You've got to be kidding me", "hurried", "Made it!"],
+    ["stopped by", "Have you got a minute?", "tracking page", "out for delivery", "by the end of the day", "give them a quick call", "I appreciate it"],
+    ["Have you seen a black wallet?", "Where did you last have it?", "groceries", "driver's license", "handed it in", "let out a breath", "cancel all his cards"],
+    ["Are we still on for Saturday?", "take a rain check", "No worries", "Family comes first", "Works for me", "book a table", "Coffee's on me"],
+    ["upstairs", "ignore it", "early start", "Sorry to bother you", "Would you mind turning it down a bit?", "I didn't realize", "turn it down"],
+    ["delivery", "Which apartment is it for?", "Sorry about that", "signed for it", "heavier than I expected", "It's here", "decent"],
+    ["coming over", "a bit late", "pick up", "I'm easy", "Got it", "On my way", "You didn't have to", "I wanted to"]
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
