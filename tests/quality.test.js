@@ -3471,7 +3471,7 @@ test("Brand header contract is locked: exact shared logo dimensions and home nav
  const expected={"index.html":{href:"./",src:"./lingua-logo.jpg"},"pathway/index.html":{href:"../",src:"../lingua-logo.jpg"},"lexis/index.html":{href:"../",src:"../lingua-logo.jpg"},"context/index.html":{href:"../",src:"../lingua-logo.jpg"}};
  for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.ok(html.includes("theme.css?v=30"));}
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/width:100%;[\\s\\S]*?height:clamp\\(80\\.64px,14\\.4vw,158\\.4px\\)/);
+ assert.ok(theme.includes("width:100%")&&theme.includes("height:clamp(80.64px,14.4vw,158.4px)"));
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  assert.ok(theme.includes("object-fit:cover")&&theme.includes("object-position:center 45%"));
  assert.ok(theme.includes(".lingua-logo-slot{")&&theme.includes("text-decoration:none"));
@@ -3516,7 +3516,7 @@ test("All four LINGUA pages share the logo height reduced by a further 10 percen
  assert.ok(theme.includes("height:clamp(80.64px,14.4vw,158.4px)"));
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
-  assert.match(read(file),/theme\\.css\\?v=30/);
+  assert.ok(read(file).includes("theme.css?v=30"));
  assert.match(sw,/lingua-platform-v223/);
  assert.ok(sw.includes("css/theme.css?v=30"));
 });
