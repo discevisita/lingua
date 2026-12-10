@@ -830,7 +830,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Stories 1–40 vocabulary is grounded in each story and ordered by first appearance", () => {
+test("Context Stories 1–50 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
@@ -858,7 +858,7 @@ test("Context Stories 1–40 vocabulary is grounded in each story and ordered by
     ["regional team", "preparing", "presentation", "figures", "laptop", "meeting-room screen", "searched", "panic", "Sorry to bother you", "inbox", "went smoothly", "automatic"],
     ["cupboard", "at the back of", "drawer", "teenager", "next to", "saved his pocket money", "second-hand", "several miles", "surprised", "cycling", "weekend rides", "wet road"],
     ["hurried", "realized", "coins", "notice", "customer", "earlier", "turned around", "too much change", "with relief", "come up short"],
-    ["practiced carrying", "tray", "first shift", "breakfast rush", "mixed up", "nearly", "customer", "group the order slips by table number", "stayed nearby", "pleased"],
+    ["practiced carrying", "tray", "first shift", "breakfast rush", "mixed up", "nearly", "group the order slips by table number", "stayed nearby", "customer", "pleased"],
     ["purpose of your visit", "on vacation", "booking confirmation", "ticket", "Sunday", "main sights", "carrying", "expenses", "credit cards", "cash"],
     ["waiter", "reservation", "a table for two", "by the window", "still water", "recommend", "doesn't eat meat", "grilled", "vegetables", "fish", "vegetarian", "side salad", "without the sauce", "start with", "soup", "to share"],
     ["receptionist", "reservation", "double room", "breakfast included", "I'm afraid", "check-in", "That'd be great", "first floor", "check out", "departure", "key card holder", "around the corner", "on your left"],
@@ -873,14 +873,32 @@ test("Context Stories 1–40 vocabulary is grounded in each story and ordered by
     ["customer", "return", "assistant", "too small", "try it on", "changing rooms", "at the back", "next to", "exchange", "receipt"],
     ["customer", "cappuccino", "barista", "medium", "oat milk", "anything to eat", "cheese", "toasted", "free", "terrace"],
     ["customer", "headache", "recommend", "pharmacist", "allergies", "options", "label", "instructions", "before driving", "nearby", "medical center"],
-    ["passenger", "gate", "boarding", "fifteen minutes", "straight ahead", "take the escalator", "boarding pass", "opposite"]
+    ["passenger", "gate", "boarding", "fifteen minutes", "straight ahead", "take the escalator", "boarding pass", "opposite"],
+    ["vegetarian options", "waiter", "mushroom risotto", "cheese", "Parmesan", "meat", "fish", "made with", "vegetable stock", "contain", "nut allergy", "kitchen", "appreciate"],
+    ["I'm here to check in", "receptionist", "I'm afraid", "quite", "thirty minutes", "No worries", "leave", "wait", "behind", "desk", "lounge", "next door", "call", "certainly"],
+    ["password", "receptionist", "clearly", "would you mind", "free", "lobby", "printer", "print", "boarding pass", "business center", "first floor", "helpful"],
+    ["would you mind", "stand", "clock tower", "angle", "to the left", "one more"],
+    ["customer", "driver's license", "automatic", "insurance", "included", "extra cover", "difference", "damaged", "parking lot"],
+    ["passenger", "number 24", "get off", "central market", "six stops", "one-way fare", "get on", "press", "stop button"],
+    ["breakfast included", "served", "first floor", "finish", "vegetarian options", "fruit", "white", "table"],
+    ["checked into", "receptionist", "would you mind", "don't mind", "extra", "fifth floor", "free", "until", "booking"],
+    ["sightseeing bus", "ticket", "include", "walking tour", "audio guide", "get off", "hop on and off", "past"],
+    ["customer", "driver's license", "insurance", "included", "full cover", "extra", "space"]
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
     assert.equal(JSON.stringify(story.words.map(item => item[0])), JSON.stringify(expected), "Story " + (storyIndex + 1) + " vocabulary list");
+    const storyTokens = story.text.toLocaleLowerCase("en-US").match(/[a-z0-9]+(?:'[a-z]+)?/g) || [];
     let previous = -1;
     for (const [index, item] of story.words.entries()) {
-      const position = story.text.toLocaleLowerCase("en-US").indexOf(item[0].toLocaleLowerCase("en-US"));
+      const phraseTokens = item[0].toLocaleLowerCase("en-US").match(/[a-z0-9]+(?:'[a-z]+)?/g) || [];
+      let position = -1;
+      for (let start = 0; start <= storyTokens.length - phraseTokens.length; start++) {
+        if (phraseTokens.every((token, offset) => storyTokens[start + offset] === token)) {
+          position = start;
+          break;
+        }
+      }
       assert.ok(position >= 0, "Story " + (storyIndex + 1) + " vocabulary item " + (index + 1) + " must appear in the English story: " + item[0]);
       assert.ok(position > previous, "Story " + (storyIndex + 1) + " vocabulary must follow first-appearance order: " + item[0]);
       assert.ok(item[1] && item[1].trim(), "Story " + (storyIndex + 1) + " vocabulary needs a Turkish meaning: " + item[0]);
