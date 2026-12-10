@@ -60,7 +60,7 @@ function stopStoryPlayback(){storySpeechRun++;if(window.LINGUA_SPEECH)window.LIN
 $("listenStory").onclick=()=>{
  const button=$("listenStory"),current=lessons[state.read%lessons.length];
  if(storySpeechButton===button){stopStoryPlayback();return;}
- stopStoryPlayback();storySpeechButton=button;button.textContent="Durdur";button.setAttribute("aria-pressed","true");
+ stopStoryPlayback();storySpeechButton=button;button.textContent="Stop";button.setAttribute("aria-pressed","true");
  if(current.audioFile){
    storyAudio=new Audio(current.audioFile);
    storyAudio.onended=()=>{if(storySpeechButton===button){button.textContent="Listen";button.setAttribute("aria-pressed","false");storySpeechButton=null;}};
