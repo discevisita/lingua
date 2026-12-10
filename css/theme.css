@@ -95,7 +95,7 @@ button:not(:disabled):active{transform:translateY(1px)}
   cursor:pointer;
   width:100%;
   max-width:none;
-  height:clamp(112px,20vw,220px);
+  height:clamp(89.6px,16vw,176px);
   margin:0 auto 16px;
   padding:0;
   overflow:hidden;
@@ -114,7 +114,7 @@ button:not(:disabled):active{transform:translateY(1px)}
   object-position:center 45%;
 }
 @media(max-width:680px){
-  .lingua-logo-slot{height:clamp(104px,29vw,142px);margin-bottom:12px}
+  .lingua-logo-slot{height:clamp(83.2px,23.2vw,113.6px);margin-bottom:12px}
 }
 
 
