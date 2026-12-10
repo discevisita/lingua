@@ -203,8 +203,8 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
   margin:0 0 14px;
 }
 .story-top-navigation .context-story-nav{
-  min-height:56px;
-  padding:10px 12px;
+  min-height:38px;
+  padding:5px 8px;
 }
 .story-section-label{
   margin:10px 0 10px;
@@ -215,7 +215,7 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 }
 @media(max-width:700px){
   .story-picker{min-height:58px;font-size:17px}
-  .story-top-navigation .context-story-nav{min-height:62px}
+  .story-top-navigation .context-story-nav{min-height:38px;padding:5px 8px}
 }
 
 
