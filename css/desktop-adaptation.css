@@ -14,16 +14,17 @@
   body.home-page > .lingua-logo-slot,
   body.module-page > .lingua-logo-slot,
   body.lexis-page > .lingua-logo-slot {
-    width: min(100%, 580px) !important;
-    max-height: clamp(112px, 19vh, 168px) !important;
+    width: min(88vw, 900px) !important;
+    height: auto !important;
+    max-height: none !important;
     margin: 0 auto 8px !important;
   }
   body.home-page > .lingua-logo-slot img,
   body.module-page > .lingua-logo-slot img,
   body.lexis-page > .lingua-logo-slot img {
     width: 100% !important;
-    height: 100% !important;
-    max-height: inherit !important;
+    height: auto !important;
+    max-height: none !important;
     object-fit: contain !important;
   }
 
