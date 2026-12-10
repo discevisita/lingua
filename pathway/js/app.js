@@ -1168,7 +1168,7 @@ function syncGlobalBack(){
  const currentLesson=activeLesson?lessons.find(x=>x.id===activeLesson):null;
  if(pageLabel){
   if(currentLesson){const sameLevel=lessons.filter(x=>x.level===currentLesson.level);pageLabel.textContent=currentLesson.level+"-"+(sameLevel.findIndex(x=>x.id===currentLesson.id)+1);}
-  else if(selectedLevel){pageLabel.textContent=selectedLevel+" Dersleri";}
+  else if(selectedLevel){pageLabel.textContent=selectedLevel;}
   else{pageLabel.textContent="Seviyeler";}
  }
  if(activeLesson){
@@ -1204,7 +1204,7 @@ function renderCourses(){
  const next=group.findIndex(x=>!progress[x.l.id]?.completed);
  const currentIndex=next<0?group.length-1:next;
  $("courseGrid").innerHTML=
- group.map(({l},i)=>{const p=progress[l.id]||{},isCurrent=next>=0&&i===currentIndex,pctLesson=p.completed?100:0,status=p.completed?"✓ Tamamlandı":isCurrent?"SIRADAKİ DERS":p.started?"Devam ediyor":"Başlanmadı";return '<button type="button" class="lesson-card lesson-button '+(p.completed?"completed ":"")+(isCurrent?"current":"")+'" data-open="'+l.id+'"><div class="lesson-top"><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span><span class="pill">'+l.level+'</span></div><h3>'+l.title+'</h3><p>'+(l.cardDescription||l.goal)+'</p><div class="lesson-top"><span class="meta">'+l.minutes+' dk · '+l.topics.length+' konu</span><span class="status">'+status+'</span></div><div class="lesson-progress"><span style="width:'+pctLesson+'%"></span></div></button>'}).join("");
+ group.map(({l},i)=>{const p=progress[l.id]||{},isCurrent=next>=0&&i===currentIndex,pctLesson=p.completed?100:0,status=p.completed?"✓ Tamamlandı":isCurrent?"SIRADAKİ DERS":p.started?"Devam ediyor":"Başlanmadı";return '<button type="button" class="lesson-card lesson-button '+(p.completed?"completed ":"")+(isCurrent?"current":"")+'" data-open="'+l.id+'"><div class="lesson-top"><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span><span class="pill">'+l.level+'</span></div><h3>'+l.title+'</h3><p>'+(l.cardDescription||l.goal)+'</p><div class="lesson-top"><span class="status">'+status+'</span></div><div class="lesson-progress"><span style="width:'+pctLesson+'%"></span></div></button>'}).join("");
  grid.scrollTop=0;
 }
 function closeLesson(){
