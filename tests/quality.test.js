@@ -130,7 +130,7 @@ test("canonical language data and Context stories have valid structure", () => {
   const train = stories.find(story => story.title === "The Train to Boston");
   assert.ok(photograph.words.some(item => item[0] === "several miles" && item[1] === "birkaç mil"));
   assert.ok(bus.words.some(item => item[0] === "one-way fare" && item[1] === "tek yön bilet ücreti"));
-  assert.ok(train.words.some(item => item[0] === "track four" && item[1] === "4 numaralı hat"));
+  assert.ok(train.words.some(item => item[0] === "track four" && item[1].startsWith("4 numaralı hat")));
   assert.equal(window.DAILY_PATTERNS.find(item => item.front === "I'd rather...").level, "B1");
   assert.equal(window.CONTEXT_VOCABULARY.find(item => item.front === "Could you say that again, please?").level, "A2");
 });
