@@ -3526,3 +3526,52 @@ test("All four LINGUA pages share the logo height reduced by a further 10 percen
  assert.match(sw,/lingua-platform-v228/);
  assert.ok(sw.includes("css/theme.css?v=30"));
 });
+
+test("Published home visual contract: fixed logo boundary and equal module cards", () => {
+  const html = read("index.html");
+  const css = read("css/platform.css");
+  const contract = read("docs/BRAND_HEADER_CONTRACT.md");
+  const cards = [
+    { name: "PATHWAY", className: "pathway-card", href: "./pathway/index.html", color: "#168dff" },
+    { name: "LEXIS", className: "lexis-card", href: "./lexis/index.html", color: "#a35bff" },
+    { name: "CONTEXT", className: "context-card", href: "./context/", color: "#00d5d9" }
+  ];
+
+  assert.ok(html.includes('<body class="home-page">'));
+  assert.ok(html.includes('<a class="lingua-logo-slot" href="./"'));
+  for (const card of cards) {
+    assert.ok(html.includes('class="home-app ' + card.className + '"'), card.name + " card class must remain stable");
+    assert.ok(html.includes('href="' + card.href + '"'), card.name + " destination must remain stable");
+    assert.ok(html.includes("<strong>" + card.name + "</strong>"), card.name + " title must remain visible");
+    assert.ok(css.includes("." + card.className + "{border-color:" + card.color), card.name + " visual identity must remain stable");
+  }
+
+  assert.ok(css.includes("html:has(body.home-page){"));
+  assert.ok(css.includes("html:has(body.home-page) body.home-page{"));
+  assert.ok(css.includes("position:fixed!important"));
+  assert.ok(css.includes("overflow:hidden!important"));
+  assert.ok(css.includes("html:has(body.home-page) body.home-page>.lingua-logo-slot"));
+  assert.ok(css.includes("z-index:100!important"));
+  assert.ok(css.includes("html:has(body.home-page) body.home-page>.home-shell"));
+  assert.ok(css.includes("clip-path:inset(0)!important"));
+  assert.ok(css.includes("height:clamp(220.5px,24.3vw,297px)!important"));
+  assert.ok(css.includes("min-height:clamp(220.5px,24.3vw,297px)!important"));
+  assert.ok(css.includes("max-height:clamp(220.5px,24.3vw,297px)!important"));
+  assert.ok(css.includes("grid-auto-rows:171px!important"));
+  assert.ok(css.includes("height:171px!important") && css.includes("min-height:171px!important") && css.includes("max-height:171px!important"));
+  assert.ok(css.includes(".home-globe{"));
+  assert.ok(contract.includes("Yayındaki ana sayfa görsel düzeni"));
+  assert.ok(contract.includes("yalnızca `body.home-page` kapsamındadır"));
+});
+
+test("Home visual locking cannot leak into Pathway, Lexis or Context", () => {
+  const css = read("css/platform.css");
+  const homeRules = css.slice(css.lastIndexOf("/* HOME ONLY: lock the page itself"));
+  assert.ok(homeRules.includes("html:has(body.home-page)"));
+  assert.doesNotMatch(homeRules, /body\\.(?:module-page|lexis-page|context-page|pathway-page)/);
+  assert.doesNotMatch(homeRules, /html(?::root)?\\s*\\{[^}]*overflow:hidden/s);
+  for (const file of ["pathway/index.html", "lexis/index.html", "context/index.html"]) {
+    const html = read(file);
+    assert.ok(!html.includes('class="home-page"'), file + " must not opt into home-only layout rules");
+  }
+});
