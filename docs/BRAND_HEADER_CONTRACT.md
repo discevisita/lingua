@@ -33,6 +33,16 @@
 
 
 
+## Değişmez ana kural: Masaüstü değişiklikleri iPhone sürümünü etkileyemez
+
+**Masaüstü sürümü için yapılacak hiçbir geliştirme, düzeltme, tasarım veya kod değişikliği iPhone sürümünün görünümünü, ölçülerini, yerleşimini, içeriğini, davranışını ya da işlevlerini değiştiremez.**
+
+- Masaüstü düzenlemeleri yalnızca açıkça masaüstüne ayrılmış medya sorguları ve seçiciler içinde yapılır; genel ve mobilde de geçerli CSS kurallarıyla masaüstü değişikliği yapılamaz.
+- iPhone/mobil CSS kuralları masaüstü çalışmasının parçası olarak değiştirilmez. Ortak HTML veya JavaScript değişikliği gerekiyorsa iPhone davranışının aynı kaldığı ayrıca test edilmeden birleştirilmez.
+- Her masaüstü değişikliği öncesinde ve sonrasında mobil/iPhone regresyon kontrolü yapılır. Mobil görünümde fark oluşursa değişiklik yayınlanmaz; önce mobil etkisi giderilir.
+- Bu koruma yalnızca logo için değil; tüm sayfalar, modüller, kartlar, düğmeler, kaydırma davranışları, yazı tipleri ve diğer arayüz öğeleri için geçerlidir.
+- Kullanıcının açıkça iPhone sürümünde değişiklik istemediği sürece iPhone sürümü değişmez. Masaüstü için verilen talimatlar iPhone'a uygulanamaz.
+
 ## Masaüstü ve iPhone logo koruma kuralı
 
 - Masaüstü (viewport genişliği 681px ve üzeri): Ana sayfada logo alanı modül kartlarının kapsayıcı genişliğiyle (en fazla 1280px), Pathway, Lexis ve Context sayfalarında ise ders/içerik alanıyla (en fazla 1180px) aynı genişlikte ve ortalıdır. Üst logo ile altındaki içerik aynı sol ve sağ hizaya oturur.
