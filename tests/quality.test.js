@@ -3730,3 +3730,34 @@ test("Context vocabulary helper copy is removed and word cards sit close to play
  assert.ok(css.includes(".vocab-section .vocab{margin-top:0}"));
  assert.match(html, /css\/app\.css\?v=\d+/);
 });
+
+test("desktop visual adaptation is isolated from mobile and loaded consistently", () => {
+  const pages = ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"];
+  for (const file of pages) {
+    const html = read(file);
+    const themeIndex = html.indexOf("../css/theme.css");
+    const desktopIndex = html.indexOf("desktop-adaptation.css");
+    assert.ok(desktopIndex >= 0, file + " must load the shared desktop adaptation stylesheet");
+    if (file === "index.html") {
+      assert.ok(html.indexOf("./css/theme.css") >= 0);
+      assert.ok(html.indexOf("desktop-adaptation.css") > html.indexOf("./css/theme.css"),
+        "home desktop overrides must load after the shared theme");
+    } else {
+      assert.ok(themeIndex >= 0 && desktopIndex > themeIndex,
+        file + " desktop overrides must load after the shared theme");
+    }
+  }
+
+  const desktopCss = read("css/desktop-adaptation.css");
+  const mediaQueries = [...desktopCss.matchAll(/@media\\s*\\(([^)]*)\\)([^\\{]*)\\{/g)];
+  assert.equal(mediaQueries.length, 2, "desktop adaptation should remain in its two explicit desktop breakpoints");
+  for (const match of mediaQueries) {
+    const condition = match[1] + match[2];
+    assert.match(condition, /min-width:\\s*1024px/);
+    assert.match(condition, /hover:\\s*hover/);
+    assert.match(condition, /pointer:\\s*fine/);
+  }
+  assert.match(desktopCss, /object-position:\\s*center 45% !important/);
+  assert.doesNotMatch(desktopCss, /@media\\s*\\(max-width:/,
+    "mobile breakpoints must not be added to the desktop-only stylesheet");
+});
