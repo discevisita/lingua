@@ -3624,3 +3624,10 @@ test("Desktop logo shows the complete artwork while mobile logo styling stays un
   assert.match(css, /@media\(max-width:680px\)\{[\s\S]*?\.lingua-logo-slot\{height:clamp\(74\.88px,20\.88vw,102\.24px\);margin-bottom:12px\}/);
   assert.match(css, /\.lingua-logo-slot img\{[\s\S]*?object-fit:cover;[\s\S]*?object-position:center 45%/);
 });
+
+
+test("Desktop home module cards do not shift toward the logo on pointer hover", () => {
+  const css = read("css/platform.css");
+  assert.match(css, /@media\s*\(min-width:\s*681px\)\s*and\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)[\s\S]*?body\.home-page a\.home-app:hover,[\s\S]*?transform:none!important/);
+  assert.match(css, /a\.home-app:hover\{transform:translateY\(-5px\);filter:brightness\(1\.12\)\}/);
+});
