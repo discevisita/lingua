@@ -116,3 +116,41 @@ button:not(:disabled):active{transform:translateY(1px)}
 @media(max-width:680px){
   .lingua-logo-slot{height:clamp(104px,29vw,142px);margin-bottom:12px}
 }
+
+
+/* Persistent LINGUA header: only the content viewport scrolls on every page. */
+body.home-page,
+body.module-page{
+  position:fixed!important;
+  inset:0!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important;
+}
+body.home-page .lingua-logo-slot,
+body.module-page .lingua-logo-slot{
+  position:relative!important;
+  top:auto!important;
+  z-index:100!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  margin:0 auto 12px!important;
+}
+body.home-page .home-shell,
+body.module-page .module-shell{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+body.home-page .home-shell{min-height:0!important}
