@@ -3778,6 +3778,13 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
     assert.match(condition, /pointer:\s*fine/);
   }
   assert.match(desktopCss, /object-position:\s*center 45% !important/);
+  assert.match(desktopCss, /body\.lexis-page \.tabs \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
+  assert.match(desktopCss, /body\.lexis-page \.tabs button \{[\s\S]*?font-size: 14px !important/);
+  assert.match(desktopCss, /body\.home-page a\.home-app:last-child \{[\s\S]*?justify-self: center/);
+  for (const file of pages) {
+    assert.match(read(file), /desktop-adaptation\.css\?v=5/,
+      file + " must request the current desktop stylesheet version");
+  }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
 });
