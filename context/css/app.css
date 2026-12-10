@@ -94,7 +94,7 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
  .head>span.muted,.head .location-badge{font-size:17px;min-width:64px;min-height:44px}
 
  .title,#readTitle{font-size:26px}
- .reading,.translation{font-size:21px;line-height:1.75}
+ .reading{font-size:18px;line-height:1.7}.translation{font-size:18px;line-height:1.65}
  .muted,.sub{font-size:15px}
  button,select,input{font-size:17px}
  .vocab-word{font-size:17px}
@@ -106,6 +106,8 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 }
 
 /* Context story playback and translation controls: balanced, accessible hit targets. */
+/* Keep Dinle and Çevir in the same navy color family as story navigation. */
+.reading-controls #listenStory,.reading-controls #showTranslation{background:#25344d!important;border-color:var(--line)!important;color:#fff!important;font-weight:750}
 .reading-controls{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -142,6 +144,6 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 #storyQuestions .feedback.unanswered{color:var(--muted)}
 
 /* Story navigation matches the size and navy treatment of the Listen/Translate controls. */
-.context-story-nav{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:64px;height:100%;padding:10px 12px;text-align:center;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;background:#25344d!important;border-color:var(--line)!important;color:#fff!important;font-weight:750}
-@media(max-width:700px){.context-story-nav{min-height:76px;padding:10px 9px}}
-@media(max-width:350px){.context-story-nav{font-size:15px;padding:9px 6px}}
+.context-story-nav{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:32px;height:100%;padding:5px 9px;text-align:center;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;background:#25344d!important;border-color:var(--line)!important;color:#fff!important;font-weight:750}
+@media(max-width:700px){.context-story-nav{min-height:38px;padding:5px 8px}}
+@media(max-width:350px){.context-story-nav{font-size:14px;padding:5px 6px}}
