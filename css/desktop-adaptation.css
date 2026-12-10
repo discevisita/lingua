@@ -202,6 +202,33 @@
     margin-top: 5px;
     line-height: 1.45;
   }
+
+  /* Keep desktop reading lines comfortable while preserving the mobile text scale. */
+  body.context-page .reading,
+  body.context-page .translation {
+    max-width: 820px !important;
+    font-size: 18px !important;
+    line-height: 1.75 !important;
+  }
+
+  /* Give long-form Pathway teaching windows one consistent desktop measure. */
+  body.pathway-page #lessonTopicContent > .lesson-explanation-window,
+  body.pathway-page #lessonTopicContent > .lesson-examples-window,
+  body.pathway-page #lessonTopicContent > .topic-inner-window {
+    width: min(100%, 1040px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.pathway-page .lesson-explanation-window p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+  }
+  body.pathway-page .lesson-examples-window .sentence-example .sentence-en {
+    font-size: 17px !important;
+  }
+  body.pathway-page .lesson-examples-window .sentence-example .sentence-tr {
+    font-size: 15px !important;
+  }
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {

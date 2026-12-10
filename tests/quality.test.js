@@ -3826,9 +3826,24 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=6/,
+    assert.match(read(file), /desktop-adaptation\.css\?v=7/,
       file + " must request the current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
+});
+
+
+test("Pathway and Context desktop reading measures improve legibility without changing mobile", () => {
+  const desktopCss = read("css/desktop-adaptation.css");
+  assert.match(desktopCss, /body\.context-page \.reading,[\s\S]*?max-width: 820px !important/);
+  assert.match(desktopCss, /body\.context-page \.reading,[\s\S]*?font-size: 18px !important/);
+  assert.match(desktopCss, /body\.pathway-page \.lesson-explanation-window p \{[\s\S]*?font-size: 16px !important/);
+  assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-en \{[\s\S]*?font-size: 17px !important/);
+  assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-tr \{[\s\S]*?font-size: 15px !important/);
+  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 2);
+  assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
+  for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
+    assert.match(read(file), /desktop-adaptation\.css\?v=7/);
+  }
 });
