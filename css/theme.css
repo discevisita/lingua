@@ -154,3 +154,39 @@ body.module-page .module-shell{
   -webkit-overflow-scrolling:touch;
 }
 body.home-page .home-shell{min-height:0!important}
+
+
+/* LEXIS explicit safeguard: logo remains outside the independently scrolling study area. */
+html.lexis-document{
+  width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+body.lexis-page{
+  position:fixed!important;
+  inset:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+body.lexis-page>.lingua-logo-slot{
+  position:relative!important;
+  flex:0 0 auto!important;
+  z-index:100!important;
+}
+body.lexis-page>main.module-shell{
+  position:relative!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+}
