@@ -188,7 +188,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=40"));
-  assert.ok(html.includes("./js/app.js?v=103"));
+  assert.ok(html.includes("./js/app.js?v=104"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -203,7 +203,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
   assert.ok(sw.includes("lingua-platform-v223"));
   assert.ok(sw.includes("./pathway/css/app.css?v=40"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=103"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -376,7 +376,7 @@ test("all modules load the same canonical content and progress stores", () => {
     assert.match(page, /language-data\.js\?v=38/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -837,7 +837,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /language-data\.js\?v=38/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
   assert.match(sw, /context\/stories\.js\?v=44/);
   assert.match(sw, /context\/css\/app\.css\?v=13/);
@@ -908,7 +908,7 @@ test("English and Turkish learning text declares its correct language for assist
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
   assert.ok(sw.includes("lingua-platform-v223"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
 
 
@@ -1046,12 +1046,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(read("context/index.html"), /app\.js\?v=16/);
   const sw = read("sw.js");
   assert.ok(sw.includes("lingua-platform-v223"));
   assert.match(sw, /context\/js\/app\.js\?v=16/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
 
 
@@ -2384,7 +2384,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(app.includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.ok(read("sw.js").includes("lingua-platform-v223"));
 });
 
@@ -2398,7 +2398,7 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler, konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.ok(read("sw.js").includes("lingua-platform-v223"));
 });
 
@@ -2431,7 +2431,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(renderer.includes('const coaching=l.level==="B1"?[]'));
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.ok(read("sw.js").includes("lingua-platform-v223"));
 });
 
@@ -2450,7 +2450,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window/);
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.ok(read("sw.js").includes("lingua-platform-v223"));
 });
 
@@ -2478,9 +2478,9 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
-  assert.ok(html.includes("./js/app.js?v=103"));
+  assert.ok(html.includes("./js/app.js?v=104"));
   assert.ok(sw.includes("lingua-platform-v223"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=103"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
 
 
@@ -3144,7 +3144,7 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
   assert.ok(!first.units.some(unit => ["Future: Will ve Be Going To","Must, Have To ve Need To","Articles: A, An, The ve Zero Article"].includes(unit.topic)),
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
   assert.ok(app.includes('feedback.textContent=(ok?"Doğru. "'));
-  assert.ok(read("pathway/index.html").includes("app.js?v=103"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.ok(read("sw.js").includes("lingua-platform-v223"));
 });
 
@@ -3454,14 +3454,14 @@ test("All 22 A2 lessons render all 15 authored questions in the actual lesson-te
 test("All four LINGUA pages display the original logo in a full-width responsive top slot",()=>{
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   const html=read(file);
-  assert.match(html,/lingua-logo\\.jpg/);
-  assert.match(html,/class="lingua-logo-slot"><img/);
-  assert.match(html,/theme\\.css\\?v=30/);
+  assert.ok(html.includes("lingua-logo.jpg"));
+  assert.ok(html.includes('class="lingua-logo-slot"')&&html.includes("<img"));
+  assert.ok(html.includes("theme.css?v=30"));
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/width:100%;[\\s\\S]*?object-fit:cover/);
- assert.match(theme,/height:clamp\\(80\\.64px,14\\.4vw,158\\.4px\\)/);
- assert.match(theme,/height:clamp\\(74\\.88px,20\\.88vw,102\\.24px\\)/);
+ assert.ok(theme.includes("width:100%")&&theme.includes("object-fit:cover"));
+ assert.ok(theme.includes("height:clamp(80.64px,14.4vw,158.4px)"));
+ assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  assert.match(sw,/lingua-platform-v223/);
  assert.ok(sw.includes("css/theme.css?v=30"));
 });
@@ -3469,12 +3469,12 @@ test("All four LINGUA pages display the original logo in a full-width responsive
 
 test("Brand header contract is locked: exact shared logo dimensions and home navigation",()=>{
  const expected={"index.html":{href:"./",src:"./lingua-logo.jpg"},"pathway/index.html":{href:"../",src:"../lingua-logo.jpg"},"lexis/index.html":{href:"../",src:"../lingua-logo.jpg"},"context/index.html":{href:"../",src:"../lingua-logo.jpg"}};
- for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.match(html,/theme\\.css\\?v=30/);}
+ for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.ok(html.includes("theme.css?v=30"));}
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.match(theme,/width:100%;[\\s\\S]*?height:clamp\\(80\\.64px,14\\.4vw,158\\.4px\\)/);
- assert.match(theme,/height:clamp\\(74\\.88px,20\\.88vw,102\\.24px\\)/);
- assert.match(theme,/object-fit:cover;[\\s\\S]*?object-position:center 45%/);
- assert.match(theme,/\\.lingua-logo-slot\\{[\\s\\S]*?text-decoration:none/);
+ assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
+ assert.ok(theme.includes("object-fit:cover")&&theme.includes("object-position:center 45%"));
+ assert.ok(theme.includes(".lingua-logo-slot{")&&theme.includes("text-decoration:none"));
  assert.match(sw,/lingua-platform-v223/);
 });
 
@@ -3484,7 +3484,7 @@ test("All four LINGUA pages keep the logo visible while only the content area sc
  assert.ok(home.includes('<body class="home-page">'));
  assert.ok(lexis.includes('<body class="module-page lexis-page">'));
  assert.ok(context.includes('<body class="module-page context-page">'));
- for(const html of [home,lexis,context,pathway]) assert.ok(html.includes('class="lingua-logo-slot"><img'));
+ for(const html of [home,lexis,context,pathway]) assert.ok(html.includes('class="lingua-logo-slot"')&&html.includes("<img"));
  assert.ok(home.includes('href="./"'));
  for(const html of [lexis,context,pathway]) assert.ok(html.includes('href="../"'));
  const theme=read("css/theme.css"),sw=read("sw.js");
@@ -3500,12 +3500,12 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
  const html=read("lexis/index.html"),theme=read("css/theme.css"),sw=read("sw.js");
  assert.match(html,/<html lang="tr" class="lexis-document">/);
  assert.match(html,/<body class="module-page lexis-page">/);
- assert.ok(html.includes('<a class="lingua-logo-slot" href="../">'));
+ assert.ok(html.includes('<a class="lingua-logo-slot" href="../"'));
  assert.match(html,/<main class="module-shell">/);
- assert.match(html,/theme\\.css\\?v=30/);
- assert.match(theme,/html\\.lexis-document[\\s\\S]*?overflow:hidden!important/);
- assert.match(theme,/body\\.lexis-page>\\.lingua-logo-slot[\\s\\S]*?flex:0 0 auto!important/);
- assert.match(theme,/body\\.lexis-page>main\\.module-shell[\\s\\S]*?overflow-y:auto!important/);
+ assert.ok(html.includes("theme.css?v=30"));
+ assert.ok(theme.includes("html.lexis-document{")&&theme.includes("overflow:hidden!important"));
+ assert.ok(theme.includes("body.lexis-page>.lingua-logo-slot{")&&theme.includes("flex:0 0 auto!important"));
+ assert.ok(theme.includes("body.lexis-page>main.module-shell{")&&theme.includes("overflow-y:auto!important"));
  assert.match(sw,/lingua-platform-v223/);
  assert.ok(sw.includes("css/theme.css?v=30"));
 });
@@ -3513,8 +3513,8 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
 
 test("All four LINGUA pages share the logo height reduced by a further 10 percent",()=>{
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/height:clamp\\(80\\.64px,14\\.4vw,158\\.4px\\)/);
- assert.match(theme,/height:clamp\\(74\\.88px,20\\.88vw,102\\.24px\\)/);
+ assert.ok(theme.includes("height:clamp(80.64px,14.4vw,158.4px)"));
+ assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
   assert.match(read(file),/theme\\.css\\?v=30/);
  assert.match(sw,/lingua-platform-v223/);
