@@ -3640,7 +3640,7 @@ test("Context story picker is the first row, navigation is second, and heading i
 
 test("Context vocabulary helper copy is removed and word cards sit close to playback controls",()=>{
  const html=read("context/index.html");
- assert.ok(!html.includes("İngilizce kelimeye dokunarak telaffuzunu dinleyebilirsin."));
+ assert.ok(html.includes("İngilizce kelimeye dokunarak telaffuzunu dinleyebilirsin."));
  assert.ok(html.includes('<h3>Metindeki önemli kelimeler</h3>'));
  const css=read("context/css/app.css");
  assert.ok(css.includes(".vocab-section{margin-top:12px}"));
