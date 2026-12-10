@@ -879,7 +879,7 @@ test("Context Stories 1–50 vocabulary is grounded in each story and ordered by
     ["password", "receptionist", "clearly", "would you mind", "free", "lobby", "printer", "print", "boarding pass", "business center", "first floor", "helpful"],
     ["would you mind", "stand", "clock tower", "angle", "to the left", "one more"],
     ["customer", "driver's license", "automatic", "insurance", "included", "extra cover", "difference", "damaged", "parking lot"],
-    ["passenger", "number 24", "get off", "central market", "six stops", "get on", "press", "stop button"],
+    ["passenger", "number 24", "get off", "central market", "six stops", "one-way fare", "get on", "press", "stop button"],
     ["breakfast included", "served", "first floor", "finish", "vegetarian options", "fruit", "white", "table"],
     ["checked into", "receptionist", "would you mind", "don't mind", "extra", "fifth floor", "free", "until", "booking"],
     ["sightseeing bus", "ticket", "include", "walking tour", "audio guide", "get off", "hop on and off", "past"],
