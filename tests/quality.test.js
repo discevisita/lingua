@@ -830,7 +830,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Stories 1–60 vocabulary is grounded in each story and ordered by first appearance", () => {
+test("Context Stories 1–70 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
@@ -893,7 +893,17 @@ test("Context Stories 1–60 vocabulary is grounded in each story and ordered by
     ["would you mind", "whole building", "fountain", "closer together", "Got it", "one more", "That'd be great"],
     ["laundry service", "receptionist", "wash", "iron", "option", "three hours", "express service", "certainly", "leave", "laundry bag"],
     ["I'm afraid", "noisy", "receptionist", "a lot of traffic", "quieter", "sixth floor", "away from the road", "extra charge", "I appreciate it"],
-    ["laptop", "separate tray", "I'm afraid", "leave", "line", "international flights", "wait", "scanner", "Got it"]
+    ["laptop", "separate tray", "I'm afraid", "leave", "line", "international flights", "wait", "scanner", "Got it"],
+    ["passenger", "get off", "ticket", "contactless", "tap-to-pay"],
+    ["walking tour", "guide", "two and a half hours", "main entrance", "comfortable shoes", "per person", "book online", "desk"],
+    ["recommend", "somewhere", "nearby", "prefer", "quiet", "around the corner", "relaxed", "expensive", "reasonable"],
+    ["customer", "assistant", "wrap", "gift bag", "cash", "change", "receipt"],
+    ["leaves at half past two", "old bridge", "open deck", "upstairs"],
+    ["checking in", "reservation under", "receptionist", "we were expecting you", "flight", "delayed", "journey", "I'm afraid", "closed at ten", "room service", "available", "until", "midnight", "menu"],
+    ["nearby", "opposite", "until", "get there", "straight ahead", "cross at", "traffic lights", "five minutes on foot", "opening hours", "helpful"],
+    ["flight", "check-in desk", "staff member", "ticket", "suitcase", "scale", "belt", "hand luggage", "security", "screen", "gate", "on time", "relaxed"],
+    ["checked into", "station", "as soon as", "reception", "Sorry about that", "receptionist", "technician", "explained"],
+    ["ordered", "soup", "grilled fish", "mushroom pizza", "to share", "waiter", "fresh bread", "finish", "dessert menu"]
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
