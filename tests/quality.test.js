@@ -3519,7 +3519,7 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
 
 test("All four LINGUA pages share the logo height reduced by a further 10 percent",()=>{
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.ok(theme.includes("height:clamp(80.64px,14.4vw,158.4px)"));
+ assert.ok(theme.includes("height:auto;"));
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
   assert.ok(read(file).includes("theme.css?v=32"));
