@@ -201,7 +201,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v232"));
+  assert.ok(sw.includes("lingua-platform-v233"));
   assert.ok(sw.includes("./pathway/css/app.css?v=40"));
   assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
@@ -653,7 +653,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html","lexis/index.html","context/index.html","pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=31"), file + " must load the current shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=32"), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -3622,7 +3622,8 @@ test("Desktop logo matches the content panel width while iPhone logo rules stay 
   assert.ok(desktopStart >= 0);
   assert.ok(desktopRule.includes("width:min(100%,1280px)!important;"));
   assert.ok(desktopRule.includes("width:min(100%,1180px)!important;"));
-  assert.ok(desktopRule.includes("object-fit:cover!important;"));
+  assert.ok(desktopRule.includes("height:auto!important;"));
+  assert.ok(desktopRule.includes("object-fit:contain!important;"));
   assert.ok(desktopRule.includes("width:100%!important;"));
   assert.ok(css.includes("@media(max-width:680px)"));
   assert.ok(css.includes("height:clamp(74.88px,20.88vw,102.24px);margin-bottom:12px"));
