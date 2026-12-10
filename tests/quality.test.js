@@ -840,9 +840,9 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=18/);
   assert.match(sw, /context\/stories\.js\?v=44/);
-  assert.match(sw, /context\/css\/app\.css\?v=15/);
+  assert.match(sw, /context\/css\/app\.css\?v=16/);
   assert.ok(sw.includes("pathway/css/app.css?v=40"));
-  assert.doesNotMatch(sw, /language-data\.js\?v=15|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
+  assert.doesNotMatch(sw, /language-data\.js\?v=16|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -1473,7 +1473,7 @@ test("Context paired reading controls have equal responsive hit targets", () => 
   assert.match(css, /\.reading-controls\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /\.reading-controls button\{[\s\S]*?align-items:center[\s\S]*?justify-content:center[\s\S]*?min-height:64px[\s\S]*?height:100%/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*?min-height:38px/);
-  assert.match(html, /css\/app\.css\?v=15/);
+  assert.match(html, /css\/app\.css\?v=16/);
 });
 
 
