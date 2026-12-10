@@ -3882,8 +3882,8 @@ test("Context story QA fixes keep comprehension questions grounded in each story
   assert.equal(byTitle("The Sunday Promise").questions[9].q, "How did Alex seem by the time he left?");
   assert.equal(byTitle("The Umbrella on the Train").questions[5].a[1], "The receptionist at the school.");
   assert.match(byTitle("The Umbrella on the Train").questions[6].q, /What did the receptionist say/);
-  assert.equal(byTitle("Taking a Group Photo at a Landmark").questions[9].a[1], "That'd be great, thanks.");
-  assert.equal(byTitle("The Missing Passport").questions[3].a[0], "Oh, you're a lifesaver!");
+  assert.equal(byTitle("Taking a Group Photo at a Landmark").questions[9].a[2], "That'd be great, thanks.");
+  assert.equal(byTitle("The Missing Passport").questions[3].a[1], "Oh, you're a lifesaver!");
   assert.equal(byTitle("An Unexpected Invitation").questions[6].a[0], "Go to the garden party.");
   assert.equal(byTitle("A Weekend by the Sea").questions[9].a[0], "A lot to talk about.");
   for (const story of stories) {
