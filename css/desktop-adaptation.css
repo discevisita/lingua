@@ -15,7 +15,7 @@
   body.module-page > .lingua-logo-slot,
   body.lexis-page > .lingua-logo-slot {
     width: min(100%, 1180px) !important;
-    aspect-ratio: 4.1 / 1 !important;
+    aspect-ratio: 5.45 / 1 !important;
     height: auto !important;
     max-height: none !important;
     margin: 0 auto 8px !important;
@@ -28,7 +28,7 @@
     height: 100% !important;
     max-height: none !important;
     object-fit: cover !important;
-    object-position: center top !important;
+    object-position: center 50% !important;
   }
 
   body.home-page > .home-shell {
