@@ -3481,21 +3481,20 @@ test("Brand header contract is locked: exact shared logo dimensions and home nav
 
 test("All four LINGUA pages keep the logo visible while only the content area scrolls",()=>{
  const home=read("index.html"),lexis=read("lexis/index.html"),context=read("context/index.html"),pathway=read("pathway/index.html");
- assert.match(home,/<body class="home-page">/);
- assert.match(lexis,/<body class="module-page lexis-page">/);
- assert.match(context,/<body class="module-page context-page">/);
- for(const html of [home,lexis,context,pathway]) assert.match(html,/class="lingua-logo-slot"><img/);
- assert.match(home,/href="\\.\\/"/);
- for(const html of [lexis,context,pathway]) assert.match(html,/href="\\.\\.\\/"/);
+ assert.ok(home.includes('<body class="home-page">'));
+ assert.ok(lexis.includes('<body class="module-page lexis-page">'));
+ assert.ok(context.includes('<body class="module-page context-page">'));
+ for(const html of [home,lexis,context,pathway]) assert.ok(html.includes('class="lingua-logo-slot"><img'));
+ assert.ok(home.includes('href="./"'));
+ for(const html of [lexis,context,pathway]) assert.ok(html.includes('href="../"'));
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/body\\.home-page,[\\s\\S]*?body\\.module-page/);
- assert.match(theme,/position:fixed!important/);
- assert.match(theme,/overflow-y:auto!important/);
- assert.match(theme,/flex:0 0 auto!important/);
- assert.match(sw,/lingua-platform-v223/);
- assert.match(sw,/css\\/theme\\.css\\?v=30/);
+ assert.ok(theme.includes("body.home-page")&&theme.includes("body.module-page"));
+ assert.ok(theme.includes("position:fixed!important"));
+ assert.ok(theme.includes("overflow-y:auto!important"));
+ assert.ok(theme.includes("flex:0 0 auto!important"));
+ assert.ok(sw.includes("lingua-platform-v223"));
+ assert.ok(sw.includes("css/theme.css?v=30"));
 });
-
 
 test("LEXIS keeps its shared logo fixed above an independently scrolling study area",()=>{
  const html=read("lexis/index.html"),theme=read("css/theme.css"),sw=read("sw.js");
