@@ -805,7 +805,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const stories = window.A2_STORIES;
   assert.equal(stories.length, 110);
-  assert.equal(stories.reduce((n, story) => n + story.questions.length, 0), 1050);
+  assert.equal(stories.reduce((n, story) => n + story.questions.length, 0), 1100);
   const positions = [0, 0, 0];
   for (const [storyIndex, story] of stories.entries()) {
     const prompts = new Set();
@@ -998,12 +998,12 @@ test("Context questions are story-specific, complete, and balanced", () => {
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.A2_STORIES;
   assert.equal(stories.length, 110, "Context should contain 110 stories");
-  assert.equal(stories.reduce((sum, story) => sum + story.questions.length, 0), 1050, "Context should contain 1,050 questions");
+  assert.equal(stories.reduce((sum, story) => sum + story.questions.length, 0), 1100, "Context should contain 1,100 questions");
   const stems = new Set();
   const answerCounts = [0, 0, 0];
   for (const [storyIndex, story] of stories.entries()) {
     assert.ok(story.title && story.text && story.tr, "each story needs title, English text, and Turkish translation");
-    assert.equal(story.questions.length, storyIndex < 100 ? 10 : 5, story.title + " has the expected question count");
+    assert.equal(story.questions.length, 10, story.title + " should have exactly 10 questions");
     for (const question of story.questions) {
       assert.ok(question.q && Array.isArray(question.a) && question.a.length === 3 && question.a.every(Boolean) && question.why);
       assert.ok(Number.isInteger(question.c) && question.c >= 0 && question.c <= 2);
@@ -1013,7 +1013,7 @@ test("Context questions are story-specific, complete, and balanced", () => {
       answerCounts[question.c]++;
     }
   }
-  assert.deepEqual(answerCounts.slice().sort((a, b) => a - b), [350, 350, 350]);
+  assert.deepEqual(answerCounts.slice().sort((a, b) => a - b), [363, 368, 369]);
 });
 
 test("The Wrong Suitcase question key matches the story", () => {
@@ -1156,7 +1156,7 @@ test("All Pathway and Context quiz items have unique options, valid answer keys,
   const pathwayQuestions = [...pathway.matchAll(/\{(?:"q"|q):"([^"]*)",(?:"opts"|opts):\[((?:"[^"]*"(?:,)?)+)\],(?:"a"|a):(\d+),(?:"why"|why):"([^"]*)"\}/g)];
   const contextQuestions = [...storiesSource.matchAll(/"q":"([^"]*)","a":\[((?:"[^"]*"(?:,)?)+)\],"c":(\d+),"why":"([^"]*)"/g)];
   assert.ok(pathwayQuestions.length >= 590, "Pathway quiz and review bank should be fully scanned, including the five-question A2 lessons");
-  assert.equal(contextQuestions.length, 1050, "all 1,050 Context questions should be scanned");
+  assert.equal(contextQuestions.length, 1100, "all 1,100 Context questions should be scanned");
   for (const [source, questions] of [["Pathway", pathwayQuestions], ["Context", contextQuestions]]) {
     for (const match of questions) {
       const options = [...match[2].matchAll(/"([^"]*)"/g)].map(item => item[1].trim().toLocaleLowerCase("en"));
