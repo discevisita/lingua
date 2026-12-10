@@ -844,7 +844,7 @@ test("Context Stories 1–10 vocabulary is grounded in each story and ordered by
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
-    assert.deepEqual(story.words.map(item => item[0]), expected, "Story " + (storyIndex + 1) + " vocabulary list");
+    assert.equal(JSON.stringify(story.words.map(item => item[0])), JSON.stringify(expected), "Story " + (storyIndex + 1) + " vocabulary list");
     let previous = -1;
     for (const [index, item] of story.words.entries()) {
       const position = story.text.toLocaleLowerCase("en-US").indexOf(item[0].toLocaleLowerCase("en-US"));
