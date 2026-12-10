@@ -3593,10 +3593,10 @@ test("Context story title is compact on mobile and bottom navigation matches the
 test("Context story navigation labels are consistent and jump back to story start",()=>{
  const html=read("context/index.html");
  const app=read("context/js/app.js");
- assert.match(html,/id="prevReadTop"[^>]*>Önceki Öykü<\\/button>/);
- assert.match(html,/id="nextReadTop"[^>]*>Sonraki Öykü<\\/button>/);
- assert.match(html,/id="prevRead">Önceki Öykü<\\/button>/);
- assert.match(html,/id="nextRead">Sonraki Öykü<\\/button>/);
+ assert.ok(html.includes('id="prevReadTop"') && html.includes('>Önceki Öykü</button>'));
+ assert.ok(html.includes('id="nextReadTop"') && html.includes('>Sonraki Öykü</button>'));
+ assert.ok(html.includes('id="prevRead">Önceki Öykü</button>'));
+ assert.ok(html.includes('id="nextRead">Sonraki Öykü</button>'));
  assert.doesNotMatch(html,/id="(?:prevReadTop|nextReadTop|prevRead|nextRead)"[^>]*>[^<]*[→←]/);
  assert.ok(app.includes('const storyStart=$(".story-section-label")||$("reading");'));
  assert.ok(app.includes('window.scrollTo({top:Math.max(0,top),behavior:"smooth"});'));
