@@ -1013,7 +1013,7 @@ test("Context questions are story-specific, complete, and balanced", () => {
       answerCounts[question.c]++;
     }
   }
-  assert.deepEqual(answerCounts.slice().sort((a, b) => a - b), [333, 333, 334]);
+  assert.deepEqual(answerCounts.slice().sort((a, b) => a - b), [350, 350, 350]);
 });
 
 test("The Wrong Suitcase question key matches the story", () => {
