@@ -140,3 +140,8 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 #storyQuestions .feedback.correct{color:var(--good)}
 #storyQuestions .feedback.wrong{color:var(--bad)}
 #storyQuestions .feedback.unanswered{color:var(--muted)}
+
+/* Story navigation matches the size and navy treatment of the Listen/Translate controls. */
+.context-story-nav{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:64px;height:100%;padding:10px 12px;text-align:center;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;background:#25344d!important;border-color:var(--line)!important;color:#fff!important;font-weight:750}
+@media(max-width:700px){.context-story-nav{min-height:76px;padding:10px 9px}}
+@media(max-width:350px){.context-story-nav{font-size:15px;padding:9px 6px}}
