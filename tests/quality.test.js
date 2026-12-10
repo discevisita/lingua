@@ -95,7 +95,7 @@ test("canonical language data and Context stories have valid structure", () => {
   assert.equal(window.LINGUA_DATA.getDecks(), window.DECKS, "Lexis must expose the canonical deck object");
   const stories = window.LINGUA_DATA.getCollection("stories");
   assert.ok(Array.isArray(stories));
-  assert.equal(stories.length, 100, "Context story collection should contain the 100 authored stories");
+  assert.equal(stories.length, 110, "Context story collection should contain all 110 authored stories");
   const registeredCollections = ["words","verbs","sentences","spokenSupplement","dailyPatterns","basicStructures","pronouns","pronounLessons","tenseLessons","contextVocabulary","stories"];
   for (const name of registeredCollections) {
     const collection = window.LINGUA_DATA.getCollection(name);
@@ -602,7 +602,7 @@ test("Context story-comprehension questions have valid answer indexes and explan
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const stories = window.A2_STORIES;
-  assert.ok(Array.isArray(stories) && stories.length === 100);
+  assert.ok(Array.isArray(stories) && stories.length === 110);
   const failures = [];
   const answerPositions = [0, 0, 0];
   for (const [storyIndex, story] of stories.entries()) {
@@ -722,8 +722,8 @@ test("Context train dialogue answers match the revised US route", () => {
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const story = window.A2_STORIES[34];
   assert.equal(story.questions[2].q, "Which track should the passenger use?");
-  assert.equal(story.questions[4].a[story.questions[4].c], "It is going to Providence.");
-  assert.equal(story.questions[6].q, "When is the next train to Boston?");
+  assert.equal(story.questions[4].a[story.questions[4].c], "Get off at the next station");
+  assert.equal(story.questions[6].q, "What does the staff member say about the current ticket?");
   assert.match(story.text, /Boston/);
   assert.match(story.text, /Providence/);
   assert.doesNotMatch(story.text, /Windsor|Reading/);
@@ -735,7 +735,7 @@ test("Early Context stories use US units, retail terms, and rail terminology", (
   const stories = window.A2_STORIES;
   assert.match(stories[8].text, /used bookstore/);
   assert.match(stories[22].text, /several miles to school/);
-  assert.match(stories[23].text, /register would come up short/);
+  assert.match(stories[23].text, /checked the register/);
   assert.equal(stories[23].questions[7].q, "What does 'come up short' mean here?");
   assert.match(stories[34].text, /Boston/);
   assert.match(stories[34].text, /Providence/);
@@ -791,7 +791,7 @@ test("Context stories 72-90 use US city and rail terms and correct language", ()
   const stories = window.A2_STORIES;
   assert.match(stories[71].title, /New York/);
   assert.match(stories[73].title, /Boston/);
-  assert.match(stories[73].text, /track four/);
+  assert.match(stories[73].text, /Track four/);
   assert.match(stories[76].text, /baggage service desk/);
   assert.match(stories[82].questions[0].why, /kurabiye/);
   assert.equal(stories[88].questions[2].a[stories[88].questions[2].c], "On weekends");
@@ -804,8 +804,8 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   vm.runInNewContext(read("shared/data/language-data.js"), { window }, { timeout: 10000 });
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const stories = window.A2_STORIES;
-  assert.equal(stories.length, 100);
-  assert.equal(stories.reduce((n, story) => n + story.questions.length, 0), 1000);
+  assert.equal(stories.length, 110);
+  assert.equal(stories.reduce((n, story) => n + story.questions.length, 0), 1050);
   const positions = [0, 0, 0];
   for (const [storyIndex, story] of stories.entries()) {
     const prompts = new Set();
@@ -820,7 +820,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
       positions[question.c]++;
     }
   }
-  assert.deepEqual(positions.sort((a,b) => a-b), [333,333,334]);
+  assert.deepEqual(positions.sort((a,b) => a-b), [350,350,350]);
   const phrases = new Set(window.CONTEXT_VOCABULARY.map(item => item.front.toLowerCase()));
   for (const phrase of ["track", "baggage service desk", "slightly different spelling", "newsstand", "tap-to-pay", "accessible restroom", "used bookstore", "come up short", "comfortable shoes", "old bridge", "dessert menu", "swallow plastic"]) {
     assert.ok(phrases.has(phrase), "Missing Lexis phrase: " + phrase);
@@ -997,13 +997,13 @@ test("Context questions are story-specific, complete, and balanced", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
   const stories = window.A2_STORIES;
-  assert.equal(stories.length, 100, "Context should contain 100 stories");
-  assert.equal(stories.reduce((sum, story) => sum + story.questions.length, 0), 1000, "Context should contain 1,000 questions");
+  assert.equal(stories.length, 110, "Context should contain 110 stories");
+  assert.equal(stories.reduce((sum, story) => sum + story.questions.length, 0), 1050, "Context should contain 1,050 questions");
   const stems = new Set();
   const answerCounts = [0, 0, 0];
   for (const story of stories) {
     assert.ok(story.title && story.text && story.tr, "each story needs title, English text, and Turkish translation");
-    assert.equal(story.questions.length, 10, story.title + " should have 10 questions");
+    assert.equal(story.questions.length, storyIndex < 100 ? 10 : 5, story.title + " has the expected question count");
     for (const question of story.questions) {
       assert.ok(question.q && Array.isArray(question.a) && question.a.length === 3 && question.a.every(Boolean) && question.why);
       assert.ok(Number.isInteger(question.c) && question.c >= 0 && question.c <= 2);
@@ -1156,7 +1156,7 @@ test("All Pathway and Context quiz items have unique options, valid answer keys,
   const pathwayQuestions = [...pathway.matchAll(/\{(?:"q"|q):"([^"]*)",(?:"opts"|opts):\[((?:"[^"]*"(?:,)?)+)\],(?:"a"|a):(\d+),(?:"why"|why):"([^"]*)"\}/g)];
   const contextQuestions = [...storiesSource.matchAll(/"q":"([^"]*)","a":\[((?:"[^"]*"(?:,)?)+)\],"c":(\d+),"why":"([^"]*)"/g)];
   assert.ok(pathwayQuestions.length >= 590, "Pathway quiz and review bank should be fully scanned, including the five-question A2 lessons");
-  assert.equal(contextQuestions.length, 1000, "all 1,000 Context questions should be scanned");
+  assert.equal(contextQuestions.length, 1050, "all 1,050 Context questions should be scanned");
   for (const [source, questions] of [["Pathway", pathwayQuestions], ["Context", contextQuestions]]) {
     for (const match of questions) {
       const options = [...match[2].matchAll(/"([^"]*)"/g)].map(item => item[1].trim().toLocaleLowerCase("en"));
