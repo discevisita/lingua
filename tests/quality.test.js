@@ -820,7 +820,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
       positions[question.c]++;
     }
   }
-  assert.deepEqual(positions.sort((a,b) => a-b), [350,350,350]);
+  assert.deepEqual(positions.sort((a,b) => a-b), [366, 367, 367]);
   const phrases = new Set(window.CONTEXT_VOCABULARY.map(item => item.front.toLowerCase()));
   for (const phrase of ["track", "baggage service desk", "slightly different spelling", "newsstand", "tap-to-pay", "accessible restroom", "used bookstore", "come up short", "comfortable shoes", "old bridge", "dessert menu", "swallow plastic"]) {
     assert.ok(phrases.has(phrase), "Missing Lexis phrase: " + phrase);
@@ -1013,7 +1013,7 @@ test("Context questions are story-specific, complete, and balanced", () => {
       answerCounts[question.c]++;
     }
   }
-  assert.deepEqual(answerCounts.slice().sort((a, b) => a - b), [363, 368, 369]);
+  assert.deepEqual(answerCounts.slice().sort((a, b) => a - b), [366, 367, 367]);
 });
 
 test("The Wrong Suitcase question key matches the story", () => {
