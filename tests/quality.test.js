@@ -830,7 +830,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Stories 1–10 vocabulary is grounded in each story and ordered by first appearance", () => {
+test("Context Stories 1–20 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
@@ -843,7 +843,17 @@ test("Context Stories 1–10 vocabulary is grounded in each story and ordered by
     ["moved into", "next door", "hallway", "offered to carry", "moved from", "nearby", "community center", "library", "evening classes"],
     ["kitchen", "smaller apartment", "wooden spoon", "stove", "Sunday", "soup", "one more", "mentioned"],
     ["wrong turn", "quiet", "behind", "beside", "museum", "folded", "hand-drawn", "route", "used bookstore", "travel diaries", "violinist"],
-    ["Sunday", "fruit", "cold drinks", "before noon", "table", "Actually", "by the end of"]
+    ["Sunday", "fruit", "cold drinks", "before noon", "table", "Actually", "by the end of"],
+    ["noticed a light", "across the courtyard", "building manager", "behind the curtain", "knocked", "Sorry to bother you", "explained", "pick up", "late husband"],
+    ["spotted", "wallet", "bench", "picked it up", "school card", "address", "relief", "offered", "thanked her"],
+    ["by the window", "slipped from his hand", "picked it up", "hands were shaking", "lived abroad", "video call", "admitted", "hesitated", "button"],
+    ["moved into", "vegetable soup", "followed the recipe", "hang on", "garlic"],
+    ["running late", "got on", "beside", "next stop", "behind", "noticed", "label", "school reception", "explained", "receptionist", "recognized it", "straight away", "owner"],
+    ["by the sea", "room with a view", "booking", "reception", "receptionist", "system", "You're right", "almost full", "manager", "option", "top floor"],
+    ["nervous", "second-hand", "spotted", "at the counter", "assistant", "quietly", "rehearsed", "nearly", "took a breath", "conversation", "less than a minute", "confident"],
+    ["belonged to", "community", "suggested", "neighbors", "at first", "several", "seeds", "shared garden", "barely", "stopping for a chat"],
+    ["ordered", "bakery", "assistant", "walking into a meeting", "without checking", "burst out laughing", "called the bakery", "apologized", "offered", "by the end of"],
+    ["breakfast", "forecast", "cottage", "forest", "thick fog", "stream", "realized", "wrong path", "wait", "trail signs", "spotted", "followed the marked path", "disappointed", "paper map"]
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
