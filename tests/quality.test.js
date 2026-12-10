@@ -3461,31 +3461,19 @@ test("All four LINGUA pages display the original logo in a full-width responsive
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.match(theme,/width:100%;[\\s\\S]*?object-fit:cover/);
  assert.match(theme,/height:clamp\\(89\\.6px,16vw,176px\\)/);
+ assert.match(theme,/height:clamp\\(83\\.2px,23\\.2vw,113\\.6px\\)/);
  assert.match(sw,/lingua-platform-v221/);
  assert.match(sw,/css\\/theme\\.css\\?v=28/);
 });
 
 
-test("All four pages display the original LINGUA logo edge-to-edge in the shared top slot",()=>{
- for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  const html=read(file);
-  assert.match(html,/lingua-logo\\.jpg/);
-  assert.match(html,/class="lingua-logo-slot"><img/);
-  assert.match(html,/theme\\.css\\?v=28/);
- }
- const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/width:100%;[\\s\\S]*?object-fit:cover/);
- assert.match(theme,/height:clamp\\(89\\.6px,16vw,176px\\)/);
- assert.match(sw,/lingua-platform-v221/);
- assert.match(sw,/lingua-logo\\.jpg/);
-});
-
 test("Brand header contract is locked: exact shared logo dimensions and home navigation",()=>{
  const expected={"index.html":{href:"./",src:"./lingua-logo.jpg"},"pathway/index.html":{href:"../",src:"../lingua-logo.jpg"},"lexis/index.html":{href:"../",src:"../lingua-logo.jpg"},"context/index.html":{href:"../",src:"../lingua-logo.jpg"}};
  for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.match(html,/theme\\.css\\?v=28/);}
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/width:100%;[\\s\\S]*?height:clamp\\(112px,20vw,220px\\)/);
- assert.match(theme,/height:clamp\\(83\\.2px,23\\.2vw,113\\.6px)/);\n assert.match(theme,/object-fit:cover;[\\s\\S]*?object-position:center 45%/);
+ assert.match(theme,/width:100%;[\\s\\S]*?height:clamp\\(89\\.6px,16vw,176px\\)/);
+ assert.match(theme,/height:clamp\\(83\\.2px,23\\.2vw,113\\.6px\\)/);
+ assert.match(theme,/object-fit:cover;[\\s\\S]*?object-position:center 45%/);
  assert.match(theme,/\\.lingua-logo-slot\\{[\\s\\S]*?text-decoration:none/);
  assert.match(sw,/lingua-platform-v221/);
 });
@@ -3496,15 +3484,14 @@ test("All four LINGUA pages keep the logo visible while only the content area sc
  assert.match(home,/<body class="home-page">/);
  assert.match(lexis,/<body class="module-page lexis-page">/);
  assert.match(context,/<body class="module-page context-page">/);
- for(const html of [home,lexis,context,pathway]){
-  assert.match(html,/class="lingua-logo-slot"><img/);
-  assert.match(html,/href="\.\.\//);
- }
+ for(const html of [home,lexis,context,pathway]) assert.match(html,/class="lingua-logo-slot"><img/);
+ assert.match(home,/href="\\.\\/"/);
+ for(const html of [lexis,context,pathway]) assert.match(html,/href="\\.\\.\\/"/);
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.match(theme,/body\.home-page,[\\s\\S]*?body\.module-page/);
+ assert.match(theme,/body\\.home-page,[\\s\\S]*?body\\.module-page/);
  assert.match(theme,/position:fixed!important/);
  assert.match(theme,/overflow-y:auto!important/);
  assert.match(theme,/flex:0 0 auto!important/);
  assert.match(sw,/lingua-platform-v221/);
- assert.match(sw,/css\/theme\.css\?v=28/);
+ assert.match(sw,/css\\/theme\\.css\\?v=28/);
 });
