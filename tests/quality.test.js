@@ -3615,16 +3615,16 @@ test("Context story body matches story picker size without bold weight",()=>{
 });
 
 
-test("Desktop logo shows the complete artwork while mobile logo styling stays unchanged", () => {
+test("Desktop logo fills the complete header width while mobile logo styling stays unchanged", () => {
   const css = read("css/theme.css");
-  const desktop = css.match(/@media\s*\(min-width:\s*681px\)\s*\{[\s\S]*?\n\}/g) || [];
-  const desktopRule = desktop.find(block => block.includes("body.home-page .lingua-logo-slot img") && block.includes("object-fit:cover"));
+  const desktop = css.match(/@media\\s*\\(min-width:\\s*681px\\)\\s*\\{[\\s\\S]*?\\n\\}/g) || [];
+  const desktopRule = desktop.find(block => block.includes("body.home-page .lingua-logo-slot img") && block.includes("object-fit:fill"));
   assert.ok(desktopRule, "desktop-only logo rule must fill the complete header width");
-  assert.match(desktopRule, /object-fit:cover!important/);
-  assert.match(desktopRule, /object-position:center 45%!important/);
-  assert.match(desktopRule, /body\.module-page \.lingua-logo-slot img/);
-  assert.match(css, /@media\(max-width:680px\)\{[\s\S]*?\.lingua-logo-slot\{height:clamp\(74\.88px,20\.88vw,102\.24px\);margin-bottom:12px\}/);
-  assert.match(css, /\.lingua-logo-slot img\{[\s\S]*?object-fit:cover;[\s\S]*?object-position:center 45%/);
+  assert.match(desktopRule, /object-fit:fill!important/);
+  assert.match(desktopRule, /width:100%!important/);
+  assert.match(desktopRule, /height:100%!important/);
+  assert.match(css, /@media\\(max-width:680px\\)\\{[\\s\\S]*?\\.lingua-logo-slot\\{height:clamp\\(74\\.88px,20\\.88vw,102\\.24px\\);margin-bottom:12px\\}/);
+  assert.match(css, /\\.lingua-logo-slot img\\{[\\s\\S]*?object-fit:cover;[\\s\\S]*?object-position:center 45%/);
 });
 
 
