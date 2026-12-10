@@ -3615,16 +3615,19 @@ test("Context story body matches story picker size without bold weight",()=>{
 });
 
 
-test("Desktop logo shows the complete artwork while mobile logo styling stays unchanged", () => {
+test("Desktop logo matches the content panel width while iPhone logo rules stay unchanged", () => {
   const css = read("css/theme.css");
-  const desktop = css.match(/@media\s*\(min-width:\s*681px\)\s*\{[\s\S]*?\n\}/g) || [];
-  const desktopRule = desktop.find(block => block.includes("body.home-page .lingua-logo-slot img") && block.includes("object-fit:cover"));
-  assert.ok(desktopRule, "desktop-only logo rule must fill the complete header width");
-  assert.match(desktopRule, /object-fit:cover!important/);
-  assert.match(desktopRule, /object-position:center 45%!important/);
-  assert.match(desktopRule, /body\.module-page \.lingua-logo-slot img/);
-  assert.match(css, /@media\(max-width:680px\)\{[\s\S]*?\.lingua-logo-slot\{height:clamp\(74\.88px,20\.88vw,102\.24px\);margin-bottom:12px\}/);
-  assert.match(css, /\.lingua-logo-slot img\{[\s\S]*?object-fit:cover;[\s\S]*?object-position:center 45%/);
+  const desktopStart = css.lastIndexOf("/* Desktop logo width follows the content grid below it");
+  const desktopRule = css.slice(desktopStart);
+  assert.ok(desktopStart >= 0);
+  assert.ok(desktopRule.includes("width:min(100%,1280px)!important;"));
+  assert.ok(desktopRule.includes("width:min(100%,1180px)!important;"));
+  assert.ok(desktopRule.includes("object-fit:fill!important;"));
+  assert.ok(desktopRule.includes("width:100%!important;"));
+  assert.ok(css.includes("@media(max-width:680px)"));
+  assert.ok(css.includes("height:clamp(74.88px,20.88vw,102.24px);margin-bottom:12px"));
+  assert.ok(css.includes("object-fit:cover;"));
+  assert.ok(css.includes("object-position:center 45%"));
 });
 
 
