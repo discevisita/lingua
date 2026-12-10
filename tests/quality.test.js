@@ -3871,3 +3871,25 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
   assert.equal(checkedCards, 1032);
   assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
 });
+
+
+test("Context story QA fixes keep comprehension questions grounded in each story", () => {
+  const source = read("context/stories.js");
+  const match = source.match(/window\.A2_STORIES\s*=\s*(\[[\s\S]*?\]);/);
+  assert.ok(match, "Context story data must remain parseable");
+  const stories = JSON.parse(match[1]);
+  const byTitle = title => stories.find(story => story.title === title);
+  assert.equal(byTitle("The Sunday Promise").questions[9].q, "How did Alex seem by the time he left?");
+  assert.equal(byTitle("The Umbrella on the Train").questions[5].a[1], "The receptionist at the school.");
+  assert.match(byTitle("The Umbrella on the Train").questions[6].q, /What did the receptionist say/);
+  assert.equal(byTitle("Taking a Group Photo at a Landmark").questions[9].a[1], "That'd be great, thanks.");
+  assert.equal(byTitle("The Missing Passport").questions[3].a[0], "Oh, you're a lifesaver!");
+  assert.equal(byTitle("An Unexpected Invitation").questions[6].a[0], "Go to the garden party.");
+  assert.equal(byTitle("A Weekend by the Sea").questions[9].a[0], "A lot to talk about.");
+  for (const story of stories) {
+    assert.equal(story.questions.length, 10, story.title + " must retain exactly 10 questions");
+  }
+  assert.match(read("context/index.html"), /stories\.js\?v=46/);
+  assert.match(read("sw.js"), /lingua-platform-v238/);
+  assert.match(read("sw.js"), /context\/stories\.js\?v=46/);
+});
