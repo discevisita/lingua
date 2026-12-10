@@ -888,9 +888,17 @@ test("Context Stories 1–50 vocabulary is grounded in each story and ordered by
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
     assert.equal(JSON.stringify(story.words.map(item => item[0])), JSON.stringify(expected), "Story " + (storyIndex + 1) + " vocabulary list");
+    const storyTokens = story.text.toLocaleLowerCase("en-US").match(/[a-z0-9]+(?:'[a-z]+)?/g) || [];
     let previous = -1;
     for (const [index, item] of story.words.entries()) {
-      const position = story.text.toLocaleLowerCase("en-US").indexOf(item[0].toLocaleLowerCase("en-US"));
+      const phraseTokens = item[0].toLocaleLowerCase("en-US").match(/[a-z0-9]+(?:'[a-z]+)?/g) || [];
+      let position = -1;
+      for (let start = 0; start <= storyTokens.length - phraseTokens.length; start++) {
+        if (phraseTokens.every((token, offset) => storyTokens[start + offset] === token)) {
+          position = start;
+          break;
+        }
+      }
       assert.ok(position >= 0, "Story " + (storyIndex + 1) + " vocabulary item " + (index + 1) + " must appear in the English story: " + item[0]);
       assert.ok(position > previous, "Story " + (storyIndex + 1) + " vocabulary must follow first-appearance order: " + item[0]);
       assert.ok(item[1] && item[1].trim(), "Story " + (storyIndex + 1) + " vocabulary needs a Turkish meaning: " + item[0]);
