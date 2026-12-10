@@ -215,14 +215,18 @@ body.lexis-page>main.module-shell{
   }
   body.home-page .lingua-logo-slot,
   body.module-page .lingua-logo-slot{
-    height:auto!important;
-    max-height:none!important;
+    height:clamp(112px,13vw,158px)!important;
+    max-height:158px!important;
+    margin-bottom:12px!important;
+    overflow:hidden!important;
+    flex:0 0 auto!important;
   }
   body.home-page .lingua-logo-slot img,
   body.module-page .lingua-logo-slot img{
+    display:block!important;
     width:100%!important;
-    height:auto!important;
-    max-height:none!important;
+    height:100%!important;
+    max-height:100%!important;
     object-fit:contain!important;
     object-position:center!important;
   }
