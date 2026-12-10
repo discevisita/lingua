@@ -3889,7 +3889,7 @@ test("Context story QA fixes keep comprehension questions grounded in each story
   for (const story of stories) {
     assert.equal(story.questions.length, 10, story.title + " must retain exactly 10 questions");
   }
-  assert.match(read("context/index.html"), /stories\\.js\\?v=47/);
+  assert.match(read("context/index.html"), /stories\.js\?v=47/);
   assert.match(read("sw.js"), /lingua-platform-v239/);
   assert.match(read("sw.js"), /context\/stories\\.js\\?v=47/);
 });
