@@ -861,7 +861,7 @@ test("Context Stories 1–30 vocabulary is grounded in each story and ordered by
     ["practiced carrying", "tray", "first shift", "breakfast rush", "mixed up", "nearly", "customer", "group the order slips by table number", "stayed nearby", "pleased"],
     ["purpose of your visit", "on vacation", "booking confirmation", "ticket", "Sunday", "main sights", "carrying", "expenses", "credit cards", "cash"],
     ["waiter", "reservation", "a table for two", "by the window", "still water", "recommend", "doesn't eat meat", "grilled", "vegetables", "fish", "vegetarian", "side salad", "without the sauce", "start with", "soup", "to share"],
-    ["receptionist", "reservation", "double room", "breakfast included", "I'm afraid", "check-in", "That'd be great", "first floor", "check-out", "departure", "key card holder", "around the corner", "on your left"],
+    ["receptionist", "reservation", "double room", "breakfast included", "I'm afraid", "check-in", "That'd be great", "first floor", "check out", "departure", "key card holder", "around the corner", "on your left"],
     ["British Museum", "until", "traffic lights", "turn left", "cross at", "walk past", "opposite", "library", "nearby", "main entrance", "one more", "ticket", "in advance", "helpful", "Enjoy your visit"],
     ["passenger", "city center", "further out", "main sights", "covers", "the subway", "as soon as", "date you select", "station", "yellow reader", "platforms", "gate", "member of staff", "Got it"]
   ];
