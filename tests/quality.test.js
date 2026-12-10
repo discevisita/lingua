@@ -3622,7 +3622,7 @@ test("Desktop logo matches the content panel width while iPhone logo rules stay 
   assert.ok(desktopStart >= 0);
   assert.ok(desktopRule.includes("width:min(100%,1280px)!important;"));
   assert.ok(desktopRule.includes("width:min(100%,1180px)!important;"));
-  assert.ok(desktopRule.includes("object-fit:fill!important;"));
+  assert.ok(desktopRule.includes("object-fit:cover!important;"));
   assert.ok(desktopRule.includes("width:100%!important;"));
   assert.ok(css.includes("@media(max-width:680px)"));
   assert.ok(css.includes("height:clamp(74.88px,20.88vw,102.24px);margin-bottom:12px"));
