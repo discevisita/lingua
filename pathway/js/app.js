@@ -1173,10 +1173,10 @@ function syncGlobalBack(){
  }
  if(activeLesson){
   const lesson=lessons.find(x=>x.id===activeLesson);
-  label.textContent=lesson?lesson.level+" derslerine dön":"Geri dön";
-  button.setAttribute("aria-label",label.textContent);button.setAttribute("aria-controls","lessonDetail");button.hidden=false;
+  const accessibleLabel=lesson?lesson.level+" derslerine dön":"Geri dön";
+  label.textContent="Geri";button.setAttribute("aria-label",accessibleLabel);button.setAttribute("aria-controls","lessonDetail");button.hidden=false;
  }else if(selectedLevel){
-  label.textContent="Seviyelere dön";button.setAttribute("aria-label",label.textContent);button.setAttribute("aria-controls","courseGrid");button.hidden=false;
+  label.textContent="Geri";button.setAttribute("aria-label","Seviyelere dön");button.setAttribute("aria-controls","courseGrid");button.hidden=false;
  }else{button.hidden=true;button.removeAttribute("aria-label");button.removeAttribute("aria-controls");}
  $("courseGrid").classList.toggle("level-view",!!selectedLevel&&!activeLesson);
 }
