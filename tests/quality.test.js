@@ -3864,7 +3864,6 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
     const positions = story.words.map(([term]) => text.indexOf(String(term).toLocaleLowerCase("en")));
     assert.ok(positions.every(position => position >= 0), story.title + " contains a vocabulary card not found in its story text");
     const sorted = [...positions].sort((a, b) => a - b);
-    assert.deepEqual(positions.slice().sort((a, b) => a - b), sorted);
     if (positions.some((position, index) => index > 0 && position < positions[index - 1])) sourceListsNeedingSort++;
     checkedCards += positions.length;
   }
