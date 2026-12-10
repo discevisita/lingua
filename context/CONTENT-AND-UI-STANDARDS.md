@@ -21,8 +21,9 @@ The Context interface uses English labels. Keep these exact canonical strings:
 Do not reintroduce Turkish labels or create competing synonyms for these controls. Keep labels consistent across screens and tests.
 
 ## 3. Comprehension question count and behavior
-- Every story must have exactly 5 English comprehension questions.
+- Every story must have exactly 10 English comprehension questions.
 - Each question must have a valid answer key and be clearly answerable from its story.
+- Questions should cover the story's key events, details, intentions, and meaning without asking the same thing repeatedly.
 - Question numbering, answer choices, scoring, and completion behavior must remain internally consistent.
 - Do not add or remove questions for an individual story without an explicit change to this standard.
 
@@ -51,7 +52,7 @@ Do not reintroduce Turkish labels or create competing synonyms for these control
 
 ## 7. Required checks after every Context data or UI update
 - Verify story counts and unique story identifiers.
-- Verify that every story has its English text, Turkish translation, vocabulary cards, and exactly 5 comprehension questions.
+- Verify that every story has its English text, Turkish translation, vocabulary cards, and exactly 10 comprehension questions.
 - Verify every question's answer key and story relevance.
 - Verify vocabulary-card order against first appearance in the English story and check for duplicates.
 - Verify canonical UI labels and logo/visual consistency.
