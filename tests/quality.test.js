@@ -3495,3 +3495,18 @@ test("All four LINGUA pages keep the logo visible while only the content area sc
  assert.match(sw,/lingua-platform-v221/);
  assert.match(sw,/css\\/theme\\.css\\?v=28/);
 });
+
+
+test("LEXIS keeps its shared logo fixed above an independently scrolling study area",()=>{
+ const html=read("lexis/index.html"),theme=read("css/theme.css"),sw=read("sw.js");
+ assert.match(html,/<html lang="tr" class="lexis-document">/);
+ assert.match(html,/<body class="module-page lexis-page">/);
+ assert.match(html,/<a class="lingua-logo-slot" href="\.\.\/">);
+ assert.match(html,/<main class="module-shell">/);
+ assert.match(html,/theme\\.css\\?v=29/);
+ assert.match(theme,/html\\.lexis-document[\\s\\S]*?overflow:hidden!important/);
+ assert.match(theme,/body\\.lexis-page>\\.lingua-logo-slot[\\s\\S]*?flex:0 0 auto!important/);
+ assert.match(theme,/body\\.lexis-page>main\\.module-shell[\\s\\S]*?overflow-y:auto!important/);
+ assert.match(sw,/lingua-platform-v222/);
+ assert.match(sw,/css\\/theme\\.css\\?v=29/);
+});
