@@ -223,3 +223,9 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 .vocab-section{margin-top:12px}
 .vocab-section h3{margin:0 0 8px;line-height:1.3}
 .vocab-section .vocab{margin-top:0}
+
+
+/* English questions heading: match the story title, with two-line separation after vocabulary cards. */
+.english-questions-title{font-size:22px;font-weight:800;line-height:1.3;margin:2em 0 .7em;color:#f5f7ff}
+@media(max-width:700px){.english-questions-title{font-size:22px!important}}
+@media(max-width:370px){.english-questions-title{font-size:20px!important}}
