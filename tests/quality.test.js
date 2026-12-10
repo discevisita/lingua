@@ -840,9 +840,9 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=18/);
   assert.match(sw, /context\/stories\.js\?v=44/);
-  assert.match(sw, /context\/css\/app\.css\?v=15/);
+  assert.match(sw, /context\/css\/app\.css\?v=18/);
   assert.ok(sw.includes("pathway/css/app.css?v=40"));
-  assert.doesNotMatch(sw, /language-data\.js\?v=15|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
+  assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -1473,7 +1473,7 @@ test("Context paired reading controls have equal responsive hit targets", () => 
   assert.match(css, /\.reading-controls\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /\.reading-controls button\{[\s\S]*?align-items:center[\s\S]*?justify-content:center[\s\S]*?min-height:64px[\s\S]*?height:100%/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*?min-height:38px/);
-  assert.match(html, /css\/app\.css\?v=15/);
+  assert.match(html, /css\/app\.css\?v=18/);
 });
 
 
@@ -3607,7 +3607,7 @@ test("Context story navigation labels are consistent and jump back to story star
 test("Context story body matches story picker size without bold weight",()=>{
  const html=read("context/index.html");
  const css=read("context/css/app.css");
- assert.ok(html.includes("css/app.css?v=15"));
+ assert.ok(html.includes("css/app.css?v=18"));
  assert.ok(css.includes("#readText.reading{"));
  assert.ok(css.includes("font-size:17px!important;"));
  assert.ok(css.includes("font-weight:400!important;"));
@@ -3621,4 +3621,30 @@ test("Desktop home module cards do not shift toward the logo on pointer hover", 
   const css = read("css/platform.css");
   assert.match(css, /@media\s*\(min-width:\s*681px\)\s*and\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)[\s\S]*?body\.home-page a\.home-app:hover,[\s\S]*?transform:none!important/);
   assert.match(css, /a\.home-app:hover\{transform:translateY\(-5px\);filter:brightness\(1\.12\)\}/);
+});
+
+test("Context story picker is the first row, navigation is second, and heading is simplified",()=>{
+ const html=read("context/index.html");
+ const panel=html.slice(html.indexOf('<section id="reading"'),html.indexOf('</section>',html.indexOf('<section id="reading"')));
+ const picker=panel.indexOf('id="storyPicker"');
+ const previous=panel.indexOf('id="prevReadTop"');
+ const next=panel.indexOf('id="nextReadTop"');
+ const title=panel.indexOf('id="readTitle"');
+ assert.ok(picker>=0&&previous>picker&&next>previous&&title>next,"picker, navigation, and story title must appear in that order");
+ assert.ok(html.includes('class="story-section-label">ÖYKÜLER</div>'));
+ assert.doesNotMatch(html,/100 ÖYKÜ · OKUMA VE ANLAMA TESTLERİ/);
+ const css=read("context/css/app.css");
+ assert.ok(css.includes(".story-picker{"));
+ assert.ok(css.includes(".story-top-navigation{"));
+});
+
+test("Context vocabulary helper copy is removed and word cards sit close to playback controls",()=>{
+ const html=read("context/index.html");
+ assert.ok(!html.includes("İngilizce kelimeye dokunarak telaffuzunu dinleyebilirsin."));
+ assert.ok(!html.includes('Metindeki önemli kelimeler'));
+ const css=read("context/css/app.css");
+ assert.ok(css.includes(".vocab-section{margin-top:12px}"));
+ assert.ok(css.includes(".vocab-section h3{margin:0 0 8px;line-height:1.3}"));
+ assert.ok(css.includes(".vocab-section .vocab{margin-top:0}"));
+ assert.ok(html.includes("css/app.css?v=18"));
 });
