@@ -20,6 +20,12 @@
 .pathway-back-rail .return-corner-left{top:8px;left:7px}
 .pathway-back-rail .return-corner-right{right:7px;bottom:8px}
 @media(max-width:370px){.pathway-back-rail{gap:5px;padding:0 4px}.pathway-rail-name{font-size:11px}.pathway-rail-status{font-size:10px}.pathway-back-rail .global-back{padding:5px 11px!important;font-size:11px!important}}
+/* Pathway-specific header lock: keep logo and navigation rail as non-shrinking flex rows. */
+html:has(body.pathway-page){width:100%;height:100%;overflow:hidden}
+body.pathway-page{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+body.pathway-page>.lingua-logo-slot{position:relative!important;z-index:100!important;flex:0 0 auto!important}
+body.pathway-page>.pathway-back-rail{position:relative!important;z-index:90!important;display:flex!important;flex:0 0 auto!important;flex-shrink:0!important;width:100%!important;min-height:38px!important}
+body.pathway-page>main.module-shell{position:relative!important;z-index:1!important;display:block!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
 </style>
 </head>
 <body class="module-page pathway-page">
