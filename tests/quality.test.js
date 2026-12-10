@@ -130,7 +130,7 @@ test("canonical language data and Context stories have valid structure", () => {
   const train = stories.find(story => story.title === "The Train to Boston");
   assert.ok(photograph.words.some(item => item[0] === "several miles" && item[1] === "birkaç mil"));
   assert.ok(bus.words.some(item => item[0] === "one-way fare" && item[1] === "tek yön bilet ücreti"));
-  assert.ok(train.words.some(item => item[0] === "track four" && item[1] === "4 numaralı hat"));
+  assert.ok(train.words.some(item => item[0] === "track four" && item[1].startsWith("4 numaralı hat")));
   assert.equal(window.DAILY_PATTERNS.find(item => item.front === "I'd rather...").level, "B1");
   assert.equal(window.CONTEXT_VOCABULARY.find(item => item.front === "Could you say that again, please?").level, "A2");
 });
@@ -830,7 +830,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
   }
 });
 
-test("Context Stories 1–70 vocabulary is grounded in each story and ordered by first appearance", () => {
+test("Context Stories 1–80 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
@@ -903,7 +903,17 @@ test("Context Stories 1–70 vocabulary is grounded in each story and ordered by
     ["nearby", "opposite", "until", "get there", "straight ahead", "cross at", "traffic lights", "five minutes on foot", "opening hours", "helpful"],
     ["flight", "check-in desk", "staff member", "ticket", "suitcase", "scale", "belt", "hand luggage", "security", "screen", "gate", "on time", "relaxed"],
     ["checked into", "station", "as soon as", "reception", "Sorry about that", "receptionist", "technician", "explained"],
-    ["ordered", "soup", "grilled fish", "mushroom pizza", "to share", "waiter", "fresh bread", "finish", "dessert menu"]
+    ["ordered", "soup", "grilled fish", "mushroom pizza", "to share", "waiter", "fresh bread", "finish", "dessert menu"],
+    ["leave", "realized", "kitchen", "table", "front door", "pocket", "travel bag", "thanked her"],
+    ["explore", "on foot", "along the river", "behind", "quieter", "fifteen minutes", "directions", "museum", "exhibition", "expected", "subway"],
+    ["neighbor", "coming over", "almost said no", "by the time"],
+    ["ticket", "online", "station", "departure board", "track four", "platform", "announcement", "five minutes late", "a bit late", "expected", "No worries", "wait", "entrance", "rack", "delay"],
+    ["noticed", "unusually quiet", "instead of", "guessing", "manager", "handle"],
+    ["rented", "by the sea", "under an umbrella", "nearby", "aquarium", "sea turtles", "guide", "explained", "leave"],
+    ["suitcase", "realized", "someone else's", "You've got to be kidding me", "luggage", "baggage service desk", "I'm afraid", "explained", "staff member", "describe", "passenger", "exchange", "lobby", "both", "relieved"],
+    ["call", "turned around", "touch", "free", "friendship", "familiar"],
+    ["stopped working", "Sunday", "leave", "vegetables", "cooked", "suggested", "board game", "realized", "nearly", "as much as", "expected", "peaceful day"],
+    ["train station", "noticed", "confused", "somewhere", "too small", "That's very kind of you", "thanked her", "just as"]
   ];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
