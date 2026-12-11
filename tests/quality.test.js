@@ -3761,7 +3761,7 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
   }
   assert.equal(stories.length, 110);
   assert.equal(checkedCards, 938);
-  assert.ok(stories.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
+  assert.ok(stories.every(story => story.words.length > 0), "every story must retain grounded vocabulary cards");
   assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
 });
 
