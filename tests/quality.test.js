@@ -373,7 +373,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the same canonical content and progress stores", () => {
   const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
   for (const [index, page] of pages.entries()) {
-    assert.match(page, /language-data\.js\?v=39/, "module " + index + " must load the shared language payload");
+    assert.match(page, /language-data\.js\?v=40/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
@@ -847,7 +847,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ["noticed a light", "across the courtyard", "building manager", "behind the curtain", "knocked", "Sorry to bother you", "explained", "pick up", "late husband"],
     ["spotted", "wallet", "bench", "picked it up", "school card", "address", "relief", "offered", "thanked her"],
     ["by the window", "slipped from his hand", "picked it up", "hands were shaking", "lived abroad", "video call", "admitted", "hesitated", "button"],
-    ["moved into", "vegetable soup", "followed the recipe", "hang on", "garlic"],
+    ["moved into", "vegetable soup", "followed the recipe", "first spoonful", "messed it up", "hang on", "garlic", "let it simmer"],
     ["running late", "got on", "beside", "next stop", "behind", "noticed", "label", "school reception", "explained", "receptionist", "recognized it", "straight away", "owner"],
     ["by the sea", "room with a view", "booking", "reception", "receptionist", "system", "You're right", "almost full", "manager", "option", "top floor"],
     ["nervous", "second-hand", "spotted", "at the counter", "assistant", "quietly", "rehearsed", "nearly", "took a breath", "conversation", "less than a minute", "confident"],
@@ -894,11 +894,11 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ["laundry service", "receptionist", "wash", "iron", "option", "three hours", "express service", "certainly", "leave", "laundry bag"],
     ["I'm afraid", "noisy", "receptionist", "a lot of traffic", "quieter", "sixth floor", "away from the road", "extra charge", "I appreciate it"],
     ["laptop", "separate tray", "I'm afraid", "leave", "line", "international flights", "wait", "scanner", "Got it"],
-    ["passenger", "get off", "ticket", "contactless", "tap-to-pay"],
+    ["passenger", "get off", "get a ticket", "board", "contactless", "tap-to-pay"],
     ["walking tour", "guide", "two and a half hours", "main entrance", "comfortable shoes", "per person", "book online", "desk"],
     ["recommend", "somewhere", "nearby", "prefer", "quiet", "around the corner", "relaxed", "expensive", "reasonable"],
     ["customer", "assistant", "wrap", "gift bag", "cash", "change", "receipt"],
-    ["leaves at half past two", "old bridge", "open deck", "upstairs"],
+    ["boat trips", "leaves at half past two", "old bridge", "seating inside", "open deck", "upstairs", "altogether"],
     ["checking in", "reservation under", "receptionist", "we were expecting you", "flight", "delayed", "journey", "I'm afraid", "closed at ten", "room service", "available", "until", "midnight", "menu"],
     ["nearby", "opposite", "until", "get there", "straight ahead", "cross at", "traffic lights", "five minutes on foot", "opening hours", "helpful"],
     ["flight", "check-in desk", "staff member", "ticket", "suitcase", "scale", "belt", "hand luggage", "security", "screen", "gate", "on time", "relaxed"],
@@ -906,7 +906,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ["ordered", "soup", "grilled fish", "mushroom pizza", "to share", "waiter", "fresh bread", "finish", "dessert menu"],
     ["leave", "realized", "kitchen", "table", "front door", "pocket", "travel bag", "thanked her"],
     ["explore", "on foot", "along the river", "behind", "quieter", "fifteen minutes", "directions", "museum", "exhibition", "expected", "subway"],
-    ["neighbor", "coming over", "almost said no", "by the time"],
+    ["neighbor", "coming over", "almost said no", "fit in", "baked a cake", "got talking", "by the time"],
     ["ticket", "online", "station", "departure board", "track four", "platform", "announcement", "five minutes late", "a bit late", "expected", "No worries", "wait", "entrance", "rack", "delay"],
     ["noticed", "unusually quiet", "instead of", "guessing", "manager", "handle"],
     ["rented", "by the sea", "under an umbrella", "nearby", "aquarium", "sea turtles", "guide", "explained", "leave"],
@@ -922,14 +922,14 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ["pass by the window", "walking tour", "guide", "coastal town", "seafood dish", "expected", "waiter", "promised herself"],
     ["passengers", "reached the gate", "gate", "announcement", "flight", "delayed", "because of", "information screen", "airline", "meal vouchers", "quiet", "delay", "until"],
     ["another", "front door", "quietly", "photo album", "childhood", "spent the evening"],
-    ["traditional dishes", "community center", "at first", "worry", "recipe"],
+    ["traditional dishes", "signed up for", "community center", "at first", "keep up", "worry", "write it all down", "recipe"],
     ["arrived at", "reception", "searched", "booking", "surname", "entered under", "slightly different spelling", "Sorry about that", "No worries", "receptionist", "explained", "stayed calm", "thanked her", "upstairs"],
     ["art gallery", "wait", "beside", "street musician", "used to", "recorded a short video", "straight away"],
-    ["improve", "frustrated", "practiced", "confident", "earlier"],
-    ["countryside", "straight away", "path", "exactly what", "stone bridge"],
+    ["improve", "a couple of weeks", "exhausted", "frustrated", "shorter sessions", "practiced", "confident", "earlier"],
+    ["countryside", "straight away", "riverside path", "exactly what", "old stone bridge", "in a good way"],
     ["offered", "another", "away from", "responsibilities", "decide", "straight away", "in the end", "accepted", "offer", "at first", "fitted", "nervous", "change"],
     ["doorbell rang", "family friend", "earlier than expected", "quite", "cooked", "journey", "ordinary"],
-    ["small business", "online", "honest feedback", "order", "safely"],
+    ["small business", "by hand", "crossed her mind", "online", "honest feedback", "order", "safely", "given it a try"],
     ["abroad", "wallet", "boarding pass", "leave", "behind", "during the flight", "looked through", "quiet", "coastlines", "best part"],
     ["both", "photography course", "organizer", "another", "I'm afraid", "Actually", "different", "to share", "in the end"],
     ["straight away", "expensive", "spent in a small village", "local family", "traditions", "plenty", "taught her more about", "everyday life", "hospitality", "guidebook"],
@@ -966,6 +966,9 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     }
     assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
+  assert.equal(window.A2_STORIES.length, 110);
+  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1052);
+  assert.ok(window.A2_STORIES.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
 });
 
 
@@ -976,12 +979,12 @@ test("Service worker cache matches current module assets and all entry points re
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
   assert.ok(sw.includes("lingua-platform-v240"));
-  assert.match(sw, /language-data\.js\?v=39/);
+  assert.match(sw, /language-data\.js\?v=40/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
-  assert.match(sw, /context\/stories\.js\?v=47/);
+  assert.match(sw, /context\/stories\.js\?v=48/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
   assert.ok(sw.includes("pathway/css/app.css?v=40"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
@@ -990,7 +993,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=39/);
+    assert.match(html, /language-data\.js\?v=40/);
   }
 });
 
@@ -3890,9 +3893,9 @@ test("Context story QA fixes keep comprehension questions grounded in each story
   for (const story of stories) {
     assert.equal(story.questions.length, 10, story.title + " must retain exactly 10 questions");
   }
-  assert.match(read("context/index.html"), /stories\.js\?v=47/);
+  assert.match(read("context/index.html"), /stories\.js\?v=48/);
   assert.match(read("sw.js"), /lingua-platform-v240/);
-  assert.match(read("sw.js"), /context\/stories\.js\?v=47/);
+  assert.match(read("sw.js"), /context\/stories\.js\?v=48/);
 });
 
 
@@ -3911,7 +3914,7 @@ test("Context follow-up story audit removes unsupported details and mismatched q
   assert.equal(byTitle("The Photograph in the Drawer").questions[1].a[2], "At the back of a drawer.");
   assert.equal(byTitle("The Missing Presentation").questions[5].a[2], "In Priya's inbox.");
   assert.equal(byTitle("The Wrong Suitcase").questions[8].a[0], "Their luggage tags.");
-  assert.match(read("context/index.html"), /stories\.js\?v=47/);
+  assert.match(read("context/index.html"), /stories\.js\?v=48/);
   assert.match(read("sw.js"), /lingua-platform-v240/);
-  assert.match(read("sw.js"), /context\/stories\.js\?v=47/);
+  assert.match(read("sw.js"), /context\/stories\.js\?v=48/);
 });
