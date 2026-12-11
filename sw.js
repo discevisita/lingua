@@ -1,4 +1,4 @@
-const CACHE='lingua-platform-v269';
+const CACHE='lingua-platform-v270';
 const ON_DEMAND_ASSETS=new Set([
   './css/theme.css?v=46','./css/desktop-adaptation.css?v=9',
   './shared/data/language-data.js?v=47','./shared/data/lexis-filter-taxonomy.js?v=2',
@@ -9,7 +9,7 @@ const ON_DEMAND_ASSETS=new Set([
   './lexis/css/app.css?v=23','./lexis/js/app.js?v=38',
   './context/css/app.css?v=21','./context/css/stories-desktop.css?v=6',
   './context/js/app.js?v=19','./context/stories.js?v=55',
-  './pathway/css/app.css?v=40','./pathway/js/app.js?v=104'
+  './pathway/css/app.css?v=41','./pathway/js/app.js?v=104'
 ]);
 
 const SHELL=[
