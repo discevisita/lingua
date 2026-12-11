@@ -3843,3 +3843,40 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   assert.ok(read("sw.js").includes("lingua-platform-v242"));
   assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=8"));
 });
+
+
+test("Context stories 11–20 prioritize reusable learner-value vocabulary", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES.slice(10, 20);
+  const expected = [
+    ["worn her out", "leave them behind"],
+    ["worried sick", "sigh of relief", "shook her head"],
+    ["hadn't spoken in almost three years", "pressed the button", "his face lit up", "reconnect"],
+    ["bland", "talk me through", "hang on", "let it simmer"],
+    ["left it behind", "grabbed it", "recognized it straight away"],
+    ["put that request in", "confirmation email", "wasn't updated properly", "swap rooms"],
+    ["got nervous about speaking", "second-hand bookshop", "rehearsed the question", "nearly walked away"],
+    ["without giving it a second thought", "do something about it", "showed up", "joined in"],
+    ["autocorrected", "meant to say", "burst out laughing", "Don't bother"],
+    ["thick fog", "rolled in", "keep going", "trail signs", "marked path"]
+  ];
+  const excluded = [
+    ["building manager"],
+    ["wallet", "bench", "school card"],
+    ["by the window", "button"],
+    ["garlic", "vegetable soup"],
+    ["next stop", "owner"],
+    ["system", "top floor"],
+    ["assistant", "conversation"],
+    ["seeds", "neighbors"],
+    ["bakery", "assistant"],
+    ["breakfast", "paper map"]
+  ];
+  stories.forEach((story, index) => {
+    const terms = story.words.map(item => item[0]);
+    for (const term of expected[index]) assert.ok(terms.includes(term), "Story " + (index + 11) + " should retain salient vocabulary: " + term);
+    for (const term of excluded[index]) assert.ok(!terms.includes(term), "Story " + (index + 11) + " should not spend a card on obvious setting vocabulary: " + term);
+    assert.equal(story.questions.length, 10, "Story " + (index + 11) + " must retain exactly ten questions");
+  });
+});
