@@ -321,7 +321,28 @@
   body.context-page #storyCheck {
     min-height: 48px;
     margin-top: 18px;
-  }}
+  body.pathway-page #lessonDetail {
+    width: min(100%, 1120px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.pathway-page #lessonTopicContent,
+  body.pathway-page .detail > .quiz {
+    width: min(100%, 1040px);
+  }
+  body.pathway-page #quizQuestions .q {
+    padding: 16px 10px;
+  }
+  body.pathway-page #quizQuestions .q > p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  body.pathway-page #quizQuestions .option {
+    min-height: 42px;
+    padding: 11px 14px;
+    line-height: 1.5;
+  }
+}
 
 @media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {
   body.context-page #storyQuestions {
