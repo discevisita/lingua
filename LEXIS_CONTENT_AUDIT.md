@@ -200,6 +200,6 @@ Reference: Oxford University Press, [The Oxford Phrase List](https://www.oxfordl
  
 ## Oxford 5000 out-of-range and inflected-form reconciliation — 11 December 2026
 
-- Register 26 words whose exact taught sense is officially C1 in the American-English Oxford 5000 as `officialCefr: C1`, with source provenance. These remain outside the app's A1–B2 level filter rather than being downgraded.
+- Register 27 words whose exact taught sense is officially C1 in the American-English Oxford 5000 as `officialCefr: C1`, with source provenance. These remain outside the app's A1–B2 level filter rather than being downgraded. The `accessible` card is included as an exact C1 match.
 - Map `discounted` to the Oxford 3000 B2 headword `discount` and `unfolded` to the Oxford 5000 B2 headword `unfold`, retaining explicit source-headword provenance.
 - The current word-card audit leaves 102 records without an effective source-backed A1–B2 level. These remain visible in the catch-all rather than receiving guessed levels.
