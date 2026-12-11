@@ -3504,6 +3504,9 @@ test("All four LINGUA pages remove the logo row and preserve their primary conte
  assert.match(read("lexis/index.html"),/<main class="module-shell">/);
  assert.match(read("context/index.html"),/<main class="module-shell">/);
  const theme=read("css/theme.css");
+ for(const file of ["css/theme.css","css/platform.css","css/desktop-adaptation.css","sw.js"]){
+  assert.doesNotMatch(read(file),/lingua-logo-slot|lingua-logo-image|lingua-logo\\.webp/,file);
+ }
  assert.ok(theme.includes("Header-free layout"));
  assert.ok(theme.includes("body.module-page .module-shell"));
  assert.match(read("sw.js"),/lingua-platform-v269/);
