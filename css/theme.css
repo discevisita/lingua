@@ -101,7 +101,7 @@ body.module-page{
   display:flex!important;
   flex-direction:column!important;
   overflow:hidden!important;
-  padding:env(safe-area-inset-top) 16px calc(12px + env(safe-area-inset-bottom))!important;
+  padding:0 16px calc(12px + env(safe-area-inset-bottom))!important;
 }
 body.home-page .home-shell,
 body.module-page .module-shell{
@@ -151,9 +151,10 @@ body.lexis-page>main.module-shell{
 }
 .lingua-site-logo img{
   display:block!important;
-  width:100%!important;
+  width:90%!important;
   height:auto!important;
   max-height:none!important;
+  margin-inline:auto!important;
   object-fit:contain!important;
   border:0!important;
   border-radius:0!important;
