@@ -89,3 +89,10 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - Two inflected records are source-mapped to their reviewed Oxford headwords: `discounted` → `discount` (B2) and `unfolded` → `unfold` (B2). Their taught forms and source forms remain distinct.
 - After these source-backed records are registered, 102 word cards still have no effective A1–B2 level from the reviewed Oxford sources. They remain unlevelled pending exact headword/sense evidence.
 - Oxford 3000 coverage remains provisional: the earlier independent transcription comparison is not a certification of exact official headword, sense, and POS coverage. No missing word is assigned a level merely because it is frequent in SUBTLEX-US.
+
+
+## Oxford Phrase List pattern reconciliation — 11 December 2026
+
+- Added ten exact phrase-to-pattern mappings from the official Oxford Phrase List: `get away with` (C1), `take part in` (A2), `look for` (A1), `look at` (A1), `come on` (A2), `come back` (A2), `happen to` (A2), `carry on` (A2), `check in` (A2), and `check out` (A2).
+- The app stores the exact Oxford source form for each match; no adjacent phrasal-verb sense or inferred level is substituted.
+- Oxford Phrase List is the source for phrase CEFR, not the Oxford 3000 single-word headword inventory.
