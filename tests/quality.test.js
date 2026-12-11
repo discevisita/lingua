@@ -1841,7 +1841,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v261/);
+  assert.match(sw, /lingua-platform-v262/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=38/);
 });
@@ -2406,7 +2406,7 @@ test("Lexis category tiles use compact height without clipping multi-line labels
   assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\.15!important;white-space:normal!important/);
   assert.match(css, /@media\(max-width:700px\)\{\.tabs button\{min-height:0!important;padding:7px 8px!important;line-height:1\.15!important\}\}/);
   assert.match(html, /app\.css\?v=23/);
-  assert.match(sw, /lingua-platform-v261/);
+  assert.match(sw, /lingua-platform-v262/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
 });
 
@@ -2419,7 +2419,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v261"));
+  assert.ok(read("sw.js").includes("lingua-platform-v262"));
 });
 
 
@@ -2433,7 +2433,7 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v261"));
+  assert.ok(read("sw.js").includes("lingua-platform-v262"));
 });
 
 
@@ -2466,7 +2466,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v261"));
+  assert.ok(read("sw.js").includes("lingua-platform-v262"));
 });
 
 test("B1/B2 renderer presents separate teaching paragraphs and emphasized target terms without a summary panel", () => {
@@ -2485,7 +2485,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v261"));
+  assert.ok(read("sw.js").includes("lingua-platform-v262"));
 });
 
 
@@ -3179,7 +3179,7 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
   assert.ok(app.includes('feedback.textContent=(ok?"Doğru. "'));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v261"));
+  assert.ok(read("sw.js").includes("lingua-platform-v262"));
 });
 
 
@@ -3800,7 +3800,7 @@ test("Context story QA fixes keep comprehension questions grounded in each story
     assert.equal(story.questions.length, 10, story.title + " must retain exactly 10 questions");
   }
   assert.match(read("context/index.html"), /stories\.js\?v=55/);
-  assert.match(read("sw.js"), /lingua-platform-v261/);
+  assert.match(read("sw.js"), /lingua-platform-v262/);
   assert.match(read("sw.js"), /context\/stories\.js\?v=55/);
 });
 
@@ -3821,7 +3821,7 @@ test("Context follow-up story audit removes unsupported details and mismatched q
   assert.equal(byTitle("The Missing Presentation").questions[5].a[2], "In Priya's inbox.");
   assert.equal(byTitle("The Wrong Suitcase").questions[8].a[0], "Their luggage tags.");
   assert.match(read("context/index.html"), /stories\.js\?v=55/);
-  assert.match(read("sw.js"), /lingua-platform-v261/);
+  assert.match(read("sw.js"), /lingua-platform-v262/);
   assert.match(read("sw.js"), /context\/stories\.js\?v=55/);
 });
 
@@ -3840,7 +3840,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   assert.ok(desktop.includes("@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine)"));
   const compactDesktop = desktop.replace(/\s+/g, " ");
   assert.ok(compactDesktop.includes("body.context-page #storyQuestions { grid-template-columns: 1fr;"));
-  assert.ok(read("sw.js").includes("lingua-platform-v261"));
+  assert.ok(read("sw.js").includes("lingua-platform-v262"));
   assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=9"));
 });
 
