@@ -245,3 +245,96 @@
   body.lexis-page .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   body.context-page .vocab { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
+
+
+/* Desktop reading and lesson surfaces: align controls to the reading measure
+   while keeping the full-width panel as the shared module frame. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body.context-page #reading > .panel {
+    padding: clamp(24px, 2.4vw, 34px) !important;
+  }
+  body.context-page #readTitle,
+  body.context-page #readMeta {
+    width: min(100%, 940px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.context-page .story-top-navigation,
+  body.context-page .reading-controls,
+  body.context-page .story-navigation {
+    width: min(100%, 820px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.context-page .story-top-navigation { margin-bottom: 18px; }
+  body.context-page .reading-controls { margin-top: 16px; }
+  body.context-page .reading-controls button,
+  body.context-page .story-top-navigation .context-story-nav,
+  body.context-page .story-navigation .context-story-nav {
+    min-height: 48px;
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+  body.context-page .vocab-section {
+    width: min(100%, 940px);
+    margin: 22px auto 0;
+  }
+  body.context-page #storyQuiz {
+    width: min(100%, 1040px);
+    margin: 0 auto;
+  }
+  body.context-page .english-questions-title {
+    margin-top: 1.7em;
+    margin-bottom: .85em;
+  }
+  body.context-page #storyQuestions .q {
+    padding: 16px 10px;
+  }
+  body.context-page #storyQuestions .q > p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  body.context-page #storyQuestions .option {
+    min-height: 42px;
+    padding: 11px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  body.context-page #storyCheck {
+    min-height: 48px;
+    margin-top: 18px;
+  }
+
+  body.pathway-page #lessonDetail {
+    width: min(100%, 1120px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.pathway-page #lessonTopicContent,
+  body.pathway-page .detail > .quiz {
+    width: min(100%, 1040px);
+  }
+  body.pathway-page #quizQuestions .q {
+    padding: 16px 10px;
+  }
+  body.pathway-page #quizQuestions .q > p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  body.pathway-page #quizQuestions .option {
+    min-height: 42px;
+    padding: 11px 14px;
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {
+  body.context-page #storyQuestions {
+    grid-template-columns: 1fr;
+  }
+  body.context-page #storyQuiz,
+  body.pathway-page #quizQuestions,
+  body.pathway-page .detail > .quiz {
+    width: min(100%, 900px);
+  }
+}
