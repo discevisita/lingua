@@ -151,9 +151,10 @@ body.lexis-page>main.module-shell{
 }
 .lingua-site-logo img{
   display:block!important;
-  width:100%!important;
+  width:90%!important;
   height:auto!important;
   max-height:none!important;
+  margin-inline:auto!important;
   object-fit:contain!important;
   border:0!important;
   border-radius:0!important;
