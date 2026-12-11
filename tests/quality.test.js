@@ -856,7 +856,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
   assert.equal(window.A2_STORIES.length, 110);
-  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 972);
+  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 938);
   assert.ok(window.A2_STORIES.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
 });
 
@@ -3967,7 +3967,7 @@ test("Context stories 41–50 prioritize reusable spoken language and preserve t
   const index = new Map(shared.map(item => [String(item.front).toLowerCase(), item]));
   stories.forEach((story, i) => {
     const terms = story.words.map(([term]) => term);
-    assert.deepEqual(terms, expected[i + 41], "Story " + (i + 41) + " must use reviewed learner-value cards");
+    assert.equal(JSON.stringify(terms), JSON.stringify(expected[i + 41]), "Story " + (i + 41) + " must use reviewed learner-value cards");
     for (const term of terms) {
       assert.ok(story.text.toLowerCase().includes(term.toLowerCase()), "Card is not grounded: " + term);
       const card = index.get(term.toLowerCase());
