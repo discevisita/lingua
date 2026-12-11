@@ -3,9 +3,9 @@
   /* LINGUA layout rule: logo width follows its content panel; Context is intentionally narrower. */
   --lingua-logo-max-width:1180px;
   --lingua-context-logo-max-width:1120px;
-  --lingua-logo-gap:clamp(14px,1.8vw,24px);
-  --lingua-logo-gap-desktop:clamp(14px,1.5vw,22px);
-  --lingua-logo-gap-mobile:10px;
+  --lingua-logo-gap:16px;
+  --lingua-logo-gap-desktop:16px;
+  --lingua-logo-gap-mobile:16px;
   color-scheme:dark;
   background-color:#10131b;
 }
@@ -170,10 +170,19 @@ body.lexis-page>main.module-shell{
 body.context-page .lingua-site-logo{width:min(100%,var(--lingua-context-logo-max-width))!important;max-width:var(--lingua-context-logo-max-width)!important}
 
 
-/* CANONICAL SPACING RULE: keep logo-to-first-panel gap aligned with the home card gap. */
+/* CANONICAL SPACING RULE: exactly 16px from logo to the first visible content on every page and viewport. */
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){
   .lingua-site-logo{margin-bottom:var(--lingua-logo-gap-desktop)!important;}
 }
 @media (max-width:680px){
   .lingua-site-logo{margin-bottom:var(--lingua-logo-gap-mobile)!important;}
 }
+
+/* Normalize each page's first content block so it cannot add a page-specific top offset. */
+body.home-page > .lingua-site-logo + .home-shell > :first-child,
+body.lexis-page > .lingua-site-logo + .module-shell > :first-child,
+body.pathway-page > .lingua-site-logo + .pathway-back-rail,
+body.context-page > .lingua-site-logo + .module-shell > .story-section-label{
+  margin-top:0!important;
+}
+body.pathway-page > .lingua-site-logo + .pathway-back-rail{padding-top:0!important;}
