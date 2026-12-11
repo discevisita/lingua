@@ -855,7 +855,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
         "for ages",
         "by the time",
         "relaxed",
-        "come round"
+        "come over"
     ],
     [
         "checked into",
@@ -1137,7 +1137,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
         "on vacation",
         "staying for ten days",
         "booking confirmation",
-        "return ticket",
+        "round-trip ticket",
         "flying back",
         "main sights",
         "carrying anything for anyone else",
@@ -1163,7 +1163,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
         "double room",
         "breakfast included",
         "room ready yet",
-        "housekeeping",
+        "housekeeping's still getting it ready",
         "check-in starts at",
         "hold your bags",
         "head out",
