@@ -1388,9 +1388,9 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
         "served in the restaurant",
         "first floor",
         "during the week",
-        "at weekends",
+        "on weekends",
         "vegetarian options",
-        "wholemeal",
+        "whole wheat",
         "a bit chilly",
         "outside anyway"
     ],
