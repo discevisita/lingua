@@ -264,3 +264,17 @@ body.lexis-page>main.module-shell{
     transform-origin:left top!important;
   }
 }
+
+
+/* Extend the logo's exact navy field to the right edge of the page. */
+.lingua-logo-slot{
+  background-color:#030945!important;
+}
+@media(max-width:700px){
+  body.home-page .lingua-logo-slot,
+  body.module-page .lingua-logo-slot{
+    width:calc(100% + 16px)!important;
+    margin-right:-16px!important;
+    background-color:#030945!important;
+  }
+}
