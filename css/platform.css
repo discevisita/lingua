@@ -116,7 +116,7 @@ html:has(body.home-page) body.home-page{
  overflow:hidden!important;
  overscroll-behavior:none!important;
 }
-html:has(body.home-page) html:has(body.home-page) body.home-page>.home-shell{
+html:has(body.home-page) body.home-page>.home-shell{
  position:relative!important;
  isolation:isolate!important;
  display:flex!important;
