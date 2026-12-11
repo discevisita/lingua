@@ -834,7 +834,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const expectedByStory = [
-    ["museum", "map", "station", "in a hurry", "got on", "by mistake", "wrong direction", "asked the driver", "get off", "next stop", "arrived at"],
+    ["in a hurry", "got on", "by mistake", "realized", "wrong direction", "get off", "next stop", "at least"],
     ["invited", "Sunday", "bakery", "You didn't have to", "even though", "at first", "board game", "cupboard", "by the time", "relaxed"],
     ["checked into", "sunset", "key", "receptionist", "harbor", "tune", "unfamiliar"],
     ["headache", "sore throat", "cough", "important meeting", "manager", "pharmacy", "fever", "pharmacist", "suggested", "plenty", "medicine", "canceled"],
@@ -967,7 +967,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
   assert.equal(window.A2_STORIES.length, 110);
-  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1051);
+  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1049);
   assert.ok(window.A2_STORIES.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
 });
 
@@ -3871,7 +3871,7 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
     checkedCards += positions.length;
   }
   assert.equal(stories.length, 110);
-  assert.equal(checkedCards, 1051);
+  assert.equal(checkedCards, 1049);
   assert.ok(stories.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
   assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
 });
