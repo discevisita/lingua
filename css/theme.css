@@ -347,7 +347,7 @@ body.pathway-page > .lingua-logo-slot {
   min-height: 0 !important;
   max-height: none !important;
   margin: 0 0 16px !important;
-  padding: 0 clamp(22px, 4vw, 56px) 0 !important;
+  padding: 5px clamp(22px, 4vw, 56px) 0 !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
   background: #030945 !important;
