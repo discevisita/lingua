@@ -3494,7 +3494,7 @@ test("All four LINGUA pages display the new LINGUA wordmark in a responsive top 
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes("width:100%")&&theme.includes("object-fit:contain"));
- assert.ok(theme.includes("height:auto;"));
+ assert.ok(theme.includes("height:64px"));
  assert.ok(theme.includes("height:56px"));
  assert.match(sw,/lingua-platform-v256/);
  assert.ok(sw.includes("css/theme.css?v=36"));
@@ -3505,7 +3505,7 @@ test("Brand header contract is locked: new shared wordmark dimensions and home n
  const expected={"index.html":{href:"./",src:"./lingua-logo.png"},"pathway/index.html":{href:"../",src:"../lingua-logo.png"},"lexis/index.html":{href:"../",src:"../lingua-logo.png"},"context/index.html":{href:"../",src:"../lingua-logo.png"}};
  for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.ok(html.includes("theme.css?v=36"));}
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
+ assert.ok(theme.includes("height:56px"));
  assert.ok(theme.includes("object-fit:contain")&&theme.includes("height:56px"));
  assert.ok(theme.includes(".lingua-logo-slot{")&&theme.includes("text-decoration:none"));
  assert.match(sw,/lingua-platform-v256/);
@@ -3552,8 +3552,8 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
 
 test("All four LINGUA pages share the new compact responsive wordmark height",()=>{
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.ok(theme.includes("height:auto;"));
- assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
+ assert.ok(theme.includes("height:64px"));
+ assert.ok(theme.includes("height:56px"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
   assert.ok(read(file).includes("theme.css?v=36"));
  assert.match(sw,/lingua-platform-v256/);
@@ -3718,7 +3718,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=8/,
+    assert.match(read(file), /desktop-adaptation\.css\?v=9/,
       file + " must request the current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
@@ -3736,7 +3736,7 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 4);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=8/);
+    assert.match(read(file), /desktop-adaptation\.css\?v=9/);
   }
 });
 
