@@ -26,7 +26,7 @@ test("Context desktop story stylesheet is loaded only by Context and precached",
   const sw = read("sw.js");
   assert.match(html, /\.\/css\/stories-desktop\.css\?v=2/);
   assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=2/);
-  assert.match(sw, /lingua-platform-v251/);
+  assert.match(sw, /lingua-platform-v252/);
 });
 
 test("Context desktop controls stay above the story and vocabulary stays beside the reading column", () => {
