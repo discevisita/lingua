@@ -236,3 +236,31 @@ body.lexis-page>main.module-shell{
     object-position:left top!important;
   }
 }
+
+
+/* Scale the complete supplied logo artwork as one unit; preserve its proportions and navy field. */
+.lingua-logo-slot{
+  height:22.98px!important;
+  overflow:hidden!important;
+}
+.lingua-logo-slot img{
+  transform:scale(.65) translateY(-15%)!important;
+  transform-origin:left top!important;
+}
+@media(max-width:700px){
+  body.home-page .lingua-logo-slot,
+  body.module-page .lingua-logo-slot{
+    height:calc((100vw - 32px) * .1352)!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    margin:0 0 16px!important;
+  }
+  body.home-page .lingua-logo-slot img,
+  body.module-page .lingua-logo-slot img{
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    transform:scale(.65) translateY(-15%)!important;
+    transform-origin:left top!important;
+  }
+}
