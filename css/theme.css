@@ -140,7 +140,7 @@ body.lexis-page>main.module-shell{
   flex:0 0 auto!important;
   width:min(100%,1120px)!important;
   max-width:1120px!important;
-  margin:0 auto 12px!important;
+  margin:0 auto clamp(14px,1.8vw,24px)!important;
   padding:0!important;
   line-height:0!important;
   border:0!important;
@@ -161,3 +161,12 @@ body.lexis-page>main.module-shell{
   border-radius:0!important;
 }
 .lingua-site-logo:focus-visible{outline:2px solid #9bbaff!important;outline-offset:3px!important}
+
+
+/* Match the logo-to-first-panel spacing to the home module-card gap. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  .lingua-site-logo{margin-bottom:clamp(14px,1.5vw,22px)!important;}
+}
+@media (max-width:680px){
+  .lingua-site-logo{margin-bottom:10px!important;}
+}
