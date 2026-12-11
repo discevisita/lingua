@@ -201,7 +201,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v269"));
+  assert.ok(sw.includes("lingua-platform-v271"));
   assert.ok(sw.includes("./pathway/css/app.css?v=40"));
   assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
@@ -867,7 +867,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v269"));
+  assert.ok(sw.includes("lingua-platform-v271"));
   assert.match(sw, /language-data\.js\?v=47/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
@@ -941,7 +941,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v269"));
+  assert.ok(sw.includes("lingua-platform-v271"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
 
@@ -1083,7 +1083,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(read("context/index.html"), /app\.js\?v=19/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v269"));
+  assert.ok(sw.includes("lingua-platform-v271"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
@@ -1848,7 +1848,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v269/);
+  assert.match(sw, /lingua-platform-v271/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=38/);
 });
@@ -1877,7 +1877,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v269"));
+  assert.ok(sw.includes("lingua-platform-v271"));
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
 
@@ -1922,7 +1922,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v269"));
+  assert.ok(sw.includes("lingua-platform-v271"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
@@ -1968,7 +1968,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v269")&&sw.includes("./lexis/css/app.css?v=23"));
+ assert.ok(sw.includes("lingua-platform-v271")&&sw.includes("./lexis/css/app.css?v=23"));
 });
 
 
@@ -1993,7 +1993,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v269/);
+  assert.match(sw,/lingua-platform-v271/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=40/);
@@ -2021,7 +2021,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v269/);
+ assert.match(sw,/lingua-platform-v271/);
  assert.match(sw,/app\.css\?v=23/);
  assert.match(sw,/app\.js\?v=38/);
 });
@@ -2044,7 +2044,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
  assert.ok(html.includes("app.js?v=38"));
- assert.match(sw,/lingua-platform-v269/);
+ assert.match(sw,/lingua-platform-v271/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
  const allowedNounGroups=["Family & Relationships","Home & Daily Routines","Food & Drink","Clothes & Appearance","Time, Numbers & Measurements","Weather & Seasons","Town, Places & Directions","Body & Health","Travel & Transport","Shopping & Money","Education","Work & Career","Hobbies, Sports & Arts","Feelings & Personality","Nature & Environment","Science, Tech & Media","Society, Law & Politics","Abstract Concepts & Linking Words"];
@@ -2413,7 +2413,7 @@ test("Lexis category tiles use compact height without clipping multi-line labels
   assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\.15!important;white-space:normal!important/);
   assert.match(css, /@media\(max-width:700px\)\{\.tabs button\{min-height:0!important;padding:7px 8px!important;line-height:1\.15!important\}\}/);
   assert.match(html, /app\.css\?v=23/);
-  assert.match(sw, /lingua-platform-v269/);
+  assert.match(sw, /lingua-platform-v271/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
 });
 
@@ -2426,7 +2426,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v269"));
+  assert.ok(read("sw.js").includes("lingua-platform-v271"));
 });
 
 
@@ -2440,7 +2440,7 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v269"));
+  assert.ok(read("sw.js").includes("lingua-platform-v271"));
 });
 
 
@@ -2473,7 +2473,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v269"));
+  assert.ok(read("sw.js").includes("lingua-platform-v271"));
 });
 
 test("B1/B2 renderer presents separate teaching paragraphs and emphasized target terms without a summary panel", () => {
@@ -2492,7 +2492,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v269"));
+  assert.ok(read("sw.js").includes("lingua-platform-v271"));
 });
 
 
@@ -2520,7 +2520,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(html.includes("./js/app.js?v=104"));
-  assert.ok(sw.includes("lingua-platform-v269"));
+  assert.ok(sw.includes("lingua-platform-v271"));
   assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
 
@@ -3186,7 +3186,7 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
   assert.ok(app.includes('feedback.textContent=(ok?"Doğru. "'));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v269"));
+  assert.ok(read("sw.js").includes("lingua-platform-v271"));
 });
 
 
@@ -3492,42 +3492,35 @@ test("All 22 A2 lessons render all 15 authored questions in the actual lesson-te
 });
 
 
-test("All four LINGUA pages remove the logo row and preserve their primary content",()=>{
- const pages=["index.html","pathway/index.html","lexis/index.html","context/index.html"];
- for(const file of pages){
+test("All four LINGUA pages show a clickable logo that returns to the home page",()=>{
+ const pages=[["index.html","./"],["pathway/index.html","../"],["lexis/index.html","../"],["context/index.html","../"]];
+ for(const [file,home] of pages){
   const html=read(file);
-  assert.doesNotMatch(html,/lingua-logo-slot|lingua-logo-image|lingua-logo\.webp/,file);
+  assert.match(html,/<a class="lingua-site-logo" href="[^"]+"/,file+" must show a linked logo");
+  assert.ok(html.includes('href="'+home+'" aria-label="LINGUA ana sayfa"'),file+" must link to home");
+  assert.ok(html.includes('src="'+(file==="index.html"?"./":"../")+'assets/lingua-logo.svg"'),file+" must load the shared logo");
   assert.ok(html.includes("theme.css?v=46"),file);
  }
- assert.match(read("index.html"),/<main class="home-shell">/);
- assert.match(read("pathway/index.html"),/<nav class="pathway-back-rail"/);
- assert.match(read("lexis/index.html"),/<main class="module-shell">/);
- assert.match(read("context/index.html"),/<main class="module-shell">/);
- const theme=read("css/theme.css");
- for(const file of ["css/theme.css","css/platform.css","css/desktop-adaptation.css","sw.js"]){
-  assert.doesNotMatch(read(file),/lingua-logo-slot|lingua-logo-image|lingua-logo\\.webp/,file);
- }
- assert.ok(theme.includes("Header-free layout"));
- assert.ok(theme.includes("body.module-page .module-shell"));
- assert.match(read("sw.js"),/lingua-platform-v269/);
+ const theme=read("css/theme.css"),sw=read("sw.js");
+ assert.ok(theme.includes(".lingua-site-logo img"));
+ assert.ok(sw.includes("lingua-platform-v271"));
+ assert.ok(sw.includes("./assets/lingua-logo.svg"));
 });
 
-test("Home module cards keep their destinations after removing the logo row",()=>{
- const html=read("index.html"),css=read("css/platform.css"),contract=read("docs/BRAND_HEADER_CONTRACT.md");
+test("Home module cards keep their destinations with the clickable logo",()=>{
+ const html=read("index.html"),css=read("css/platform.css");
  const cards=[
   {name:"PATHWAY",className:"pathway-card",href:"./pathway/index.html",color:"#168dff"},
   {name:"LEXIS",className:"lexis-card",href:"./lexis/index.html",color:"#a35bff"},
   {name:"CONTEXT",className:"context-card",href:"./context/",color:"#00d5d9"}
  ];
  assert.ok(html.includes('<body class="home-page">'));
- assert.doesNotMatch(html,/lingua-logo-slot|lingua-logo-image|lingua-logo\.webp/);
  for(const card of cards){
   assert.ok(html.includes('class="home-app '+card.className+'"'),card.name);
   assert.ok(html.includes('href="'+card.href+'"'),card.name);
   assert.ok(html.includes("<strong>"+card.name+"</strong>"),card.name);
   assert.ok(css.includes("."+card.className+"{border-color:"+card.color),card.name);
  }
- assert.ok(contract.includes("logo/wordmark row is intentionally removed"));
  assert.ok(css.includes("html:has(body.home-page) body.home-page>.home-shell"));
  assert.ok(css.includes("grid-auto-rows:171px!important"));
 });
@@ -3732,7 +3725,7 @@ test("Context story QA fixes keep comprehension questions grounded in each story
     assert.equal(story.questions.length, 10, story.title + " must retain exactly 10 questions");
   }
   assert.match(read("context/index.html"), /stories\.js\?v=55/);
-  assert.match(read("sw.js"), /lingua-platform-v269/);
+  assert.match(read("sw.js"), /lingua-platform-v271/);
   assert.match(read("sw.js"), /context\/stories\.js\?v=55/);
 });
 
@@ -3753,7 +3746,7 @@ test("Context follow-up story audit removes unsupported details and mismatched q
   assert.equal(byTitle("The Missing Presentation").questions[5].a[2], "In Priya's inbox.");
   assert.equal(byTitle("The Wrong Suitcase").questions[8].a[0], "Their luggage tags.");
   assert.match(read("context/index.html"), /stories\.js\?v=55/);
-  assert.match(read("sw.js"), /lingua-platform-v269/);
+  assert.match(read("sw.js"), /lingua-platform-v271/);
   assert.match(read("sw.js"), /context\/stories\.js\?v=55/);
 });
 
@@ -3772,7 +3765,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   assert.ok(desktop.includes("@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine)"));
   const compactDesktop = desktop.replace(/\s+/g, " ");
   assert.ok(compactDesktop.includes("body.context-page #storyQuestions { grid-template-columns: 1fr;"));
-  assert.ok(read("sw.js").includes("lingua-platform-v269"));
+  assert.ok(read("sw.js").includes("lingua-platform-v271"));
   assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=9"));
 });
 
