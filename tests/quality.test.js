@@ -4205,6 +4205,7 @@ test("Pathway examples use two columns on desktop without changing mobile layout
   assert.ok(html.includes("desktop-adaptation.css?v=9"));
   assert.ok(sw.includes("lingua-platform-v251"));
   assert.ok(sw.includes("desktop-adaptation.css?v=9"));
+  assert.equal((desktop.match(/{/g)||[]).length,(desktop.match(/}/g)||[]).length,"desktop stylesheet blocks must remain balanced");
 });
 
 
