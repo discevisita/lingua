@@ -3,9 +3,9 @@
   /* LINGUA layout rule: logo width follows its content panel; Context is intentionally narrower. */
   --lingua-logo-max-width:1180px;
   --lingua-context-logo-max-width:1120px;
-  --lingua-logo-gap:16px;
-  --lingua-logo-gap-desktop:16px;
-  --lingua-logo-gap-mobile:16px;
+  --lingua-logo-gap:5.33px;
+  --lingua-logo-gap-desktop:5.33px;
+  --lingua-logo-gap-mobile:5.33px;
   color-scheme:dark;
   background-color:#10131b;
 }
