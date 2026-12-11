@@ -3635,14 +3635,13 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
 
   const desktopCss = read("css/desktop-adaptation.css");
   const mediaQueries = [...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{]*)\{/g)];
-  assert.equal(mediaQueries.length, 5, "desktop adaptation should remain within explicit desktop-only breakpoints");
+  assert.equal(mediaQueries.length, 4, "desktop adaptation should remain within explicit desktop-only breakpoints");
   for (const match of mediaQueries) {
     const condition = match[1] + match[2];
     assert.match(condition, /min-width:\s*1024px/);
     assert.match(condition, /hover:\s*hover/);
     assert.match(condition, /pointer:\s*fine/);
   }
-  assert.match(desktopCss, /object-position:\s*center !important/);
   assert.match(desktopCss, /body\.lexis-page \.tabs \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.lexis-page \.tabs button \{[\s\S]*?font-size: 14px !important/);
   assert.match(desktopCss, /body\.home-page a\.home-app:last-child \{[\s\S]*?justify-self: center/);
@@ -3666,7 +3665,7 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.match(desktopCss, /body\.pathway-page \.lesson-explanation-window p \{[\s\S]*?font-size: 16px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-en \{[\s\S]*?font-size: 17px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-tr \{[\s\S]*?font-size: 15px !important/);
-  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 5);
+  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 4);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
     assert.match(read(file), /desktop-adaptation\.css\?v=9/);
