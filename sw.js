@@ -1,4 +1,4 @@
-const CACHE='lingua-platform-v266';
+const CACHE='lingua-platform-v267';
 const ON_DEMAND_ASSETS=new Set([
   './css/theme.css?v=43','./css/desktop-adaptation.css?v=9',
   './shared/data/language-data.js?v=47','./shared/data/lexis-filter-taxonomy.js?v=2',
@@ -60,14 +60,19 @@ self.addEventListener('fetch',event=>{
   }
 
   if(isAppAsset){
+    // Versioned assets are immutable: serve a cached copy immediately on repeat visits.
+    // A new query-string version naturally bypasses the old cache after a release.
     event.respondWith(
-      fetch(event.request).then(response=>{
-        if(response.ok){
-          const copy=response.clone();
-          caches.open(CACHE).then(cache=>cache.put(event.request,copy));
-        }
-        return response;
-      }).catch(()=>caches.match(event.request).then(cached=>cached||Response.error()))
+      caches.open(CACHE).then(cache=>cache.match(event.request).then(cached=>{
+        if(cached)return cached;
+        return fetch(event.request).then(response=>{
+          if(response.ok){
+            const copy=response.clone();
+            cache.put(event.request,copy);
+          }
+          return response;
+        }).catch(()=>Response.error());
+      }))
     );
     return;
   }
