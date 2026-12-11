@@ -382,7 +382,7 @@ test("all modules load the same canonical content and progress stores", () => {
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
   const source = read("shared/data/language-data.js");
   assert.doesNotMatch(source, /Britanya|British English|\\bBrE\\b/);
-  for (const term of ["queue", "rubbish", "pavement", "timetable", "pushchair", "petrol", "motorway", "knackered", "chemist's", "postcode", "single ticket", "round-trip ticket"]) {
+  for (const term of ["queue", "rubbish", "pavement", "timetable", "pushchair", "petrol", "motorway", "knackered", "chemist's", "postcode", "single ticket", "return ticket"]) {
     assert.equal(source.toLowerCase().includes(term.toLowerCase()), false, "British term remains: " + term);
   }
   assert.match(source, /wait in line for tickets/);
