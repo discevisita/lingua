@@ -1,4 +1,4 @@
-const CACHE='lingua-platform-v269';
+const CACHE='lingua-platform-v271';
 const ON_DEMAND_ASSETS=new Set([
   './css/theme.css?v=46','./css/desktop-adaptation.css?v=9',
   './shared/data/language-data.js?v=47','./shared/data/lexis-filter-taxonomy.js?v=2',
@@ -15,6 +15,7 @@ const ON_DEMAND_ASSETS=new Set([
 const SHELL=[
   './',
   './index.html',
+  './assets/lingua-logo.svg',
   './css/platform.css?v=11',
   './css/theme.css?v=46',
   './css/desktop-adaptation.css?v=9',
