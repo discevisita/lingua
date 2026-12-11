@@ -27,12 +27,14 @@
   }
 
   body.context-page .story-top-navigation {
+    position: relative;
     display: flex;
     flex-flow: row nowrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 14px;
     width: 100%;
+    min-height: 40px;
     margin: 0 0 12px;
   }
 
@@ -43,9 +45,13 @@
   }
 
   body.context-page .story-top-navigation #nextReadTop {
-    flex: 0 1 clamp(150px, 22%, 230px);
-    margin-left: auto;
-    align-self: center;
+    position: absolute;
+    left: 75%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(150px, 22%, 230px);
+    margin: 0;
+    align-self: auto;
   }
 
   body.context-page .story-top-navigation .context-story-nav {
