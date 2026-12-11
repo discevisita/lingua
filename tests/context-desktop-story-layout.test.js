@@ -26,7 +26,7 @@ test("Context desktop story stylesheet is loaded only by Context and precached",
   const sw = read("sw.js");
   assert.match(html, /\.\/css\/stories-desktop\.css\?v=1/);
   assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=1/);
-  assert.match(sw, /lingua-platform-v250/);
+  assert.match(sw, /lingua-platform-v251/);
 });
 
 test("Context desktop controls stay above the story and vocabulary stays beside the reading column", () => {
@@ -38,4 +38,15 @@ test("Context desktop controls stay above the story and vocabulary stays beside 
   const quiz = html.indexOf('id="storyQuiz"');
   assert.ok(picker >= 0 && picker < topNavigation);
   assert.ok(topNavigation < title && title < vocabulary && vocabulary < quiz);
+});
+
+test("Context desktop Previous and Next Story controls share one horizontal row", () => {
+  const css = read("context/css/stories-desktop.css");
+  const html = read("context/index.html");
+  assert.match(css, /\.story-top-navigation\s*\{[\s\S]*?display:\s*flex[\s\S]*?flex-flow:\s*row\s+nowrap[\s\S]*?justify-content:\s*space-between/);
+  assert.match(css, /#prevReadTop[\s\S]*?margin-right:\s*auto/);
+  assert.match(css, /#nextReadTop[\s\S]*?margin-left:\s*auto/);
+  const nav = html.match(/<div class="row story-top-navigation">([\s\S]*?)<\/div>/);
+  assert.ok(nav, "top navigation row exists");
+  assert.ok(nav[1].indexOf('id="prevReadTop"') < nav[1].indexOf('id="nextReadTop"'));
 });
