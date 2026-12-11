@@ -201,7 +201,7 @@ body.lexis-page>main.module-shell{
 
 
 
-/* iPhone header contract: 2 of 12 vertical units for the full-width wordmark row. */
+/* iPhone header contract: 3 of 12 vertical units for the full-width wordmark row. */
 @media(max-width:700px){
   body.home-page,
   body.module-page{
@@ -214,7 +214,7 @@ body.lexis-page>main.module-shell{
     justify-content:flex-start!important;
     width:100%!important;
     max-width:none!important;
-    height:calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 6)!important;
+    height:calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 4)!important;
     min-height:0!important;
     margin:0!important;
     padding:0!important;
