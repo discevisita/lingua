@@ -14,7 +14,7 @@ test("Context story workspace uses a desktop-only two-column reading and vocabul
   assert.match(css, /\.vocab-section[\s\S]*?grid-column:\s*2/);
   assert.match(css, /#readText[\s\S]*?grid-column:\s*1/);
   assert.match(css, /#prevReadTop[\s\S]*?margin-right:\s*auto/);
-  assert.match(css, /#nextReadTop[\s\S]*?margin-left:\s*auto/);
+  assert.match(css, /#nextReadTop[\s\S]*?left:\s*75%[\s\S]*?top:\s*50%[\s\S]*?transform:\s*translate\(-50%,\s*-50%\)/);
   assert.match(css, /\.vocab-section[\s\S]*?grid-row:\s*3\s*\/\s*span\s*4/);
   assert.match(css, /#storyQuiz[\s\S]*?grid-column:\s*1\s*\/\s*\-1/);
   assert.match(css, /@media\s*\(min-width:\s*1024px\)\s*and\s*\(max-width:\s*1199px\)[\s\S]*?grid-template-columns:\s*1fr/);
@@ -24,7 +24,7 @@ test("Context story workspace uses a desktop-only two-column reading and vocabul
 test("Context desktop story stylesheet is loaded only by Context and precached", () => {
   const html = read("context/index.html");
   const sw = read("sw.js");
-  assert.match(html, /\.\/css\/stories-desktop\.css\?v=2/);
+  assert.match(html, /\.\/css\/stories-desktop\.css\?v=3/);
   assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=2/);
   assert.match(sw, /lingua-platform-v252/);
 });
@@ -40,13 +40,9 @@ test("Context desktop controls stay above the story and vocabulary stays beside 
   assert.ok(topNavigation < title && title < vocabulary && vocabulary < quiz);
 });
 
-test("Context desktop Previous and Next Story controls share one horizontal row", () => {
+test("Context desktop Next Story button sits at the requested cursor position on the same row", () => {
   const css = read("context/css/stories-desktop.css");
-  const html = read("context/index.html");
-  assert.match(css, /\.story-top-navigation\s*\{[\s\S]*?display:\s*flex[\s\S]*?flex-flow:\s*row\s+nowrap[\s\S]*?justify-content:\s*space-between/);
+  assert.match(css, /\.story-top-navigation\s*\{[\s\S]*?position:\s*relative[\s\S]*?display:\s*flex[\s\S]*?min-height:\s*40px/);
   assert.match(css, /#prevReadTop[\s\S]*?margin-right:\s*auto/);
-  assert.match(css, /#nextReadTop[\s\S]*?margin-left:\s*auto/);
-  const nav = html.match(/<div class="row story-top-navigation">([\s\S]*?)<\/div>/);
-  assert.ok(nav, "top navigation row exists");
-  assert.ok(nav[1].indexOf('id="prevReadTop"') < nav[1].indexOf('id="nextReadTop"'));
+  assert.match(css, /#nextReadTop[\s\S]*?left:\s*75%[\s\S]*?top:\s*50%[\s\S]*?transform:\s*translate\(-50%,\s*-50%\)/);
 });
