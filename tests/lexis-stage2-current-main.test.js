@@ -73,7 +73,7 @@ test("Stage 2 metadata aligns POS and CEFR without guessing missing verb levels"
   assert.equal(window.DECKS.verbs.length, 569);
   assert.deepEqual(verbCategories, { verb: 348, phrasal: 168, grammar: 46, other: 7 });
   const missingVerbLevels = window.DECKS.verbs.filter(card => !card.level && !metadata[normalize(card.front)]?.level);
-  assert.equal(missingVerbLevels.length, 316, "unverified verb CEFR levels must remain explicitly unresolved");
+  assert.equal(missingVerbLevels.length, 254, "unverified verb CEFR levels must remain explicitly unresolved");
 });
 
 test("Stage 2 corrects legacy taught-sense POS and preserves noun/verb homographs", () => {
