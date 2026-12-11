@@ -183,3 +183,14 @@ body.home-page a.home-app:focus-visible{
   transition:none!important;
   -webkit-tap-highlight-color:transparent!important;
 }
+
+
+/* HOME: match the visible logo-to-first-card gap used by the learning modules. */
+html:has(body.home-page) body.home-page > .lingua-site-logo{
+  margin-bottom:5.33px!important;
+}
+html:has(body.home-page) body.home-page > .home-shell,
+html:has(body.home-page) body.home-page > .home-shell > .home-apps{
+  margin-top:0!important;
+  padding-top:0!important;
+}
