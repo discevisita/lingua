@@ -3877,6 +3877,23 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
 });
 
 
+test("Context important vocabulary prioritizes useful less-familiar language over obvious setting nouns", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
+  const story = window.A2_STORIES[0];
+  const terms = story.words.map(([term]) => term.toLocaleLowerCase("en"));
+  assert.ok(terms.includes("realized"), "The first story must teach the less-familiar, useful verb realized");
+  assert.ok(!terms.includes("museum"), "Do not spend an important-vocabulary card on the obvious setting noun museum");
+  assert.ok(!terms.includes("map"), "Do not spend an important-vocabulary card on the obvious setting noun map");
+  assert.ok(!terms.includes("station"), "Do not spend an important-vocabulary card on the basic setting noun station");
+  assert.ok(terms.includes("got on") && terms.includes("get off"), "Useful transport phrasal verbs should remain teachable");
+  assert.equal(new Set(terms).size, terms.length, "A story must not repeat an important-vocabulary card");
+  const text = story.text.toLocaleLowerCase("en");
+  const positions = story.words.map(([term]) => text.indexOf(term.toLocaleLowerCase("en")));
+  assert.ok(positions.every(position => position >= 0), "Every selected item must appear in the story");
+  assert.ok(positions.every((position, index) => index === 0 || position > positions[index - 1]), "Cards must follow first appearance");
+});
+
 test("Context story QA fixes keep comprehension questions grounded in each story", () => {
   const source = read("context/stories.js");
   const match = source.match(/window\.A2_STORIES\s*=\s*(\[[\s\S]*?\]);/);
