@@ -27,7 +27,7 @@ body.home-page:after{left:auto;right:-28vw;top:auto;bottom:-27vw;transform:rotat
 .home-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(14px,1.6vw,26px);margin:0 auto;width:100%;max-width:1420px}
 a.home-app{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:clamp(300px,34vw,410px);padding:clamp(20px,2.5vw,36px) clamp(16px,2vw,30px);border:2px solid;border-radius:clamp(22px,2vw,34px);color:#fff;text-decoration:none;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .18s ease,filter .18s ease}
 a.home-app:hover{transform:translateY(-5px);filter:brightness(1.12)}
-/* Prevent Safari touch-hover from lifting the first card into the logo gap during Pathway navigation. */
+/* Prevent Safari touch-hover from lifting the first card during Pathway navigation. */
 @media(hover:none) and (pointer:coarse){a.home-app.pathway-card:hover,a.home-app.pathway-card:active{transform:none!important;filter:none!important}}
 .pathway-card{border-color:#168dff!important;background:linear-gradient(145deg,rgba(0,105,231,.72),rgba(3,48,126,.86))!important}
 .lexis-card{border-color:#a35bff!important;background:linear-gradient(145deg,rgba(103,52,192,.78),rgba(49,28,116,.9))!important}
@@ -58,7 +58,7 @@ a.home-app:hover{transform:translateY(-5px);filter:brightness(1.12)}
 @media(prefers-reduced-motion:reduce){a.home-app{transition:none}}
 
 
-/* Refined brand scale and full-screen composition */
+/* Refined home-card scale and full-screen composition */
 body.home-page{min-height:100svh;overflow-x:hidden;overflow-y:auto;padding:clamp(12px,2vw,26px) clamp(16px,3vw,42px) 0;background:radial-gradient(ellipse at 50% 34%,#0b3478 0%,#08265d 43%,#041943 82%,#031334 100%)}
 .home-shell{min-height:calc(100svh - clamp(12px,2vw,26px));width:min(1440px,100%);justify-content:flex-start}
 .home-apps{max-width:1280px;gap:clamp(14px,1.8vw,24px)}
@@ -92,7 +92,7 @@ body.home-page{position:fixed!important;inset:0!important;width:100%!important;h
 body.home-page>.home-shell{position:relative!important;isolation:isolate!important;flex:1 1 0!important;min-height:0!important;height:0!important;max-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;contain:paint!important;clip-path:inset(0)!important;touch-action:pan-y!important}
 
 
-/* HOME ONLY: lock the page itself; the three module cards remain equal and never scroll beneath the logo. */
+/* HOME ONLY: lock the page itself; keep the three module cards equal and in view. */
 html:has(body.home-page){
  position:fixed!important;
  inset:0!important;
@@ -168,5 +168,5 @@ html:has(body.home-page) a.home-app{
   }
 }
 
-/* The home shell is now the first child; no branding row is reserved. */
+/* The home shell is the first child. */
 html:has(body.home-page) body.home-page>.home-shell{flex:1 1 auto!important;min-height:0!important;height:auto!important;}
