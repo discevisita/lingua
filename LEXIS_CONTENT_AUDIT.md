@@ -189,11 +189,11 @@ The word-type filter is organized around two main study areas: (1) nouns, adject
 
 ## Oxford Phrase List CEFR reconciliation — 11 December 2026
 
-- Added source-verified CEFR metadata for 72 of the 569 verb/pattern records by matching the exact taught pattern to the official Oxford Phrase List.
+- Added source-verified CEFR metadata for 81 of the 569 verb/pattern records by matching the exact taught pattern to the official Oxford Phrase List.
 - Each mapping stores the CEFR level, the source label `Oxford Phrase List`, and the exact Oxford source form (including placeholders such as `sth` and `sb/sth`).
 - The mapped records span A2, B1 and B2. No level was inferred from frequency or assigned by analogy.
-- The remaining 244 verb/pattern records without a source-backed CEFR level remain unlevelled and accessible in the catch-all filter.
-- Regression tests verify all 72 exact mappings, their provenance, and the remaining unlevelled count.
+- The remaining 235 verb/pattern records without a source-backed CEFR level remain unlevelled and accessible in the catch-all filter.
+- Regression tests verify all 81 exact mappings, their provenance, and the remaining unlevelled count.
 
 Reference: Oxford University Press, [The Oxford Phrase List](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-phrase-list/Oxford%20Phrase%20List.pdf). The list includes common phrases, phrasal verbs, collocations and fixed expressions aligned to CEFR.
 
@@ -208,3 +208,8 @@ Reference: Oxford University Press, [The Oxford Phrase List](https://www.oxfordl
 ### Follow-up exact phrase matches — 11 December 2026
 
 Ten additional verb/pattern records now have exact Oxford Phrase List matches: `get away with` (C1), `take part in` (A2), `look for` (A1), `look at` (A1), `come on` (A2), `come back` (A2), `happen to` (A2), `carry on` (A2), `check in` (A2), and `check out` (A2). Their metadata preserves the exact published source form and source provenance. This brings the exact-source phrase mappings to 72 and reduces unresolved verb/pattern CEFR records to 244; all other unverified records remain unlevelled.
+
+
+### Further exact phrase matches — 11 December 2026
+
+Nine additional existing verb/pattern records were matched to exact Oxford Phrase List entries: `take on` (B1), `turn into` (B2), `turn out to be` (B1), `break up with` (B1), `keep in touch` (B1), `be allowed to` (A2), `be likely to` (B1), `be sure to` (B1), and `be entitled to` (C1). The app retains the original grammatical-category metadata and stores the exact published source form. The total is now 81 verified mappings, with 235 records still unlevelled pending source evidence.
