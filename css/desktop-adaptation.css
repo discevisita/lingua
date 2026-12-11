@@ -319,3 +319,6 @@
   }
 }
 
+
+/* Remove the remaining top inset above the home-page logo on every viewport. */
+html:has(body.home-page) body.home-page{padding-top:0!important;}
