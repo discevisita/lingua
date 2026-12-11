@@ -201,7 +201,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v242"));
+  assert.ok(sw.includes("lingua-platform-v243"));
   assert.ok(sw.includes("./pathway/css/app.css?v=40"));
   assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
@@ -373,7 +373,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the same canonical content and progress stores", () => {
   const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
   for (const [index, page] of pages.entries()) {
-    assert.match(page, /language-data\.js\?v=40/, "module " + index + " must load the shared language payload");
+    assert.match(page, /language-data\.js\?v=41/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
@@ -833,1200 +833,7 @@ test("Merged Context stories and Lexis vocabulary remain structurally sound", ()
 test("Context Stories 1–110 vocabulary is grounded in each story and ordered by first appearance", () => {
   const window = {};
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
-  const expectedByStory = [
-    [
-        "in a hurry",
-        "got on",
-        "by mistake",
-        "realized",
-        "wrong direction",
-        "get off",
-        "next stop",
-        "at least"
-    ],
-    [
-        "invited",
-        "turn up empty-handed",
-        "bakery",
-        "You didn't have to",
-        "even though",
-        "board game",
-        "cupboard",
-        "for ages",
-        "by the time",
-        "relaxed",
-        "come round"
-    ],
-    [
-        "checked into",
-        "sunset",
-        "receptionist",
-        "looked out over",
-        "harbor",
-        "tune",
-        "join him",
-        "somehow",
-        "unfamiliar"
-    ],
-    [
-        "headache",
-        "sore throat",
-        "cough",
-        "wouldn't go away",
-        "make it in",
-        "come down with something",
-        "pharmacy",
-        "fever",
-        "pharmacist",
-        "suggested",
-        "plenty of water",
-        "canceled"
-    ],
-    [
-        "second-hand",
-        "noticed",
-        "sewn inside",
-        "folded note",
-        "tucked underneath",
-        "belonged to",
-        "elderly woman",
-        "recognized",
-        "given it away",
-        "ages ago"
-    ],
-    [
-        "stayed late",
-        "by the time",
-        "was due",
-        "realized",
-        "muttered",
-        "to make things worse",
-        "ticket machine",
-        "wouldn't take her bank card",
-        "starting to panic",
-        "cleaner",
-        "nearby",
-        "noticed",
-        "change",
-        "caught the train",
-        "I wanted to"
-    ],
-    [
-        "moved into",
-        "next door",
-        "ran into",
-        "hallway",
-        "struggling with",
-        "heavy bags",
-        "offered to carry",
-        "know my way around",
-        "community center",
-        "check it out",
-        "settle in"
-    ],
-    [
-        "clear out",
-        "smaller apartment",
-        "wooden spoon",
-        "stove",
-        "claimed",
-        "chopped them up",
-        "grinning",
-        "one more time",
-        "smelled",
-        "amazing",
-        "mentioned"
-    ],
-    [
-        "wrong turn",
-        "ended up",
-        "folded map",
-        "take the little streets",
-        "hand-drawn",
-        "route",
-        "used bookstore",
-        "travel diaries",
-        "got so caught up",
-        "violinist",
-        "already gone",
-        "found out"
-    ],
-    [
-        "planned",
-        "pouring",
-        "calling it off",
-        "agreed",
-        "turned up",
-        "spread a blanket",
-        "living-room floor",
-        "wet grass",
-        "minded",
-        "by the end",
-        "improved"
-    ],
-    [
-        "noticed a light",
-        "across the courtyard",
-        "Sorry to bother you",
-        "come back",
-        "pick up",
-        "worn her out",
-        "leave them behind"
-    ],
-    [
-        "spotted",
-        "picked it up",
-        "worried sick",
-        "sigh of relief",
-        "offered",
-        "shook her head",
-        "got back to you"
-    ],
-    [
-        "slipped from his hand",
-        "hands were shaking",
-        "hadn't spoken in almost three years",
-        "video call",
-        "admitted",
-        "hesitated",
-        "pressed the button",
-        "his face lit up",
-        "reconnect"
-    ],
-    [
-        "bland",
-        "messed it up",
-        "talk me through",
-        "hang on",
-        "let it simmer",
-        "taking your time"
-    ],
-    [
-        "running late",
-        "left it behind",
-        "grabbed it",
-        "noticed a small label",
-        "recognized it straight away",
-        "found its way back"
-    ],
-    [
-        "room with a view",
-        "put that request in",
-        "confirmation email",
-        "isn't the room I booked",
-        "wasn't updated properly",
-        "almost full",
-        "swap rooms",
-        "sorting it out"
-    ],
-    [
-        "got nervous about speaking",
-        "second-hand bookshop",
-        "spotted a novel",
-        "rehearsed the question",
-        "nearly walked away",
-        "took a breath",
-        "turning it over",
-        "a little more confident"
-    ],
-    [
-        "without giving it a second thought",
-        "do something about it",
-        "belonged to the community",
-        "clean it up",
-        "showed up",
-        "joined in",
-        "barely said hello"
-    ],
-    [
-        "autocorrected",
-        "stared at it",
-        "meant to say",
-        "burst out laughing",
-        "offered to make another cake",
-        "Don't bother",
-        "favorite joke"
-    ],
-    [
-        "thick fog",
-        "rolled in",
-        "keep going",
-        "stream",
-        "wrong path",
-        "trail signs",
-        "pointing back towards the village",
-        "marked path",
-        "disappointed"
-    ],
-    [
-        "power went out",
-        "check on him",
-        "almost out of battery",
-        "till the power's back",
-        "hesitated",
-        "over a cup of tea",
-        "next weekend"
-    ],
-    [
-        "plugged her laptop into",
-        "folder was empty",
-        "searched the shared drive",
-        "about to panic",
-        "sent a copy to Daniel",
-        "for feedback",
-        "file landed in her inbox",
-        "set up automatic backups"
-    ],
-    [
-        "clear out a cupboard",
-        "at the back of a drawer",
-        "saved his pocket money",
-        "second-hand",
-        "several miles",
-        "even in the rain",
-        "after I had an accident",
-        "younger days"
-    ],
-    [
-        "hurried to the bus stop",
-        "two coins too much",
-        "won't even notice",
-        "turned around",
-        "handing over the coins",
-        "checked the register",
-        "come up short",
-        "missed that bus"
-    ],
-    [
-        "breakfast rush",
-        "froze",
-        "mixed up two tables",
-        "nearly knocked a glass of water over",
-        "order slips",
-        "repeated it back",
-        "finding her rhythm",
-        "get it right first",
-        "given up"
-    ],
-    [
-        "purpose of your visit",
-        "on vacation",
-        "staying for ten days",
-        "round-trip ticket",
-        "main sights",
-        "carrying anything for anyone else",
-        "own bags",
-        "cover your expenses"
-    ],
-    [
-        "a table for two under Demir",
-        "sit by the window",
-        "still water",
-        "what would you recommend",
-        "doesn't eat meat",
-        "grilled vegetables",
-        "side salad",
-        "without the sauce",
-        "to start with",
-        "to share"
-    ],
-    [
-        "double room with breakfast included",
-        "housekeeping's still getting it ready",
-        "check-in starts at two",
-        "hold your bags",
-        "head out",
-        "on your departure day",
-        "key card holder",
-        "around the corner",
-        "on your left"
-    ],
-    [
-        "I'd rather walk",
-        "go straight",
-        "get to the traffic lights",
-        "cross at the lights",
-        "walk past",
-        "can't really miss it",
-        "in advance",
-        "check the museum's website",
-        "that's really helpful"
-    ],
-    [
-        "day pass",
-        "further out",
-        "central zones",
-        "as many times as I like",
-        "on the date you choose",
-        "as soon as I buy it",
-        "tap it on the yellow reader",
-        "when you go in and again when you come out",
-        "if it still doesn't work",
-        "member of staff"
-    ],
-    [
-        "has been delayed",
-        "due to leave",
-        "miss my connecting flight",
-        "speak to your airline",
-        "sort out another connection",
-        "charging points"
-    ],
-    [
-        "Any chance I could",
-        "check out a bit later",
-        "isn't until the evening",
-        "I'm afraid",
-        "that'd be great",
-        "a small fee",
-        "leave my bags here",
-        "keep them in the luggage room",
-        "front desk"
-    ],
-    [
-        "come this way",
-        "Would you rather sit inside or outside",
-        "at the back",
-        "a bit quieter",
-        "get you two menus",
-        "for now",
-        "I'll be right back"
-    ],
-    [
-        "looking for the nearest subway station",
-        "get there",
-        "turn right",
-        "ticket machines",
-        "take contactless cards",
-        "easy to spot",
-        "on the corner",
-        "you can't miss it"
-    ],
-    [
-        "got on the wrong train",
-        "trying to get to",
-        "get off at the next station",
-        "get a train to Boston",
-        "ticket's valid for that route",
-        "if you're not sure",
-        "track three",
-        "follow the signs"
-    ],
-    [
-        "more into history or art",
-        "rather not spend the whole day indoors",
-        "explore the old town",
-        "take a river cruise",
-        "per person",
-        "walking tour",
-        "book ahead",
-        "recommend booking online",
-        "have a think"
-    ],
-    [
-        "return this shirt",
-        "next size up",
-        "try it on",
-        "changing rooms",
-        "at the back",
-        "next to the mirrors",
-        "much better",
-        "exchange it",
-        "sort that out"
-    ],
-    [
-        "make it with oat milk",
-        "anything to eat",
-        "would you like it toasted",
-        "a couple of free tables",
-        "on the terrace",
-        "altogether",
-        "bring it over"
-    ],
-    [
-        "since this morning",
-        "other symptoms",
-        "any allergies I should know about",
-        "a few options",
-        "read the label",
-        "follow the instructions",
-        "before driving",
-        "make you drowsy",
-        "if it gets worse",
-        "across the street"
-    ],
-    [
-        "has the gate for BA276 changed",
-        "boarding starting soon",
-        "in about fifteen minutes",
-        "go straight ahead",
-        "take the escalator",
-        "up one floor",
-        "have your passport and boarding pass ready",
-        "just opposite",
-        "have a quick look"
-    ],
-    [
-        "vegetarian options",
-        "waiter",
-        "mushroom risotto",
-        "cheese",
-        "Parmesan",
-        "meat",
-        "fish",
-        "made with",
-        "vegetable stock",
-        "contain",
-        "nut allergy",
-        "kitchen",
-        "appreciate"
-    ],
-    [
-        "I'm here to check in",
-        "receptionist",
-        "I'm afraid",
-        "quite",
-        "thirty minutes",
-        "No worries",
-        "leave",
-        "wait",
-        "behind",
-        "desk",
-        "lounge",
-        "next door",
-        "call",
-        "certainly"
-    ],
-    [
-        "password",
-        "receptionist",
-        "clearly",
-        "would you mind",
-        "free",
-        "lobby",
-        "printer",
-        "print",
-        "boarding pass",
-        "business center",
-        "first floor",
-        "helpful"
-    ],
-    [
-        "would you mind",
-        "stand",
-        "clock tower",
-        "angle",
-        "to the left",
-        "one more"
-    ],
-    [
-        "customer",
-        "driver's license",
-        "automatic",
-        "insurance",
-        "included",
-        "extra cover",
-        "difference",
-        "damaged",
-        "parking lot"
-    ],
-    [
-        "passenger",
-        "number 24",
-        "get off",
-        "central market",
-        "six stops",
-        "one-way fare",
-        "get on",
-        "press",
-        "stop button"
-    ],
-    [
-        "breakfast included",
-        "served",
-        "first floor",
-        "finish",
-        "vegetarian options",
-        "fruit",
-        "white",
-        "table"
-    ],
-    [
-        "checked into",
-        "receptionist",
-        "would you mind",
-        "don't mind",
-        "extra",
-        "fifth floor",
-        "free",
-        "until",
-        "booking"
-    ],
-    [
-        "sightseeing bus",
-        "ticket",
-        "include",
-        "walking tour",
-        "audio guide",
-        "get off",
-        "hop on and off",
-        "past"
-    ],
-    [
-        "customer",
-        "driver's license",
-        "insurance",
-        "included",
-        "full cover",
-        "extra",
-        "space"
-    ],
-    [
-        "suitcase",
-        "Sorry about that",
-        "medium-sized",
-        "baggage receipt",
-        "deliver",
-        "as soon as",
-        "reference number",
-        "appreciate"
-    ],
-    [
-        "vegetarian dishes",
-        "waiter",
-        "mushroom risotto",
-        "cheese",
-        "Parmesan",
-        "made with",
-        "vegetable stock",
-        "contain",
-        "meat",
-        "nuts",
-        "side salad",
-        "dressing"
-    ],
-    [
-        "receptionist",
-        "Sorry about that",
-        "housekeeping",
-        "somewhere",
-        "wait",
-        "comfortable",
-        "lounge",
-        "breakfast included",
-        "served",
-        "call",
-        "certainly"
-    ],
-    [
-        "won't connect",
-        "receptionist",
-        "network",
-        "Actually",
-        "opens at six",
-        "free"
-    ],
-    [
-        "shopping center",
-        "free",
-        "main entrance",
-        "turn right",
-        "next to",
-        "information desk",
-        "accessible",
-        "clearly",
-        "marked"
-    ],
-    [
-        "breakfast included",
-        "waiter",
-        "help yourself",
-        "buffet",
-        "vegetarian options",
-        "yogurt",
-        "cheese",
-        "cooked vegetables",
-        "table"
-    ],
-    [
-        "would you mind",
-        "whole building",
-        "fountain",
-        "closer together",
-        "Got it",
-        "one more",
-        "That'd be great"
-    ],
-    [
-        "laundry service",
-        "receptionist",
-        "wash",
-        "iron",
-        "option",
-        "three hours",
-        "express service",
-        "certainly",
-        "leave",
-        "laundry bag"
-    ],
-    [
-        "I'm afraid",
-        "noisy",
-        "receptionist",
-        "a lot of traffic",
-        "quieter",
-        "sixth floor",
-        "away from the road",
-        "extra charge",
-        "I appreciate it"
-    ],
-    [
-        "laptop",
-        "separate tray",
-        "I'm afraid",
-        "leave",
-        "line",
-        "international flights",
-        "wait",
-        "scanner",
-        "Got it"
-    ],
-    [
-        "passenger",
-        "get off",
-        "get a ticket",
-        "board",
-        "contactless",
-        "tap-to-pay"
-    ],
-    [
-        "walking tour",
-        "guide",
-        "two and a half hours",
-        "main entrance",
-        "comfortable shoes",
-        "per person",
-        "book online",
-        "desk"
-    ],
-    [
-        "recommend",
-        "somewhere",
-        "nearby",
-        "prefer",
-        "quiet",
-        "around the corner",
-        "relaxed",
-        "expensive",
-        "reasonable"
-    ],
-    [
-        "customer",
-        "assistant",
-        "wrap",
-        "gift bag",
-        "cash",
-        "change",
-        "receipt"
-    ],
-    [
-        "boat trips",
-        "leaves at half past two",
-        "old bridge",
-        "seating inside",
-        "open deck",
-        "upstairs",
-        "altogether"
-    ],
-    [
-        "checking in",
-        "reservation under",
-        "receptionist",
-        "we were expecting you",
-        "flight",
-        "delayed",
-        "journey",
-        "I'm afraid",
-        "closed at ten",
-        "room service",
-        "available",
-        "until",
-        "midnight",
-        "menu"
-    ],
-    [
-        "nearby",
-        "opposite",
-        "until",
-        "get there",
-        "straight ahead",
-        "cross at",
-        "traffic lights",
-        "five minutes on foot",
-        "opening hours",
-        "helpful"
-    ],
-    [
-        "flight",
-        "check-in desk",
-        "staff member",
-        "ticket",
-        "suitcase",
-        "scale",
-        "belt",
-        "hand luggage",
-        "security",
-        "screen",
-        "gate",
-        "on time",
-        "relaxed"
-    ],
-    [
-        "checked into",
-        "station",
-        "as soon as",
-        "reception",
-        "Sorry about that",
-        "receptionist",
-        "technician",
-        "explained"
-    ],
-    [
-        "ordered",
-        "soup",
-        "grilled fish",
-        "mushroom pizza",
-        "to share",
-        "waiter",
-        "fresh bread",
-        "finish",
-        "dessert menu"
-    ],
-    [
-        "leave",
-        "realized",
-        "kitchen",
-        "table",
-        "front door",
-        "pocket",
-        "travel bag",
-        "thanked her"
-    ],
-    [
-        "explore",
-        "on foot",
-        "along the river",
-        "behind",
-        "quieter",
-        "fifteen minutes",
-        "directions",
-        "museum",
-        "exhibition",
-        "expected",
-        "subway"
-    ],
-    [
-        "neighbor",
-        "coming over",
-        "almost said no",
-        "fit in",
-        "baked a cake",
-        "got talking",
-        "by the time"
-    ],
-    [
-        "ticket",
-        "online",
-        "station",
-        "departure board",
-        "track four",
-        "platform",
-        "announcement",
-        "five minutes late",
-        "a bit late",
-        "expected",
-        "No worries",
-        "wait",
-        "entrance",
-        "rack",
-        "delay"
-    ],
-    [
-        "noticed",
-        "unusually quiet",
-        "instead of",
-        "guessing",
-        "manager",
-        "handle"
-    ],
-    [
-        "rented",
-        "by the sea",
-        "under an umbrella",
-        "nearby",
-        "aquarium",
-        "sea turtles",
-        "guide",
-        "explained",
-        "leave"
-    ],
-    [
-        "suitcase",
-        "realized",
-        "someone else's",
-        "You've got to be kidding me",
-        "luggage",
-        "baggage service desk",
-        "I'm afraid",
-        "explained",
-        "staff member",
-        "describe",
-        "passenger",
-        "exchange",
-        "lobby",
-        "both",
-        "relieved"
-    ],
-    [
-        "call",
-        "turned around",
-        "touch",
-        "free",
-        "friendship",
-        "familiar"
-    ],
-    [
-        "stopped working",
-        "Sunday",
-        "leave",
-        "vegetables",
-        "cooked",
-        "suggested",
-        "board game",
-        "realized",
-        "nearly",
-        "as much as",
-        "expected",
-        "peaceful day"
-    ],
-    [
-        "train station",
-        "noticed",
-        "confused",
-        "somewhere",
-        "too small",
-        "That's very kind of you",
-        "thanked her",
-        "just as"
-    ],
-    [
-        "school trip",
-        "museum",
-        "guide",
-        "shop sign",
-        "great-grandfather",
-        "exactly",
-        "library",
-        "surprised"
-    ],
-    [
-        "main square",
-        "narrow street",
-        "realized",
-        "owner",
-        "past",
-        "directions",
-        "paper map"
-    ],
-    [
-        "moved into",
-        "upstairs",
-        "knocked on their door",
-        "explained",
-        "moved from",
-        "another",
-        "same age as",
-        "nearby"
-    ],
-    [
-        "offered",
-        "review",
-        "neighborhood",
-        "ingredients",
-        "fresh",
-        "fair",
-        "main course",
-        "thanked her",
-        "honest",
-        "decide",
-        "book a table"
-    ],
-    [
-        "teenager",
-        "noticed",
-        "around the corner",
-        "same street",
-        "both",
-        "connection"
-    ],
-    [
-        "pass by the window",
-        "walking tour",
-        "guide",
-        "coastal town",
-        "seafood dish",
-        "expected",
-        "waiter",
-        "promised herself"
-    ],
-    [
-        "passengers",
-        "reached the gate",
-        "gate",
-        "announcement",
-        "flight",
-        "delayed",
-        "because of",
-        "information screen",
-        "airline",
-        "meal vouchers",
-        "quiet",
-        "delay",
-        "until"
-    ],
-    [
-        "another",
-        "front door",
-        "quietly",
-        "photo album",
-        "childhood",
-        "spent the evening"
-    ],
-    [
-        "traditional dishes",
-        "signed up for",
-        "community center",
-        "at first",
-        "keep up",
-        "worry",
-        "write it all down",
-        "recipe"
-    ],
-    [
-        "arrived at",
-        "reception",
-        "searched",
-        "booking",
-        "surname",
-        "entered under",
-        "slightly different spelling",
-        "Sorry about that",
-        "No worries",
-        "receptionist",
-        "explained",
-        "stayed calm",
-        "thanked her",
-        "upstairs"
-    ],
-    [
-        "art gallery",
-        "wait",
-        "beside",
-        "street musician",
-        "used to",
-        "recorded a short video",
-        "straight away"
-    ],
-    [
-        "improve",
-        "a couple of weeks",
-        "exhausted",
-        "frustrated",
-        "shorter sessions",
-        "practiced",
-        "confident",
-        "earlier"
-    ],
-    [
-        "countryside",
-        "straight away",
-        "riverside path",
-        "exactly what",
-        "old stone bridge",
-        "in a good way"
-    ],
-    [
-        "offered",
-        "another",
-        "away from",
-        "responsibilities",
-        "decide",
-        "straight away",
-        "in the end",
-        "accepted",
-        "offer",
-        "at first",
-        "fitted",
-        "nervous",
-        "change"
-    ],
-    [
-        "doorbell rang",
-        "family friend",
-        "earlier than expected",
-        "quite",
-        "cooked",
-        "journey",
-        "ordinary"
-    ],
-    [
-        "small business",
-        "by hand",
-        "crossed her mind",
-        "online",
-        "honest feedback",
-        "order",
-        "safely",
-        "given it a try"
-    ],
-    [
-        "abroad",
-        "wallet",
-        "boarding pass",
-        "leave",
-        "behind",
-        "during the flight",
-        "looked through",
-        "quiet",
-        "coastlines",
-        "best part"
-    ],
-    [
-        "both",
-        "photography course",
-        "organizer",
-        "another",
-        "I'm afraid",
-        "Actually",
-        "different",
-        "to share",
-        "in the end"
-    ],
-    [
-        "straight away",
-        "expensive",
-        "spent in a small village",
-        "local family",
-        "traditions",
-        "plenty",
-        "taught her more about",
-        "everyday life",
-        "hospitality",
-        "guidebook"
-    ],
-    [
-        "future self",
-        "another",
-        "somewhere",
-        "grateful for",
-        "promised herself",
-        "stay curious",
-        "open to change",
-        "worry"
-    ],
-    [
-        "call you back",
-        "Nothing urgent",
-        "straight away",
-        "What's up?",
-        "totally forgot",
-        "Don't be late",
-        "bring anything"
-    ],
-    [
-        "packed",
-        "a line out the door",
-        "What can I get for you?",
-        "to go",
-        "a couple of minutes",
-        "I'm running late",
-        "Actually",
-        "for here"
-    ],
-    [
-        "It's your turn",
-        "take turns",
-        "You're right",
-        "I completely forgot",
-        "rolled up his sleeves",
-        "That'd be great",
-        "chores"
-    ],
-    [
-        "How far are we?",
-        "We're not going to make it",
-        "parking lot",
-        "around the corner",
-        "You've got to be kidding me",
-        "hurried",
-        "Made it!"
-    ],
-    [
-        "stopped by",
-        "Have you got a minute?",
-        "tracking page",
-        "out for delivery",
-        "by the end of the day",
-        "give them a quick call",
-        "I appreciate it"
-    ],
-    [
-        "Have you seen a black wallet?",
-        "Where did you last have it?",
-        "groceries",
-        "driver's license",
-        "handed it in",
-        "let out a breath",
-        "cancel all his cards"
-    ],
-    [
-        "Are we still on for Saturday?",
-        "take a rain check",
-        "No worries",
-        "Family comes first",
-        "Works for me",
-        "book a table",
-        "Coffee's on me"
-    ],
-    [
-        "upstairs",
-        "ignore it",
-        "early start",
-        "Sorry to bother you",
-        "Would you mind turning it down a bit?",
-        "I didn't realize",
-        "turn it down"
-    ],
-    [
-        "delivery",
-        "Which apartment is it for?",
-        "Sorry about that",
-        "signed for it",
-        "heavier than I expected",
-        "It's here",
-        "decent"
-    ],
-    [
-        "coming over",
-        "a bit late",
-        "pick up",
-        "I'm easy",
-        "Got it",
-        "On my way",
-        "You didn't have to",
-        "I wanted to"
-    ]
-];
+  const expectedByStory = [["in a hurry","got on","by mistake","realized","wrong direction","get off","next stop","at least"],["invited","turn up empty-handed","bakery","You didn't have to","even though","board game","cupboard","for ages","by the time","relaxed","come round"],["checked into","sunset","receptionist","looked out over","harbor","tune","join him","somehow","unfamiliar"],["headache","sore throat","cough","wouldn't go away","make it in","come down with something","pharmacy","fever","pharmacist","suggested","plenty of water","canceled"],["second-hand","noticed","sewn inside","folded note","tucked underneath","belonged to","elderly woman","recognized","given it away","ages ago"],["stayed late","by the time","was due","realized","muttered","to make things worse","ticket machine","wouldn't take her bank card","starting to panic","cleaner","nearby","noticed","change","caught the train","I wanted to"],["moved into","next door","ran into","hallway","struggling with","heavy bags","offered to carry","know my way around","community center","check it out","settle in"],["clear out","smaller apartment","wooden spoon","stove","claimed","chopped them up","grinning","one more time","smelled","amazing","mentioned"],["wrong turn","ended up","folded map","take the little streets","hand-drawn","route","used bookstore","travel diaries","got so caught up","violinist","already gone","found out"],["planned","pouring","calling it off","agreed","turned up","spread a blanket","living-room floor","wet grass","minded","by the end","improved"],["noticed a light","across the courtyard","Sorry to bother you","come back","pick up","worn her out","leave them behind"],["spotted","picked it up","worried sick","sigh of relief","offered","shook her head","got back to you"],["slipped from his hand","hands were shaking","hadn't spoken in almost three years","video call","admitted","hesitated","pressed the button","his face lit up","reconnect"],["bland","messed it up","talk me through","hang on","let it simmer","taking your time"],["running late","left it behind","grabbed it","noticed a small label","recognized it straight away","found its way back"],["room with a view","put that request in","confirmation email","isn't the room I booked","wasn't updated properly","almost full","swap rooms","sorting it out"],["got nervous about speaking","second-hand bookshop","spotted a novel","rehearsed the question","nearly walked away","took a breath","turning it over","a little more confident"],["without giving it a second thought","do something about it","belonged to the community","clean it up","showed up","joined in","barely said hello"],["autocorrected","stared at it","meant to say","burst out laughing","offered to make another cake","Don't bother","favorite joke"],["thick fog","rolled in","keep going","stream","wrong path","trail signs","pointing back towards the village","marked path","disappointed"],["power went out","check on him","almost out of battery","till the power's back","hesitated","over a cup of tea","next weekend"],["plugged her laptop into","folder was empty","searched the shared drive","about to panic","sent a copy to Daniel","for feedback","file landed in her inbox","set up automatic backups"],["clear out a cupboard","at the back of a drawer","saved his pocket money","second-hand","several miles","even in the rain","after I had an accident","younger days"],["hurried to the bus stop","two coins too much","won't even notice","turned around","handing over the coins","checked the register","come up short","missed that bus"],["breakfast rush","froze","mixed up two tables","nearly knocked a glass of water over","order slips","repeated it back","finding her rhythm","get it right first","given up"],["purpose of your visit","on vacation","staying for ten days","round-trip ticket","main sights","carrying anything for anyone else","own bags","cover your expenses"],["a table for two under Demir","sit by the window","still water","what would you recommend","doesn't eat meat","grilled vegetables","side salad","without the sauce","to start with","to share"],["double room with breakfast included","housekeeping's still getting it ready","check-in starts at two","hold your bags","head out","on your departure day","key card holder","around the corner","on your left"],["I'd rather walk","go straight","get to the traffic lights","cross at the lights","walk past","can't really miss it","in advance","check the museum's website","that's really helpful"],["day pass","further out","central zones","as many times as I like","on the date you choose","as soon as I buy it","tap it on the yellow reader","when you go in and again when you come out","if it still doesn't work","member of staff"],["has been delayed","due to leave","miss my connecting flight","speak to your airline","sort out another connection","charging points"],["Any chance I could","check out a bit later","isn't until the evening","I'm afraid","that'd be great","a small fee","leave my bags here","keep them in the luggage room","front desk"],["come this way","Would you rather sit inside or outside","at the back","a bit quieter","get you two menus","for now","I'll be right back"],["looking for the nearest subway station","get there","turn right","ticket machines","take contactless cards","easy to spot","on the corner","you can't miss it"],["got on the wrong train","trying to get to","get off at the next station","get a train to Boston","ticket's valid for that route","if you're not sure","track three","follow the signs"],["more into history or art","rather not spend the whole day indoors","explore the old town","take a river cruise","per person","walking tour","book ahead","recommend booking online","have a think"],["return this shirt","next size up","try it on","changing rooms","at the back","next to the mirrors","much better","exchange it","sort that out"],["make it with oat milk","anything to eat","would you like it toasted","a couple of free tables","on the terrace","altogether","bring it over"],["since this morning","other symptoms","any allergies I should know about","a few options","read the label","follow the instructions","before driving","make you drowsy","if it gets worse","across the street"],["has the gate for BA276 changed","boarding starting soon","in about fifteen minutes","go straight ahead","take the escalator","up one floor","have your passport and boarding pass ready","just opposite","have a quick look"],["in that case","made with","nut allergy","I don't want to guess","make sure"],["I'm afraid","No worries","leave my bags here","keep them safe","give me a call","reach you on"],["key card came in","Would you mind writing it down","Not at all","all over the hotel","if you have any trouble","let us know"],["Would you mind taking a photo of us","in the background","a little to the left","just in case","There you go","That'd be lovely"],["booked under","basic cover","extra cover","pay less if","gets damaged","pick the car up"],["one-way fare","tap your card","when you get on","press the stop button","coming up","You can't miss it"],["breakfast included","at weekends","vegetarian options","wholemeal","a bit chilly","I'll sit outside anyway"],["I was hoping for","Would you mind waiting a moment","I don't mind paying","not free until tomorrow","add a note to your booking","move your bags","sorting it out"],["sightseeing bus","one-day or a two-day pass","walking tour","audio guide","the walking tour's separate","hop on and off","go past"],["full insurance cover","basic insurance included","reduces what you'd have to pay","twelve pounds a day","sat nav","bring it back"],["suitcase","Sorry about that","medium-sized","baggage receipt","deliver","as soon as","reference number","appreciate"],["vegetarian dishes","waiter","mushroom risotto","cheese","Parmesan","made with","vegetable stock","contain","meat","nuts","side salad","dressing"],["receptionist","Sorry about that","housekeeping","somewhere","wait","comfortable","lounge","breakfast included","served","call","certainly"],["won't connect","receptionist","network","Actually","opens at six","free"],["shopping center","free","main entrance","turn right","next to","information desk","accessible","clearly","marked"],["breakfast included","waiter","help yourself","buffet","vegetarian options","yogurt","cheese","cooked vegetables","table"],["would you mind","whole building","fountain","closer together","Got it","one more","That'd be great"],["laundry service","receptionist","wash","iron","option","three hours","express service","certainly","leave","laundry bag"],["I'm afraid","noisy","receptionist","a lot of traffic","quieter","sixth floor","away from the road","extra charge","I appreciate it"],["laptop","separate tray","I'm afraid","leave","line","international flights","wait","scanner","Got it"],["passenger","get off","get a ticket","board","contactless","tap-to-pay"],["walking tour","guide","two and a half hours","main entrance","comfortable shoes","per person","book online","desk"],["recommend","somewhere","nearby","prefer","quiet","around the corner","relaxed","expensive","reasonable"],["customer","assistant","wrap","gift bag","cash","change","receipt"],["boat trips","leaves at half past two","old bridge","seating inside","open deck","upstairs","altogether"],["checking in","reservation under","receptionist","we were expecting you","flight","delayed","journey","I'm afraid","closed at ten","room service","available","until","midnight","menu"],["nearby","opposite","until","get there","straight ahead","cross at","traffic lights","five minutes on foot","opening hours","helpful"],["flight","check-in desk","staff member","ticket","suitcase","scale","belt","hand luggage","security","screen","gate","on time","relaxed"],["checked into","station","as soon as","reception","Sorry about that","receptionist","technician","explained"],["ordered","soup","grilled fish","mushroom pizza","to share","waiter","fresh bread","finish","dessert menu"],["leave","realized","kitchen","table","front door","pocket","travel bag","thanked her"],["explore","on foot","along the river","behind","quieter","fifteen minutes","directions","museum","exhibition","expected","subway"],["neighbor","coming over","almost said no","fit in","baked a cake","got talking","by the time"],["ticket","online","station","departure board","track four","platform","announcement","five minutes late","a bit late","expected","No worries","wait","entrance","rack","delay"],["noticed","unusually quiet","instead of","guessing","manager","handle"],["rented","by the sea","under an umbrella","nearby","aquarium","sea turtles","guide","explained","leave"],["suitcase","realized","someone else's","You've got to be kidding me","luggage","baggage service desk","I'm afraid","explained","staff member","describe","passenger","exchange","lobby","both","relieved"],["call","turned around","touch","free","friendship","familiar"],["stopped working","Sunday","leave","vegetables","cooked","suggested","board game","realized","nearly","as much as","expected","peaceful day"],["train station","noticed","confused","somewhere","too small","That's very kind of you","thanked her","just as"],["school trip","museum","guide","shop sign","great-grandfather","exactly","library","surprised"],["main square","narrow street","realized","owner","past","directions","paper map"],["moved into","upstairs","knocked on their door","explained","moved from","another","same age as","nearby"],["offered","review","neighborhood","ingredients","fresh","fair","main course","thanked her","honest","decide","book a table"],["teenager","noticed","around the corner","same street","both","connection"],["pass by the window","walking tour","guide","coastal town","seafood dish","expected","waiter","promised herself"],["passengers","reached the gate","gate","announcement","flight","delayed","because of","information screen","airline","meal vouchers","quiet","delay","until"],["another","front door","quietly","photo album","childhood","spent the evening"],["traditional dishes","signed up for","community center","at first","keep up","worry","write it all down","recipe"],["arrived at","reception","searched","booking","surname","entered under","slightly different spelling","Sorry about that","No worries","receptionist","explained","stayed calm","thanked her","upstairs"],["art gallery","wait","beside","street musician","used to","recorded a short video","straight away"],["improve","a couple of weeks","exhausted","frustrated","shorter sessions","practiced","confident","earlier"],["countryside","straight away","riverside path","exactly what","old stone bridge","in a good way"],["offered","another","away from","responsibilities","decide","straight away","in the end","accepted","offer","at first","fitted","nervous","change"],["doorbell rang","family friend","earlier than expected","quite","cooked","journey","ordinary"],["small business","by hand","crossed her mind","online","honest feedback","order","safely","given it a try"],["abroad","wallet","boarding pass","leave","behind","during the flight","looked through","quiet","coastlines","best part"],["both","photography course","organizer","another","I'm afraid","Actually","different","to share","in the end"],["straight away","expensive","spent in a small village","local family","traditions","plenty","taught her more about","everyday life","hospitality","guidebook"],["future self","another","somewhere","grateful for","promised herself","stay curious","open to change","worry"],["call you back","Nothing urgent","straight away","What's up?","totally forgot","Don't be late","bring anything"],["packed","a line out the door","What can I get for you?","to go","a couple of minutes","I'm running late","Actually","for here"],["It's your turn","take turns","You're right","I completely forgot","rolled up his sleeves","That'd be great","chores"],["How far are we?","We're not going to make it","parking lot","around the corner","You've got to be kidding me","hurried","Made it!"],["stopped by","Have you got a minute?","tracking page","out for delivery","by the end of the day","give them a quick call","I appreciate it"],["Have you seen a black wallet?","Where did you last have it?","groceries","driver's license","handed it in","let out a breath","cancel all his cards"],["Are we still on for Saturday?","take a rain check","No worries","Family comes first","Works for me","book a table","Coffee's on me"],["upstairs","ignore it","early start","Sorry to bother you","Would you mind turning it down a bit?","I didn't realize","turn it down"],["delivery","Which apartment is it for?","Sorry about that","signed for it","heavier than I expected","It's here","decent"],["coming over","a bit late","pick up","I'm easy","Got it","On my way","You didn't have to","I wanted to"]];
   for (const [storyIndex, expected] of expectedByStory.entries()) {
     const story = window.A2_STORIES[storyIndex];
     assert.equal(JSON.stringify(story.words.map(item => item[0])), JSON.stringify(expected), "Story " + (storyIndex + 1) + " vocabulary list");
@@ -2049,8 +856,8 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
   assert.equal(window.A2_STORIES.length, 110);
-  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 972);
-  assert.ok(window.A2_STORIES.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
+  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 938);
+  assert.ok(window.A2_STORIES.every(story => story.words.length > 0), "every story must retain at least one grounded vocabulary card");
 });
 
 
@@ -2060,13 +867,13 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v242"));
-  assert.match(sw, /language-data\.js\?v=40/);
+  assert.ok(sw.includes("lingua-platform-v243"));
+  assert.match(sw, /language-data\.js\?v=41/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
-  assert.match(sw, /context\/stories\.js\?v=48/);
+  assert.match(sw, /context\/stories\.js\?v=49/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
   assert.ok(sw.includes("pathway/css/app.css?v=40"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
@@ -2075,7 +882,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=40/);
+    assert.match(html, /language-data\.js\?v=41/);
   }
 });
 
@@ -2134,7 +941,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v242"));
+  assert.ok(sw.includes("lingua-platform-v243"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
 
@@ -2276,7 +1083,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(read("context/index.html"), /app\.js\?v=19/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v242"));
+  assert.ok(sw.includes("lingua-platform-v243"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
@@ -3034,7 +1841,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v242/);
+  assert.match(sw, /lingua-platform-v243/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=38/);
 });
@@ -3063,7 +1870,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v242"));
+  assert.ok(sw.includes("lingua-platform-v243"));
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
 
@@ -3108,7 +1915,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v242"));
+  assert.ok(sw.includes("lingua-platform-v243"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
@@ -3154,7 +1961,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v242")&&sw.includes("./lexis/css/app.css?v=23"));
+ assert.ok(sw.includes("lingua-platform-v243")&&sw.includes("./lexis/css/app.css?v=23"));
 });
 
 
@@ -3179,7 +1986,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v242/);
+  assert.match(sw,/lingua-platform-v243/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=40/);
@@ -3207,7 +2014,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v242/);
+ assert.match(sw,/lingua-platform-v243/);
  assert.match(sw,/app\.css\?v=23/);
  assert.match(sw,/app\.js\?v=38/);
 });
@@ -3230,7 +2037,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
  assert.ok(html.includes("app.js?v=38"));
- assert.match(sw,/lingua-platform-v242/);
+ assert.match(sw,/lingua-platform-v243/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
  const allowedNounGroups=["Family & Relationships","Home & Daily Routines","Food & Drink","Clothes & Appearance","Time, Numbers & Measurements","Weather & Seasons","Town, Places & Directions","Body & Health","Travel & Transport","Shopping & Money","Education","Work & Career","Hobbies, Sports & Arts","Feelings & Personality","Nature & Environment","Science, Tech & Media","Society, Law & Politics","Abstract Concepts & Linking Words"];
@@ -3599,7 +2406,7 @@ test("Lexis category tiles use compact height without clipping multi-line labels
   assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\.15!important;white-space:normal!important/);
   assert.match(css, /@media\(max-width:700px\)\{\.tabs button\{min-height:0!important;padding:7px 8px!important;line-height:1\.15!important\}\}/);
   assert.match(html, /app\.css\?v=23/);
-  assert.match(sw, /lingua-platform-v242/);
+  assert.match(sw, /lingua-platform-v243/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
 });
 
@@ -3612,7 +2419,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v242"));
+  assert.ok(read("sw.js").includes("lingua-platform-v243"));
 });
 
 
@@ -3626,7 +2433,7 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v242"));
+  assert.ok(read("sw.js").includes("lingua-platform-v243"));
 });
 
 
@@ -3659,7 +2466,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v242"));
+  assert.ok(read("sw.js").includes("lingua-platform-v243"));
 });
 
 test("B1/B2 renderer presents separate teaching paragraphs and emphasized target terms without a summary panel", () => {
@@ -3678,7 +2485,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v242"));
+  assert.ok(read("sw.js").includes("lingua-platform-v243"));
 });
 
 
@@ -3706,7 +2513,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(html.includes("./js/app.js?v=104"));
-  assert.ok(sw.includes("lingua-platform-v242"));
+  assert.ok(sw.includes("lingua-platform-v243"));
   assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
 
@@ -4372,7 +3179,7 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
   assert.ok(app.includes('feedback.textContent=(ok?"Doğru. "'));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v242"));
+  assert.ok(read("sw.js").includes("lingua-platform-v243"));
 });
 
 
@@ -4689,7 +3496,7 @@ test("All four LINGUA pages display the original logo in a full-width responsive
  assert.ok(theme.includes("width:100%")&&theme.includes("object-fit:cover"));
  assert.ok(theme.includes("height:auto;"));
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
- assert.match(sw,/lingua-platform-v242/);
+ assert.match(sw,/lingua-platform-v243/);
  assert.ok(sw.includes("css/theme.css?v=35"));
 });
 
@@ -4701,7 +3508,7 @@ test("Brand header contract is locked: exact shared logo dimensions and home nav
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  assert.ok(theme.includes("object-fit:cover")&&theme.includes("object-position:center 45%"));
  assert.ok(theme.includes(".lingua-logo-slot{")&&theme.includes("text-decoration:none"));
- assert.match(sw,/lingua-platform-v242/);
+ assert.match(sw,/lingua-platform-v243/);
 });
 
 
@@ -4724,7 +3531,7 @@ test("All four LINGUA pages keep the logo visible while only the content area sc
  assert.ok(homeCss.includes("html:has(body.home-page) body.home-page>.lingua-logo-slot")&&homeCss.includes("z-index:100!important"));
  assert.ok(homeCss.includes("grid-auto-rows:171px!important"));
  assert.ok(homeCss.includes("height:171px!important")&&homeCss.includes("min-height:171px!important")&&homeCss.includes("max-height:171px!important"));
- assert.ok(sw.includes("lingua-platform-v242"));
+ assert.ok(sw.includes("lingua-platform-v243"));
  assert.ok(sw.includes("css/theme.css?v=35"));
 });
 
@@ -4738,7 +3545,7 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
  assert.ok(theme.includes("html.lexis-document{")&&theme.includes("overflow:hidden!important"));
  assert.ok(theme.includes("body.lexis-page>.lingua-logo-slot{")&&theme.includes("flex:0 0 auto!important"));
  assert.ok(theme.includes("body.lexis-page>main.module-shell{")&&theme.includes("overflow-y:auto!important"));
- assert.match(sw,/lingua-platform-v242/);
+ assert.match(sw,/lingua-platform-v243/);
  assert.ok(sw.includes("css/theme.css?v=35"));
 });
 
@@ -4749,7 +3556,7 @@ test("All four LINGUA pages share the logo height reduced by a further 10 percen
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
   assert.ok(read(file).includes("theme.css?v=35"));
- assert.match(sw,/lingua-platform-v242/);
+ assert.match(sw,/lingua-platform-v243/);
  assert.ok(sw.includes("css/theme.css?v=35"));
 });
 
@@ -4953,8 +3760,8 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
     checkedCards += positions.length;
   }
   assert.equal(stories.length, 110);
-  assert.equal(checkedCards, 972);
-  assert.ok(stories.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
+  assert.equal(checkedCards, 938);
+  assert.ok(stories.every(story => story.words.length > 0), "every story must retain grounded vocabulary cards");
   assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
 });
 
@@ -4992,9 +3799,9 @@ test("Context story QA fixes keep comprehension questions grounded in each story
   for (const story of stories) {
     assert.equal(story.questions.length, 10, story.title + " must retain exactly 10 questions");
   }
-  assert.match(read("context/index.html"), /stories\.js\?v=48/);
-  assert.match(read("sw.js"), /lingua-platform-v242/);
-  assert.match(read("sw.js"), /context\/stories\.js\?v=48/);
+  assert.match(read("context/index.html"), /stories\.js\?v=49/);
+  assert.match(read("sw.js"), /lingua-platform-v243/);
+  assert.match(read("sw.js"), /context\/stories\.js\?v=49/);
 });
 
 
@@ -5013,9 +3820,9 @@ test("Context follow-up story audit removes unsupported details and mismatched q
   assert.equal(byTitle("The Photograph in the Drawer").questions[1].a[2], "At the back of a drawer.");
   assert.equal(byTitle("The Missing Presentation").questions[5].a[2], "In Priya's inbox.");
   assert.equal(byTitle("The Wrong Suitcase").questions[8].a[0], "Their luggage tags.");
-  assert.match(read("context/index.html"), /stories\.js\?v=48/);
-  assert.match(read("sw.js"), /lingua-platform-v242/);
-  assert.match(read("sw.js"), /context\/stories\.js\?v=48/);
+  assert.match(read("context/index.html"), /stories\.js\?v=49/);
+  assert.match(read("sw.js"), /lingua-platform-v243/);
+  assert.match(read("sw.js"), /context\/stories\.js\?v=49/);
 });
 
 
@@ -5033,7 +3840,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   assert.ok(desktop.includes("@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine)"));
   const compactDesktop = desktop.replace(/\s+/g, " ");
   assert.ok(compactDesktop.includes("body.context-page #storyQuestions { grid-template-columns: 1fr;"));
-  assert.ok(read("sw.js").includes("lingua-platform-v242"));
+  assert.ok(read("sw.js").includes("lingua-platform-v243"));
   assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=8"));
 });
 
@@ -5132,5 +3939,41 @@ test("Context stories 31–40 prioritize useful spoken and situational language"
     const terms = story.words.map(item => item[0]);
     for (const term of expected[index]) assert.ok(terms.includes(term), "Story " + (index + 31) + " should retain useful language: " + term);
     assert.equal(story.questions.length, 10, "Story " + (index + 31) + " must retain exactly ten questions");
+  });
+});
+
+
+test("Context stories 41–50 prioritize reusable spoken language and preserve ten grounded questions", () => {
+  const window = {};
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const stories = window.A2_STORIES.slice(40, 50);
+  const expected = {"41":["in that case","made with","nut allergy","I don't want to guess","make sure"],"42":["I'm afraid","No worries","leave my bags here","keep them safe","give me a call","reach you on"],"43":["key card came in","Would you mind writing it down","Not at all","all over the hotel","if you have any trouble","let us know"],"44":["Would you mind taking a photo of us","in the background","a little to the left","just in case","There you go","That'd be lovely"],"45":["booked under","basic cover","extra cover","pay less if","gets damaged","pick the car up"],"46":["one-way fare","tap your card","when you get on","press the stop button","coming up","You can't miss it"],"47":["breakfast included","at weekends","vegetarian options","wholemeal","a bit chilly","I'll sit outside anyway"],"48":["I was hoping for","Would you mind waiting a moment","I don't mind paying","not free until tomorrow","add a note to your booking","move your bags","sorting it out"],"49":["sightseeing bus","one-day or a two-day pass","walking tour","audio guide","the walking tour's separate","hop on and off","go past"],"50":["full insurance cover","basic insurance included","reduces what you'd have to pay","twelve pounds a day","sat nav","bring it back"]}
+  const excluded = [
+    ["waiter", "cheese", "meat", "fish", "kitchen"],
+    ["receptionist", "thirty minutes", "desk", "lounge", "coffee"],
+    ["password", "receptionist", "printer", "first floor"],
+    ["clock tower", "angle", "tourist"],
+    ["customer", "driver's license", "passport", "parking lot"],
+    ["passenger", "number 24", "central market", "six stops"],
+    ["fruit", "white", "table", "first floor"],
+    ["receptionist", "fifth floor", "extra"],
+    ["ticket", "Times Square"],
+    ["customer", "driver's license", "passport", "space 24"]
+  ];
+  const source = read("shared/data/language-data.js");
+  const match = source.match(/window\.CONTEXT_VOCABULARY\s*=\s*(\[[\s\S]*?\]);/);
+  assert.ok(match, "Shared Context vocabulary must remain parseable");
+  const shared = JSON.parse(match[1]);
+  const index = new Map(shared.map(item => [String(item.front).toLowerCase(), item]));
+  stories.forEach((story, i) => {
+    const terms = story.words.map(([term]) => term);
+    assert.equal(JSON.stringify(terms), JSON.stringify(expected[i + 41]), "Story " + (i + 41) + " must use reviewed learner-value cards");
+    for (const term of terms) {
+      assert.ok(story.text.toLowerCase().includes(term.toLowerCase()), "Card is not grounded: " + term);
+      const card = index.get(term.toLowerCase());
+      assert.ok(card && card.meaning && card.meaning.trim(), "Missing shared Turkish meaning: " + term);
+    }
+    for (const term of excluded[i]) assert.ok(!terms.some(item => item.toLowerCase() === term.toLowerCase()), "Over-basic card retained: " + term);
+    assert.equal(story.questions.length, 10, "Story " + (i + 41) + " must retain ten questions");
   });
 });
