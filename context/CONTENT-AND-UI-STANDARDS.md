@@ -36,7 +36,17 @@ Do not reintroduce Turkish labels or create competing synonyms for these control
 - Subtitle sources may inform research into real usage and style, but source passages must not be copied verbatim. Story texts must be original.
 - Each story's vocabulary and comprehension questions must genuinely relate to that story.
 
-## 5. Vocabulary-card ordering
+## 5. Vocabulary-card selection and ordering
+- Vocabulary cards are a selective learning aid, not a list of every concrete noun in the story.
+- Prioritize words and expressions that an A2/B1 learner is less likely to know and that provide meaningful learning value in everyday spoken English.
+- Prefer useful verbs, phrasal verbs, discourse markers, idiomatic expressions, and context-critical vocabulary over obvious setting nouns.
+- Do not include high-familiarity/basic words such as *museum*, *map*, or *bus* merely because they appear in a story. Include a basic-looking word only when the story teaches a non-obvious meaning, a meaningful contrast, or a genuinely useful expression.
+- Use CEFR level and frequency metadata as evidence, not as the sole selection rule. A1 labels do not automatically make every item familiar; multiword expressions such as *get on*, *get off*, and *by mistake* may still be valuable.
+- Include salient, less-familiar words that are necessary to understand the story or that learners can reuse, even when the current list already contains enough cards. For example, *realized* in story 1 is more valuable than *museum* or *map*.
+- Prefer the exact useful word or expression as it appears in the story and give a concise, context-accurate Turkish meaning. Do not use sentence fragments such as “asked the driver” unless the complete expression itself is being taught.
+- Do not impose a card quota. Quality and learner value take priority over count.
+- Show selected cards in the order the corresponding words or expressions first appear in the English story.
+- Avoid duplicate cards for the same vocabulary item within a story. If an item recurs, retain its first-occurrence position.
 - Show vocabulary cards in the order the corresponding words or expressions first appear in the English story.
 - Do not alphabetize cards or independently sort them by frequency.
 - Preserve the story's first-occurrence order when editing, importing, or regenerating vocabulary.
