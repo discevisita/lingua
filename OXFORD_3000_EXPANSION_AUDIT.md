@@ -101,3 +101,8 @@ A second pass against the official American-English Oxford PDF corrected the fol
 ### Additional Oxford Phrase List matches — 11 December 2026
 
 Added nine exact matches: `take on` (B1), `turn into` (B2), `turn out to be` (B1), `break up with` (B1), `keep in touch` (B1), `be allowed to` (A2), `be likely to` (B1), `be sure to` (B1), and `be entitled to` (C1). Exact source forms are preserved, including grammatical patterns with `sb`, `sth`, and `to do sth`.
+
+
+### Further Oxford Phrase List mappings — 11 December 2026
+
+Added ten exact source matches: `would rather` (B2), `in case` (B1), `in order to` (B1), `as soon as` (A2), `as if` (B1), `spend time` (A2), `fail to` (B1), `be worried about` (A2), `have no idea` (B1), and `carry out` (A2). Each entry retains its original grammatical category and exact Oxford source form.
