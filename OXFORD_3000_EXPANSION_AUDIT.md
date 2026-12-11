@@ -96,3 +96,8 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - Added ten exact phrase-to-pattern mappings from the official Oxford Phrase List: `get away with` (C1), `take part in` (A2), `look for` (A1), `look at` (A1), `come on` (A2), `come back` (A2), `happen to` (A2), `carry on` (A2), `check in` (A2), and `check out` (A2).
 - The app stores the exact Oxford source form for each match; no adjacent phrasal-verb sense or inferred level is substituted.
 - Oxford Phrase List is the source for phrase CEFR, not the Oxford 3000 single-word headword inventory.
+
+
+### Additional Oxford Phrase List matches — 11 December 2026
+
+Added nine exact matches: `take on` (B1), `turn into` (B2), `turn out to be` (B1), `break up with` (B1), `keep in touch` (B1), `be allowed to` (A2), `be likely to` (B1), `be sure to` (B1), and `be entitled to` (C1). Exact source forms are preserved, including grammatical patterns with `sb`, `sth`, and `to do sth`.
