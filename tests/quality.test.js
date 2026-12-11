@@ -201,7 +201,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v239"));
+  assert.ok(sw.includes("lingua-platform-v240"));
   assert.ok(sw.includes("./pathway/css/app.css?v=40"));
   assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
@@ -373,7 +373,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the same canonical content and progress stores", () => {
   const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
   for (const [index, page] of pages.entries()) {
-    assert.match(page, /language-data\.js\?v=39/, "module " + index + " must load the shared language payload");
+    assert.match(page, /language-data\.js\?v=40/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
@@ -847,7 +847,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ["noticed a light", "across the courtyard", "building manager", "behind the curtain", "knocked", "Sorry to bother you", "explained", "pick up", "late husband"],
     ["spotted", "wallet", "bench", "picked it up", "school card", "address", "relief", "offered", "thanked her"],
     ["by the window", "slipped from his hand", "picked it up", "hands were shaking", "lived abroad", "video call", "admitted", "hesitated", "button"],
-    ["moved into", "vegetable soup", "followed the recipe", "hang on", "garlic"],
+    ["moved into", "vegetable soup", "followed the recipe", "first spoonful", "messed it up", "hang on", "garlic", "let it simmer"],
     ["running late", "got on", "beside", "next stop", "behind", "noticed", "label", "school reception", "explained", "receptionist", "recognized it", "straight away", "owner"],
     ["by the sea", "room with a view", "booking", "reception", "receptionist", "system", "You're right", "almost full", "manager", "option", "top floor"],
     ["nervous", "second-hand", "spotted", "at the counter", "assistant", "quietly", "rehearsed", "nearly", "took a breath", "conversation", "less than a minute", "confident"],
@@ -894,11 +894,11 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ["laundry service", "receptionist", "wash", "iron", "option", "three hours", "express service", "certainly", "leave", "laundry bag"],
     ["I'm afraid", "noisy", "receptionist", "a lot of traffic", "quieter", "sixth floor", "away from the road", "extra charge", "I appreciate it"],
     ["laptop", "separate tray", "I'm afraid", "leave", "line", "international flights", "wait", "scanner", "Got it"],
-    ["passenger", "get off", "ticket", "contactless", "tap-to-pay"],
+    ["passenger", "get off", "get a ticket", "board", "contactless", "tap-to-pay"],
     ["walking tour", "guide", "two and a half hours", "main entrance", "comfortable shoes", "per person", "book online", "desk"],
     ["recommend", "somewhere", "nearby", "prefer", "quiet", "around the corner", "relaxed", "expensive", "reasonable"],
     ["customer", "assistant", "wrap", "gift bag", "cash", "change", "receipt"],
-    ["leaves at half past two", "old bridge", "open deck", "upstairs"],
+    ["boat trips", "leaves at half past two", "old bridge", "seating inside", "open deck", "upstairs", "altogether"],
     ["checking in", "reservation under", "receptionist", "we were expecting you", "flight", "delayed", "journey", "I'm afraid", "closed at ten", "room service", "available", "until", "midnight", "menu"],
     ["nearby", "opposite", "until", "get there", "straight ahead", "cross at", "traffic lights", "five minutes on foot", "opening hours", "helpful"],
     ["flight", "check-in desk", "staff member", "ticket", "suitcase", "scale", "belt", "hand luggage", "security", "screen", "gate", "on time", "relaxed"],
@@ -906,7 +906,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ["ordered", "soup", "grilled fish", "mushroom pizza", "to share", "waiter", "fresh bread", "finish", "dessert menu"],
     ["leave", "realized", "kitchen", "table", "front door", "pocket", "travel bag", "thanked her"],
     ["explore", "on foot", "along the river", "behind", "quieter", "fifteen minutes", "directions", "museum", "exhibition", "expected", "subway"],
-    ["neighbor", "coming over", "almost said no", "by the time"],
+    ["neighbor", "coming over", "almost said no", "fit in", "baked a cake", "got talking", "by the time"],
     ["ticket", "online", "station", "departure board", "track four", "platform", "announcement", "five minutes late", "a bit late", "expected", "No worries", "wait", "entrance", "rack", "delay"],
     ["noticed", "unusually quiet", "instead of", "guessing", "manager", "handle"],
     ["rented", "by the sea", "under an umbrella", "nearby", "aquarium", "sea turtles", "guide", "explained", "leave"],
@@ -922,14 +922,14 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ["pass by the window", "walking tour", "guide", "coastal town", "seafood dish", "expected", "waiter", "promised herself"],
     ["passengers", "reached the gate", "gate", "announcement", "flight", "delayed", "because of", "information screen", "airline", "meal vouchers", "quiet", "delay", "until"],
     ["another", "front door", "quietly", "photo album", "childhood", "spent the evening"],
-    ["traditional dishes", "community center", "at first", "worry", "recipe"],
+    ["traditional dishes", "signed up for", "community center", "at first", "keep up", "worry", "write it all down", "recipe"],
     ["arrived at", "reception", "searched", "booking", "surname", "entered under", "slightly different spelling", "Sorry about that", "No worries", "receptionist", "explained", "stayed calm", "thanked her", "upstairs"],
     ["art gallery", "wait", "beside", "street musician", "used to", "recorded a short video", "straight away"],
-    ["improve", "frustrated", "practiced", "confident", "earlier"],
-    ["countryside", "straight away", "path", "exactly what", "stone bridge"],
+    ["improve", "a couple of weeks", "exhausted", "frustrated", "shorter sessions", "practiced", "confident", "earlier"],
+    ["countryside", "straight away", "riverside path", "exactly what", "old stone bridge", "in a good way"],
     ["offered", "another", "away from", "responsibilities", "decide", "straight away", "in the end", "accepted", "offer", "at first", "fitted", "nervous", "change"],
     ["doorbell rang", "family friend", "earlier than expected", "quite", "cooked", "journey", "ordinary"],
-    ["small business", "online", "honest feedback", "order", "safely"],
+    ["small business", "by hand", "crossed her mind", "online", "honest feedback", "order", "safely", "given it a try"],
     ["abroad", "wallet", "boarding pass", "leave", "behind", "during the flight", "looked through", "quiet", "coastlines", "best part"],
     ["both", "photography course", "organizer", "another", "I'm afraid", "Actually", "different", "to share", "in the end"],
     ["straight away", "expensive", "spent in a small village", "local family", "traditions", "plenty", "taught her more about", "everyday life", "hospitality", "guidebook"],
@@ -966,6 +966,9 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     }
     assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
+  assert.equal(window.A2_STORIES.length, 110);
+  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1052);
+  assert.ok(window.A2_STORIES.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
 });
 
 
@@ -975,13 +978,13 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v239"));
-  assert.match(sw, /language-data\.js\?v=39/);
+  assert.ok(sw.includes("lingua-platform-v240"));
+  assert.match(sw, /language-data\.js\?v=40/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
-  assert.match(sw, /context\/stories\.js\?v=47/);
+  assert.match(sw, /context\/stories\.js\?v=48/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
   assert.ok(sw.includes("pathway/css/app.css?v=40"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
@@ -990,7 +993,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=39/);
+    assert.match(html, /language-data\.js\?v=40/);
   }
 });
 
@@ -1049,7 +1052,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v239"));
+  assert.ok(sw.includes("lingua-platform-v240"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
 
@@ -1191,7 +1194,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(read("context/index.html"), /app\.js\?v=19/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v239"));
+  assert.ok(sw.includes("lingua-platform-v240"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
 });
@@ -1949,7 +1952,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
-  assert.match(sw, /lingua-platform-v239/);
+  assert.match(sw, /lingua-platform-v240/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=38/);
 });
@@ -1978,7 +1981,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v239"));
+  assert.ok(sw.includes("lingua-platform-v240"));
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
 
@@ -2023,7 +2026,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v239"));
+  assert.ok(sw.includes("lingua-platform-v240"));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
 });
@@ -2069,7 +2072,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v239")&&sw.includes("./lexis/css/app.css?v=23"));
+ assert.ok(sw.includes("lingua-platform-v240")&&sw.includes("./lexis/css/app.css?v=23"));
 });
 
 
@@ -2094,7 +2097,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v239/);
+  assert.match(sw,/lingua-platform-v240/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
   assert.match(sw,/\.\/pathway\/css\/app\.css\?v=40/);
@@ -2122,7 +2125,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v239/);
+ assert.match(sw,/lingua-platform-v240/);
  assert.match(sw,/app\.css\?v=23/);
  assert.match(sw,/app\.js\?v=38/);
 });
@@ -2145,7 +2148,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
  assert.ok(html.includes("app.js?v=38"));
- assert.match(sw,/lingua-platform-v239/);
+ assert.match(sw,/lingua-platform-v240/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
  const allowedNounGroups=["Family & Relationships","Home & Daily Routines","Food & Drink","Clothes & Appearance","Time, Numbers & Measurements","Weather & Seasons","Town, Places & Directions","Body & Health","Travel & Transport","Shopping & Money","Education","Work & Career","Hobbies, Sports & Arts","Feelings & Personality","Nature & Environment","Science, Tech & Media","Society, Law & Politics","Abstract Concepts & Linking Words"];
@@ -2514,7 +2517,7 @@ test("Lexis category tiles use compact height without clipping multi-line labels
   assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\.15!important;white-space:normal!important/);
   assert.match(css, /@media\(max-width:700px\)\{\.tabs button\{min-height:0!important;padding:7px 8px!important;line-height:1\.15!important\}\}/);
   assert.match(html, /app\.css\?v=23/);
-  assert.match(sw, /lingua-platform-v239/);
+  assert.match(sw, /lingua-platform-v240/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
 });
 
@@ -2527,7 +2530,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v239"));
+  assert.ok(read("sw.js").includes("lingua-platform-v240"));
 });
 
 
@@ -2541,7 +2544,7 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v239"));
+  assert.ok(read("sw.js").includes("lingua-platform-v240"));
 });
 
 
@@ -2574,7 +2577,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v239"));
+  assert.ok(read("sw.js").includes("lingua-platform-v240"));
 });
 
 test("B1/B2 renderer presents separate teaching paragraphs and emphasized target terms without a summary panel", () => {
@@ -2593,7 +2596,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v239"));
+  assert.ok(read("sw.js").includes("lingua-platform-v240"));
 });
 
 
@@ -2621,7 +2624,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(html.includes("./js/app.js?v=104"));
-  assert.ok(sw.includes("lingua-platform-v239"));
+  assert.ok(sw.includes("lingua-platform-v240"));
   assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
 
@@ -3287,7 +3290,7 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
   assert.ok(app.includes('feedback.textContent=(ok?"Doğru. "'));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
-  assert.ok(read("sw.js").includes("lingua-platform-v239"));
+  assert.ok(read("sw.js").includes("lingua-platform-v240"));
 });
 
 
@@ -3604,7 +3607,7 @@ test("All four LINGUA pages display the original logo in a full-width responsive
  assert.ok(theme.includes("width:100%")&&theme.includes("object-fit:cover"));
  assert.ok(theme.includes("height:auto;"));
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
- assert.match(sw,/lingua-platform-v239/);
+ assert.match(sw,/lingua-platform-v240/);
  assert.ok(sw.includes("css/theme.css?v=35"));
 });
 
@@ -3616,7 +3619,7 @@ test("Brand header contract is locked: exact shared logo dimensions and home nav
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  assert.ok(theme.includes("object-fit:cover")&&theme.includes("object-position:center 45%"));
  assert.ok(theme.includes(".lingua-logo-slot{")&&theme.includes("text-decoration:none"));
- assert.match(sw,/lingua-platform-v239/);
+ assert.match(sw,/lingua-platform-v240/);
 });
 
 
@@ -3639,7 +3642,7 @@ test("All four LINGUA pages keep the logo visible while only the content area sc
  assert.ok(homeCss.includes("html:has(body.home-page) body.home-page>.lingua-logo-slot")&&homeCss.includes("z-index:100!important"));
  assert.ok(homeCss.includes("grid-auto-rows:171px!important"));
  assert.ok(homeCss.includes("height:171px!important")&&homeCss.includes("min-height:171px!important")&&homeCss.includes("max-height:171px!important"));
- assert.ok(sw.includes("lingua-platform-v239"));
+ assert.ok(sw.includes("lingua-platform-v240"));
  assert.ok(sw.includes("css/theme.css?v=35"));
 });
 
@@ -3653,7 +3656,7 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
  assert.ok(theme.includes("html.lexis-document{")&&theme.includes("overflow:hidden!important"));
  assert.ok(theme.includes("body.lexis-page>.lingua-logo-slot{")&&theme.includes("flex:0 0 auto!important"));
  assert.ok(theme.includes("body.lexis-page>main.module-shell{")&&theme.includes("overflow-y:auto!important"));
- assert.match(sw,/lingua-platform-v239/);
+ assert.match(sw,/lingua-platform-v240/);
  assert.ok(sw.includes("css/theme.css?v=35"));
 });
 
@@ -3664,7 +3667,7 @@ test("All four LINGUA pages share the logo height reduced by a further 10 percen
  assert.ok(theme.includes("height:clamp(74.88px,20.88vw,102.24px)"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
   assert.ok(read(file).includes("theme.css?v=35"));
- assert.match(sw,/lingua-platform-v239/);
+ assert.match(sw,/lingua-platform-v240/);
  assert.ok(sw.includes("css/theme.css?v=35"));
 });
 
@@ -3868,7 +3871,8 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
     checkedCards += positions.length;
   }
   assert.equal(stories.length, 110);
-  assert.equal(checkedCards, 1032);
+  assert.equal(checkedCards, 1052);
+  assert.ok(stories.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
   assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
 });
 
@@ -3889,9 +3893,9 @@ test("Context story QA fixes keep comprehension questions grounded in each story
   for (const story of stories) {
     assert.equal(story.questions.length, 10, story.title + " must retain exactly 10 questions");
   }
-  assert.match(read("context/index.html"), /stories\.js\?v=47/);
-  assert.match(read("sw.js"), /lingua-platform-v239/);
-  assert.match(read("sw.js"), /context\/stories\.js\?v=47/);
+  assert.match(read("context/index.html"), /stories\.js\?v=48/);
+  assert.match(read("sw.js"), /lingua-platform-v240/);
+  assert.match(read("sw.js"), /context\/stories\.js\?v=48/);
 });
 
 
@@ -3910,7 +3914,7 @@ test("Context follow-up story audit removes unsupported details and mismatched q
   assert.equal(byTitle("The Photograph in the Drawer").questions[1].a[2], "At the back of a drawer.");
   assert.equal(byTitle("The Missing Presentation").questions[5].a[2], "In Priya's inbox.");
   assert.equal(byTitle("The Wrong Suitcase").questions[8].a[0], "Their luggage tags.");
-  assert.match(read("context/index.html"), /stories\.js\?v=47/);
-  assert.match(read("sw.js"), /lingua-platform-v239/);
-  assert.match(read("sw.js"), /context\/stories\.js\?v=47/);
+  assert.match(read("context/index.html"), /stories\.js\?v=48/);
+  assert.match(read("sw.js"), /lingua-platform-v240/);
+  assert.match(read("sw.js"), /context\/stories\.js\?v=48/);
 });
