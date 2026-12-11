@@ -1,5 +1,11 @@
 /* LINGUA shared canvas: identical dark background on every module and Safari overscroll area. */
 :root{
+  /* LINGUA layout rule: logo width follows its content panel; Context is intentionally narrower. */
+  --lingua-logo-max-width:1180px;
+  --lingua-context-logo-max-width:1120px;
+  --lingua-logo-gap:clamp(14px,1.8vw,24px);
+  --lingua-logo-gap-desktop:clamp(14px,1.5vw,22px);
+  --lingua-logo-gap-mobile:10px;
   color-scheme:dark;
   background-color:#10131b;
 }
@@ -134,13 +140,13 @@ body.lexis-page>main.module-shell{
 }
 
 
-/* Shared clickable LINGUA wordmark at the top of all four pages. */
+/* CANONICAL LOGO RULE: keep centered; match panel width (1180px), except Context (1120px). */
 .lingua-site-logo{
   display:block!important;
   flex:0 0 auto!important;
-  width:min(100%,1180px)!important;
-  max-width:1180px!important;
-  margin:0 auto clamp(14px,1.8vw,24px)!important;
+  width:min(100%,var(--lingua-logo-max-width))!important;
+  max-width:var(--lingua-logo-max-width)!important;
+  margin:0 auto var(--lingua-logo-gap)!important;
   padding:0!important;
   line-height:0!important;
   border:0!important;
@@ -161,13 +167,13 @@ body.lexis-page>main.module-shell{
   border-radius:0!important;
 }
 .lingua-site-logo:focus-visible{outline:2px solid #9bbaff!important;outline-offset:3px!important}
-body.context-page .lingua-site-logo{width:min(100%,1120px)!important;max-width:1120px!important}
+body.context-page .lingua-site-logo{width:min(100%,var(--lingua-context-logo-max-width))!important;max-width:var(--lingua-context-logo-max-width)!important}
 
 
-/* Match the logo-to-first-panel spacing to the home module-card gap. */
+/* CANONICAL SPACING RULE: keep logo-to-first-panel gap aligned with the home card gap. */
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){
-  .lingua-site-logo{margin-bottom:clamp(14px,1.5vw,22px)!important;}
+  .lingua-site-logo{margin-bottom:var(--lingua-logo-gap-desktop)!important;}
 }
 @media (max-width:680px){
-  .lingua-site-logo{margin-bottom:10px!important;}
+  .lingua-site-logo{margin-bottom:var(--lingua-logo-gap-mobile)!important;}
 }
