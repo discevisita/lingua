@@ -26,25 +26,38 @@
     max-width: none;
   }
 
+  /* Keep Previous Story under the picker; align Next Story with the story heading. */
   body.context-page .story-top-navigation {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-    margin: 0 0 12px;
+    display: contents;
   }
 
-  body.context-page .story-top-navigation #prevReadTop {
+  body.context-page #prevReadTop {
+    grid-column: 1;
+    grid-row: 2;
     justify-self: start;
-  }
-
-  body.context-page .story-top-navigation #nextReadTop {
-    justify-self: end;
-  }
-
-  body.context-page .story-top-navigation .context-story-nav {
     width: clamp(150px, 22%, 230px);
     min-height: 36px;
+    margin: 0 0 12px;
+    padding: 6px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  body.context-page #readTitle {
+    grid-column: 1;
+    grid-row: 3;
+    padding-right: clamp(160px, 24%, 245px);
+  }
+
+  body.context-page #nextReadTop {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    align-self: start;
+    z-index: 1;
+    width: clamp(150px, 22%, 230px);
+    min-height: 36px;
+    margin: 0;
     padding: 6px 12px;
     font-size: 13px;
     white-space: nowrap;
