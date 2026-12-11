@@ -171,3 +171,15 @@ html:has(body.home-page) a.home-app{
 
 /* The home shell is now the first child; no branding row is reserved. */
 html:has(body.home-page) body.home-page>.home-shell{flex:1 1 auto!important;min-height:0!important;height:auto!important;}
+
+/* Home module cards never move or animate in any pointer state. */
+body.home-page a.home-app,
+body.home-page a.home-app:hover,
+body.home-page a.home-app:active,
+body.home-page a.home-app:focus,
+body.home-page a.home-app:focus-visible{
+  transform:none!important;
+  filter:none!important;
+  transition:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
