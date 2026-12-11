@@ -656,7 +656,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html","lexis/index.html","context/index.html","pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=46"), file + " must load the current shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=53"), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -669,7 +669,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
     assert.match(html, /<main class="module-shell">/);
-    assert.ok(html.includes("theme.css?v=46"));
+    assert.ok(html.includes("theme.css?v=53"));
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
@@ -895,7 +895,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const [html,version] of [[read("index.html"),30],[read("lexis/index.html"),30],[read("context/index.html"),30],[read("pathway/index.html"),30]]) {
-    assert.ok(html.includes("theme.css?v=46"));
+    assert.ok(html.includes("theme.css?v=53"));
   }
 });
 
@@ -3499,7 +3499,7 @@ test("All four LINGUA pages show a clickable logo that returns to the home page"
   assert.match(html,/<a class="lingua-site-logo" href="[^"]+"/,file+" must show a linked logo");
   assert.ok(html.includes('href="'+home+'" aria-label="LINGUA ana sayfa"'),file+" must link to home");
   assert.ok(html.includes('src="'+(file==="index.html"?"./":"../")+'assets/lingua-logo.svg"'),file+" must load the shared logo");
-  assert.ok(html.includes("theme.css?v=46"),file);
+  assert.ok(html.includes("theme.css?v=53"),file);
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes(".lingua-site-logo img"));
