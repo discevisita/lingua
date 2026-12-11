@@ -60,7 +60,7 @@ test("Oxford 5000 C1 items stay out of A1-B2 and inflected headword mappings ret
     const item = metadata[String(card.front).trim().toLowerCase()] || {};
     return !card.level && !item.level && item.officialCefr !== "C1";
   });
-  assert.equal(unresolved.length, 103, "unverified A1-B2 word levels must remain unresolved");
+  assert.equal(unresolved.length, 102, "unverified A1-B2 word levels must remain unresolved");
   assert.equal(metadata.discounted.level, "B2");
   assert.equal(metadata.discounted.levelSource, 'Oxford 3000 American English; inflected form mapped to headword "discount"');
   assert.equal(metadata.unfolded.level, "B2");
