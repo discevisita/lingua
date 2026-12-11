@@ -201,7 +201,7 @@ body.lexis-page>main.module-shell{
 
 
 
-/* iPhone header contract: 3 of 12 vertical units for the full-width wordmark row. */
+/* iPhone header: keep the full-width logo at the top, then leave one text-line of space. */
 @media(max-width:700px){
   body.home-page,
   body.module-page{
@@ -210,15 +210,15 @@ body.lexis-page>main.module-shell{
   body.home-page .lingua-logo-slot,
   body.module-page .lingua-logo-slot{
     display:flex!important;
-    align-items:center!important;
+    align-items:flex-start!important;
     justify-content:flex-start!important;
     width:100%!important;
     max-width:none!important;
-    height:calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 4)!important;
+    height:auto!important;
     min-height:0!important;
-    margin:0!important;
+    margin:0 0 16px!important;
     padding:0!important;
-    overflow:hidden!important;
+    overflow:visible!important;
     background:transparent!important;
     border:0!important;
     border-radius:0!important;
@@ -228,10 +228,11 @@ body.lexis-page>main.module-shell{
   body.home-page .lingua-logo-slot img,
   body.module-page .lingua-logo-slot img{
     display:block!important;
-    width:auto!important;
-    height:100%!important;
+    width:100%!important;
+    height:auto!important;
     max-width:100%!important;
+    max-height:170px!important;
     object-fit:contain!important;
-    object-position:left center!important;
+    object-position:left top!important;
   }
 }
