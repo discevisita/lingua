@@ -27,19 +27,25 @@
   }
 
   body.context-page .story-top-navigation {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    display: flex;
+    flex-flow: row nowrap;
     align-items: center;
+    justify-content: space-between;
     gap: 14px;
+    width: 100%;
     margin: 0 0 12px;
   }
 
   body.context-page .story-top-navigation #prevReadTop {
-    justify-self: start;
+    flex: 0 1 clamp(150px, 22%, 230px);
+    margin-right: auto;
+    align-self: center;
   }
 
   body.context-page .story-top-navigation #nextReadTop {
-    justify-self: end;
+    flex: 0 1 clamp(150px, 22%, 230px);
+    margin-left: auto;
+    align-self: center;
   }
 
   body.context-page .story-top-navigation .context-story-nav {
