@@ -24,9 +24,9 @@ test("Context story workspace uses a desktop-only two-column reading and vocabul
 test("Context desktop story stylesheet is loaded only by Context and precached", () => {
   const html = read("context/index.html");
   const sw = read("sw.js");
-  assert.match(html, /\.\/css\/stories-desktop\.css\?v=4/);
-  assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=4/);
-  assert.match(sw, /lingua-platform-v254/);
+  assert.match(html, /\.\/css\/stories-desktop\.css\?v=6/);
+  assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=6/);
+  assert.match(sw, /lingua-platform-v255/);
 });
 
 test("Context desktop controls stay above the story and vocabulary stays beside the reading column", () => {
@@ -56,4 +56,13 @@ test("Context desktop story navigation explicitly places both buttons on the sam
   assert.match(next[1], /grid-row:\s*1/);
   assert.match(previous[1], /justify-self:\s*start/);
   assert.match(next[1], /justify-self:\s*end/);
+});
+
+test("Context desktop story title follows navigation without an empty spacer row", () => {
+  const css = read("context/css/stories-desktop.css");
+  const navigation = css.match(/body\.context-page \.story-top-navigation\s*\{([^}]*)\}/);
+  const title = css.match(/body\.context-page #readTitle\s*\{([^}]*)\}/);
+  assert.ok(navigation && title);
+  assert.match(navigation[1], /margin:\s*0\s*;/);
+  assert.match(title[1], /margin-top:\s*0\s*;/);
 });
