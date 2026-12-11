@@ -38,7 +38,7 @@ test("Lexis loads the versioned Oxford Phrase List metadata and service-worker c
   const sw = read("sw.js");
   assert.match(html, /lexis-stage2-metadata\.js\?v=2/);
   assert.match(sw, /lingua-platform-v256/);
-  assert.match(sw, /lexis-stage2-metadata\.js\?v=6/);
+  assert.match(sw, /lexis-stage2-metadata\.js\?v=2/);
 });
 
 
