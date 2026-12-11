@@ -40,6 +40,22 @@ if(Array.isArray(lessons)){
  });
 }
 let state={read:0,correct:0,answered:0,readDone:[],days:[],doneToday:[]};try{state={...state,...((window.LEARNING_PLATFORM_DB&&window.LEARNING_PLATFORM_DB.getModule("context"))||JSON.parse(localStorage.getItem("coach-state")||"{}"))}}catch(e){}if(!Array.isArray(state.readDone))state.readDone=[];if(!Array.isArray(state.days))state.days=[];if(!Array.isArray(state.doneToday))state.doneToday=[];if(!state.levelTrack||typeof state.levelTrack!=="object")state.levelTrack={reads:[],answered:0,correct:0};if(!Array.isArray(state.levelTrack.reads))state.levelTrack.reads=[];if(!Number.isFinite(state.levelTrack.answered))state.levelTrack.answered=0;if(!Number.isFinite(state.levelTrack.correct))state.levelTrack.correct=0;
+// Preserve learner progress when stories move into CEFR order.
+(function remapStoryProgress(){
+ const map=window.CONTEXT_STORY_INDEX_REMAP;
+ if(!Array.isArray(map)||!map.length)return;
+ const remapIndex=value=>Number.isInteger(Number(value))&&map[Number(value)]!==undefined?map[Number(value)]:value;
+ const remapList=value=>Array.isArray(value)?value.map(remapIndex):value;
+ state.read=remapIndex(state.read);
+ state.readDone=remapList(state.readDone);
+ state.levelTrack.reads=remapList(state.levelTrack.reads);
+ for(const key of ["storyDrafts","storyAttempts","storyResults"]){
+  if(state[key]&&typeof state[key]==="object"&&!Array.isArray(state[key])){
+   const next={};Object.keys(state[key]).forEach(oldKey=>{next[String(remapIndex(oldKey))]=state[key][oldKey]});state[key]=next;
+  }
+ }
+ save();
+})();
 const $=id=>document.getElementById(id);function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("context",state);else localStorage.setItem("coach-state",JSON.stringify(state))}
 function today(){return new Date().toISOString().slice(0,10)}function touch(){if(!state.days.includes(today()))state.days.push(today());save()}
 function level(){const t=state.levelTrack,reads=t.reads.length,answered=t.answered,accuracy=answered?t.correct/answered:0;if(reads>=20&&answered>=35&&accuracy>=.80)return "B1+";if(reads>=12&&answered>=20&&accuracy>=.75)return "B1";if(reads>=5&&answered>=8&&accuracy>=.65)return "A2+";return "A2 Başlangıç"}

@@ -3,6 +3,19 @@ window.A2_STORIES = [{"level":"A2","unit":"Daily life","type":"Hikâye","title":
 
 
 
+// Keep all Context stories in CEFR order. Preserve the authored order within each level.
+(function sortContextStoriesByLevel(){
+  const rank={A1:1,A2:2,B1:3,B2:4,C1:5,C2:6};
+  const original=window.A2_STORIES.slice();
+  const ordered=original.map((story,index)=>({story,index})).sort((a,b)=>{
+    const aLevel=String(a.story.level||"A2").toUpperCase().split(/\s+/)[0];
+    const bLevel=String(b.story.level||"A2").toUpperCase().split(/\s+/)[0];
+    return (rank[aLevel]||99)-(rank[bLevel]||99)||a.index-b.index;
+  });
+  window.CONTEXT_STORY_INDEX_REMAP=original.map((story,oldIndex)=>ordered.findIndex(item=>item.index===oldIndex));
+  window.A2_STORIES=ordered.map(item=>item.story);
+})();
+
 // Register Context story records in the canonical LINGUA content store.
 if (window.LINGUA_DATA && typeof window.LINGUA_DATA.registerCollection === "function") {
   window.LINGUA_DATA.registerCollection("stories", window.A2_STORIES);
