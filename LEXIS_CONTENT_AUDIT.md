@@ -189,11 +189,11 @@ The word-type filter is organized around two main study areas: (1) nouns, adject
 
 ## Oxford Phrase List CEFR reconciliation — 11 December 2026
 
-- Added source-verified CEFR metadata for 81 of the 569 verb/pattern records by matching the exact taught pattern to the official Oxford Phrase List.
+- Added source-verified CEFR metadata for 91 of the 569 verb/pattern records by matching the exact taught pattern to the official Oxford Phrase List.
 - Each mapping stores the CEFR level, the source label `Oxford Phrase List`, and the exact Oxford source form (including placeholders such as `sth` and `sb/sth`).
 - The mapped records span A2, B1 and B2. No level was inferred from frequency or assigned by analogy.
-- The remaining 235 verb/pattern records without a source-backed CEFR level remain unlevelled and accessible in the catch-all filter.
-- Regression tests verify all 81 exact mappings, their provenance, and the remaining unlevelled count.
+- The remaining 225 verb/pattern records without a source-backed CEFR level remain unlevelled and accessible in the catch-all filter.
+- Regression tests verify all 91 exact mappings, their provenance, and the remaining unlevelled count.
 
 Reference: Oxford University Press, [The Oxford Phrase List](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-phrase-list/Oxford%20Phrase%20List.pdf). The list includes common phrases, phrasal verbs, collocations and fixed expressions aligned to CEFR.
 
@@ -213,3 +213,8 @@ Ten additional verb/pattern records now have exact Oxford Phrase List matches: `
 ### Further exact phrase matches — 11 December 2026
 
 Nine additional existing verb/pattern records were matched to exact Oxford Phrase List entries: `take on` (B1), `turn into` (B2), `turn out to be` (B1), `break up with` (B1), `keep in touch` (B1), `be allowed to` (A2), `be likely to` (B1), `be sure to` (B1), and `be entitled to` (C1). The app retains the original grammatical-category metadata and stores the exact published source form. The total is now 81 verified mappings, with 235 records still unlevelled pending source evidence.
+
+
+### Final exact phrase-list batch in this pass — 11 December 2026
+
+Ten more existing records now carry official Oxford Phrase List levels: `would rather` (B2), `in case` (B1), `in order to` (B1), `as soon as` (A2), `as if` (B1), `spend time` (A2), `fail to` (B1), `be worried about` (A2), `have no idea` (B1), and `carry out` (A2). Original grammar/verb/phrasal classifications are preserved. The verified total is 91; 225 verb/pattern records remain unlevelled until exact source evidence is available.
