@@ -373,7 +373,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the same canonical content and progress stores", () => {
   const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
   for (const [index, page] of pages.entries()) {
-    assert.match(page, /language-data\.js\?v=40/, "module " + index + " must load the shared language payload");
+    assert.match(page, /language-data\.js\?v=41/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
@@ -868,12 +868,12 @@ test("Service worker cache matches current module assets and all entry points re
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
   assert.ok(sw.includes("lingua-platform-v243"));
-  assert.match(sw, /language-data\.js\?v=40/);
+  assert.match(sw, /language-data\.js\?v=41/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=38"));
   assert.ok(read("pathway/index.html").includes("app.js?v=104"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
-  assert.match(sw, /context\/stories\.js\?v=48/);
+  assert.match(sw, /context\/stories\.js\?v=49/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
   assert.ok(sw.includes("pathway/css/app.css?v=40"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
@@ -882,7 +882,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=40/);
+    assert.match(html, /language-data\.js\?v=41/);
   }
 });
 
@@ -3799,9 +3799,9 @@ test("Context story QA fixes keep comprehension questions grounded in each story
   for (const story of stories) {
     assert.equal(story.questions.length, 10, story.title + " must retain exactly 10 questions");
   }
-  assert.match(read("context/index.html"), /stories\.js\?v=48/);
+  assert.match(read("context/index.html"), /stories\.js\?v=49/);
   assert.match(read("sw.js"), /lingua-platform-v243/);
-  assert.match(read("sw.js"), /context\/stories\.js\?v=48/);
+  assert.match(read("sw.js"), /context\/stories\.js\?v=49/);
 });
 
 
@@ -3820,9 +3820,9 @@ test("Context follow-up story audit removes unsupported details and mismatched q
   assert.equal(byTitle("The Photograph in the Drawer").questions[1].a[2], "At the back of a drawer.");
   assert.equal(byTitle("The Missing Presentation").questions[5].a[2], "In Priya's inbox.");
   assert.equal(byTitle("The Wrong Suitcase").questions[8].a[0], "Their luggage tags.");
-  assert.match(read("context/index.html"), /stories\.js\?v=48/);
+  assert.match(read("context/index.html"), /stories\.js\?v=49/);
   assert.match(read("sw.js"), /lingua-platform-v243/);
-  assert.match(read("sw.js"), /context\/stories\.js\?v=48/);
+  assert.match(read("sw.js"), /context\/stories\.js\?v=49/);
 });
 
 
