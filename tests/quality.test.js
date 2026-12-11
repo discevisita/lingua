@@ -4217,3 +4217,13 @@ test("A1 demonstratives, adjectives and pronoun/possessive lessons explain form,
   assert.ok(app.includes("Possessive adjectives"));
   assert.ok(app.includes("Düzensiz çoğul -s ile bitmiyorsa yine 's alır"));
 });
+
+
+test("A1 have got and Simple Present questions teach auxiliary selection and natural American usage", () => {
+  const app = read("pathway/js/app.js");
+  assert.ok(app.includes("Have got, sahip olunan eşya"));
+  assert.ok(app.includes("Does she have...?"));
+  assert.ok(app.includes("Bir odada ne bulunduğunu söylemek için there is/there are kullanılır."));
+  assert.ok(app.includes("Does he work?"));
+  assert.ok(app.includes("Never zaten olumsuz anlam taşıdığı için"));
+});
