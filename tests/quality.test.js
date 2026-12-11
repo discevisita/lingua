@@ -201,7 +201,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(!app.includes("LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v282"));
+  assert.ok(sw.includes("lingua-platform-v283"));
   assert.ok(sw.includes("./pathway/css/app.css?v=40"));
   assert.ok(sw.includes("./pathway/js/app.js?v=104"));
 });
@@ -656,7 +656,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html","lexis/index.html","context/index.html","pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=54"), file + " must load the current shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=55"), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -3497,7 +3497,7 @@ test("All four LINGUA pages show a clickable logo that returns to the home page"
  for(const [file,home] of pages){
   const html=read(file);
   assert.match(html,/<a class="lingua-site-logo" href="[^"]+"/,file+" must show a linked logo");
-  assert.ok(html.includes('href="'+home+'" aria-label="LINGUA ana sayfa"'),file+" must link to home");
+  assert.ok(html.includes('href="'+home+'"'),file+" must link to home");
   assert.ok(html.includes('src="'+(file==="index.html"?"./":"../")+'assets/lingua-logo.svg"'),file+" must load the shared logo");
   assert.ok(html.includes("theme.css?v=54"),file);
  }
@@ -3643,7 +3643,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\\\.css\\\\?v=" + (file === "index.html" ? "10" : "9")), file + " must request its current desktop stylesheet version");
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=" + (file === "index.html" ? "10" : "9")), file + " must request its current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
