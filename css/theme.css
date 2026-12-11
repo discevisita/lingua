@@ -3,9 +3,9 @@
   /* LINGUA layout rule: logo width follows its content panel; Context is intentionally narrower. */
   --lingua-logo-max-width:1180px;
   --lingua-context-logo-max-width:1120px;
-  --lingua-logo-gap:16px;
-  --lingua-logo-gap-desktop:16px;
-  --lingua-logo-gap-mobile:16px;
+  --lingua-logo-gap:5.33px;
+  --lingua-logo-gap-desktop:5.33px;
+  --lingua-logo-gap-mobile:5.33px;
   color-scheme:dark;
   background-color:#10131b;
 }
@@ -143,6 +143,7 @@ body.lexis-page>main.module-shell{
 /* CANONICAL LOGO RULE: keep centered; match panel width (1180px), except Context (1120px). */
 .lingua-site-logo{
   display:block!important;
+  position:relative!important;
   flex:0 0 auto!important;
   width:min(100%,var(--lingua-logo-max-width))!important;
   max-width:var(--lingua-logo-max-width)!important;
@@ -162,7 +163,7 @@ body.lexis-page>main.module-shell{
   bottom:30.8%;
   color:#fff;
   font-family:Arial,Helvetica,sans-serif;
-  font-size:20px;
+  font-size:13px;
   font-weight:700;
   line-height:1;
   letter-spacing:0;
@@ -183,7 +184,7 @@ body.lexis-page>main.module-shell{
 body.context-page .lingua-site-logo{width:min(100%,var(--lingua-context-logo-max-width))!important;max-width:var(--lingua-context-logo-max-width)!important}
 
 
-/* CANONICAL SPACING RULE: exactly 16px from logo to the first visible content on every page and viewport. */
+/* CANONICAL SPACING RULE: logo-to-content gap is one-third of the former 16px spacing. */
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){
   .lingua-site-logo{margin-bottom:var(--lingua-logo-gap-desktop)!important;}
 }
