@@ -25,3 +25,14 @@ test("Context desktop story stylesheet is loaded only by Context and precached",
   assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=1/);
   assert.match(sw, /lingua-platform-v250/);
 });
+
+test("Context desktop controls stay above the story and vocabulary stays beside the reading column", () => {
+  const html = read("context/index.html");
+  const picker = html.indexOf('id="storyPicker"');
+  const topNavigation = html.indexOf('class="row story-top-navigation"');
+  const title = html.indexOf('id="readTitle"');
+  const vocabulary = html.indexOf('class="vocab-section"');
+  const quiz = html.indexOf('id="storyQuiz"');
+  assert.ok(picker >= 0 && picker < topNavigation);
+  assert.ok(topNavigation < title && title < vocabulary && vocabulary < quiz);
+});
