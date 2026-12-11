@@ -26,7 +26,7 @@ test("Context desktop story stylesheet is loaded only by Context and precached",
   const sw = read("sw.js");
   assert.match(html, /\.\/css\/stories-desktop\.css\?v=3/);
   assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=2/);
-  assert.match(sw, /lingua-platform-v252/);
+  assert.match(sw, /lingua-platform-v253/);
 });
 
 test("Context desktop controls stay above the story and vocabulary stays beside the reading column", () => {
@@ -40,9 +40,9 @@ test("Context desktop controls stay above the story and vocabulary stays beside 
   assert.ok(topNavigation < title && title < vocabulary && vocabulary < quiz);
 });
 
-test("Context desktop Next Story button sits at the requested cursor position on the same row", () => {
+test("Context desktop Next Story ends at the story reading column boundary", () => {
   const css = read("context/css/stories-desktop.css");
-  assert.match(css, /\.story-top-navigation\s*\{[\s\S]*?position:\s*relative[\s\S]*?display:\s*flex[\s\S]*?min-height:\s*40px/);
-  assert.match(css, /#prevReadTop[\s\S]*?margin-right:\s*auto/);
-  assert.match(css, /#nextReadTop[\s\S]*?left:\s*75%[\s\S]*?top:\s*50%[\s\S]*?transform:\s*translate\(-50%,\s*-50%\)/);
+  assert.match(css, /#prevReadTop[\\s\\S]*?grid-column:\\s*1[\\s\\S]*?justify-self:\\s*start/);
+  assert.match(css, /#nextReadTop[\\s\\S]*?grid-column:\\s*1[\\s\\S]*?justify-self:\\s*end/);
+  assert.match(css, /@media\\s*\\(min-width:\\s*1024px\\)\\s*and\\s*\\(max-width:\\s*1199px\\)[\\s\\S]*?story-top-navigation[\\s\\S]*?grid-template-columns:\\s*minmax\\(0,\\s*1\\.35fr\\)\\s+minmax\\(260px,\\s*0\\.9fr\\)/);
 });
