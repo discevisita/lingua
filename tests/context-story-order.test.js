@@ -10,9 +10,9 @@ const ROOT = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
 test("Context stories are always ordered A2 before B1 and retain order within each level", () => {
-  const window = {};
+  const window = { LINGUA_DATA: { registerCollection(name, items) { this.collection = items; } } };
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
-  const stories = window.A2_STORIES;
+  const stories = window.LINGUA_DATA.collection;
   assert.equal(stories.length, 110);
   assert.deepEqual(Array.from(new Set(stories.map((story) => story.level))), ["A2", "B1"]);
   assert.ok(stories.slice(0, 84).every((story) => story.level === "A2"));

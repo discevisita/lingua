@@ -13,10 +13,10 @@ window.A2_STORIES = [{"level":"A2","unit":"Daily life","type":"Hikâye","title":
     return (rank[aLevel]||99)-(rank[bLevel]||99)||a.index-b.index;
   });
   window.CONTEXT_STORY_INDEX_REMAP=original.map((story,oldIndex)=>ordered.findIndex(item=>item.index===oldIndex));
-  window.A2_STORIES=ordered.map(item=>item.story);
+  window.CONTEXT_STORIES_BY_LEVEL=ordered.map(item=>item.story);
 })();
 
 // Register Context story records in the canonical LINGUA content store.
 if (window.LINGUA_DATA && typeof window.LINGUA_DATA.registerCollection === "function") {
-  window.LINGUA_DATA.registerCollection("stories", window.A2_STORIES);
+  window.LINGUA_DATA.registerCollection("stories", window.CONTEXT_STORIES_BY_LEVEL || window.A2_STORIES);
 }
