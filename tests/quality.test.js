@@ -965,29 +965,27 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
         "improved"
     ],
     [
-        "noticed a light",
+        "noticed",
         "across the courtyard",
         "building manager",
-        "behind the curtain",
-        "knocked",
+        "neither did I",
         "Sorry to bother you",
-        "explained",
         "pick up",
-        "late husband"
+        "worn her out",
+        "late husband",
+        "leave them behind"
     ],
     [
         "spotted",
-        "wallet",
-        "bench",
         "picked it up",
-        "school card",
-        "address",
-        "relief",
+        "worried sick",
+        "let out a sigh of relief",
+        "looking everywhere",
         "offered",
-        "thanked her"
+        "shook her head",
+        "got back to you"
     ],
     [
-        "by the window",
         "slipped from his hand",
         "picked it up",
         "hands were shaking",
@@ -995,99 +993,89 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
         "video call",
         "admitted",
         "hesitated",
-        "button"
+        "face lit up",
+        "reconnect"
     ],
     [
-        "moved into",
-        "vegetable soup",
         "followed the recipe",
-        "first spoonful",
         "messed it up",
+        "talk me through",
         "hang on",
-        "garlic",
-        "let it simmer"
+        "on the counter",
+        "filled the pot",
+        "let it simmer",
+        "taking your time"
     ],
     [
         "running late",
-        "got on",
-        "beside",
-        "next stop",
-        "behind",
         "noticed",
         "label",
-        "school reception",
-        "explained",
         "receptionist",
         "recognized it",
         "straight away",
+        "found its way back",
         "owner"
     ],
     [
-        "by the sea",
         "room with a view",
         "booking",
-        "reception",
-        "receptionist",
-        "system",
+        "confirmation email",
         "You're right",
+        "updated properly",
         "almost full",
-        "manager",
-        "option",
-        "top floor"
+        "swap rooms",
+        "sorting it out"
     ],
     [
         "nervous",
-        "second-hand",
-        "spotted",
         "at the counter",
-        "assistant",
-        "quietly",
         "rehearsed",
-        "nearly",
+        "nearly walked away",
         "took a breath",
-        "conversation",
+        "turning it over",
         "less than a minute",
+        "on the way out",
         "confident"
     ],
     [
+        "without giving it a second thought",
         "belonged to",
-        "community",
+        "clean it up",
         "suggested",
-        "neighbors",
+        "showed up",
         "at first",
-        "several",
-        "seeds",
+        "joined in",
+        "turned into",
         "shared garden",
         "barely",
         "stopping for a chat"
     ],
     [
         "ordered",
-        "bakery",
-        "assistant",
         "walking into a meeting",
+        "autocorrected",
+        "didn't notice",
         "without checking",
+        "meant to say",
         "burst out laughing",
-        "called the bakery",
+        "I guess",
         "apologized",
-        "offered",
-        "by the end of"
+        "Don't bother"
     ],
     [
-        "breakfast",
         "forecast",
         "cottage",
-        "forest",
         "thick fog",
+        "rolled in",
+        "keep going",
         "stream",
         "realized",
         "wrong path",
-        "wait",
         "trail signs",
-        "spotted",
+        "pointing back towards",
         "followed the marked path",
         "disappointed",
-        "paper map"
+        "clear day"
     ],
     [
         "for nearly forty years",
@@ -2133,7 +2121,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
   assert.equal(window.A2_STORIES.length, 110);
-  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1056);
+  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1044);
   assert.ok(window.A2_STORIES.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
 });
 
@@ -5037,7 +5025,7 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
     checkedCards += positions.length;
   }
   assert.equal(stories.length, 110);
-  assert.equal(checkedCards, 1056);
+  assert.equal(checkedCards, 1044);
   assert.ok(stories.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
   assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
 });
