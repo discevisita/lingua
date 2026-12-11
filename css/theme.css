@@ -131,3 +131,9 @@ body.lexis-page>main.module-shell{
   overscroll-behavior:contain!important;
   -webkit-overflow-scrolling:touch!important;
 }
+
+
+/* Shared clickable LINGUA wordmark at the top of all four pages. */
+.lingua-site-logo{display:block!important;flex:0 0 auto!important;width:min(100%,1180px)!important;margin:0 auto 12px!important;padding:0!important;line-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;text-decoration:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+.lingua-site-logo img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;border:0!important;border-radius:0!important}
+.lingua-site-logo:focus-visible{outline:2px solid #9bbaff!important;outline-offset:3px!important}
