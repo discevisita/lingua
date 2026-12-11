@@ -1,6 +1,6 @@
-const CACHE='lingua-platform-v272';
+const CACHE='lingua-platform-v273';
 const ON_DEMAND_ASSETS=new Set([
-  './css/theme.css?v=46','./css/desktop-adaptation.css?v=9',
+  './css/theme.css?v=46','./css/desktop-adaptation.css?v=10',
   './shared/data/language-data.js?v=47','./shared/data/lexis-filter-taxonomy.js?v=2',
   './shared/data/lexis-filter-metadata.js?v=4','./shared/data/lexis-stage2-metadata.js?v=1',
   './shared/data/lexis-stage2-content.js?v=1','./shared/data/lexis-pos-audit.js?v=3',
@@ -18,7 +18,7 @@ const SHELL=[
   './assets/lingua-logo.svg',
   './css/platform.css?v=12',
   './css/theme.css?v=46',
-  './css/desktop-adaptation.css?v=9',
+  './css/desktop-adaptation.css?v=10',
 ];
 
 self.addEventListener('install',event=>{
