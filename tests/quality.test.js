@@ -3830,7 +3830,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   const desktop = read("css/desktop-adaptation.css");
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
-    assert.ok(read(file).includes("desktop-adaptation.css?v=8"), file + " must load the current desktop stylesheet");
+    assert.ok(read(file).includes("desktop-adaptation.css?v=9"), file + " must load the current desktop stylesheet");
   }
   assert.ok(desktop.includes("@media (min-width: 1024px) and (hover: hover) and (pointer: fine)"));
   assert.ok(desktop.includes("body.context-page .story-top-navigation"));
@@ -3841,7 +3841,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   const compactDesktop = desktop.replace(/\s+/g, " ");
   assert.ok(compactDesktop.includes("body.context-page #storyQuestions { grid-template-columns: 1fr;"));
   assert.ok(read("sw.js").includes("lingua-platform-v251"));
-  assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=8"));
+  assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=9"));
 });
 
 
@@ -4215,7 +4215,7 @@ test("Pathway examples use two columns on desktop without changing mobile layout
   assert.match(desktop, /body\.pathway-page \.lesson-examples-window \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(desktop, /body\.pathway-page \.lesson-examples-window > h3 \{\s*grid-column: 1 \/ -1;/);
   assert.match(desktop, /body\.pathway-page \.lesson-examples-window > \.sentence-example \{[\s\S]*?margin: 0;/);
-  assert.ok(html.includes("desktop-adaptation.css?v=8"));
-  assert.ok(sw.includes("lingua-platform-v250"));
-  assert.ok(sw.includes("desktop-adaptation.css?v=8"));
+  assert.ok(html.includes("desktop-adaptation.css?v=9"));
+  assert.ok(sw.includes("lingua-platform-v251"));
+  assert.ok(sw.includes("desktop-adaptation.css?v=9"));
 });
