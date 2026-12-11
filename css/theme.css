@@ -364,3 +364,19 @@ body.pathway-page > .lingua-logo-slot .lingua-wordmark {
   line-height: 1 !important;
   white-space: nowrap !important;
 }
+
+
+/* Shared LINGUA text wordmark for every page; no external logo image required. */
+body.home-page > .lingua-logo-slot .lingua-wordmark,
+body.lexis-page > .lingua-logo-slot .lingua-wordmark,
+body.context-page > .lingua-logo-slot .lingua-wordmark {
+  display: block !important;
+  color: #ffffff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: clamp(28px, 4vw, 44px) !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  letter-spacing: .045em !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
