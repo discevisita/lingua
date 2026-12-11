@@ -185,3 +185,41 @@ The four agreed verb subgroups now apply in both places where verb learning cont
 ## Lexis main category hierarchy
 
 The word-type filter is organized around two main study areas: (1) nouns, adjectives and adverbs together, with the document's Group A/B/C and A1–A2/B1–B2 filters; and (2) verbs as a separate main category, with exactly four use-based subgroups: Physical Actions, Daily Life Verbs, Mental & Communication Verbs, and State & Change Verbs. A separate catch-all preserves access to other or not-yet-classified records. Selecting one main category hides the unrelated subgroup controls and resets their stale selection, preventing cross-category filters from accidentally excluding cards.
+
+
+## Oxford Phrase List CEFR reconciliation — 11 December 2026
+
+- Added source-verified CEFR metadata for 94 of the 569 verb/pattern records by matching the exact taught pattern to the official Oxford Phrase List.
+- Each mapping stores the CEFR level, the source label `Oxford Phrase List`, and the exact Oxford source form (including placeholders such as `sth` and `sb/sth`).
+- The mapped records span A2, B1 and B2. No level was inferred from frequency or assigned by analogy.
+- The remaining 222 verb/pattern records without a source-backed CEFR level remain unlevelled and accessible in the catch-all filter.
+- Regression tests verify all 94 exact mappings, their provenance, and the remaining unlevelled count.
+
+Reference: Oxford University Press, [The Oxford Phrase List](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-phrase-list/Oxford%20Phrase%20List.pdf). The list includes common phrases, phrasal verbs, collocations and fixed expressions aligned to CEFR.
+
+ 
+## Oxford 5000 out-of-range and inflected-form reconciliation — 11 December 2026
+
+- Register 27 words whose exact taught sense is officially C1 in the American-English Oxford 5000 as `officialCefr: C1`, with source provenance. These remain outside the app's A1–B2 level filter rather than being downgraded. The `accessible` card is included as an exact C1 match.
+- Map `discounted` to the Oxford 3000 B2 headword `discount` and `unfolded` to the Oxford 5000 B2 headword `unfold`, retaining explicit source-headword provenance.
+- The current word-card audit leaves 102 records without an effective source-backed A1–B2 level. These remain visible in the catch-all rather than receiving guessed levels.
+
+
+### Follow-up exact phrase matches — 11 December 2026
+
+Ten additional verb/pattern records now have exact Oxford Phrase List matches: `get away with` (C1), `take part in` (A2), `look for` (A1), `look at` (A1), `come on` (A2), `come back` (A2), `happen to` (A2), `carry on` (A2), `check in` (A2), and `check out` (A2). Their metadata preserves the exact published source form and source provenance. This brings the exact-source phrase mappings to 72 and reduces unresolved verb/pattern CEFR records to 244; all other unverified records remain unlevelled.
+
+
+### Further exact phrase matches — 11 December 2026
+
+Nine additional existing verb/pattern records were matched to exact Oxford Phrase List entries: `take on` (B1), `turn into` (B2), `turn out to be` (B1), `break up with` (B1), `keep in touch` (B1), `be allowed to` (A2), `be likely to` (B1), `be sure to` (B1), and `be entitled to` (C1). The app retains the original grammatical-category metadata and stores the exact published source form. The total is now 81 verified mappings, with 235 records still unlevelled pending source evidence.
+
+
+### Final exact phrase-list batch in this pass — 11 December 2026
+
+Ten more existing records now carry official Oxford Phrase List levels: `would rather` (B2), `in case` (B1), `in order to` (B1), `as soon as` (A2), `as if` (B1), `spend time` (A2), `fail to` (B1), `be worried about` (A2), `have no idea` (B1), and `carry out` (A2). Original grammar/verb/phrasal classifications are preserved. The verified total is 91; 225 verb/pattern records remain unlevelled until exact source evidence is available.
+
+
+### Final three source matches — 11 December 2026
+
+Added `be able to` (A1; source form `able to do sth`), `be in charge of` (B1; `in charge of sb/sth`), and `be meant to` (C1; `be meant to do sth`). Their pre-existing grammar/verb classifications are preserved. The verified Oxford Phrase List total is now 94; 222 verb/pattern records remain unlevelled pending exact source evidence.

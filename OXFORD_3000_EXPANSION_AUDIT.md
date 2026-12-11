@@ -81,3 +81,33 @@ A second pass against the official American-English Oxford PDF corrected the fol
 - A final sense-level check against the official American-English Oxford PDF corrected `note` to A1 noun, `warm` to A1 adjective, `treat` to B2 verb, `van` to B2 noun, and `tight` to B2 adjective.
 - The `shop` card uses the A1 noun sense in the natural American compound `coffee shop`; this avoids presenting a British-leaning standalone example as the default.
 - Regression tests now pin these choices so future edits cannot silently reintroduce the incorrect levels.
+
+ 
+## Oxford 3000/5000 source reconciliation — 11 December 2026
+
+- The shared Stage 2 metadata overlay records 27 exact Oxford 5000 (American English) C1 headword/sense matches as out-of-range metadata. These are not forced into the A1–B2 filter. The exact headword `accessible` is included in this C1 register.
+- Two inflected records are source-mapped to their reviewed Oxford headwords: `discounted` → `discount` (B2) and `unfolded` → `unfold` (B2). Their taught forms and source forms remain distinct.
+- After these source-backed records are registered, 101 word cards still have no effective A1–B2 level from the reviewed Oxford sources. They remain unlevelled pending exact headword/sense evidence.
+- Oxford 3000 coverage remains provisional: the earlier independent transcription comparison is not a certification of exact official headword, sense, and POS coverage. No missing word is assigned a level merely because it is frequent in SUBTLEX-US.
+
+
+## Oxford Phrase List pattern reconciliation — 11 December 2026
+
+- Added ten exact phrase-to-pattern mappings from the official Oxford Phrase List: `get away with` (C1), `take part in` (A2), `look for` (A1), `look at` (A1), `come on` (A2), `come back` (A2), `happen to` (A2), `carry on` (A2), `check in` (A2), and `check out` (A2).
+- The app stores the exact Oxford source form for each match; no adjacent phrasal-verb sense or inferred level is substituted.
+- Oxford Phrase List is the source for phrase CEFR, not the Oxford 3000 single-word headword inventory.
+
+
+### Additional Oxford Phrase List matches — 11 December 2026
+
+Added nine exact matches: `take on` (B1), `turn into` (B2), `turn out to be` (B1), `break up with` (B1), `keep in touch` (B1), `be allowed to` (A2), `be likely to` (B1), `be sure to` (B1), and `be entitled to` (C1). Exact source forms are preserved, including grammatical patterns with `sb`, `sth`, and `to do sth`.
+
+
+### Further Oxford Phrase List mappings — 11 December 2026
+
+Added ten exact source matches: `would rather` (B2), `in case` (B1), `in order to` (B1), `as soon as` (A2), `as if` (B1), `spend time` (A2), `fail to` (B1), `be worried about` (A2), `have no idea` (B1), and `carry out` (A2). Each entry retains its original grammatical category and exact Oxford source form.
+
+
+### Three additional Oxford Phrase List matches — 11 December 2026
+
+Added `be able to` (A1), `be in charge of` (B1), and `be meant to` (C1) using exact Oxford Phrase List source forms. Their original grammatical classifications remain unchanged.
