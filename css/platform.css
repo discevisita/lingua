@@ -160,7 +160,7 @@ html:has(body.home-page) a.home-app{
 }
 
 
-/* Desktop cards must remain anchored when the pointer hovers; no lift toward the logo. */
+/* Desktop cards remain anchored on hover; no lift or layout shift. */
 @media (min-width:681px) and (hover:hover) and (pointer:fine){
   body.home-page a.home-app:hover,
   body.home-page a.home-app:focus-visible{
