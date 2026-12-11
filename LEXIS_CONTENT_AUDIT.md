@@ -196,3 +196,10 @@ The word-type filter is organized around two main study areas: (1) nouns, adject
 - Regression tests verify all 62 exact mappings, their provenance, and the remaining unlevelled count.
 
 Reference: Oxford University Press, [The Oxford Phrase List](https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-phrase-list/Oxford%20Phrase%20List.pdf). The list includes common phrases, phrasal verbs, collocations and fixed expressions aligned to CEFR.
+
+ 
+## Oxford 5000 out-of-range and inflected-form reconciliation — 11 December 2026
+
+- Register 26 words whose exact taught sense is officially C1 in the American-English Oxford 5000 as `officialCefr: C1`, with source provenance. These remain outside the app's A1–B2 level filter rather than being downgraded.
+- Map `discounted` to the Oxford 3000 B2 headword `discount` and `unfolded` to the Oxford 5000 B2 headword `unfold`, retaining explicit source-headword provenance.
+- The current word-card audit leaves 103 records without an effective source-backed A1–B2 level. These remain visible in the catch-all rather than receiving guessed levels.
