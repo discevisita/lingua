@@ -3918,3 +3918,21 @@ test("Context follow-up story audit removes unsupported details and mismatched q
   assert.match(read("sw.js"), /lingua-platform-v241/);
   assert.match(read("sw.js"), /context\/stories\.js\?v=48/);
 });
+
+
+test("desktop reading and lesson refinements remain isolated from mobile", () => {
+  const desktop = read("css/desktop-adaptation.css");
+  const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
+  for (const file of pages) {
+    assert.match(read(file), /desktop-adaptation\\.css\\?v=8/, file + " must load the current desktop stylesheet");
+  }
+  assert.match(desktop, /@media \\(min-width: 1024px\\) and \\(hover: hover\\) and \\(pointer: fine\\)/);
+  assert.match(desktop, /body\\.context-page \\.story-top-navigation/);
+  assert.match(desktop, /body\\.context-page #storyQuiz/);
+  assert.match(desktop, /body\\.pathway-page #lessonDetail/);
+  assert.match(desktop, /body\\.pathway-page #quizQuestions/);
+  assert.match(desktop, /@media \\(min-width: 1024px\\) and \\(max-width: 1199px\\) and \\(hover: hover\\) and \\(pointer: fine\\)/);
+  assert.match(desktop, /body\\.context-page #storyQuestions \\{\\s*grid-template-columns: 1fr;/);
+  assert.match(read("sw.js"), /lingua-platform-v242/);
+  assert.match(read("sw.js"), /\\.\\/css\\/desktop-adaptation\\.css\\?v=8/);
+});
