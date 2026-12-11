@@ -3932,7 +3932,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   assert.ok(desktop.includes("body.pathway-page #lessonDetail"));
   assert.ok(desktop.includes("body.pathway-page #quizQuestions"));
   assert.ok(desktop.includes("@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine)"));
-  assert.match(desktop, /body\\.context-page #storyQuestions \\{\\s*grid-template-columns: 1fr;/);
+  assert.ok(/body\\.context-page #storyQuestions\\s*\\{\\s*grid-template-columns:\\s*1fr;/.test(desktop));
   assert.ok(read("sw.js").includes("lingua-platform-v242"));
   assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=8"));
 });
