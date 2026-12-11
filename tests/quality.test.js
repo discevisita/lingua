@@ -3985,7 +3985,7 @@ test("Context stories 51–60 prioritize practical expressions and preserve ten 
   const stories = window.A2_STORIES.slice(50, 60);
   const expected = {"51":["hasn't come out","baggage receipt","file a report","hotel details","as soon as we locate it","reference number","keep you updated"],"52":["comes with","made with","doesn't contain","on the side","That's all"],"53":["room isn't ready yet","make yourself comfortable","keep my bags here","somewhere safe","give me a call"],"54":["won't connect","That's the one","switching your Wi-Fi off and on again","There we go","free for guests"],"55":["around here","across the road","go in through the main entrance","once I'm inside","accessible toilet","clearly marked"],"56":["You're all set","help yourself to the buffet","vegetarian options","cooked vegetables","Just a little","bring it over to your table"],"57":["in the shot","move a little closer together","Got it","just in case","There you go","That'd be great"],"58":["wash and iron","regular service","express option","a little more","pick it up from my room","laundry bag"],"59":["move you to another room","anything quieter","facing away from the road","extra charge","give me a hand with my bags","send someone up"],"60":["put your bag on the belt","take my laptop out","separate tray","take this bottle of water through","I'm afraid not","right line for international flights","wait for my signal","walk through the scanner"]};
   const excluded = [
-    ["suitcase", "medium-sized", "baggage receipt"],
+    ["suitcase", "medium-sized", "deliver"],
     ["waiter", "cheese", "Parmesan", "mushroom risotto"],
     ["receptionist", "twenty more minutes", "lounge"],
     ["receptionist", "network", "gym"],
