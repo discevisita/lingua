@@ -40,3 +40,29 @@ test("Lexis loads the versioned Oxford Phrase List metadata and service-worker c
   assert.match(sw, /lingua-platform-v250/);
   assert.match(sw, /lexis-stage2-metadata\.js\?v=2/);
 });
+
+
+test("Oxford 5000 C1 items stay out of A1-B2 and inflected headword mappings retain provenance", () => {
+  const window = {};
+  load("shared/data/language-data.js", window);
+  load("shared/data/lexis-filter-metadata.js", window);
+  load("shared/data/lexis-stage2-metadata.js", window);
+  load("shared/data/lexis-stage2-content.js", window);
+  const metadata = window.LEXIS_FILTER_METADATA;
+  const words = window.DECKS.words;
+  const c1 = words.filter(card => {
+    const item = metadata[String(card.front).trim().toLowerCase()] || {};
+    return item.officialCefr === "C1";
+  });
+  assert.equal(c1.length, 26);
+  assert.ok(c1.every(card => metadata[card.front.toLowerCase()].officialCefrSource === "Oxford 5000 (American English)"));
+  const unresolved = words.filter(card => {
+    const item = metadata[String(card.front).trim().toLowerCase()] || {};
+    return !card.level && !item.level && item.officialCefr !== "C1";
+  });
+  assert.equal(unresolved.length, 103, "unverified A1-B2 word levels must remain unresolved");
+  assert.equal(metadata.discounted.level, "B2");
+  assert.equal(metadata.discounted.levelSource, 'Oxford 3000 American English; inflected form mapped to headword "discount"');
+  assert.equal(metadata.unfolded.level, "B2");
+  assert.equal(metadata.unfolded.levelSource, 'Oxford 5000 American English; inflected form mapped to headword "unfold"');
+});
