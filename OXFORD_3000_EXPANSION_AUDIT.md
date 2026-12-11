@@ -106,3 +106,8 @@ Added nine exact matches: `take on` (B1), `turn into` (B2), `turn out to be` (B1
 ### Further Oxford Phrase List mappings — 11 December 2026
 
 Added ten exact source matches: `would rather` (B2), `in case` (B1), `in order to` (B1), `as soon as` (A2), `as if` (B1), `spend time` (A2), `fail to` (B1), `be worried about` (A2), `have no idea` (B1), and `carry out` (A2). Each entry retains its original grammatical category and exact Oxford source form.
+
+
+### Three additional Oxford Phrase List matches — 11 December 2026
+
+Added `be able to` (A1), `be in charge of` (B1), and `be meant to` (C1) using exact Oxford Phrase List source forms. Their original grammatical classifications remain unchanged.
