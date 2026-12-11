@@ -14,10 +14,10 @@ The home page's existing structure and navigation destinations are part of the c
 
 ## iPhone protection
 
-- Use the new LINGUA wordmark asset `lingua-logo.png` on Home, Pathway, Lexis, and Context.
+- Use the approved LINGUA logo artwork at `assets/lingua-logo.webp` on Home, Pathway, Lexis, and Context. All four pages must reference this exact same image asset.
 - On iPhone, reserve 2 of 12 vertical layout units (one-sixth of the usable viewport height) for a full-width horizontal logo row; the remaining 10 units belong to the content below.
 - Align the logo row's left and right edges with the content area. Keep the wordmark left-aligned, uncropped, and proportional with `object-fit:contain` and `object-position:left center`.
-- Do not add a background panel, band, border, frame, or shadow behind the logo. Preserve the existing page background.
+- Keep the image's own navy field visually seamless with the logo row; do not add borders, frames, or shadows.
 - Do not change desktop layout until the user has reviewed and approved the iPhone result.
 - Do not modify shared application logic, lesson content, study data, or navigation merely to achieve desktop layout.
 - Before release, compare the desktop adaptation against the live iPhone baseline for feature and content parity.

@@ -301,3 +301,43 @@ body.context-page > .lingua-logo-slot .lingua-wordmark {
   line-height: 1 !important;
   white-space: nowrap !important;
 }
+
+/* Canonical LINGUA logo artwork — one identical image on all four pages. */
+body.home-page > .lingua-logo-slot,
+body.pathway-page > .lingua-logo-slot,
+body.lexis-page > .lingua-logo-slot,
+body.context-page > .lingua-logo-slot {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  height:16.6667vh!important;
+  height:16.6667dvh!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0 0 12px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  background:#030945!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
+body.home-page > .lingua-logo-slot .lingua-logo-image,
+body.pathway-page > .lingua-logo-slot .lingua-logo-image,
+body.lexis-page > .lingua-logo-slot .lingua-logo-image,
+body.context-page > .lingua-logo-slot .lingua-logo-image {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
