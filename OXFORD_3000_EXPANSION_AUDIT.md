@@ -87,7 +87,7 @@ A second pass against the official American-English Oxford PDF corrected the fol
 
 - The shared Stage 2 metadata overlay records 27 exact Oxford 5000 (American English) C1 headword/sense matches as out-of-range metadata. These are not forced into the A1–B2 filter. The exact headword `accessible` is included in this C1 register.
 - Two inflected records are source-mapped to their reviewed Oxford headwords: `discounted` → `discount` (B2) and `unfolded` → `unfold` (B2). Their taught forms and source forms remain distinct.
-- After these source-backed records are registered, 102 word cards still have no effective A1–B2 level from the reviewed Oxford sources. They remain unlevelled pending exact headword/sense evidence.
+- After these source-backed records are registered, 101 word cards still have no effective A1–B2 level from the reviewed Oxford sources. They remain unlevelled pending exact headword/sense evidence.
 - Oxford 3000 coverage remains provisional: the earlier independent transcription comparison is not a certification of exact official headword, sense, and POS coverage. No missing word is assigned a level merely because it is frequent in SUBTLEX-US.
 
 
