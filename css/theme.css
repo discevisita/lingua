@@ -87,7 +87,6 @@ button:not(:disabled):active{transform:translateY(1px)}
 
 
 
-/* Header-free layout: learning content starts directly at the top of each page. */
 body.home-page,
 body.module-page{
   position:fixed!important;
