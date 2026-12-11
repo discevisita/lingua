@@ -4209,3 +4209,12 @@ test("Pathway examples use two columns on desktop without changing mobile layout
 
 
 
+
+
+test("All four module entry points and the service worker share desktop stylesheet v9", () => {
+  for (const path of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
+    assert.ok(read(path).includes("desktop-adaptation.css?v=9"), path + " must load desktop stylesheet v9");
+  }
+  assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=9"));
+  assert.ok(read("sw.js").includes("lingua-platform-v251"));
+});
