@@ -4227,3 +4227,9 @@ test("A1 have got and Simple Present questions teach auxiliary selection and nat
   assert.ok(app.includes("Does he work?"));
   assert.ok(app.includes("Never zaten olumsuz anlam taşıdığı için"));
 });
+
+
+test("A1 noun plurals explain common spelling patterns and the three plural ending sounds", () => {
+  const app = read("pathway/js/app.js");
+  assert.ok(app.includes("books sonunda /s/, bags sonunda /z/, buses sonunda /ɪz/"));
+});
