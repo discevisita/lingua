@@ -27,31 +27,29 @@
   }
 
   body.context-page .story-top-navigation {
-    position: relative;
-    display: flex;
-    flex-flow: row nowrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
+    column-gap: clamp(22px, 2.2vw, 34px);
     align-items: center;
-    justify-content: flex-start;
-    gap: 14px;
     width: 100%;
     min-height: 40px;
     margin: 0 0 12px;
   }
 
+  /* Both controls share the navigation row; Next Story ends exactly
+     at the right boundary of the left-hand story reading column. */
   body.context-page .story-top-navigation #prevReadTop {
-    flex: 0 1 clamp(150px, 22%, 230px);
-    margin-right: auto;
-    align-self: center;
+    grid-column: 1;
+    justify-self: start;
+    width: clamp(150px, 22%, 230px);
+    margin: 0;
   }
 
   body.context-page .story-top-navigation #nextReadTop {
-    position: absolute;
-    left: 75%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    grid-column: 1;
+    justify-self: end;
     width: clamp(150px, 22%, 230px);
     margin: 0;
-    align-self: auto;
   }
 
   body.context-page .story-top-navigation .context-story-nav {
@@ -169,6 +167,11 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
     column-gap: 18px;
     padding: 20px !important;
+  }
+
+  body.context-page .story-top-navigation {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+    column-gap: 18px;
   }
 
   body.context-page .vocab-section .vocab {
