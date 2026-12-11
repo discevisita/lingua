@@ -138,7 +138,8 @@ body.lexis-page>main.module-shell{
 .lingua-site-logo{
   display:block!important;
   flex:0 0 auto!important;
-  width:min(100%,1180px)!important;
+  width:min(100%,1120px)!important;
+  max-width:1120px!important;
   margin:0 auto 12px!important;
   padding:0!important;
   line-height:0!important;
@@ -151,7 +152,7 @@ body.lexis-page>main.module-shell{
 }
 .lingua-site-logo img{
   display:block!important;
-  width:90%!important;
+  width:100%!important;
   height:auto!important;
   max-height:none!important;
   margin-inline:auto!important;
