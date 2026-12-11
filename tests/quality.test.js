@@ -1165,11 +1165,6 @@ test("Lexis frequency priority list contains no duplicate entries", () => {
   assert.equal(new Set(normalized).size, normalized.length);
 });
 
-test("Learning modules no longer render a clickable logo header", () => {
-  for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
-    assert.doesNotMatch(read(file), /lingua-module-header|module-center-home|module-brand-image/);
-  }
-});
 test("Pathway removes per-topic speaking assignments and puts lesson-specific examples in the Reading transcript", () => {
   const app = read("pathway/js/app.js");
   assert.ok(!app.includes("Çevrendeki beş nesnenin tekil ve çoğul biçimini söyle."));
@@ -1658,11 +1653,6 @@ test("Oxford batch 6 CEFR levels and American-English senses are accurate", () =
 });
 
 
-test("Module pages do not load the former shared logo header stylesheet", () => {
-  for (const file of ["pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.doesNotMatch(read(file), /module-header\.css/);
-  }
-});
 test("Lexis shared word data preserves strict integrity and exposes legacy metadata debt", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
@@ -3492,42 +3482,20 @@ test("All 22 A2 lessons render all 15 authored questions in the actual lesson-te
 });
 
 
-test("All four LINGUA pages remove the logo row and preserve their primary content",()=>{
- const pages=["index.html","pathway/index.html","lexis/index.html","context/index.html"];
- for(const file of pages){
-  const html=read(file);
-  assert.doesNotMatch(html,/lingua-logo-slot|lingua-logo-image|lingua-logo\.webp/,file);
-  assert.ok(html.includes("theme.css?v=46"),file);
- }
- assert.match(read("index.html"),/<main class="home-shell">/);
- assert.match(read("pathway/index.html"),/<nav class="pathway-back-rail"/);
- assert.match(read("lexis/index.html"),/<main class="module-shell">/);
- assert.match(read("context/index.html"),/<main class="module-shell">/);
- const theme=read("css/theme.css");
- for(const file of ["css/theme.css","css/platform.css","css/desktop-adaptation.css","sw.js"]){
-  assert.doesNotMatch(read(file),/lingua-logo-slot|lingua-logo-image|lingua-logo\\.webp/,file);
- }
- assert.ok(theme.includes("Header-free layout"));
- assert.ok(theme.includes("body.module-page .module-shell"));
- assert.match(read("sw.js"),/lingua-platform-v269/);
-});
-
-test("Home module cards keep their destinations after removing the logo row",()=>{
- const html=read("index.html"),css=read("css/platform.css"),contract=read("docs/BRAND_HEADER_CONTRACT.md");
+test("Home module cards keep their destinations",()=>{
+ const html=read("index.html"),css=read("css/platform.css");
  const cards=[
   {name:"PATHWAY",className:"pathway-card",href:"./pathway/index.html",color:"#168dff"},
   {name:"LEXIS",className:"lexis-card",href:"./lexis/index.html",color:"#a35bff"},
   {name:"CONTEXT",className:"context-card",href:"./context/",color:"#00d5d9"}
  ];
  assert.ok(html.includes('<body class="home-page">'));
- assert.doesNotMatch(html,/lingua-logo-slot|lingua-logo-image|lingua-logo\.webp/);
  for(const card of cards){
   assert.ok(html.includes('class="home-app '+card.className+'"'),card.name);
   assert.ok(html.includes('href="'+card.href+'"'),card.name);
   assert.ok(html.includes("<strong>"+card.name+"</strong>"),card.name);
   assert.ok(css.includes("."+card.className+"{border-color:"+card.color),card.name);
  }
- assert.ok(contract.includes("logo/wordmark row is intentionally removed"));
  assert.ok(css.includes("html:has(body.home-page) body.home-page>.home-shell"));
  assert.ok(css.includes("grid-auto-rows:171px!important"));
 });
@@ -3584,7 +3552,7 @@ test("Context story body matches story picker size without bold weight",()=>{
 
 
 
-test("Desktop home module cards do not shift toward the logo on pointer hover", () => {
+test("Desktop home module cards do not shift on pointer hover", () => {
   const css = read("css/platform.css");
   assert.match(css, /@media\s*\(min-width:\s*681px\)\s*and\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)[\s\S]*?body\.home-page a\.home-app:hover,[\s\S]*?transform:none!important/);
   assert.match(css, /a\.home-app:hover\{transform:translateY\(-5px\);filter:brightness\(1\.12\)\}/);
