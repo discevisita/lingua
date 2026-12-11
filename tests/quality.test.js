@@ -1308,118 +1308,129 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ],
     [
         "vegetarian options",
-        "waiter",
         "mushroom risotto",
-        "cheese",
         "Parmesan",
-        "meat",
-        "fish",
         "made with",
         "vegetable stock",
-        "contain",
+        "contain nuts",
         "nut allergy",
-        "kitchen",
-        "appreciate"
+        "check with the kitchen",
+        "don't want to guess",
+        "appreciate that",
+        "chef's confirmed",
+        "make sure they know"
     ],
     [
         "I'm here to check in",
-        "receptionist",
-        "I'm afraid",
-        "quite",
-        "thirty minutes",
+        "reservation's under",
+        "isn't quite ready yet",
+        "any idea",
         "No worries",
-        "leave",
-        "wait",
-        "behind",
-        "desk",
-        "lounge",
+        "leave my bags",
+        "keep them safe",
+        "grab a coffee",
         "next door",
-        "call",
-        "certainly"
+        "give me a call",
+        "best number to reach you on",
+        "write it down"
     ],
     [
-        "password",
-        "receptionist",
-        "clearly",
-        "would you mind",
-        "free",
-        "lobby",
+        "Wi-Fi password",
+        "sleeve your key card came in",
+        "can't see it very clearly",
+        "would you mind writing it down",
+        "Not at all",
+        "free all over the hotel",
         "printer",
-        "print",
-        "boarding pass",
-        "business center",
-        "first floor",
-        "helpful"
+        "print my boarding pass",
+        "by the business center",
+        "if you have any trouble",
+        "let us know"
     ],
     [
-        "would you mind",
-        "stand",
-        "clock tower",
-        "angle",
+        "would you mind taking a photo",
+        "where would you like me to stand",
+        "clock tower in the background",
+        "this angle",
         "to the left",
-        "one more"
+        "just in case",
+        "There you go",
+        "take one of you",
+        "That'd be lovely"
     ],
     [
-        "customer",
+        "car booked under",
         "driver's license",
-        "automatic",
-        "insurance",
-        "included",
-        "extra cover",
-        "difference",
-        "damaged",
+        "small automatic",
+        "insurance included",
+        "basic cover",
+        "add extra cover",
+        "pay less if the car gets damaged",
+        "think about it",
+        "pick the car up",
         "parking lot"
     ],
     [
-        "passenger",
-        "number 24",
-        "get off",
+        "go downtown",
+        "get off near",
         "central market",
-        "six stops",
+        "let you know when we're getting close",
         "one-way fare",
+        "tap your card",
         "get on",
-        "press",
-        "stop button"
+        "press the stop button",
+        "stop coming up",
+        "easy to spot",
+        "can't miss it"
     ],
     [
         "breakfast included",
-        "served",
+        "served in the restaurant",
         "first floor",
-        "finish",
+        "during the week",
+        "at weekends",
         "vegetarian options",
-        "fruit",
-        "white",
-        "table"
+        "wholemeal",
+        "a bit chilly",
+        "outside anyway"
     ],
     [
         "checked into",
-        "receptionist",
-        "would you mind",
-        "don't mind",
-        "extra",
-        "fifth floor",
-        "free",
-        "until",
-        "booking"
+        "hoping for one with an ocean view",
+        "would you mind waiting",
+        "don't mind paying a little extra",
+        "not free until tomorrow",
+        "move tomorrow morning",
+        "add a note to your booking",
+        "pack everything tonight",
+        "move your bags",
+        "sorting it out"
     ],
     [
-        "sightseeing bus",
-        "ticket",
+        "catch the sightseeing bus",
+        "next one",
+        "one-day or a two-day pass",
         "include",
-        "walking tour",
         "audio guide",
-        "get off",
+        "separate",
+        "get off and get back on",
         "hop on and off",
-        "past"
+        "go past Times Square",
+        "main stops"
     ],
     [
-        "customer",
+        "car booked",
         "driver's license",
-        "insurance",
-        "included",
-        "full cover",
-        "extra",
-        "space"
+        "add full insurance cover",
+        "basic insurance included",
+        "full cover is extra",
+        "reduces what you'd have to pay",
+        "damage",
+        "how much extra",
+        "sat nav",
+        "space 24",
+        "bring it back",
+        "by six on Friday"
     ],
     [
         "suitcase",
@@ -2089,7 +2100,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
   assert.equal(window.A2_STORIES.length, 110);
-  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1012);
+  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1023);
   assert.ok(window.A2_STORIES.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
 });
 
@@ -4993,7 +5004,7 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
     checkedCards += positions.length;
   }
   assert.equal(stories.length, 110);
-  assert.equal(checkedCards, 1012);
+  assert.equal(checkedCards, 1023);
   assert.ok(stories.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
   assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
 });
