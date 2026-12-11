@@ -73,7 +73,7 @@ test("Stage 2 metadata aligns POS and CEFR without guessing missing verb levels"
   assert.equal(window.DECKS.verbs.length, 569);
   assert.deepEqual(verbCategories, { verb: 348, phrasal: 168, grammar: 46, other: 7 });
   const missingVerbLevels = window.DECKS.verbs.filter(card => !card.level && !metadata[normalize(card.front)]?.level);
-  assert.equal(missingVerbLevels.length, 244, "unverified verb CEFR levels must remain explicitly unresolved");
+  assert.equal(missingVerbLevels.length, 235, "unverified verb CEFR levels must remain explicitly unresolved");
 });
 
 test("Stage 2 corrects legacy taught-sense POS and preserves noun/verb homographs", () => {
@@ -99,10 +99,10 @@ test("Stage 2 shared scripts load in all modules and are precached", () => {
   const pathway = read("pathway/index.html");
   const sw = read("sw.js");
   assert.match(lexis, /lexis-stage2-content\.js\?v=1/);
-  assert.match(lexis, /lexis-stage2-metadata\.js\?v=3/);
+  assert.match(lexis, /lexis-stage2-metadata\.js\?v=4/);
   assert.match(context, /lexis-stage2-content\.js\?v=1/);
   assert.match(pathway, /lexis-stage2-content\.js\?v=1/);
-  assert.match(sw, /lingua-platform-v251/);
+  assert.match(sw, /lingua-platform-v252/);
   assert.match(sw, /lexis-stage2-content\.js\?v=1/);
-  assert.match(sw, /lexis-stage2-metadata\.js\?v=3/);
+  assert.match(sw, /lexis-stage2-metadata\.js\?v=4/);
 });
