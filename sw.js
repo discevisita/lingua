@@ -43,7 +43,7 @@ self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
   const url=new URL(event.request.url);
   const isDocument=event.request.mode==='navigate';
-  const assetKey=url.pathname.replace(/^\\//,'./')+url.search;
+  const assetKey='./'+url.pathname.slice(1)+url.search;
   const isAppAsset=ON_DEMAND_ASSETS.has(assetKey)||url.pathname.endsWith('/sw.js');
 
   if(isDocument){
