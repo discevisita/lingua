@@ -1,4 +1,17 @@
 const CACHE='lingua-platform-v266';
+const ON_DEMAND_ASSETS=new Set([
+  './css/theme.css?v=43','./css/desktop-adaptation.css?v=9',
+  './shared/data/language-data.js?v=47','./shared/data/lexis-filter-taxonomy.js?v=2',
+  './shared/data/lexis-filter-metadata.js?v=4','./shared/data/lexis-stage2-metadata.js?v=1',
+  './shared/data/lexis-stage2-content.js?v=1','./shared/data/lexis-pos-audit.js?v=3',
+  './shared/data/lexis-context-examples.js?v=4','./shared/core/learning-store.js?v=2',
+  './shared/core/american-speech.js?v=2',
+  './lexis/css/app.css?v=23','./lexis/js/app.js?v=38',
+  './context/css/app.css?v=21','./context/css/stories-desktop.css?v=6',
+  './context/js/app.js?v=19','./context/stories.js?v=55',
+  './pathway/css/app.css?v=40','./pathway/js/app.js?v=104'
+]);
+
 const SHELL=[
   './',
   './index.html',
@@ -30,7 +43,8 @@ self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
   const url=new URL(event.request.url);
   const isDocument=event.request.mode==='navigate';
-  const isAppAsset=/\.(?:js|css)$/.test(url.pathname)||url.pathname.endsWith('/sw.js');
+  const assetKey=url.pathname.replace(/^\\//,'./')+url.search;
+  const isAppAsset=ON_DEMAND_ASSETS.has(assetKey)||url.pathname.endsWith('/sw.js');
 
   if(isDocument){
     event.respondWith(
