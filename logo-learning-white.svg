@@ -1,13 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1320" height="323" viewBox="0 0 1320 323">
   <defs>
-    <filter id="red-to-white" color-interpolation-filters="sRGB">
+    <filter id="red-alpha" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="
-        0 0 0 0 1
-        0 0 0 0 1
-        0 0 0 0 1
-        0 2 -1 -1 0 -0.5"/>
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        1 -1 -1 0 0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="3" intercept="0"/>
+      </feComponentTransfer>
     </filter>
+    <mask id="red-letters" maskUnits="userSpaceOnUse" x="0" y="0" width="1320" height="323" style="mask-type:alpha">
+      <image href="./IMG_2278.jpeg" width="1320" height="323" filter="url(#red-alpha)"/>
+    </mask>
   </defs>
   <image href="./IMG_2278.jpeg" width="1320" height="323"/>
-  <image href="./IMG_2278.jpeg" width="1320" height="323" filter="url(#red-to-white)"/>
+  <rect x="0" y="0" width="1320" height="323" fill="#ffffff" mask="url(#red-letters)"/>
 </svg>
