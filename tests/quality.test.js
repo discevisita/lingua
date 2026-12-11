@@ -3488,7 +3488,7 @@ test("All 22 A2 lessons render all 15 authored questions in the actual lesson-te
 test("All four LINGUA pages display the new LINGUA wordmark in a responsive top slot",()=>{
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   const html=read(file);
-  assert.ok(html.includes("lingua-logo-banner.svg"));
+  assert.ok(html.includes("IMG_2278.jpeg"));
   assert.ok(html.includes('class="lingua-logo-slot"')&&html.includes("<img"));
   assert.ok(html.includes("theme.css?v=38"));
  }
@@ -3502,7 +3502,7 @@ test("All four LINGUA pages display the new LINGUA wordmark in a responsive top 
 
 
 test("Brand header contract is locked: new shared wordmark dimensions and home navigation",()=>{
- const expected={"index.html":{href:"./",src:"./lingua-logo-banner.svg"},"pathway/index.html":{href:"../",src:"../lingua-logo-banner.svg"},"lexis/index.html":{href:"../",src:"../lingua-logo-banner.svg"},"context/index.html":{href:"../",src:"../lingua-logo-banner.svg"}};
+ const expected={"index.html":{href:"./",src:"./IMG_2278.jpeg"},"pathway/index.html":{href:"../",src:"../IMG_2278.jpeg"},"lexis/index.html":{href:"../",src:"../IMG_2278.jpeg"},"context/index.html":{href:"../",src:"../IMG_2278.jpeg"}};
  for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.ok(html.includes("theme.css?v=38"));}
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes("height:56px"));
