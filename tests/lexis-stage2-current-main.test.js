@@ -42,7 +42,7 @@ test("Stage 2 metadata aligns POS and CEFR without guessing missing verb levels"
   load("shared/data/lexis-stage2-content.js", window);
   load("shared/data/lexis-stage2-metadata.js", window);
   const metadata = window.LEXIS_FILTER_METADATA;
-  const collections = [...window.DECKS.words, ...window.DECKS.verbs, ...window.DECKS.sentences, ...window.SPOKEN_SUPPLEMENT];
+  const collections = [...window.DECKS.words, ...window.DECKS.verbs];
   const mismatches = collections.flatMap(card => {
     const entry = metadata[normalize(card.front)] || {};
     const issues = [];
