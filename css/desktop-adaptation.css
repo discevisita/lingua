@@ -326,22 +326,7 @@
     padding: 11px 14px;
     line-height: 1.5;
   }
-}
-
-@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {
-  body.context-page #storyQuestions {
-    grid-template-columns: 1fr;
-  }
-  body.context-page #storyQuiz,
-  body.pathway-page #quizQuestions,
-  body.pathway-page .detail > .quiz {
-    width: min(100%, 900px);
-  }
-}
-
-
-/* Pathway examples: show two question cards per row on desktop only. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  /* Pathway examples: two sentence cards per row on desktop only. */
   body.pathway-page .lesson-examples-window {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -357,5 +342,17 @@
     margin: 0;
     height: 100%;
     box-sizing: border-box;
+  }
+
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {
+  body.context-page #storyQuestions {
+    grid-template-columns: 1fr;
+  }
+  body.context-page #storyQuiz,
+  body.pathway-page #quizQuestions,
+  body.pathway-page .detail > .quiz {
+    width: min(100%, 900px);
   }
 }
