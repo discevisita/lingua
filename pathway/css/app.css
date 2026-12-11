@@ -753,18 +753,20 @@ html body>.module-shell>#lessonDetail{
 .translation-toggle{min-width:44px;min-height:44px;touch-action:manipulation}
 
 
-/* Pathway levels: right-align the section title and remove the spacer before lesson cards. */
-.course-level-heading{
-  align-items:flex-end!important;
-  gap:0!important;
-  padding:0 2px!important;
-  margin:0!important;
+
+/* Pathway level landing: right-align the live page label and close the gap to the lesson grid. */
+body.pathway-page .pathway-back-rail{
+  margin-bottom:0!important;
+}
+body.pathway-page .pathway-rail-actions{
+  width:100%!important;
+  justify-content:flex-end!important;
+}
+body.pathway-page .pathway-rail-status{
+  display:block!important;
+  margin-left:auto!important;
   text-align:right!important;
 }
-.course-level-heading>div,
-.course-level-heading h2,
-.course-level-heading h3{
-  width:100%;
-  margin:0!important;
-  text-align:right!important;
+body.pathway-page .module-shell #courseGrid{
+  margin-top:0!important;
 }
