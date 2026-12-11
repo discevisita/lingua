@@ -656,7 +656,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html","lexis/index.html","context/index.html","pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=37"), file + " must load the current shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=38"), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -669,7 +669,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
     assert.match(html, /<main class="module-shell">/);
-    assert.ok(html.includes("theme.css?v=37"));
+    assert.ok(html.includes("theme.css?v=38"));
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
@@ -895,7 +895,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const [html,version] of [[read("index.html"),30],[read("lexis/index.html"),30],[read("context/index.html"),30],[read("pathway/index.html"),30]]) {
-    assert.ok(html.includes("theme.css?v=37"));
+    assert.ok(html.includes("theme.css?v=38"));
   }
 });
 
@@ -3490,20 +3490,20 @@ test("All four LINGUA pages display the new LINGUA wordmark in a responsive top 
   const html=read(file);
   assert.ok(html.includes("lingua-logo-banner.svg"));
   assert.ok(html.includes('class="lingua-logo-slot"')&&html.includes("<img"));
-  assert.ok(html.includes("theme.css?v=37"));
+  assert.ok(html.includes("theme.css?v=38"));
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes("width:100%")&&theme.includes("object-fit:contain"));
  assert.ok(theme.includes("height:64px"));
  assert.ok(theme.includes("height:56px"));
  assert.match(sw,/lingua-platform-v258/);
- assert.ok(sw.includes("css/theme.css?v=37"));
+ assert.ok(sw.includes("css/theme.css?v=38"));
 });
 
 
 test("Brand header contract is locked: new shared wordmark dimensions and home navigation",()=>{
  const expected={"index.html":{href:"./",src:"./lingua-logo-banner.svg"},"pathway/index.html":{href:"../",src:"../lingua-logo-banner.svg"},"lexis/index.html":{href:"../",src:"../lingua-logo-banner.svg"},"context/index.html":{href:"../",src:"../lingua-logo-banner.svg"}};
- for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.ok(html.includes("theme.css?v=37"));}
+ for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.ok(html.includes("theme.css?v=38"));}
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes("height:56px"));
  assert.ok(theme.includes("object-fit:contain")&&theme.includes("height:56px"));
@@ -3532,7 +3532,7 @@ test("All four LINGUA pages keep the logo visible while only the content area sc
  assert.ok(homeCss.includes("grid-auto-rows:171px!important"));
  assert.ok(homeCss.includes("height:171px!important")&&homeCss.includes("min-height:171px!important")&&homeCss.includes("max-height:171px!important"));
  assert.ok(sw.includes("lingua-platform-v258"));
- assert.ok(sw.includes("css/theme.css?v=37"));
+ assert.ok(sw.includes("css/theme.css?v=38"));
 });
 
 test("LEXIS keeps its shared logo fixed above an independently scrolling study area",()=>{
@@ -3541,12 +3541,12 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
  assert.match(html,/<body class="module-page lexis-page">/);
  assert.ok(html.includes('<a class="lingua-logo-slot" href="../"'));
  assert.match(html,/<main class="module-shell">/);
- assert.ok(html.includes("theme.css?v=37"));
+ assert.ok(html.includes("theme.css?v=38"));
  assert.ok(theme.includes("html.lexis-document{")&&theme.includes("overflow:hidden!important"));
  assert.ok(theme.includes("body.lexis-page>.lingua-logo-slot{")&&theme.includes("flex:0 0 auto!important"));
  assert.ok(theme.includes("body.lexis-page>main.module-shell{")&&theme.includes("overflow-y:auto!important"));
  assert.match(sw,/lingua-platform-v258/);
- assert.ok(sw.includes("css/theme.css?v=37"));
+ assert.ok(sw.includes("css/theme.css?v=38"));
 });
 
 
@@ -3555,9 +3555,9 @@ test("All four LINGUA pages share the new compact responsive wordmark height",()
  assert.ok(theme.includes("height:64px"));
  assert.ok(theme.includes("height:56px"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
-  assert.ok(read(file).includes("theme.css?v=37"));
+  assert.ok(read(file).includes("theme.css?v=38"));
  assert.match(sw,/lingua-platform-v258/);
- assert.ok(sw.includes("css/theme.css?v=37"));
+ assert.ok(sw.includes("css/theme.css?v=38"));
 });
 
 test("Published home visual contract: fixed logo boundary and equal module cards", () => {
