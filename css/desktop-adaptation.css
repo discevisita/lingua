@@ -342,3 +342,32 @@
     width: min(100%, 900px);
   }
 }
+
+
+/* Pathway desktop header: left logo on a navy strip ending exactly at the lesson panel edge. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body.pathway-page > .lingua-logo-slot {
+    width: min(100%, 1180px) !important;
+    max-width: 1180px !important;
+    height: 112px !important;
+    max-height: 112px !important;
+    margin: 0 auto 12px !important;
+    padding: 6px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
+    background: #030945 !important;
+    box-sizing: border-box !important;
+  }
+  body.pathway-page > .lingua-logo-slot img {
+    display: block !important;
+    width: auto !important;
+    height: 100px !important;
+    max-width: min(100%, 410px) !important;
+    max-height: 100px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    transform: none !important;
+  }
+}
