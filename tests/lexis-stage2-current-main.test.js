@@ -99,10 +99,10 @@ test("Stage 2 shared scripts load in all modules and are precached", () => {
   const pathway = read("pathway/index.html");
   const sw = read("sw.js");
   assert.match(lexis, /lexis-stage2-content\.js\?v=1/);
-  assert.match(lexis, /lexis-stage2-metadata\.js\?v=1/);
+  assert.match(lexis, /lexis-stage2-metadata\.js\?v=2/);
   assert.match(context, /lexis-stage2-content\.js\?v=1/);
   assert.match(pathway, /lexis-stage2-content\.js\?v=1/);
   assert.match(sw, /lingua-platform-v249/);
   assert.match(sw, /lexis-stage2-content\.js\?v=1/);
-  assert.match(sw, /lexis-stage2-metadata\.js\?v=1/);
+  assert.match(sw, /lexis-stage2-metadata\.js\?v=2/);
 });
