@@ -13,8 +13,8 @@ test("Context story workspace uses a desktop-only two-column reading and vocabul
   assert.match(css, /#reading\s*>\s*\.panel[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1\.65fr\)\s+minmax\(300px,\s*0\.95fr\)/);
   assert.match(css, /\.vocab-section[\s\S]*?grid-column:\s*2/);
   assert.match(css, /#readText[\s\S]*?grid-column:\s*1/);
-  assert.match(css, /#prevReadTop[\s\S]*?margin-right:\s*auto/);
-  assert.match(css, /#nextReadTop[\s\S]*?left:\s*75%[\s\S]*?top:\s*50%[\s\S]*?transform:\s*translate\(-50%,\s*-50%\)/);
+  assert.match(css, /#prevReadTop[\s\S]*?grid-column:\s*1[\s\S]*?justify-self:\s*start/);
+  assert.match(css, /#nextReadTop[\s\S]*?grid-column:\s*1[\s\S]*?justify-self:\s*end/);
   assert.match(css, /\.vocab-section[\s\S]*?grid-row:\s*3\s*\/\s*span\s*4/);
   assert.match(css, /#storyQuiz[\s\S]*?grid-column:\s*1\s*\/\s*\-1/);
   assert.match(css, /@media\s*\(min-width:\s*1024px\)\s*and\s*\(max-width:\s*1199px\)[\s\S]*?grid-template-columns:\s*1fr/);
@@ -24,8 +24,8 @@ test("Context story workspace uses a desktop-only two-column reading and vocabul
 test("Context desktop story stylesheet is loaded only by Context and precached", () => {
   const html = read("context/index.html");
   const sw = read("sw.js");
-  assert.match(html, /\.\/css\/stories-desktop\.css\?v=3/);
-  assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=2/);
+  assert.match(html, /\.\/css\/stories-desktop\.css\?v=4/);
+  assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=4/);
   assert.match(sw, /lingua-platform-v253/);
 });
 
@@ -42,7 +42,7 @@ test("Context desktop controls stay above the story and vocabulary stays beside 
 
 test("Context desktop Next Story ends at the story reading column boundary", () => {
   const css = read("context/css/stories-desktop.css");
-  assert.match(css, /#prevReadTop[\\s\\S]*?grid-column:\\s*1[\\s\\S]*?justify-self:\\s*start/);
-  assert.match(css, /#nextReadTop[\\s\\S]*?grid-column:\\s*1[\\s\\S]*?justify-self:\\s*end/);
-  assert.match(css, /@media\\s*\\(min-width:\\s*1024px\\)\\s*and\\s*\\(max-width:\\s*1199px\\)[\\s\\S]*?story-top-navigation[\\s\\S]*?grid-template-columns:\\s*minmax\\(0,\\s*1\\.35fr\\)\\s+minmax\\(260px,\\s*0\\.9fr\\)/);
+  assert.match(css, /#prevReadTop[\s\S]*?grid-column:\s*1[\s\S]*?justify-self:\s*start/);
+  assert.match(css, /#nextReadTop[\s\S]*?grid-column:\s*1[\s\S]*?justify-self:\s*end/);
+  assert.match(css, /@media\s*\(min-width:\s*1024px\)\s*and\s*\(max-width:\s*1199px\)[\s\S]*?story-top-navigation[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1\.35fr\)\s+minmax\(260px,\s*0\.9fr\)/);
 });
