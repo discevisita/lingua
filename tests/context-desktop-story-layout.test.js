@@ -15,6 +15,9 @@ test("Context story workspace uses a desktop-only two-column reading and vocabul
   assert.match(css, /#readText[\s\S]*?grid-column:\s*1/);
   assert.match(css, /#prevReadTop[\s\S]*?justify-self:\s*start/);
   assert.match(css, /#nextReadTop[\s\S]*?justify-self:\s*end/);
+  assert.match(css, /\.vocab-section[\s\S]*?grid-row:\s*3\s*\/\s*span\s*4/);
+  assert.match(css, /#storyQuiz[\s\S]*?grid-column:\s*1\s*\/\s*\-1/);
+  assert.match(css, /@media\s*\(min-width:\s*1024px\)\s*and\s*\(max-width:\s*1199px\)[\s\S]*?grid-template-columns:\s*1fr/);
   assert.match(css, /\.story-top-navigation \.context-story-nav[\s\S]*?width:\s*clamp\(150px,\s*22%,\s*230px\)/);
 });
 
