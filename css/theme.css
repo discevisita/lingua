@@ -156,6 +156,19 @@ body.lexis-page>main.module-shell{
   box-shadow:none!important;
   -webkit-tap-highlight-color:transparent;
 }
+.lingua-site-logo .lingua-module-name{
+  position:absolute;
+  right:5.1%;
+  bottom:30.8%;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:20px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:0;
+  white-space:nowrap;
+  pointer-events:none;
+}
 .lingua-site-logo img{
   display:block!important;
   width:100%!important;
