@@ -1079,144 +1079,146 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     ],
     [
         "for nearly forty years",
-        "quiet",
         "waved",
         "next door",
         "noticed",
         "went to check on",
-        "wait",
+        "freezing",
+        "almost out of battery",
+        "till the power's back",
         "hesitated",
-        "old town",
-        "path"
+        "smelled",
+        "taken out of the oven"
     ],
     [
+        "arrived early",
         "regional team",
-        "preparing",
-        "presentation",
-        "figures",
-        "laptop",
-        "meeting-room screen",
-        "searched",
-        "panic",
+        "preparing a presentation",
+        "updated the figures",
+        "plugged her laptop into",
+        "folder was empty",
+        "muttered",
+        "shared drive",
+        "about to panic",
+        "for feedback",
         "Sorry to bother you",
-        "inbox",
+        "give me a second",
+        "landed in her inbox",
         "went smoothly",
-        "automatic"
+        "set up automatic backups"
     ],
     [
-        "cupboard",
+        "clear out",
         "at the back of",
         "drawer",
-        "teenager",
-        "next to",
         "saved his pocket money",
         "second-hand",
         "several miles",
         "surprised",
         "cycling",
         "weekend rides",
-        "wet road"
+        "accident",
+        "wet road",
+        "looking through",
+        "younger days"
     ],
     [
         "hurried",
         "realized",
-        "coins",
-        "notice",
-        "customer",
-        "earlier",
+        "won't even notice",
+        "count out her money",
         "turned around",
         "too much change",
+        "handing over",
         "with relief",
-        "come up short"
+        "come up short",
+        "didn't mind"
     ],
     [
         "practiced carrying",
-        "tray",
         "first shift",
         "breakfast rush",
+        "froze",
+        "orders were coming in fast",
         "mixed up",
-        "nearly",
-        "group the order slips by table number",
+        "knocked a glass of water over",
+        "came over",
+        "is it that obvious",
+        "order slips",
         "stayed nearby",
-        "customer",
-        "pleased"
+        "changed an order",
+        "repeated it back",
+        "finding her rhythm",
+        "given up"
     ],
     [
         "purpose of your visit",
         "on vacation",
+        "staying for ten days",
         "booking confirmation",
-        "ticket",
-        "Sunday",
+        "return ticket",
+        "flying back",
         "main sights",
-        "carrying",
-        "expenses",
-        "credit cards",
-        "cash"
+        "carrying anything for anyone else",
+        "cover your expenses"
     ],
     [
-        "waiter",
         "reservation",
         "a table for two",
-        "by the window",
+        "That'd be lovely",
         "still water",
         "recommend",
         "doesn't eat meat",
-        "grilled",
-        "vegetables",
-        "fish",
+        "grilled vegetables",
         "vegetarian",
         "side salad",
         "without the sauce",
         "start with",
-        "soup",
         "to share"
     ],
     [
-        "receptionist",
-        "reservation",
+        "reservation for three nights",
+        "under Demir",
         "double room",
         "breakfast included",
-        "I'm afraid",
-        "check-in",
-        "That'd be great",
-        "first floor",
+        "room ready yet",
+        "housekeeping",
+        "check-in starts at",
+        "hold your bags",
+        "head out",
         "check out",
-        "departure",
+        "departure day",
         "key card holder",
-        "around the corner",
-        "on your left"
+        "around the corner"
     ],
     [
-        "British Museum",
-        "until",
+        "rather walk",
+        "straight until",
         "traffic lights",
         "turn left",
         "cross at",
         "walk past",
         "opposite",
-        "library",
+        "can't really miss it",
         "nearby",
         "main entrance",
-        "one more",
-        "ticket",
+        "gets busy around lunchtime",
         "in advance",
-        "helpful",
-        "Enjoy your visit"
+        "helpful"
     ],
     [
-        "passenger",
-        "city center",
+        "day pass",
         "further out",
         "main sights",
-        "covers",
-        "the subway",
+        "covers the central zones",
+        "as many times as",
         "as soon as",
         "date you select",
-        "station",
-        "yellow reader",
-        "platforms",
-        "gate",
-        "member of staff",
+        "tap it on the yellow reader",
+        "follow the signs",
+        "subway platforms",
+        "gate doesn't open",
+        "ask a member of staff",
         "Got it"
     ],
     [
@@ -2121,7 +2123,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
   assert.equal(window.A2_STORIES.length, 110);
-  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1044);
+  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1046);
   assert.ok(window.A2_STORIES.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
 });
 
@@ -5025,7 +5027,7 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
     checkedCards += positions.length;
   }
   assert.equal(stories.length, 110);
-  assert.equal(checkedCards, 1044);
+  assert.equal(checkedCards, 1046);
   assert.ok(stories.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
   assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
 });
