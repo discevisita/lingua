@@ -36,9 +36,9 @@ test("Oxford Phrase List CEFR mappings cover 81 verified verb and pattern record
 test("Lexis loads the versioned Oxford Phrase List metadata and service-worker cache", () => {
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.match(html, /lexis-stage2-metadata\.js\?v=3/);
+  assert.match(html, /lexis-stage2-metadata\.js\?v=4/);
   assert.match(sw, /lingua-platform-v252/);
-  assert.match(sw, /lexis-stage2-metadata\.js\?v=3/);
+  assert.match(sw, /lexis-stage2-metadata\.js\?v=4/);
 });
 
 
