@@ -229,6 +229,24 @@
   body.pathway-page .lesson-examples-window .sentence-example .sentence-tr {
     font-size: 15px !important;
   }
+
+  /* Pathway examples: two sentence cards per row on desktop only. */
+  body.pathway-page .lesson-examples-window {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 18px;
+    row-gap: 12px;
+  }
+  body.pathway-page .lesson-examples-window > h3 {
+    grid-column: 1 / -1;
+  }
+  body.pathway-page .lesson-examples-window > .sentence-example {
+    min-width: 0;
+    margin: 0;
+    height: 100%;
+    box-sizing: border-box;
+  }
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {
@@ -304,7 +322,6 @@
     min-height: 48px;
     margin-top: 18px;
   }
-
   body.pathway-page #lessonDetail {
     width: min(100%, 1120px);
     margin-left: auto;
