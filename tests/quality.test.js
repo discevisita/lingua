@@ -1203,123 +1203,108 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
         "Got it"
     ],
     [
-        "flight",
-        "delayed",
-        "connecting flight",
-        "airline",
-        "connection",
-        "desk",
-        "opposite",
-        "gate",
-        "one more"
+        "flight has been delayed",
+        "what's going on",
+        "due to leave",
+        "miss my connecting flight",
+        "sort out another connection",
+        "opposite the coffee shop",
+        "charging points"
     ],
     [
-        "check out",
-        "receptionist",
-        "flight",
-        "until",
+        "any chance",
+        "check out a bit later",
+        "isn't until",
         "I'm afraid",
-        "That'd be great",
-        "charge",
         "small fee",
-        "luggage room",
+        "keep them in the luggage room",
         "front desk"
     ],
     [
-        "a table for two",
-        "by the window",
-        "free",
+        "come this way",
+        "would you rather",
+        "one table free",
         "at the back",
         "quieter",
-        "two glasses of water"
+        "for now",
+        "be right back"
     ],
     [
         "nearest",
-        "subway",
-        "station",
+        "closest one",
         "get there",
         "turn right",
-        "travel card",
         "ticket machines",
-        "entrance",
-        "contactless",
-        "next to",
-        "newsstand"
+        "contactless cards",
+        "easy to spot",
+        "can't miss it"
     ],
     [
-        "passenger",
-        "got on",
-        "wrong train",
-        "get off",
-        "next station",
-        "ticket",
-        "valid",
-        "route",
-        "track"
+        "got on the wrong train",
+        "trying to get to",
+        "get off at the next station",
+        "valid for that route",
+        "not sure where to go",
+        "track three",
+        "follow the signs"
     ],
     [
-        "weekend",
-        "assistant",
-        "both",
-        "indoors",
-        "explore",
-        "old town",
+        "only here for the weekend",
+        "what should I see",
+        "more into",
+        "rather not spend the whole day indoors",
+        "explore the old town",
         "river cruise",
-        "That sounds good",
-        "boat trip",
         "per person",
         "walking tour",
-        "recommend",
-        "booking",
-        "online",
-        "especially"
+        "book ahead",
+        "recommend booking online",
+        "have a think"
     ],
     [
-        "customer",
-        "return",
-        "assistant",
-        "too small",
+        "return this shirt",
+        "anything wrong with it",
+        "next size up",
         "try it on",
         "changing rooms",
-        "at the back",
-        "next to",
-        "exchange",
-        "receipt"
+        "next to the mirrors",
+        "exchange it",
+        "Here's the receipt",
+        "sort that out"
     ],
     [
-        "customer",
-        "cappuccino",
-        "barista",
-        "medium",
-        "oat milk",
+        "make it with oat milk",
         "anything to eat",
-        "cheese",
         "toasted",
-        "free",
-        "terrace"
+        "a couple of free tables",
+        "on the terrace",
+        "altogether",
+        "bring it over",
+        "when it's ready"
     ],
     [
-        "customer",
-        "headache",
-        "recommend",
-        "pharmacist",
+        "had a headache since this morning",
+        "other symptoms",
+        "a bit sore",
         "allergies",
-        "options",
-        "label",
-        "instructions",
+        "make sure",
+        "read the label",
+        "follow the instructions",
         "before driving",
-        "nearby",
-        "medical center"
+        "drowsy",
+        "gets worse",
+        "across the street"
     ],
     [
-        "passenger",
-        "gate",
-        "boarding",
-        "fifteen minutes",
+        "gate for BA276 changed",
+        "boarding starting soon",
+        "in about fifteen minutes",
         "straight ahead",
         "take the escalator",
+        "one floor",
+        "have your passport and boarding pass ready",
         "boarding pass",
-        "opposite"
+        "have a quick look"
     ],
     [
         "vegetarian options",
@@ -2104,7 +2089,7 @@ test("Context Stories 1–110 vocabulary is grounded in each story and ordered b
     assert.equal(story.questions.length, 10, "Story " + (storyIndex + 1) + " must retain ten questions");
   }
   assert.equal(window.A2_STORIES.length, 110);
-  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1027);
+  assert.equal(window.A2_STORIES.reduce((total, story) => total + story.words.length, 0), 1012);
   assert.ok(window.A2_STORIES.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
 });
 
@@ -5008,7 +4993,7 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
     checkedCards += positions.length;
   }
   assert.equal(stories.length, 110);
-  assert.equal(checkedCards, 1027);
+  assert.equal(checkedCards, 1012);
   assert.ok(stories.every(story => story.words.length >= 6), "every story must expose at least six grounded vocabulary cards");
   assert.ok(sourceListsNeedingSort > 0, "the runtime ordering must correct source lists that are not already in first-appearance order");
 });
