@@ -1,0 +1,165 @@
+/*
+ * Context story workspace — desktop only.
+ * Keep the mobile story flow and all existing content untouched.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body.context-page > .module-shell {
+    width: min(100%, 1480px) !important;
+    max-width: 1480px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.context-page #reading > .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
+    column-gap: clamp(22px, 2.2vw, 34px);
+    row-gap: 0;
+    align-items: start;
+    padding: clamp(22px, 2vw, 32px) !important;
+  }
+
+  body.context-page #storyPicker,
+  body.context-page .story-top-navigation {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+  }
+
+  body.context-page .story-top-navigation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 12px;
+  }
+
+  body.context-page .story-top-navigation #prevReadTop {
+    justify-self: start;
+  }
+
+  body.context-page .story-top-navigation #nextReadTop {
+    justify-self: end;
+  }
+
+  body.context-page .story-top-navigation .context-story-nav {
+    width: clamp(150px, 22%, 230px);
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  body.context-page #readTitle,
+  body.context-page #readMeta,
+  body.context-page #readText,
+  body.context-page .reading-controls,
+  body.context-page #readTranslation {
+    grid-column: 1;
+    width: 100%;
+    max-width: none !important;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  body.context-page #readTitle {
+    margin-top: 4px;
+    margin-bottom: 8px;
+  }
+
+  body.context-page #readText.reading {
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding: 16px 18px !important;
+    font-size: 17px !important;
+    line-height: 1.75 !important;
+  }
+
+  body.context-page .reading-controls {
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+
+  body.context-page .reading-controls button {
+    min-height: 46px;
+    height: auto;
+  }
+
+  body.context-page #readTranslation {
+    margin-top: 12px;
+  }
+
+  body.context-page .vocab-section {
+    grid-column: 2;
+    grid-row: 3 / span 4;
+    align-self: stretch;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(16, 26, 43, 0.48);
+  }
+
+  body.context-page .vocab-section .vocab {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+    width: 100%;
+  }
+
+  body.context-page .vocab-section .word,
+  body.context-page .vocab-section .vocab-word {
+    min-width: 0;
+    width: 100%;
+    min-height: 76px;
+    padding: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  body.context-page .vocab-section .word b {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  body.context-page .vocab-section .word span {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  body.context-page #storyQuiz,
+  body.context-page .story-navigation {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+  }
+
+  body.context-page #storyQuiz {
+    margin-top: 24px;
+  }
+
+  body.context-page .story-navigation {
+    margin-top: 16px !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {
+  body.context-page > .module-shell {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.context-page #reading > .panel {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+    column-gap: 18px;
+    padding: 20px !important;
+  }
+
+  body.context-page .vocab-section .vocab {
+    grid-template-columns: 1fr !important;
+  }
+}
