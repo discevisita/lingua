@@ -321,6 +321,7 @@
   body.context-page #storyCheck {
     min-height: 48px;
     margin-top: 18px;
+  }
   body.pathway-page #lessonDetail {
     width: min(100%, 1120px);
     margin-left: auto;
