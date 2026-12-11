@@ -4233,3 +4233,11 @@ test("A1 noun plurals explain common spelling patterns and the three plural endi
   const app = read("pathway/js/app.js");
   assert.ok(app.includes("books sonunda /s/, bags sonunda /z/, buses sonunda /ɪz/"));
 });
+
+
+test("A1 dates and clock-time examples prioritize natural American English wording", () => {
+  const app = read("pathway/js/app.js");
+  assert.ok(app.includes("It's two thirty."));
+  assert.ok(app.includes("The conference is on May third."));
+  assert.ok(!app.includes("The conference is on the third of May."));
+});
