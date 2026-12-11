@@ -60,7 +60,7 @@ test("Context desktop story navigation explicitly places both buttons on the sam
 
 test("Context desktop story title follows navigation without an empty spacer row", () => {
   const css = read("context/css/stories-desktop.css");
-  const navigation = css.match(/body\.context-page \.story-top-navigation\s*\{([^}]*)\}/);
+  const navigation = css.match(/body\.context-page \.story-top-navigation\s*\{\s*display:\s*grid;([^}]*)\}/);
   const title = css.match(/body\.context-page #readTitle\s*\{([^}]*)\}/);
   assert.ok(navigation && title);
   assert.match(navigation[1], /margin:\s*0\s*;/);
