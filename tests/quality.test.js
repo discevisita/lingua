@@ -4204,3 +4204,16 @@ test("Context stories 101–110 prioritize everyday expressions and preserve ten
     assert.equal(story.questions.length, 10, "Story " + (i + 101) + " must retain ten questions");
   });
 });
+
+
+test("A1 demonstratives, adjectives and pronoun/possessive lessons explain form, meaning and common contrasts", () => {
+  const app = read("pathway/js/app.js");
+  assert.ok(app.includes("This, konuşana yakın olan tekil kişi veya nesneyi"));
+  assert.ok(app.includes("Çoğul özneyle be fiili are olur."));
+  assert.ok(app.includes("a quiet street"));
+  assert.ok(app.includes("a small black bag"));
+  assert.ok(app.includes("Zamir, fiilin önünde yer alır"));
+  assert.ok(app.includes("talk to them"));
+  assert.ok(app.includes("Possessive adjectives"));
+  assert.ok(app.includes("Düzensiz çoğul -s ile bitmiyorsa yine 's alır"));
+});
