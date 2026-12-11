@@ -5144,3 +5144,33 @@ test("Context stories 41–50 prioritize useful situational language and preserv
  const index=new Set(JSON.parse(m[1]).map(x=>String(x.front).toLowerCase()));
  stories.forEach((s,i)=>{const terms=s.words.map(x=>x[0]);for(const term of expected[i]){assert.ok(terms.includes(term));assert.ok(s.text.toLowerCase().includes(term.toLowerCase()));assert.ok(index.has(term.toLowerCase()));}for(const term of excluded[i])assert.ok(!terms.includes(term));assert.equal(s.questions.length,10);});
 });
+
+
+test("Context stories 51–60 prioritize useful spoken language and preserve story integrity",()=>{
+ const window={};vm.runInNewContext(read("context/stories.js"),{window},{timeout:5000});
+ const stories=window.A2_STORIES.slice(50,60);
+ const expected=[
+  ["baggage receipt","file a report","deliver","as soon as","reference number","keep you updated"],
+  ["vegetarian dishes","mushroom risotto","comes with","made with","vegetable stock","contain","nuts","dressing on the side"],
+  ["room isn't ready yet","housekeeping","make yourself comfortable","keep my bags here","somewhere safe","breakfast included","give me a call"],
+  ["won't connect","network","switch your Wi-Fi off and on again","one second","there we go","working now","opens at six","free for guests"],
+  ["public toilet","around here","across the road","main entrance","turn right","next to","information desk","accessible toilet","clearly marked"],
+  ["breakfast included","help yourself","you're all set","buffet","vegetarian options","cooked vegetables","just a little","bring it over"],
+  ["would you mind","whole building in the shot","fountain","closer together","one more","just in case","there you go","that'd be great"],
+  ["laundry service","wash and iron","regular service","express option","takes a day","costs a little more","pick it up from my room","laundry bag"],
+  ["I'm afraid","pretty noisy","a lot of traffic","move you to another room","if possible","quieter","facing away from the road","extra charge","give me a hand"],
+  ["put your bag on the belt","take your laptop out","separate tray","take your jacket off","your belt as well","I'm afraid not","leave it here","right line","wait for my signal","walk through the scanner"]
+ ];
+ const source=read("shared/data/language-data.js");
+ const match=source.match(/window\.CONTEXT_VOCABULARY\s*=\s*(\[[\s\S]*?\]);/);assert.ok(match);
+ const index=new Set(JSON.parse(match[1]).map(x=>String(x.front).toLowerCase()));
+ stories.forEach((story,i)=>{
+  const terms=story.words.map(x=>x[0]);
+  assert.equal(story.questions.length,10,"Story "+(i+51)+" must retain exactly ten questions");
+  for(const term of expected[i]){
+   assert.ok(terms.includes(term),"Story "+(i+51)+" is missing curated term: "+term);
+   assert.ok(story.text.toLowerCase().includes(term.toLowerCase()),"Term must occur in story "+(i+51)+": "+term);
+   assert.ok(index.has(term.toLowerCase()),"Term must exist in shared Context vocabulary: "+term);
+  }
+ });
+});
