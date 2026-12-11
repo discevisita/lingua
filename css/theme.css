@@ -107,19 +107,6 @@ button:not(:disabled):active{transform:translateY(1px)}
   box-sizing:border-box;
   flex:0 0 auto;
 }
-.lingua-logo-slot img{
-  display:block;
-  width:auto;
-  height:41.6px;
-  max-width:100%;
-  object-fit:contain;
-  object-position:left top;
-  transform:translateY(-15%);
-}
-@media(max-width:680px){
-  .lingua-logo-slot{height:30.94px;margin-bottom:12px}
-  .lingua-logo-slot img{width:auto;height:36.4px;max-width:100%;object-fit:contain;object-position:left top;transform:translateY(-15%)}
-}
 
 /* Persistent LINGUA header: only the content viewport scrolls on every page. */
 body.home-page,
