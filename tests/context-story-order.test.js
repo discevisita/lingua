@@ -17,7 +17,7 @@ test("Context stories are always ordered A2 before B1 and retain order within ea
   assert.deepEqual(Array.from(new Set(stories.map((story) => story.level))), ["A2", "B1"]);
   assert.ok(stories.slice(0, 84).every((story) => story.level === "A2"));
   assert.ok(stories.slice(84).every((story) => story.level === "B1"));
-  assert.equal(stories[84].title, "A Surprise in Paris");
+  assert.equal(stories[84].title, "A Difficult Conversation");
   assert.equal(stories[109].title, "A New Chapter in Life");
   assert.equal(window.CONTEXT_STORY_INDEX_REMAP[100], 74, "the first of the misplaced final ten A2 stories moves directly after the original A2 block");
   assert.equal(window.CONTEXT_STORY_INDEX_REMAP[74], 84, "the first B1 story follows all A2 stories");
