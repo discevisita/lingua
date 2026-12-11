@@ -3813,7 +3813,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
 
   const desktopCss = read("css/desktop-adaptation.css");
   const mediaQueries = [...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{]*)\{/g)];
-  assert.equal(mediaQueries.length, 2, "desktop adaptation should remain in its two explicit desktop breakpoints");
+  assert.equal(mediaQueries.length, 4, "desktop adaptation should remain within explicit desktop-only breakpoints");
   for (const match of mediaQueries) {
     const condition = match[1] + match[2];
     assert.match(condition, /min-width:\s*1024px/);
@@ -3829,7 +3829,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=7/,
+    assert.match(read(file), /desktop-adaptation\.css\?v=8/,
       file + " must request the current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
@@ -3844,10 +3844,10 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.match(desktopCss, /body\.pathway-page \.lesson-explanation-window p \{[\s\S]*?font-size: 16px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-en \{[\s\S]*?font-size: 17px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-tr \{[\s\S]*?font-size: 15px !important/);
-  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 2);
+  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 4);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=7/);
+    assert.match(read(file), /desktop-adaptation\.css\?v=8/);
   }
 });
 
@@ -3932,7 +3932,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   assert.ok(desktop.includes("body.pathway-page #lessonDetail"));
   assert.ok(desktop.includes("body.pathway-page #quizQuestions"));
   assert.ok(desktop.includes("@media (min-width: 1024px) and (max-width: 1199px) and (hover: hover) and (pointer: fine)"));
-  assert.ok(desktop.includes("body.context-page #storyQuestions {\\n    grid-template-columns: 1fr;"));
+  assert.match(desktop, /body\\.context-page #storyQuestions \\{\\s*grid-template-columns: 1fr;/);
   assert.ok(read("sw.js").includes("lingua-platform-v242"));
   assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=8"));
 });
