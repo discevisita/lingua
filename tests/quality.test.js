@@ -4206,3 +4206,16 @@ test("Pathway examples use two columns on desktop without changing mobile layout
   assert.ok(sw.includes("lingua-platform-v251"));
   assert.ok(sw.includes("desktop-adaptation.css?v=9"));
 });
+
+
+test("Pathway examples use two columns on desktop without changing mobile layout", () => {
+  const desktop = read("css/desktop-adaptation.css");
+  const html = read("pathway/index.html");
+  const sw = read("sw.js");
+  assert.match(desktop, /body\.pathway-page \.lesson-examples-window \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(desktop, /body\.pathway-page \.lesson-examples-window > h3 \{\s*grid-column: 1 \/ -1;/);
+  assert.match(desktop, /body\.pathway-page \.lesson-examples-window > \.sentence-example \{[\s\S]*?margin: 0;/);
+  assert.ok(html.includes("desktop-adaptation.css?v=8"));
+  assert.ok(sw.includes("lingua-platform-v250"));
+  assert.ok(sw.includes("desktop-adaptation.css?v=8"));
+});
