@@ -3496,7 +3496,7 @@ test("All four LINGUA pages remove the logo row and preserve their primary conte
  const pages=["index.html","pathway/index.html","lexis/index.html","context/index.html"];
  for(const file of pages){
   const html=read(file);
-  assert.doesNotMatch(html,/lingua-logo-slot|lingua-logo-image|lingua-logo\\.webp/,file);
+  assert.doesNotMatch(html,/lingua-logo-slot|lingua-logo-image|lingua-logo\.webp/,file);
   assert.ok(html.includes("theme.css?v=46"),file);
  }
  assert.match(read("index.html"),/<main class="home-shell">/);
@@ -3517,7 +3517,7 @@ test("Home module cards keep their destinations after removing the logo row",()=
   {name:"CONTEXT",className:"context-card",href:"./context/",color:"#00d5d9"}
  ];
  assert.ok(html.includes('<body class="home-page">'));
- assert.doesNotMatch(html,/lingua-logo-slot|lingua-logo-image|lingua-logo\\.webp/);
+ assert.doesNotMatch(html,/lingua-logo-slot|lingua-logo-image|lingua-logo\.webp/);
  for(const card of cards){
   assert.ok(html.includes('class="home-app '+card.className+'"'),card.name);
   assert.ok(html.includes('href="'+card.href+'"'),card.name);
@@ -3533,7 +3533,7 @@ test("Home-only layout does not leak into other modules",()=>{
  const css=read("css/platform.css");
  const homeRules=css.slice(css.lastIndexOf("/* HOME ONLY: lock the page itself"));
  assert.ok(homeRules.includes("html:has(body.home-page)"));
- assert.doesNotMatch(homeRules,/body\\.(?:module-page|lexis-page|context-page|pathway-page)/);
+ assert.doesNotMatch(homeRules,/body\.(?:module-page|lexis-page|context-page|pathway-page)/);
  for(const file of ["pathway/index.html","lexis/index.html","context/index.html"]){
   assert.ok(!read(file).includes('class="home-page"'),file);
  }
