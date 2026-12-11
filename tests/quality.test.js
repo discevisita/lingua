@@ -3492,39 +3492,33 @@ test("All 22 A2 lessons render all 15 authored questions in the actual lesson-te
 });
 
 
-test("All four LINGUA pages display the new LINGUA wordmark in a responsive top slot",()=>{
+test("All four LINGUA pages display the text LINGUA wordmark in a responsive top slot",()=>{
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   const html=read(file);
-  assert.ok(html.includes("IMG_2278.jpeg"));
-  assert.ok(html.includes('class="lingua-logo-slot"')&&html.includes("<img"));
+  assert.ok(html.includes('class="lingua-logo-slot"')&&html.includes('class="lingua-wordmark"'));
+  assert.ok(html.includes(">LINGUA</span>"));
   assert.ok(html.includes("theme.css?v=43"));
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.ok(theme.includes("width:100%")&&theme.includes("object-fit:contain"));
- assert.ok(theme.includes("height:41.6px"));
- assert.ok(theme.includes("height:36.4px"));
+ assert.ok(theme.includes(".lingua-logo-slot{")&&theme.includes("text-decoration:none"));
  assert.match(sw,/lingua-platform-v267/);
  assert.ok(sw.includes("css/theme.css?v=43"));
 });
 
-
-test("Brand header contract is locked: new shared wordmark dimensions and home navigation",()=>{
- const expected={"index.html":{href:"./",src:"./IMG_2278.jpeg"},"pathway/index.html":{href:"../",src:"../IMG_2278.jpeg"},"lexis/index.html":{href:"../",src:"../IMG_2278.jpeg"},"context/index.html":{href:"../",src:"../IMG_2278.jpeg"}};
- for(const [file,attrs] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" href="'+attrs.href+'"'),file);assert.ok(html.includes('<img src="'+attrs.src+'" alt="LINGUA English Learning Platform">'),file);assert.ok(html.includes("theme.css?v=43"));}
+test("Brand header contract uses the plain wordmark and correct home navigation",()=>{
+ const expected={"index.html":'href="./"',"pathway/index.html":'href="../"',"lexis/index.html":'href="../"',"context/index.html":'href="../"'};
+ for(const [file,href] of Object.entries(expected)){const html=read(file);assert.ok(html.includes('<a class="lingua-logo-slot" '+href),file);assert.ok(html.includes('<span class="lingua-wordmark" aria-label="LINGUA">LINGUA</span>'),file);assert.ok(html.includes("theme.css?v=43"));}
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.ok(theme.includes("height:36.4px"));
- assert.ok(theme.includes("object-fit:contain")&&theme.includes("height:36.4px"));
  assert.ok(theme.includes(".lingua-logo-slot{")&&theme.includes("text-decoration:none"));
  assert.match(sw,/lingua-platform-v267/);
 });
 
-
-test("All four LINGUA pages keep the logo visible while only the content area scrolls",()=>{
+test("All four LINGUA pages keep the wordmark visible while only the content area scrolls",()=>{
  const home=read("index.html"),lexis=read("lexis/index.html"),context=read("context/index.html"),pathway=read("pathway/index.html");
  assert.ok(home.includes('<body class="home-page">'));
  assert.ok(lexis.includes('<body class="module-page lexis-page">'));
  assert.ok(context.includes('<body class="module-page context-page">'));
- for(const html of [home,lexis,context,pathway]) assert.ok(html.includes('class="lingua-logo-slot"')&&html.includes("<img"));
+ for(const html of [home,lexis,context,pathway]) assert.ok(html.includes('class="lingua-logo-slot"')&&html.includes('class="lingua-wordmark"'));
  assert.ok(home.includes('href="./"'));
  for(const html of [lexis,context,pathway]) assert.ok(html.includes('href="../"'));
  const theme=read("css/theme.css"),sw=read("sw.js");
@@ -3709,7 +3703,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
 
   const desktopCss = read("css/desktop-adaptation.css");
   const mediaQueries = [...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{]*)\{/g)];
-  assert.equal(mediaQueries.length, 4, "desktop adaptation should remain within explicit desktop-only breakpoints");
+  assert.equal(mediaQueries.length, 5, "desktop adaptation should remain within explicit desktop-only breakpoints");
   for (const match of mediaQueries) {
     const condition = match[1] + match[2];
     assert.match(condition, /min-width:\s*1024px/);
