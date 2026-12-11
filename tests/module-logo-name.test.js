@@ -14,7 +14,7 @@ test("module names appear unboxed on the shared logo row",()=>{
  const labelRule=css.match(/\.lingua-site-logo \.lingua-module-name\{([^}]*)\}/);
  assert.ok(labelRule);
  assert.match(labelRule[1],/font-family:Arial,Helvetica,sans-serif/);
- assert.match(labelRule[1],/font-size:20px/);
+ assert.match(labelRule[1],/font-size:13px/);
  assert.match(labelRule[1],/font-weight:700/);
  assert.doesNotMatch(labelRule[1],/background|border|padding|border-radius/);
  for(const [file,name] of [["pathway/index.html","PATHWAY"],["lexis/index.html","LEXIS"],["context/index.html","CONTEXT"]]){
@@ -22,5 +22,5 @@ test("module names appear unboxed on the shared logo row",()=>{
   assert.ok(html.includes('<span class="lingua-module-name" aria-hidden="true">'+name+'</span>'));
   assert.match(html,/theme\.css\?v=54/);
  }
- assert.match(read("sw.js"),/lingua-platform-v282/);
+ assert.match(read("sw.js"),/lingua-platform-v283/);
 });
