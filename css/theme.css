@@ -212,16 +212,6 @@ body.lexis-page>main.module-shell{
     box-shadow:none!important;
     box-sizing:border-box!important;
   }
-  body.home-page .lingua-logo-slot img,
-  body.module-page .lingua-logo-slot img{
-    display:block!important;
-    width:100%!important;
-    height:auto!important;
-    max-width:100%!important;
-    max-height:170px!important;
-    object-fit:contain!important;
-    object-position:left top!important;
-  }
 }
 
 
@@ -230,10 +220,6 @@ body.lexis-page>main.module-shell{
   height:22.98px!important;
   overflow:hidden!important;
 }
-.lingua-logo-slot img{
-  transform:scale(.65) translateY(-15%)!important;
-  transform-origin:left top!important;
-}
 @media(max-width:700px){
   body.home-page .lingua-logo-slot,
   body.module-page .lingua-logo-slot{
@@ -241,14 +227,6 @@ body.lexis-page>main.module-shell{
     min-height:0!important;
     overflow:hidden!important;
     margin:0 0 16px!important;
-  }
-  body.home-page .lingua-logo-slot img,
-  body.module-page .lingua-logo-slot img{
-    width:100%!important;
-    height:auto!important;
-    max-height:none!important;
-    transform:scale(.65) translateY(-15%)!important;
-    transform-origin:left top!important;
   }
 }
 
@@ -275,50 +253,6 @@ body.lexis-page>main.module-shell{
     max-width:1280px!important;
     margin-left:auto!important;
     margin-right:auto!important;
-  }
-}
-
-
-/* Pathway logo: show the entire supplied photo on mobile and desktop.
-   Override the legacy 65% scale/short clipping rules that cut off the subtitle. */
-body.pathway-page > .lingua-logo-slot {
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-content: flex-start !important;
-  width: 100% !important;
-  max-width: 1280px !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0 auto 16px !important;
-  padding: 0 !important;
-  overflow: visible !important;
-  background: transparent !important;
-  box-sizing: border-box !important;
-}
-body.pathway-page > .lingua-logo-slot img {
-  display: block !important;
-  width: min(100%, 660px) !important;
-  height: auto !important;
-  max-width: 100% !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  object-position: left top !important;
-  transform: none !important;
-  transform-origin: left top !important;
-}
-@media (max-width: 700px) {
-  body.pathway-page > .lingua-logo-slot {
-    width: 100% !important;
-    height: auto !important;
-    margin: 0 0 16px !important;
-    overflow: visible !important;
-  }
-  body.pathway-page > .lingua-logo-slot img {
-    width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    transform: none !important;
   }
 }
 
