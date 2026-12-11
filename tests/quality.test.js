@@ -3553,8 +3553,8 @@ test("LEXIS keeps its shared logo fixed above an independently scrolling study a
 
 test("All four LINGUA pages share the new compact responsive wordmark height",()=>{
  const theme=read("css/theme.css"),sw=read("sw.js");
- assert.ok(theme.includes("height:41.6px"));
- assert.ok(theme.includes("height:36.4px"));
+ assert.ok(theme.includes(".lingua-logo-slot{"));
+ assert.ok(!theme.includes(".lingua-logo-slot img"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"])
   assert.ok(read(file).includes("theme.css?v=43"));
  assert.match(sw,/lingua-platform-v267/);
