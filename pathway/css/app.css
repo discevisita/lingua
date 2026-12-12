@@ -776,3 +776,16 @@ body.pathway-page .pathway-back-rail{margin-bottom:0!important}
 body.pathway-page .pathway-rail-actions{width:100%!important;justify-content:flex-end!important}
 body.pathway-page .pathway-rail-status{display:block!important;margin-left:auto!important;text-align:right!important}
 body.pathway-page .module-shell #courseGrid{margin-top:0!important}
+
+
+/* Level landing: anchor the level cards closer to the bottom of the available panel. */
+body.pathway-page .module-shell > #courseGrid.level-view{
+  align-content:end!important;
+  grid-auto-rows:max-content!important;
+  padding-bottom:12px!important;
+}
+
+/* Keep the “Seviyeler” label out of the progress-line spacing adjustment. */
+body.pathway-page .module-shell > #courseGrid.level-view .lesson-progress{
+  transform:translateY(-5.66px)!important;
+}
