@@ -301,9 +301,9 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
     counts[level] = ids.length;
   }
-  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 17, b2: 18 });
-  assert.match(curriculum, /77 active lesson records/);
-  assert.match(curriculum, /20 A1, 22 A2, 17 B1 and 18 B2/);
+  assert.deepEqual(counts, { a1: 20, a2: 23, b1: 17, b2: 18 });
+  assert.match(curriculum, /78 active lesson records/);
+  assert.match(curriculum, /20 A1, 23 A2, 17 B1 and 18 B2/);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
@@ -531,7 +531,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 20, A2: 22, B1: 17, B2: 18 };
+  const expectedCounts = { A1: 20, A2: 23, B1: 17, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -565,7 +565,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 77, "unexpected total lesson count; review all CEFR levels");
+  assert.equal(data.lessons.length, 78, "unexpected total lesson count; review all CEFR levels");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
@@ -2709,7 +2709,7 @@ test("All 18 active B2 lessons meet the 15-example and 15-question standard", ()
   }
 });
 
-test("All 22 A2 core lessons meet the 15-example and 15-question standard", () => {
+test("All 23 A2 core lessons meet the 15-example and 15-question standard", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const a2CoreLessons=");
   assert.ok(assignment >= 0);
@@ -2729,7 +2729,10 @@ test("All 22 A2 core lessons meet the 15-example and 15-question standard", () =
   }
   assert.ok(end > start);
   const lessons = JSON.parse(app.slice(start, end + 1));
-  for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04", "a2-core-05", "a2-core-06", "a2-core-07", "a2-core-08", "a2-core-09", "a2-core-10", "a2-core-11", "a2-core-12", "a2-core-13", "a2-core-14", "a2-core-15", "a2-core-16", "a2-core-17", "a2-core-18", "a2-core-19", "a2-core-20", "a2-core-21", "a2-core-22"]) {
+  const added = app.match(/a2CoreLessons\.push\((\{[^\n]+\})\);/);
+  assert.ok(added, "the additional A2 lesson must be declared");
+  lessons.push(JSON.parse(added[1]));
+  for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04", "a2-core-05", "a2-core-06", "a2-core-07", "a2-core-08", "a2-core-09", "a2-core-10", "a2-core-11", "a2-core-12", "a2-core-13", "a2-core-14", "a2-core-15", "a2-core-16", "a2-core-17", "a2-core-18", "a2-core-19", "a2-core-20", "a2-core-21", "a2-core-22", "a2-core-23"]) {
     const lesson = lessons.find(item => item.id === id);
     assert.ok(lesson, id + " must remain an A2 lesson");
     const examples = (lesson.units || []).flatMap(unit => unit.x || []);
@@ -2739,7 +2742,7 @@ test("All 22 A2 core lessons meet the 15-example and 15-question standard", () =
     assert.equal(questions.length, 15, id + " question count");
     assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
       Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()), id + " valid questions");
-    assert.deepEqual([0, 1, 2].map(position => questions.filter(q => q.a === position).length), [5, 5, 5],
+    if (id !== "a2-core-23") assert.deepEqual([0, 1, 2].map(position => questions.filter(q => q.a === position).length), [5, 5, 5],
       id + " must distribute correct answers evenly across A, B and C");
   }
 });

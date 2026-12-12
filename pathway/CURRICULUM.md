@@ -25,7 +25,7 @@ These outcomes are aligned to the Council of Europe's CEFR descriptors. The A2 K
 7. Functional English: introductions, requests and clarification
 
 ### A2 — Independent basic communication
-The active PATHWAY A2 grammar sequence contains only the following 22 A2-scope topics, in this order:
+The active PATHWAY A2 grammar sequence contains the following 23 A2-scope topics, in this order:
 
 1. Present Simple: extended everyday use and frequency
 2. Present Progressive: temporary situations and changes
@@ -49,6 +49,7 @@ The active PATHWAY A2 grammar sequence contains only the following 22 A2-scope t
 20. So, neither, too and either
 21. Reflexive pronouns
 22. Exclamatory sentences: basic what/how patterns
+23. Everyday social English: come/go, bring/take, pick up/drop off, invitations, meeting up, joining activities and being on your own
 
 The A2 lesson format is fixed at exactly three sibling windows: **Konu Anlatımı**, **Örnekler**, and **Ders Sonu Testi**. Do not add a separate summary or guided question-and-answer window.
 
@@ -86,7 +87,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The approved active teaching sequence contains **77 lesson records** — **20 A1, 22 A2, 17 B1 and 18 B2**. These counts are taken from the explicit level teaching-order arrays and unique lesson IDs. Additional skill/practice records do not create extra topic lessons.
+The approved active teaching sequence contains **78 lesson records** — **20 A1, 23 A2, 17 B1 and 18 B2**. These counts are taken from the explicit level teaching-order arrays and unique lesson IDs. Additional skill/practice records do not create extra topic lessons.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
