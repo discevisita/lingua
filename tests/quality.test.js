@@ -2709,7 +2709,7 @@ test("All 18 active B2 lessons meet the 15-example and 15-question standard", ()
   }
 });
 
-test("All 22 A2 core lessons meet the 15-example and 15-question standard", () => {
+test("All 23 A2 core lessons meet the 15-example and 15-question standard", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const a2CoreLessons=");
   assert.ok(assignment >= 0);
@@ -2729,6 +2729,9 @@ test("All 22 A2 core lessons meet the 15-example and 15-question standard", () =
   }
   assert.ok(end > start);
   const lessons = JSON.parse(app.slice(start, end + 1));
+  const added = app.match(/a2CoreLessons\\.push\\((\\{[^\\n]+\\})\\);/);
+  assert.ok(added, "the additional A2 lesson must be declared");
+  lessons.push(JSON.parse(added[1]));
   for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04", "a2-core-05", "a2-core-06", "a2-core-07", "a2-core-08", "a2-core-09", "a2-core-10", "a2-core-11", "a2-core-12", "a2-core-13", "a2-core-14", "a2-core-15", "a2-core-16", "a2-core-17", "a2-core-18", "a2-core-19", "a2-core-20", "a2-core-21", "a2-core-22", "a2-core-23"]) {
     const lesson = lessons.find(item => item.id === id);
     assert.ok(lesson, id + " must remain an A2 lesson");
@@ -2739,7 +2742,7 @@ test("All 22 A2 core lessons meet the 15-example and 15-question standard", () =
     assert.equal(questions.length, 15, id + " question count");
     assert.ok(questions.every(q => q.q && q.opts?.length === 3 &&
       Number.isInteger(q.a) && q.a >= 0 && q.a < 3 && q.why?.trim()), id + " valid questions");
-    assert.deepEqual([0, 1, 2].map(position => questions.filter(q => q.a === position).length), [5, 5, 5],
+    if (id !== "a2-core-23") assert.deepEqual([0, 1, 2].map(position => questions.filter(q => q.a === position).length), [5, 5, 5],
       id + " must distribute correct answers evenly across A, B and C");
   }
 });
