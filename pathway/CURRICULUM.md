@@ -86,7 +86,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The approved active teaching sequence contains **77 lesson records** — **20 A1, 22 A2, 17 B1 and 18 B2**. These counts are taken from the explicit level teaching-order arrays and unique lesson IDs. Additional skill/practice records do not create extra topic lessons.
+The approved active teaching sequence contains **78 lesson records** — **20 A1, 22 A2, 18 B1 and 18 B2**. These counts are taken from the explicit level teaching-order arrays and unique lesson IDs. Additional skill/practice records do not create extra topic lessons.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
@@ -207,3 +207,8 @@ The Pathway curriculum sequence and lesson-level four-skill practice have been s
 ## Current B1 architecture
 
 B1 contains exactly **17 lessons**, matching the approved topic headings in [B1_CURRICULUM.md](./B1_CURRICULUM.md). Related subtopics remain inside the appropriate lesson and do not create additional lesson cards. Each lesson uses the three approved windows: **Konu Anlatımı → Örnekler → Ders Sonu Testi**. The Pathway runtime total is **77 active lesson records: 20 A1, 22 A2, 17 B1 and 18 B2**. Earlier counts in historical audit notes refer to prior versions.
+
+
+## B1 everyday usage contrasts — 12 December 2026
+
+Added one B1 lesson, **Günlük İngilizcede Karıştırılan Kullanımlar**, containing twelve selected contrast units: Say/Tell/Speak/Talk; Look for/Find/Find out; Used to/Be used to/Get used to; Remember/Remind; Hope/Expect/Wait; Hear/Listen; Borrow/Lend; Miss/Lose; Make/Do; Still/Yet/Already; Too/Enough; Although/Despite/Even though. The lesson includes Turkish explanations, natural examples, common-error guidance and a 15-question formative check. It is placed at the end of the active B1 teaching order; existing lesson IDs and progress records remain unchanged.
