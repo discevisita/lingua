@@ -1167,6 +1167,18 @@ function syncGlobalBack(){
  if(!button||!label)return;
  const currentLesson=activeLesson?lessons.find(x=>x.id===activeLesson):null;
  document.body.classList.toggle("is-lesson-view",!!activeLesson);
+ const logo=document.querySelector("body.pathway-page > .lingua-site-logo");
+ const rail=document.querySelector("body.pathway-page > .pathway-back-rail");
+ const actions=rail?.querySelector(".pathway-rail-actions");
+ const set=(node,styles)=>{if(!node)return;for(const [name,value] of Object.entries(styles))node.style.setProperty(name,value,"important");};
+ if(activeLesson){
+  set(logo,{"margin-bottom":"8px"});
+  set(rail,{"flex":"0 0 38px","height":"38px","min-height":"38px","margin":"0 0 8px","padding":"0","overflow":"visible"});
+  set(actions,{"position":"relative","inset":"auto","display":"flex","align-items":"center","justify-content":"flex-end","width":"100%","height":"38px","min-height":"38px","overflow":"visible"});
+  set(button,{"position":"relative","inset":"auto","display":"inline-flex","align-items":"center","justify-content":"center","flex":"0 0 38px","width":"auto","min-width":"0","min-height":"38px","height":"38px","max-height":"38px","margin":"0","box-sizing":"border-box"});
+ }else{
+  [logo,rail,actions,button].forEach(node=>{if(node)node.removeAttribute("style");});
+ }
  if(pageLabel){
   if(currentLesson){const sameLevel=lessons.filter(x=>x.level===currentLesson.level);pageLabel.textContent=currentLesson.level+"-"+(sameLevel.findIndex(x=>x.id===currentLesson.id)+1);}
   else if(selectedLevel){pageLabel.textContent=selectedLevel;}
