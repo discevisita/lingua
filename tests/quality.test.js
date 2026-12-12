@@ -565,7 +565,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 77, "unexpected total lesson count; review all CEFR levels");
+  assert.equal(data.lessons.length, 78, "unexpected total lesson count; review all CEFR levels");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
@@ -2511,7 +2511,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   const lessonBlock = app.match(/const b1TopicLessons=(\[[\s\S]*?\]);\nlessons\.splice/);
   assert.ok(lessonBlock, "B1 lesson records must be a literal, reviewable list");
   const b1Lessons = JSON.parse(lessonBlock[1]);
-  assert.equal(b1Lessons.length, 17, "B1 must contain exactly the 18 approved lesson headings");
+  assert.equal(b1Lessons.length, 18, "B1 must contain exactly the 18 approved lesson headings");
   assert.equal(new Set(b1Lessons.map(lesson => lesson.id)).size, 18, "B1 lesson IDs must be unique");
   assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.units.length >= 1 && lesson.topics.length === 1 && lesson.topics[0] === lesson.title));
   assert.ok(b1Lessons.every(lesson => lesson.quiz.length >= 2 && lesson.examples.length >= 3));
@@ -3300,7 +3300,7 @@ test("B1 curriculum retains 18 complete lessons with audited examples and balanc
   const lessons = readAssignedArrayForB1(read("pathway/js/app.js"));
   assert.equal(lessons.length, 18, "B1 must retain the 18 approved lesson records");
   const ids = lessons.map(lesson => lesson.id);
-  assert.equal(new Set(ids).size, 17, "B1 lesson IDs must remain unique");
+  assert.equal(new Set(ids).size, 18, "B1 lesson IDs must remain unique");
 
   const allExamples = [];
   for (const lesson of lessons) {
