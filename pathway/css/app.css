@@ -780,13 +780,15 @@ body.pathway-page .module-shell #courseGrid{margin-top:0!important}
 
 
 
-/* PATHWAY level landing: keep the logo-to-window gap exact and place the level label in the window's slim top band. */
+/* PATHWAY: exact 5.66px from the logo's lower edge to the level-window top border.
+   The “Seviyeler” label occupies that narrow gap without adding another layout row. */
 body.pathway-page > .lingua-site-logo{
   margin-bottom:5.66px!important;
 }
 body.pathway-page > .pathway-back-rail{
   position:relative!important;
   flex:0 0 0!important;
+  width:100%!important;
   height:0!important;
   min-height:0!important;
   margin:0!important;
@@ -796,8 +798,8 @@ body.pathway-page > .pathway-back-rail{
 }
 body.pathway-page > .pathway-back-rail .pathway-rail-actions{
   position:absolute!important;
-  top:0!important;
-  right:0!important;
+  inset:0 0 auto 0!important;
+  display:block!important;
   width:100%!important;
   height:0!important;
   min-height:0!important;
@@ -810,8 +812,8 @@ body.pathway-page > .pathway-back-rail .pathway-rail-status{
   display:block!important;
   margin:0!important;
   padding:0!important;
-  font-size:15px!important;
-  line-height:19px!important;
+  font-size:10px!important;
+  line-height:5.66px!important;
   text-align:right!important;
   white-space:nowrap!important;
 }
@@ -821,7 +823,7 @@ body.pathway-page > .pathway-back-rail #globalBackButton{
   right:0!important;
 }
 body.pathway-page .module-shell > #courseGrid.level-view{
-  margin-top:5.66px!important;
-  padding-top:40px!important;
+  margin-top:0!important;
+  padding-top:5.66px!important;
   align-content:start!important;
 }
