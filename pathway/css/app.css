@@ -807,7 +807,7 @@ body.pathway-page > .pathway-back-rail .pathway-rail-actions{
 }
 body.pathway-page > .pathway-back-rail .pathway-rail-status{
   position:absolute!important;
-  top:0!important;
+  top:-5.66px!important;
   right:14px!important;
   display:block!important;
   margin:0!important;
