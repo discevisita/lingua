@@ -2729,7 +2729,7 @@ test("All 23 A2 core lessons meet the 15-example and 15-question standard", () =
   }
   assert.ok(end > start);
   const lessons = JSON.parse(app.slice(start, end + 1));
-  const added = app.match(/a2CoreLessons\\.push\\((\\{[^\\n]+\\})\\);/);
+  const added = app.match(/a2CoreLessons\.push\((\{[^\n]+\})\);/);
   assert.ok(added, "the additional A2 lesson must be declared");
   lessons.push(JSON.parse(added[1]));
   for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04", "a2-core-05", "a2-core-06", "a2-core-07", "a2-core-08", "a2-core-09", "a2-core-10", "a2-core-11", "a2-core-12", "a2-core-13", "a2-core-14", "a2-core-15", "a2-core-16", "a2-core-17", "a2-core-18", "a2-core-19", "a2-core-20", "a2-core-21", "a2-core-22", "a2-core-23"]) {
