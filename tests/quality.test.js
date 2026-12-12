@@ -4120,11 +4120,27 @@ test("Context stories 101–110 prioritize everyday expressions and preserve ten
 
 
 test("B1 everyday usage contrasts lesson covers all twelve selected topics", () => {
- const app = read("pathway/js/app.js");
- const assignment = app.indexOf("const b1TopicLessons=");
- const start = app.indexOf("[", assignment); let depth=0, quote=null, escaped=false, end=-1;
- for(let i=start;i<app.length;i++){const ch=app[i];if(quote){if(escaped)escaped=false;else if(ch==="\\\\")escaped=true;else if(ch===quote)quote=null;}else if(ch===\'"\'||ch===\'\\\'\'||ch===\'`\')quote=ch;else if(ch==="[")depth++;else if(ch==="]"&&--depth===0){end=i;break;}}
- const lesson=JSON.parse(app.slice(start,end+1)).find(item=>item.id==="b1-13");
- assert.ok(lesson); assert.equal(lesson.units.length,12); assert.equal(lesson.quiz.length+lesson.review.length,15);
- for(const topic of ["Say vs. Tell vs. Speak vs. Talk","Look for vs. Find vs. Find out","Used to vs. Be used to vs. Get used to","Remember vs. Remind","Hope vs. Expect vs. Wait","Hear vs. Listen","Borrow vs. Lend","Miss vs. Lose","Make vs. Do","Still vs. Yet vs. Already","Too vs. Enough","Although vs. Despite vs. Even though"]) assert.ok(lesson.units.some(unit=>unit.topic===topic));
+  const app = read("pathway/js/app.js");
+  const assignment = app.indexOf("const b1TopicLessons=");
+  const start = app.indexOf("[", assignment);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < app.length; i++) {
+    const ch = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i; break; }
+  }
+  const lesson = JSON.parse(app.slice(start, end + 1)).find(item => item.id === "b1-13");
+  assert.ok(lesson);
+  assert.equal(lesson.units.length, 12);
+  assert.equal(lesson.quiz.length + lesson.review.length, 15);
+  for (const topic of ["Say vs. Tell vs. Speak vs. Talk","Look for vs. Find vs. Find out","Used to vs. Be used to vs. Get used to","Remember vs. Remind","Hope vs. Expect vs. Wait","Hear vs. Listen","Borrow vs. Lend","Miss vs. Lose","Make vs. Do","Still vs. Yet vs. Already","Too vs. Enough","Although vs. Despite vs. Even though"]) {
+    assert.ok(lesson.units.some(unit => unit.topic === topic), "Missing topic: " + topic);
+  }
 });
