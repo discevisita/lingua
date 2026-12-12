@@ -99,6 +99,7 @@ const topicDetails={
 ]
 };
 
+
 topicClarity["a2-core-23"]=a2CoreLessons.find(l=>l.id==="a2-core-23").units.map(u=>u.c);
 
 
@@ -109,6 +110,7 @@ const topicCoaching={"a1-10":[["Tanışma, kendini tanıtma, birinin mesleğini/
 // Konu bazlı öğretmen notları: her alt konuda önce anlam, sonra seçim ölçütü ve
 // Türkçe konuşanların özellikle dikkat etmesi gereken ayrım açıklanır.
 topicDetails["a2-core-23"]=a2CoreLessons.find(l=>l.id==="a2-core-23").units.map(u=>[u.e,u.f,u.x.map(pair=>pair.join(" — "))]);
+
 
 const topicClarity={
 "a1-10":[
@@ -1241,6 +1243,7 @@ function buildSupplementalQuiz(lesson,currentCount){
  return [];
 }
 let speakingRecorder=null,speakingStream=null,speakingChunks=[],speakingObjectUrl=null,speakingAudio=null;
+
 
 topicCoaching["a2-core-23"]=a2CoreLessons.find(l=>l.id==="a2-core-23").units.map(u=>[u.e,u.m,u.t]);
 
