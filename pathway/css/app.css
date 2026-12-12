@@ -783,7 +783,7 @@ body.pathway-page .module-shell #courseGrid{margin-top:0!important}
 /* PATHWAY: exact 5.66px from the logo's lower edge to the level-window top border.
    The “Seviyeler” label occupies that narrow gap without adding another layout row. */
 body.pathway-page > .lingua-site-logo{
-  margin-bottom:5.66px!important;
+  margin-bottom:8px!important;
 }
 body.pathway-page > .pathway-back-rail{
   position:relative!important;
@@ -807,13 +807,13 @@ body.pathway-page > .pathway-back-rail .pathway-rail-actions{
 }
 body.pathway-page > .pathway-back-rail .pathway-rail-status{
   position:absolute!important;
-  top:-5.66px!important;
+  top:-8px!important;
   right:14px!important;
   display:block!important;
   margin:0!important;
   padding:0!important;
   font-size:10px!important;
-  line-height:5.66px!important;
+  line-height:8px!important;
   text-align:right!important;
   white-space:nowrap!important;
 }
@@ -824,6 +824,6 @@ body.pathway-page > .pathway-back-rail #globalBackButton{
 }
 body.pathway-page .module-shell > #courseGrid.level-view{
   margin-top:0!important;
-  padding-top:5.66px!important;
+  padding-top:8px!important;
   align-content:start!important;
 }
