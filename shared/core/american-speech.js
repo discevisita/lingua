@@ -1,42 +1,51 @@
 /* LINGUA shared American English speech support.
-   Prefer the clearest available US English system voice and wait for iOS/browser voices to load. */
+   Free quality-first voice selection using voices supplied by the user's OS/browser. */
 (function(){
  "use strict";
  let selectedVoice=null,speechGeneration=0;
- function voices(){try{return "speechSynthesis" in window?window.speechSynthesis.getVoices():[]}catch(e){return [];}}
- function rank(v){
-  const name=String(v.name||"").toLowerCase();
-  if(/enhanced|premium|natural|neural| siri/.test(name))return 0;
-  if(/\b(ava|evan|samantha|allison|nicky)\b/.test(name))return 1;
-  if(!v.default)return 2;
-  return 3;
+ const BAD_VOICE=/\b(eloquence|espeak|mbrola|robot|whisper|novelty|zarvox|trinoids|boing|bubbles|compact)\b/i;
+ const PREMIUM_VOICE=/\b(enhanced|premium|natural|neural|siri)\b/i;
+ const PREFERRED_VOICE=/\b(ava|samantha|allison|nicky|evan|daniel|karen|alex)\b/i;
+ function voices(){try{return "speechSynthesis" in window?window.speechSynthesis.getVoices():[];}catch(e){return [];}}
+ function language(v){return String(v&&v.lang||"").replace(/_/g,"-").toLowerCase();}
+ function score(v){
+  const name=String(v&&v.name||""),lang=language(v);let value=0;
+  if(lang==="en-us")value+=100;else if(lang.startsWith("en-us-"))value+=90;else return -1000;
+  if(BAD_VOICE.test(name))value-=150;
+  if(PREMIUM_VOICE.test(name))value+=45;
+  if(PREFERRED_VOICE.test(name))value+=25;
+  if(v&&v.localService===true)value+=4;
+  if(v&&v.default)value+=2;
+  if(/\b(standard|basic|default)\b/i.test(name))value-=8;
+  return value;
  }
  function americanVoice(){
-  const us=voices().filter(v=>/^en-US(?:-|$)/i.test(String(v.lang||"")));
-  if(!us.length)return null;
-  if(!selectedVoice||!us.includes(selectedVoice)){
-   us.sort((a,b)=>rank(a)-rank(b)||String(a.name||"").localeCompare(String(b.name||"")));
-   selectedVoice=us[0];
-  }
+  const candidates=voices().filter(v=>score(v)>-1000);
+  if(!candidates.length){selectedVoice=null;return null;}
+  candidates.sort((a,b)=>score(b)-score(a)||String(a.name||"").localeCompare(String(b.name||"")));
+  if(!selectedVoice||!candidates.includes(selectedVoice))selectedVoice=candidates[0];
   return selectedVoice;
  }
  function supported(){return "speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;}
  function create(text,options){
-  const u=new SpeechSynthesisUtterance(String(text||""));
+  const settings=options||{},u=new SpeechSynthesisUtterance(String(text||""));
   u.lang="en-US";
-  u.rate=options&&Number.isFinite(options.rate)?Math.min(1.1,Math.max(.75,options.rate)):.94;
-  u.pitch=options&&Number.isFinite(options.pitch)?options.pitch:1;
+  u.rate=Number.isFinite(settings.rate)?Math.min(1.08,Math.max(.78,settings.rate)):.92;
+  u.pitch=Number.isFinite(settings.pitch)?Math.min(1.15,Math.max(.9,settings.pitch)):1;
   u.volume=1;
   const voice=americanVoice();if(voice)u.voice=voice;
   return u;
  }
  function waitForVoice(){
-  if(americanVoice())return Promise.resolve(americanVoice());
+  const current=americanVoice();if(current)return Promise.resolve(current);
   return new Promise(resolve=>{
    let finished=false;
-   const done=()=>{if(finished)return;finished=true;if(window.speechSynthesis.removeEventListener)window.speechSynthesis.removeEventListener("voiceschanged",done);resolve(americanVoice());};
+   const done=()=>{if(finished)return;finished=true;
+    if(window.speechSynthesis.removeEventListener)window.speechSynthesis.removeEventListener("voiceschanged",done);
+    resolve(americanVoice());
+   };
    if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener("voiceschanged",done,{once:true});
-   setTimeout(done,1500);
+   setTimeout(done,1200);
   });
  }
  function speak(utterance){
@@ -44,16 +53,17 @@
   const ticket=speechGeneration;
   return waitForVoice().then(voice=>{
    if(ticket!==speechGeneration)return false;
-   utterance.lang="en-US";
-   if(voice)utterance.voice=voice;
-   if(!Number.isFinite(utterance.rate))utterance.rate=.94;
-   utterance.rate=Math.min(1.1,Math.max(.75,utterance.rate));
+   utterance.lang="en-US";if(voice)utterance.voice=voice;
+   if(!Number.isFinite(utterance.rate))utterance.rate=.92;
+   utterance.rate=Math.min(1.08,Math.max(.78,utterance.rate));
    if(!Number.isFinite(utterance.pitch))utterance.pitch=1;
-   utterance.volume=1;
-   window.speechSynthesis.speak(utterance);return true;
+   utterance.pitch=Math.min(1.15,Math.max(.9,utterance.pitch));
+   utterance.volume=1;window.speechSynthesis.speak(utterance);return true;
   });
  }
  function cancel(){speechGeneration++;if(supported())window.speechSynthesis.cancel();}
- if(supported()&&window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener("voiceschanged",()=>{selectedVoice=null;americanVoice();});
- window.LINGUA_SPEECH={supported,voices,americanVoice,create,speak,cancel};
+ function voiceInfo(){const voice=americanVoice();return voice?{name:voice.name,lang:voice.lang,local:voice.localService===true,qualityScore:score(voice)}:null;}
+ if(supported()&&window.speechSynthesis.addEventListener)
+  window.speechSynthesis.addEventListener("voiceschanged",()=>{selectedVoice=null;americanVoice();});
+ window.LINGUA_SPEECH={supported,voices,americanVoice,create,speak,cancel,voiceInfo};
 })();
