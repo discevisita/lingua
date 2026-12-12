@@ -100,7 +100,6 @@ const topicDetails={
 };
 
 
-topicClarity["a2-core-23"]=a2CoreLessons.find(l=>l.id==="a2-core-23").units.map(u=>u.c);
 
 
 // Her konuya özgü öğretim desteği: kullanım bağlamı, Türkçe konuşanların sık hatası ve üretim görevi.
@@ -176,6 +175,7 @@ const topicClarity={
 "If bir ihtimali/koşulu açık bırakır; when ise olayın gerçekleşmesi beklendiğinde 'olduğu zaman' anlamı verir. İkisi de gelecek anlamında Present Simple alabilir: If I see him... / When I see him..."
 ]
 };
+topicClarity["a2-core-23"]=a2CoreLessons.find(l=>l.id==="a2-core-23").units.map(u=>u.c);
 
 
 a2CoreLessons.forEach(lesson=>{const unit=lesson.units[0];topicDetails[lesson.id]=[[unit.e,unit.f,unit.x]];topicClarity[lesson.id]=[unit.c];topicCoaching[lesson.id]=[[unit.m]];});
