@@ -1,0 +1,910 @@
+body{padding:16px;background:radial-gradient(circle at top,#202a42,#10131b 58%);color:#f5f7ff}main{max-width:620px;margin:auto}.top,.brand,.mark,.hero{display:none!important}.head{display:flex;justify-content:space-between;align-items:center}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:16px 0}.tabs button{width:100%;min-height:48px;background:#202a40;color:#fff;border:1px solid #465574;border-radius:12px;padding:10px 7px;font-size:12px}.tabs button.active{background:#43558b}.course-grid{grid-template-columns:1fr}.lesson-card{background:linear-gradient(145deg,#252f46,#171e2c);border:1px solid #465574;border-radius:18px;padding:15px}.stats .stat{background:none;border:0;padding:0}.panel{background:linear-gradient(145deg,#252f46,#171e2c);border:1px solid #465574;border-radius:16px;padding:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px}.head strong{font-size:20px;letter-spacing:.06em}.muted{color:#aab5cc;font-size:13px}.pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#293c58;color:#c7d9fa;font-weight:800}.stats{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#aab5cc;font-size:13px;margin:16px 0 8px}.stats .stat{background:none;border:0;padding:0;min-width:0}.stat small{display:block;color:#aab5cc;font-size:11px}.stat strong{font-size:18px;display:block;margin-top:2px}.course-grid{display:grid;grid-template-columns:1fr;gap:10px}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.filters button{border:1px solid #465574;background:#202a40;color:#d5dfef;border-radius:10px;padding:8px 11px;font-size:12px}.filters button.active{background:#43558b;color:#fff}.filter-title{font-size:12px;color:#aab5cc;margin:14px 0 5px}.section-head h2{font-size:18px}.panel{background:linear-gradient(145deg,#252f46,#171e2c);border:1px solid #465574;border-radius:16px;padding:14px}.grid2{grid-template-columns:1fr}@media(min-width:700px){main{max-width:620px}.grid2{grid-template-columns:1fr 1fr}}
+
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.lesson-button{position:relative;min-height:158px;padding:13px!important;border-radius:16px!important;background:linear-gradient(145deg,#252f46,#171e2c)!important;border:1px solid #465574!important;box-shadow:0 8px 22px #0002}
+.lesson-button h3{font-size:14px;line-height:1.35;margin:10px 0 7px!important}
+.lesson-button p{font-size:11px!important;line-height:1.45!important;color:#b9c5da!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lesson-button{display:flex!important;flex-direction:column;align-items:stretch;min-width:0;box-sizing:border-box;min-height:176px}
+.lesson-button h3,.lesson-button p{min-width:0;overflow-wrap:anywhere}
+.lesson-button>.lesson-top:last-of-type{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-items:start;margin-top:auto;padding-top:7px;min-width:0}
+.lesson-button>.lesson-top:last-of-type .meta{font-size:12px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.lesson-button>.lesson-top:last-of-type .status{font-size:10px;line-height:1.25;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.lesson-number{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:9px;background:#354665;color:#dce7ff;font-weight:850;font-size:12px}
+.lesson-button.current{border:1.5px solid #9bbaff!important;box-shadow:0 0 0 2px #8fb4ff20,0 10px 24px #0003}
+.lesson-button.completed{border-color:#3f806c!important}
+.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lesson-top .status{font-size:10px;color:#b8c7dc;text-align:right}
+.lesson-progress{height:4px;border-radius:9px;background:#354158;overflow:hidden;margin-top:9px}
+.lesson-progress span{display:block;height:100%;background:#8ca9ff}
+.path-summary{margin:14px 0 18px!important;padding:16px!important}
+.path-summary-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.path-summary h3{font-size:17px;margin:5px 0}
+.path-count{min-width:64px;text-align:center;padding:10px 8px;border-radius:14px;background:#202a40;border:1px solid #465574}
+.path-count strong{display:block;font-size:22px}.path-count span{font-size:11px;color:#aab5cc}
+.path-track{height:8px;background:#354158;border-radius:10px;overflow:hidden;margin:15px 0 8px}
+.path-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#718bdf,#a6c0ff);transition:width .25s}
+.path-summary-bottom{display:flex;justify-content:space-between;color:#aab5cc;font-size:12px}
+.course-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 8px}.course-toolbar h3{font-size:17px;margin:0 0 4px}
+@media(max-width:370px){.course-grid{grid-template-columns:1fr}.lesson-button{min-height:0}}
+
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 14px;border:1px solid #52627e;border-radius:12px;background:#202a40;color:#f5f7ff;font-size:14px;line-height:1.45;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.option:active{transform:scale(.99)}
+.option.selected{border:2px solid #8fb4ff;background:#344b76;color:#fff;box-shadow:0 0 0 2px rgba(143,180,255,.18)}
+.option:focus-visible{outline:2px solid #a9c6ff;outline-offset:2px}
+
+.lesson-button{display:block;width:100%;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.lesson-button h3{margin:8px 0}
+
+.lesson-topic-filters{display:flex;flex-direction:column;align-items:stretch}
+.topic-button{width:100%;text-align:left;border:1px solid #465574;background:#202a40;color:#d5dfef;border-radius:10px;padding:11px 12px;font-size:13px}
+.topic-button.active{background:#43558b;border-color:#8fb4ff;color:#fff}
+
+.detail{display:none;margin:14px 0 22px;scroll-margin-top:12px}
+.detail.open{display:block}
+.detail .detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.detail .detail-head button{min-width:86px;min-height:42px;cursor:pointer;touch-action:manipulation;position:relative;z-index:2}
+.exam-panel{scroll-margin-top:12px}
+.exam-panel h2{font-size:19px}
+
+.sentence-example{display:block;margin:9px 0;padding:12px 13px;border:1px solid #3d4b65;border-radius:12px;background:#1b2538;line-height:1.55}
+.sentence-example .sentence-en{display:block;font-size:16px;line-height:1.45;font-weight:750;overflow-wrap:anywhere}
+.sentence-example .sentence-tr{display:block;margin-top:6px;padding-top:6px;border-top:1px solid #35445d;color:#c5d1e4;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.sentence-example .sentence-tr[hidden]{display:none!important;}
+
+/* Daha kompakt ve dengeli kontrol boyutları */
+.lesson-button{min-height:132px;padding:10px!important;border-radius:13px!important}
+.lesson-button h3{font-size:13px;line-height:1.3;margin:7px 0 5px!important}
+.lesson-button p{font-size:10.5px!important;line-height:1.35!important;-webkit-line-clamp:2}
+.lesson-number{width:24px;height:24px;font-size:11px;border-radius:7px}
+
+.filters button,.topic-button{padding:8px 10px;font-size:11px;border-radius:8px}
+.option{padding:9px 11px;margin:6px 0;font-size:13px;line-height:1.35;border-radius:10px}
+.detail .detail-head button{min-width:70px;min-height:34px;padding:7px 11px;font-size:12px}
+.btn{min-height:34px;padding:8px 12px;font-size:12px;border-radius:9px}
+
+/* Uygulama genelinde standart geri dönüş butonu */
+/* Geri dönüş rengi: koyu bordo-kırmızı; yalnızca geri dönüş kontrollerinde. */
+.lesson-return{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:9px 13px;border:1px solid #E58A9B;border-radius:12px;background:#7F1D32;color:#FFF7F8;font-size:13px;font-weight:750;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 12px rgba(0,0,0,.22)}
+.lesson-return:active{background:#9E2942;transform:translateY(1px)}
+.lesson-return small{display:block;color:#F9DCE2;font-size:10px;font-weight:500;margin-top:2px}
+.lesson-return.bottom{margin-top:20px}
+.lesson-return.top{display:flex!important;visibility:visible!important;opacity:1!important;margin:0 0 10px;position:sticky;top:0;z-index:30;pointer-events:auto}
+.lesson-return.bottom{display:flex!important;visibility:visible!important;opacity:1!important;margin:20px 0 4px;position:relative;z-index:20;pointer-events:auto}
+.course-level-heading{display:flex;flex-direction:column;align-items:stretch!important;gap:10px!important;position:relative;z-index:1;align-self:start;background:#101827;padding:8px 0 12px!important;margin:0 0 4px!important}
+.course-level-heading>div{text-align:left!important}
+.return-symbol{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px;margin-left:12px}.return-symbol svg{display:block;width:100%;height:100%;fill:#27B45A;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+.global-back[hidden]{display:none!important}
+/* Geri dönüş butonu ana dikey akışta kendi alanını kaplar; içerikle çakışmaz. */
+.global-back{
+ background:#17243D!important;
+ border-color:#7186A8!important;
+ position:relative!important;
+ inset:auto!important;
+ transform:none!important;
+ flex:0 0 58px!important;
+ width:100%!important;
+ min-height:58px!important;
+ max-height:58px!important;
+ padding:10px 16px!important;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ z-index:2;
+ margin:0!important;
+ box-sizing:border-box;
+ border:2px solid #F09AAA!important;
+ border-radius:14px!important;
+ background:#7F1D32!important;
+ color:#FFFFFF!important;
+ font-size:17px!important;
+ font-weight:850!important;
+ line-height:1.2;
+ letter-spacing:.1px;
+ text-align:left;
+ box-shadow:0 4px 12px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.global-back{background:#17243D!important;border-color:#7186A8!important;position:relative!important;padding:10px 18px 10px 34px!important;justify-content:flex-start!important}.global-back #globalBackLabel{position:relative;z-index:1;margin-left:2px}.global-back .return-corner{position:absolute;display:flex;width:22px;height:22px;align-items:center;justify-content:center;pointer-events:none}.global-back .return-corner svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:square;stroke-linejoin:miter}.global-back .return-corner-left{top:5px;left:7px}.global-back .return-corner-right{right:7px;bottom:5px}
+.global-back:active{filter:brightness(1.08)}
+/* Seviye listesi geri butonunun altında ayrı bir kaydırma alanında kalır. */
+.course-grid.level-view{
+ border:1px solid #52627e!important;
+ border-radius:20px!important;
+ background:linear-gradient(145deg,#202b41,#171e2c)!important;
+ box-sizing:border-box!important;
+ padding:14px 12px 24px!important;
+ margin:0!important;
+ min-height:0!important;
+ flex:1 1 0!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ scroll-padding-top:8px;
+ overscroll-behavior:contain;
+ contain:layout;
+}
+.course-grid.level-view .course-level-heading{
+ position:relative!important;
+ top:auto!important;
+ margin:0 0 12px!important;
+ padding:8px 2px 12px!important;
+}
+.course-grid.level-view .lesson-card{
+ position:relative;
+ scroll-margin-block:10px;
+ min-width:0;
+ max-width:100%;
+ box-sizing:border-box;
+}
+.detail.open{padding:14px!important;min-height:0!important;flex:1 1 0!important;overflow-y:auto!important}
+
+/* Ders kartları: içerik kendi kutusuna sığar, başlık ve açıklama kesilmeden dengeli akar. */
+.course-grid.level-view{align-items:stretch;align-content:start;grid-auto-rows:max-content;gap:12px!important;padding:14px 12px 24px!important}
+.course-grid.level-view .lesson-button{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ height:auto!important;min-height:160px!important;max-height:none!important;
+ padding:13px!important;box-sizing:border-box!important;min-width:0!important;
+ overflow:hidden!important;border-radius:16px!important;
+}
+.course-grid.level-view .lesson-button h3{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+ overflow:hidden;min-height:0;line-height:1.32!important;
+ overflow-wrap:anywhere;margin:9px 0 5px!important;
+}
+.course-grid.level-view .lesson-button p{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ overflow:hidden;min-width:0;overflow-wrap:anywhere;margin:0!important;
+}
+.course-grid.level-view .lesson-button>.lesson-top:last-of-type{
+ display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+ gap:4px 8px;margin-top:auto!important;padding-top:10px!important;min-width:0;
+}
+.course-grid.level-view .lesson-button .meta,
+.course-grid.level-view .lesson-button .status{
+ min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;
+ line-height:1.3!important;text-align:left!important;
+}
+.course-grid.level-view .lesson-button .lesson-progress{flex:0 0 4px;margin-top:8px}
+
+/* Dersin altındaki geri dönüş de üstteki ana butonla aynı görsel standardı kullanır. */
+.lesson-return.bottom.lesson-bottom-back{
+ position:relative!important;inset:auto!important;transform:none!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ flex:0 0 58px!important;width:100%!important;min-height:58px!important;max-height:58px!important;
+ box-sizing:border-box!important;margin:20px 0 4px!important;padding:10px 18px 10px 54px!important;
+ border:2px solid #7186A8!important;border-radius:14px!important;
+ background:#17243D!important;color:#FFFFFF!important;
+ font-size:16px!important;font-weight:850!important;line-height:1.2!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.lesson-bottom-back .bottom-back-label{position:relative;z-index:1}
+.lesson-bottom-back .return-corner{position:absolute;display:flex;width:22px;height:22px;align-items:center;justify-content:center;pointer-events:none}
+.lesson-bottom-back .return-corner svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:square;stroke-linejoin:miter}
+.lesson-bottom-back .return-corner-left{top:5px;left:7px}
+.lesson-bottom-back .return-corner-right{right:7px;bottom:5px}
+
+.model-dialogues{margin:18px 0;padding:14px;border:1px solid #52627e;border-radius:16px;background:#1c293e}
+.model-dialogues>h3{margin:0 0 7px;font-size:17px}
+.model-dialogue{margin-top:12px;padding-top:10px;border-top:1px solid #394963}
+.model-dialogue h4{margin:0 0 8px;font-size:14px;color:#cbdaf3}
+.dialogue-turn{padding:8px 0;border-top:1px solid rgba(82,98,126,.35)}
+.dialogue-turn:first-of-type{border-top:0}
+/* Konuşma kalıpları: ezber listesi değil, bağlamı görünen ifade kartları. */
+.phrase-bank{margin:18px 0 20px;padding:14px;border:1px solid #52627e;border-radius:16px;background:linear-gradient(145deg,#202c43,#182235)}
+.phrase-bank h3{margin:0 0 7px;font-size:17px;line-height:1.35}
+.phrase-intro{margin:0 0 12px;color:#bac7dc;font-size:13px;line-height:1.5}
+.phrase-item{padding:11px 0;border-top:1px solid #394963}
+.phrase-en{font-size:15px;font-weight:800;line-height:1.4;color:#f6f8ff;overflow-wrap:anywhere}
+.phrase-tr{margin-top:4px;font-size:13px;line-height:1.45;color:#d4deed;overflow-wrap:anywhere}
+.phrase-context{margin-top:4px;font-size:11px;line-height:1.4;color:#9fb1cc}
+
+/* Marka alanı her ekrandan ana seviyeler sayfasına döndürür. */
+.home-nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.home-nav strong{font:inherit;font-size:20px;font-weight:800;letter-spacing:.06em;color:#f5f7ff}
+.home-nav .muted{display:block}
+.location-badge{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ min-width:58px;min-height:38px;padding:7px 13px!important;box-sizing:border-box;
+ border:1px solid #8FA9D3!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#344C70,#243752)!important;
+ color:#F5F8FF!important;font-size:14px!important;font-weight:900!important;
+ letter-spacing:.35px;box-shadow:0 0 0 2px rgba(143,169,211,.18),0 3px 10px rgba(0,0,0,.22);
+ text-shadow:0 1px 1px rgba(0,0,0,.25);flex:0 0 auto
+}
+.home-nav:focus-visible{outline:2px solid #9bbaff;outline-offset:5px;border-radius:4px}
+
+/* Sabit uygulama kabuğu: yalnızca içerik alanı kendi içinde kayar. */
+html{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100%;height:100dvh;min-height:0;box-sizing:border-box;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;display:flex;flex-direction:column}
+main{height:100%;min-height:0;width:100%;display:flex;flex-direction:column;overflow:hidden;gap:10px}
+.head{flex:0 0 auto;min-height:48px;margin:0}
+.course-grid{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;margin:0;padding:2px 2px 16px;scrollbar-width:none}
+.course-grid::-webkit-scrollbar,.detail::-webkit-scrollbar{display:none}
+.detail{box-sizing:border-box;border:1px solid #52627e;border-radius:20px;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0;padding:14px;scroll-margin:0;scrollbar-width:none}
+.detail.open{display:block}
+
+.foot{display:none!important}
+@media(max-width:700px){body{padding-left:12px;padding-right:12px}.detail{padding:12px}}
+@media(min-width:701px){body{padding:20px}main{max-width:720px;margin:0 auto;width:100%}}
+.listening-practice{margin:22px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(24,39,63,.18)}.listening-practice>p{color:var(--muted);line-height:1.55}.listening-item{padding:14px 0;border-top:1px solid var(--line)}.listening-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.listening-controls button{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}.listening-question{font-weight:600}.listening-answer,.listening-transcript{padding:10px;border-radius:8px;background:var(--panel);line-height:1.55}.listening-answer{color:var(--muted);font-size:.9rem}.listening-transcript[hidden],.listening-answer[hidden]{display:none}.cefr-outcome{margin:14px 0;padding:13px 15px;border-left:3px solid var(--blue);background:rgba(70,120,190,.10);border-radius:8px}.cefr-outcome p{margin:6px 0 0;line-height:1.55}
+/* Lesson audio controls and number contrast */
+.speak-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:4px 0 4px 7px;padding:6px 10px;border:1px solid #9bbaff;border-radius:9px;background:#263e63;color:#fff;font-size:12px;font-weight:800;line-height:1.2;vertical-align:middle;cursor:pointer;touch-action:manipulation}.speak-button:focus-visible{outline:2px solid #fff;outline-offset:2px}.sentence-en{color:#fff!important}.sentence-tr,.phrase-tr,.dialogue-turn{color:#e0e8f5!important}.q>p,.quiz h3{color:#fff!important}.q>p{font-size:15px!important;font-weight:750!important;line-height:1.5!important}.q{padding:12px 0;border-bottom:1px solid #52627e}.lesson-number{background:#40577c!important;color:#fff!important;border:1px solid #9bbaff!important;font-size:13px!important;font-weight:900!important;text-shadow:0 1px 2px #000}.topic-button,.filters button{color:#fff!important}
+
+.speaking-workshop{border-top:1px solid var(--line);padding-top:14px}.speaking-steps{padding-left:22px;line-height:1.55}.speaking-steps li{margin:8px 0}.speaking-prompt,.speaking-recorder,.speaking-rubric{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(24,39,63,.22)}.speaking-recorder-actions{display:flex;gap:8px;flex-wrap:wrap}.speaking-recorder button:disabled{opacity:.45;cursor:not-allowed}.speaking-status{font-size:.9rem;color:var(--muted);line-height:1.5}.speaking-recorder audio{display:block;width:100%;margin:10px 0}.speaking-rubric label{display:block;margin:10px 0;line-height:1.4}.speaking-rubric input{margin-right:7px}.speaking-prompt p{line-height:1.5}
+
+/* Compact speaking and writing practice */
+.skill-transcript{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:rgba(24,39,63,.22)}
+.skill-transcript[hidden]{display:none}
+.skill-transcript p{line-height:1.5}
+.skill-transcript button{margin-top:8px}
+.speaking-workshop,.writing-workshop{padding-top:10px}
+.speaking-recorder{margin:0}
+.speaking-recorder-actions{display:flex;gap:8px;flex-wrap:wrap}
+.speaking-status{font-size:.85rem;color:var(--muted);margin:4px 0}
+.speaking-recorder audio{display:block;width:100%;margin-top:8px}
+.skill-writing{display:block;width:100%;box-sizing:border-box;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;resize:vertical}
+
+/* Lingua ortak görsel standardı: marka başlığı, seviye rozeti ve temel renkler. */
+body{
+  background:radial-gradient(circle at top,#202a42,#10131b 58%);
+  color:#f5f7ff;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;
+}
+main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
+.head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  min-height:48px;
+}
+.head .home-nav,
+.head>div:first-child{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:2px;
+  min-width:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  text-align:left;
+}
+.head .home-nav strong,
+.head>div:first-child>strong{
+  color:#f5f7ff;
+  font-size:20px;
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:.06em;
+}
+.head .home-nav .muted,
+.head>div:first-child .muted{
+  display:block;
+  color:#aab5cc;
+  font-size:13px;
+  line-height:1.3;
+}
+.head .location-badge,
+.head>span.muted{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-width:58px;
+  min-height:38px;
+  box-sizing:border-box;
+  padding:7px 13px;
+  border:1px solid #8FA9D3;
+  border-radius:13px;
+  background:linear-gradient(145deg,#344C70,#243752);
+  color:#F5F8FF;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:.35px;
+  box-shadow:0 0 0 2px rgba(143,169,211,.12),0 3px 10px rgba(0,0,0,.18);
+}
+
+/* Mobile typography aligned with the shared Lingua module scale. */
+@media(max-width:700px){
+ body{font-size:17px}
+ .head>div:first-child>strong,.head .home-nav strong{font-size:24px}
+ .head>div:first-child .muted,.head .home-nav .muted{font-size:15px}
+ .head>span.muted,.head .location-badge{font-size:17px;min-width:64px;min-height:44px}
+
+ .lesson h2{font-size:22px}
+ .lesson h3{font-size:16px}
+ .lesson p,.lesson pre{font-size:17px;line-height:1.7}
+ .detail,.panel{font-size:17px}
+ .q>p{font-size:17px!important}
+ .option,.topic-button,.filters button{font-size:16px}
+ button,select,input,textarea{font-size:17px}
+ .course-grid .lesson-button h3{font-size:18px}
+ .course-grid .lesson-button p{font-size:15px}
+}
+
+/* PATHWAY yazılı seviye ön değerlendirme */
+.placement-hub{margin:28px auto 36px;max-width:980px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.placement-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.placement-head h2{margin:5px 0 8px}.placement-head p{max-width:680px;color:var(--muted);line-height:1.6}
+.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--accent)}
+.placement-count,.placement-area{font-size:12px;font-weight:800;color:var(--muted)}
+.placement-note{margin:14px 0 20px;padding:12px 14px;border-radius:10px;background:rgba(143,169,211,.10);color:var(--muted);line-height:1.55;font-size:13px}
+.placement-level{margin-top:20px}.placement-level h3{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.placement-question{padding:14px 0;border-bottom:1px solid var(--line)}
+.placement-question p{font-weight:650;line-height:1.5}.placement-area{display:inline-block;margin-right:6px;padding:3px 7px;border-radius:7px;background:rgba(143,169,211,.12)}
+.placement-question blockquote{margin:8px 0;padding:12px 14px;border-left:3px solid var(--accent);background:rgba(143,169,211,.07);line-height:1.6}
+.placement-options{display:flex;flex-wrap:wrap;gap:8px}
+.placement-option{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.placement-option.selected{border-color:var(--accent);background:rgba(143,169,211,.18);font-weight:800}
+.placement-submit{margin-top:22px}.placement-result{margin-top:16px;padding:14px;border-radius:12px;background:rgba(143,169,211,.12);line-height:1.6}
+.placement-result:empty{display:none}
+@media(max-width:650px){.placement-hub{margin:18px 0;padding:15px}.placement-head{display:block}.placement-count{display:inline-block;margin-top:8px}.placement-option{flex:1 1 100%}}
+
+/* Mobilde ön değerlendirme ana ekranda kısa karttır; sınav ayrı ve kaydırılabilir görünümde açılır. */
+.placement-hub{flex:0 0 auto;min-height:0;max-height:34vh;overflow:hidden;margin:4px 0 0;padding:14px;box-sizing:border-box}
+.placement-intro h2{margin:5px 0 7px;font-size:21px}
+.placement-intro p{margin:0;line-height:1.45;font-size:13px;color:var(--muted)}
+.placement-intro .placement-note{margin:9px 0;padding:9px 11px;font-size:11px;line-height:1.4}
+.placement-start{width:100%;min-height:46px;margin-top:2px}
+.placement-hub.placement-active{display:block!important;flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;margin:0;padding:14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.placement-test-head{position:sticky;top:-14px;z-index:3;margin:-14px -14px 12px;padding:12px 14px 10px;background:#151e2e;border-bottom:1px solid var(--line)}
+.placement-test-head h2{margin:7px 0 3px;font-size:20px}
+.placement-test-head p{margin:0;font-size:12px;color:var(--muted)}
+.placement-back{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#202a40;color:#fff;font-weight:750}
+.placement-questions{padding-bottom:20px}
+.placement-options{display:grid;grid-template-columns:1fr;gap:8px}
+.placement-option{width:100%;min-height:44px;touch-action:manipulation}
+.placement-question{padding:12px 0}
+.placement-question p{font-size:15px;line-height:1.45}
+.placement-submit{width:100%;min-height:48px;margin:20px 0}
+.placement-result{margin-bottom:24px}
+@media(max-width:650px){
+ .placement-hub{max-height:34vh;padding:12px}
+ .placement-hub.placement-active{max-height:none;padding:12px}
+ .placement-test-head{top:-12px;margin:-12px -12px 10px;padding:10px 12px}
+ .placement-intro h2{font-size:19px}
+}
+
+/* Pathway four-skill practice controls use the same visual format as inline “Dinle” buttons. */
+.four-skill-practice .skill-controls button,
+.four-skill-practice .speaking-recorder button{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:5px!important;
+ margin:4px 0!important;
+ padding:6px 10px!important;
+ border:1px solid #9bbaff!important;
+ border-radius:9px!important;
+ background:#263e63!important;
+ color:#fff!important;
+ font-size:12px!important;
+ font-weight:800!important;
+ line-height:1.2!important;
+ vertical-align:middle!important;
+ cursor:pointer;
+ touch-action:manipulation;
+ opacity:1!important;
+ box-shadow:none!important;
+}
+.four-skill-practice .skill-controls button:disabled,
+.four-skill-practice .speaking-recorder button:disabled{
+ background:#263e63!important;
+ color:#fff!important;
+ border-color:#9bbaff!important;
+ opacity:.55!important;
+ cursor:not-allowed!important;
+}
+
+@media(max-width:700px){
+
+}
+
+/* A1 lesson question-and-answer practice */
+
+/* Unified lesson skill layout: compact paired reading/listening and minimal speaking controls. */
+.four-skill-practice .reading-listening-workshop .skill-transcript{line-height:1.55}
+.four-skill-practice .reading-text,.four-skill-practice .listening-section{margin:8px 0 14px}
+.four-skill-practice .reading-text b,.four-skill-practice .listening-section>b{display:block;margin-bottom:6px}
+.four-skill-practice .speaking-workshop .speaking-recorder{margin:8px 0;padding:0;border:0;background:transparent}
+.four-skill-practice .writing-workshop{margin-top:16px}
+
+/* Retake control sits directly beside the completed-test status button. */
+.quiz-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quiz-actions button{margin:0!important}
+.quiz-actions #resetQuiz{background:#263e63!important;border:1px solid #9bbaff!important;color:#fff!important;font-weight:800!important}
+.quiz-actions #resetQuiz[hidden]{display:none!important}
+
+/* Each lesson sub-group is a distinct, readable inner study window. */
+.topic-inner-window{display:grid;gap:12px;margin:12px 0 18px;padding:12px;border:1px solid #52627e;border-radius:16px;background:linear-gradient(145deg,#1d2a40,#172235);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.topic-inner-window>.topic-subwindow{margin:0;padding:13px;border:1px solid #465875;border-radius:12px;background:rgba(35,50,74,.78)}
+.topic-inner-window>.topic-subwindow h3{margin:0 0 8px;font-size:15px;color:#dce7fa}
+.topic-inner-window>.sentence-example{margin:0;padding:12px;border:1px solid #465875;border-radius:12px;background:#202e46}
+.model-dialogues{display:grid;gap:12px}
+.model-dialogue.inner-study-window{margin:0;padding:12px;border:1px solid #465875;border-radius:13px;background:linear-gradient(145deg,#253651,#1b2940)}
+.model-dialogue.inner-study-window h4{margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #465875}
+.dialogue-turn{padding:10px 0}
+.phrase-item.inner-study-window{margin:10px 0;padding:12px;border:1px solid #465875;border-radius:12px;background:#202e46}
+.phrase-context:empty{display:none}
+
+/* A1-01 trial lesson: four ordered windows, with one continuous explanation. */
+.lesson-explanation-window,.lesson-examples-window{margin:16px 0;padding:16px;border:1px solid #52627e;border-radius:16px;background:linear-gradient(145deg,#202c43,#182235);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.lesson-explanation-window>h3,.lesson-examples-window>h3{margin:0 0 12px;font-size:19px;color:#f5f7ff}
+.lesson-explanation-window p{margin:0 0 13px;color:#dbe5f4;line-height:1.7;font-size:14px}
+.lesson-explanation-window p:last-child{margin-bottom:0}
+.lesson-explanation-window .lesson-outcome{padding:10px 12px;border-left:3px solid #8fa9d3;border-radius:7px;background:rgba(143,169,211,.09)}
+.lesson-window-intro{margin:0 0 12px;color:#b9c7dc;font-size:13px;line-height:1.55}
+.lesson-examples-window .sentence-example{margin:9px 0}
+
+/* Desktop chart alignment: keep labels, bars and values on one stable grid. */
+#skillBars,#levelBars{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:12px!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#skillBars .barline,#levelBars .barline{
+ display:grid!important;
+ grid-template-columns:minmax(104px,160px) minmax(0,1fr) max-content!important;
+ align-items:center!important;
+ column-gap:12px!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#skillBars .barline>span,#levelBars .barline>span{
+ min-width:0!important;
+ max-width:100%!important;
+ overflow-wrap:anywhere!important;
+ line-height:1.35!important;
+}
+#skillBars .barline .track,#levelBars .barline .track{
+ display:block!important;
+ position:relative!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ height:10px!important;
+ overflow:hidden!important;
+ border-radius:999px!important;
+ box-sizing:border-box!important;
+}
+#skillBars .barline .track>i,#levelBars .barline .track>i{
+ display:block!important;
+ height:100%!important;
+ max-width:100%!important;
+ border-radius:inherit!important;
+ box-sizing:border-box!important;
+}
+#skillBars .barline>b,#levelBars .barline>b{
+ display:block!important;
+ min-width:3.5em!important;
+ text-align:right!important;
+ white-space:nowrap!important;
+ font-variant-numeric:tabular-nums!important;
+}
+@media(min-width:701px){
+ .module-shell{width:min(100%,1180px)!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+ .module-shell #skillBars .barline,.module-shell #levelBars .barline{
+  grid-template-columns:minmax(140px,190px) minmax(0,1fr) max-content!important;
+  column-gap:16px!important;
+ }
+}
+@media(max-width:420px){
+ #skillBars .barline,#levelBars .barline{
+  grid-template-columns:minmax(78px,104px) minmax(0,1fr) max-content!important;
+  column-gap:8px!important;
+ }
+ #skillBars .barline>b,#levelBars .barline>b{min-width:3em!important;font-size:12px!important}
+}
+
+/* PATHWAY desktop layout correction: stable lesson cards and chart columns. */
+@media (min-width: 701px) {
+  .module-shell {
+    width: min(100%, 1180px) !important;
+    max-width: 1180px !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .course-grid.level-view {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    grid-auto-rows: minmax(160px, auto) !important;
+    align-items: stretch !important;
+    align-content: start !important;
+    column-gap: 14px !important;
+    row-gap: 14px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .course-grid.level-view > .lesson-button {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 160px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .course-grid.level-view > .lesson-button .lesson-progress {
+    display: block !important;
+    flex: 0 0 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #skillBars, #levelBars {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #skillBars .barline, #levelBars .barline {
+    display: grid !important;
+    grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) minmax(4.5em, max-content) !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #skillBars .barline > span, #levelBars .barline > span {
+    min-width: 0 !important;
+    overflow-wrap: break-word !important;
+  }
+
+  #skillBars .barline .track, #levelBars .barline .track {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  #skillBars .barline > b, #levelBars .barline > b {
+    min-width: 4.5em !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+}
+
+/* Keep the two-column lesson layout readable on smaller screens. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .course-grid.level-view { column-gap: 10px !important; row-gap: 10px !important; }
+  .course-grid.level-view > .lesson-button { padding: 11px !important; }
+  #skillBars .barline, #levelBars .barline {
+    grid-template-columns: minmax(112px, 150px) minmax(0, 1fr) minmax(4em, max-content) !important;
+    gap: 9px !important;
+  }
+}
+
+/* PATHWAY unified viewport and content alignment: shared by the home, level and lesson views. */
+html,html body{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  overflow-x:hidden!important;
+}
+html body{
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  position:fixed!important;
+  inset:0!important;
+  padding:12px clamp(12px,2vw,24px) calc(12px + env(safe-area-inset-bottom))!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+}
+html body>.module-shell{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  width:min(100%,1180px)!important;
+  max-width:1180px!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  margin:0 auto!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+.module-shell>#globalBackButton{
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.module-shell>#courseGrid,
+.module-shell>#lessonDetail{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.module-shell>#courseGrid{
+  flex:1 1 0!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  align-content:start!important;
+}
+.module-shell>#courseGrid.level-view{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+}
+.module-shell>#courseGrid>*{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.module-shell>#lessonDetail.open{
+  display:block!important;
+  flex:1 1 0!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  margin:0!important;
+}
+.module-shell>#lessonDetail>*{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.module-shell .lesson-button,
+.module-shell .lesson-card{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:700px){
+  html body{padding-left:12px!important;padding-right:12px!important}
+  .module-shell>#courseGrid.level-view{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:10px!important;
+    row-gap:10px!important;
+  }
+}
+@media(max-width:380px){
+  .module-shell>#courseGrid.level-view{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+
+/* Revealable Turkish translations in A1/A2 lesson examples */
+.sentence-translation-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:8px}.sentence-translation-row .sentence-tr{margin:0}.translation-toggle{border:1px solid var(--line,#53647f);border-radius:8px;background:transparent;color:inherit;padding:6px 11px;font:inherit;font-size:.88em;cursor:pointer}.translation-toggle:focus-visible{outline:2px solid var(--accent,#8fb5e8);outline-offset:2px}
+
+/* The three A1/A2 lesson stages are sibling windows; no outer frame is added. */
+.lesson-explanation-window,.lesson-examples-window,.quiz{box-sizing:border-box;margin:14px 0;padding:16px;border:1px solid #52627e;border-radius:14px;background:linear-gradient(145deg,#252f46,#171e2c);box-shadow:0 7px 20px rgba(0,0,0,.16)}
+.lesson-explanation-window>h3,.lesson-examples-window>h3,.quiz>h3{margin:0 0 13px;color:#f5f7ff;font-size:17px;line-height:1.35}
+.lesson-explanation-window>p,.lesson-examples-window>p,.quiz>p{line-height:1.7}
+html body>.module-shell>#globalBackButton,
+html body>.module-shell>#courseGrid,
+html body>.module-shell>#lessonDetail{
+  position:relative!important;
+  z-index:1!important;
+}
+
+
+
+
+/* Compact Pathway location row with matching pill badges */
+.pathway-context-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-start;gap:8px;width:max-content;max-width:100%;min-height:34px;margin:0 2px;padding:0 2px;box-sizing:border-box}
+.pathway-context-bar .pathway-context-badge{display:inline-flex;flex:0 0 auto!important;align-items:center;justify-content:center;width:max-content!important;min-width:0!important;max-width:fit-content!important;min-height:27px;padding:3px 10px;box-sizing:border-box;border:1px solid #7186a8;border-radius:999px;background:#263956;color:#e7efff;font-size:12px;font-weight:850;letter-spacing:.03em;line-height:1.1;text-align:center;white-space:nowrap}
+@media(max-width:370px){.pathway-context-bar{min-height:32px;gap:6px}.pathway-context-bar .pathway-context-badge{min-height:25px;padding:3px 8px;font-size:11px}}
+.pathway-context-bar a.pathway-context-badge{color:#e7efff;text-decoration:none;cursor:pointer}
+.pathway-context-bar a.pathway-context-badge:focus-visible{outline:2px solid #b8ceff;outline-offset:3px}
+
+
+/* A1 four-skill tasks: each skill has its own clearly separated workspace. */
+.four-skill-practice{display:grid;gap:14px;margin-top:16px}
+.four-skill-practice>.skill-task{margin:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(24,39,63,.18)}
+.four-skill-practice>.skill-task>h4{margin:0 0 10px;font-size:1rem}
+.four-skill-practice .skill-question{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:9px;background:rgba(24,39,63,.16)}
+.four-skill-practice .skill-question button{margin:4px 0}
+.four-skill-practice .skill-answer{margin:8px 0 0;padding:8px;border-left:3px solid var(--accent);line-height:1.5}
+.four-skill-practice .skill-focus{color:var(--muted);line-height:1.5}
+.four-skill-practice .listening-workshop .skill-transcript[hidden]{display:none!important}
+
+
+.teaching-term{font-weight:750;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.16em;}
+
+
+/* Öğretmen anlatımı: her alt konu ayrı ve okunabilir bir anlatım akışı olarak görünür. */
+.lesson-topic-explanation{margin:0 0 20px;padding:0 0 16px;border-bottom:1px solid rgba(160,180,210,.2)}
+.lesson-topic-explanation:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.lesson-topic-explanation>h4{margin:0 0 10px;font-size:1.02rem;font-weight:750;line-height:1.45}
+.lesson-topic-explanation p{margin:0 0 10px;line-height:1.78}
+.lesson-topic-explanation p:last-child{margin-bottom:0}
+.lesson-topic-explanation p.formula{padding:9px 12px;border-left:3px solid var(--accent,#9ab6df);border-radius:0 8px 8px 0;background:rgba(120,150,190,.09)}
+.teaching-term{font-weight:750;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.16em}
+
+/* Mobile controls: minimum 44px touch targets for reliable tapping. */
+.speak-button{min-width:44px;min-height:44px;touch-action:manipulation}
+.translation-toggle{min-width:44px;min-height:44px;touch-action:manipulation}
+
+
+
+/* Pathway level landing: right-align the live page label and close the gap to the lesson grid. */
+body.pathway-page .pathway-back-rail{
+  margin-bottom:0!important;
+}
+body.pathway-page .pathway-rail-actions{
+  width:100%!important;
+  justify-content:flex-end!important;
+}
+body.pathway-page .pathway-rail-status{
+  display:block!important;
+  margin-left:auto!important;
+  text-align:right!important;
+}
+body.pathway-page .module-shell #courseGrid{
+  margin-top:0!important;
+}
+
+/* Pathway level landing: right-align the live page label and close the gap to the lesson grid. */
+body.pathway-page .pathway-back-rail{margin-bottom:0!important}
+body.pathway-page .pathway-rail-actions{width:100%!important;justify-content:flex-end!important}
+body.pathway-page .pathway-rail-status{display:block!important;margin-left:auto!important;text-align:right!important}
+body.pathway-page .module-shell #courseGrid{margin-top:0!important}
+
+
+
+
+/* PATHWAY: exact 5.66px from the logo's lower edge to the level-window top border.
+   The “Seviyeler” label occupies that narrow gap without adding another layout row. */
+body.pathway-page > .lingua-site-logo{
+  margin-bottom:8px!important;
+}
+body.pathway-page > .pathway-back-rail{
+  position:relative!important;
+  flex:0 0 0!important;
+  width:100%!important;
+  height:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  z-index:3!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-actions{
+  position:absolute!important;
+  inset:0 0 auto 0!important;
+  display:block!important;
+  width:100%!important;
+  height:0!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-status{
+  position:absolute!important;
+  top:-8px!important;
+  right:14px!important;
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:10px!important;
+  line-height:8px!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+body.pathway-page > .pathway-back-rail #globalBackButton{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+}
+body.pathway-page .module-shell > #courseGrid.level-view{
+  margin-top:0!important;
+  padding-top:8px!important;
+  align-content:start!important;
+}
+
+/* Lesson view: exact 8px above and below a 38px back button.
+   The level/home layout is intentionally untouched. */
+body.pathway-page.is-lesson-view > .pathway-back-rail{
+  flex:0 0 38px!important;
+  height:38px!important;
+  min-height:38px!important;
+  margin:0 0 8px!important;
+  padding:0!important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-actions{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:100%!important;
+  height:38px!important;
+  min-height:38px!important;
+  overflow:visible!important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-status{
+  display:none!important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton{
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;
+  right:auto!important;
+  display:inline-flex!important;
+  flex:0 0 38px!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:38px!important;
+  height:38px!important;
+  max-height:38px!important;
+  margin:0!important;
+}
+
+
+/* PATHWAY lesson-only layout: supersedes legacy 58px global-back rules. */
+body.pathway-page.is-lesson-view > .lingua-site-logo {
+  margin-bottom: 8px !important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail {
+  flex: 0 0 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-actions {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  overflow: visible !important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-status {
+  display: none !important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 38px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  max-height: 38px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}

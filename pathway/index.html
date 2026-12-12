@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101827">
 <meta name="description" content="PATHWAY — Seviyelere göre İngilizce dersleri, örnekler, alıştırmalar ve testlerle adım adım öğrenme.">
 <title>PATHWAY | English Learning Platform</title>
-<link rel="stylesheet" href="./css/app.css?v=44">
+<link rel="stylesheet" href="./css/app-current.css?v=1">
 <link rel="stylesheet" href="../css/theme.css?v=55">
 <link rel="stylesheet" href="../css/desktop-adaptation.css?v=9">
 <style>
@@ -21,6 +21,13 @@
 .pathway-back-rail .return-corner-left{top:8px;left:7px}
 .pathway-back-rail .return-corner-right{right:7px;bottom:8px}
 @media(max-width:370px){.pathway-back-rail{gap:5px;padding:0 4px}.pathway-rail-name{font-size:11px}.pathway-rail-status{font-size:10px}.pathway-back-rail .global-back{padding:5px 11px!important;font-size:11px!important}}
+
+/* Lesson view: exact 8px + 38px + 8px rail geometry. */
+body.pathway-page.is-lesson-view > .lingua-site-logo{margin-bottom:8px!important}
+body.pathway-page.is-lesson-view > .pathway-back-rail{flex:0 0 38px!important;height:38px!important;min-height:38px!important;margin:0 0 8px!important;padding:0!important}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-actions{position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;width:100%!important;height:38px!important;min-height:38px!important}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-status{display:none!important}
+body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton{position:relative!important;inset:auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:auto!important;min-width:0!important;min-height:38px!important;height:38px!important;max-height:38px!important;margin:0!important}
 </style>
 </head>
 <body class="module-page pathway-page">
