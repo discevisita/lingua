@@ -279,7 +279,7 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
   ]) assert.ok(standard.includes(requirement), "A1 quality standard is missing: " + requirement);
   assert.match(curriculum, /A1 quality gate — normative standard/);
   assert.match(curriculum, /exactly three sibling windows/);
-  assert.match(curriculum, /77 lesson records/);
+  assert.match(curriculum, /78 lesson records/);
   assert.doesNotMatch(curriculum, /A2 work is blocked/);
   const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "A1 teaching order must be explicit");
@@ -301,9 +301,9 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
     counts[level] = ids.length;
   }
-  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 17, b2: 18 });
-  assert.match(curriculum, /77 active lesson records/);
-  assert.match(curriculum, /20 A1, 22 A2, 17 B1 and 18 B2/);
+  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 18, b2: 18 });
+  assert.match(curriculum, /78 active lesson records/);
+  assert.match(curriculum, /20 A1, 22 A2, 18 B1 and 18 B2/);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
@@ -531,7 +531,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 20, A2: 22, B1: 17, B2: 18 };
+  const expectedCounts = { A1: 20, A2: 22, B1: 18, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -565,7 +565,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 77, "unexpected total lesson count; review all CEFR levels");
+  assert.equal(data.lessons.length, 78, "unexpected total lesson count; review all CEFR levels");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
@@ -2511,8 +2511,8 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   const lessonBlock = app.match(/const b1TopicLessons=(\[[\s\S]*?\]);\nlessons\.splice/);
   assert.ok(lessonBlock, "B1 lesson records must be a literal, reviewable list");
   const b1Lessons = JSON.parse(lessonBlock[1]);
-  assert.equal(b1Lessons.length, 17, "B1 must contain exactly the 17 approved lesson headings");
-  assert.equal(new Set(b1Lessons.map(lesson => lesson.id)).size, 17, "B1 lesson IDs must be unique");
+  assert.equal(b1Lessons.length, 18, "B1 must contain exactly the 18 approved lesson headings");
+  assert.equal(new Set(b1Lessons.map(lesson => lesson.id)).size, 18, "B1 lesson IDs must be unique");
   assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.units.length >= 1 && lesson.topics.length === 1 && lesson.topics[0] === lesson.title));
   assert.ok(b1Lessons.every(lesson => lesson.quiz.length >= 2 && lesson.examples.length >= 3));
   assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
@@ -2744,7 +2744,7 @@ test("All 22 A2 core lessons meet the 15-example and 15-question standard", () =
   }
 });
 
-test("All 17 active B1 lessons meet the minimum practice-content standard", () => {
+test("All 18 active B1 lessons meet the minimum practice-content standard", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const b1TopicLessons=");
   assert.ok(assignment >= 0);
@@ -2764,8 +2764,8 @@ test("All 17 active B1 lessons meet the minimum practice-content standard", () =
   }
   assert.ok(end > start, "active B1 lesson data must be a valid JSON array");
   const lessons = JSON.parse(app.slice(start, end + 1));
-  assert.equal(lessons.length, 17, "B1 must retain exactly 17 approved lesson headings");
-  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 17, "B1 lesson IDs must remain unique");
+  assert.equal(lessons.length, 18, "B1 must retain exactly 18 approved lesson headings");
+  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 18, "B1 lesson IDs must remain unique");
   for (const lesson of lessons) {
     const examples = (lesson.units || []).flatMap(unit => unit.x || []);
     const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
@@ -3030,7 +3030,7 @@ test("Pathway lesson practice standard is met by the active third B1 lesson", ()
   assert.match(curriculum, /en az 15 soru/);
 });;
 
-test("All 17 active B1 lessons meet the minimum 15-example and 15-question standard", () => {
+test("All 18 active B1 lessons meet the minimum 15-example and 15-question standard", () => {
   const app = read("pathway/js/app.js");
   const assignment = app.indexOf("const b1TopicLessons=");
   assert.ok(assignment >= 0, "active B1 lesson data must exist");
@@ -3050,7 +3050,7 @@ test("All 17 active B1 lessons meet the minimum 15-example and 15-question stand
   }
   assert.ok(end > start, "active B1 lesson array must be valid JSON");
   const lessons = JSON.parse(app.slice(start, end + 1));
-  assert.equal(lessons.length, 17, "the approved 17 B1 headings must remain separate lessons");
+  assert.equal(lessons.length, 18, "the approved 18 B1 headings must remain separate lessons");
   for (const lesson of lessons) {
     const examples = (lesson.units || []).flatMap(unit => unit.x || []);
     const questions = [...(lesson.quiz || []), ...(lesson.review || [])];
@@ -3096,7 +3096,7 @@ test("All B1 lessons render each subtopic, separate teaching paragraphs, example
   }
   assert.ok(end > start, "B1 lesson data must be valid JSON");
   const lessons = JSON.parse(app.slice(start, end + 1));
-  assert.equal(lessons.length, 17);
+  assert.equal(lessons.length, 18);
   for (const lesson of lessons) {
     assert.ok(!("summary" in lesson), lesson.id + " must not retain unused summary data");
     assert.ok(lesson.units.length > 0);
@@ -3296,11 +3296,11 @@ test("B1 lesson content uses neutral American English rather than British-specif
 });
 
 
-test("B1 curriculum retains 17 complete lessons with audited examples and balanced end tests", () => {
+test("B1 curriculum retains 18 complete lessons with audited examples and balanced end tests", () => {
   const lessons = readAssignedArrayForB1(read("pathway/js/app.js"));
-  assert.equal(lessons.length, 17, "B1 must retain the 17 approved lesson records");
+  assert.equal(lessons.length, 18, "B1 must retain the 18 approved lesson records");
   const ids = lessons.map(lesson => lesson.id);
-  assert.equal(new Set(ids).size, 17, "B1 lesson IDs must remain unique");
+  assert.equal(new Set(ids).size, 18, "B1 lesson IDs must remain unique");
 
   const allExamples = [];
   for (const lesson of lessons) {

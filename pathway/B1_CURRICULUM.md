@@ -1,8 +1,8 @@
-# B1 Müfredatı — 17 derslik kesin yapı
+# B1 Müfredatı — 18 derslik kesin yapı
 
 ## Bağlayıcı kural
 
-Kullanıcının onayladığı B1 ana konu listesi **tam 17 başlıktan** oluşur. Pathway ana ekranındaki B1 kartına dokunulduğunda bu 17 ders doğrudan listelenir. Her başlık tek bir ders kartıdır; alt konular ayrı ders kartlarına bölünmez. İlişkili alt konular ilgili dersin konu anlatımı ve örneklerinde alt başlıklar olarak işlenir.
+Kullanıcının onayladığı B1 ana konu listesi **tam 18 başlıktan** oluşur. Pathway ana ekranındaki B1 kartına dokunulduğunda bu 18 ders doğrudan listelenir. Her başlık tek bir ders kartıdır; alt konular ayrı ders kartlarına bölünmez. İlişkili alt konular ilgili dersin konu anlatımı ve örneklerinde alt başlıklar olarak işlenir.
 
 ## B1 ders sıralaması
 
@@ -25,6 +25,7 @@ Kullanıcının onayladığı B1 ana konu listesi **tam 17 başlıktan** oluşur
 | 15 | Past Perfect Progressive |
 | 16 | Third Conditional |
 | 17 | Wishes in the Past |
+| 18 | Everyday English: Karıştırılan fiiller ve ifadeler |
 
 ## Ders içeriği standardı
 
@@ -61,3 +62,8 @@ Alt konu başlıkları dersin içinde açıklanabilir; fakat B1 ana ders listesi
 ## Koruma
 
 A1 ve A2'nin mevcut üç pencereli yapısı korunur. B2 müfredatı ve içeriği bu B1 düzenlemesinin kapsamı dışındadır; kullanıcı B2 konu listesini onayladığında aynı kalite standardı ayrıca uygulanır. B1 kartının ders sayısı aktif B1 kayıtlarından **17** olarak hesaplanır. B1 ders kimlikleri ve sıra dizisi tekil olmalıdır.
+
+
+## 18. Everyday English: Karıştırılan fiiller ve ifadeler
+
+Bu ders 12 alt konuyu ayrı konu anlatımı ve doğal Amerikan İngilizcesi örnekleriyle işler: Say/Tell/Speak/Talk; Look for/Find/Find out; Used to/Be used to/Get used to; Remember/Remind; Hope/Expect/Wait; Hear/Listen; Borrow/Lend; Miss/Lose; Make/Do; Still/Yet/Already; Too/Enough; Although/Despite/Even though. Her alt konu için iletişim amacı, kalıp, Türkçe konuşanların sık yaptığı hata ve kısa üretim görevi bulunur.
