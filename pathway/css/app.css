@@ -778,14 +778,50 @@ body.pathway-page .pathway-rail-status{display:block!important;margin-left:auto!
 body.pathway-page .module-shell #courseGrid{margin-top:0!important}
 
 
-/* Level landing: anchor the level cards closer to the bottom of the available panel. */
-body.pathway-page .module-shell > #courseGrid.level-view{
-  align-content:end!important;
-  grid-auto-rows:max-content!important;
-  padding-bottom:12px!important;
-}
 
-/* Keep the “Seviyeler” label out of the progress-line spacing adjustment. */
-body.pathway-page .module-shell > #courseGrid.level-view .lesson-progress{
-  transform:translateY(-5.66px)!important;
+
+/* PATHWAY level landing: keep the logo-to-window gap exact and place the level label in the window's slim top band. */
+body.pathway-page > .lingua-site-logo{
+  margin-bottom:5.66px!important;
+}
+body.pathway-page > .pathway-back-rail{
+  position:relative!important;
+  flex:0 0 0!important;
+  height:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  z-index:3!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-actions{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  width:100%!important;
+  height:0!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-status{
+  position:absolute!important;
+  top:0!important;
+  right:14px!important;
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:15px!important;
+  line-height:19px!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+body.pathway-page > .pathway-back-rail #globalBackButton{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+}
+body.pathway-page .module-shell > #courseGrid.level-view{
+  margin-top:5.66px!important;
+  padding-top:40px!important;
+  align-content:start!important;
 }
