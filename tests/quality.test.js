@@ -531,7 +531,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 20, A2: 22, B1: 17, B2: 18 };
+  const expectedCounts = { A1: 20, A2: 23, B1: 17, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -565,7 +565,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 77, "unexpected total lesson count; review all CEFR levels");
+  assert.equal(data.lessons.length, 78, "unexpected total lesson count; review all CEFR levels");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
@@ -2729,7 +2729,7 @@ test("All 22 A2 core lessons meet the 15-example and 15-question standard", () =
   }
   assert.ok(end > start);
   const lessons = JSON.parse(app.slice(start, end + 1));
-  for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04", "a2-core-05", "a2-core-06", "a2-core-07", "a2-core-08", "a2-core-09", "a2-core-10", "a2-core-11", "a2-core-12", "a2-core-13", "a2-core-14", "a2-core-15", "a2-core-16", "a2-core-17", "a2-core-18", "a2-core-19", "a2-core-20", "a2-core-21", "a2-core-22"]) {
+  for (const id of ["a2-core-01", "a2-core-02", "a2-core-03", "a2-core-04", "a2-core-05", "a2-core-06", "a2-core-07", "a2-core-08", "a2-core-09", "a2-core-10", "a2-core-11", "a2-core-12", "a2-core-13", "a2-core-14", "a2-core-15", "a2-core-16", "a2-core-17", "a2-core-18", "a2-core-19", "a2-core-20", "a2-core-21", "a2-core-22", "a2-core-23"]) {
     const lesson = lessons.find(item => item.id === id);
     assert.ok(lesson, id + " must remain an A2 lesson");
     const examples = (lesson.units || []).flatMap(unit => unit.x || []);
