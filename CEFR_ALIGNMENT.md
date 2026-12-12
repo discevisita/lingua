@@ -47,7 +47,7 @@ Do not infer a learner's overall CEFR level from a single grammar quiz or vocabu
 
 ## Verified baseline findings — 6 December 2026
 
-- PATHWAY currently contains **82 active lesson records**: 20 A1, 22 A2, 22 B1 and 18 B2. This count is based on unique source lesson IDs after the Stage 2 update; earlier 11-, 36- and 62-record snapshots are historical and superseded.
+- PATHWAY currently contains **82 active lesson records**: 20 A1, 22 A2, 23 B1 and 18 B2. This count is based on unique source lesson IDs after the Stage 2 update; earlier 11-, 36- and 62-record snapshots are historical and superseded.
 - Every active lesson has an observable communicative goal. These are editorial can-do summaries, not official Council of Europe descriptor quotations or independent certification.
 - A1 has dedicated reading/listening and writing/speaking practice modules; A2, B1 and B2 also include integrated skill practice. The four-skill assessment remains incomplete because tasks are not yet separately scored against validated performance rubrics. Browser text-to-speech is synthetic speech, not authentic recorded audio.
 - CONTEXT currently has 100 level-tagged story records in the A2/B1 bands: 74 A2 and 26 B1. A1 and B2 coverage remains a gap for full-pathway alignment.
@@ -106,7 +106,7 @@ Each new unit uses the existing structured lesson format and includes a communic
 
 ## Stage 2 curriculum verification — 6 December 2026
 
-- Active PATHWAY records: 82 total (A1 20, A2 22, B1 22, B2 18); no duplicate lesson IDs found.
+- Active PATHWAY records: 83 total (A1 20, A2 22, B1 23, B2 18); no duplicate lesson IDs found.
 - Every active record has a communicative goal, teaching content and a formative assessment source.
 - All 20 A1, 22 A2, 22 B1 and 18 B2 lesson IDs are covered exactly once by their corresponding teaching-order array.
 - A1 now has explicit reading/listening and writing/speaking modules. The listening practice uses US-English text-to-speech for short dialogues; it is not a substitute for authentic recordings or validated listening assessment.
@@ -115,3 +115,8 @@ Each new unit uses the existing structured lesson format and includes a communic
 - A2 has planned spiral revisits of modals, quantifiers, future forms and Present Perfect. Some structures (basic relative clauses, reported statements and passive voice) are introductory A2 exposure and must remain bounded by simple tasks; more complex control is developed at B1.
 - CEFR level alignment is based on communicative task demand and can-do performance, not grammar labels alone. This is a repository-level curriculum audit, not independent CEFR certification or a complete human/native-speaker proofread.
 - Four-skill assessment with separate rubrics, authentic listening evidence, and in-browser regression testing remain outstanding.
+
+
+### 12 December 2026 — B1 usage contrasts
+- Added “Günlük İngilizcede Karıştırılan Kullanımlar” with twelve requested everyday contrasts and a 15-item formative quiz/review.
+- B1 teaching order now includes the new lesson at its end; existing IDs and learner progress identifiers are preserved.
