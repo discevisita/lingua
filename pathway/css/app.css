@@ -827,3 +827,8 @@ body.pathway-page .module-shell > #courseGrid.level-view{
   padding-top:8px!important;
   align-content:start!important;
 }
+
+/* Lesson view: move the back/status row toward the logo so its upper gap matches the small gap below the button. */
+body.pathway-page > .pathway-back-rail .pathway-rail-actions{
+  top:-38px!important;
+}
