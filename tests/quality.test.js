@@ -301,9 +301,9 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
     counts[level] = ids.length;
   }
-  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 17, b2: 18 });
-  assert.match(curriculum, /77 active lesson records/);
-  assert.match(curriculum, /20 A1, 22 A2, 17 B1 and 18 B2/);
+  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 18, b2: 18 });
+  assert.match(curriculum, /78 active lesson records/);
+  assert.match(curriculum, /20 A1, 22 A2, 18 B1 and 18 B2/);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
@@ -531,7 +531,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 20, A2: 22, B1: 17, B2: 18 };
+  const expectedCounts = { A1: 20, A2: 22, B1: 18, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -2511,8 +2511,8 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   const lessonBlock = app.match(/const b1TopicLessons=(\[[\s\S]*?\]);\nlessons\.splice/);
   assert.ok(lessonBlock, "B1 lesson records must be a literal, reviewable list");
   const b1Lessons = JSON.parse(lessonBlock[1]);
-  assert.equal(b1Lessons.length, 17, "B1 must contain exactly the 17 approved lesson headings");
-  assert.equal(new Set(b1Lessons.map(lesson => lesson.id)).size, 17, "B1 lesson IDs must be unique");
+  assert.equal(b1Lessons.length, 18, "B1 must contain exactly the 18 approved lesson headings");
+  assert.equal(new Set(b1Lessons.map(lesson => lesson.id)).size, 18, "B1 lesson IDs must be unique");
   assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.units.length >= 1 && lesson.topics.length === 1 && lesson.topics[0] === lesson.title));
   assert.ok(b1Lessons.every(lesson => lesson.quiz.length >= 2 && lesson.examples.length >= 3));
   assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
@@ -4116,4 +4116,15 @@ test("Context stories 101–110 prioritize everyday expressions and preserve ten
     for (const term of excluded[i]) assert.ok(!terms.some(item => item.toLowerCase() === term.toLowerCase()), "Over-basic card retained: " + term);
     assert.equal(story.questions.length, 10, "Story " + (i + 101) + " must retain ten questions");
   });
+});
+
+
+test("B1 everyday usage contrasts lesson covers all twelve selected topics", () => {
+ const app = read("pathway/js/app.js");
+ const assignment = app.indexOf("const b1TopicLessons=");
+ const start = app.indexOf("[", assignment); let depth=0, quote=null, escaped=false, end=-1;
+ for(let i=start;i<app.length;i++){const ch=app[i];if(quote){if(escaped)escaped=false;else if(ch==="\\\\")escaped=true;else if(ch===quote)quote=null;}else if(ch===\'"\'||ch===\'\\\'\'||ch===\'`\')quote=ch;else if(ch==="[")depth++;else if(ch==="]"&&--depth===0){end=i;break;}}
+ const lesson=JSON.parse(app.slice(start,end+1)).find(item=>item.id==="b1-13");
+ assert.ok(lesson); assert.equal(lesson.units.length,12); assert.equal(lesson.quiz.length+lesson.review.length,15);
+ for(const topic of ["Say vs. Tell vs. Speak vs. Talk","Look for vs. Find vs. Find out","Used to vs. Be used to vs. Get used to","Remember vs. Remind","Hope vs. Expect vs. Wait","Hear vs. Listen","Borrow vs. Lend","Miss vs. Lose","Make vs. Do","Still vs. Yet vs. Already","Too vs. Enough","Although vs. Despite vs. Even though"]) assert.ok(lesson.units.some(unit=>unit.topic===topic));
 });
