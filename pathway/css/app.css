@@ -828,7 +828,35 @@ body.pathway-page .module-shell > #courseGrid.level-view{
   align-content:start!important;
 }
 
-/* Lesson view: move the back/status row toward the logo so its upper gap matches the small gap below the button. */
-body.pathway-page > .pathway-back-rail .pathway-rail-actions{
-  top:-38px!important;
+/* Lesson view: reserve a real header row between logo and lesson panel.
+   Keep the level-list view compact; only the open lesson gets the balanced back-button spacing. */
+body.pathway-page.is-lesson-view > .pathway-back-rail{
+  flex:0 0 42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  margin:0 0 8px!important;
+  padding:0!important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-actions{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  overflow:visible!important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-status{
+  display:none!important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton{
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;
+  right:auto!important;
+  min-height:38px!important;
+  max-height:38px!important;
+  margin:0!important;
 }

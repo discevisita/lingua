@@ -1166,6 +1166,7 @@ function syncGlobalBack(){
  const button=$("globalBackButton"),label=$("globalBackLabel"),pageLabel=$("pathwayPageLabel");
  if(!button||!label)return;
  const currentLesson=activeLesson?lessons.find(x=>x.id===activeLesson):null;
+ document.body.classList.toggle("is-lesson-view",!!activeLesson);
  if(pageLabel){
   if(currentLesson){const sameLevel=lessons.filter(x=>x.level===currentLesson.level);pageLabel.textContent=currentLesson.level+"-"+(sameLevel.findIndex(x=>x.id===currentLesson.id)+1);}
   else if(selectedLevel){pageLabel.textContent=selectedLevel;}
