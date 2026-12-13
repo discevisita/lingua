@@ -1383,3 +1383,34 @@ html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom
 
 /* Slightly heavier left arrow on both lesson return bars. */
 html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return .return-copy::first-letter{-webkit-text-stroke:1.5px currentColor;font-weight:900;}
+
+
+/* FINAL Pathway lesson return-bar standard: identical square navy bars, correct spacing and persistent top control. */
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top,
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back{
+ display:flex!important;align-items:center!important;
+ width:100%!important;height:45px!important;min-height:45px!important;max-height:45px!important;
+ box-sizing:border-box!important;padding:6px 13px!important;
+ border:1px solid #7186A8!important;border-radius:0!important;
+ background:#17243D!important;color:#F5F7FF!important;
+ font-size:14px!important;font-weight:850!important;line-height:1.2!important;
+ box-shadow:none!important;visibility:visible!important;opacity:1!important;
+}
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top{
+ position:sticky!important;top:0!important;z-index:100!important;
+ justify-content:space-between!important;margin:0 0 3px!important;
+}
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back{
+ position:relative!important;inset:auto!important;transform:none!important;
+ justify-content:flex-start!important;flex:0 0 45px!important;margin:3px 0 0!important;
+}
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top .lesson-return-code{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;margin:0 0 0 auto!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:#F5F7FF!important;font-size:14px!important;font-weight:850!important;
+ line-height:1.2!important;white-space:nowrap!important;
+}
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return .return-copy::first-letter{
+ -webkit-text-stroke:1.5px currentColor;font-weight:900;
+}
