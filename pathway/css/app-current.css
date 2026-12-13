@@ -1317,3 +1317,14 @@ body.pathway-page .module-shell #courseGrid.level-view > .lesson-button p{
   padding:0 9px 5px!important;
  }
 }
+
+/* Final PATHWAY grid alignment: override legacy 12px inset so cards exactly match logo edges. */
+html body.pathway-page.is-level-list-view .module-shell>#courseGrid.level-view{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:0 0 20px!important;
+ box-sizing:border-box!important;
+}
+html body.pathway-page.is-level-list-view .module-shell>#courseGrid.level-view>.lesson-button{
+ min-width:0!important;max-width:100%!important;width:100%!important;
+ box-sizing:border-box!important;margin:0!important;
+}
