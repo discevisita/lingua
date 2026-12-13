@@ -1997,7 +1997,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(sw,/lingua-platform-v297/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=24/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=39/);
-  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=10/);
+  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=11/);
 });
 
 
@@ -4139,7 +4139,7 @@ test("Pathway level cards omit progress data and use the compact unframed layout
  assert.doesNotMatch(levelHome,/completed|pct|lesson-progress|\.meta|\.status/);
  assert.match(css,/courseGrid\.level-view\{[\s\S]*?border:0!important;border-radius:0!important;background:transparent!important/);
  assert.match(css,/\.level-card\{\s*min-height:119px!important/);
- assert.match(css,/\.course-grid\.level-view > \.lesson-button\{\s*min-height:144px!important/);
+ assert.match(css,/#courseGrid\.level-view > \.lesson-button\{\s*min-height:144px!important/);
  assert.match(css,/lesson-return\.top,[\s\S]*?height:45px!important;min-height:45px!important;max-height:45px!important/);
  assert.match(css,/border-radius:0!important/);
 });
