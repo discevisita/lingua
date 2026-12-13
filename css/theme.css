@@ -301,3 +301,40 @@ html body.module-page .module-shell .course-grid.level-view > .lesson-card,
 html body.module-page .module-shell .detail.open {
   border-radius: 0 !important;
 }
+
+
+/* GLOBAL MOBILE VIEWPORT LOCK — prevent iOS Safari pull-to-refresh/rubber-band
+   from dragging the application frame or separating the logo from page content. */
+html{
+  overscroll-behavior:none!important;
+  overscroll-behavior-y:none!important;
+  -webkit-text-size-adjust:100%;
+}
+html body.home-page,
+html body.module-page{
+  position:fixed!important;
+  inset:0!important;
+  width:100%!important;
+  height:100svh!important;
+  min-height:0!important;
+  max-height:100svh!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+  overscroll-behavior-y:none!important;
+  touch-action:pan-y!important;
+}
+html body.home-page .home-shell,
+html body.module-page .module-shell,
+html body.lexis-page>main.module-shell{
+  overscroll-behavior:none!important;
+  overscroll-behavior-y:none!important;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y!important;
+}
+html body.module-page .detail,
+html body.module-page .course-grid,
+html body.module-page .course-grid.level-view{
+  overscroll-behavior:none!important;
+  overscroll-behavior-y:none!important;
+  touch-action:pan-y!important;
+}
