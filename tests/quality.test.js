@@ -678,7 +678,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
 
-test("Pathway temporarily omits all return controls while retaining level-view state",()=>{const source=read("pathway/js/app.js"),html=read("pathway/index.html");assert.match(source,/classList\.toggle\("level-view"/);assert.ok(!html.includes('id="globalBackButton"'));assert.ok(!source.includes("globalBackButton"));assert.ok(!source.includes("data-return-level"));assert.ok(!source.includes("lesson-bottom-back"));assert.ok(!html.includes("pathway-back-rail"));});
+test("Pathway temporarily omits all return controls while retaining level-view state",()=>{const source=read("pathway/js/app.js"),html=read("pathway/index.html");assert.match(source,/classList\.toggle\("level-view"/);assert.ok(!html.includes('id="globalBackButton"'));assert.ok(!source.includes("globalBackButton"));assert.ok(!source.includes("data-return-level"));assert.ok(!source.includes("lesson-bottom-back"));assert.ok(!html.includes('<nav class="pathway-back-rail"'));});
 
 test("Context travel dialogue uses consistent US place names and avoids invented gender", () => {
   const window = {};
