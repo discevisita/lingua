@@ -202,8 +202,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok(sw.includes("lingua-platform-v315"));
-  assert.ok(sw.includes("./pathway/css/app-current.css?v=16"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=108"));
+  assert.ok(sw.includes("./pathway/css/app-current.css?v=25"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=114"));
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -2008,7 +2008,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(sw,/lingua-platform-v315/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=24/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=39/);
-  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=15/);
+  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=25/);
 });
 
 
@@ -2533,7 +2533,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(html.includes("./js/app.js?v=114"));
   assert.ok(sw.includes("lingua-platform-v315"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=108"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=114"));
 });
 
 
