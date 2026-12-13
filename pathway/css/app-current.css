@@ -1381,4 +1381,4 @@ html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom
 }
 
 /* Slightly heavier left arrow on both lesson return bars. */
-html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return .return-copy::first-letter{-webkit-text-stroke:1px currentColor;font-weight:900;}
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return .return-copy::first-letter{-webkit-text-stroke:1.5px currentColor;font-weight:900;}
