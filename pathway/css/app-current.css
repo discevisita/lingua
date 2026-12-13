@@ -1317,3 +1317,24 @@ body.pathway-page .module-shell #courseGrid.level-view > .lesson-button p{
   padding:0 9px 5px!important;
  }
 }
+
+/* PATHWAY lesson-list alignment: match the logo width and homepage's 3px logo gap. */
+html body.pathway-page.is-level-list-view > .lingua-site-logo,
+html body.pathway-page.is-lesson-view > .lingua-site-logo{
+ margin-bottom:3px!important;
+}
+html body.pathway-page.is-level-list-view > .module-shell,
+html body.pathway-page.is-lesson-view > .module-shell{
+ width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+}
+html body.pathway-page.is-level-list-view .module-shell > #courseGrid.level-view,
+html body.pathway-page.is-lesson-view .module-shell > #courseGrid.level-view{
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;padding:0 0 20px!important;
+ box-sizing:border-box!important;
+}
+html body.pathway-page.is-level-list-view .module-shell > #courseGrid.level-view > .lesson-button,
+html body.pathway-page.is-lesson-view .module-shell > #courseGrid.level-view > .lesson-button{
+ width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;
+ box-sizing:border-box!important;
+}
