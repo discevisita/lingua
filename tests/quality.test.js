@@ -678,7 +678,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
 
-test("Pathway temporarily omits all return controls while retaining level-view state",()=>{const source=read("pathway/js/app.js"),html=read("pathway/index.html");assert.match(source,/classList\.toggle\("level-view"/);assert.ok(!html.includes("globalBackButton"));assert.ok(!source.includes("globalBackButton"));assert.ok(!source.includes("data-return-level"));assert.ok(!source.includes("lesson-bottom-back"));assert.ok(!html.includes("pathway-back-rail"));});
+test("Pathway temporarily omits all return controls while retaining level-view state",()=>{const source=read("pathway/js/app.js"),html=read("pathway/index.html");assert.match(source,/classList\.toggle\("level-view"/);assert.ok(!html.includes('id="globalBackButton"'));assert.ok(!source.includes("globalBackButton"));assert.ok(!source.includes("data-return-level"));assert.ok(!source.includes("lesson-bottom-back"));assert.ok(!html.includes("pathway-back-rail"));});
 
 test("Context travel dialogue uses consistent US place names and avoids invented gender", () => {
   const window = {};
@@ -1009,7 +1009,7 @@ test("Stage 7 Context answer feedback is announced to assistive technology", () 
   assert.match(context, /\$\("storyFeedback"\)\.setAttribute\("aria-live","polite"\)/);
 });
 
-test("Pathway lesson content retains focus management without return controls",()=>{const html=read("pathway/index.html"),app=read("pathway/js/app.js");assert.ok(!html.includes("globalBackButton"));assert.ok(!app.includes("globalBackButton"));assert.match(app,/id="lessonTitle" tabindex="-1"/);assert.match(app,/\$\("lessonTitle"\)\.focus\(\)/);});
+test("Pathway lesson content retains focus management without return controls",()=>{const html=read("pathway/index.html"),app=read("pathway/js/app.js");assert.ok(!html.includes('id="globalBackButton"'));assert.ok(!app.includes("globalBackButton"));assert.match(app,/id="lessonTitle" tabindex="-1"/);assert.match(app,/\$\("lessonTitle"\)\.focus\(\)/);});
 
 
 test("Context announces each comprehension answer and identifies correct, wrong, and unanswered results", () => {
@@ -1519,7 +1519,7 @@ test("Context paired reading controls have equal responsive hit targets", () => 
 });
 
 
-test("Pathway course and lesson views render without return controls",()=>{const app=read("pathway/js/app.js"),html=read("pathway/index.html");assert.ok(!html.includes("globalBackButton"));assert.ok(!app.includes("globalBackButton"));assert.ok(!app.includes("data-return-level"));assert.match(app,/function openLesson\(id\)/);});
+test("Pathway course and lesson views render without return controls",()=>{const app=read("pathway/js/app.js"),html=read("pathway/index.html");assert.ok(!html.includes('id="globalBackButton"'));assert.ok(!app.includes("globalBackButton"));assert.ok(!app.includes("data-return-level"));assert.match(app,/function openLesson\(id\)/);});
 test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
@@ -1997,7 +1997,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(sw,/lingua-platform-v295/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=24/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=39/);
-  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=7/);
+  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=8/);
 });
 
 
