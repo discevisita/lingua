@@ -1168,3 +1168,61 @@ body.pathway-page.is-pathway-home-view > .lingua-site-logo{
 body.pathway-page.is-pathway-home-view .module-shell > #courseGrid{
   margin-top:0!important;padding-top:0!important;
 }
+
+/* PATHWAY level cards — match the supplied three-column reference design. */
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:184px!important;
+ row-gap:30px!important;column-gap:0!important;width:100%!important;max-width:100%!important;
+ margin:0!important;padding:0 0 24px!important;box-sizing:border-box!important;
+}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card{
+ display:grid!important;grid-template-columns:17% minmax(0,1fr) 22%!important;grid-template-rows:minmax(0,1fr)!important;
+ align-items:stretch!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ height:184px!important;min-height:184px!important;max-height:184px!important;
+ margin:0!important;padding:12px 0!important;box-sizing:border-box!important;overflow:hidden!important;
+ border:2px solid #9dbcf0!important;border-radius:0!important;background:linear-gradient(110deg,#10294b 0%,#172f50 100%)!important;
+ box-shadow:none!important;text-align:left!important;
+}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-card-code{
+ display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;
+ margin:16px 0!important;padding:0 8px!important;border-right:1px solid rgba(210,226,255,.9)!important;
+ color:#fff!important;font-size:clamp(36px,4.8vw,58px)!important;font-weight:850!important;line-height:1!important;
+}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-card-content{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;min-height:0!important;
+ padding:12px 36px!important;color:#f5f8ff!important;overflow-wrap:anywhere!important;
+}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-card-title{
+ display:block!important;margin:0 0 8px!important;padding:0!important;color:#fff!important;
+ font-size:clamp(20px,2.55vw,30px)!important;font-weight:850!important;line-height:1.15!important;
+}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-description{
+ display:block!important;margin:0!important;padding:0!important;color:#f0f4fc!important;
+ font-size:clamp(15px,1.9vw,22px)!important;font-weight:400!important;line-height:1.3!important;
+ overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-count{
+ display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;
+ margin:16px 0!important;padding:0 10px!important;border:0!important;border-left:1px solid rgba(210,226,255,.9)!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#fff!important;
+ font-size:clamp(17px,2.6vw,29px)!important;font-weight:850!important;line-height:1.15!important;white-space:nowrap!important;
+}
+@media(max-width:680px){
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid{grid-auto-rows:156px!important;row-gap:14px!important;padding-bottom:20px!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card{
+  grid-template-columns:72px minmax(0,1fr) 94px!important;height:156px!important;min-height:156px!important;max-height:156px!important;padding:8px 0!important;
+ }
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-card-code{margin:12px 0!important;padding:0 4px!important;font-size:34px!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-card-content{padding:8px 12px!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-card-title{margin-bottom:6px!important;font-size:16px!important;line-height:1.15!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-description{font-size:13px!important;line-height:1.25!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-count{margin:12px 0!important;padding:0 5px!important;font-size:15px!important}
+}
+@media(max-width:360px){
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card{grid-template-columns:62px minmax(0,1fr) 84px!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-card-code{font-size:30px!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-card-content{padding:7px 9px!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-card-title{font-size:15px!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-description{font-size:12px!important}
+ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-count{font-size:14px!important}
+}

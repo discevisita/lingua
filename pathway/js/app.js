@@ -1178,14 +1178,14 @@ function renderCourses(){
  if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level);
-   const description=level==="A1"
-    ?"Selamlaş, kendini tanıt ve günlük ihtiyaçlarını basit cümlelerle ifade et."
+   const content=level==="A1"
+    ?{title:"Başlangıç (Elementary)",description:"Temel dil bilgisi, günlük ifadeler ve basit iletişim."}
     :level==="A2"
-    ?"Rutinlerini, geçmiş deneyimlerini ve planlarını anlat; seyahat ve alışverişte iletişim kur."
+    ?{title:"Temel (Pre-Intermediate)",description:"Günlük yaşamda daha geniş konular, pratik iletişim ve temel yapılar."}
     :level==="B1"
-    ?"İş, eğitim ve sosyal yaşamda bağımsız iletişim kur; görüşlerini gerekçelendir."
-    :"Karmaşık konuları akıcı tartış; ayrıntılı görüş sun ve farklı bakış açılarını değerlendir.";
-   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="level-card-top"><span class="lesson-number">'+level+'</span><span class="pill level-count">'+group.length+' Ders</span></div><p class="level-description">'+description+'</p></button>';
+    ?{title:"Orta (Intermediate)",description:"Daha karmaşık konular, detaylı anlatım ve akıcı iletişim."}
+    :{title:"Orta Üstü (Upper-Intermediate)",description:"İleri düzey konular, daha doğal ve akıcı İngilizce kullanımı."};
+   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><span class="level-card-code">'+level+'</span><span class="level-card-content"><strong class="level-card-title">'+content.title+'</strong><span class="level-description">'+content.description+'</span></span><span class="level-count">'+group.length+' Ders</span></button>';
   }).join("");
   return;
  }
