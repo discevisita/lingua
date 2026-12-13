@@ -187,7 +187,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app-current.css?v=7"));
+  assert.ok(html.includes("./css/app-current.css?v=8"));
   assert.ok(html.includes("./js/app.js?v=107"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
@@ -202,7 +202,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok(sw.includes("lingua-platform-v294"));
-  assert.ok(sw.includes("./pathway/css/app-current.css?v=7"));
+  assert.ok(sw.includes("./pathway/css/app-current.css?v=8"));
   assert.ok(sw.includes("./pathway/js/app.js?v=107"));
 });
 
@@ -678,7 +678,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
 
-test("Pathway lesson navigation retains its header back control",()=>{const source=read("pathway/js/app.js"),html=read("pathway/index.html");assert.match(source,/classList\.toggle\("level-view"/);assert.ok(html.includes('id="globalBackButton"'));assert.ok(!html.includes('<nav class="pathway-back-rail"'));assert.ok(!html.includes('pathwayPageLabel'));assert.ok(source.includes('$("globalBackButton").addEventListener("click"'));});
+test("Pathway temporarily omits all return controls while retaining level-view state",()=>{const source=read("pathway/js/app.js"),html=read("pathway/index.html");assert.match(source,/classList\.toggle\("level-view"/);assert.ok(!html.includes("globalBackButton"));assert.ok(!source.includes("globalBackButton"));assert.ok(!source.includes("data-return-level"));assert.ok(!source.includes("lesson-bottom-back"));assert.ok(!html.includes("pathway-back-rail"));});
 
 test("Context travel dialogue uses consistent US place names and avoids invented gender", () => {
   const window = {};
@@ -875,7 +875,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
-  assert.ok(sw.includes("pathway/css/app-current.css?v=7"));
+  assert.ok(sw.includes("pathway/css/app-current.css?v=8"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -1009,7 +1009,7 @@ test("Stage 7 Context answer feedback is announced to assistive technology", () 
   assert.match(context, /\$\("storyFeedback"\)\.setAttribute\("aria-live","polite"\)/);
 });
 
-test("Pathway lesson content retains focus management and header back navigation",()=>{const html=read("pathway/index.html"),app=read("pathway/js/app.js");assert.ok(html.includes('id="globalBackButton"'));assert.ok(app.includes('$("globalBackButton").addEventListener("click"'));assert.match(app,/id="lessonTitle" tabindex="-1"/);assert.match(app,/\$\("lessonTitle"\)\.focus\(\)/);assert.match(app,/if\(returnTarget\)returnTarget\.focus\(\)/);});
+test("Pathway lesson content retains focus management without return controls",()=>{const html=read("pathway/index.html"),app=read("pathway/js/app.js");assert.ok(!html.includes("globalBackButton"));assert.ok(!app.includes("globalBackButton"));assert.match(app,/id="lessonTitle" tabindex="-1"/);assert.match(app,/\$\("lessonTitle"\)\.focus\(\)/);});
 
 
 test("Context announces each comprehension answer and identifies correct, wrong, and unanswered results", () => {
@@ -1519,7 +1519,7 @@ test("Context paired reading controls have equal responsive hit targets", () => 
 });
 
 
-test("Pathway course and lesson navigation works with its header back control",()=>{const app=read("pathway/js/app.js"),html=read("pathway/index.html");assert.ok(html.includes('id="globalBackButton"'));assert.ok(app.includes('$("globalBackButton").addEventListener("click"'));assert.match(app,/function openLesson\(id\)/);assert.match(app,/function closeLesson\(\)/);});
+test("Pathway course and lesson views render without return controls",()=>{const app=read("pathway/js/app.js"),html=read("pathway/index.html");assert.ok(!html.includes("globalBackButton"));assert.ok(!app.includes("globalBackButton"));assert.ok(!app.includes("data-return-level"));assert.match(app,/function openLesson\(id\)/);});
 test("Oxford 3000 expansion adds 225 complete bilingual cards and frequency-ranked priority", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
