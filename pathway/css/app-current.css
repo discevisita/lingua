@@ -1279,3 +1279,37 @@ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card
  body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-description{font-size:10px!important}
  body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card .level-count{font-size:11px!important}
 }
+
+/* PATHWAY lesson list: remove top whitespace, reduce card height by 20%, and align grid to logo width. */
+body.pathway-page .module-shell > #courseGrid.level-view{
+ width:calc(100% + 38px)!important;max-width:none!important;
+ margin-left:-19px!important;margin-right:0!important;
+ padding:0 0 12px!important;padding-top:0!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:115px!important;align-content:start!important;
+ column-gap:10px!important;row-gap:10px!important;
+}
+body.pathway-page .module-shell > #courseGrid.level-view > .lesson-button{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ height:115px!important;min-height:115px!important;max-height:115px!important;
+ padding:0 9px 8px!important;margin:0!important;box-sizing:border-box!important;
+ overflow:hidden!important;
+}
+body.pathway-page .module-shell > #courseGrid.level-view > .lesson-button > .lesson-top:first-child{
+ flex:0 0 22px!important;height:22px!important;min-height:22px!important;
+ margin:0!important;padding:0!important;
+}
+body.pathway-page .module-shell > #courseGrid.level-view > .lesson-button h3{
+ margin:4px 0 3px!important;font-size:15px!important;line-height:1.16!important;
+ -webkit-line-clamp:2!important;
+}
+body.pathway-page .module-shell > #courseGrid.level-view > .lesson-button p{
+ margin:0!important;font-size:10.5px!important;line-height:1.18!important;
+ -webkit-line-clamp:2!important;
+}
+@media(max-width:380px){
+ body.pathway-page .module-shell > #courseGrid.level-view{
+  width:calc(100% + 38px)!important;margin-left:-19px!important;
+  grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:115px!important;
+ }
+}
