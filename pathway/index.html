@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101827">
 <meta name="description" content="PATHWAY — Seviyelere göre İngilizce dersleri, örnekler, alıştırmalar ve testlerle adım adım öğrenme.">
 <title>PATHWAY | English Learning Platform</title>
-<link rel="stylesheet" href="./css/app-current.css?v=5">
+<link rel="stylesheet" href="./css/app-current.css?v=6">
 <link rel="stylesheet" href="../css/theme.css?v=55">
 <link rel="stylesheet" href="../css/desktop-adaptation.css?v=9">
 <style>
@@ -199,6 +199,58 @@ body.pathway-page .module-shell > #courseGrid{
   body.pathway-page > .pathway-back-rail #globalBackButton{
     min-height:29px!important;height:29px!important;max-height:29px!important;
     padding:4px 11px!important;font-size:12px!important;
+  }
+}
+
+
+/* Final shared Pathway header geometry: no logo gap, full-height flush Back control. */
+body.pathway-page > .lingua-site-logo{
+  margin-bottom:0!important;
+}
+body.pathway-page > .pathway-back-rail{
+  flex:0 0 48px!important;
+  height:48px!important;
+  min-height:48px!important;
+  margin:0 auto 6px!important;
+  padding:0 0 0 12px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-actions{
+  height:100%!important;
+  min-height:0!important;
+  align-items:stretch!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-status{
+  align-self:center!important;
+  font-size:15px!important;
+  line-height:1.2!important;
+}
+body.pathway-page > .pathway-back-rail #globalBackButton{
+  align-self:stretch!important;
+  flex:0 0 auto!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-height:48px!important;
+  margin:-1px -1px -1px 0!important;
+  padding:0 18px!important;
+  border:1px solid #7186A8!important;
+  border-right:0!important;
+  border-radius:0 13px 13px 0!important;
+  box-sizing:border-box!important;
+  line-height:1!important;
+}
+body.pathway-page > .pathway-back-rail #globalBackButton[hidden]{
+  display:none!important;
+}
+@media(max-width:370px){
+  body.pathway-page > .pathway-back-rail{
+    flex-basis:46px!important;height:46px!important;min-height:46px!important;
+    padding-left:10px!important;margin-bottom:5px!important;
+  }
+  body.pathway-page > .pathway-back-rail #globalBackButton{
+    height:46px!important;min-height:46px!important;max-height:46px!important;
+    padding:0 14px!important;font-size:12px!important;
   }
 }
 
