@@ -1351,6 +1351,7 @@ html body.pathway-page.is-lesson-view .module-shell > #lessonDetail.open{
  margin:0!important;padding:0!important;top:0!important;
 }
 html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top{
+ position:sticky!important;top:0!important;z-index:100!important;
  display:flex!important;align-items:center!important;justify-content:space-between!important;
  width:100%!important;height:45px!important;min-height:45px!important;max-height:45px!important;
  margin:0 0 3px!important;padding:6px 13px!important;box-sizing:border-box!important;
@@ -1371,8 +1372,14 @@ html body.pathway-page.is-lesson-view #lessonDetail.open > #lessonTopicContent{
 /* Bottom return control repeats the exact lesson-level bar only after the final lesson content. */
 html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back{
  position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;transform:none!important;
- display:flex!important;align-items:center!important;justify-content:space-between!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
  width:100%!important;height:45px!important;min-height:45px!important;max-height:45px!important;
  flex:0 0 45px!important;box-sizing:border-box!important;margin:3px 0 0!important;padding:6px 13px!important;
- border-radius:0!important;visibility:visible!important;opacity:1!important;
+ border:1px solid #7186A8!important;border-radius:0!important;
+ background:#17243D!important;color:#F5F7FF!important;
+ font-size:14px!important;font-weight:850!important;line-height:1.2!important;
+ box-shadow:none!important;visibility:visible!important;opacity:1!important;
 }
+
+/* Slightly heavier left arrow on both lesson return bars. */
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return .return-copy::first-letter{-webkit-text-stroke:1.5px currentColor;font-weight:900;}
