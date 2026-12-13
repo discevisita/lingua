@@ -7,7 +7,7 @@
 <meta name="description" content="PATHWAY — Seviyelere göre İngilizce dersleri, örnekler, alıştırmalar ve testlerle adım adım öğrenme.">
 <title>PATHWAY | English Learning Platform</title>
 <link rel="stylesheet" href="./css/app-current.css?v=6">
-<link rel="stylesheet" href="../css/theme.css?v=55">
+<link rel="stylesheet" href="../css/theme.css?v=56">
 <link rel="stylesheet" href="../css/desktop-adaptation.css?v=9">
 <style>
 .pathway-back-rail{width:min(100%,1180px);min-height:38px;margin:0 auto 4px;padding:0 clamp(4px,1vw,12px);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -254,6 +254,50 @@ body.pathway-page > .pathway-back-rail #globalBackButton[hidden]{
   }
 }
 
+
+/* FINAL UI geometry: square level/navigation windows, matched 48px rows,
+   text-only Back control, and one shared text inset for content windows. */
+body.pathway-page > .pathway-back-rail{
+  flex:0 0 48px!important;
+  height:48px!important;
+  min-height:48px!important;
+  margin:0 auto 6px!important;
+  padding:0 12px!important;
+  border-radius:0!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-actions{
+  height:100%!important;
+  min-height:0!important;
+  align-items:stretch!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-status{
+  align-self:center!important;
+  font-size:15px!important;
+  line-height:1.2!important;
+}
+body.pathway-page > .pathway-back-rail #globalBackButton{
+  align-self:stretch!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-height:48px!important;
+  margin:-1px -12px -1px 0!important;
+  padding:0 22px!important;
+  border-radius:0!important;
+  border-width:0 0 0 1px!important;
+  box-shadow:none!important;
+  font-size:14px!important;
+}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-status{display:none!important}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-actions{justify-content:flex-end!important}
+@media(max-width:370px){
+ body.pathway-page > .pathway-back-rail{flex-basis:46px!important;height:46px!important;min-height:46px!important}
+ body.pathway-page > .pathway-back-rail #globalBackButton{height:46px!important;min-height:46px!important;max-height:46px!important}
+}
+/* The shared 16px inset keeps text equally spaced from window borders. */
+body.pathway-page :is(.panel.detail,.lesson-explanation-window,.lesson-examples-window,.quiz){
+  padding:16px!important;
+}
+
 </style>
 </head>
 <body class="module-page pathway-page">
@@ -263,7 +307,6 @@ body.pathway-page > .pathway-back-rail #globalBackButton[hidden]{
  <div class="pathway-rail-actions">
   <span class="pathway-rail-status" id="pathwayPageLabel" aria-live="polite">Seviyeler</span>
   <button type="button" id="globalBackButton" class="global-back lingua-header-back" hidden>
-   <span class="return-corner return-corner-left" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span>
    <span id="globalBackLabel">Önceki sayfa</span>
   </button>
  </div>
