@@ -1366,3 +1366,13 @@ html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top .l
 html body.pathway-page.is-lesson-view #lessonDetail.open > #lessonTopicContent{
  margin:0!important;padding:0!important;
 }
+
+
+/* Bottom return control repeats the exact lesson-level bar only after the final lesson content. */
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back{
+ position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;transform:none!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;height:45px!important;min-height:45px!important;max-height:45px!important;
+ flex:0 0 45px!important;box-sizing:border-box!important;margin:3px 0 0!important;padding:6px 13px!important;
+ border-radius:0!important;visibility:visible!important;opacity:1!important;
+}
