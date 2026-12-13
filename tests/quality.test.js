@@ -311,7 +311,7 @@ test("A1 opens directly to its complete lesson list without an experimental unit
   assert.doesNotMatch(source, /a1UnitDefinitions\.map\(/);
   assert.doesNotMatch(source, /data-unit=/);
   assert.match(source, /const group=lessons\.map\(\(l,i\)=>\(\{l,i\}\)\)\.filter\(x=>x\.l\.level===selectedLevel\)/);
-  assert.match(source, /group\.length\+" ders"/);
+  assert.match(source, /group\.length\+' ders'/);
 });
 
 test("Pathway four-skill lesson interactions remain in source", () => {
