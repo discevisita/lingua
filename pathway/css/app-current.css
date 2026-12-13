@@ -1092,7 +1092,16 @@ body.pathway-page.is-pathway-home-view .module-shell #courseGrid > .level-card .
 }
 
 
-/* PATHWAY card colour standard: all card interiors match the A1 badge. */
-body.pathway-page .module-shell > #courseGrid > .lesson-button{
-  background:#293c58!important;
+/* PATHWAY labels: plain text on the standard card surface, without badge frames. */
+body.pathway-page .module-shell #courseGrid > .level-card .lesson-number,
+body.pathway-page .module-shell #courseGrid > .level-card .level-count,
+body.pathway-page .module-shell #courseGrid > .lesson-button:not(.level-card) .lesson-top .lesson-number,
+body.pathway-page .module-shell #courseGrid > .lesson-button:not(.level-card) .lesson-top .pill{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+  flex:0 0 auto!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:#dce7ff!important;font-size:15px!important;font-weight:850!important;line-height:1.2!important;
 }
+body.pathway-page .module-shell #courseGrid > .level-card .lesson-number{font-size:18px!important;}
+body.pathway-page .module-shell #courseGrid > .level-card .level-count{font-size:16px!important;}
