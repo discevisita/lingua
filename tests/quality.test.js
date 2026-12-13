@@ -4181,3 +4181,11 @@ test("Pathway lesson cards remove top inset, reduce height by 20%, and span logo
  assert.match(css,/height:115px!important;min-height:115px!important;max-height:115px!important/);
  assert.match(css,/\.lesson-top:first-child\{[\s\S]*?margin:0!important;padding:0!important/);
 });
+
+test("Pathway lesson grid has no horizontal inset and matches logo content width",()=>{
+ const html=read("pathway/index.html");
+ const css=read("pathway/css/app-current.css");
+ assert.match(html,/is-level-list-view \.module-shell > #courseGrid\.level-view\{\s*margin:0!important;padding:0 0 20px!important/);
+ assert.match(css,/Final PATHWAY grid alignment: override legacy 12px inset so cards exactly match logo edges/);
+ assert.match(css,/is-level-list-view \.module-shell>#courseGrid\.level-view\{[\s\S]*?margin:0!important;padding:0 0 20px!important/);
+});
