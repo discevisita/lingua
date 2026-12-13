@@ -908,3 +908,21 @@ body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton {
   margin: 0 !important;
   box-sizing: border-box !important;
 }
+
+
+/* Restored lesson navigation: preserve both return controls and reduce the bar height by 15%. */
+.lesson-return.top,
+.lesson-return.bottom.lesson-bottom-back{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  box-sizing:border-box!important;width:100%!important;height:49px!important;min-height:49px!important;max-height:49px!important;
+  flex:0 0 49px!important;padding:7px 13px!important;margin:0 0 10px!important;
+  border:1px solid #7186A8!important;border-radius:0!important;
+  background:#17243D!important;color:#F5F7FF!important;
+  font-size:14px!important;font-weight:850!important;line-height:1.2!important;
+  box-shadow:none!important;transform:none!important;
+}
+.lesson-return.top{position:sticky!important;top:0!important;z-index:40!important;justify-content:flex-start!important}
+.lesson-return.bottom.lesson-bottom-back{position:sticky!important;bottom:0!important;z-index:40!important;margin:14px 0 0!important}
+.lesson-return.top .return-copy,.lesson-bottom-back .bottom-back-label{display:block!important}
+.lesson-bottom-back .return-arrow{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 28px!important;height:100%!important;font-size:25px!important;font-weight:900!important}
+.lesson-return.top:active,.lesson-return.bottom.lesson-bottom-back:active{transform:none!important;background:#20385A!important}
