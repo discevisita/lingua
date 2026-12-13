@@ -1414,3 +1414,22 @@ html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top .l
 html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return .return-copy::first-letter{
  -webkit-text-stroke:1.5px currentColor;font-weight:900;
 }
+
+
+/* Pathway return navigation sits directly below the logo row. */
+html body.pathway-page > .lingua-site-logo{margin-bottom:0!important;}
+html body.pathway-page > .module-shell{margin-top:0!important;padding-top:0!important;gap:0!important;}
+html body.pathway-page > .module-shell > #courseGrid{padding-top:0!important;margin-top:0!important;}
+html body.pathway-page.is-lesson-view > .module-shell > #lessonDetail.detail.open{margin-top:0!important;padding-top:0!important;}
+html body.pathway-page.is-level-list-view #courseGrid > .pathway-level-return{
+ position:sticky!important;top:0!important;z-index:100!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;height:45px!important;min-height:45px!important;max-height:45px!important;
+ box-sizing:border-box!important;margin:0 0 3px!important;padding:6px 13px!important;
+ border:1px solid #7186A8!important;border-radius:0!important;background:#17243D!important;
+ color:#F5F7FF!important;font-size:14px!important;font-weight:850!important;line-height:1.2!important;
+ box-shadow:none!important;visibility:visible!important;opacity:1!important;
+}
+html body.pathway-page.is-level-list-view #courseGrid > .pathway-level-return .return-copy::first-letter{
+ -webkit-text-stroke:1.5px currentColor;font-weight:900;
+}
