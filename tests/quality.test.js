@@ -187,7 +187,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app-current.css?v=25"));
+  assert.ok(html.includes("./css/app-current.css?v=27"));
   assert.ok(html.includes("./js/app.js?v=114"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
@@ -202,7 +202,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok(sw.includes("lingua-platform-v317"));
-  assert.ok(sw.includes("./pathway/css/app-current.css?v=25"));
+  assert.ok(sw.includes("./pathway/css/app-current.css?v=27"));
   assert.ok(sw.includes("./pathway/js/app.js?v=114"));
 });
 
@@ -887,7 +887,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
-  assert.ok(sw.includes("pathway/css/app-current.css?v=25"));
+  assert.ok(sw.includes("pathway/css/app-current.css?v=27"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
