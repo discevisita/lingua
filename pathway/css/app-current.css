@@ -1002,25 +1002,25 @@ body.pathway-page.is-lesson-view .module-shell > #lessonDetail.open > .lesson-re
 body.pathway-page .module-shell #courseGrid > .level-card{
   display:flex!important;flex-direction:column!important;align-items:stretch!important;
   justify-content:flex-start!important;gap:0!important;
-  width:100%!important;height:212px!important;min-height:212px!important;max-height:212px!important;
+  width:100%!important;height:265px!important;min-height:265px!important;max-height:265px!important;
   box-sizing:border-box!important;padding:16px!important;overflow:hidden!important;
 }
 body.pathway-page .module-shell #courseGrid > .level-card .level-card-top{
-  display:flex!important;flex:0 0 42px!important;align-items:center!important;
+  display:flex!important;flex:0 0 38px!important;align-items:center!important;
   justify-content:space-between!important;gap:12px!important;width:100%!important;
   min-width:0!important;margin:0!important;padding:0!important;
 }
 body.pathway-page .module-shell #courseGrid > .level-card .lesson-number{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;
+  flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;
   box-sizing:border-box!important;padding:0!important;border:1px solid #9bbaff!important;
   border-radius:8px!important;background:#40577c!important;color:#fff!important;
   font-size:17px!important;font-weight:900!important;line-height:1!important;
 }
 body.pathway-page .module-shell #courseGrid > .level-card .level-count{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 auto!important;width:auto!important;min-width:0!important;height:42px!important;
-  min-height:42px!important;max-height:42px!important;box-sizing:border-box!important;
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;height:38px!important;
+  min-height:38px!important;max-height:38px!important;box-sizing:border-box!important;
   padding:0 14px!important;border:1px solid #9bbaff!important;border-radius:8px!important;
   background:#40577c!important;color:#fff!important;font-size:15px!important;
   font-weight:850!important;line-height:1!important;white-space:nowrap!important;
@@ -1034,6 +1034,6 @@ body.pathway-page .module-shell #courseGrid > .level-card .level-description{
   -webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;
 }
 @media(max-width:380px){
- body.pathway-page .module-shell #courseGrid > .level-card{height:212px!important;min-height:212px!important;max-height:212px!important;padding:13px!important}
+ body.pathway-page .module-shell #courseGrid > .level-card{height:265px!important;min-height:265px!important;max-height:265px!important;padding:13px!important}
  body.pathway-page .module-shell #courseGrid > .level-card .level-description{font-size:12.5px!important}
 }
