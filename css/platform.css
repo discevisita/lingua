@@ -187,7 +187,7 @@ body.home-page a.home-app:focus-visible{
 
 /* HOME: match the visible logo-to-first-card gap used by the learning modules. */
 html:has(body.home-page) body.home-page > .lingua-site-logo{
-  margin-bottom:5.33px!important;
+  margin-bottom:3px!important;
 }
 html:has(body.home-page) body.home-page > .home-shell,
 html:has(body.home-page) body.home-page > .home-shell > .home-apps{
