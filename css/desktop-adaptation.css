@@ -80,38 +80,51 @@
     margin-right: auto;
   }
 
-  /* Lexis: retain all six study areas, with compact controls and cards. */
+  /* Lexis desktop mirrors the canonical mobile layout without changing mobile CSS. */
+  body.lexis-page { padding: 16px !important; }
   body.lexis-page > .module-shell {
-    width: min(100%, 1180px) !important;
-    max-width: 1180px !important;
+    width: min(100%, 620px) !important;
+    max-width: 620px !important;
     margin: 0 auto !important;
   }
   body.lexis-page .tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    margin: 14px 0 18px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    margin: 12px 0 !important;
   }
   body.lexis-page .tabs button {
-    min-height: 52px !important;
-    padding: 10px 12px !important;
-    font-size: 14px !important;
-    line-height: 1.3 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 7px 8px !important;
+    font-size: 15px !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
   }
   body.lexis-page .word-search-panel,
   body.lexis-page .stats,
   body.lexis-page .card,
   body.lexis-page .actions,
   body.lexis-page .nav {
-    width: min(100%, 900px);
+    width: 100% !important;
     margin-left: auto;
     margin-right: auto;
   }
-  body.lexis-page .word-search-panel { margin-top: 12px; }
-  body.lexis-page .inner { height: 300px; }
-  body.lexis-page .word { font-size: 25px; }
-  body.lexis-page .meaning { font-size: 25px; }
-  body.lexis-page .example { font-size: 17px; }
-  body.lexis-page .semantic-filter-panel { max-width: 900px; }
+  body.lexis-page .word-search-panel { margin-top: 8px !important; }
+  body.lexis-page .stats { font-size: 15px !important; }
+  body.lexis-page select,
+  body.lexis-page .search { font-size: 17px !important; min-height: 52px !important; }
+  body.lexis-page .word-search-input { min-height: 44px !important; }
+  body.lexis-page .inner { height: 310px !important; }
+  body.lexis-page .word { font-size: 32px !important; line-height: 1.2 !important; }
+  body.lexis-page .meaning { font-size: 26px !important; }
+  body.lexis-page .example { font-size: 19px !important; }
+  body.lexis-page .translation { font-size: 17px !important; }
+  body.lexis-page .nav button,
+  body.lexis-page .actions button {
+    font-size: 18px !important;
+    min-height: 58px !important;
+  }
+  body.lexis-page .semantic-filter-panel { max-width: 620px; }
 
   /* Context: narrower reading measure and denser vocabulary/quiz layout. */
   body.context-page > .module-shell {
