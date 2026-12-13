@@ -1163,22 +1163,14 @@ function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setMo
 function renderBars(){const skills=["grammar","vocabulary","reading","listening","speaking","writing"];const vals=skills.map(s=>{const done=Object.values(progress).filter(p=>p.completed&&p.skills&&p.skills.includes(s)).length;return Math.min(100,done*25)});$("skillBars").innerHTML=skills.map((s,i)=>'<div class="barline"><span>'+labels[s]+'</span><div class="track"><i style="width:'+vals[i]+'%"></i></div><b>'+vals[i]+'%</b></div>').join("");const levels=["A1","A2","B1","B2"];$("levelBars").innerHTML=levels.map(l=>{const total=lessons.filter(x=>x.level===l).length,done=lessons.filter(x=>x.level===l&&progress[x.id]?.completed).length;return '<div class="barline"><span>'+l+'</span><div class="track"><i style="width:'+(total?done/total*100:0)+'%"></i></div><b>'+done+'/'+total+'</b></div>'}).join("");const completed=lessons.filter(x=>progress[x.id]?.completed).length,pct=Math.round(completed/lessons.length*100),scores=Object.values(progress).filter(p=>typeof p.score==="number").map(p=>p.score);$("doneCount").textContent=completed;$("totalCount").textContent=lessons.length;$("overallScore").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—";$("statusText").textContent=completed===0?"Başlangıç":completed===lessons.length?"Tamamlandı":"Devam ediyor";$("progressPct").textContent=pct+"%";$("progressRing").style.background="conic-gradient(var(--green) "+pct*3.6+"deg,#33445d 0deg)";$("progressCaption").textContent=completed+" / "+lessons.length+" ders tamamlandı. Küçük ama düzenli adımlarla ilerle."}
 let selectedLevel=null,selectedUnit=null;
 function syncGlobalBack(){
- const button=$("globalBackButton"),label=$("globalBackLabel"),pageLabel=$("pathwayPageLabel");
+ const button=$("globalBackButton"),label=$("globalBackLabel");
  if(!button||!label)return;
  const currentLesson=activeLesson?lessons.find(x=>x.id===activeLesson):null;
  document.body.classList.toggle("is-lesson-view",!!activeLesson);
  document.body.classList.toggle("is-level-list-view",!!selectedLevel&&!activeLesson);
  document.body.classList.toggle("is-pathway-home-view",!selectedLevel&&!activeLesson);
  const logo=document.querySelector("body.pathway-page > .lingua-site-logo");
- const rail=document.querySelector("body.pathway-page > .pathway-back-rail");
- const actions=rail?.querySelector(".pathway-rail-actions");
- const set=(node,styles)=>{if(!node)return;for(const [name,value] of Object.entries(styles))node.style.setProperty(name,value,"important");};
- [logo,rail,actions,button].forEach(node=>{if(node)node.removeAttribute("style");});
- if(pageLabel){
-  if(currentLesson){const sameLevel=lessons.filter(x=>x.level===currentLesson.level);pageLabel.textContent=currentLesson.level+"-"+(sameLevel.findIndex(x=>x.id===currentLesson.id)+1);}
-  else if(selectedLevel){pageLabel.textContent=selectedLevel;}
-  else{pageLabel.textContent="Seviyeler";}
- }
+ [logo,button].forEach(node=>{if(node)node.removeAttribute("style");});
  if(activeLesson){
   const lesson=lessons.find(x=>x.id===activeLesson);
   const accessibleLabel=lesson?lesson.level+" derslerine dön":"Geri dön";
