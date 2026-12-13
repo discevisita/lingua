@@ -681,8 +681,9 @@ test("module pages share a responsive desktop content width and grid standard", 
 test("Pathway lesson return bars match at the top and after the final lesson content",()=>{
  const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");
  assert.ok(source.includes('class="lesson-return top"'));
- assert.ok(source.includes('class="lesson-return top bottom lesson-bottom-back"'));
- assert.ok(source.includes('lesson-return-code'));
+ assert.ok(source.includes('class="lesson-return bottom lesson-bottom-back"'));
+ assert.ok(source.includes('class="lesson-return top"')&&source.includes('lesson-return-code'));
+ assert.doesNotMatch(source,/lesson-return bottom lesson-bottom-back[^<]*<span class="lesson-return-code"/);
  assert.ok(!source.includes('Ders listesine geri dön'));
  assert.ok(source.includes('closeLesson()'));
  assert.match(css,/lesson-return\.top\{[\s\S]*?margin:0 0 3px!important/);
@@ -1020,7 +1021,7 @@ test("Stage 7 Context answer feedback is announced to assistive technology", () 
   assert.match(context, /\$\("storyFeedback"\)\.setAttribute\("aria-live","polite"\)/);
 });
 
-test("Pathway lesson content keeps focus management and matching return controls",()=>{const app=read("pathway/js/app.js");assert.match(app,/data-pathway-return/);assert.match(app,/lesson-return top bottom lesson-bottom-back/);assert.match(app,/lesson-return-code/);assert.doesNotMatch(app,/bottom-back-label/);assert.match(app,/id="lessonTitle" tabindex="-1"/);assert.match(app,/\$\("lessonTitle"\)\.focus\(\)/);});
+test("Pathway lesson content keeps focus management and matching return controls",()=>{const app=read("pathway/js/app.js");assert.match(app,/data-pathway-return/);assert.match(app,/lesson-return bottom lesson-bottom-back/);assert.match(app,/lesson-return-code/);assert.doesNotMatch(app,/lesson-return bottom lesson-bottom-back[\s\S]*?lesson-return-code/);assert.doesNotMatch(app,/bottom-back-label/);assert.match(app,/id="lessonTitle" tabindex="-1"/);assert.match(app,/\$\("lessonTitle"\)\.focus\(\)/);});
 
 
 test("Context announces each comprehension answer and identifies correct, wrong, and unanswered results", () => {
