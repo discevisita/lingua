@@ -4131,13 +4131,14 @@ test("Every LINGUA page uses a 3px logo-to-content gap without intermediate head
 });
 
 
-test("Pathway level and lesson card interiors match the A1 badge colour",()=>{
+test("Pathway level and lesson labels are plain text without badge frames",()=>{
  const css=read("pathway/css/app-current.css");
- assert.match(css,/\.pill\{[^}]*background:#293c58/);
- assert.match(css,/PATHWAY card colour standard:[\s\S]*?\.module-shell > #courseGrid > \.lesson-button\{\s*background:#293c58!important/);
+ assert.match(css,/PATHWAY labels: plain text on the standard card surface/);
+ assert.match(css,/border:0!important;border-radius:0!important;background:transparent!important/);
+ assert.doesNotMatch(css,/PATHWAY card colour standard:[\s\S]*?background:#293c58!important/);
 });
 
-test("Pathway level cards use paired square badges, compact rectangles and informative descriptions",()=>{
+test("Pathway level cards use separate plain-text labels and informative descriptions",()=>{
  const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");
  const start=source.indexOf('if(!selectedLevel){');
  const end=source.indexOf(' const group=lessons.map',start);
