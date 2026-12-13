@@ -1179,12 +1179,12 @@ function renderCourses(){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level);
    const description=level==="A1"
-    ?"Selamlaşma, kendini tanıtma ve günlük ihtiyaçlarını basit, doğru cümlelerle ifade etme becerilerini kazan."
+    ?"Selamlaş, kendini tanıt ve günlük ihtiyaçlarını basit cümlelerle ifade et."
     :level==="A2"
-    ?"Günlük rutinlerini, geçmiş deneyimlerini ve planlarını anlat; seyahat, alışveriş ve tanıdık durumlarda iletişim kur."
+    ?"Rutinlerini, geçmiş deneyimlerini ve planlarını anlat; seyahat ve alışverişte iletişim kur."
     :level==="B1"
-    ?"İş, eğitim ve sosyal yaşamda bağımsız iletişim kur; görüşlerini gerekçelendir, deneyimlerini aktar ve daha uzun konuşmalar yap."
-    :"Karmaşık konuları akıcı biçimde tartış; ayrıntılı görüş sun, farklı bakış açılarını değerlendir ve dili esnek kullan.";
+    ?"İş, eğitim ve sosyal yaşamda bağımsız iletişim kur; görüşlerini gerekçelendir."
+    :"Karmaşık konuları akıcı tartış; ayrıntılı görüş sun ve farklı bakış açılarını değerlendir.";
    return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="level-card-top"><span class="lesson-number">'+level+'</span><span class="pill level-count">'+group.length+' ders</span></div><p class="level-description">'+description+'</p></button>';
   }).join("");
   return;
