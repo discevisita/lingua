@@ -4149,42 +4149,20 @@ test("Pathway lesson cards retain level and lesson number but omit progress UI",
  assert.doesNotMatch(lessonList,/"completed"|"current"/);
 });
 
-test("Pathway level cards use separate plain-text labels and informative descriptions",()=>{
+test("Pathway level landing cards match the supplied three-column reference design",()=>{
  const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");
- const start=source.indexOf('if(!selectedLevel){');
- const end=source.indexOf(' const group=lessons.map',start);
+ const start=source.indexOf('if(!selectedLevel){'),end=source.indexOf(' const group=lessons.map',start);
  const levelHome=source.slice(start,end);
- assert.doesNotMatch(levelHome,/completed|pct|lesson-progress|\.meta|\.status|<h3>/);
- assert.match(levelHome,/class="level-card-top"/);
- assert.match(levelHome,/class="pill level-count"/);
+ for(const title of ["Başlangıç (Elementary)","Temel (Pre-Intermediate)","Orta (Intermediate)","Orta Üstü (Upper-Intermediate)"]) assert.ok(levelHome.includes(title));
+ assert.match(levelHome,/class="level-card-code"/);
+ assert.match(levelHome,/class="level-card-content"/);
+ assert.match(levelHome,/class="level-card-title"/);
  assert.match(levelHome,/class="level-description"/);
- assert.match(css,/courseGrid\.level-view\{[\s\S]*?border:0!important;border-radius:0!important;background:transparent!important/);
- assert.match(css,/height:265px!important;min-height:265px!important;max-height:265px!important/);
- assert.match(css,/\.level-count[\s\S]*?height:38px!important/);
- assert.match(css,/\.level-description[\s\S]*?line-height:1\.45!important/);
- assert.match(css,/lesson-return\.top,[\s\S]*?height:45px!important;min-height:45px!important;max-height:45px!important/);
-});
-
-
-test("Pathway level cards span the logo content width in equal wide, low rows",()=>{
- const css=read("pathway/css/app-current.css");
- assert.match(css,/PATHWAY LEVELS PAGE: full-logo-width, wide and low, equal-height level cards/);
- assert.match(css,/grid-template-columns:minmax\(0,1fr\)!important;[\s\S]*?grid-auto-rows:112px!important/);
- assert.match(css,/height:112px!important;min-height:112px!important;max-height:112px!important/);
- assert.match(css,/-webkit-line-clamp:2!important/);
+ assert.match(levelHome,/class="level-count"/);
+ assert.match(css,/grid-template-columns:17% minmax\(0,1fr\) 22%/);
+ assert.match(css,/grid-auto-rows:184px!important/);
+ assert.match(css,/grid-template-columns:72px minmax\(0,1fr\) 94px!important/);
+ assert.match(css,/border-right:1px solid rgba\(210,226,255/);
+ assert.match(css,/border-left:1px solid rgba\(210,226,255/);
 });
  
-test("Pathway level-home cards match lesson-list card dimensions and grid gutters",()=>{
- const css=read("pathway/css/app-current.css"),app=read("pathway/js/app.js");
- assert.match(css,/is-pathway-home-view \.module-shell > #courseGrid\{[\s\S]*?grid-auto-rows:160px!important;[\s\S]*?column-gap:10px!important;[\s\S]*?padding:14px 12px 24px!important/);
- assert.match(css,/is-pathway-home-view \.module-shell > #courseGrid > \.level-card\{[\s\S]*?height:160px!important;min-height:160px!important;max-height:160px!important/);
- assert.match(css,/is-pathway-home-view \.module-shell > #courseGrid > \.level-card \.level-description\{[\s\S]*?-webkit-line-clamp:4!important/);
- assert.match(app,/Selamlaş, kendini tanıt ve günlük ihtiyaçlarını basit cümlelerle ifade et/);
-});
-
-
-test("Pathway level and lesson-count badges are compact 32px square-cornered windows",()=>{
- const css=read("pathway/css/app-current.css");
- assert.match(css,/is-pathway-home-view[\s\S]*?\.lesson-number\{[\s\S]*?height:32px!important[\s\S]*?border-radius:0!important/);
- assert.match(css,/is-pathway-home-view[\s\S]*?\.level-count\{[\s\S]*?height:32px!important[\s\S]*?border-radius:0!important/);
-});
