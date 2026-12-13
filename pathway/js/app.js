@@ -1177,9 +1177,9 @@ function renderCourses(){
  
  if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
-   const group=lessons.filter(l=>l.level===level),done=group.filter(l=>progress[l.id]?.completed).length,pct=group.length?Math.round(done/group.length*100):0;
+   const group=lessons.filter(l=>l.level===level);
    const isA1=level==="A1";
-   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="lesson-top"><span class="lesson-number">'+level+'</span><span class="pill">'+(group.length+" ders")+'</span></div><h3>'+level+' Seviyesi</h3><p>'+(isA1?"A1 düzeyinde temel iletişim kurmayı, günlük ihtiyaçlarını ifade etmeyi ve kısa metinleri anlayıp yazmayı öğren.":level==="A2"?"Günlük durumlar, seyahat ve temel deneyimleri anlatma.":level==="B1"?"Bağımsız iletişim, deneyimler ve daha uzun anlatımlar.":"Akıcı iletişim, karmaşık yapılar ve ayrıntılı ifade.")+'</p><div class="lesson-top"><span class="meta">'+done+' / '+group.length+' tamamlandı</span><span class="status">'+pct+'%</span></div><div class="lesson-progress"><span style="width:'+pct+'%"></span></div></button>';
+   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="lesson-top"><span class="lesson-number">'+level+'</span><span class="pill">'+(group.length+" ders")+'</span></div><h3>'+level+' Seviyesi</h3><p>'+(isA1?"A1 düzeyinde temel iletişim kurmayı, günlük ihtiyaçlarını ifade etmeyi ve kısa metinleri anlayıp yazmayı öğren.":level==="A2"?"Günlük durumlar, seyahat ve temel deneyimleri anlatma.":level==="B1"?"Bağımsız iletişim, deneyimler ve daha uzun anlatımlar.":"Akıcı iletişim, karmaşık yapılar ve ayrıntılı ifade.")+'</p></button>';
   }).join("");
   return;
  }
