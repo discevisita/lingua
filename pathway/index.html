@@ -10,250 +10,128 @@
 <link rel="stylesheet" href="../css/theme.css?v=55">
 <link rel="stylesheet" href="../css/desktop-adaptation.css?v=9">
 <style>
-.pathway-back-rail{width:min(100%,1180px);min-height:38px;margin:0 auto 4px;padding:0 clamp(4px,1vw,12px);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.pathway-rail-name{display:inline-flex;align-items:center;justify-content:center;min-height:36px;box-sizing:border-box;padding:6px 12px;border:1px solid #7186A8;border-radius:9px;background:#17243D;color:#f5f7ff;font-size:clamp(11px,1.1vw,13px);font-weight:750;letter-spacing:.13em;line-height:1.2;white-space:nowrap;text-decoration:none;box-shadow:0 2px 7px rgba(0,0,0,.18)}
-.pathway-rail-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
-.pathway-rail-status{color:#e7eefc;font-size:15px;font-weight:800;letter-spacing:.045em;line-height:1.25;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.28)}
-.pathway-back-rail .global-back{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:32px!important;max-height:32px!important;margin:0!important;padding:5px 13px!important;border:1px solid #7186A8!important;border-radius:8px!important;background:#17243D!important;color:#f5f7ff!important;font-size:12px!important;font-weight:850!important;line-height:1.2;white-space:nowrap;box-shadow:0 2px 7px rgba(0,0,0,.18)!important}
-.pathway-back-rail .global-back[hidden]{display:none!important}
-.pathway-back-rail .return-corner{display:none!important}
-.pathway-back-rail .return-corner svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:square;stroke-linejoin:miter}
-.pathway-back-rail .return-corner-left{top:8px;left:7px}
-.pathway-back-rail .return-corner-right{right:7px;bottom:8px}
-@media(max-width:370px){.pathway-back-rail{gap:5px;padding:0 4px}.pathway-rail-name{font-size:11px}.pathway-rail-status{font-size:10px}.pathway-back-rail .global-back{padding:5px 11px!important;font-size:11px!important}}
 
-/* Lesson view: exact 8px + 38px + 8px rail geometry. */
-body.pathway-page.is-lesson-view > .lingua-site-logo{margin-bottom:8px!important}
-body.pathway-page.is-lesson-view > .pathway-back-rail{flex:0 0 38px!important;height:38px!important;min-height:38px!important;margin:0 0 8px!important;padding:0!important}
-body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-actions{position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;width:100%!important;height:38px!important;min-height:38px!important}
-body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-status{display:none!important}
-body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton{position:relative!important;inset:auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:auto!important;min-width:0!important;min-height:38px!important;height:38px!important;max-height:38px!important;margin:0!important}
 
-/* Level lesson list: keep the level label and Back control in one stable row. */
-body.pathway-page.is-level-list-view > .lingua-site-logo{margin-bottom:3px!important}
-body.pathway-page.is-level-list-view > .pathway-back-rail{
-  position:relative!important;display:flex!important;align-items:center!important;
-  justify-content:space-between!important;gap:8px!important;
-  flex:0 0 32px!important;width:100%!important;height:32px!important;min-height:32px!important;
-  margin:0 0 3px!important;padding:0 2px!important;overflow:visible!important;box-sizing:border-box!important;
-}
-body.pathway-page.is-level-list-view > .pathway-back-rail .pathway-rail-actions{
-  position:static!important;inset:auto!important;display:flex!important;align-items:center!important;
-  justify-content:space-between!important;gap:8px!important;width:100%!important;height:32px!important;
-  min-height:32px!important;overflow:visible!important;
-}
-body.pathway-page.is-level-list-view > .pathway-back-rail .pathway-rail-status{
-  position:static!important;display:block!important;margin:0!important;padding:0!important;
-  font-size:12px!important;line-height:1.2!important;white-space:nowrap!important;text-align:left!important;
-}
-body.pathway-page.is-level-list-view > .pathway-back-rail #globalBackButton{
-  position:static!important;inset:auto!important;display:inline-flex!important;align-items:center!important;
-  justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
-  min-height:30px!important;height:30px!important;max-height:30px!important;margin:0!important;
-  padding:5px 13px!important;box-sizing:border-box!important;white-space:nowrap!important;
-}
+
+
+
+
+
+
+
+
+@media(max-width:370px){}
+
+
+
+
+
+
+
+
+
+
+
+
 body.pathway-page.is-level-list-view .module-shell > #courseGrid.level-view{
   margin:0!important;padding:6px 12px 20px!important;min-width:0!important;max-width:100%!important;
 }
 @media(max-width:370px){
-  body.pathway-page.is-level-list-view > .lingua-site-logo{margin-bottom:2px!important}
-  body.pathway-page.is-level-list-view > .pathway-back-rail{margin-bottom:2px!important}
-  body.pathway-page.is-level-list-view > .pathway-back-rail .pathway-rail-status{font-size:11px!important}
-  body.pathway-page.is-level-list-view > .pathway-back-rail #globalBackButton{min-height:28px!important;height:28px!important;max-height:28px!important;padding:4px 10px!important;font-size:11px!important}
+  
+  
+  
+  
 }
 
 
-/* Shared compact navigation row for every Pathway screen. */
-body.pathway-page > .lingua-site-logo{margin-bottom:3px!important}
-body.pathway-page > .pathway-back-rail{
-  display:flex!important;align-items:center!important;justify-content:space-between!important;
-  gap:8px!important;flex:0 0 32px!important;width:100%!important;height:32px!important;
-  min-height:32px!important;margin:0 0 3px!important;padding:0 2px!important;
-  box-sizing:border-box!important;overflow:visible!important;
-}
-body.pathway-page > .pathway-back-rail .pathway-rail-actions{
-  position:static!important;inset:auto!important;display:flex!important;align-items:center!important;
-  justify-content:space-between!important;gap:8px!important;width:100%!important;height:32px!important;
-  min-height:32px!important;overflow:visible!important;
-}
-body.pathway-page > .pathway-back-rail .pathway-rail-status{
-  position:static!important;display:block!important;margin:0!important;padding:0!important;
-  font-size:12px!important;line-height:1.2!important;white-space:nowrap!important;
-  text-align:left!important;
-}
-body.pathway-page > .pathway-back-rail #globalBackButton{
-  position:static!important;inset:auto!important;display:inline-flex!important;align-items:center!important;
-  justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
-  min-height:30px!important;height:30px!important;max-height:30px!important;margin:0!important;
-  padding:5px 13px!important;box-sizing:border-box!important;white-space:nowrap!important;
-}
-body.pathway-page > .pathway-back-rail #globalBackButton[hidden]{display:none!important}
-body.pathway-page.is-lesson-view > .lingua-site-logo{margin-bottom:3px!important}
-body.pathway-page.is-lesson-view > .pathway-back-rail{flex:0 0 32px!important;height:32px!important;min-height:32px!important;margin:0 0 3px!important}
-body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-actions{
-  position:static!important;justify-content:space-between!important;width:100%!important;
-  height:32px!important;min-height:32px!important;
-}
-body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-status{display:block!important}
-body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton{
-  position:static!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
-  min-height:30px!important;height:30px!important;max-height:30px!important;
-}
+
+
+
+
+
+
+
+
+
+
+
 body.pathway-page .module-shell > #courseGrid{margin-top:0!important}
 @media(max-width:370px){
-  body.pathway-page > .lingua-site-logo{margin-bottom:2px!important}
-  body.pathway-page > .pathway-back-rail{margin-bottom:2px!important}
-  body.pathway-page > .pathway-back-rail .pathway-rail-status{font-size:11px!important}
-  body.pathway-page > .pathway-back-rail #globalBackButton{min-height:28px!important;height:28px!important;max-height:28px!important;padding:4px 10px!important;font-size:11px!important}
+  
+  
+  
+  
 }
 
 
-/* Canonical Pathway header panel: same visual language as lesson cards. */
-body.pathway-page > .lingua-site-logo{
-  margin-bottom:10px!important;
-}
-body.pathway-page > .pathway-back-rail{
-  position:relative!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  flex:0 0 32px!important;
-  width:min(100%,1180px)!important;
-  height:32px!important;
-  min-height:32px!important;
-  margin:0 auto 4px!important;
-  padding:0 10px!important;
-  box-sizing:border-box!important;
-  overflow:visible!important;
-  border:1px solid #465574!important;
-  border-radius:14px!important;
-  background:linear-gradient(145deg,#252f46,#171e2c)!important;
-  box-shadow:0 2px 8px rgba(0,0,0,.14)!important;
-}
-body.pathway-page > .pathway-back-rail .pathway-rail-actions{
-  position:static!important;
-  inset:auto!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:8px!important;
-  width:100%!important;
-  height:100%!important;
-  min-height:0!important;
-  overflow:visible!important;
-}
-body.pathway-page > .pathway-back-rail .pathway-rail-status{
-  position:static!important;
-  display:block!important;
-  flex:1 1 auto!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:0!important;
-  color:#e7eefc!important;
-  font-size:15px!important;
-  font-weight:800!important;
-  letter-spacing:.045em!important;
-  line-height:1.2!important;
-  text-align:left!important;
-  white-space:nowrap!important;
-  text-shadow:0 1px 2px rgba(0,0,0,.28)!important;
-}
-body.pathway-page > .pathway-back-rail #globalBackButton{
-  position:static!important;
-  inset:auto!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:0 0 auto!important;
-  width:auto!important;
-  min-width:0!important;
-  min-height:30px!important;
-  height:30px!important;
-  max-height:30px!important;
-  margin:0!important;
-  padding:5px 13px!important;
-  box-sizing:border-box!important;
-  border:1px solid #7186A8!important;
-  border-radius:8px!important;
-  background:#17243D!important;
-  color:#f5f7ff!important;
-  font-size:12px!important;
-  font-weight:850!important;
-  line-height:1.2!important;
-  white-space:nowrap!important;
-  box-shadow:0 2px 7px rgba(0,0,0,.18)!important;
-}
-body.pathway-page > .pathway-back-rail #globalBackButton[hidden]{
-  display:none!important;
-}
+
+
+
+
+
+
 body.pathway-page .module-shell > #courseGrid{
   margin-top:0!important;
 }
 @media(max-width:370px){
-  body.pathway-page > .lingua-site-logo{margin-bottom:9px!important}
-  body.pathway-page > .pathway-back-rail{
-    margin-bottom:3px!important;
-    padding:0 8px!important;
-  }
-  body.pathway-page > .pathway-back-rail .pathway-rail-status{font-size:14px!important}
-  body.pathway-page > .pathway-back-rail #globalBackButton{
-    min-height:29px!important;height:29px!important;max-height:29px!important;
-    padding:4px 11px!important;font-size:12px!important;
-  }
+  
+  
+  
+  
 }
 
 
-/* Final shared Pathway header geometry: no logo gap, full-height flush Back control. */
-body.pathway-page > .lingua-site-logo{
+/* Final shared Pathway header geometry: no logo gap{
   margin-bottom:0!important;
 }
-body.pathway-page > .pathway-back-rail{
-  flex:0 0 48px!important;
-  height:48px!important;
-  min-height:48px!important;
-  margin:0 auto 6px!important;
-  padding:0 0 0 12px!important;
-  box-sizing:border-box!important;
-  overflow:visible!important;
-}
-body.pathway-page > .pathway-back-rail .pathway-rail-actions{
-  height:100%!important;
-  min-height:0!important;
-  align-items:stretch!important;
-}
-body.pathway-page > .pathway-back-rail .pathway-rail-status{
-  align-self:center!important;
-  font-size:15px!important;
-  line-height:1.2!important;
-}
-body.pathway-page > .pathway-back-rail #globalBackButton{
-  align-self:stretch!important;
-  flex:0 0 auto!important;
-  height:48px!important;
-  min-height:48px!important;
-  max-height:48px!important;
-  margin:-1px -1px -1px 0!important;
-  padding:0 18px!important;
-  border:1px solid #7186A8!important;
-  border-right:0!important;
-  border-radius:0 13px 13px 0!important;
-  box-sizing:border-box!important;
-  line-height:1!important;
-}
-body.pathway-page > .pathway-back-rail #globalBackButton[hidden]{
-  display:none!important;
-}
+
+
+
+
+
 @media(max-width:370px){
-  body.pathway-page > .pathway-back-rail{
-    flex-basis:46px!important;height:46px!important;min-height:46px!important;
-    padding-left:10px!important;margin-bottom:5px!important;
-  }
-  body.pathway-page > .pathway-back-rail #globalBackButton{
-    height:46px!important;min-height:46px!important;max-height:46px!important;
-    padding:0 14px!important;font-size:12px!important;
-  }
+  
+  
 }
 
+
+/* One canonical navigation row: square corners and identical 48px height
+   for Seviyeler, level lists and lesson detail views. */
+body.pathway-page > .pathway-back-rail{
+  display:flex!important;align-items:stretch!important;justify-content:space-between!important;
+  width:min(100%,1180px)!important;height:48px!important;min-height:48px!important;flex:0 0 48px!important;
+  margin:0 auto 6px!important;padding:0!important;box-sizing:border-box!important;
+  border:1px solid #465574!important;border-radius:0!important;
+  background:linear-gradient(145deg,#252f46,#171e2c)!important;box-shadow:none!important;
+  overflow:hidden!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-actions{
+  display:flex!important;align-items:stretch!important;justify-content:space-between!important;
+  gap:0!important;width:100%!important;height:100%!important;min-height:0!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-status{
+  display:block!important;align-self:center!important;flex:1 1 auto!important;min-width:0!important;
+  margin:0!important;padding:0 16px!important;color:#f5f7ff!important;
+  font-size:15px!important;font-weight:800!important;line-height:1.2!important;text-align:left!important;
+  white-space:nowrap!important;text-shadow:none!important;
+}
+body.pathway-page > .pathway-back-rail #globalBackButton{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:stretch!important;
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;
+  margin:0!important;padding:0 16px!important;box-sizing:border-box!important;
+  border:0!important;border-left:1px solid #7186a8!important;border-radius:0!important;
+  background:#17243d!important;color:#f5f7ff!important;font-size:14px!important;font-weight:850!important;
+  line-height:1.2!important;white-space:nowrap!important;box-shadow:none!important;
+}
+body.pathway-page > .pathway-back-rail #globalBackButton[hidden]{display:none!important}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-status{display:none!important}
+body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-actions{justify-content:flex-end!important}
+body.pathway-page .module-shell > #courseGrid{margin-top:0!important}
+@media(max-width:370px){
+ body.pathway-page > .pathway-back-rail{height:48px!important;min-height:48px!important;flex-basis:48px!important}
+ body.pathway-page > .pathway-back-rail .pathway-rail-status{padding-left:16px!important;padding-right:16px!important;font-size:14px!important}
+ body.pathway-page > .pathway-back-rail #globalBackButton{height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 16px!important;font-size:13px!important}
+}
 </style>
 </head>
 <body class="module-page pathway-page">
