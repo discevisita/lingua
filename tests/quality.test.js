@@ -201,7 +201,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v318"));
+  assert.ok(sw.includes("lingua-platform-v323"));
   assert.ok(sw.includes("./pathway/css/app-current.css?v=28"));
   assert.ok(sw.includes("./pathway/js/app.js?v=114"));
 });
@@ -1971,8 +1971,8 @@ test("Lexis search is independent and the word-filter panel is absent", () => {
 test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=24"));
-  assert.ok(sw.includes("./lexis/css/app.css?v=24"));
+  assert.ok(html.includes("./css/app.css?v=25"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=25"));
 });
 
 
@@ -3652,15 +3652,18 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
     assert.match(condition, /hover:\s*hover/);
     assert.match(condition, /pointer:\s*fine/);
   }
-  assert.match(desktopCss, /body\.lexis-page \.tabs \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
-  assert.match(desktopCss, /body\.lexis-page \.tabs button \{[\s\S]*?font-size: 14px !important/);
+  assert.match(desktopCss, /body\.lexis-page \.tabs \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\) !important/);
+  assert.match(desktopCss, /body\.lexis-page \.tabs button \{[\s\S]*?font-size: 15px !important/);
+  assert.match(desktopCss, /body\.lexis-page > \.module-shell \{[\s\S]*?max-width: 620px !important/);
+  assert.match(desktopCss, /body\.lexis-page \.inner \{ height: 310px !important; \}/);
+  assert.match(desktopCss, /body\.lexis-page \.word \{ font-size: 32px !important/);
   assert.match(desktopCss, /body\.home-page a\.home-app:last-child \{[\s\S]*?justify-self: center/);
   assert.match(desktopCss, /body\.pathway-page #lessonTopicContent \{[\s\S]*?width: min\(100%, 1040px\)/);
   assert.match(desktopCss, /body\.pathway-page #quizQuestions \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=" + (file === "index.html" ? "10" : "9")), file + " must request its current desktop stylesheet version");
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=" + (file === "index.html" ? "10" : file === "lexis/index.html" ? "11" : "9")), file + " must request its current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
