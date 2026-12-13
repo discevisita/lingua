@@ -1105,3 +1105,13 @@ body.pathway-page .module-shell #courseGrid > .lesson-button:not(.level-card) .l
 }
 body.pathway-page .module-shell #courseGrid > .level-card .lesson-number{font-size:18px!important;}
 body.pathway-page .module-shell #courseGrid > .level-card .level-count{font-size:16px!important;}
+
+/* PATHWAY lesson-list header order and title scale. Keep headings bold. */
+body.pathway-page .module-shell #courseGrid.level-view > .lesson-button > .lesson-top:first-child{
+  justify-content:space-between!important;
+}
+body.pathway-page .module-shell #courseGrid.level-view > .lesson-button h3{
+  font-size:16px!important;line-height:1.25!important;font-weight:800!important;
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;
+  overflow:hidden!important;overflow-wrap:anywhere!important;
+}
