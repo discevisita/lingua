@@ -4172,3 +4172,12 @@ test("Pathway level landing cards match the supplied three-column reference desi
  assert.match(css,/border-left:1px solid rgba\(210,226,255/);
 });
  
+
+
+test("Pathway lesson cards remove top inset, reduce height by 20%, and span logo content width",()=>{
+ const css=read("pathway/css/app-current.css");
+ assert.match(css,/PATHWAY lesson list: align grid to the logo width, remove top inset, and reduce cards by 20%/);
+ assert.match(css,/#courseGrid\.level-view\{[\s\S]*?margin:0!important;padding:0!important/);
+ assert.match(css,/height:115px!important;min-height:115px!important;max-height:115px!important/);
+ assert.match(css,/\.lesson-top:first-child\{[\s\S]*?margin:0!important;padding:0!important/);
+});
