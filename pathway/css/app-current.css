@@ -1338,3 +1338,31 @@ html body.pathway-page.is-lesson-view .module-shell > #courseGrid.level-view > .
  width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;
  box-sizing:border-box!important;
 }
+
+/* PATHWAY lesson header: flush return bar under logo, lesson code on its right,
+   then use the homepage's 3px content spacing below the bar. */
+html body.pathway-page.is-lesson-view > .lingua-site-logo{
+ margin-bottom:0!important;
+}
+html body.pathway-page.is-lesson-view > .module-shell{
+ margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;
+}
+html body.pathway-page.is-lesson-view .module-shell > #lessonDetail.open{
+ margin:0!important;padding:0!important;top:0!important;
+}
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;height:45px!important;min-height:45px!important;max-height:45px!important;
+ margin:0 0 3px!important;padding:6px 13px!important;box-sizing:border-box!important;
+}
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top .lesson-return-code{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;margin-left:12px!important;padding:4px 9px!important;
+ border:1px solid rgba(190,211,255,.22)!important;border-radius:0!important;
+ background:#263b5b!important;color:#dce7ff!important;
+ font-size:13px!important;font-weight:850!important;line-height:1.1!important;
+ white-space:nowrap!important;
+}
+html body.pathway-page.is-lesson-view #lessonDetail.open > #lessonTopicContent{
+ margin:0!important;padding:0!important;
+}
