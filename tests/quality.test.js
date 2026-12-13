@@ -691,9 +691,9 @@ test("Pathway lesson return bars match at the top and after the final lesson con
  assert.match(css,/lesson-return\.bottom\.lesson-bottom-back[\s\S]*?position:relative!important/);
  assert.match(css,/lesson-return-code\{/);
  assert.match(css,/FINAL Pathway lesson return-bar standard: identical square navy bars/);
- assert.match(css,/lesson-return\.top,[\s\S]*?lesson-return\.bottom\\.lesson-bottom-back\\{[\s\S]*?border:1px solid #7186A8!important;border-radius:0!important;[\s\S]*?background:#17243D!important;color:#F5F7FF!important/);
- assert.match(css,/lesson-return\.top\\{[\s\S]*?position:sticky!important;top:0!important;[\s\S]*?margin:0 0 3px!important/);
- assert.match(css,/lesson-return\.bottom\\.lesson-bottom-back\\{[\s\S]*?position:relative!important;[\s\S]*?margin:3px 0 0!important/);
+ assert.match(css,/lesson-return\.top,[\s\S]*?lesson-return\.bottom\.lesson-bottom-back\{[\s\S]*?border:1px solid #7186A8!important;border-radius:0!important;[\s\S]*?background:#17243D!important;color:#F5F7FF!important/);
+ assert.match(css,/lesson-return\.top\{[\s\S]*?position:sticky!important;top:0!important;[\s\S]*?margin:0 0 3px!important/);
+ assert.match(css,/lesson-return\.bottom\.lesson-bottom-back\{[\s\S]*?position:relative!important;[\s\S]*?margin:3px 0 0!important/);
  assert.match(css,/lesson-return-code\{[\s\S]*?margin:0 0 0 auto!important;[\s\S]*?border:0!important;border-radius:0!important;background:transparent!important/);
 });
 
