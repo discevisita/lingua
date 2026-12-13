@@ -22,5 +22,5 @@ test("module names appear unboxed on the shared logo row",()=>{
   assert.ok(html.includes('<span class="lingua-module-name" aria-hidden="true">'+name+'</span>'));
   assert.match(html,/theme\.css\?v=56/);
  }
- assert.match(read("sw.js"),/lingua-platform-v293/);
+ assert.match(read("sw.js"),/lingua-platform-v294/);
 });
