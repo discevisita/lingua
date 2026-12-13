@@ -13,11 +13,13 @@ test("shared theme makes all main and nested content windows square", () => {
   assert.match(css, /\.lesson-explanation-window/);
   assert.match(css, /\.lesson-examples-window/);
   assert.match(css, /border-radius:0!important/);
+  assert.match(css, /html body\.module-page \.module-shell \.course-grid\.level-view > \.lesson-button/);
+  assert.match(css, /html body\.home-page \.home-app/);
 });
 
 test("every app entry point loads the refreshed shared theme", () => {
   for (const file of ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"]) {
-    assert.match(read(file), /theme\.css\?v=57/, file);
+    assert.match(read(file), /theme\.css\?v=58/, file);
   }
-  assert.match(read("sw.js"), /theme\.css\?v=57/);
+  assert.match(read("sw.js"), /theme\.css\?v=58/);
 });

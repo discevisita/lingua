@@ -258,3 +258,46 @@ body.context-page .module-shell > .story-section-label{
 ){
   border-radius:0!important;
 }
+
+
+/* Enforce the square-corner standard over module styles with higher selector specificity. */
+html body.home-page .home-app,
+html body.module-page .module-shell :is(
+  .panel,
+  .detail,
+  .lesson-card,
+  .lesson-button,
+  .level-card,
+  .card,
+  .face,
+  .meaning,
+  .example,
+  .translation,
+  .word-search-panel,
+  .semantic-filter-panel,
+  .pronoun-reference,
+  .reading,
+  .sentence-example,
+  .sentence-target,
+  .lesson-explanation-window,
+  .lesson-examples-window,
+  .topic-inner-window,
+  .topic-subwindow,
+  .quiz,
+  .stat,
+  .word,
+  .option,
+  .pattern-choice,
+  .skill-task,
+  .skill-question,
+  [class*="-window"],
+  [class*="-panel"],
+  [class*="-card"],
+  [class*="-detail"]
+),
+html body.module-page .module-shell .course-grid.level-view,
+html body.module-page .module-shell .course-grid.level-view > .lesson-button,
+html body.module-page .module-shell .course-grid.level-view > .lesson-card,
+html body.module-page .module-shell .detail.open {
+  border-radius: 0 !important;
+}
