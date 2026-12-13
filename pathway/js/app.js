@@ -1191,6 +1191,7 @@ function renderCourses(){
  }
  const group=lessons.map((l,i)=>({l,i})).filter(x=>x.l.level===selectedLevel);
  $("courseGrid").innerHTML=
+ '<button type="button" class="lesson-return pathway-level-return" data-pathway-levels aria-label="Seviyelere dön"><span class="return-copy">← Seviyelere dön</span></button>'+
  group.map(({l},i)=>'<button type="button" class="lesson-card lesson-button" data-open="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.level+'</span><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span></div><h3>'+l.title+'</h3><p>'+(l.cardDescription||l.goal)+'</p></button>').join("");
  grid.scrollTop=0;
 }
@@ -1662,7 +1663,7 @@ function checkQuiz(l){
  renderCourses();
 }
 $("lessonDetail").addEventListener("click",e=>{const back=e.target.closest("[data-pathway-return]");if(back){e.preventDefault();closeLesson();}});
-$("courseGrid").addEventListener("click",e=>{const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
+$("courseGrid").addEventListener("click",e=>{const back=e.target.closest("[data-pathway-levels]");if(back){e.preventDefault();selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
 
 // Capture translation-button clicks before nested lesson controls can intercept them.
 $("lessonDetail").addEventListener("click",e=>{
