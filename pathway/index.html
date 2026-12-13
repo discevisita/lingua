@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101827">
 <meta name="description" content="PATHWAY — Seviyelere göre İngilizce dersleri, örnekler, alıştırmalar ve testlerle adım adım öğrenme.">
 <title>PATHWAY | English Learning Platform</title>
-<link rel="stylesheet" href="./css/app-current.css?v=4">
+<link rel="stylesheet" href="./css/app-current.css?v=5">
 <link rel="stylesheet" href="../css/theme.css?v=55">
 <link rel="stylesheet" href="../css/desktop-adaptation.css?v=9">
 <style>
@@ -105,6 +105,101 @@ body.pathway-page .module-shell > #courseGrid{margin-top:0!important}
   body.pathway-page > .pathway-back-rail{margin-bottom:2px!important}
   body.pathway-page > .pathway-back-rail .pathway-rail-status{font-size:11px!important}
   body.pathway-page > .pathway-back-rail #globalBackButton{min-height:28px!important;height:28px!important;max-height:28px!important;padding:4px 10px!important;font-size:11px!important}
+}
+
+
+/* Canonical Pathway header panel: same visual language as lesson cards. */
+body.pathway-page > .lingua-site-logo{
+  margin-bottom:10px!important;
+}
+body.pathway-page > .pathway-back-rail{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex:0 0 32px!important;
+  width:min(100%,1180px)!important;
+  height:32px!important;
+  min-height:32px!important;
+  margin:0 auto 4px!important;
+  padding:0 10px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+  border:1px solid #465574!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#252f46,#171e2c)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.14)!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-actions{
+  position:static!important;
+  inset:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+body.pathway-page > .pathway-back-rail .pathway-rail-status{
+  position:static!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  color:#e7eefc!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  letter-spacing:.045em!important;
+  line-height:1.2!important;
+  text-align:left!important;
+  white-space:nowrap!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.28)!important;
+}
+body.pathway-page > .pathway-back-rail #globalBackButton{
+  position:static!important;
+  inset:auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:30px!important;
+  height:30px!important;
+  max-height:30px!important;
+  margin:0!important;
+  padding:5px 13px!important;
+  box-sizing:border-box!important;
+  border:1px solid #7186A8!important;
+  border-radius:8px!important;
+  background:#17243D!important;
+  color:#f5f7ff!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.18)!important;
+}
+body.pathway-page > .pathway-back-rail #globalBackButton[hidden]{
+  display:none!important;
+}
+body.pathway-page .module-shell > #courseGrid{
+  margin-top:0!important;
+}
+@media(max-width:370px){
+  body.pathway-page > .lingua-site-logo{margin-bottom:9px!important}
+  body.pathway-page > .pathway-back-rail{
+    margin-bottom:3px!important;
+    padding:0 8px!important;
+  }
+  body.pathway-page > .pathway-back-rail .pathway-rail-status{font-size:14px!important}
+  body.pathway-page > .pathway-back-rail #globalBackButton{
+    min-height:29px!important;height:29px!important;max-height:29px!important;
+    padding:4px 11px!important;font-size:12px!important;
+  }
 }
 
 </style>
