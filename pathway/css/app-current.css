@@ -1160,3 +1160,11 @@ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .level-card
   font-size:12px!important;line-height:1.28!important;
  }
 }
+
+/* Match the PATHWAY levels-page logo-to-card gap to the LINGUA homepage exactly (3px). */
+body.pathway-page.is-pathway-home-view > .lingua-site-logo{
+  margin-bottom:3px!important;
+}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid{
+  margin-top:0!important;padding-top:0!important;
+}
