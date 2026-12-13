@@ -221,3 +221,40 @@ body.pathway-page > .pathway-back-rail,
 body.context-page .module-shell > .story-section-label{
   display:none!important;
 }
+
+
+/* LINGUA design standard — all main and nested content windows use square 90-degree corners. */
+:where(
+  body.home-page .home-app,
+  .panel,
+  .detail,
+  .lesson-card,
+  .lesson-button,
+  .card,
+  .face,
+  .meaning,
+  .example,
+  .translation,
+  .word-search-panel,
+  .semantic-filter-panel,
+  .pronoun-reference,
+  .reading,
+  .sentence-example,
+  .sentence-target,
+  .lesson-explanation-window,
+  .lesson-examples-window,
+  .topic-inner-window,
+  .quiz,
+  .stat,
+  .word,
+  .option,
+  .pattern-choice,
+  .skill-task,
+  .skill-question,
+  [class*="-window"],
+  [class*="-panel"],
+  [class*="-card"],
+  [class*="-detail"]
+){
+  border-radius:0!important;
+}
