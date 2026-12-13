@@ -4138,13 +4138,15 @@ test("Pathway level and lesson labels are plain text without badge frames",()=>{
  assert.doesNotMatch(css,/PATHWAY card colour standard:[\s\S]*?background:#293c58!important/);
 });
 
-test("Pathway lesson cards omit the level label and retain the lesson number",()=>{
+test("Pathway lesson cards retain level and lesson number but omit progress UI",()=>{
  const source=read("pathway/js/app.js");
  const start=source.indexOf('const group=lessons.map((l,i)');
  const end=source.indexOf('function closeLesson',start);
  const lessonList=source.slice(start,end);
- assert.doesNotMatch(lessonList,/<span class="pill">\'+l\.level/);
+ assert.match(lessonList,/<span class="pill">\'+l\.level/);
  assert.match(lessonList,/<span class="lesson-number">\'+String\(i\+1\)/);
+ assert.doesNotMatch(lessonList,/lesson-progress|class="status"|SIRADAKİ DERS|Tamamlandı|Devam ediyor/);
+ assert.doesNotMatch(lessonList,/"completed"|"current"/);
 });
 
 test("Pathway level cards use separate plain-text labels and informative descriptions",()=>{
