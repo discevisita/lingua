@@ -1178,8 +1178,14 @@ function renderCourses(){
  if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level);
-   const isA1=level==="A1";
-   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="lesson-top"><span class="lesson-number">'+level+'</span><span class="pill">'+(group.length+" ders")+'</span></div><h3>'+level+' Seviyesi</h3><p>'+(isA1?"A1 düzeyinde temel iletişim kurmayı, günlük ihtiyaçlarını ifade etmeyi ve kısa metinleri anlayıp yazmayı öğren.":level==="A2"?"Günlük durumlar, seyahat ve temel deneyimleri anlatma.":level==="B1"?"Bağımsız iletişim, deneyimler ve daha uzun anlatımlar.":"Akıcı iletişim, karmaşık yapılar ve ayrıntılı ifade.")+'</p></button>';
+   const description=level==="A1"
+    ?"Selamlaşma, kendini tanıtma ve günlük ihtiyaçlarını basit, doğru cümlelerle ifade etme becerilerini kazan."
+    :level==="A2"
+    ?"Günlük rutinlerini, geçmiş deneyimlerini ve planlarını anlat; seyahat, alışveriş ve tanıdık durumlarda iletişim kur."
+    :level==="B1"
+    ?"İş, eğitim ve sosyal yaşamda bağımsız iletişim kur; görüşlerini gerekçelendir, deneyimlerini aktar ve daha uzun konuşmalar yap."
+    :"Karmaşık konuları akıcı biçimde tartış; ayrıntılı görüş sun, farklı bakış açılarını değerlendir ve dili esnek kullan.";
+   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="level-card-top"><span class="lesson-number">'+level+'</span><span class="pill level-count">'+group.length+' ders</span></div><p class="level-description">'+description+'</p></button>';
   }).join("");
   return;
  }
