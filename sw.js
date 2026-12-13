@@ -9,7 +9,7 @@ const ON_DEMAND_ASSETS=new Set([
   './lexis/css/app.css?v=24','./lexis/js/app.js?v=39',
   './context/css/app.css?v=21','./context/css/stories-desktop.css?v=6',
   './context/js/app.js?v=19','./context/stories.js?v=56',
-  './pathway/css/app-current.css?v=25','./pathway/js/app.js?v=114'
+  './pathway/css/app-current.css?v=26','./pathway/js/app.js?v=114'
 ]);
 
 const SHELL=[
