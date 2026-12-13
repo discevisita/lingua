@@ -1850,7 +1850,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v293/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=24/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=38/);
 });
 
@@ -1955,7 +1955,7 @@ test("Lexis search is independent and the word-filter panel is absent", () => {
 test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=23"));
+  assert.ok(html.includes("./css/app.css?v=24"));
   assert.ok(sw.includes("./lexis/css/app.css?v=24"));
 });
 
@@ -1995,7 +1995,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
   assert.match(sw,/lingua-platform-v293/);
-  assert.match(sw,/\.\/lexis\/css\/app\.css\?v=23/);
+  assert.match(sw,/\.\/lexis\/css\/app\.css\?v=24/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=38/);
   assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=6/);
 });
@@ -2023,7 +2023,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v293/);
- assert.match(sw,/app\.css\?v=23/);
+ assert.match(sw,/app\.css\?v=24/);
  assert.match(sw,/app\.js\?v=38/);
 });
 
@@ -2413,9 +2413,9 @@ test("Lexis category tiles use compact height without clipping multi-line labels
   const sw = read("sw.js");
   assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\.15!important;white-space:normal!important/);
   assert.match(css, /@media\(max-width:700px\)\{\.tabs button\{min-height:0!important;padding:7px 8px!important;line-height:1\.15!important\}\}/);
-  assert.match(html, /app\.css\?v=23/);
+  assert.match(html, /app\.css\?v=24/);
   assert.match(sw, /lingua-platform-v293/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=23/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=24/);
 });
 
 
