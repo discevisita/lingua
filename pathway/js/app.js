@@ -1168,6 +1168,7 @@ function syncGlobalBack(){
  const currentLesson=activeLesson?lessons.find(x=>x.id===activeLesson):null;
  document.body.classList.toggle("is-lesson-view",!!activeLesson);
  document.body.classList.toggle("is-level-list-view",!!selectedLevel&&!activeLesson);
+ document.body.classList.toggle("is-pathway-home-view",!selectedLevel&&!activeLesson);
  const logo=document.querySelector("body.pathway-page > .lingua-site-logo");
  const rail=document.querySelector("body.pathway-page > .pathway-back-rail");
  const actions=rail?.querySelector(".pathway-rail-actions");
