@@ -4190,3 +4190,14 @@ test("Pathway lesson list aligns card grid to the full logo width and preserves 
  assert.match(css,/margin:0!important;padding:0 0 20px!important/);
  assert.match(css,/margin-bottom:3px!important/);
 });
+
+
+test("Pathway lesson header places lesson code in right side of return bar and uses homepage spacing",()=>{
+ const js=read("pathway/js/app.js");
+ const css=read("pathway/css/app-current.css");
+ assert.match(js,/lesson-return top[\s\S]*?lesson-return-code[\s\S]*?\+lessonIntro/);
+ assert.doesNotMatch(js,/const lessonIntro='<div class="detail-head"><span class="pill">/);
+ assert.match(css,/is-lesson-view > \.lingua-site-logo\{\s*margin-bottom:0!important/);
+ assert.match(css,/lesson-return\.top\{[\s\S]*?margin:0 0 3px!important/);
+ assert.match(css,/lesson-return-code\{/);
+});
