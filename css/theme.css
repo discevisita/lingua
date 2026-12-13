@@ -200,3 +200,8 @@ body.context-page > .lingua-site-logo + .module-shell > .story-section-label{
   margin-top:0!important;
 }
 body.pathway-page > .lingua-site-logo + .pathway-back-rail{padding-top:0!important;}
+
+
+/* Shared text-to-frame inset across LINGUA content windows. */
+:root{--lingua-window-text-inset:16px;}
+:where(body .panel,body .detail,body .quiz,body .lesson-explanation-window,body .lesson-examples-window,body .word-search-panel,body .semantic-filter-panel,body .story-section-label){padding:var(--lingua-window-text-inset)!important;}
