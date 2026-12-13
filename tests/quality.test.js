@@ -4166,6 +4166,14 @@ test("Pathway level cards use separate plain-text labels and informative descrip
 });
 
 
+test("Pathway level cards span the logo content width in equal wide, low rows",()=>{
+ const css=read("pathway/css/app-current.css");
+ assert.match(css,/PATHWAY LEVELS PAGE: full-logo-width, wide and low, equal-height level cards/);
+ assert.match(css,/grid-template-columns:minmax\(0,1fr\)!important;[\s\S]*?grid-auto-rows:112px!important/);
+ assert.match(css,/height:112px!important;min-height:112px!important;max-height:112px!important/);
+ assert.match(css,/-webkit-line-clamp:2!important/);
+});
+ 
 test("Pathway level-home cards match lesson-list card dimensions and grid gutters",()=>{
  const css=read("pathway/css/app-current.css"),app=read("pathway/js/app.js");
  assert.match(css,/is-pathway-home-view \.module-shell > #courseGrid\{[\s\S]*?grid-auto-rows:160px!important;[\s\S]*?column-gap:10px!important;[\s\S]*?padding:14px 12px 24px!important/);
