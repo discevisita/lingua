@@ -1379,3 +1379,6 @@ html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom
  font-size:14px!important;font-weight:850!important;line-height:1.2!important;
  box-shadow:none!important;visibility:visible!important;opacity:1!important;
 }
+
+/* Slightly heavier left arrow on both lesson return bars. */
+html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return .return-copy::first-letter{-webkit-text-stroke:1px currentColor;font-weight:900;}
