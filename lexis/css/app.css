@@ -213,6 +213,3 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 /* Collapsible subgroup list keeps the current card reachable on small screens. */
 .semantic-filter-groups-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:34px;margin-top:8px;padding:5px 11px;border:1px solid rgba(143,169,211,.55);border-radius:7px;background:#263a58;color:#f1f5ff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .semantic-filter-groups-toggle:focus-visible{outline:2px solid #c6d8ff;outline-offset:2px}
-
-/* Lexis bölüm sekmeleri kaldırıldı; eski önbellek/markup kalıntılarına karşı gizli tut. */
-#tabs,.tabs{display:none!important;}
