@@ -9,18 +9,9 @@
 <link rel="stylesheet" href="./css/app-current.css?v=6">
 <link rel="stylesheet" href="../css/theme.css?v=55">
 <link rel="stylesheet" href="../css/desktop-adaptation.css?v=9">
-<style>
+<style>@media(max-width:370px){}
 
 
-
-
-
-
-
-
-
-
-@media(max-width:370px){}
 
 
 
@@ -55,6 +46,7 @@ body.pathway-page.is-level-list-view .module-shell > #courseGrid.level-view{
 
 
 
+
 body.pathway-page .module-shell > #courseGrid{margin-top:0!important}
 @media(max-width:370px){
   
@@ -62,6 +54,7 @@ body.pathway-page .module-shell > #courseGrid{margin-top:0!important}
   
   
 }
+
 
 
 
@@ -81,9 +74,8 @@ body.pathway-page .module-shell > #courseGrid{
 }
 
 
-/* Final shared Pathway header geometry: no logo gap{
-  margin-bottom:0!important;
-}
+
+
 
 
 
@@ -93,45 +85,34 @@ body.pathway-page .module-shell > #courseGrid{
   
   
 }
-
-
-/* One canonical navigation row: square corners and identical 48px height
-   for Seviyeler, level lists and lesson detail views. */
+/* Canonical PATHWAY navigation row: square 48px panels and equal text inset. */
 body.pathway-page > .pathway-back-rail{
-  display:flex!important;align-items:stretch!important;justify-content:space-between!important;
-  width:min(100%,1180px)!important;height:48px!important;min-height:48px!important;flex:0 0 48px!important;
-  margin:0 auto 6px!important;padding:0!important;box-sizing:border-box!important;
-  border:1px solid #465574!important;border-radius:0!important;
-  background:linear-gradient(145deg,#252f46,#171e2c)!important;box-shadow:none!important;
-  overflow:hidden!important;
+ display:flex!important;align-items:stretch!important;justify-content:space-between!important;
+ width:min(100%,1180px)!important;height:48px!important;min-height:48px!important;flex:0 0 48px!important;
+ margin:0 auto 6px!important;padding:0!important;box-sizing:border-box!important;
+ border:1px solid #465574!important;border-radius:0!important;
+ background:linear-gradient(145deg,#252f46,#171e2c)!important;box-shadow:none!important;overflow:hidden!important;
 }
 body.pathway-page > .pathway-back-rail .pathway-rail-actions{
-  display:flex!important;align-items:stretch!important;justify-content:space-between!important;
-  gap:0!important;width:100%!important;height:100%!important;min-height:0!important;
+ display:flex!important;align-items:stretch!important;justify-content:space-between!important;
+ gap:0!important;width:100%!important;height:100%!important;min-height:0!important;
 }
 body.pathway-page > .pathway-back-rail .pathway-rail-status{
-  display:block!important;align-self:center!important;flex:1 1 auto!important;min-width:0!important;
-  margin:0!important;padding:0 16px!important;color:#f5f7ff!important;
-  font-size:15px!important;font-weight:800!important;line-height:1.2!important;text-align:left!important;
-  white-space:nowrap!important;text-shadow:none!important;
+ display:block!important;align-self:center!important;flex:1 1 auto!important;min-width:0!important;
+ margin:0!important;padding:0 16px!important;color:#f5f7ff!important;font-size:15px!important;
+ font-weight:800!important;line-height:1.2!important;text-align:left!important;white-space:nowrap!important;text-shadow:none!important;
 }
 body.pathway-page > .pathway-back-rail #globalBackButton{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:stretch!important;
-  flex:0 0 auto!important;width:auto!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;
-  margin:0!important;padding:0 16px!important;box-sizing:border-box!important;
-  border:0!important;border-left:1px solid #7186a8!important;border-radius:0!important;
-  background:#17243d!important;color:#f5f7ff!important;font-size:14px!important;font-weight:850!important;
-  line-height:1.2!important;white-space:nowrap!important;box-shadow:none!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:stretch!important;
+ flex:0 0 auto!important;width:auto!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;
+ margin:0!important;padding:0 16px!important;box-sizing:border-box!important;border:0!important;border-left:1px solid #7186a8!important;
+ border-radius:0!important;background:#17243d!important;color:#f5f7ff!important;font-size:14px!important;font-weight:850!important;
+ line-height:1.2!important;white-space:nowrap!important;box-shadow:none!important;
 }
 body.pathway-page > .pathway-back-rail #globalBackButton[hidden]{display:none!important}
 body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-status{display:none!important}
 body.pathway-page.is-lesson-view > .pathway-back-rail .pathway-rail-actions{justify-content:flex-end!important}
 body.pathway-page .module-shell > #courseGrid{margin-top:0!important}
-@media(max-width:370px){
- body.pathway-page > .pathway-back-rail{height:48px!important;min-height:48px!important;flex-basis:48px!important}
- body.pathway-page > .pathway-back-rail .pathway-rail-status{padding-left:16px!important;padding-right:16px!important;font-size:14px!important}
- body.pathway-page > .pathway-back-rail #globalBackButton{height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 16px!important;font-size:13px!important}
-}
 </style>
 </head>
 <body class="module-page pathway-page">
@@ -141,7 +122,7 @@ body.pathway-page .module-shell > #courseGrid{margin-top:0!important}
  <div class="pathway-rail-actions">
   <span class="pathway-rail-status" id="pathwayPageLabel" aria-live="polite">Seviyeler</span>
   <button type="button" id="globalBackButton" class="global-back lingua-header-back" hidden>
-   <span class="return-corner return-corner-left" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span>
+   
    <span id="globalBackLabel">Önceki sayfa</span>
   </button>
  </div>
