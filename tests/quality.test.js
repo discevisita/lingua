@@ -4163,6 +4163,10 @@ test("Pathway level landing cards match the supplied three-column reference desi
  assert.match(levelHome,/class="level-count"/);
  assert.match(css,/grid-template-columns:17% minmax\(0,1fr\) 22%/);
  assert.match(css,/grid-auto-rows:184px!important/);
+ assert.match(css,/grid-auto-rows:92px!important/);
+ assert.match(css,/height:92px!important;min-height:92px!important;max-height:92px!important/);
+ assert.match(css,/grid-auto-rows:78px!important/);
+ assert.match(css,/height:78px!important;min-height:78px!important;max-height:78px!important/);
  assert.match(css,/grid-template-columns:72px minmax\(0,1fr\) 94px!important/);
  assert.match(css,/border-right:1px solid rgba\(210,226,255/);
  assert.match(css,/border-left:1px solid rgba\(210,226,255/);
