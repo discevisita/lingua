@@ -1162,32 +1162,16 @@ const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
 function renderBars(){const skills=["grammar","vocabulary","reading","listening","speaking","writing"];const vals=skills.map(s=>{const done=Object.values(progress).filter(p=>p.completed&&p.skills&&p.skills.includes(s)).length;return Math.min(100,done*25)});$("skillBars").innerHTML=skills.map((s,i)=>'<div class="barline"><span>'+labels[s]+'</span><div class="track"><i style="width:'+vals[i]+'%"></i></div><b>'+vals[i]+'%</b></div>').join("");const levels=["A1","A2","B1","B2"];$("levelBars").innerHTML=levels.map(l=>{const total=lessons.filter(x=>x.level===l).length,done=lessons.filter(x=>x.level===l&&progress[x.id]?.completed).length;return '<div class="barline"><span>'+l+'</span><div class="track"><i style="width:'+(total?done/total*100:0)+'%"></i></div><b>'+done+'/'+total+'</b></div>'}).join("");const completed=lessons.filter(x=>progress[x.id]?.completed).length,pct=Math.round(completed/lessons.length*100),scores=Object.values(progress).filter(p=>typeof p.score==="number").map(p=>p.score);$("doneCount").textContent=completed;$("totalCount").textContent=lessons.length;$("overallScore").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—";$("statusText").textContent=completed===0?"Başlangıç":completed===lessons.length?"Tamamlandı":"Devam ediyor";$("progressPct").textContent=pct+"%";$("progressRing").style.background="conic-gradient(var(--green) "+pct*3.6+"deg,#33445d 0deg)";$("progressCaption").textContent=completed+" / "+lessons.length+" ders tamamlandı. Küçük ama düzenli adımlarla ilerle."}
 let selectedLevel=null,selectedUnit=null;
-function syncGlobalBack(){
- const button=$("globalBackButton"),label=$("globalBackLabel");
- if(!button||!label)return;
- const currentLesson=activeLesson?lessons.find(x=>x.id===activeLesson):null;
+function syncPathwayViewState(){
  document.body.classList.toggle("is-lesson-view",!!activeLesson);
  document.body.classList.toggle("is-level-list-view",!!selectedLevel&&!activeLesson);
  document.body.classList.toggle("is-pathway-home-view",!selectedLevel&&!activeLesson);
- const logo=document.querySelector("body.pathway-page > .lingua-site-logo");
- [logo,button].forEach(node=>{if(node)node.removeAttribute("style");});
- if(activeLesson){
-  const lesson=lessons.find(x=>x.id===activeLesson);
-  const accessibleLabel=lesson?lesson.level+" derslerine dön":"Geri dön";
-  label.textContent="Geri";button.setAttribute("aria-label",accessibleLabel);button.setAttribute("aria-controls","lessonDetail");button.hidden=false;
- }else if(selectedLevel){
-  label.textContent="Geri";button.setAttribute("aria-label","Seviyelere dön");button.setAttribute("aria-controls","courseGrid");button.hidden=false;
- }else{button.hidden=true;button.removeAttribute("aria-label");button.removeAttribute("aria-controls");}
  $("courseGrid").classList.toggle("level-view",!!selectedLevel&&!activeLesson);
 }
-if($("globalBackButton"))$("globalBackButton").addEventListener("click",()=>{
- if(activeLesson){closeLesson();return;}
- if(selectedLevel){selectedLevel=null;renderCourses();const firstLevel=$("courseGrid").querySelector("[data-level]");if(firstLevel)firstLevel.focus();}
-});
 function renderCourses(){
  const grid=$("courseGrid");
  grid.scrollTop=0;
- syncGlobalBack();
+ syncPathwayViewState();
  const levelOrder=["A1","A2","B1","B2"];
  
  
@@ -1519,7 +1503,7 @@ function openLesson(id){
  $("courseGrid").style.display="none";
  const lessonPanel=$("lessonDetail");
  lessonPanel.style.display="block";
- activeLesson=id;syncGlobalBack();progress[id]=progress[id]||{};progress[id].started=true;save();
+ activeLesson=id;syncPathwayViewState();progress[id]=progress[id]||{};progress[id].started=true;save();
  const baseQuiz=getLessonQuiz(l);
   const lessonQuiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
  const isStandardLevel=isPathwayStandardLevel(l.level);
@@ -1546,7 +1530,7 @@ const phraseBankHtml=phraseBank.length
  const lessonIntro='<div class="detail-head"><span class="pill">'+lessonCode+'</span></div>'+
   (isThreeWindowLesson?"":'<p><b>Ders hedefi:</b> '+l.goal+'</p><div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div>');
  const topicNavigation=isThreeWindowLesson?"":'<h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div>';
- $("lessonDetail").innerHTML=lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>'+PATHWAY_LESSON_WINDOWS[2]+'</h3><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite"></div></section><button type="button" class="lesson-return bottom lesson-bottom-back" data-return-level><span class="return-corner return-corner-left"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span><span class="bottom-back-label">'+l.level+' derslerine dön</span><span class="return-corner return-corner-right"><svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path d="M18 10L6 24L18 38M7 24H35"/></svg></span></button>';
+ $("lessonDetail").innerHTML=lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>'+PATHWAY_LESSON_WINDOWS[2]+'</h3><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite"></div></section>';
  lessonPanel.scrollTop=0;
  function showTopic(index){
   if(l.level==="A1"||l.level==="A2"){
@@ -1729,7 +1713,7 @@ $("lessonDetail").addEventListener("click",e=>{
  const play=e.target.closest("[data-speaking-play]");
  if(play){const player=play.parentElement.querySelector("[data-speaking-playback]");if(!player.src)return;if(speakingAudio===player&&!player.paused){player.pause();play.textContent="Dinle";return;}if(speakingAudio&&speakingAudio!==player){speakingAudio.pause();}speakingAudio=player;player.currentTime=0;play.textContent="Durdur";player.onended=()=>{play.textContent="Dinle";};player.play().catch(()=>{play.textContent="Dinle";});return;}
 });
-$("lessonDetail").addEventListener("click",e=>{const back=e.target.closest("[data-return-level]");if(back){e.preventDefault();closeLesson();return;}const sequence=e.target.closest("[data-speak-sequence]");
+$("lessonDetail").addEventListener("click",e=>{const sequence=e.target.closest("[data-speak-sequence]");
  if(sequence){
   const lesson=lessons.find(x=>x.id===activeLesson);
   const index=Number(sequence.dataset.speakSequence);
