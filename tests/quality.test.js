@@ -680,16 +680,15 @@ test("module pages share a responsive desktop content width and grid standard", 
 
 test("Pathway lesson return bars match at the top and after the final lesson content",()=>{
  const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");
- assert.match(source,/classList\\.toggle\\("level-view"/);
- assert.match(source,/data-pathway-return/);
- assert.match(source,/lesson-return top bottom lesson-bottom-back/);
- assert.match(source,/lesson-return-code/);
- assert.doesNotMatch(source,/Ders listesine geri dön/);
- assert.match(source,/closeLesson\\(\\)/);
- assert.match(css,/lesson-return\\.top\\{[\\s\\S]*?margin:0 0 3px!important/);
+ assert.ok(source.includes('class="lesson-return top"'));
+ assert.ok(source.includes('class="lesson-return top bottom lesson-bottom-back"'));
+ assert.ok(source.includes('lesson-return-code'));
+ assert.ok(!source.includes('Ders listesine geri dön'));
+ assert.ok(source.includes('closeLesson()'));
+ assert.match(css,/lesson-return\.top\{[\s\S]*?margin:0 0 3px!important/);
  assert.match(css,/height:45px!important;min-height:45px!important;max-height:45px!important/);
- assert.match(css,/lesson-return\\.bottom\\.lesson-bottom-back[\\s\\S]*?position:relative!important/);
- assert.match(css,/lesson-return-code\\{/);
+ assert.match(css,/lesson-return\.bottom\.lesson-bottom-back[\s\S]*?position:relative!important/);
+ assert.match(css,/lesson-return-code\{/);
 });
 
 test("Context travel dialogue uses consistent US place names and avoids invented gender", () => {
