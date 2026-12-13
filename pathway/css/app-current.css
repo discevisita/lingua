@@ -940,3 +940,59 @@ body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.less
 }
 body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back .bottom-back-label{display:block!important;}
 body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back .return-arrow{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 28px!important;height:100%!important;font-size:25px!important;font-weight:900!important;}
+
+
+/* PATHWAY visual cleanup: no outer frame around the level/lesson grid. */
+body.pathway-page .module-shell > #courseGrid.level-view{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding:0 0 12px!important;margin:0!important;
+}
+
+/* Remove the lesson-detail outer panel so the navigation bars align to the logo and viewport edges. */
+body.pathway-page .module-shell > #lessonDetail.open{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding:0!important;margin:0!important;
+}
+
+/* Reduce both level cards and lesson cards by 10%, keeping their existing two-column layout. */
+body.pathway-page .module-shell #courseGrid > .level-card{
+  min-height:119px!important;padding:9px!important;
+}
+body.pathway-page .module-shell #courseGrid.level-view > .lesson-button{
+  min-height:144px!important;padding:11.7px!important;
+}
+body.pathway-page .module-shell #courseGrid.level-view > .lesson-button h3{
+  margin:8px 0 4.5px!important;line-height:1.19!important;
+}
+body.pathway-page .module-shell #courseGrid.level-view > .lesson-button p{
+  line-height:1.17!important;
+}
+body.pathway-page .module-shell #courseGrid.level-view > .lesson-button > .lesson-top:last-of-type{
+  padding-top:9px!important;
+}
+
+/* No completion percentages or progress bars on the four main level cards. */
+body.pathway-page .module-shell #courseGrid > .level-card .lesson-progress,
+body.pathway-page .module-shell #courseGrid > .level-card .meta,
+body.pathway-page .module-shell #courseGrid > .level-card .status{
+  display:none!important;
+}
+
+/* Both lesson return bars span the full content width, 45px high, square-cornered.
+   The first sits directly below the logo; the second stays at the bottom of the lesson viewport. */
+body.pathway-page.is-lesson-view .module-shell > #lessonDetail.open > .lesson-return.top,
+body.pathway-page.is-lesson-view .module-shell > #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back{
+  width:100%!important;height:45px!important;min-height:45px!important;max-height:45px!important;
+  flex:0 0 45px!important;box-sizing:border-box!important;
+  border:1px solid #7186A8!important;border-radius:0!important;
+  background:#17243D!important;color:#F5F7FF!important;
+  box-shadow:none!important;padding:6px 13px!important;
+}
+body.pathway-page.is-lesson-view .module-shell > #lessonDetail.open > .lesson-return.top{
+  position:sticky!important;top:0!important;z-index:70!important;
+  justify-content:flex-start!important;margin:0 0 10px!important;
+}
+body.pathway-page.is-lesson-view .module-shell > #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back{
+  position:sticky!important;bottom:0!important;z-index:70!important;
+  justify-content:space-between!important;margin:10px 0 0!important;
+}
