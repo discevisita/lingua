@@ -678,7 +678,19 @@ test("module pages share a responsive desktop content width and grid standard", 
   assert.match(theme, /\.module-shell \.reading\{width:min\(100%,980px\)/);
 });
 
-test("Pathway lesson view retains top and bottom return controls",()=>{const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");assert.match(source,/classList\.toggle\("level-view"/);assert.match(source,/data-pathway-return/);assert.match(source,/l\.level\+\x27 derslerine dön/);assert.match(source,/lesson-bottom-back/);assert.match(source,/closeLesson\(\)/);assert.match(css,/height:49px!important;min-height:49px!important;max-height:49px!important/);assert.match(css,/border-radius:0!important/);assert.match(css,/#lessonDetail\.open > \.lesson-return\.bottom\.lesson-bottom-back[\s\S]*?visibility:visible!important;opacity:1!important/);});
+test("Pathway lesson return bars match at the top and after the final lesson content",()=>{
+ const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");
+ assert.match(source,/classList\\.toggle\\("level-view"/);
+ assert.match(source,/data-pathway-return/);
+ assert.match(source,/lesson-return top bottom lesson-bottom-back/);
+ assert.match(source,/lesson-return-code/);
+ assert.doesNotMatch(source,/Ders listesine geri dön/);
+ assert.match(source,/closeLesson\\(\\)/);
+ assert.match(css,/lesson-return\\.top\\{[\\s\\S]*?margin:0 0 3px!important/);
+ assert.match(css,/height:45px!important;min-height:45px!important;max-height:45px!important/);
+ assert.match(css,/lesson-return\\.bottom\\.lesson-bottom-back[\\s\\S]*?position:relative!important/);
+ assert.match(css,/lesson-return-code\\{/);
+});
 
 test("Context travel dialogue uses consistent US place names and avoids invented gender", () => {
   const window = {};
