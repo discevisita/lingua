@@ -4138,6 +4138,15 @@ test("Pathway level and lesson labels are plain text without badge frames",()=>{
  assert.doesNotMatch(css,/PATHWAY card colour standard:[\s\S]*?background:#293c58!important/);
 });
 
+test("Pathway lesson cards omit the level label and retain the lesson number",()=>{
+ const source=read("pathway/js/app.js");
+ const start=source.indexOf('const group=lessons.map((l,i)');
+ const end=source.indexOf('function closeLesson',start);
+ const lessonList=source.slice(start,end);
+ assert.doesNotMatch(lessonList,/<span class="pill">\'+l\.level/);
+ assert.match(lessonList,/<span class="lesson-number">\'+String\(i\+1\)/);
+});
+
 test("Pathway level cards use separate plain-text labels and informative descriptions",()=>{
  const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");
  const start=source.indexOf('if(!selectedLevel){');
