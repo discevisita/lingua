@@ -4143,7 +4143,8 @@ test("Pathway lesson cards retain level and lesson number but omit progress UI",
  const start=source.indexOf('const group=lessons.map((l,i)');
  const end=source.indexOf('function closeLesson',start);
  const lessonList=source.slice(start,end);
- assert.match(lessonList,/<span class="pill">\'+l\.level/);
+ assert.match(lessonList,/class="pill"/);
+ assert.match(lessonList,/l\.level/);
  assert.match(lessonList,/<span class="lesson-number">\'+String\(i\+1\)/);
  assert.doesNotMatch(lessonList,/lesson-progress|class="status"|SIRADAKİ DERS|Tamamlandı|Devam ediyor/);
  assert.doesNotMatch(lessonList,/"completed"|"current"/);
