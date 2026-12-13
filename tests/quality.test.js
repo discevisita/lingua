@@ -977,6 +977,7 @@ test("Lexis section tabs are removed while Context playback/translation controls
   const contextHtml = read("context/index.html");
   const contextApp = read("context/js/app.js");
   assert.doesNotMatch(lexisHtml, /id="tabs"|data-deck=/);
+  assert.match(read("lexis/css/app.css"), /#tabs,\.tabs\{display:none!important\}/);
   assert.doesNotMatch(lexisApp, /\$\('tabs'\)|data-deck=/);
   assert.match(contextHtml, /id="showTranslation"[^>]*aria-expanded="false"[^>]*aria-controls="readTranslation"/);
   assert.match(contextHtml, /id="listenStory"[^>]*aria-pressed="false"/);
