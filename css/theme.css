@@ -3,9 +3,9 @@
   /* LINGUA layout rule: logo width follows its content panel; Context is intentionally narrower. */
   --lingua-logo-max-width:1180px;
   --lingua-context-logo-max-width:1120px;
-  --lingua-logo-gap:5.33px;
-  --lingua-logo-gap-desktop:5.33px;
-  --lingua-logo-gap-mobile:5.33px;
+  --lingua-logo-gap:3px;
+  --lingua-logo-gap-desktop:3px;
+  --lingua-logo-gap-mobile:3px;
   color-scheme:dark;
   background-color:#10131b;
 }
@@ -200,3 +200,24 @@ body.context-page > .lingua-site-logo + .module-shell > .story-section-label{
   margin-top:0!important;
 }
 body.pathway-page > .lingua-site-logo + .pathway-back-rail{padding-top:0!important;}
+
+
+/* UNIVERSAL HEADER CLEANUP: no intermediate rows between the logo and page content. */
+body.home-page > .lingua-site-logo,
+body.module-page > .lingua-site-logo{
+  margin-bottom:3px!important;
+}
+body.home-page > .lingua-site-logo + .home-shell,
+body.module-page > .lingua-site-logo + .module-shell{
+  margin-top:0!important;
+}
+body.home-page > .lingua-site-logo + .home-shell > :first-child,
+body.module-page > .lingua-site-logo + .module-shell > :first-child{
+  margin-top:0!important;
+}
+/* Pathway's standalone status/back rail and Context's decorative section label
+   are not part of the lesson workspace and must not occupy the logo-to-content gap. */
+body.pathway-page > .pathway-back-rail,
+body.context-page .module-shell > .story-section-label{
+  display:none!important;
+}
