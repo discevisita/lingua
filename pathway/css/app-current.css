@@ -1090,3 +1090,9 @@ body.pathway-page.is-pathway-home-view .module-shell #courseGrid > .level-card .
   height:32px!important;min-height:32px!important;max-height:32px!important;
   border-radius:0!important;padding-left:12px!important;padding-right:12px!important;
 }
+
+
+/* PATHWAY card colour standard: all card interiors match the A1 badge. */
+body.pathway-page .module-shell > #courseGrid > .lesson-button{
+  background:#293c58!important;
+}
