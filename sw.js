@@ -1,4 +1,4 @@
-const CACHE='lingua-platform-v321';
+const CACHE='lingua-platform-v322';
 const ON_DEMAND_ASSETS=new Set([
   './css/theme.css?v=59','./css/desktop-adaptation.css?v=10','./css/desktop-adaptation.css?v=9',
   './shared/data/language-data.js?v=47','./shared/data/lexis-filter-taxonomy.js?v=2',
@@ -6,7 +6,7 @@ const ON_DEMAND_ASSETS=new Set([
   './shared/data/lexis-stage2-content.js?v=1','./shared/data/lexis-pos-audit.js?v=3',
   './shared/data/lexis-context-examples.js?v=4','./shared/core/learning-store.js?v=2',
   './shared/core/american-speech.js?v=3',
-  './lexis/css/app.css?v=24','./lexis/js/app.js?v=39',
+  './lexis/css/app.css?v=25','./lexis/js/app.js?v=40',
   './context/css/app.css?v=21','./context/css/stories-desktop.css?v=6',
   './context/js/app.js?v=19','./context/stories.js?v=56',
   './pathway/css/app-current.css?v=30','./pathway/js/app.js?v=116'
