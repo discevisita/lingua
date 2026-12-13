@@ -1351,6 +1351,7 @@ html body.pathway-page.is-lesson-view .module-shell > #lessonDetail.open{
  margin:0!important;padding:0!important;top:0!important;
 }
 html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top{
+ position:sticky!important;top:0!important;z-index:100!important;
  display:flex!important;align-items:center!important;justify-content:space-between!important;
  width:100%!important;height:45px!important;min-height:45px!important;max-height:45px!important;
  margin:0 0 3px!important;padding:6px 13px!important;box-sizing:border-box!important;
