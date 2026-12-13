@@ -971,13 +971,13 @@ test("Stage 7 common action buttons share accessible hit-target geometry", () =>
 });
 
 
-test("Stage 7 Lexis deck tabs and Context playback/translation controls announce their state", () => {
+test("Lexis section tabs are removed while Context playback/translation controls retain accessible state", () => {
   const lexisHtml = read("lexis/index.html");
   const lexisApp = read("lexis/js/app.js");
   const contextHtml = read("context/index.html");
   const contextApp = read("context/js/app.js");
-  assert.match(lexisHtml, /data-deck="words" aria-pressed="true"/);
-  assert.match(lexisApp, /setAttribute\('aria-pressed',String\(active\)\)/);
+  assert.doesNotMatch(lexisHtml, /id="tabs"|data-deck=/);
+  assert.doesNotMatch(lexisApp, /\$\('tabs'\)|data-deck=/);
   assert.match(contextHtml, /id="showTranslation"[^>]*aria-expanded="false"[^>]*aria-controls="readTranslation"/);
   assert.match(contextHtml, /id="listenStory"[^>]*aria-pressed="false"/);
   assert.match(contextApp, /setAttribute\("aria-expanded",String\(show\)\)/);
