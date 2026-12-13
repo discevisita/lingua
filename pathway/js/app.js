@@ -1185,7 +1185,7 @@ function renderCourses(){
     :level==="B1"
     ?"İş, eğitim ve sosyal yaşamda bağımsız iletişim kur; görüşlerini gerekçelendir."
     :"Karmaşık konuları akıcı tartış; ayrıntılı görüş sun ve farklı bakış açılarını değerlendir.";
-   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="level-card-top"><span class="lesson-number">'+level+'</span><span class="pill level-count">'+group.length+'. Ders</span></div><p class="level-description">'+description+'</p></button>';
+   return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><div class="level-card-top"><span class="lesson-number">'+level+'</span><span class="pill level-count">'+group.length+' Ders</span></div><p class="level-description">'+description+'</p></button>';
   }).join("");
   return;
  }
