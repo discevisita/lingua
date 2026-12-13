@@ -926,3 +926,17 @@ body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton {
 .lesson-return.top .return-copy,.lesson-bottom-back .bottom-back-label{display:block!important}
 .lesson-bottom-back .return-arrow{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 28px!important;height:100%!important;font-size:25px!important;font-weight:900!important}
 .lesson-return.top:active,.lesson-return.bottom.lesson-bottom-back:active{transform:none!important;background:#20385A!important}
+
+
+/* Final lesson row: keep the return action visibly anchored after the assessment. */
+body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back{
+  position:sticky!important;bottom:0!important;z-index:60!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;height:49px!important;min-height:49px!important;max-height:49px!important;
+  flex:0 0 49px!important;box-sizing:border-box!important;margin:14px 0 0!important;padding:7px 13px!important;
+  border:1px solid #7186A8!important;border-radius:0!important;
+  background:#17243D!important;color:#F5F7FF!important;
+  visibility:visible!important;opacity:1!important;
+}
+body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back .bottom-back-label{display:block!important;}
+body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.bottom.lesson-bottom-back .return-arrow{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 28px!important;height:100%!important;font-size:25px!important;font-weight:900!important;}
