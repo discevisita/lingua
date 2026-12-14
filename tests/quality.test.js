@@ -4349,7 +4349,8 @@ test("Pathway tense lessons use five level-matched questions and overflow-safe s
  assert.ok(sw.includes("./pathway/js/app.js?v=124"));
 });
 
-\ntest("Pathway opens the Lexis-style independent 630-card tense study screen",()=>{
+
+test("Pathway opens the Lexis-style independent 630-card tense study screen",()=>{
  const app=read("pathway/js/app.js");
  const html=read("pathway/index.html");
  const css=read("pathway/css/app-current.css");
