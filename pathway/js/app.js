@@ -1187,13 +1187,12 @@ function pathwayTenseRender(){
  if(pathwayTenseIndex<0)pathwayTenseIndex=0;
  const selected=PATHWAY_TENSE_NAMES.includes(pathwayTenseName);
  const card=visible[pathwayTenseIndex]||null;
- const learned=visible.filter(item=>pathwayTenseProgress[pathwayTenseCardKey(item)]==="known").length;
  const picker='<label class="tense-study-filter-label" for="pathwayTenseFilter">Zamanı seç</label><select id="pathwayTenseFilter" class="tense-study-filter" aria-label="Zamana göre filtrele"><option value="" '+(!selected?"selected":"")+'>Tüm zamanlar</option>'+PATHWAY_TENSE_NAMES.map(name=>'<option value="'+pathwayTenseEscape(name)+'" '+(name===pathwayTenseName?"selected":"")+'>'+pathwayTenseEscape(name)+'</option>').join("")+'</select>';
  const introduction='<section class="tense-study-explanation tense-study-introduction"><h2>13 Zaman ve Gelecek Yapıları</h2><p>Önce yukarıdaki listeden bir zaman seç. Her derste kullanım amacı, olumlu-olumsuz-soru formülü, zaman ifadeleri, örnekler ve sık karıştırılan yapılar yer alır.</p><p class="tense-study-intro-order">Önerilen sıra: Simple Present → Present Continuous → Simple Past → Present Perfect → gelecek yapıları → perfect continuous yapılar.</p></section>';
- const stats='<div class="tense-study-stats"><span>'+(visible.length?pathwayTenseIndex+1:0)+' / '+visible.length.toLocaleString("tr-TR")+'</span><span>Öğrenilen: '+learned.toLocaleString("tr-TR")+'</span></div>';
+ const stats='<div class="tense-study-stats"><span>'+(visible.length?pathwayTenseIndex+1:0)+' / '+visible.length.toLocaleString("tr-TR")+'</span></div>';
  const explanation='<section class="tense-study-explanation">'+pathwayTenseExplanationHtml()+'</section>';
  const meaning=card?String(card.meaning||"").replace(/^.{1,50}?\s+—\s+/,""):"";
- const cardHtml=card?'<section class="tense-study-card-area"><div class="tense-study-card-count">Kart '+(pathwayTenseIndex+1)+' / '+visible.length.toLocaleString("tr-TR")+'</div><button type="button" class="tense-study-flashcard '+(pathwayTenseFlipped?"is-flipped":"")+'" data-tense-flip aria-label="Kartı çevir"><span class="tense-study-card-front"><strong>'+pathwayTenseEscape(card.front)+'</strong><small>Çevirmek için dokun</small></span><span class="tense-study-card-back"><strong>'+pathwayTenseEscape(meaning)+'</strong>'+(card.example?'<span class="tense-study-example">'+pathwayTenseEscape(card.example)+'</span>':"")+(card.translation?'<span class="tense-study-translation">'+pathwayTenseEscape(card.translation)+'</span>':"")+'</span></button><div class="tense-study-card-actions"><button type="button" data-tense-unknown>✕ Bilmiyorum</button><button type="button" data-tense-known>✓ Biliyorum</button></div><div class="tense-study-navigation"><button type="button" data-tense-prev>← Önceki</button><button type="button" data-tense-next>Sonraki →</button></div><div class="tense-study-progress"><span style="width:'+(visible.length?learned/visible.length*100:0)+'%"></span></div></section>':'<p class="tense-study-missing">Bu filtrede kart bulunamadı.</p>';
+ const cardHtml=card?'<section class="tense-study-card-area"><div class="tense-study-card-count">Kart '+(pathwayTenseIndex+1)+' / '+visible.length.toLocaleString("tr-TR")+'</div><button type="button" class="tense-study-flashcard '+(pathwayTenseFlipped?"is-flipped":"")+'" data-tense-flip aria-label="Kartı çevir"><span class="tense-study-card-front"><strong>'+pathwayTenseEscape(card.front)+'</strong><small>Çevirmek için dokun</small></span><span class="tense-study-card-back"><strong>'+pathwayTenseEscape(meaning)+'</strong>'+(card.example?'<span class="tense-study-example">'+pathwayTenseEscape(card.example)+'</span>':"")+(card.translation?'<span class="tense-study-translation">'+pathwayTenseEscape(card.translation)+'</span>':"")+'</span></button><div class="tense-study-navigation"><button type="button" data-tense-prev>← Önceki</button><button type="button" data-tense-next>Sonraki →</button></div><div class="tense-study-progress"><span style="width:'+(visible.length?learned/visible.length*100:0)+'%"></span></div></section>':'<p class="tense-study-missing">Bu filtrede kart bulunamadı.</p>';
  const content=selected?stats+explanation+cardHtml:introduction;
  grid.innerHTML='<button type="button" class="lesson-return pathway-level-return" data-pathway-home aria-label="PATHWAY ana ekrana dön"><span class="return-copy">← PATHWAY ana ekranı</span></button><div class="tense-study-shell">'+picker+content+'</div>';
 }
@@ -1204,8 +1203,6 @@ function renderTenseStudyView(){
  pathwayTenseRender();
 }
 function pathwayTenseMove(step){const visible=pathwayTenseVisibleCards();if(!visible.length)return;pathwayTenseIndex=(pathwayTenseIndex+step+visible.length)%visible.length;pathwayTenseFlipped=false;pathwayTenseRender();}
-function pathwayTenseMark(status){const card=pathwayTenseVisibleCards()[pathwayTenseIndex];if(!card)return;pathwayTenseProgress[pathwayTenseCardKey(card)]=status;pathwayTenseSaveProgress();pathwayTenseMove(1);}
-
 pathwayTenseLoadProgress();
 function syncPathwayViewState(){
  document.body.classList.toggle("is-lesson-view",!!activeLesson);
@@ -1728,8 +1725,6 @@ $("courseGrid").addEventListener("click",e=>{
  if(tenseFlip){pathwayTenseFlipped=!pathwayTenseFlipped;pathwayTenseRender();return;}
  if(e.target.closest("[data-tense-prev]")){pathwayTenseMove(-1);return;}
  if(e.target.closest("[data-tense-next]")){pathwayTenseMove(1);return;}
- if(e.target.closest("[data-tense-known]")){pathwayTenseMark("known");return;}
- if(e.target.closest("[data-tense-unknown]")){pathwayTenseMark("unknown");return;}
 
  const home=e.target.closest("[data-pathway-home]");
  if(home){e.preventDefault();selectedTenseLibrary=false;selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}
