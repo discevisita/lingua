@@ -4259,11 +4259,11 @@ test("Pathway renders the original 13 Lexis tense lessons as independent lessons
     const ch = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
+      else if (ch === "\\") escaped = true;
       else if (ch === quote) quote = null;
       continue;
     }
-    if (ch === '"' || ch === "'" || ch === "\`") quote = ch;
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
     else if (ch === "[") depth++;
     else if (ch === "]" && --depth === 0) { end = i + 1; break; }
   }
@@ -4273,13 +4273,13 @@ test("Pathway renders the original 13 Lexis tense lessons as independent lessons
   for (const field of ["usage", "forms", "markers", "examples", "note", "contrast"]) {
     assert.ok(originalLessons.every(lesson => typeof lesson[field] === "string" && lesson[field].length > 0), "all original lessons retain " + field);
   }
-  assert.match(app, /function openTenseLesson\\(name\\)/);
-  assert.match(app, /source\\.usage/);
-  assert.match(app, /source\\.forms/);
-  assert.match(app, /source\\.markers/);
-  assert.match(app, /source\\.examples/);
-  assert.match(app, /source\\.note/);
-  assert.match(app, /source\\.contrast/);
-  assert.match(app, /openTenseLesson\\(tense\\.dataset\\.tenseLesson\\)/);
-  assert.doesNotMatch(app, /if\\(tense\\)\\{const target=tenseLessonTargets\\[tense\\.dataset\\.tenseLesson\\];if\\(target\\)openLesson\\(target\\.id\\)/);
+  assert.match(app, /function openTenseLesson\(name\)/);
+  assert.match(app, /source\.usage/);
+  assert.match(app, /source\.forms/);
+  assert.match(app, /source\.markers/);
+  assert.match(app, /source\.examples/);
+  assert.match(app, /source\.note/);
+  assert.match(app, /source\.contrast/);
+  assert.match(app, /openTenseLesson\(tense\.dataset\.tenseLesson\)/);
+  assert.doesNotMatch(app, /if\(tense\)\{const target=tenseLessonTargets\[tense\.dataset\.tenseLesson\];if\(target\)openLesson\(target\.id\)/);
 });
