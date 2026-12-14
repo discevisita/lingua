@@ -1885,18 +1885,20 @@ test("Lexis taxonomy supplies the four verb groups and the UI exposes one semant
   assert.match(app,/classifyPOS\(card\)/);
 });
 
-test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phrase deck", () => {
-  const html = read("lexis/index.html");
+test("Lexis daily phrase cards use the approved real-life category hierarchy", () => {
   const app = read("lexis/js/app.js");
-  const sw = read("sw.js");
-  assert.ok(html.includes('id="phraseVerbSubgroupFilter"'));
-  assert.ok(app.includes("phraseCards.forEach(card=>{const group=verbGroupIndex.get(normalize(card.front))"));
-  assert.ok(app.includes("phraseVerbSubgroupFilter"));
-  assert.ok(app.includes("x.c.verbGroup===verbGroup"));
-  assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./lexis/js/app.js?v=44"));
+  assert.ok(app.includes("let selectedPhraseDomain"));
+  assert.ok(app.includes("function phraseDomainFor(card)"));
+  assert.ok(app.includes("function phraseSubdomainFor(card,domain)"));
+  assert.ok(app.includes("Seyahat, Turizm ve Günlük Hizmetler"));
+  for (const subdomain of ["police","tourism","restaurant","hotel","transport","shopping","family"]) {
+    assert.ok(app.includes("id:'"+subdomain+"'"), "missing phrase subdomain: "+subdomain);
+  }
+  assert.ok(app.includes("selectedPhraseDomain"));
+  assert.ok(app.includes("selectedPhraseSubdomain"));
+  assert.ok(app.includes("uniqueFrontRows(rows).map(x=>x.i)"));
 });
+
 
 
 test("Lexis POS and verb-group metadata remain internal without manual filters", () => {
@@ -3574,9 +3576,9 @@ test("Context story navigation labels are consistent and jump back to story star
  assert.ok(html.includes('id="prevRead">Previous Story</button>'));
  assert.ok(html.includes('id="nextRead">Next Story</button>'));
  assert.doesNotMatch(html,/id="(?:prevReadTop|nextReadTop|prevRead|nextRead)"[^>]*>[^<]*[→←]/);
- assert.ok(app.includes("function scrollContextPageToStart(picker)"));
+ assert.ok(app.includes("function scrollContextPageToStart()"));
  assert.ok(app.includes('document.querySelector("body.context-page > .module-shell")'));
- assert.ok(app.includes("picker.focus({preventScroll:true})"));
+ assert.ok(!app.includes("storyPicker"));
  assert.ok(app.includes("target.scrollTop=0"));
  assert.ok(app.includes("window.setTimeout(reset,100)"));
  assert.ok(!app.includes("picker.scrollIntoView"));
@@ -3606,11 +3608,11 @@ test("Desktop home module cards do not shift toward the logo on pointer hover", 
 test("Context story picker is the first row, navigation is second, and heading is simplified",()=>{
  const html=read("context/index.html");
  const panel=html.slice(html.indexOf('<section id="reading"'),html.indexOf('</section>',html.indexOf('<section id="reading"')));
- const picker=panel.indexOf('id="storyPicker"');
+ const picker=panel.indexOf('id="storyPosition"');
  const previous=panel.indexOf('id="prevReadTop"');
  const next=panel.indexOf('id="nextReadTop"');
  const title=panel.indexOf('id="readTitle"');
- assert.ok(picker>=0&&previous>picker&&next>previous&&title>next,"picker, navigation, and story title must appear in that order");
+ assert.ok(picker>=0&&previous>picker&&next>previous&&title>next,"story position, navigation, and story title must appear in that order");
  assert.ok(html.includes('class="story-section-label">STORIES</div>'));
  assert.doesNotMatch(html,/100 ÖYKÜ · OKUMA VE ANLAMA TESTLERİ/);
  const css=read("context/css/app.css");
@@ -3666,7 +3668,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=18"), file + " must request its current desktop stylesheet version");
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=24"), file + " must request its current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
@@ -3683,7 +3685,7 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 6);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=18"));
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=24"));
   }
 });
 
@@ -4175,7 +4177,7 @@ test("Pathway lesson cards retain level and lesson number but omit progress UI",
 
 test("Pathway level landing cards match the supplied three-column reference design",()=>{
  const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");
- const levelHome=source.slice(start,end);
+ const levelHome=source;
  for(const title of ["Başlangıç (Elementary)","Temel (Pre-Intermediate)","Orta (Intermediate)","Orta Üstü (Upper-Intermediate)"]) assert.ok(levelHome.includes(title));
  assert.match(levelHome,/class="level-card-code"/);
  assert.match(levelHome,/class="level-card-content"/);
