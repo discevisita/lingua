@@ -183,7 +183,7 @@ The first learning app now has four primary sections: 1,532 word/verb cards, 404
 
 ### Four-section learning architecture — 5 December 2026
 
-- LEXIS focuses on vocabulary, pronouns, everyday conversation patterns, ready-made expressions and common sentences; tense instruction is taught and assessed in PATHWAY.
+- LEXIS and PATHWAY provide two independent ways to study tenses. LEXIS retains its original **Zamanlar** card deck, tense filter, lesson notes and card-based practice; PATHWAY has its own separate tense lessons, examples and assessments. Neither module depends on or launches the other's tense content.
 - The **Günlük Konuşma Kalıpları** deck uses the non-duplicate sentence-building patterns grouped by communicative purpose. The **İfadeler ve Hazır Kalıplar** deck keeps standalone everyday expressions separate.
 - The 52 source structure records contain three exact fronts already present in the expression deck; those duplicates are excluded.
 - The first app retains the dark theme, 24 px front English text, 310 px card height, horizontal 3D flip, swipe navigation, previous/next controls, counters, learned counts, progress bar and English speech.
