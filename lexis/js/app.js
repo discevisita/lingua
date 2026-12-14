@@ -213,7 +213,8 @@
    f.style.display=deck==='tenses'?'block':'none';
    lv.style.display='none';lv.value='all';pc.style.display='none';$('phraseVerbSubgroupFilter').style.display='none';$('phraseVerbSubgroupFilter').value='all';$('phraseWorkspace').style.display=deck==='phrases'?'block':'none';
    $('structureWorkspaceIntro').style.display=deck==='structures'?'block':'none';
-   $('structureSearch').style.display=deck==='structures'?'block':'none';$('structureSearch').value='';\n   sc.style.display=deck==='structures'?'block':'none';
+   $('structureSearch').style.display=deck==='structures'?'block':'none';$('structureSearch').value='';
+   sc.style.display=deck==='structures'?'block':'none';
    $('phraseWorkspace').style.display=deck==='phrases'?'block':'none';$('phraseSearch').style.display=deck==='phrases'?'block':'none';$('phraseSearch').value='';
    pn.style.display=deck==='pronouns'?'block':'none';
    const phraseCategories=['Sohbet ve Günlük İletişim','Rica ve Nezaket','Anlama ve İletişim','Fikirler ve Tepkiler','Planlar ve Zaman','Seyahat ve Günlük İhtiyaçlar','Bağlaçlar ve Bağlayıcı Yapılar','Sabit İfadeler ve Edat Kalıpları'];
