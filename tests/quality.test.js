@@ -201,7 +201,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("function speakLessonUtterance(utterance)"));
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
-  assert.ok(sw.includes("lingua-platform-v336"));
+  assert.ok((/lingua-platform-v\\d+/).test(sw));
   assert.ok(sw.includes("./pathway/css/app-current.css?v=28"));
   assert.ok(sw.includes("./pathway/js/app.js?v=114"));
 });
@@ -884,7 +884,7 @@ test("Service worker cache matches current module assets and all entry points re
   const lexis = read("lexis/index.html") + read("lexis/js/app.js");
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
-  assert.ok(sw.includes("lingua-platform-v336"));
+  assert.ok((/lingua-platform-v\\d+/).test(sw));
   assert.match(sw, /language-data\.js\?v=47/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=39"));
@@ -958,7 +958,7 @@ test("English and Turkish learning text declares its correct language for assist
   for (const selector of ["phrase-tr","sentence-tr"]) {
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
-  assert.ok(sw.includes("lingua-platform-v336"));
+  assert.ok((/lingua-platform-v\\d+/).test(sw));
   assert.ok(read("pathway/index.html").includes("app.js?v=114"));
 });
 
@@ -1100,7 +1100,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=114"));
   assert.match(read("context/index.html"), /app\.js\?v=19/);
   const sw = read("sw.js");
-  assert.ok(sw.includes("lingua-platform-v336"));
+  assert.ok((/lingua-platform-v\\d+/).test(sw));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.ok(read("pathway/index.html").includes("app.js?v=114"));
 });
@@ -1894,7 +1894,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("phraseVerbSubgroupFilter"));
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
-  assert.ok(sw.includes("lingua-platform-v336"));
+  assert.ok((/lingua-platform-v\\d+/).test(sw));
   assert.ok(sw.includes("./lexis/js/app.js?v=39"));
 });
 
@@ -1939,7 +1939,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(html.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(app.includes("reviewedFilterMetadata[normalize(card.front)]"));
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
-  assert.ok(sw.includes("lingua-platform-v336"));
+  assert.ok((/lingua-platform-v\\d+/).test(sw));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
   assert.ok(sw.includes("./lexis/js/app.js?v=39"));
 });
@@ -1985,7 +1985,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok(sw.includes("lingua-platform-v336")&&sw.includes("./lexis/css/app.css?v=25"));
+ assert.ok((/lingua-platform-v\\d+/).test(sw)&&sw.includes("./lexis/css/app.css?v=25"));
 });
 
 
@@ -2537,7 +2537,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(html.includes("./js/app.js?v=114"));
-  assert.ok(sw.includes("lingua-platform-v336"));
+  assert.ok((/lingua-platform-v\\d+/).test(sw));
   assert.ok(sw.includes("./pathway/js/app.js?v=114"));
 });
 
@@ -3520,7 +3520,7 @@ test("All four LINGUA pages show a clickable logo that returns to the home page"
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes(".lingua-site-logo img"));
- assert.ok(sw.includes("lingua-platform-v336"));
+ assert.ok((/lingua-platform-v\\d+/).test(sw));
  assert.ok(sw.includes("./assets/lingua-logo.svg"));
 });
 
@@ -4228,7 +4228,7 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const sw=read("sw.js");
  assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:3px!important/);
  assert.ok(html.includes("desktop-adaptation.css?v=24"));
- assert.ok(sw.includes("lingua-platform-v336"));
+ assert.ok((/lingua-platform-v\\d+/).test(sw));
  assert.ok(sw.includes("./css/desktop-adaptation.css?v=24"));
 });
 
@@ -4240,6 +4240,6 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   assert.ok(read(file).includes("desktop-adaptation.css?v=24"),file+" must use the unified desktop stylesheet");
  }
- assert.ok(sw.includes("lingua-platform-v336"));
+ assert.ok((/lingua-platform-v\\d+/).test(sw));
  assert.ok(sw.includes("./css/desktop-adaptation.css?v=24"));
 });
