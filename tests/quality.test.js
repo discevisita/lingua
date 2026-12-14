@@ -4213,7 +4213,7 @@ test("Pathway lesson list aligns card grid to the full logo width and preserves 
  assert.match(css,/PATHWAY lesson-list alignment: match the logo width and homepage's 3px logo gap/);
  assert.match(css,/is-level-list-view \.module-shell > #courseGrid\.level-view,[\s\S]*?width:100%!important;min-width:0!important;max-width:100%!important/);
  assert.match(css,/margin:0!important;padding:0 0 20px!important/);
- assert.match(css,/margin-bottom:3px!important/);
+ assert.match(css,/margin-bottom:30px!important/);
 });
 
 
@@ -4232,7 +4232,7 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const css=read("css/desktop-adaptation.css");
  const html=read("pathway/index.html");
  const sw=read("sw.js");
- assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:3px!important/);
+ assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:30px!important/);
  assert.ok(html.includes("desktop-adaptation.css?v=24"));
  assert.ok((/lingua-platform-v\d+/).test(sw));
  assert.ok(sw.includes("./css/desktop-adaptation.css?v=24"));
