@@ -191,10 +191,8 @@ renderRead=renderStory;
 function scrollContextPageToStart(picker){
  const shell=document.querySelector("body.context-page > .module-shell");
  const reset=()=>{
-  // Move keyboard focus away from the bottom control without asking the browser to scroll.
-  if(picker&&typeof picker.focus==="function"){
-   try{picker.focus({preventScroll:true});}catch(error){picker.focus();}
-  }
+  // Never focus or activate the native story picker here: on iOS, focusing a
+  // select opens its option list. Navigation only resets the reading position.
   const targets=new Set([shell,document.scrollingElement,document.documentElement,document.body]);
   let node=picker;
   while(node&&node!==document.body){
@@ -206,9 +204,9 @@ function scrollContextPageToStart(picker){
    if(!target)return;
    target.scrollTop=0;
    target.scrollLeft=0;
-   if(typeof target.scrollTo==="function")target.scrollTo(0,0);
+   if(typeof target.scrollTo==="function")target.scrollTo({top:0,left:0,behavior:"instant"});
   });
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,left:0,behavior:"instant"});
   if(shell)void shell.offsetHeight;
  };
  reset();
