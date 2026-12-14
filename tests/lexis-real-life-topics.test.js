@@ -14,8 +14,8 @@ test("Lexis phrase deck exposes the approved real-life hierarchy without moving 
  assert.match(app,/selectedPhraseDomain/);
  assert.match(app,/phraseSearch/);
  assert.match(app,/data-subdomain/);
- assert.match(css,/\\.phrase-purpose-grid/);
- assert.match(css,/\\.phrase-pattern-card/);
+ assert.ok(css.includes(".phrase-purpose-grid"));
+ assert.ok(css.includes(".phrase-pattern-card"));
  assert.doesNotMatch(html,/\\\\n<select id="dailyLevelFilter"/);
 });
 
