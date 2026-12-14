@@ -1191,7 +1191,7 @@ function renderCourses(){
  
  
  if(selectedTenseLibrary){
-  const tenseItems=Array.isArray(window.TENSE_LESSONS)?window.TENSE_LESSONS:[];
+  const tenseItems=Array.isArray(window.PATHWAY_TENSE_LESSONS)?window.PATHWAY_TENSE_LESSONS:[];
   $("courseGrid").innerHTML='<button type="button" class="lesson-return pathway-level-return" data-pathway-home aria-label="PATHWAY ana ekrana dön"><span class="return-copy">← PATHWAY ana ekranı</span></button>'+
    tenseItems.map((item,i)=>{
     const target=tenseLessonTargets[item.name];
