@@ -6,13 +6,13 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-test("Context previous and next story buttons return the scroll container to the visible story start", () => {
+test("Context previous and next story buttons reset the module scroll area to its top", () => {
   const source = read("context/js/app.js");
-  const navigation = source.slice(source.indexOf("function navigateStory(delta)"), source.indexOf('$("prevRead").onclick='));
-  assert.match(navigation, /const scrollArea=document\.querySelector\("body\.module-page \.module-shell"\)/);
-  assert.match(navigation, /const storyStart=\$\("storyPicker"\)\|\|\$\("readTitle"\)/);
-  assert.match(navigation, /scrollArea\.scrollTo\(\{top:Math\.max\(0,target\),behavior:"smooth"\}\)/);
-  assert.doesNotMatch(navigation, /story-section-label/);
+  assert.match(source, /function navigateStory\(delta\)/);
+  assert.match(source, /const scrollArea=document\.querySelector\("body\.module-page \.module-shell"\)/);
+  assert.match(source, /scrollArea\.scrollTop=0/);
+  assert.match(source, /scrollArea\.scrollTo\(\{top:0,left:0,behavior:"smooth"\}\)/);
+  assert.match(source, /requestAnimationFrame\(\(\)=>\{scrollArea\.scrollTop=0;\}\)/);
   assert.match(source, /\$\("prevRead"\)\.onclick=\(\)=>navigateStory\(-1\)/);
   assert.match(source, /\$\("nextRead"\)\.onclick=\(\)=>navigateStory\(1\)/);
   assert.match(source, /\$\("prevReadTop"\)\.onclick=\(\)=>navigateStory\(-1\)/);
