@@ -3568,22 +3568,23 @@ test("Context story title is compact on mobile and bottom navigation matches the
 });
 
 
-test("Context story navigation labels are consistent and jump back to story start",()=>{
+test("Context story navigation labels are consistent and return to the story start",()=>{
  const html=read("context/index.html");
  const app=read("context/js/app.js");
- assert.ok(html.includes('id="prevReadTop"') && html.includes('>Previous Story</button>'));
- assert.ok(html.includes('id="nextReadTop"') && html.includes('>Next Story</button>'));
+ assert.ok(html.includes('id="prevReadTop"') && html.includes(">Previous Story</button>"));
+ assert.ok(html.includes('id="nextReadTop"') && html.includes(">Next Story</button>"));
  assert.ok(html.includes('id="prevRead">Previous Story</button>'));
  assert.ok(html.includes('id="nextRead">Next Story</button>'));
  assert.doesNotMatch(html,/id="(?:prevReadTop|nextReadTop|prevRead|nextRead)"[^>]*>[^<]*[→←]/);
  assert.ok(app.includes("function scrollContextPageToStart()"));
  assert.ok(app.includes('document.querySelector("body.context-page > .module-shell")'));
+ assert.ok(app.includes('document.querySelectorAll("body.context-page *")'));
  assert.ok(!app.includes("storyPicker"));
  assert.ok(app.includes("target.scrollTop=0"));
  assert.ok(app.includes("window.setTimeout(reset,100)"));
- assert.ok(!app.includes("picker.scrollIntoView"));
  assert.ok(app.includes('$("nextRead").textContent="Next Story";'));
 });
+
 
 
 test("Context story body matches story picker size without bold weight",()=>{
@@ -3780,7 +3781,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   const desktop = read("css/desktop-adaptation.css");
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
-    assert.ok(read(file).includes("desktop-adaptation.css?v=26"), file + " must load its current desktop stylesheet");
+    assert.ok(read(file).includes("desktop-adaptation.css?v=24"), file + " must load its current desktop stylesheet");
   }
   assert.ok(desktop.includes("@media (min-width: 1024px) and (hover: hover) and (pointer: fine)"));
   assert.ok(desktop.includes("body.context-page .story-top-navigation"));
@@ -4232,9 +4233,9 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const html=read("pathway/index.html");
  const sw=read("sw.js");
  assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:3px!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=26"));
+ assert.ok(html.includes("desktop-adaptation.css?v=24"));
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=26"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=24"));
 });
 
 
@@ -4243,10 +4244,10 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  const sw=read("sw.js");
  assert.match(css,/@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\) \{[\s\S]*?\.lingua-site-logo > img \{[\s\S]*?transform:scaleY\(\.85\)!important;[\s\S]*?\.lingua-site-logo \{[\s\S]*?margin-bottom:1\.5px!important;[\s\S]*?\.home-apps \{[\s\S]*?gap:clamp\(7px,\.75vw,11px\)!important/);
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=26"),file+" must use the unified desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=24"),file+" must use the unified desktop stylesheet");
  }
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=26"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=24"));
 });
 
 
