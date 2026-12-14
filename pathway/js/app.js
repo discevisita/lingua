@@ -1504,6 +1504,7 @@ function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
  const levelLessons=lessons.filter(x=>x.level===l.level);
  const lessonCode=l.level+"-"+(levelLessons.findIndex(x=>x.id===l.id)+1);
+ const nextCourseLesson=lessons[lessons.findIndex(item=>item.id===l.id)+1]||null;
  $("courseGrid").style.display="none";
  const lessonPanel=$("lessonDetail");
  lessonPanel.style.display="block";
@@ -1534,7 +1535,7 @@ const phraseBankHtml=phraseBank.length
  const lessonIntro=''+
   (isThreeWindowLesson?"":'<p><b>Ders hedefi:</b> '+l.goal+'</p><div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div>');
  const topicNavigation=isThreeWindowLesson?"":'<h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div>';
- $("lessonDetail").innerHTML='<button type="button" class="lesson-return top" data-pathway-return aria-label="'+l.level+' derslerine dön"><span class="return-copy">← '+l.level+' Derslerine dön</span><span class="lesson-return-code">'+lessonCode+'</span></button>'+lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>'+PATHWAY_LESSON_WINDOWS[2]+'</h3><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite"></div></section>';
+ $("lessonDetail").innerHTML='<button type="button" class="lesson-return top" data-pathway-return aria-label="'+l.level+' derslerine dön"><span class="return-copy">← '+l.level+' Derslerine dön</span><span class="lesson-return-code">'+lessonCode+'</span></button>'+lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>'+PATHWAY_LESSON_WINDOWS[2]+'</h3><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite"></div></section>'+(nextCourseLesson?'<div class="lesson-bottom-navigation"><button type="button" class="btn next-lesson-button" data-next-lesson="'+nextCourseLesson.id+'">Sonraki Ders</button></div>':'');
  lessonPanel.scrollTop=0;
  function showTopic(index){
   if(l.level==="A1"||l.level==="A2"){
@@ -1662,7 +1663,7 @@ function checkQuiz(l){
  if(passed){root.querySelectorAll(".quiz .option").forEach(button=>button.disabled=true);$("checkQuiz").disabled=true;}
  renderCourses();
 }
-$("lessonDetail").addEventListener("click",e=>{const back=e.target.closest("[data-pathway-return]");if(back){e.preventDefault();closeLesson();}});
+$("lessonDetail").addEventListener("click",e=>{const next=e.target.closest("[data-next-lesson]");if(next){e.preventDefault();openLesson(next.dataset.nextLesson);return;}const back=e.target.closest("[data-pathway-return]");if(back){e.preventDefault();closeLesson();}});
 $("courseGrid").addEventListener("click",e=>{const back=e.target.closest("[data-pathway-levels]");if(back){e.preventDefault();selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
 
 // Capture translation-button clicks before nested lesson controls can intercept them.
