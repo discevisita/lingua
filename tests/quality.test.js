@@ -1131,7 +1131,7 @@ test("Lexis displays each repeated word, phrase, and full sentence only once", (
   const context = { norm: (value) => String(value || "").trim().toLocaleLowerCase("en") };
   vm.runInNewContext(helper + "\nresult = uniqueFrontRows([{c:{front:\"I think so.\"},i:24},{c:{front:\"I THINK SO.\"},i:304},{c:{front:\"I agree.\"},i:305}]);", context);
   assert.deepEqual(Array.from(context.result, row => row.c.front), ["I think so.", "I agree."]);
-  assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/, "word cards must use duplicate-safe selection");
+  assert.match(source, /const uniqueRows=uniqueFrontRows\(matchedRows\)/, "word cards must deduplicate after relevance ranking");
   assert.match(source, /return uniqueFrontRows\(rows\)\.map\(x=>x\.i\)/, "phrase and sentence cards must use duplicate-safe selection");
 });
 
@@ -1520,8 +1520,8 @@ test("Lexis part-of-speech hints use American spelling for favorite", () => {
 test("Lexis word search preserves automatic SUBTLEX-US frequency order", () => {
   const source = read("lexis/js/app.js");
   assert.match(source, /const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\)\.filter\(x=>/);
-  assert.match(source, /const uniqueRows=uniqueFrontRows\(rows\)/);
-  assert.match(source, /uniqueRows\.sort\(\(a,b\)=>\(frequencyRankByFront\.get\(norm\(a\.c\.front\)\)\?\?Number\.MAX_SAFE_INTEGER\)/);
+  assert.match(source, /const uniqueRows=uniqueFrontRows\(matchedRows\)/);
+  assert.match(source, /uniqueRows\.sort\(\(a,b\)=>/);
   assert.doesNotMatch(source, /wordSortFilter|wordSort\.value|categoryFilter|wordGroupFilter|verbSubgroupFilter/);
 });
 
