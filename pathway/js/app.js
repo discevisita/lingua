@@ -1534,7 +1534,7 @@ const phraseBankHtml=phraseBank.length
  const lessonIntro=''+
   (isThreeWindowLesson?"":'<p><b>Ders hedefi:</b> '+l.goal+'</p><div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div>');
  const topicNavigation=isThreeWindowLesson?"":'<h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div>';
- $("lessonDetail").innerHTML='<button type="button" class="lesson-return top" data-pathway-return aria-label="'+l.level+' derslerine dön"><span class="return-copy">← '+l.level+' Derslerine dön</span><span class="lesson-return-code">'+lessonCode+'</span></button>'+lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>'+PATHWAY_LESSON_WINDOWS[2]+'</h3><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite"></div></section>';
+ $("lessonDetail").innerHTML='<button type="button" class="lesson-return top" data-pathway-return aria-label="'+l.level+' derslerine dön"><span class="return-copy">← '+l.level+' Derslerine dön</span><span class="lesson-return-code">'+lessonCode+'</span></button>'+lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>'+PATHWAY_LESSON_WINDOWS[2]+'</h3><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button>'+(lessons[lessons.findIndex(item=>item.id===l.id)+1]?'<button type="button" class="btn secondary" id="nextLessonButton">Sonraki Ders</button>':'')+'</div><div id="quizResult" class="feedback" aria-live="polite"></div></section>';
  lessonPanel.scrollTop=0;
  function showTopic(index){
   if(l.level==="A1"||l.level==="A2"){
@@ -1595,6 +1595,16 @@ const phraseBankHtml=phraseBank.length
    
    '</section>';
  } showTopic(0);
+ const nextLesson=lessons[lessons.findIndex(item=>item.id===l.id)+1];
+ const nextLessonButton=$("nextLessonButton");
+ if(nextLessonButton)nextLessonButton.onclick=()=>{
+  openLesson(nextLesson.id);
+  const nextPanel=$("lessonDetail");
+  if(nextPanel){
+   nextPanel.scrollTop=0;
+   requestAnimationFrame(()=>nextPanel.scrollIntoView({block:"start",behavior:"auto"}));
+  }
+ };
  if($("lessonTitle"))$("lessonTitle").focus();
  if($("lessonTopicFilters"))$("lessonTopicFilters").onclick=e=>{const btn=e.target.closest("[data-lesson-topic]");if(btn)showTopic(Number(btn.dataset.lessonTopic));};
  if(lessonQuiz.some(q=>!isValidAssessmentQuestion(q))){$("quizResult").textContent="Bu dersin testinde eksik veya hatalı soru verisi var. İçerik denetimi gerekiyor.";$("quizResult").style.color="var(--gold)";$("checkQuiz").disabled=true;}
