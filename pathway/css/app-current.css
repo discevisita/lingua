@@ -1415,3 +1415,11 @@ body.pathway-page .quiz-actions #nextLessonButton{
  margin-left:auto!important;min-height:42px!important;height:42px!important;
  padding:0 16px!important;box-sizing:border-box!important;
 }
+
+
+/* PATHWAY tense library: a full-width entry on the home screen and clear study cards. */
+body.pathway-page .tense-library-card{grid-column:1/-1!important;min-height:112px!important;display:flex!important;align-items:center!important;text-align:left!important;}
+body.pathway-page .tense-library-card .level-card-content{flex:1 1 auto!important;min-width:0!important;}
+body.pathway-page .tense-library-card .level-card-title{display:block!important;}
+body.pathway-page .tense-library-item{min-height:150px!important;}
+body.pathway-page .tense-library-item .level-count{display:block!important;margin-top:8px!important;}
