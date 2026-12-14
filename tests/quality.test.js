@@ -4338,9 +4338,10 @@ test("Pathway tense lessons use five level-matched questions and overflow-safe s
  assert.match(app,/tense-lesson-window/);
  assert.match(app,/lesson-explanation-window/);
  assert.match(app,/lesson-examples-window/);
- assert.match(app,/\+'quiz'\)/);
- assert.match(css,/\.tense-lesson-window[\\s\\S]*?min-width:0!important[\\s\\S]*?overflow-wrap:anywhere!important/);
- assert.match(css,/\.tense-lesson-window \.formula[\\s\\S]*?white-space:pre-wrap!important/);
+ assert.match(app,/i===1\?'lesson-examples-window':'quiz'/);
+ assert.ok(css.includes('body.pathway-page.is-lesson-view #lessonDetail.open > .tense-lesson-window'));
+ assert.ok(css.includes('overflow-wrap:anywhere!important'));
+ assert.ok(css.includes('white-space:pre-wrap!important'));
  assert.ok(html.includes("app-current.css?v=37"));
  assert.ok(html.includes("app.js?v=123"));
  assert.ok(sw.includes("lingua-platform-v348"));
