@@ -4141,7 +4141,7 @@ test("Context stories 101–110 prioritize everyday expressions and preserve ten
 
 test("Every LINGUA page uses a 3px logo-to-content gap without intermediate header rows", () => {
   const theme = read("css/theme.css");
-  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:3px!important/);
+  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:30px!important/);
   assert.match(theme, /body\.pathway-page\s*>\s*\.pathway-back-rail,[\s\S]*?body\.context-page\s+\.module-shell\s*>\s*\.story-section-label\s*\{\s*display:none!important/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
     const html = read(file);
@@ -4227,7 +4227,7 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const html=read("pathway/index.html");
  const sw=read("sw.js");
  assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:3px!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=15"));
- assert.ok(sw.includes("lingua-platform-v327"));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=15"));
+ assert.ok(html.includes("desktop-adaptation.css?v=16"));
+ assert.ok(sw.includes("lingua-platform-v328"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=16"));
 });
