@@ -4246,3 +4246,40 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  assert.ok((/lingua-platform-v\d+/).test(sw));
  assert.ok(sw.includes("./css/desktop-adaptation.css?v=24"));
 });
+
+
+test("Pathway renders the original 13 Lexis tense lessons as independent lessons", () => {
+  const app = read("pathway/js/app.js");
+  const source = read("shared/data/language-data.js");
+  const startAt = source.indexOf("window.TENSE_LESSONS =");
+  assert.ok(startAt >= 0, "original Lexis tense lesson data must remain in shared source");
+  const start = source.indexOf("[", startAt);
+  let depth = 0, quote = null, escaped = false, end = -1;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "\`") quote = ch;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) { end = i + 1; break; }
+  }
+  assert.ok(end > start, "original tense lesson array must parse");
+  const originalLessons = JSON.parse(source.slice(start, end));
+  assert.equal(originalLessons.length, 13);
+  for (const field of ["usage", "forms", "markers", "examples", "note", "contrast"]) {
+    assert.ok(originalLessons.every(lesson => typeof lesson[field] === "string" && lesson[field].length > 0), "all original lessons retain " + field);
+  }
+  assert.match(app, /function openTenseLesson\\(name\\)/);
+  assert.match(app, /source\\.usage/);
+  assert.match(app, /source\\.forms/);
+  assert.match(app, /source\\.markers/);
+  assert.match(app, /source\\.examples/);
+  assert.match(app, /source\\.note/);
+  assert.match(app, /source\\.contrast/);
+  assert.match(app, /openTenseLesson\\(tense\\.dataset\\.tenseLesson\\)/);
+  assert.doesNotMatch(app, /if\\(tense\\)\\{const target=tenseLessonTargets\\[tense\\.dataset\\.tenseLesson\\];if\\(target\\)openLesson\\(target\\.id\\)/);
+});
