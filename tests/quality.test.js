@@ -4209,7 +4209,8 @@ test("Pathway lesson cards remove top inset, reduce height by 20%, and span logo
 
 
 test("Pathway lesson list aligns card grid to the full logo width and preserves homepage logo gap",()=>{
- const css=read("pathway/css/app-current.css");\n const desktop=read("css/desktop-adaptation.css");
+ const css=read("pathway/css/app-current.css");
+ const desktop=read("css/desktop-adaptation.css");
  assert.match(css,/PATHWAY lesson-list alignment: match the logo width and homepage's 3px logo gap/);
  assert.match(css,/is-level-list-view \.module-shell > #courseGrid\.level-view,[\s\S]*?width:100%!important;min-width:0!important;max-width:100%!important/);
  assert.match(css,/margin:0!important;padding:0 0 20px!important/);
