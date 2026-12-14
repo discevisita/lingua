@@ -188,6 +188,33 @@ $("nextRead").onclick=()=>{state.read=(state.read+1)%lessons.length;save();rende
 
 
 renderRead=renderStory;
+function scrollContextPageToStart(picker){
+ const shell=document.querySelector("body.context-page > .module-shell");
+ const reset=()=>{
+  // Move keyboard focus away from the bottom control without asking the browser to scroll.
+  if(picker&&typeof picker.focus==="function"){
+   try{picker.focus({preventScroll:true});}catch(error){picker.focus();}
+  }
+  const targets=new Set([shell,document.scrollingElement,document.documentElement,document.body]);
+  let node=picker;
+  while(node&&node!==document.body){
+   const overflowY=window.getComputedStyle?window.getComputedStyle(node).overflowY:"";
+   if(/^(auto|scroll|overlay)$/.test(overflowY))targets.add(node);
+   node=node.parentElement;
+  }
+  targets.forEach(target=>{
+   if(!target)return;
+   target.scrollTop=0;
+   target.scrollLeft=0;
+   if(typeof target.scrollTo==="function")target.scrollTo(0,0);
+  });
+  window.scrollTo(0,0);
+  if(shell)void shell.offsetHeight;
+ };
+ reset();
+ requestAnimationFrame(()=>{reset();requestAnimationFrame(reset);});
+ window.setTimeout(reset,100);
+}
 function navigateStory(delta){
  const total=lessons.length;
  if(!total)return;
@@ -199,25 +226,18 @@ function navigateStory(delta){
   touch();
  }
  state.read=(current+delta+total)%total;
- if(storyAudio){storyAudio.pause();storyAudio.currentTime=0;storyAudio=null;}
- storySpeechRun++;
-  if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.cancel();else if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ stopStoryPlayback();
  save();
  renderStory();
  const picker=$("storyPicker");
  if(picker)picker.value=String(state.read);
- const scrollArea=document.querySelector("body.module-page .module-shell");
- const storyStart=scrollArea&&scrollArea.querySelector(".story-section-label");
- if(scrollArea&&storyStart){
-  const offset=storyStart.getBoundingClientRect().top-scrollArea.getBoundingClientRect().top;
-  const target=scrollArea.scrollTop+offset-8;
-  scrollArea.scrollTo({top:Math.max(0,target),behavior:"smooth"});
- }
+ scrollContextPageToStart(picker);
 }
 $("prevRead").onclick=()=>navigateStory(-1);
 $("nextRead").onclick=()=>navigateStory(1);
 $("prevReadTop").onclick=()=>navigateStory(-1);
 $("nextReadTop").onclick=()=>navigateStory(1);
+
 renderRead();
 
 })();
