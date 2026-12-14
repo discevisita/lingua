@@ -39,12 +39,12 @@ test("expanded layout overrides are desktop-only and do not change mobile sizing
 
 test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=21/, file);
+    assert.match(read(file), /desktop-adaptation\.css\?v=22/, file);
   }
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v333/);
-  assert.match(sw, /desktop-adaptation\.css\?v=21/);
-  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=21/);
+  assert.match(sw, /lingua-platform-v334/);
+  assert.match(sw, /desktop-adaptation\.css\?v=22/);
+  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=22/);
 });
 
 test("Pathway desktop logo and level cards share one centered outer width", () => {
@@ -82,4 +82,15 @@ test("Lexis desktop uses three columns for navigation, active deck content and c
   assert.match(css, /#pronounReference\s*\{\s*grid-area:reference!important/);
   assert.match(css, /#sentenceSearch\s*\{\s*grid-area:sentenceSearch!important/);
   assert.match(css, /\.module-shell > \.card[\s\S]*?grid-area:card!important/);
+});
+
+
+test("Lexis desktop fits the compact card and overlays navigation controls", () => {
+  const css = read("css/desktop-adaptation.css");
+  assert.match(css, /LEXIS DESKTOP v3[\s\S]*?height:clamp\(250px,35vh,350px\)!important/);
+  assert.match(css, /\.module-shell > \.nav[\s\S]*?grid-area:card!important/);
+  assert.match(css, /\.module-shell > \.actions[\s\S]*?grid-area:card!important/);
+  assert.match(css, /\.module-shell > \.word-search-panel[\s\S]*?grid-column:2!important/);
+  assert.match(css, /#pronounTypeFilter[\s\S]*?grid-column:2!important/);
+  assert.match(css, /overflow:hidden!important/);
 });

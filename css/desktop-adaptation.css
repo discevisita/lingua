@@ -727,3 +727,191 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   html body.lexis-page > .module-shell > #tenseLesson { grid-area:lesson!important; }
   html body.lexis-page > .module-shell > #sentenceSearch { grid-area:sentenceSearch!important; }
 }
+
+
+/* LEXIS DESKTOP v3 — fit the full workspace to the viewport.
+   The search/active lesson stack occupies the wide center column.
+   Previous/next and learning actions sit over the compact study card. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html, body.lexis-page {
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  body.lexis-page {
+    padding-bottom:0!important;
+  }
+  html body.lexis-page > .module-shell {
+    display:grid!important;
+    grid-template-columns:minmax(235px,.78fr) minmax(0,1.72fr) minmax(300px,1fr)!important;
+    grid-template-areas:
+      "tabs . card"
+      "stats . ."
+      "progress . ."!important;
+    grid-auto-rows:min-content!important;
+    grid-auto-flow:row!important;
+    align-items:start!important;
+    align-content:start!important;
+    column-gap:clamp(14px,1.4vw,22px)!important;
+    row-gap:8px!important;
+    width:min(100%,1475px)!important;
+    max-width:1475px!important;
+    height:calc(100vh - clamp(210px,29vh,285px) - 14px)!important;
+    max-height:calc(100vh - clamp(210px,29vh,285px) - 14px)!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  html body.lexis-page > .module-shell > .tabs {
+    grid-area:tabs!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    gap:6px!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .tabs button {
+    min-height:42px!important;
+    padding:8px 10px!important;
+    font-size:13px!important;
+    text-align:left!important;
+  }
+  html body.lexis-page > .module-shell > .stats {
+    grid-area:stats!important;
+    grid-column:1!important;
+    grid-row:2!important;
+    margin:0!important;
+    padding:2px 0!important;
+  }
+  html body.lexis-page > .module-shell > .bar {
+    grid-area:progress!important;
+    grid-column:1!important;
+    grid-row:3!important;
+    margin:0!important;
+  }
+
+  /* All active deck controls, search panels and lesson content flow in
+     one continuous stack in the wide middle column. */
+  html body.lexis-page > .module-shell > .word-search-panel,
+  html body.lexis-page > .module-shell > #structureCategoryFilter,
+  html body.lexis-page > .module-shell > #pronounTypeFilter,
+  html body.lexis-page > .module-shell > #pronounLesson,
+  html body.lexis-page > .module-shell > #pronounReference,
+  html body.lexis-page > .module-shell > #dailyLevelFilter,
+  html body.lexis-page > .module-shell > #phraseCategoryFilter,
+  html body.lexis-page > .module-shell > #phraseVerbSubgroupFilter,
+  html body.lexis-page > .module-shell > #tenseFilter,
+  html body.lexis-page > .module-shell > #tenseLesson,
+  html body.lexis-page > .module-shell > #sentenceTopicFilter,
+  html body.lexis-page > .module-shell > #sentenceSearch,
+  html body.lexis-page > .module-shell > #picker {
+    grid-area:auto!important;
+    grid-column:2!important;
+    grid-row:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    align-self:start!important;
+  }
+  html body.lexis-page > .module-shell > .word-search-panel {
+    padding:8px 10px!important;
+  }
+  html body.lexis-page > .module-shell > .lesson,
+  html body.lexis-page > .module-shell > .pronoun-reference {
+    grid-area:auto!important;
+    grid-column:2!important;
+    grid-row:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:12px 14px!important;
+  }
+  html body.lexis-page > .module-shell > .pronoun-reference h2 {
+    margin:0 0 6px!important;
+  }
+  html body.lexis-page > .module-shell .pronoun-table-wrap {
+    margin:5px 0 7px!important;
+  }
+  html body.lexis-page > .module-shell .pronoun-reference-note {
+    margin:4px 0 0!important;
+  }
+  html body.lexis-page > .module-shell > #picker {
+    max-height:42px!important;
+  }
+
+  /* Card is half its previous desktop height; controls overlay its top
+     and bottom edges instead of consuming separate grid rows. */
+  html body.lexis-page > .module-shell > .card {
+    grid-area:card!important;
+    grid-column:3!important;
+    grid-row:1!important;
+    width:100%!important;
+    height:clamp(250px,35vh,350px)!important;
+    min-height:0!important;
+    margin:0!important;
+    align-self:start!important;
+    overflow:hidden!important;
+  }
+  html body.lexis-page > .module-shell > .card > .inner {
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  html body.lexis-page > .module-shell > .card .face {
+    padding:54px 14px 52px!important;
+    overflow:hidden!important;
+  }
+  html body.lexis-page > .module-shell > .card .back {
+    overflow:hidden!important;
+  }
+  html body.lexis-page > .module-shell > .nav {
+    grid-area:card!important;
+    grid-column:3!important;
+    grid-row:1!important;
+    z-index:20!important;
+    align-self:start!important;
+    width:calc(100% - 16px)!important;
+    margin:7px 8px 0!important;
+    gap:7px!important;
+  }
+  html body.lexis-page > .module-shell > .nav button {
+    min-height:36px!important;
+    padding:6px 8px!important;
+    font-size:13px!important;
+  }
+  html body.lexis-page > .module-shell > .actions {
+    grid-area:card!important;
+    grid-column:3!important;
+    grid-row:1!important;
+    z-index:20!important;
+    align-self:end!important;
+    width:calc(100% - 16px)!important;
+    margin:0 8px 7px!important;
+    gap:7px!important;
+  }
+  html body.lexis-page > .module-shell > .actions button {
+    min-height:36px!important;
+    padding:6px 8px!important;
+    font-size:13px!important;
+  }
+  html body.lexis-page > .module-shell > .note {
+    grid-column:1 / -1!important;
+    grid-row:auto!important;
+    margin:4px 0 0!important;
+  }
+
+  /* No far-right browser or card scrollbar; long reference content remains
+     reachable within its own central panel without showing a scrollbar. */
+  html body.lexis-page,
+  html body.lexis-page > .module-shell,
+  html body.lexis-page > .module-shell > .card,
+  html body.lexis-page > .module-shell > .card .back,
+  html body.lexis-page > .module-shell > .pronoun-reference {
+    scrollbar-width:none!important;
+  }
+  html body.lexis-page::-webkit-scrollbar,
+  html body.lexis-page > .module-shell::-webkit-scrollbar,
+  html body.lexis-page > .module-shell > .card .back::-webkit-scrollbar,
+  html body.lexis-page > .module-shell > .pronoun-reference::-webkit-scrollbar {
+    display:none!important;
+    width:0!important;
+  }
+}
