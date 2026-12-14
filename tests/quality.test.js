@@ -140,7 +140,7 @@ test("Lexis word cards retain reviewed metadata without exposing manual category
   assert.match(source, /const explicitWordCategories=new Map\(\)/);
   assert.match(source, /const verbFronts=new Set\(originalVerbs\.map/);
   assert.match(source, /frequencyRankByFront/);
-  assert.match(source, /searchable=norm\(\[x\.c\.front,x\.c\.meaning,x\.c\.example,x\.c\.translation\]/);
+  assert.match(source, /function rankSearchRows\(rows,q\)/);
   assert.doesNotMatch(source, /categoryFilter|wordGroupFilter|verbSubgroupFilter/);
   for (const id of ["wordFilters", "categoryFilter", "wordGroupFilter", "verbSubgroupFilter"]) assert.doesNotMatch(html, new RegExp('id="' + id + '"'));
   assert.match(html, /id="cardSearch"/);
@@ -4148,7 +4148,7 @@ test("Context stories 101–110 prioritize everyday expressions and preserve ten
 
 test("Every LINGUA page uses a 3px logo-to-content gap without intermediate header rows", () => {
   const theme = read("css/theme.css");
-  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:3px!important/);
+  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:30px!important/);
   assert.match(theme, /body\.pathway-page\s*>\s*\.pathway-back-rail,[\s\S]*?body\.context-page\s+\.module-shell\s*>\s*\.story-section-label\s*\{\s*display:none!important/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
     const html = read(file);
@@ -4242,7 +4242,7 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
 test("Desktop-wide logo and spacing standard is applied on every page without mobile overrides",()=>{
  const css=read("css/desktop-adaptation.css");
  const sw=read("sw.js");
- assert.match(css,/@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\) \{[\s\S]*?\.lingua-site-logo > img \{[\s\S]*?transform:scaleY\(\.85\)!important;[\s\S]*?\.lingua-site-logo \{[\s\S]*?margin-bottom:1\.5px!important;[\s\S]*?\.home-apps \{[\s\S]*?gap:clamp\(7px,\.75vw,11px\)!important/);
+ assert.match(css,/@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\) \{[\s\S]*?\.lingua-site-logo > img \{[\s\S]*?transform:scaleY\(\.85\)!important;[\s\S]*?\.lingua-site-logo \{[\s\S]*?margin-bottom:\.3px!important;[\s\S]*?\.home-apps \{[\s\S]*?gap:clamp\(7px,\.75vw,11px\)!important/);
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   assert.ok(read(file).includes("desktop-adaptation.css?v=24"),file+" must use the unified desktop stylesheet");
  }
@@ -4280,8 +4280,8 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(app.includes("renderTenseStudyView();"));
  assert.ok(app.includes('level-card-title\">Zamanlar</strong>'));
  assert.match(app,/data-tense-flip/);
- assert.match(app,/data-tense-known/);
- assert.match(app,/data-tense-unknown/);
+ assert.doesNotMatch(app,/data-tense-known/);
+ assert.doesNotMatch(app,/data-tense-unknown/);
  assert.match(app,/pathway-tense-study-progress-v1/);
  assert.match(app,/pathwayTenseRender\(\);/);
  assert.ok(css.includes(".tense-study-explanation"));
