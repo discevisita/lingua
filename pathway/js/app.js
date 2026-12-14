@@ -1176,8 +1176,49 @@ const tenseLessonTargets={
  "Future Perfect":{id:"b2-04",level:"B2"},
  "Future Perfect Continuous":{id:"b2-04",level:"B2"}
 };
+
 let selectedLevel=null,selectedUnit=null,selectedTenseLibrary=false;
-function syncPathwayViewState(){
+const PATHWAY_TENSE_NAMES=["Simple Present","Present Continuous","Simple Past","Past Continuous","Present Perfect","Present Perfect Continuous","Past Perfect","Past Perfect Continuous","Future Simple (will)","Be going to","Future Continuous","Future Perfect","Future Perfect Continuous"];
+const PATHWAY_TENSE_TR={"Simple Present":"Geniş Zaman","Present Continuous":"Şimdiki Zaman","Simple Past":"Geçmiş Zaman","Past Continuous":"Geçmişte Devam Eden Zaman","Present Perfect":"Geçmişin Bugünle Bağlantısı","Present Perfect Continuous":"Geçmişten Bugüne Süreklilik","Past Perfect":"Geçmişin Öncesi","Past Perfect Continuous":"Geçmişte Süreklilik","Future Simple (will)":"Gelecek Zaman (will)","Be going to":"Planlı Gelecek Zaman","Future Continuous":"Gelecekte Devam Eden Zaman","Future Perfect":"Gelecekte Tamamlanmış Zaman","Future Perfect Continuous":"Gelecekte Süreklilik"};
+let pathwayTenseName="Simple Present",pathwayTenseIndex=0,pathwayTenseFlipped=false,pathwayTenseCards=[],pathwayTenseProgress={};
+function pathwayTenseEscape(value){return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function pathwayTenseLoadProgress(){try{const saved=JSON.parse(localStorage.getItem("pathway-tense-study-progress-v1")||"{}");pathwayTenseProgress=saved&&typeof saved==="object"?saved:{};}catch(e){pathwayTenseProgress={};}}
+function pathwayTenseSaveProgress(){try{localStorage.setItem("pathway-tense-study-progress-v1",JSON.stringify(pathwayTenseProgress));}catch(e){}}
+function pathwayTenseSourceCards(){
+ const decks=window.LINGUA_DATA?.getDecks?.()||window.DECKS;
+ const sentences=Array.isArray(decks?.sentences)?decks.sentences:[];
+ return sentences.filter(card=>PATHWAY_TENSE_NAMES.includes(String(card.meaning||"").split(" — ")[0])).map(card=>({...card}));
+}
+function pathwayTenseVisibleCards(){return pathwayTenseCards.filter(card=>String(card.meaning||"").split(" — ")[0]===pathwayTenseName);}
+function pathwayTenseCardKey(card){return String(card.id||pathwayTenseName+":"+card.front);}
+function pathwayTenseExplanationHtml(){
+ const lesson=(window.PATHWAY_TENSE_LESSONS||[]).find(item=>item.name===pathwayTenseName);
+ if(!lesson)return '<p class="tense-study-missing">Bu zamanın konu anlatımı bulunamadı.</p>';
+ const parts=[["Ne zaman kullanılır?",lesson.usage,""],["Cümle formülleri",lesson.forms,"tense-study-formula"],["Sık kullanılan zaman ifadeleri",lesson.markers,""],["Örnekler",lesson.examples,"tense-study-examples"],["Dikkat edilmesi gereken nokta",lesson.note,""],["Karıştırılan zamanla farkı",lesson.contrast,""]];
+ return '<h2>'+pathwayTenseEscape(lesson.name)+' · '+pathwayTenseEscape(PATHWAY_TENSE_TR[lesson.name]||"")+'</h2>'+parts.map(([heading,body,cls])=>'<section class="tense-explanation-part"><h3>'+heading+'</h3><p class="'+cls+'">'+pathwayTenseEscape(body||"")+'</p></section>').join("");
+}
+function pathwayTenseRender(){
+ const grid=$("courseGrid"),allCount=pathwayTenseCards.length,visible=pathwayTenseVisibleCards();
+ if(pathwayTenseIndex>=visible.length)pathwayTenseIndex=0;
+ if(pathwayTenseIndex<0)pathwayTenseIndex=0;
+ const card=visible[pathwayTenseIndex]||null;
+ const learned=visible.filter(item=>pathwayTenseProgress[pathwayTenseCardKey(item)]==="known").length;
+ const picker='<label class="tense-study-filter-label" for="pathwayTenseFilter">Zamanı seç</label><select id="pathwayTenseFilter" class="tense-study-filter" aria-label="Zamana göre filtrele">'+PATHWAY_TENSE_NAMES.map(name=>'<option value="'+pathwayTenseEscape(name)+'" '+(name===pathwayTenseName?"selected":"")+'>'+pathwayTenseEscape(name)+'</option>').join("")+'</select>';
+ const stats='<div class="tense-study-stats"><span>'+(visible.length?pathwayTenseIndex+1:0)+' / '+visible.length.toLocaleString("tr-TR")+'</span><span>Öğrenilen: '+learned.toLocaleString("tr-TR")+'</span></div>';
+ const explanation='<section class="tense-study-explanation">'+pathwayTenseExplanationHtml()+'</section>';
+ const meaning=card?String(card.meaning||"").replace(/^.{1,50}?\s+—\s+/,""):"";
+ const cardHtml=card?'<section class="tense-study-card-area"><div class="tense-study-card-count">Kart '+(pathwayTenseIndex+1)+' / '+visible.length.toLocaleString("tr-TR")+'</div><button type="button" class="tense-study-flashcard '+(pathwayTenseFlipped?"is-flipped":"")+'" data-tense-flip aria-label="Kartı çevir"><span class="tense-study-card-front"><strong>'+pathwayTenseEscape(card.front)+'</strong><small>Çevirmek için dokun</small></span><span class="tense-study-card-back"><strong>'+pathwayTenseEscape(meaning)+'</strong>'+(card.example?'<span class="tense-study-example">'+pathwayTenseEscape(card.example)+'</span>':"")+(card.translation?'<span class="tense-study-translation">'+pathwayTenseEscape(card.translation)+'</span>':"")+'</span></button><div class="tense-study-card-actions"><button type="button" data-tense-unknown>✕ Bilmiyorum</button><button type="button" data-tense-known>✓ Biliyorum</button></div><div class="tense-study-navigation"><button type="button" data-tense-prev>← Önceki</button><button type="button" data-tense-next>Sonraki →</button></div><div class="tense-study-progress"><span style="width:'+(visible.length?learned/visible.length*100:0)+'%"></span></div></section>':'<p class="tense-study-missing">Bu filtrede kart bulunamadı.</p>';
+ grid.innerHTML='<button type="button" class="lesson-return pathway-level-return" data-pathway-home aria-label="PATHWAY ana ekrana dön"><span class="return-copy">← PATHWAY ana ekranı</span></button><div class="tense-study-shell"><div class="tense-study-heading">4. Zamanlar ('+allCount.toLocaleString("tr-TR")+')</div>'+stats+picker+explanation+cardHtml+'</div>';
+}
+function renderTenseStudyView(){
+ pathwayTenseCards=pathwayTenseSourceCards();
+ pathwayTenseIndex=0;pathwayTenseFlipped=false;
+ pathwayTenseRender();
+}
+function pathwayTenseMove(step){const visible=pathwayTenseVisibleCards();if(!visible.length)return;pathwayTenseIndex=(pathwayTenseIndex+step+visible.length)%visible.length;pathwayTenseFlipped=false;pathwayTenseRender();}
+function pathwayTenseMark(status){const card=pathwayTenseVisibleCards()[pathwayTenseIndex];if(!card)return;pathwayTenseProgress[pathwayTenseCardKey(card)]=status;pathwayTenseSaveProgress();pathwayTenseMove(1);}
+
+pathwayTenseLoadProgress();\nfunction syncPathwayViewState(){
  document.body.classList.toggle("is-lesson-view",!!activeLesson);
  document.body.classList.toggle("is-level-list-view",!!(selectedLevel||selectedTenseLibrary)&&!activeLesson);
  document.body.classList.toggle("is-pathway-home-view",!selectedLevel&&!selectedTenseLibrary&&!activeLesson);
@@ -1190,18 +1231,7 @@ function renderCourses(){
  const levelOrder=["A1","A2","B1","B2"];
  
  
- if(selectedTenseLibrary){
-  const tenseItems=Array.isArray(window.PATHWAY_TENSE_LESSONS)?window.PATHWAY_TENSE_LESSONS:[];
-  $("courseGrid").innerHTML='<button type="button" class="lesson-return pathway-level-return" data-pathway-home aria-label="PATHWAY ana ekrana dön"><span class="return-copy">← PATHWAY ana ekranı</span></button>'+
-   tenseItems.map((item,i)=>{
-    const target=tenseLessonTargets[item.name];
-    const level=target?target.level:"";
-    return '<button type="button" class="lesson-card lesson-button tense-library-item" data-tense-lesson="'+item.name.replace(/"/g,"&quot;")+'" '+(target?'':'disabled')+'><div class="lesson-top"><span class="pill">'+level+'</span><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span></div><h3>'+item.name+'</h3><p>'+item.usage+'</p><span class="level-count">Dersi aç →</span></button>';
-   }).join("");
-  grid.scrollTop=0;
-  return;
- }
- if(!selectedLevel){
+ if(selectedTenseLibrary){\n  pathwayTenseRender();\n  return;\n }\n if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level);
    const content=level==="A1"
@@ -1747,6 +1777,13 @@ function checkQuiz(l){
 }
 $("lessonDetail").addEventListener("click",e=>{const back=e.target.closest("[data-pathway-return]");if(back){e.preventDefault();closeLesson();}});
 $("courseGrid").addEventListener("click",e=>{
+ const tenseFlip=e.target.closest("[data-tense-flip]");
+ if(tenseFlip){pathwayTenseFlipped=!pathwayTenseFlipped;pathwayTenseRender();return;}
+ if(e.target.closest("[data-tense-prev]")){pathwayTenseMove(-1);return;}
+ if(e.target.closest("[data-tense-next]")){pathwayTenseMove(1);return;}
+ if(e.target.closest("[data-tense-known]")){pathwayTenseMark("known");return;}
+ if(e.target.closest("[data-tense-unknown]")){pathwayTenseMark("unknown");return;}
+
  const home=e.target.closest("[data-pathway-home]");
  if(home){e.preventDefault();selectedTenseLibrary=false;selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}
  const tenseLibrary=e.target.closest("[data-tense-library]");
@@ -1760,6 +1797,9 @@ $("courseGrid").addEventListener("click",e=>{
  const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open);
 });
 
+$("courseGrid").addEventListener("change",e=>{
+ if(e.target?.id==="pathwayTenseFilter"){pathwayTenseName=e.target.value;pathwayTenseIndex=0;pathwayTenseFlipped=false;pathwayTenseRender();}
+});
 // Capture translation-button clicks before nested lesson controls can intercept them.
 $("lessonDetail").addEventListener("click",e=>{
  const target=e.target?.closest?.("[data-translation-toggle]");
