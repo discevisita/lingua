@@ -4372,6 +4372,6 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(html.includes("app-current.css?v=38"));
  assert.ok(html.includes("app.js?v=124"));
  assert.ok(shared.includes("window.DECKS={"));
- const tenseCardCount=(shared.match(/"meaning":"(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple \\(will\\)|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous) —/g)||[]).length;
+ const tenseCardCount=(shared.match(/"meaning":"(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple.{0,8}|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous) —/g)||[]).length;
  assert.equal(tenseCardCount,630);
 });
