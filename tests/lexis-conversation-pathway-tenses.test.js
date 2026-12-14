@@ -11,7 +11,7 @@ const lexisApp = fs.readFileSync(path.join(__dirname, "../lexis/js/app.js"), "ut
 const shared = fs.readFileSync(path.join(__dirname, "../shared/data/language-data.js"), "utf8");
 const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
 
-test("Lexis no longer exposes a Tenses tab and its main focus is conversation patterns", () => {
+test("Lexis retains its original independent Tenses card deck alongside conversation patterns", () => {
   assert.match(lexis, /data-deck="tenses"[^>]*>4\. Zamanlar/);
   assert.match(lexisApp, /tenses:'4\. Zamanlar'/);
   assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
@@ -58,7 +58,7 @@ test("Pathway and Lexis assets use fresh cache versions", () => {
   assert.match(pathwayHtml, /app-current\.css\?v=32/);
   assert.match(pathwayHtml, /app\.js\?v=118/);
   assert.match(lexis, /app\.js\?v=42/);
-  assert.match(sw, /lingua-platform-v343/);
+  assert.match(sw, /lingua-platform-v344/);
   assert.match(sw, /pathway\/js\/app\.js\?v=118/);
   assert.match(sw, /lexis\/js\/app\.js\?v=42/);
 });
