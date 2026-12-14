@@ -201,21 +201,26 @@ function navigateStory(delta){
  state.read=(current+delta+total)%total;
  if(storyAudio){storyAudio.pause();storyAudio.currentTime=0;storyAudio=null;}
  storySpeechRun++;
-  if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.cancel();else if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.cancel();else if("speechSynthesis" in window)window.speechSynthesis.cancel();
  save();
  renderStory();
  const picker=$("storyPicker");
  if(picker)picker.value=String(state.read);
- // Return the actual scrollable workspace to its absolute beginning.
- // The story picker is the first visible control inside this scroll container.
+ // Previous/Next always return the scrollable Context workspace to its top.
  const scrollArea=document.querySelector("body.module-page .module-shell");
  if(scrollArea){
   scrollArea.scrollTop=0;
   scrollArea.scrollTo({top:0,left:0,behavior:"smooth"});
   requestAnimationFrame(()=>{scrollArea.scrollTop=0;});
- } else {
+ }else{
   window.scrollTo({top:0,left:0,behavior:"smooth"});
  }
+}
+$("prevRead").onclick=()=>navigateStory(-1);
+$("nextRead").onclick=()=>navigateStory(1);
+$("prevReadTop").onclick=()=>navigateStory(-1);
+$("nextReadTop").onclick=()=>navigateStory(1);
+
 renderRead();
 
 })();
