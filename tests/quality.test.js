@@ -4317,3 +4317,10 @@ test("Pathway tense cards omit known/unknown controls and keep navigation",()=>{
  assert.match(app,/data-tense-next/);
  assert.match(app,/data-tense-flip/);
 });
+
+
+test("Pathway tense study hides the card position and learned progress row",()=>{
+ const app=read("pathway/js/app.js");
+ assert.doesNotMatch(app,/tense-study-stats|Öğrenilen:/);
+ assert.match(app,/const stats="";/);
+});
