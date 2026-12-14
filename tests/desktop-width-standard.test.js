@@ -39,12 +39,12 @@ test("expanded layout overrides are desktop-only and do not change mobile sizing
 
 test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=13/, file);
+    assert.match(read(file), /desktop-adaptation\.css\?v=18/, file);
   }
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v330/);
-  assert.match(sw, /desktop-adaptation\.css\?v=13/);
-  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=13/);
+  assert.match(sw, /desktop-adaptation\.css\?v=18/);
+  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=18/);
 });
 
 test("Pathway desktop logo and level cards share one centered outer width", () => {
