@@ -4360,7 +4360,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.match(app,/PATHWAY_TENSE_NAMES\.includes\(String\(card\.meaning\|\|""\)\.split\(" — "\)\[0\]\)/);
  assert.match(app,/function pathwayTenseExplanationHtml/);
  assert.match(app,/function pathwayTenseRender/);
- assert.ok(app.includes("renderTenseStudyView();"));
+ assert.ok(app.includes("renderTenseStudyView();"));\n assert.ok(app.includes("level-card-title">Zamanlar</strong>"));
  assert.match(app,/data-tense-flip/);
  assert.match(app,/data-tense-known/);
  assert.match(app,/data-tense-unknown/);
