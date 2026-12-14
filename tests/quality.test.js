@@ -4256,6 +4256,8 @@ test("Pathway carries an independent exact copy of all 13 original Lexis tense l
   const app = read("pathway/js/app.js");
   const html = read("pathway/index.html");
   const sw = read("sw.js");
+  const lexisIndex = read("lexis/index.html");
+  const lexisApp = read("lexis/js/app.js");
   const extract = (source, marker) => {
     const markerAt = source.indexOf(marker);
     assert.ok(markerAt >= 0, "Missing assignment: " + marker);
@@ -4265,7 +4267,7 @@ test("Pathway carries an independent exact copy of all 13 original Lexis tense l
       const ch = source[i];
       if (inString) {
         if (escaped) escaped = false;
-        else if (ch === "\\\\") escaped = true;
+        else if (ch.charCodeAt(0) === 92) escaped = true;
         else if (ch === '"') inString = false;
       } else {
         if (ch === '"') inString = true;
