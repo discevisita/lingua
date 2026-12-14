@@ -4308,3 +4308,12 @@ test("Pathway tense study uses Lexis source data only, without generated lesson 
  assert.doesNotMatch(sw,/tense-lessons\.js/);
  assert.match(app,/const PATHWAY_TENSE_NAMES=\(Array\.isArray\(window\.TENSE_LESSONS\)\?window\.TENSE_LESSONS:\[\]\)\.map/);
 });
+
+
+test("Pathway tense cards omit known/unknown controls and keep navigation",()=>{
+ const app=read("pathway/js/app.js");
+ assert.doesNotMatch(app,/data-tense-known|data-tense-unknown|pathwayTenseMark|tense-study-card-actions|Öğrenilen:/);
+ assert.match(app,/data-tense-prev/);
+ assert.match(app,/data-tense-next/);
+ assert.match(app,/data-tense-flip/);
+});
