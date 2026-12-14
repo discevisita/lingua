@@ -2552,7 +2552,7 @@ test("B1 Past Perfect Simple lesson meets the 15-example and 15-question standar
     const ch = app[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
+      else if (ch === String.fromCharCode(92)) escaped = true;
       else if (ch === quote) quote = null;
       continue;
     }
