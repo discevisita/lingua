@@ -1971,7 +1971,7 @@ test("Lexis search is independent and the word-filter panel is absent", () => {
 test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=25"));
+  assert.ok(html.includes("./css/app.css?v=26"));
   assert.ok(sw.includes("./lexis/css/app.css?v=25"));
 });
 
