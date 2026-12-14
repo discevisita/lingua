@@ -4276,8 +4276,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(app.includes("renderTenseStudyView();"));
  assert.ok(app.includes('level-card-title\">Zamanlar</strong>'));
  assert.match(app,/data-tense-flip/);
- assert.match(app,/data-tense-known/);
- assert.match(app,/data-tense-unknown/);
+ assert.doesNotMatch(app,/data-tense-known|data-tense-unknown/);
  assert.match(app,/pathway-tense-study-progress-v1/);
  assert.match(app,/pathwayTenseRender\(\);/);
  assert.ok(css.includes(".tense-study-explanation"));
@@ -4285,10 +4284,10 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(css.includes(".tense-study-flashcard"));
  assert.ok(css.includes("#courseGrid.level-view > .tense-study-shell"));
  assert.ok(css.includes("overflow-wrap:anywhere"));
- assert.ok(html.includes("app-current.css?v=39"));
- assert.ok(html.includes("app.js?v=126"));
- assert.ok(read("sw.js").includes("lingua-platform-v352"));
- assert.ok(read("sw.js").includes("pathway/js/app.js?v=126"));
+ assert.ok(html.includes("app-current.css?v=40"));
+ assert.ok(html.includes("app.js?v=129"));
+ assert.ok(read("sw.js").includes("lingua-platform-v355"));
+ assert.ok(read("sw.js").includes("pathway/js/app.js?v=129"));
  assert.ok(!html.includes("tense-lessons.js"));
  assert.ok(!read("sw.js").includes("tense-lessons.js"));
  assert.ok(shared.includes("window.DECKS={"));
