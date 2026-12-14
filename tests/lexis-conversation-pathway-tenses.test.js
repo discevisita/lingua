@@ -16,34 +16,31 @@ test("Lexis retains its original independent Tenses card deck alongside conversa
   assert.match(lexisApp, /tenses:'4\. Zamanlar'/);
   assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
   assert.match(lexisApp, /function renderTenseLesson\(\)/);
-  assert.match(lexis, /data-deck="structures"[^>]*>3\. Günlük Konuşma Kalıpları/);
-  assert.match(lexis, /data-deck="phrases"[^>]*>5\. İfadeler ve Hazır Kalıplar/);
-  assert.match(lexisApp, /structures:'3\. Günlük Konuşma Kalıpları'/);
+  assert.match(lexis, /data-deck="structures"[^>]*>3\. Cümle Yapıları/);
+  assert.match(lexis, /data-deck="phrases"[^>]*>5\. Günlük Konuşma Kalıpları/);
+  assert.match(lexisApp, /structures:'3\. Cümle Yapıları'/);
   assert.match(lexisApp, /tenses:'4\. Zamanlar'/);
 });
 
-test("Pathway has a dedicated tense index linked to existing curriculum lessons", () => {
-  assert.match(pathway, /data-tense-library/);
-  assert.match(pathway, /selectedTenseLibrary/);
-  assert.match(pathway, /data-tense-lesson/);
-  assert.match(pathway, /window\.TENSE_LESSONS/);
-  const names = [
-    "Simple Present","Present Continuous","Simple Past","Past Continuous",
-    "Present Perfect","Present Perfect Continuous","Past Perfect","Past Perfect Continuous",
-    "Future Simple (will)","Be going to","Future Continuous","Future Perfect","Future Perfect Continuous"
-  ];
-  for (const name of names) assert.ok(pathway.includes('"'+name+'"'), "Missing Pathway mapping: "+name);
-  for (const id of ["a1-01","a1-02","a1-04","a2-05","a2p-01","b1-06","b2-02","a2-06","a2-01","b2-04"]) {
-    assert.ok(pathway.includes('id:"'+id+'"'), "Mapped lesson not found: "+id);
-  }
+test("Pathway tense library is an independent study view sourced from Lexis sentence data", () => {
+  assert.match(pathway, /function pathwayTenseSourceCards\(\)/);
+  assert.match(pathway, /decks\?\.sentences/);
+  assert.match(pathway, /PATHWAY_TENSE_NAMES\.includes/);
+  assert.match(pathway, /function pathwayTenseVisibleCards\(\)/);
+  assert.match(pathway, /function pathwayTenseRender\(\)/);
+  assert.match(pathway, /pathway-tense-study-progress-v1/);
+  assert.match(pathway, /data-tense-flip/);
+  assert.doesNotMatch(pathway, /data-tense-known/);
+  assert.doesNotMatch(pathway, /data-tense-unknown/);
 });
 
-test("Tense shortcuts open existing Pathway lessons and return to the tense list", () => {
-  assert.match(pathway, /if\(tense\)\{const target=tenseLessonTargets\[tense\.dataset\.tenseLesson\];if\(target\)openLesson\(target\.id\)/);
-  assert.match(pathway, /function closeLesson\(\)[\s\S]*?renderCourses\(\)/);
+test("Pathway tense selection filters the independent study deck and preserves return navigation", () => {
+  assert.match(pathway, /selectedTenseLibrary/);
+  assert.match(pathway, /renderTenseStudyView\(\)/);
+  assert.match(pathway, /pathwayTenseVisibleCards\(\)/);
+  assert.match(pathway, /data-tense-library/);
   assert.match(pathway, /data-pathway-home/);
 });
-
 test("Future Perfect Continuous is taught and assessed in the B2 Pathway lesson", () => {
   assert.match(pathway, /topics:\["Future Continuous","Future Perfect","Future Perfect Continuous","degrees of certainty"\]/);
   assert.match(pathway, /will have been \+ V-ing/);
@@ -55,10 +52,10 @@ test("Future Perfect Continuous is taught and assessed in the B2 Pathway lesson"
 });
 
 test("Pathway and Lexis assets use fresh cache versions", () => {
-  assert.match(pathwayHtml, /app-current\.css\?v=32/);
-  assert.match(pathwayHtml, /app\.js\?v=118/);
-  assert.match(lexis, /app\.js\?v=43/);
-  assert.match(sw, /lingua-platform-v344/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=118/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=43/);
+  assert.match(pathwayHtml, /app-current\.css\?v=40/);
+  assert.match(pathwayHtml, /app\.js\?v=132/);
+  assert.match(lexis, /app\.js\?v=44/);
+  assert.match(sw, /lingua-platform-v359/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=132/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=44/);
 });

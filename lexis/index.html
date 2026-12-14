@@ -7,7 +7,7 @@
 <meta name="description" content="English Learning Platform — Lexis ile kelime ve dil kalıpları, Context ile okuma ve bağlam içinde İngilizce öğrenme.">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>Lexis | Kelime ve İngilizce Öğrenme</title>
-<link rel="stylesheet" href="./css/app.css?v=25">
+<link rel="stylesheet" href="./css/app.css?v=26">
 <link rel="stylesheet" href="../css/theme.css?v=59">
 <link rel="stylesheet" href="../css/desktop-adaptation.css?v=24">
 <script defer src="../shared/data/language-data.js?v=47"></script>
@@ -23,7 +23,7 @@
 <body class="module-page lexis-page">
 <a class="lingua-site-logo" href="../" aria-label="LINGUA LEXIS"><img src="../assets/lingua-logo.svg" alt="LINGUA"><span class="lingua-module-name" aria-hidden="true">LEXIS</span></a>
 <main class="module-shell">
-<div class="tabs" id="tabs"><button type="button" class="active" data-deck="words" aria-pressed="true">1. Kelimeler</button><button type="button" data-deck="pronouns" aria-pressed="false">2. Zamirler ve Belirleyiciler</button><button type="button" data-deck="structures" aria-pressed="false">3. Günlük Konuşma Kalıpları</button><button type="button" data-deck="tenses" aria-pressed="false">4. Zamanlar</button><button type="button" data-deck="phrases" aria-pressed="false">5. İfadeler ve Hazır Kalıplar</button><button type="button" data-deck="sentences" aria-pressed="false">6. En Çok Kullanılan Cümleler</button></div>
+<div class="tabs" id="tabs"><button type="button" class="active" data-deck="words" aria-pressed="true">1. Kelimeler</button><button type="button" data-deck="pronouns" aria-pressed="false">2. Zamirler ve Belirleyiciler</button><button type="button" data-deck="structures" aria-pressed="false">3. Cümle Yapıları</button><button type="button" data-deck="tenses" aria-pressed="false">4. Zamanlar</button><button type="button" data-deck="phrases" aria-pressed="false">5. Günlük Konuşma Kalıpları</button><button type="button" data-deck="sentences" aria-pressed="false">6. En Çok Kullanılan Cümleler</button></div>
 <div class="stats"><span id="counter">— / —</span><span id="learned">Öğrenilen: 0</span></div>
 <section id="wordSearchPanel" class="word-search-panel" aria-label="Kelime arama">
  <input id="cardSearch" class="search word-search-input" type="search" aria-label="İngilizce veya Türkçe arama" placeholder="İngilizce veya Türkçe ara..." autocomplete="off">
@@ -76,6 +76,24 @@
  </div>
  <p class="pronoun-reference-note">Not: Filtre “Tüm zamir türleri” konumundayken beş grubun tamamı görünür. Belirli bir grup seçildiğinde yalnızca o grubun tablosu gösterilir.</p>
 </section>
+<section id="phraseWorkspace" class="phrase-workspace" style="display:none" aria-label="Günlük konuşma kalıpları">
+ <h2 id="phraseWorkspaceTitle">A. Önce kullanım alanını seç</h2>
+ <div id="phraseDomainGrid" class="phrase-purpose-grid">
+  <button type="button" class="phrase-purpose" data-domain="travel"><span>🧳</span><strong>Seyahat, Turizm ve Günlük Hizmetler</strong><small>Polis, turizm, restoran, otel, ulaşım, alışveriş</small></button>
+  <button type="button" class="phrase-purpose" data-domain="social"><span>💬</span><strong>Günlük Sosyal İletişim</strong><small>Sohbet, tanışma, misafirlik, günlük konuşma</small></button>
+  <button type="button" class="phrase-purpose" data-domain="requests"><span>🙋</span><strong>Rica, Nezaket ve Yardım</strong><small>İstek, özür, teşekkür, yardım isteme</small></button>
+  <button type="button" class="phrase-purpose" data-domain="opinions"><span>💭</span><strong>Fikirler ve Görüşler</strong><small>Fikir belirtme, öneri, katılma ve itiraz</small></button>
+  <button type="button" class="phrase-purpose" data-domain="planning"><span>📅</span><strong>Planlama ve Zaman</strong><small>Plan, davet, gelecek ve zaman ifadeleri</small></button>
+  <button type="button" class="phrase-purpose" data-domain="communication"><span>❓</span><strong>Soru Sorma ve Anlama</strong><small>Bilgi alma, açıklama, tekrar isteme</small></button>
+  <button type="button" class="phrase-purpose" data-domain="phone"><span>☎️</span><strong>Telefon ve İletişim</strong><small>Arama, mesaj bırakma, geri dönüş</small></button>
+  <button type="button" class="phrase-purpose" data-domain="language"><span>🧩</span><strong>Bağlaçlar ve İfade Yapıları</strong><small>Cümleleri bağlama ve doğal ifade etme</small></button>
+ </div>
+ <div id="phraseSubdomainSection" style="display:none"><div class="phrase-pattern-heading"><h2>B. Alt konuyu seç</h2><p id="phraseDomainHint"></p></div><div id="phraseSubdomainGrid" class="phrase-purpose-grid"></div></div>
+ <div class="phrase-pattern-heading"><h2>C. Bir cümle kalıbı seç</h2><p id="phraseSubdomainHint">Önce yukarıdan bir ana başlık seç.</p></div>
+ <div id="phrasePatternList" class="phrase-pattern-list" aria-live="polite"></div>
+ <button type="button" id="phrasePurposeBack" class="phrase-purpose-back" style="display:none">← Ana başlıklara dön</button>
+</section>
+<input id="phraseSearch" class="search workspace-search" type="search" aria-label="Kalıp veya örnek ara" placeholder="İngilizce veya Türkçe kalıp ara..." autocomplete="off" style="display:none">
 <select id="dailyLevelFilter" aria-label="İfade ve kalıp seviyesini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm seviyeler</option><option value="A2">A2</option><option value="B1">B1</option></select>
 <select id="phraseCategoryFilter" aria-label="İfade ve kalıp kategorisini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm başlıklar</option><option value="Sohbet ve Günlük İletişim">Sohbet ve Günlük İletişim</option><option value="Rica ve Nezaket">Rica ve Nezaket</option><option value="Anlama ve İletişim">Anlama ve İletişim</option><option value="Fikirler ve Tepkiler">Fikirler ve Tepkiler</option><option value="Planlar ve Zaman">Planlar ve Zaman</option><option value="Seyahat ve Günlük İhtiyaçlar">Seyahat ve Günlük İhtiyaçlar</option><option value="Bağlaçlar ve Bağlayıcı Yapılar">Bağlaçlar ve Bağlayıcı Yapılar</option><option value="Sabit İfadeler ve Edat Kalıpları">Sabit İfadeler ve Edat Kalıpları</option><option value="Cümle Kurma Yapıları">Cümle Kurma Yapıları</option></select>
 <select id="phraseVerbSubgroupFilter" aria-label="İfade destesindeki fiil kalıplarını alt gruba göre filtrele" style="width:100%;margin:8px 0;display:none">
@@ -102,5 +120,5 @@
 </main>
 
 <script defer src="../shared/core/american-speech.js?v=3"></script>
-<script defer src="./js/app.js?v=43"></script>
+<script defer src="./js/app.js?v=44"></script>
 </body></html>

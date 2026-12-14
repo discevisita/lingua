@@ -27,7 +27,7 @@ test("Both vocabulary and sentence searches use relevance-first matching", () =>
 });
 
 test("Lexis script and service worker cache are refreshed", () => {
-  assert.match(html, /app\.js\?v=41/);
-  assert.match(sw, /lingua-platform-v342/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=41/);
+  assert.match(html, /app\.js\?v=44/);
+  assert.match(sw, /lingua-platform-v359/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=44/);
 });
