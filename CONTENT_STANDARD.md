@@ -183,8 +183,8 @@ The first learning app now has four primary sections: 1,532 word/verb cards, 404
 
 ### Four-section learning architecture — 5 December 2026
 
-- Ordered tabs: 1. Kelimeler; 2. Kalıp Pratiği; 3. Zamanlar; 4. En Çok Kullanılan Cümleler.
-- Kalıp Pratiği combines 355 standalone expressions with 49 non-duplicate sentence-building patterns. The latter are grouped under the **Cümle Kurma Yapıları** filter; total 404 cards.
+- LEXIS focuses on vocabulary, pronouns, everyday conversation patterns, ready-made expressions and common sentences; tense instruction is taught and assessed in PATHWAY.
+- The **Günlük Konuşma Kalıpları** deck uses the non-duplicate sentence-building patterns grouped by communicative purpose. The **İfadeler ve Hazır Kalıplar** deck keeps standalone everyday expressions separate.
 - The 52 source structure records contain three exact fronts already present in the expression deck; those duplicates are excluded.
 - The first app retains the dark theme, 24 px front English text, 310 px card height, horizontal 3D flip, swipe navigation, previous/next controls, counters, learned counts, progress bar and English speech.
 - Existing structure progress is mapped into the combined Kalıp Pratiği section by matching card fronts. Older word, phrase and sentence progress remains supported.
