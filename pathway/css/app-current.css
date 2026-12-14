@@ -1513,3 +1513,38 @@ body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-libr
  body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-card-title{font-size:12px!important}
  body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-count{font-size:11px!important}
 }
+
+
+/* Pathway's independent Lexis-style tense study screen */
+.tense-study-shell{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.tense-study-heading{margin:10px 0 14px;padding:12px 14px;border:1px solid #465875;border-radius:12px;background:#263b67;color:#f5f7ff;font-size:19px;font-weight:850;text-align:center}
+.tense-study-stats{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;color:#aebbd1;font-size:15px;font-weight:750}
+.tense-study-filter-label{display:block;margin:0 0 6px;color:#aebbd1;font-size:13px;font-weight:750}
+.tense-study-filter{display:block;width:100%;min-width:0;max-width:100%;min-height:54px;margin:0 0 14px;padding:10px 14px;box-sizing:border-box;border:1px solid #52627e;border-radius:14px;background:#23314b;color:#f5f7ff;font:inherit;font-size:17px;font-weight:800;text-align:center}
+.tense-study-explanation{width:100%;min-width:0;max-width:100%;margin:0 0 18px;padding:16px;box-sizing:border-box;border:1px solid #52627e;border-radius:18px;background:linear-gradient(145deg,#202c43,#182235);color:#e2e9f6;overflow-wrap:anywhere}
+.tense-study-explanation h2{margin:0 0 18px;color:#f5f7ff;font-size:20px;line-height:1.35}
+.tense-explanation-part{margin:0 0 18px;min-width:0}
+.tense-explanation-part:last-child{margin-bottom:0}
+.tense-explanation-part h3{margin:0 0 7px;color:#9fb6e9;font-size:14px;font-weight:900;letter-spacing:.035em;text-transform:uppercase;line-height:1.4}
+.tense-explanation-part p{margin:0;color:#e0e7f4;font-size:15px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.tense-explanation-part .tense-study-formula{white-space:pre-line}
+.tense-study-card-area{min-width:0;margin:16px 0 28px}
+.tense-study-card-count{margin:0 0 8px;color:#aebbd1;font-size:13px;font-weight:750}
+.tense-study-flashcard{display:flex;position:relative;flex-direction:column;justify-content:center;align-items:center;gap:14px;width:100%;min-height:230px;padding:24px 18px;box-sizing:border-box;border:1px solid #52627e;border-radius:18px;background:linear-gradient(145deg,#202c43,#182235);color:#f5f7ff;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.tense-study-flashcard strong{display:block;font-size:24px;line-height:1.45}
+.tense-study-flashcard small{color:#aebbd1;font-size:12px}
+.tense-study-card-back{display:none;width:100%;min-width:0}
+.tense-study-flashcard.is-flipped .tense-study-card-front{display:none}
+.tense-study-flashcard.is-flipped .tense-study-card-back{display:block}
+.tense-study-card-back strong{margin-bottom:12px;font-size:18px}
+.tense-study-example,.tense-study-translation{display:block;margin-top:10px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.tense-study-translation{color:#b9c9e7}
+.tense-study-card-actions,.tense-study-navigation{display:flex;gap:10px;margin-top:12px}
+.tense-study-card-actions button,.tense-study-navigation button{flex:1 1 0;min-width:0;min-height:44px;padding:9px 10px;border:1px solid #52627e;border-radius:10px;background:#23314b;color:#f5f7ff;font:inherit;font-weight:800}
+.tense-study-card-actions [data-tense-known]{background:#405d91}
+.tense-study-progress{height:7px;margin-top:14px;border-radius:99px;background:#33445d;overflow:hidden}
+.tense-study-progress span{display:block;height:100%;border-radius:inherit;background:#8fa9d3;transition:width .2s ease}
+.tense-study-missing{padding:18px;border:1px solid #52627e;border-radius:14px;color:#e0e7f4}
+@media(max-width:560px){.tense-study-explanation{padding:14px}.tense-study-explanation h2{font-size:19px}.tense-study-flashcard{min-height:210px;padding:20px 14px}.tense-study-flashcard strong{font-size:21px}.tense-study-card-actions,.tense-study-navigation{gap:8px}}
+
+body.pathway-page.is-level-list-view #courseGrid.level-view > .tense-study-shell{grid-column:1/-1!important;width:100%!important;min-width:0!important;max-width:100%!important;}

@@ -187,8 +187,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app-current.css?v=28"));
-  assert.ok(html.includes("./js/app.js?v=114"));
+  assert.ok(html.includes("./css/app-current.css?v=39"));
+  assert.ok(html.includes("./js/app.js?v=124"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -202,8 +202,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./pathway/css/app-current.css?v=28"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=114"));
+  assert.ok(sw.includes("./pathway/css/app-current.css?v=39"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=124"));
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -376,7 +376,7 @@ test("all modules load the same canonical content and progress stores", () => {
     assert.match(page, /language-data\.js\?v=47/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -888,11 +888,11 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /language-data\.js\?v=47/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=39"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
-  assert.ok(sw.includes("pathway/css/app-current.css?v=28"));
+  assert.ok(sw.includes("pathway/css/app-current.css?v=39"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -959,7 +959,7 @@ test("English and Turkish learning text declares its correct language for assist
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
 });
 
 
@@ -1097,12 +1097,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
   assert.match(read("context/index.html"), /app\.js\?v=19/);
   const sw = read("sw.js");
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
 });
 
 test("Versioned application assets are served cache-first on repeat visits", () => {
@@ -2442,7 +2442,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(app.includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2456,7 +2456,7 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler, konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2489,7 +2489,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(renderer.includes('const coaching=l.level==="B1"?[]'));
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2508,7 +2508,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window/);
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2536,9 +2536,9 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
-  assert.ok(html.includes("./js/app.js?v=114"));
+  assert.ok(html.includes("./js/app.js?v=124"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./pathway/js/app.js?v=114"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=124"));
 });
 
 
@@ -3202,7 +3202,7 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
   assert.ok(!first.units.some(unit => ["Future: Will ve Be Going To","Must, Have To ve Need To","Articles: A, An, The ve Zero Article"].includes(unit.topic)),
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
   assert.ok(app.includes('feedback.textContent=(ok?"Doğru. "'));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=124"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -4175,7 +4175,6 @@ test("Pathway lesson cards retain level and lesson number but omit progress UI",
 
 test("Pathway level landing cards match the supplied three-column reference design",()=>{
  const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");
- const start=source.indexOf('if(!selectedLevel){'),end=source.indexOf(' const group=lessons.map',start);
  const levelHome=source.slice(start,end);
  for(const title of ["Başlangıç (Elementary)","Temel (Pre-Intermediate)","Orta (Intermediate)","Orta Üstü (Upper-Intermediate)"]) assert.ok(levelHome.includes(title));
  assert.match(levelHome,/class="level-card-code"/);
@@ -4248,80 +4247,64 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
 });
 
 
-test("Pathway renders the original 13 Lexis tense lessons as independent lessons", () => {
-  const app = read("pathway/js/app.js");
-  const source = read("shared/data/language-data.js");
-  const startAt = source.indexOf("window.TENSE_LESSONS =");
-  assert.ok(startAt >= 0, "original Lexis tense lesson data must remain in shared source");
-  const start = source.indexOf("[", startAt);
-  let depth = 0, quote = null, escaped = false, end = -1;
-  for (let i = start; i < source.length; i++) {
-    const ch = source[i];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (ch === "\\") escaped = true;
-      else if (ch === quote) quote = null;
-      continue;
-    }
-    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
-    else if (ch === "[") depth++;
-    else if (ch === "]" && --depth === 0) { end = i + 1; break; }
-  }
-  assert.ok(end > start, "original tense lesson array must parse");
-  const originalLessons = JSON.parse(source.slice(start, end));
-  assert.equal(originalLessons.length, 13);
-  for (const field of ["usage", "forms", "markers", "examples", "note", "contrast"]) {
-    assert.ok(originalLessons.every(lesson => typeof lesson[field] === "string" && lesson[field].length > 0), "all original lessons retain " + field);
-  }
-  assert.match(app, /function openTenseLesson\(name\)/);
-  assert.match(app, /source\.usage/);
-  assert.match(app, /source\.forms/);
-  assert.match(app, /source\.markers/);
-  assert.match(app, /source\.examples/);
-  assert.match(app, /source\.note/);
-  assert.match(app, /source\.contrast/);
-  assert.match(app, /openTenseLesson\(tense\.dataset\.tenseLesson\)/);
-  assert.doesNotMatch(app, /if\(tense\)\{const target=tenseLessonTargets\[tense\.dataset\.tenseLesson\];if\(target\)openLesson\(target\.id\)/);
+
+
+
+
+
+
+
+
+
+test("Pathway opens the Lexis-style independent 630-card tense study screen",()=>{
+ const app=read("pathway/js/app.js");
+ const html=read("pathway/index.html");
+ const css=read("pathway/css/app-current.css");
+ const shared=read("shared/data/language-data.js");
+ assert.match(app,/function pathwayTenseSourceCards\(\)/);
+ assert.match(app,/decks\?\.sentences/);
+ assert.match(app,/PATHWAY_TENSE_NAMES\.includes\(String\(card\.meaning\|\|""\)\.split\(" — "\)\[0\]\)/);
+ assert.match(app,/Array\.isArray\(window\.TENSE_LESSONS\)\?window\.TENSE_LESSONS:\[\]/);
+ assert.doesNotMatch(app,/PATHWAY_TENSE_LESSONS|openTenseLesson|tenseLessonTargets/);
+ assert.match(app,/function pathwayTenseExplanationHtml/);
+ assert.match(app,/function pathwayTenseRender/);
+ assert.match(app,/let pathwayTenseName=null/);
+ assert.ok(app.includes("Tüm zamanlar</option>"));
+ assert.ok(app.includes("const content=selected?stats+explanation+cardHtml:introduction;"));
+ assert.ok(app.includes("13 Zaman ve Gelecek Yapıları"));
+ assert.ok(app.includes("Önce yukarıdaki listeden bir zaman seç"));
+ assert.ok(app.includes("renderTenseStudyView();"));
+ assert.ok(app.includes('level-card-title\">Zamanlar</strong>'));
+ assert.match(app,/data-tense-flip/);
+ assert.match(app,/data-tense-known/);
+ assert.match(app,/data-tense-unknown/);
+ assert.match(app,/pathway-tense-study-progress-v1/);
+ assert.match(app,/pathwayTenseRender\(\);/);
+ assert.ok(css.includes(".tense-study-explanation"));
+ assert.ok(!css.includes(".tense-lesson-window"));
+ assert.ok(css.includes(".tense-study-flashcard"));
+ assert.ok(css.includes("#courseGrid.level-view > .tense-study-shell"));
+ assert.ok(css.includes("overflow-wrap:anywhere"));
+ assert.ok(html.includes("app-current.css?v=39"));
+ assert.ok(html.includes("app.js?v=126"));
+ assert.ok(read("sw.js").includes("lingua-platform-v352"));
+ assert.ok(read("sw.js").includes("pathway/js/app.js?v=126"));
+ assert.ok(!html.includes("tense-lessons.js"));
+ assert.ok(!read("sw.js").includes("tense-lessons.js"));
+ assert.ok(shared.includes("window.DECKS={"));
+ const tenseCardCount=(shared.match(/"meaning":"(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple.{0,8}|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous) —/g)||[]).length;
+ assert.equal(tenseCardCount,630);
 });
 
 
-test("Pathway uses an exact independent copy of Lexis's 13 tense lessons", () => {
-  const originalSource = read("shared/data/language-data.js");
-  const copiedSource = read("pathway/js/tense-lessons.js");
-  const app = read("pathway/js/app.js");
-  const html = read("pathway/index.html");
-  const sw = read("sw.js");
-  const lexisIndex = read("lexis/index.html");
-  const lexisApp = read("lexis/js/app.js");
-  const extract = (source, marker) => {
-    const markerAt = source.indexOf(marker);
-    assert.ok(markerAt >= 0, "Missing data assignment: " + marker);
-    const start = source.indexOf("[", markerAt);
-    let depth = 0, inString = false, escaped = false;
-    for (let i = start; i < source.length; i++) {
-      const ch = source[i];
-      if (inString) {
-        if (escaped) escaped = false;
-        else if (ch.charCodeAt(0) === 92) escaped = true;
-        else if (ch === '"') inString = false;
-      } else {
-        if (ch === '"') inString = true;
-        else if (ch === "[") depth++;
-        else if (ch === "]" && --depth === 0) return JSON.parse(source.slice(start, i + 1));
-      }
-    }
-    throw new Error("Unclosed tense lesson array");
-  };
-  const original = extract(originalSource, "window.TENSE_LESSONS =");
-  const copied = extract(copiedSource, "window.PATHWAY_TENSE_LESSONS =");
-  assert.equal(original.length, 13);
-  assert.deepEqual(copied, original, "Pathway content must exactly match the original Lexis lessons");
-  assert.match(lexisIndex, /data-deck="tenses"/);
-  assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
-  assert.match(app, /const tenseItems=Array\.isArray\(window\.PATHWAY_TENSE_LESSONS\)/);
-  assert.match(app, /function openTenseLesson\(name\)/);
-  assert.match(app, /window\.PATHWAY_TENSE_LESSONS/);
-  assert.doesNotMatch(app, /window\.TENSE_LESSONS/);
-  assert.match(html, /tense-lessons\.js\?v=1/);
-  assert.match(sw, /tense-lessons\.js\?v=1/);
+test("Pathway tense study uses Lexis source data only, without generated lesson or quiz fallbacks",()=>{
+ const app=read("pathway/js/app.js");
+ const html=read("pathway/index.html");
+ const sw=read("sw.js");
+ assert.match(app,/window\.TENSE_LESSONS/);
+ assert.match(app,/window\.LINGUA_DATA\?\.getDecks\?\.\(\)\s*\|\|\s*window\.DECKS/);
+ assert.doesNotMatch(app,/window\.PATHWAY_TENSE_LESSONS|openTenseLesson|tenseLessonTargets|data-tense-lesson/);
+ assert.doesNotMatch(html,/tense-lessons\.js/);
+ assert.doesNotMatch(sw,/tense-lessons\.js/);
+ assert.match(app,/const PATHWAY_TENSE_NAMES=\(Array\.isArray\(window\.TENSE_LESSONS\)\?window\.TENSE_LESSONS:\[\]\)\.map/);
 });
