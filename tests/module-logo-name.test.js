@@ -20,7 +20,7 @@ test("module names appear unboxed on the shared logo row",()=>{
  for(const [file,name] of [["pathway/index.html","PATHWAY"],["lexis/index.html","LEXIS"],["context/index.html","CONTEXT"]]){
   const html=read(file);
   assert.ok(html.includes('<span class="lingua-module-name" aria-hidden="true">'+name+'</span>'));
-  assert.match(html,/theme\.css\?v=58/);
+  assert.match(html,/theme\.css\?v=59/);
  }
  assert.match(read("sw.js"),/lingua-platform-v325/);
 });
