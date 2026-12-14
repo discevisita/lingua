@@ -4287,7 +4287,8 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(css.includes("overflow-wrap:anywhere"));
  assert.ok(html.includes("app-current.css?v=39"));
  assert.ok(html.includes("app.js?v=126"));
- assert.ok(read("sw.js").includes("lingua-platform-v352"));\n assert.ok(read("sw.js").includes("pathway/js/app.js?v=126"));
+ assert.ok(read("sw.js").includes("lingua-platform-v352"));
+ assert.ok(read("sw.js").includes("pathway/js/app.js?v=126"));
  assert.ok(!html.includes("tense-lessons.js"));
  assert.ok(!read("sw.js").includes("tense-lessons.js"));
  assert.ok(shared.includes("window.DECKS={"));
