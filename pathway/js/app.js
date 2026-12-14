@@ -1196,7 +1196,7 @@ function renderCourses(){
    tenseItems.map((item,i)=>{
     const target=tenseLessonTargets[item.name];
     const level=target?target.level:"";
-    return '<button type="button" class="lesson-card lesson-button tense-library-item" data-tense-lesson="'+item.name.replace(/"/g,"&quot;")+'" '+(target?'':'disabled')+'><div class="lesson-top"><span class="pill">'+level+'</span><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span></div><h3>'+item.name+'</h3><p>'+item.usage+'</p><span class="level-count">İlgili derse git →</span></button>';
+    return '<button type="button" class="lesson-card lesson-button tense-library-item" data-tense-lesson="'+item.name.replace(/"/g,"&quot;")+'" '+(target?'':'disabled')+'><div class="lesson-top"><span class="pill">'+level+'</span><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span></div><h3>'+item.name+'</h3><p>'+item.usage+'</p><span class="level-count">Dersi aç →</span></button>';
    }).join("");
   grid.scrollTop=0;
   return;
@@ -1538,8 +1538,8 @@ function openTenseLesson(name){
   return at>=0?[line.slice(0,at).trim(),line.slice(at+3).trim()]:[line.trim(),""];
  }).filter(pair=>pair[0]);
  const exampleHtml=examples.map((pair,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+esc(pair[0])+' <button type="button" class="speak-button" data-speak="'+esc(pair[0])+'" aria-label="İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+esc(pair[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- const quiz=linked?getLessonQuiz(linked).slice(0,5):[];
- const quizHtml=quiz.length?quiz.map((q,i)=>'<div class="q" data-tense-q="'+i+'" role="group"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.opts.map((option,j)=>'<button type="button" class="option" data-tense-answer="'+j+'" aria-pressed="false">'+esc(option)+'</button>').join("")+'<div class="feedback" data-tense-feedback></div></div>').join(""):'<p class="lesson-window-intro">Bu konu için ayrı bir değerlendirme bankası henüz tanımlanmamış.</p>';
+ const quiz=Array.isArray(source.quiz)?source.quiz:[];
+ const quizHtml=quiz.length?quiz.map((q,i)=>'<div class="q" data-tense-q="'+i+'" role="group"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.opts.map((option,j)=>'<button type="button" class="option" data-tense-answer="'+j+'" aria-pressed="false">'+esc(option)+'</button>').join("")+'<div class="feedback" data-tense-feedback></div></div>').join(""):'<p class="lesson-window-intro">Lexis kaynağında bu ders için ayrı bir test bankası bulunmuyor. Konu anlatımı ve örnekler Lexis kaynağındaki özgün içerikle korunmuştur.</p>';
  $("courseGrid").style.display="none";
  const panel=$("lessonDetail");panel.style.display="block";panel.classList.add("open");
  activeLesson="tense:"+name;syncPathwayViewState();
