@@ -212,7 +212,8 @@
    f.innerHTML='<option value="all">Tüm zamanlar</option>';names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;f.appendChild(o)});
    f.style.display=deck==='tenses'?'block':'none';
    lv.style.display='none';lv.value='all';pc.style.display='none';$('phraseVerbSubgroupFilter').style.display='none';$('phraseVerbSubgroupFilter').value='all';$('phraseWorkspace').style.display=deck==='phrases'?'block':'none';
-   $('structureWorkspaceIntro').style.display=deck==='structures'?'block':'none';\n   $('structureSearch').style.display=deck==='structures'?'block':'none';$('structureSearch').value='';\n   sc.style.display=deck==='structures'?'block':'none';
+   $('structureWorkspaceIntro').style.display=deck==='structures'?'block':'none';
+   $('structureSearch').style.display=deck==='structures'?'block':'none';$('structureSearch').value='';\n   sc.style.display=deck==='structures'?'block':'none';
    $('phraseWorkspace').style.display=deck==='phrases'?'block':'none';$('phraseSearch').style.display=deck==='phrases'?'block':'none';$('phraseSearch').value='';
    pn.style.display=deck==='pronouns'?'block':'none';
    const phraseCategories=['Sohbet ve Günlük İletişim','Rica ve Nezaket','Anlama ve İletişim','Fikirler ve Tepkiler','Planlar ve Zaman','Seyahat ve Günlük İhtiyaçlar','Bağlaçlar ve Bağlayıcı Yapılar','Sabit İfadeler ve Edat Kalıpları'];
@@ -456,39 +457,47 @@
     {id:'tourism',label:'Turizm, gezi ve müzeler',test:c=>/tour|museum|sightseeing|walking tour|audio guide|attraction|landmark|visit|gezi|müze|turizm/i.test(phraseText(c))||/ulaşım ve şehir gezisi/i.test(String(c.topic||''))&&!/bus|train|taxi|platform|ticket|airport|flight/i.test(phraseText(c))},
     {id:'restaurant',label:'Restoran, kafe ve yemek',test:c=>/restoran ve kafe/i.test(String(c.topic||''))||/restaurant|menu|table for|order|dish|meal|bill|check to the table|waiter|coffee|food|drink|allerg/i.test(phraseText(c))},
     {id:'hotel',label:'Otel ve konaklama',test:c=>/otel/i.test(String(c.topic||''))||/hotel|room|check.?in|check.?out|reception|booking|accommodation|breakfast included/i.test(phraseText(c))},
-    {id:'transport',label:'Havaalanı ve ulaşım',test:c=>/havaalanı ve pasaport/i.test(String(c.topic||''))||/airport|flight|passport|boarding|luggage|train|bus|taxi|station|platform|ticket|departure|arrival/i.test(phraseText(c))},
+    {id:'transport',label:'Havaalanı ve ulaşım',test:c=>/havaalanı ve pasaport/i.test(String(c.topic||''))||/airport|flight|passport|boarding|luggage|train|bus|taxi|station|platform|ticket|departure|arrival|how can i get to|where should i get off|walking distance|how often do the buses|which bus/i.test(phraseText(c))},
     {id:'shopping',label:'Alışveriş ve ödeme',test:c=>/alışveriş ve ödeme/i.test(String(c.topic||''))||/shop|shopping|buy|price|pay|payment|cash|card|refund|receipt|discount|exchange/i.test(phraseText(c))},
-    {id:'family',label:'Aileyle seyahat ve çocuklarla gezi',test:c=>/aileyle seyahat/i.test(String(c.topic||''))||/child|children|baby|family|pushchair|stroller|kids menu/i.test(phraseText(c))}
+    {id:'family',label:'Aileyle seyahat ve çocuklarla gezi',test:c=>/aileyle seyahat/i.test(String(c.topic||''))||/child|children|baby|family|pushchair|stroller|kids menu/i.test(phraseText(c))},
+    {id:'other',label:'Diğer seyahat ve hizmet ihtiyaçları',test:()=>true}
    ]},
    {id:'social',label:'Günlük Sosyal İletişim',subs:[
     {id:'smalltalk',label:'Sohbet ve tanışma',test:c=>/sohbet ve iletişim|sohbet ve günlük iletişim|misafirlik ve sosyal hayat/i.test(String(c.topic||''))||/hello|hi there|nice to meet|how are you|how have you been|what's up/i.test(String(c.front||''))},
     {id:'feelings',label:'Duygular ve tepkiler',test:c=>/duyg|tepki|ilişki/i.test(String(c.topic||''))||/happy|glad|pleased|excited|worried|afraid|surprised|unfortunately|that's great|that sounds/i.test(phraseText(c))},
-    {id:'daily',label:'Günlük yaşam ve rutinler',test:c=>/günlük rutinler|günlük yaşam|günlük konuşma/i.test(String(c.topic||''))}
+    {id:'daily',label:'Günlük yaşam ve rutinler',test:c=>/günlük rutinler|günlük yaşam|günlük konuşma/i.test(String(c.topic||''))},
+    {id:'other',label:'Diğer sosyal konuşmalar',test:()=>true}
    ]},
    {id:'requests',label:'Rica, Nezaket ve Yardım',subs:[
     {id:'politeness',label:'Nezaket, teşekkür ve özür',test:c=>/rica ve nezaket|özür ve nezaket/i.test(String(c.topic||''))||/sorry|excuse me|thank you|thanks|you're welcome|pardon|apolog/i.test(phraseText(c))},
     {id:'asking',label:'Rica ve yardım isteme',test:c=>/could you|can you|would you|would you mind|do you mind|could i|can i|help me|would it be possible/i.test(String(c.front||''))},
-    {id:'offers',label:'Teklif etme ve yardım sunma',test:c=>/let me|can i help|would you like me to|shall i/i.test(String(c.front||''))}
+    {id:'offers',label:'Teklif etme ve yardım sunma',test:c=>/let me|can i help|would you like me to|shall i/i.test(String(c.front||''))},
+    {id:'other',label:'Diğer rica ve nezaket kalıpları',test:()=>true}
    ]},
    {id:'opinions',label:'Fikirler ve Görüşler',subs:[
     {id:'opinion',label:'Fikir belirtme',test:c=>/fikir belirtme|fikir ve öneri|fikirler ve tepkiler/i.test(String(c.topic||''))||/i think|i believe|in my opinion|as far as i|i feel|it seems|i guess/i.test(phraseText(c))},
     {id:'agree',label:'Katılma ve itiraz',test:c=>/agree|disagree|you're right|that's true|not really|absolutely|exactly|i don't think/i.test(phraseText(c))},
-    {id:'advice',label:'Öneri ve tavsiye',test:c=>/tavsiye|öneri/i.test(String(c.topic||''))||/you should|you could try|if i were you|you'd better|why don't we|how about/i.test(phraseText(c))}
+    {id:'advice',label:'Öneri ve tavsiye',test:c=>/tavsiye|öneri/i.test(String(c.topic||''))||/you should|you could try|if i were you|you'd better|why don't we|how about/i.test(phraseText(c))},
+    {id:'other',label:'Diğer fikir ve görüş kalıpları',test:()=>true}
    ]},
    {id:'planning',label:'Planlama ve Zaman',subs:[
     {id:'plans',label:'Plan yapma ve davet',test:c=>/plan ve zaman|planlar ve zaman|karar verme/i.test(String(c.topic||''))||/going to|planning to|thinking of|shall we|let's|decided to|hope to/i.test(phraseText(c))},
-    {id:'time',label:'Zaman, süre ve program',test:c=>/zaman|süre/i.test(String(c.topic||''))||/how long|how often|what time|at the moment|as soon as|before|after/i.test(phraseText(c))}
+    {id:'time',label:'Zaman, süre ve program',test:c=>/zaman|süre/i.test(String(c.topic||''))||/how long|how often|what time|at the moment|as soon as|before|after/i.test(phraseText(c))},
+    {id:'other',label:'Diğer planlama kalıpları',test:()=>true}
    ]},
    {id:'communication',label:'Soru Sorma ve Anlama',subs:[
     {id:'questions',label:'Bilgi ve yön sorma',test:c=>/soru ve iletişim/i.test(String(c.topic||''))||/^(what|where|when|why|who|whose|which|how|do you know|could you tell me)/i.test(String(c.front||''))},
-    {id:'clarify',label:'Anlama, açıklama ve tekrar isteme',test:c=>/anlama ve iletişim|hafıza ve iletişim|hafıza ve bilgi/i.test(String(c.topic||''))||/what do you mean|could you explain|say that again|repeat|in other words|as far as i know|i didn't know/i.test(phraseText(c))}
+    {id:'clarify',label:'Anlama, açıklama ve tekrar isteme',test:c=>/anlama ve iletişim|hafıza ve iletişim|hafıza ve bilgi/i.test(String(c.topic||''))||/what do you mean|could you explain|say that again|repeat|in other words|as far as i know|i didn't know/i.test(phraseText(c))},
+    {id:'other',label:'Diğer soru ve anlama kalıpları',test:()=>true}
    ]},
    {id:'phone',label:'Telefon ve İletişim',subs:[
-    {id:'calls',label:'Telefon görüşmeleri',test:c=>/telefon ve iletişim/i.test(String(c.topic||''))||/call me|call back|phone|speak to|talk to|hold on|leave a message|wrong number|put you through/i.test(phraseText(c))}
+    {id:'calls',label:'Telefon görüşmeleri',test:c=>/telefon ve iletişim/i.test(String(c.topic||''))||/call me|call back|phone|speak to|talk to|hold on|leave a message|wrong number|put you through/i.test(phraseText(c))},
+    {id:'other',label:'Diğer iletişim kalıpları',test:()=>true}
    ]},
    {id:'language',label:'Bağlaçlar ve İfade Yapıları',subs:[
     {id:'linkers',label:'Bağlaçlar ve cümle bağlama',test:c=>/bağlaçlar ve yapılar/i.test(String(c.topic||''))||/although|however|therefore|because|unless|as long as|even though|in addition/i.test(phraseText(c))},
-    {id:'fixed',label:'Sabit ifadeler ve doğal kalıplar',test:c=>/collocations|phrasal|günlük ifadeler/i.test(String(c.topic||''))||/sabit ifadeler ve edat kalıpları/i.test(String(c.category||''))}
+    {id:'fixed',label:'Sabit ifadeler ve doğal kalıplar',test:c=>/collocations|phrasal|günlük ifadeler/i.test(String(c.topic||''))||/sabit ifadeler ve edat kalıpları/i.test(String(c.category||''))},
+    {id:'other',label:'Diğer bağlayıcı yapılar',test:()=>true}
    ]}
   ];
   function phraseText(c){return [c.front,c.meaning,c.example,c.translation,c.topic,c.category].filter(Boolean).join(' ');}
