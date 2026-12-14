@@ -490,3 +490,21 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     margin-bottom:30px!important;
   }
 }
+
+
+/* Desktop-wide header and module spacing standard.
+   Keep the logo width intact while reducing its visible height by 15%.
+   Halve the home module-card spacing and apply the compact logo/content gap
+   consistently to every page. Mobile styles are intentionally untouched. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body > a.lingua-site-logo > img {
+    transform:scaleY(.85)!important;
+    transform-origin:top center!important;
+  }
+  html body > a.lingua-site-logo {
+    margin-bottom:1.5px!important;
+  }
+  html body.home-page .home-apps {
+    gap:clamp(7px,.75vw,11px)!important;
+  }
+}
