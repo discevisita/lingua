@@ -189,21 +189,19 @@ $("nextRead").onclick=()=>{state.read=(state.read+1)%lessons.length;save();rende
 renderRead=renderStory;
 function scrollContextPageToStart(){
  const panel=$("reading")?.querySelector(".panel");
+ const shell=document.querySelector("body.context-page > .module-shell");
  const reset=()=>{
-  // Scroll to the story panel without focusing, clicking, or opening the native select.
-  if(panel&&typeof panel.scrollIntoView==="function"){
-   panel.scrollIntoView({block:"start",behavior:"auto"});
-  }
-  const root=document.scrollingElement||document.documentElement;
-  if(root)root.scrollTop=0;
-  if(document.body)document.body.scrollTop=0;
-  if(document.documentElement)document.documentElement.scrollTop=0;
-  if(window.scrollTo)window.scrollTo(0,0);
-  const shell=document.querySelector("body.context-page > .module-shell");
-  if(shell&&shell.scrollHeight>shell.clientHeight)shell.scrollTop=0;
-  };
+  const targets=new Set([shell,document.scrollingElement,document.documentElement,document.body]);
+  document.querySelectorAll("body.context-page *").forEach(node=>{
+   const style=window.getComputedStyle?window.getComputedStyle(node):null;
+   if(node.scrollHeight>node.clientHeight+1||(style&&/(auto|scroll)/.test(style.overflowY)))targets.add(node);
+  });
+  targets.forEach(target=>{if(!target)return;target.scrollTop=0;if(typeof target.scrollTo==="function")target.scrollTo(0,0);});
+  if(panel&&typeof panel.scrollIntoView==="function")panel.scrollIntoView({block:"start",behavior:"auto"});
+ };
  reset();
  requestAnimationFrame(()=>{reset();requestAnimationFrame(reset);});
+ window.setTimeout(reset,100);
 }
 function navigateStory(delta){
  const total=lessons.length;
