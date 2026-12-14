@@ -441,7 +441,7 @@
    const frontOf=row=>norm(row.c.front).replace(/[’']/g,'');
    const exact=rows.filter(row=>frontOf(row)===q);
    if(exact.length)return exact;
-   const starts=rows.filter(row=>frontOf(row).startsWith(q)||frontOf(row).split(/\\s+/).some(token=>token.startsWith(q)));
+   const starts=rows.filter(row=>frontOf(row).startsWith(q)||frontOf(row).split(/\s+/).some(token=>token.startsWith(q)));
    if(starts.length)return starts;
    const frontContains=rows.filter(row=>frontOf(row).includes(q));
    if(frontContains.length)return frontContains;
@@ -460,7 +460,7 @@
     const uniqueRows=uniqueFrontRows(matchedRows);
     uniqueRows.sort((a,b)=>{
      const front=row=>norm(row.c.front).replace(/[’']/g,'');
-     const matchRank=row=>front(row)===q?0:front(row).startsWith(q)||front(row).split(/\\s+/).some(token=>token.startsWith(q))?1:front(row).includes(q)?2:3;
+     const matchRank=row=>front(row)===q?0:front(row).startsWith(q)||front(row).split(/\s+/).some(token=>token.startsWith(q))?1:front(row).includes(q)?2:3;
      return (q?matchRank(a)-matchRank(b):0)||(frequencyRankByFront.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(frequencyRankByFront.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i;
     });
     return uniqueRows.map(x=>x.i);
@@ -488,7 +488,7 @@
     const matchedRows=rankSearchRows(rows,q);
     return uniqueFrontRows(matchedRows).sort((a,b)=>{
      const front=row=>norm(row.c.front);
-     const matchRank=row=>front(row)===q?0:front(row).startsWith(q)||front(row).split(/\\s+/).some(token=>token.startsWith(q))?1:front(row).includes(q)?2:3;
+     const matchRank=row=>front(row)===q?0:front(row).startsWith(q)||front(row).split(/\s+/).some(token=>token.startsWith(q))?1:front(row).includes(q)?2:3;
      return (q?matchRank(a)-matchRank(b):0)||window.LEXIS_SHARED_DB.levelRank(a.c.level)-window.LEXIS_SHARED_DB.levelRank(b.c.level)||a.i-b.i;
     }).map(x=>x.i);
    }
