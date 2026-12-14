@@ -187,7 +187,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app-current.css?v=38"));
+  assert.ok(html.includes("./css/app-current.css?v=39"));
   assert.ok(html.includes("./js/app.js?v=124"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
@@ -202,7 +202,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./pathway/css/app-current.css?v=38"));
+  assert.ok(sw.includes("./pathway/css/app-current.css?v=39"));
   assert.ok(sw.includes("./pathway/js/app.js?v=124"));
 });
 
@@ -892,7 +892,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
-  assert.ok(sw.includes("pathway/css/app-current.css?v=38"));
+  assert.ok(sw.includes("pathway/css/app-current.css?v=39"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -4342,10 +4342,10 @@ test("Pathway tense lessons use five level-matched questions and overflow-safe s
  assert.ok(css.includes('body.pathway-page.is-lesson-view #lessonDetail.open > .tense-lesson-window'));
  assert.ok(css.includes('overflow-wrap:anywhere!important'));
  assert.ok(css.includes('white-space:pre-wrap!important'));
- assert.ok(html.includes("app-current.css?v=38"));
+ assert.ok(html.includes("app-current.css?v=39"));
  assert.ok(html.includes("app.js?v=124"));
- assert.ok(sw.includes("lingua-platform-v349"));
- assert.ok(sw.includes("./pathway/css/app-current.css?v=38"));
+ assert.ok(sw.includes("lingua-platform-v350"));
+ assert.ok(sw.includes("./pathway/css/app-current.css?v=39"));
  assert.ok(sw.includes("./pathway/js/app.js?v=124"));
 });
 
@@ -4369,8 +4369,9 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.match(app,/pathwayTenseRender\(\);/);
  assert.ok(css.includes(".tense-study-explanation"));
  assert.ok(css.includes(".tense-study-flashcard"));
+ assert.ok(css.includes("#courseGrid.level-view > .tense-study-shell"));
  assert.ok(css.includes("overflow-wrap:anywhere"));
- assert.ok(html.includes("app-current.css?v=38"));
+ assert.ok(html.includes("app-current.css?v=39"));
  assert.ok(html.includes("app.js?v=124"));
  assert.ok(shared.includes("window.DECKS={"));
  const tenseCardCount=(shared.match(/"meaning":"(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple.{0,8}|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous) —/g)||[]).length;
