@@ -188,13 +188,11 @@ $("nextRead").onclick=()=>{state.read=(state.read+1)%lessons.length;save();rende
 
 
 renderRead=renderStory;
-function scrollContextPageToStart(picker){
+function scrollContextPageToStart(){
  const shell=document.querySelector("body.context-page > .module-shell");
  const reset=()=>{
-  // Move keyboard focus away from the bottom control without asking the browser to scroll.
-  if(picker&&typeof picker.focus==="function"){
-   try{picker.focus({preventScroll:true});}catch(error){picker.focus();}
-  }
+  // Never focus the native story <select> during navigation: on iOS this can open its picker.
+  // Keep focus on the navigation button and reset every scrollable ancestor instead.
   const targets=new Set([shell,document.scrollingElement,document.documentElement,document.body]);
   let node=picker;
   while(node&&node!==document.body){
@@ -231,7 +229,7 @@ function navigateStory(delta){
  renderStory();
  const picker=$("storyPicker");
  if(picker)picker.value=String(state.read);
- scrollContextPageToStart(picker);
+ scrollContextPageToStart();
 }
 $("prevRead").onclick=()=>navigateStory(-1);
 $("nextRead").onclick=()=>navigateStory(1);
