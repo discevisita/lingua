@@ -1212,7 +1212,7 @@ function renderCourses(){
     ?{title:"Orta (Intermediate)",description:"Daha karmaşık konular, detaylı anlatım ve akıcı iletişim."}
     :{title:"Orta Üstü (Upper-Intermediate)",description:"İleri düzey konular, daha doğal ve akıcı İngilizce kullanımı."};
    return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><span class="level-card-code">'+level+'</span><span class="level-card-content"><strong class="level-card-title">'+content.title+'</strong><span class="level-description">'+content.description+'</span></span><span class="level-count">'+group.length+' Ders</span></button>';
-  }).join("")+'<button type="button" class="lesson-card lesson-button tense-library-card" data-tense-library><span class="tense-home-left" aria-hidden="true"></span><strong class="tense-home-title">Tüm Zamanlar</strong><span class="tense-home-count">13 Ders</span></button>';
+  }).join("")+'<button type="button" class="lesson-card lesson-button level-card tense-library-card" data-tense-library><span class="level-card-code" aria-hidden="true"></span><span class="level-card-content"><strong class="level-card-title">Tüm Zamanlar</strong></span><span class="level-count">13 Ders</span></button>';
   return;
  }
  const group=lessons.map((l,i)=>({l,i})).filter(x=>x.l.level===selectedLevel);
