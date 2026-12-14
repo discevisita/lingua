@@ -4141,7 +4141,7 @@ test("Context stories 101–110 prioritize everyday expressions and preserve ten
 
 test("Every LINGUA page uses a 3px logo-to-content gap without intermediate header rows", () => {
   const theme = read("css/theme.css");
-  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:30px!important/);
+  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:3px!important/);
   assert.match(theme, /body\.pathway-page\s*>\s*\.pathway-back-rail,[\s\S]*?body\.context-page\s+\.module-shell\s*>\s*\.story-section-label\s*\{\s*display:none!important/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
     const html = read(file);
