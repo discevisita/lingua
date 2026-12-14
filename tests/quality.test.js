@@ -887,7 +887,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.match(sw, /language-data\.js\?v=47/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=39"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=44"));
   assert.ok(read("pathway/index.html").includes("app.js?v=124"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.match(sw, /context\/stories\.js\?v=56/);
@@ -1895,7 +1895,7 @@ test("Lexis verb subgroup taxonomy also filters multiword verb cards in the phra
   assert.ok(app.includes("x.c.verbGroup===verbGroup"));
   assert.ok(app.includes("phraseVerbSubgroupFilter').addEventListener"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./lexis/js/app.js?v=39"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=44"));
 });
 
 
@@ -1941,7 +1941,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=39"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=44"));
 });
 
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
@@ -1972,7 +1972,7 @@ test("Lexis HTML loads the cache-busted stylesheet used by the service worker", 
   const html = read("lexis/index.html");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=26"));
-  assert.ok(sw.includes("./lexis/css/app.css?v=25"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=26"));
 });
 
 
@@ -1985,7 +1985,7 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok((/lingua-platform-v\d+/).test(sw)&&sw.includes("./lexis/css/app.css?v=25"));
+ assert.ok((/lingua-platform-v\d+/).test(sw)&&sw.includes("./lexis/css/app.css?v=26"));
 });
 
 
@@ -2060,7 +2060,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(entries.filter(entry=>entry.category==="verb").every(entry=>Boolean(entry.group)));
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
- assert.ok(html.includes("app.js?v=39"));
+ assert.ok(html.includes("app.js?v=44"));
  assert.match(sw,/lingua-platform-v336/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
