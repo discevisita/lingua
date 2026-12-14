@@ -434,19 +434,35 @@
    const seen=new Set();
    return rows.filter(({c})=>{const key=norm(c.front);if(!key||seen.has(key))return false;seen.add(key);return true;});
   }
+  // Search the card front first. Meaning/example matches are a fallback only,
+  // so a query for "opposite" cannot be polluted by unrelated example sentences.
+  function rankSearchRows(rows,q){
+   if(!q)return rows;
+   const frontOf=row=>norm(row.c.front).replace(/[’']/g,'');
+   const exact=rows.filter(row=>frontOf(row)===q);
+   if(exact.length)return exact;
+   const starts=rows.filter(row=>frontOf(row).startsWith(q)||frontOf(row).split(/\\s+/).some(token=>token.startsWith(q)));
+   if(starts.length)return starts;
+   const frontContains=rows.filter(row=>frontOf(row).includes(q));
+   if(frontContains.length)return frontContains;
+   return rows.filter(row=>norm([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'').includes(q));
+  }
   function visibleCards(){
    const base=decks[deck];
    if(deck==='words'){
     const q=norm($('cardSearch').value.trim()).replace(/[’']/g,'');
     const selectedType=$('semanticFilterType').value;
-    const selectedGroups=[...$('semanticFilterGroups').querySelectorAll('input:checked')].map(x=>x.value);
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
-     const searchable=norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'');
      const pos=semanticPOS(x.c),group=semanticGroupFor(x.c,selectedType==='all'?pos:selectedType);
-     return (!q||searchable.includes(q))&&matchesSemanticType(x.c,selectedType)&&(selectedSemanticGroups.size===0||selectedSemanticGroups.has(group));
+     return matchesSemanticType(x.c,selectedType)&&(selectedSemanticGroups.size===0||selectedSemanticGroups.has(group));
     });
-    const uniqueRows=uniqueFrontRows(rows);
-    uniqueRows.sort((a,b)=>(frequencyRankByFront.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(frequencyRankByFront.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i);
+    const matchedRows=rankSearchRows(rows,q);
+    const uniqueRows=uniqueFrontRows(matchedRows);
+    uniqueRows.sort((a,b)=>{
+     const front=row=>norm(row.c.front).replace(/[’']/g,'');
+     const matchRank=row=>front(row)===q?0:front(row).startsWith(q)||front(row).split(/\\s+/).some(token=>token.startsWith(q))?1:front(row).includes(q)?2:3;
+     return (q?matchRank(a)-matchRank(b):0)||(frequencyRankByFront.get(norm(a.c.front))??Number.MAX_SAFE_INTEGER)-(frequencyRankByFront.get(norm(b.c.front))??Number.MAX_SAFE_INTEGER)||a.i-b.i;
+    });
     return uniqueRows.map(x=>x.i);
    }
    if(deck==='phrases'){
@@ -468,9 +484,13 @@
    if(deck==='tenses'){const selected=$('tenseFilter').value;return base.map((c,i)=>({c,i})).filter(x=>selected==='all'||(x.c.meaning||'').split(' — ')[0]===selected).map(x=>x.i);}
    if(deck==='sentences'){
     const q=norm($('sentenceSearch').value.trim()),topic=$('sentenceTopicFilter').value;
-    const rows=base.map((c,i)=>({c,i})).filter(x=>(topic==='all'||sentenceTopic(x.c)===topic)&&(!q||norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].join(' ')).includes(q)))
-     .sort((a,b)=>window.LEXIS_SHARED_DB.levelRank(a.c.level)-window.LEXIS_SHARED_DB.levelRank(b.c.level)||a.i-b.i);
-    return uniqueFrontRows(rows).map(x=>x.i);
+    const rows=base.map((c,i)=>({c,i})).filter(x=>topic==='all'||sentenceTopic(x.c)===topic);
+    const matchedRows=rankSearchRows(rows,q);
+    return uniqueFrontRows(matchedRows).sort((a,b)=>{
+     const front=row=>norm(row.c.front);
+     const matchRank=row=>front(row)===q?0:front(row).startsWith(q)||front(row).split(/\\s+/).some(token=>token.startsWith(q))?1:front(row).includes(q)?2:3;
+     return (q?matchRank(a)-matchRank(b):0)||window.LEXIS_SHARED_DB.levelRank(a.c.level)-window.LEXIS_SHARED_DB.levelRank(b.c.level)||a.i-b.i;
+    }).map(x=>x.i);
    }
    return base.map((_,i)=>i);
   }
