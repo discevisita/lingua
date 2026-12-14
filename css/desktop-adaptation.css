@@ -412,3 +412,21 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     box-sizing:border-box!important;
   }
 }
+
+
+/* Pathway view-state rules in the page's inline stylesheet are more specific
+   than the shared shell rule; keep the logo, return rail and active workspace
+   on the same expanded desktop measure in every view state. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.pathway-page.is-level-list-view > main.module-shell,
+  html body.pathway-page.is-lesson-view > main.module-shell {
+    width:min(100%,1475px)!important;
+    max-width:1475px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  html body.pathway-page > .pathway-back-rail {
+    width:min(100%,1475px)!important;
+    max-width:1475px!important;
+  }
+}
