@@ -213,3 +213,27 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 /* Collapsible subgroup list keeps the current card reachable on small screens. */
 .semantic-filter-groups-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:34px;margin-top:8px;padding:5px 11px;border:1px solid rgba(143,169,211,.55);border-radius:7px;background:#263a58;color:#f1f5ff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .semantic-filter-groups-toggle:focus-visible{outline:2px solid #c6d8ff;outline-offset:2px}
+
+/* Lexis: compact, responsive real-life phrase taxonomy. */
+.phrase-workspace{margin:16px 0 22px;color:var(--text,#f6f7fb)}
+.phrase-workspace h2{margin:18px 0 12px;font-size:clamp(18px,4vw,23px);line-height:1.25;font-weight:800}
+.phrase-purpose-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:8px;border:1px solid rgba(145,160,190,.22);border-radius:14px}
+.phrase-purpose{display:flex;min-width:0;min-height:100px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;padding:12px;border:1px solid rgba(145,160,190,.18);border-radius:11px;background:#252b36;color:#fff;text-align:left;cursor:pointer}
+.phrase-purpose>span{font-size:23px;line-height:1.15}
+.phrase-purpose strong{font-size:clamp(14px,3.4vw,18px);line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.phrase-purpose small{color:#c6ceda;font-size:11px;line-height:1.35}
+.phrase-purpose.selected{border-color:#7da8ff;background:#263750}
+.phrase-subdomain{min-height:76px}
+.phrase-subdomain strong{font-size:15px}
+.phrase-subdomain small{margin-top:auto;color:#8fe0ad;font-size:12px;font-weight:700}
+.phrase-pattern-heading{margin-top:22px}
+.phrase-pattern-heading p{margin:6px 0 12px;color:var(--muted,#aab3c4);font-size:14px;line-height:1.45}
+.phrase-pattern-list{display:grid;grid-template-columns:1fr;gap:9px}
+.phrase-pattern-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;padding:14px;border:1px solid rgba(145,160,190,.28);border-radius:12px;background:#171d27;color:#f5f7fb;text-align:left;cursor:pointer}
+.phrase-pattern-card.selected{border-color:#7da8ff;background:#202e43}
+.phrase-pattern-card strong{font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.phrase-pattern-card>span:not(.phrase-pattern-level){font-size:14px;line-height:1.45}
+.phrase-pattern-level{padding:3px 9px;border-radius:999px;background:#173b2b;color:#8fe0ad;font-size:11px;font-weight:800}
+.phrase-pattern-example{color:#c5cede}
+.phrase-purpose-back{margin:12px 0;padding:9px 13px;border:1px solid rgba(145,160,190,.35);border-radius:9px;background:#202a3b;color:#fff;font-weight:700}
+@media(max-width:380px){.phrase-purpose-grid{gap:6px;padding:6px}.phrase-purpose{min-height:94px;padding:9px}.phrase-purpose strong{font-size:13px}}
