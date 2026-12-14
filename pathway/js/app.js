@@ -1164,7 +1164,7 @@ function renderBars(){const skills=["grammar","vocabulary","reading","listening"
 let selectedLevel=null,selectedUnit=null,selectedTenseLibrary=false;
 const PATHWAY_TENSE_NAMES=(Array.isArray(window.TENSE_LESSONS)?window.TENSE_LESSONS:[]).map(lesson=>lesson.name);
 const PATHWAY_TENSE_TR={"Simple Present":"Geniş Zaman","Present Continuous":"Şimdiki Zaman","Simple Past":"Geçmiş Zaman","Past Continuous":"Geçmişte Devam Eden Zaman","Present Perfect":"Geçmişin Bugünle Bağlantısı","Present Perfect Continuous":"Geçmişten Bugüne Süreklilik","Past Perfect":"Geçmişin Öncesi","Past Perfect Continuous":"Geçmişte Süreklilik","Future Simple (will)":"Gelecek Zaman (will)","Be going to":"Planlı Gelecek Zaman","Future Continuous":"Gelecekte Devam Eden Zaman","Future Perfect":"Gelecekte Tamamlanmış Zaman","Future Perfect Continuous":"Gelecekte Süreklilik"};
-let pathwayTenseName="Simple Present",pathwayTenseIndex=0,pathwayTenseFlipped=false,pathwayTenseCards=[],pathwayTenseProgress={};
+let pathwayTenseName=null,pathwayTenseIndex=0,pathwayTenseFlipped=false,pathwayTenseCards=[],pathwayTenseProgress={};
 function pathwayTenseEscape(value){return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function pathwayTenseLoadProgress(){try{const saved=JSON.parse(localStorage.getItem("pathway-tense-study-progress-v1")||"{}");pathwayTenseProgress=saved&&typeof saved==="object"?saved:{};}catch(e){pathwayTenseProgress={};}}
 function pathwayTenseSaveProgress(){try{localStorage.setItem("pathway-tense-study-progress-v1",JSON.stringify(pathwayTenseProgress));}catch(e){}}
@@ -1185,16 +1185,20 @@ function pathwayTenseRender(){
  const grid=$("courseGrid"),allCount=pathwayTenseCards.length,visible=pathwayTenseVisibleCards();
  if(pathwayTenseIndex>=visible.length)pathwayTenseIndex=0;
  if(pathwayTenseIndex<0)pathwayTenseIndex=0;
+ const selected=PATHWAY_TENSE_NAMES.includes(pathwayTenseName);
  const card=visible[pathwayTenseIndex]||null;
  const learned=visible.filter(item=>pathwayTenseProgress[pathwayTenseCardKey(item)]==="known").length;
- const picker='<label class="tense-study-filter-label" for="pathwayTenseFilter">Zamanı seç</label><select id="pathwayTenseFilter" class="tense-study-filter" aria-label="Zamana göre filtrele">'+PATHWAY_TENSE_NAMES.map(name=>'<option value="'+pathwayTenseEscape(name)+'" '+(name===pathwayTenseName?"selected":"")+'>'+pathwayTenseEscape(name)+'</option>').join("")+'</select>';
+ const picker='<label class="tense-study-filter-label" for="pathwayTenseFilter">Zamanı seç</label><select id="pathwayTenseFilter" class="tense-study-filter" aria-label="Zamana göre filtrele"><option value="" '+(!selected?"selected":"")+'>Tüm zamanlar</option>'+PATHWAY_TENSE_NAMES.map(name=>'<option value="'+pathwayTenseEscape(name)+'" '+(name===pathwayTenseName?"selected":"")+'>'+pathwayTenseEscape(name)+'</option>').join("")+'</select>';
+ const introduction='<section class="tense-study-explanation tense-study-introduction"><h2>13 Zaman ve Gelecek Yapıları</h2><p>Önce yukarıdaki listeden bir zaman seç. Her derste kullanım amacı, olumlu-olumsuz-soru formülü, zaman ifadeleri, örnekler ve sık karıştırılan yapılar yer alır.</p><p class="tense-study-intro-order">Önerilen sıra: Simple Present → Present Continuous → Simple Past → Present Perfect → gelecek yapıları → perfect continuous yapılar.</p></section>';
  const stats='<div class="tense-study-stats"><span>'+(visible.length?pathwayTenseIndex+1:0)+' / '+visible.length.toLocaleString("tr-TR")+'</span><span>Öğrenilen: '+learned.toLocaleString("tr-TR")+'</span></div>';
  const explanation='<section class="tense-study-explanation">'+pathwayTenseExplanationHtml()+'</section>';
- const meaning=card?String(card.meaning||"").replace(/^.{1,50}?\s+—\s+/,""):"";
+ const meaning=card?String(card.meaning||"").replace(/^.{1,50}?\\s+—\\s+/,""):"";
  const cardHtml=card?'<section class="tense-study-card-area"><div class="tense-study-card-count">Kart '+(pathwayTenseIndex+1)+' / '+visible.length.toLocaleString("tr-TR")+'</div><button type="button" class="tense-study-flashcard '+(pathwayTenseFlipped?"is-flipped":"")+'" data-tense-flip aria-label="Kartı çevir"><span class="tense-study-card-front"><strong>'+pathwayTenseEscape(card.front)+'</strong><small>Çevirmek için dokun</small></span><span class="tense-study-card-back"><strong>'+pathwayTenseEscape(meaning)+'</strong>'+(card.example?'<span class="tense-study-example">'+pathwayTenseEscape(card.example)+'</span>':"")+(card.translation?'<span class="tense-study-translation">'+pathwayTenseEscape(card.translation)+'</span>':"")+'</span></button><div class="tense-study-card-actions"><button type="button" data-tense-unknown>✕ Bilmiyorum</button><button type="button" data-tense-known>✓ Biliyorum</button></div><div class="tense-study-navigation"><button type="button" data-tense-prev>← Önceki</button><button type="button" data-tense-next>Sonraki →</button></div><div class="tense-study-progress"><span style="width:'+(visible.length?learned/visible.length*100:0)+'%"></span></div></section>':'<p class="tense-study-missing">Bu filtrede kart bulunamadı.</p>';
- grid.innerHTML='<button type="button" class="lesson-return pathway-level-return" data-pathway-home aria-label="PATHWAY ana ekrana dön"><span class="return-copy">← PATHWAY ana ekranı</span></button><div class="tense-study-shell"><div class="tense-study-heading">4. Zamanlar ('+allCount.toLocaleString("tr-TR")+')</div>'+stats+picker+explanation+cardHtml+'</div>';
+ const content=selected?stats+explanation+cardHtml:introduction;
+ grid.innerHTML='<button type="button" class="lesson-return pathway-level-return" data-pathway-home aria-label="PATHWAY ana ekrana dön"><span class="return-copy">← PATHWAY ana ekranı</span></button><div class="tense-study-shell">'+picker+content+'</div>';
 }
 function renderTenseStudyView(){
+ pathwayTenseName=null;
  pathwayTenseCards=pathwayTenseSourceCards();
  pathwayTenseIndex=0;pathwayTenseFlipped=false;
  pathwayTenseRender();
