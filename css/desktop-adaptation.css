@@ -578,11 +578,22 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     min-width:0!important;
     margin:0!important;
   }
-  html body.lexis-page > .module-shell > .lesson,
-  html body.lexis-page > .module-shell > .pronoun-reference {
+  html body.lexis-page > .module-shell > .lesson {
     grid-area:lesson!important;
     width:100%!important;
     min-width:0!important;
+  }
+  html body.lexis-page > .module-shell > .pronoun-reference {
+    grid-area:reference!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > #sentenceSearch {
+    grid-area:sentenceSearch!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
   }
   html body.lexis-page > .module-shell > #picker {
     grid-area:picker!important;
@@ -633,7 +644,8 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     grid-template-areas:
       "tabs filters card"
       "stats lesson card"
-      "search lesson card"
+      "search sentenceSearch card"
+      "search reference card"
       "search picker card"
       "progress nav actions"
       "note note note"!important;
