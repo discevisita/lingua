@@ -39,12 +39,12 @@ test("expanded layout overrides are desktop-only and do not change mobile sizing
 
 test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=23/, file);
+    assert.match(read(file), /desktop-adaptation\.css\?v=24/, file);
   }
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v335/);
-  assert.match(sw, /desktop-adaptation\.css\?v=23/);
-  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=23/);
+  assert.match(sw, /lingua-platform-v336/);
+  assert.match(sw, /desktop-adaptation\.css\?v=24/);
+  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=24/);
 });
 
 test("Pathway desktop logo and level cards share one centered outer width", () => {
@@ -104,5 +104,17 @@ test("all six Lexis desktop decks preserve the same card and control positions",
   assert.match(css, /\.module-shell > \.nav,[\s\S]*?\.module-shell > \.actions[\s\S]*?grid-column:3!important[\s\S]*?grid-row:1!important/);
   for (const id of ["wordSearchPanel","structureCategoryFilter","pronounTypeFilter","pronounLesson","pronounReference","dailyLevelFilter","phraseCategoryFilter","phraseVerbSubgroupFilter","tenseFilter","tenseLesson","sentenceTopicFilter","sentenceSearch"]) {
     assert.match(css, new RegExp("#" + id + "[\\s\\S]*?grid-column:2!important"));
+  }
+});
+
+
+test("all desktop pages reduce the logo-to-content gap to one tenth", () => {
+  const css = read("css/desktop-adaptation.css");
+  assert.match(css, /UNIVERSAL DESKTOP LOGO-TO-CONTENT GAP/);
+  assert.match(css, /html body > a\.lingua-site-logo\s*\{\s*margin-bottom:\.3px!important/);
+  for (const page of ["index.html","pathway/index.html","context/index.html","lexis/index.html"]) {
+    const html = read(page);
+    assert.match(html, /desktop-adaptation\.css\?v=24/, page + " must load the shared desktop spacing rule");
+    assert.match(html, /lingua-site-logo/, page + " must retain the shared logo");
   }
 });
