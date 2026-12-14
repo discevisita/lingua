@@ -12,7 +12,10 @@ const shared = fs.readFileSync(path.join(__dirname, "../shared/data/language-dat
 const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
 
 test("Lexis no longer exposes a Tenses tab and its main focus is conversation patterns", () => {
-  assert.doesNotMatch(lexis, /data-deck="tenses"/);
+  assert.match(lexis, /data-deck="tenses"[^>]*>4\. Zamanlar/);
+  assert.match(lexisApp, /tenses:'4\. Zamanlar'/);
+  assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
+  assert.match(lexisApp, /function renderTenseLesson\(\)/);
   assert.match(lexis, /data-deck="structures"[^>]*>3\. Günlük Konuşma Kalıpları/);
   assert.match(lexis, /data-deck="phrases"[^>]*>4\. İfadeler ve Hazır Kalıplar/);
   assert.match(lexisApp, /structures:'3\. Günlük Konuşma Kalıpları'/);
