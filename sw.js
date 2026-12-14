@@ -1,6 +1,6 @@
-const CACHE='lingua-platform-v333';
+const CACHE='lingua-platform-v334';
 const ON_DEMAND_ASSETS=new Set([
-  './css/theme.css?v=59','./css/desktop-adaptation.css?v=21','./css/desktop-adaptation.css?v=14','./css/desktop-adaptation.css?v=11','./css/desktop-adaptation.css?v=10','./css/desktop-adaptation.css?v=9',
+  './css/theme.css?v=59','./css/desktop-adaptation.css?v=22','./css/desktop-adaptation.css?v=14','./css/desktop-adaptation.css?v=11','./css/desktop-adaptation.css?v=10','./css/desktop-adaptation.css?v=9',
   './shared/data/language-data.js?v=47','./shared/data/lexis-filter-taxonomy.js?v=2',
   './shared/data/lexis-filter-metadata.js?v=4','./shared/data/lexis-stage2-metadata.js?v=1',
   './shared/data/lexis-stage2-content.js?v=1','./shared/data/lexis-pos-audit.js?v=3',
