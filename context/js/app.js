@@ -206,15 +206,26 @@ function navigateStory(delta){
  renderStory();
  const picker=$("storyPicker");
  if(picker)picker.value=String(state.read);
- // Previous/Next always return the scrollable Context workspace to its top.
+ // The module shell is the actual scroll container on both mobile and desktop.
+ // Align the visible story selector to its start after the new story has rendered.
  const scrollArea=document.querySelector("body.module-page .module-shell");
- if(scrollArea){
-  scrollArea.scrollTop=0;
-  scrollArea.scrollTo({top:0,left:0,behavior:"smooth"});
-  requestAnimationFrame(()=>{scrollArea.scrollTop=0;});
- }else{
-  window.scrollTo({top:0,left:0,behavior:"smooth"});
- }
+ const returnToStart=()=>{
+  if(scrollArea){
+   scrollArea.scrollTop=0;
+   if(typeof scrollArea.scrollTo==="function")scrollArea.scrollTo({top:0,left:0,behavior:"auto"});
+  }
+  if(document.scrollingElement)document.scrollingElement.scrollTop=0;
+  window.scrollTo(0,0);
+  if(picker&&typeof picker.scrollIntoView==="function"){
+   picker.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"});
+  }
+  if(scrollArea)scrollArea.scrollTop=0;
+ };
+ returnToStart();
+ requestAnimationFrame(()=>{
+  returnToStart();
+  requestAnimationFrame(returnToStart);
+ });
 }
 $("prevRead").onclick=()=>navigateStory(-1);
 $("nextRead").onclick=()=>navigateStory(1);
