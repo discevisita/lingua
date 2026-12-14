@@ -42,7 +42,7 @@ test("all entry points load the refreshed desktop stylesheet and service worker 
     assert.match(read(file), /desktop-adaptation\.css\?v=13/, file);
   }
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v326/);
+  assert.match(sw, /lingua-platform-v330/);
   assert.match(sw, /desktop-adaptation\.css\?v=13/);
   assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=13/);
 });
@@ -54,4 +54,11 @@ test("Pathway desktop logo and level cards share one centered outer width", () =
   assert.match(css, /width:min\(calc\(100vw - 32px\),1475px\)!important/);
   assert.match(css, /main\.module-shell > #courseGrid\.level-view[\s\S]*?padding-left:0!important/);
   assert.match(css, /#courseGrid\.level-view > \.pathway-level-return[\s\S]*?width:100%!important/);
+});
+
+
+test("all desktop pages remove the top inset above the logo without changing mobile", () => {
+  const css = read("css/desktop-adaptation.css");
+  assert.match(css, /DESKTOP HEADER TOP ALIGNMENT[\s\S]*?@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\)[\s\S]*?body\.home-page,[\s\S]*?body\.module-page,[\s\S]*?body\.pathway-page,[\s\S]*?body\.context-page,[\s\S]*?body\.lexis-page[\s\S]*?padding-top:0!important/);
+  assert.match(css, /@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\)/);
 });
