@@ -102,11 +102,10 @@ $("nextReadTop").onclick=()=>{$("nextRead").click()};
 
 const $=id=>document.getElementById(id);
 function renderStory(){
- const picker=$("storyPicker");
- picker.replaceChildren();for(let i=0;i<lessons.length;i++){const story=lessons[i];const option=document.createElement("option");option.value=String(i);option.textContent=(i+1)+". "+story.title+" · "+story.level;picker.append(option)}picker.onchange=()=>{stopStoryPlayback();state.read=Number(picker.value);save();renderRead()};
  state.read=((Number(state.read)||0)%lessons.length+lessons.length)%lessons.length;
- picker.value=String(state.read);
  const l=lessons[state.read];
+ const position=$("storyPosition");
+ if(position)position.textContent="Öykü "+(state.read+1)+" / "+lessons.length+" · "+(l.level||"A2");
  $("readMeta").textContent="Öykü "+(state.read+1)+" / "+lessons.length+" · "+l.text.trim().split(/\s+/).filter(Boolean).length+" kelime";
  const levelCode=String(l.level||"A2").toUpperCase().replace(/\s+.*/,"");
  $("storyLevelBadge").textContent=levelCode;
@@ -190,7 +189,6 @@ $("nextRead").onclick=()=>{state.read=(state.read+1)%lessons.length;save();rende
 renderRead=renderStory;
 function scrollContextPageToStart(){
  const panel=$("reading")?.querySelector(".panel");
- const picker=$("storyPicker");
  const reset=()=>{
   // Scroll to the story panel without focusing, clicking, or opening the native select.
   if(panel&&typeof panel.scrollIntoView==="function"){
@@ -203,9 +201,7 @@ function scrollContextPageToStart(){
   if(window.scrollTo)window.scrollTo(0,0);
   const shell=document.querySelector("body.context-page > .module-shell");
   if(shell&&shell.scrollHeight>shell.clientHeight)shell.scrollTop=0;
-  // Sync the selected value only; never focus or activate the native select.
-  if(picker)picker.value=String(state.read);
- };
+  };
  reset();
  requestAnimationFrame(()=>{reset();requestAnimationFrame(reset);});
 }
@@ -223,8 +219,6 @@ function navigateStory(delta){
  stopStoryPlayback();
  save();
  renderStory();
- const picker=$("storyPicker");
- if(picker)picker.value=String(state.read);
  scrollContextPageToStart();
 }
 $("prevRead").onclick=()=>navigateStory(-1);
