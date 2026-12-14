@@ -4220,3 +4220,12 @@ test("Pathway lesson header places lesson code in right side of return bar and u
  assert.match(css,/lesson-return\.top\{[\s\S]*?margin:0 0 3px!important/);
  assert.match(css,/lesson-return-code\{/);
 });
+
+
+test("Pathway level list removes the gap after the return bar and keeps lesson cards 2px apart",()=>{
+ const html=read("pathway/index.html");
+ assert.match(html,/PATHWAY level list: no gap after the return strip; lesson windows stay 2px apart/);
+ assert.match(html,/row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?gap:2px!important/);
+ assert.match(html,/\.pathway-level-return\{\s*margin:0!important/);
+ assert.match(html,/\.lesson-button\{\s*margin:0!important/);
+});
