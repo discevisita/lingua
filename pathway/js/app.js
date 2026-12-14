@@ -1526,6 +1526,42 @@ function buildB1B2LessonContent(l){
  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml);
 }
 
+function openPathwayTenseLesson(name){
+ const source=(Array.isArray(window.PATHWAY_TENSE_LESSONS)?window.PATHWAY_TENSE_LESSONS:[]).find(item=>item.name===name);
+ const target=tenseLessonTargets[name];
+ if(!source||!target)return;
+ openLesson(target.id);
+ const panel=$("lessonDetail");
+ const returnButton=panel.querySelector("[data-pathway-return]");
+ if(returnButton){
+  returnButton.setAttribute("aria-label","Tüm Zamanlar listesine dön");
+  const copy=returnButton.querySelector(".return-copy");
+  if(copy)copy.textContent="← Tüm Zamanlar";
+ }
+ const nextButton=$("nextLessonButton");
+ if(nextButton)nextButton.remove();
+ const escape=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+ const explanation=
+  '<h4>'+escape(source.name)+'</h4><p>'+escape(source.usage)+'</p>'+
+  '<h4>Cümle formülleri</h4><p class="formula" style="white-space:pre-line">'+escape(source.forms)+'</p>'+
+  '<h4>Sık kullanılan zaman ifadeleri</h4><p>'+escape(source.markers)+'</p>'+
+  '<h4>Dikkat edilmesi gereken nokta</h4><p>'+escape(source.note)+'</p>'+
+  '<h4>Karıştırılan yapılarla farkı</h4><p>'+escape(source.contrast)+'</p>';
+ const examples=String(source.examples||"").split(/\n+/).map(line=>{
+  const split=line.indexOf(" — ");
+  if(split<0)return null;
+  return [line.slice(0,split).trim(),line.slice(split+3).trim()];
+ }).filter(pair=>pair&&pair[0]&&pair[1]);
+ const examplesHtml=examples.map((pair,index)=>
+  '<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(index+1)+'. '+escape(pair[0])+
+  ' <button type="button" class="speak-button" data-speak="'+escape(pair[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b>'+
+  '<div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+escape(pair[1])+'</span>'+
+  '<button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>'
+ ).join("");
+ const content=$("lessonTopicContent");
+ if(content)content.innerHTML=buildStandardLessonPanels(explanation,examplesHtml||'<p class="lesson-window-intro">Örnekler hazırlanıyor.</p>');
+ panel.scrollTop=0;
+}
 function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
  const levelLessons=lessons.filter(x=>x.level===l.level);
@@ -1705,7 +1741,7 @@ $("courseGrid").addEventListener("click",e=>{
  const tenseLibrary=e.target.closest("[data-tense-library]");
  if(tenseLibrary){selectedTenseLibrary=true;selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}
  const tense=e.target.closest("[data-tense-lesson]");
- if(tense){const target=tenseLessonTargets[tense.dataset.tenseLesson];if(target)openLesson(target.id);return;}
+ if(tense){openPathwayTenseLesson(tense.dataset.tenseLesson);return;}
  const back=e.target.closest("[data-pathway-levels]");
  if(back){e.preventDefault();selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}
  const level=e.target.closest("[data-level]");
