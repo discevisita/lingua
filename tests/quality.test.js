@@ -187,6 +187,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
+  const lexisIndex = read("lexis/index.html");
+  const lexisApp = read("lexis/js/app.js");
   assert.ok(html.includes("./css/app-current.css?v=28"));
   assert.ok(html.includes("./js/app.js?v=114"));
   assert.ok(app.includes("data-translation-toggle"));
@@ -4276,6 +4278,8 @@ test("Pathway carries an independent exact copy of all 13 original Lexis tense l
   const original = extract(originalSource, "window.TENSE_LESSONS =");
   const copied = extract(copiedSource, "window.PATHWAY_TENSE_LESSONS =");
   assert.equal(original.length, 13);
+  assert.match(lexisIndex, /data-deck="tenses"/);
+  assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
   assert.deepEqual(copied, original, "Pathway lesson records must be an exact copy of Lexis records");
   assert.match(app, /function openPathwayTenseLesson\(name\)/);
   assert.match(app, /window\.PATHWAY_TENSE_LESSONS/);
