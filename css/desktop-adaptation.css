@@ -473,3 +473,20 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     box-sizing:border-box!important;
   }
 }
+
+
+/* PATHWAY level-list spacing:
+   Match the lesson page's return-bar-to-content breathing room, then keep
+   adjacent lesson windows separated by exactly 2px. Desktop only. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view {
+    display:grid!important;
+    align-content:start!important;
+    align-items:stretch!important;
+    row-gap:2px!important;
+    column-gap:2px!important;
+  }
+  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view > .pathway-level-return {
+    margin-bottom:30px!important;
+  }
+}
