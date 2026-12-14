@@ -9,7 +9,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 test("Context story workspace uses a desktop-only two-column reading and vocabulary layout", () => {
   const css = read("context/css/stories-desktop.css");
   assert.match(css, /@media\s*\(min-width:\s*1024px\)[^{]*\(pointer:\s*fine\)/);
-  assert.match(css, /body\.context-page\s*>\s*\.module-shell[\s\S]*?max-width:\s*1480px/);
+  assert.match(css, /body\.context-page\s*>\s*\.module-shell[\s\S]*?max-width:\s*1400px/);
   assert.match(css, /#reading\s*>\s*\.panel[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1\.65fr\)\s+minmax\(300px,\s*0\.95fr\)/);
   assert.match(css, /\.vocab-section[\s\S]*?grid-column:\s*2/);
   assert.match(css, /#readText[\s\S]*?grid-column:\s*1/);
@@ -26,7 +26,7 @@ test("Context desktop story stylesheet is loaded only by Context and precached",
   const sw = read("sw.js");
   assert.match(html, /\.\/css\/stories-desktop\.css\?v=6/);
   assert.match(sw, /\.\/context\/css\/stories-desktop\.css\?v=6/);
-  assert.match(sw, /lingua-platform-v318/);
+  assert.match(sw, /lingua-platform-v324/);
 });
 
 test("Context desktop controls stay above the story and vocabulary stays beside the reading column", () => {
