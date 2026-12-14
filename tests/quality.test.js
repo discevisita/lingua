@@ -4246,3 +4246,23 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  assert.ok((/lingua-platform-v\d+/).test(sw));
  assert.ok(sw.includes("./css/desktop-adaptation.css?v=24"));
 });
+
+
+test("Pathway carries an independent exact copy of all 13 original Lexis tense lessons", () => {
+  const source = read("pathway/js/tense-lessons.js");
+  const app = read("pathway/js/app.js");
+  const html = read("pathway/index.html");
+  const sw = read("sw.js");
+  assert.match(source, /window\\.PATHWAY_TENSE_LESSONS = \\[/);
+  assert.equal((source.match(/"name":/g) || []).length, 13);
+  for (const field of ["usage", "forms", "markers", "examples", "note", "contrast"]) {
+    assert.equal((source.match(new RegExp('"' + field + '":', "g")) || []).length, 13,
+      "Each copied tense lesson must retain its original " + field + " field");
+  }
+  assert.match(app, /function openPathwayTenseLesson\\(name\\)/);
+  assert.match(app, /window\\.PATHWAY_TENSE_LESSONS/);
+  assert.match(app, /openPathwayTenseLesson\\(tense\\.dataset\\.tenseLesson\\)/);
+  assert.doesNotMatch(app, /if\\(target\\)openLesson\\(target\\.id\\)/);
+  assert.match(html, /tense-lessons\\.js\\?v=1/);
+  assert.match(sw, /tense-lessons\\.js\\?v=1/);
+});
