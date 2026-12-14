@@ -21,6 +21,8 @@ test("Lexis no longer exposes a Tenses tab and its main focus is conversation pa
 
 test("Pathway has a dedicated tense index linked to existing curriculum lessons", () => {
   assert.match(pathway, /data-tense-library/);
+  assert.match(pathway, /<strong class="level-card-title">Tüm Zamanlar<\/strong>/);
+  assert.match(pathway, /tense-library-card/);
   assert.match(pathway, /selectedTenseLibrary/);
   assert.match(pathway, /data-tense-lesson/);
   assert.match(pathway, /window\.TENSE_LESSONS/);
