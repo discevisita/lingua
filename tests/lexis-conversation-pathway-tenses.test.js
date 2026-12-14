@@ -17,8 +17,8 @@ test("Lexis retains its original independent Tenses card deck alongside conversa
   assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
   assert.match(lexisApp, /function renderTenseLesson\(\)/);
   assert.match(lexis, /data-deck="structures"[^>]*>3\. Cümle Yapıları/);
-  assert.match(lexis, /data-deck="phrases"[^>]*>5\\. Günlük Konuşma Kalıpları/);
-  assert.match(lexisApp, /structures:'3\\. Cümle Yapıları'/);
+  assert.match(lexis, /data-deck="phrases"[^>]*>5\. Günlük Konuşma Kalıpları/);
+  assert.match(lexisApp, /structures:'3\. Cümle Yapıları'/);
   assert.match(lexisApp, /tenses:'4\. Zamanlar'/);
 });
 
