@@ -20,7 +20,7 @@ test("Context navigation scroll helper does not reference an out-of-scope picker
   const helper = source.slice(source.indexOf("function scrollContextPageToStart()"), source.indexOf("function navigateStory(delta)"));
   assert.match(helper, /document\.scrollingElement/);
   assert.match(helper, /window\.scrollTo\(0,0\)/);
-  assert.match(helper, /picker\.value=String\(state\.read\)/);
+  assert.match(helper, /panel\.scrollIntoView\(\{block:"start",behavior:"auto"\}\)/);
   assert.doesNotMatch(helper, /picker\.focus|picker\.click|\.showPicker\(/);
   assert.doesNotMatch(helper, /let node=picker|const node=picker/);
 });
