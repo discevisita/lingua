@@ -541,7 +541,7 @@
     const b=document.createElement('button');b.type='button';b.className='phrase-purpose phrase-subdomain'+(selectedPhraseSubdomain===sub.id?' selected':'');b.dataset.subdomain=sub.id;
     const title=document.createElement('strong');title.textContent=sub.label;
     const meta=document.createElement('small');meta.textContent=count+' kalıp';
-    b.append(title,meta);b.addEventListener('click',()=>{selectedPhraseSubdomain=sub.id;idx=null;render()});subGrid.appendChild(b);
+    b.append(title,meta);subGrid.appendChild(b);
    });
    if(!selectedPhraseSubdomain){$('phraseSubdomainHint').textContent='Bir alt konu seçtiğinde ilgili cümle kalıpları aşağıda listelenir.';list.replaceChildren();return;}
    const sub=domain.subs.find(x=>x.id===selectedPhraseSubdomain);
