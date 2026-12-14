@@ -77,7 +77,7 @@ test("Lexis desktop uses the homepage width and a left-controls/right-card works
 test("Lexis desktop uses three columns for navigation, active deck content and card", () => {
   const css = read("css/desktop-adaptation.css");
   assert.match(css, /LEXIS DESKTOP WORKSPACE v2[\s\S]*?grid-template-columns:minmax\(255px,\.78fr\) minmax\(0,1\.55fr\) minmax\(350px,1\.08fr\)/);
-  assert.match(css, /"tabs filters card"[\s\S]*?"stats lesson card"[\s\S]*?"search lesson card"/);
+  assert.match(css, /"tabs filters card"[\s\S]*?"stats lesson card"[\s\S]*?"search sentenceSearch card"[\s\S]*?"search reference card"/);
   assert.match(css, /\.module-shell > \.word-search-panel[\s\S]*?grid-area:search!important/);
   assert.match(css, /\.module-shell > \.lesson,[\s\S]*?grid-area:lesson!important/);
   assert.match(css, /\.module-shell > \.card[\s\S]*?grid-area:card!important/);
