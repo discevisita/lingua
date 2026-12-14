@@ -187,8 +187,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app-current.css?v=28"));
-  assert.ok(html.includes("./js/app.js?v=114"));
+  assert.ok(html.includes("./css/app-current.css?v=37"));
+  assert.ok(html.includes("./js/app.js?v=123"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -202,8 +202,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./pathway/css/app-current.css?v=28"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=114"));
+  assert.ok(sw.includes("./pathway/css/app-current.css?v=37"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=123"));
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
@@ -376,7 +376,7 @@ test("all modules load the same canonical content and progress stores", () => {
     assert.match(page, /language-data\.js\?v=47/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -888,11 +888,11 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /language-data\.js\?v=47/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=39"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
-  assert.ok(sw.includes("pathway/css/app-current.css?v=28"));
+  assert.ok(sw.includes("pathway/css/app-current.css?v=37"));
   assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -959,7 +959,7 @@ test("English and Turkish learning text declares its correct language for assist
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
 });
 
 
@@ -1097,12 +1097,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
   assert.match(read("context/index.html"), /app\.js\?v=19/);
   const sw = read("sw.js");
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.match(sw, /context\/js\/app\.js\?v=19/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
 });
 
 test("Versioned application assets are served cache-first on repeat visits", () => {
@@ -2442,7 +2442,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(app.includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2456,7 +2456,7 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler, konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2489,7 +2489,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(renderer.includes('const coaching=l.level==="B1"?[]'));
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2508,7 +2508,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window/);
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2536,9 +2536,9 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
-  assert.ok(html.includes("./js/app.js?v=114"));
+  assert.ok(html.includes("./js/app.js?v=123"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./pathway/js/app.js?v=114"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=123"));
 });
 
 
@@ -3202,7 +3202,7 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
   assert.ok(!first.units.some(unit => ["Future: Will ve Be Going To","Must, Have To ve Need To","Articles: A, An, The ve Zero Article"].includes(unit.topic)),
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
   assert.ok(app.includes('feedback.textContent=(ok?"Doğru. "'));
-  assert.ok(read("pathway/index.html").includes("app.js?v=114"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=123"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -4324,4 +4324,26 @@ test("Pathway uses an exact independent copy of Lexis's 13 tense lessons", () =>
   assert.doesNotMatch(app, /window\.TENSE_LESSONS/);
   assert.match(html, /tense-lessons\.js\?v=1/);
   assert.match(sw, /tense-lessons\.js\?v=1/);
+});
+
+
+test("Pathway tense lessons use five level-matched questions and overflow-safe standard windows",()=>{
+ const app=read("pathway/js/app.js");
+ const html=read("pathway/index.html");
+ const css=read("pathway/css/app-current.css");
+ const sw=read("sw.js");
+ assert.match(app,/const sourceQuiz=Array\.isArray\(source\.quiz\)\?source\.quiz:\[\];/);
+ assert.match(app,/sourceQuiz\.length\?sourceQuiz:\(linked\?getLessonQuiz\(linked\):\[\]\)/);
+ assert.match(app,/filter\(isValidAssessmentQuestion\)\.slice\(0,5\)/);
+ assert.match(app,/tense-lesson-window/);
+ assert.match(app,/lesson-explanation-window/);
+ assert.match(app,/lesson-examples-window/);
+ assert.match(app,/\+'quiz'\)/);
+ assert.match(css,/\.tense-lesson-window[\\s\\S]*?min-width:0!important[\\s\\S]*?overflow-wrap:anywhere!important/);
+ assert.match(css,/\.tense-lesson-window \.formula[\\s\\S]*?white-space:pre-wrap!important/);
+ assert.ok(html.includes("app-current.css?v=37"));
+ assert.ok(html.includes("app.js?v=123"));
+ assert.ok(sw.includes("lingua-platform-v348"));
+ assert.ok(sw.includes("./pathway/css/app-current.css?v=37"));
+ assert.ok(sw.includes("./pathway/js/app.js?v=123"));
 });
