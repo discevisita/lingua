@@ -4248,106 +4248,13 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
 });
 
 
-test("Pathway renders the original 13 Lexis tense lessons as independent lessons", () => {
-  const app = read("pathway/js/app.js");
-  const source = read("shared/data/language-data.js");
-  const startAt = source.indexOf("window.TENSE_LESSONS =");
-  assert.ok(startAt >= 0, "original Lexis tense lesson data must remain in shared source");
-  const start = source.indexOf("[", startAt);
-  let depth = 0, quote = null, escaped = false, end = -1;
-  for (let i = start; i < source.length; i++) {
-    const ch = source[i];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (ch === "\\") escaped = true;
-      else if (ch === quote) quote = null;
-      continue;
-    }
-    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
-    else if (ch === "[") depth++;
-    else if (ch === "]" && --depth === 0) { end = i + 1; break; }
-  }
-  assert.ok(end > start, "original tense lesson array must parse");
-  const originalLessons = JSON.parse(source.slice(start, end));
-  assert.equal(originalLessons.length, 13);
-  for (const field of ["usage", "forms", "markers", "examples", "note", "contrast"]) {
-    assert.ok(originalLessons.every(lesson => typeof lesson[field] === "string" && lesson[field].length > 0), "all original lessons retain " + field);
-  }
-  assert.match(app, /function openTenseLesson\(name\)/);
-  assert.match(app, /source\.usage/);
-  assert.match(app, /source\.forms/);
-  assert.match(app, /source\.markers/);
-  assert.match(app, /source\.examples/);
-  assert.match(app, /source\.note/);
-  assert.match(app, /source\.contrast/);
-  assert.match(app, /openTenseLesson\(tense\.dataset\.tenseLesson\)/);
-  assert.doesNotMatch(app, /if\(tense\)\{const target=tenseLessonTargets\[tense\.dataset\.tenseLesson\];if\(target\)openLesson\(target\.id\)/);
-});
 
 
-test("Pathway uses an exact independent copy of Lexis's 13 tense lessons", () => {
-  const originalSource = read("shared/data/language-data.js");
-  const copiedSource = read("pathway/js/tense-lessons.js");
-  const app = read("pathway/js/app.js");
-  const html = read("pathway/index.html");
-  const sw = read("sw.js");
-  const lexisIndex = read("lexis/index.html");
-  const lexisApp = read("lexis/js/app.js");
-  const extract = (source, marker) => {
-    const markerAt = source.indexOf(marker);
-    assert.ok(markerAt >= 0, "Missing data assignment: " + marker);
-    const start = source.indexOf("[", markerAt);
-    let depth = 0, inString = false, escaped = false;
-    for (let i = start; i < source.length; i++) {
-      const ch = source[i];
-      if (inString) {
-        if (escaped) escaped = false;
-        else if (ch.charCodeAt(0) === 92) escaped = true;
-        else if (ch === '"') inString = false;
-      } else {
-        if (ch === '"') inString = true;
-        else if (ch === "[") depth++;
-        else if (ch === "]" && --depth === 0) return JSON.parse(source.slice(start, i + 1));
-      }
-    }
-    throw new Error("Unclosed tense lesson array");
-  };
-  const original = extract(originalSource, "window.TENSE_LESSONS =");
-  const copied = extract(copiedSource, "window.PATHWAY_TENSE_LESSONS =");
-  assert.equal(original.length, 13);
-  assert.deepEqual(copied, original, "Pathway content must exactly match the original Lexis lessons");
-  assert.match(lexisIndex, /data-deck="tenses"/);
-  assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
-  assert.match(app, /const tenseItems=Array\.isArray\(window\.PATHWAY_TENSE_LESSONS\)/);
-  assert.match(app, /function openTenseLesson\(name\)/);
-  assert.match(app, /window\.PATHWAY_TENSE_LESSONS/);
-  assert.doesNotMatch(app, /window\.TENSE_LESSONS/);
-  assert.match(html, /tense-lessons\.js\?v=1/);
-  assert.match(sw, /tense-lessons\.js\?v=1/);
-});
 
 
-test("Pathway tense lessons use five level-matched questions and overflow-safe standard windows",()=>{
- const app=read("pathway/js/app.js");
- const html=read("pathway/index.html");
- const css=read("pathway/css/app-current.css");
- const sw=read("sw.js");
- assert.match(app,/const sourceQuiz=Array\.isArray\(source\.quiz\)\?source\.quiz:\[\];/);
- assert.match(app,/sourceQuiz\.length\?sourceQuiz:\(linked\?getLessonQuiz\(linked\):\[\]\)/);
- assert.match(app,/filter\(isValidAssessmentQuestion\)\.slice\(0,5\)/);
- assert.match(app,/tense-lesson-window/);
- assert.match(app,/lesson-explanation-window/);
- assert.match(app,/lesson-examples-window/);
- assert.match(app,/i===1\?'lesson-examples-window':'quiz'/);
- assert.ok(css.includes('body.pathway-page.is-lesson-view #lessonDetail.open > .tense-lesson-window'));
- assert.ok(css.includes('overflow-wrap:anywhere!important'));
- assert.ok(css.includes('white-space:pre-wrap!important'));
- assert.ok(html.includes("app-current.css?v=39"));
- assert.ok(html.includes("app.js?v=124"));
- assert.ok(sw.includes("lingua-platform-v350"));
- assert.ok(sw.includes("./pathway/css/app-current.css?v=39"));
- assert.ok(sw.includes("./pathway/js/app.js?v=124"));
-});
+
+
+
 
 
 test("Pathway opens the Lexis-style independent 630-card tense study screen",()=>{
@@ -4357,7 +4264,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  const shared=read("shared/data/language-data.js");
  assert.match(app,/function pathwayTenseSourceCards\(\)/);
  assert.match(app,/decks\?\.sentences/);
- assert.match(app,/PATHWAY_TENSE_NAMES\.includes\(String\(card\.meaning\|\|""\)\.split\(" — "\)\[0\]\)/);
+ assert.match(app,/PATHWAY_TENSE_NAMES\.includes\(String\(card\.meaning\|\|""\)\.split\(" — "\)\[0\]\)/);\n assert.match(app,/Array\.isArray\(window\.TENSE_LESSONS\)\?window\.TENSE_LESSONS:\[\]/);\n assert.doesNotMatch(app,/PATHWAY_TENSE_LESSONS|openTenseLesson|tenseLessonTargets/);
  assert.match(app,/function pathwayTenseExplanationHtml/);
  assert.match(app,/function pathwayTenseRender/);
  assert.ok(app.includes("renderTenseStudyView();"));
@@ -4367,13 +4274,26 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.match(app,/data-tense-unknown/);
  assert.match(app,/pathway-tense-study-progress-v1/);
  assert.match(app,/pathwayTenseRender\(\);/);
- assert.ok(css.includes(".tense-study-explanation"));
+ assert.ok(css.includes(".tense-study-explanation"));\n assert.ok(!css.includes(".tense-lesson-window"));
  assert.ok(css.includes(".tense-study-flashcard"));
  assert.ok(css.includes("#courseGrid.level-view > .tense-study-shell"));
  assert.ok(css.includes("overflow-wrap:anywhere"));
  assert.ok(html.includes("app-current.css?v=39"));
- assert.ok(html.includes("app.js?v=124"));
+ assert.ok(html.includes("app.js?v=125"));\n assert.ok(!html.includes("tense-lessons.js"));\n assert.ok(!read("sw.js").includes("tense-lessons.js"));
  assert.ok(shared.includes("window.DECKS={"));
  const tenseCardCount=(shared.match(/"meaning":"(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple.{0,8}|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous) —/g)||[]).length;
  assert.equal(tenseCardCount,630);
+});
+
+
+test("Pathway tense study uses Lexis source data only, without generated lesson or quiz fallbacks",()=>{
+ const app=read("pathway/js/app.js");
+ const html=read("pathway/index.html");
+ const sw=read("sw.js");
+ assert.match(app,/window\.TENSE_LESSONS/);
+ assert.match(app,/window\.LINGUA_DATA\?\.getDecks\?\.\(\)\s*\|\|\s*window\.DECKS/);
+ assert.doesNotMatch(app,/window\.PATHWAY_TENSE_LESSONS|openTenseLesson|tenseLessonTargets|data-tense-lesson/);
+ assert.doesNotMatch(html,/tense-lessons\.js/);
+ assert.doesNotMatch(sw,/tense-lessons\.js/);
+ assert.match(app,/const PATHWAY_TENSE_NAMES=\(Array\.isArray\(window\.TENSE_LESSONS\)\?window\.TENSE_LESSONS:\[\]\)\.map/);
 });
