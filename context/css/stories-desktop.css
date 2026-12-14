@@ -4,8 +4,8 @@
  */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   body.context-page > .module-shell {
-    width: min(100%, 1480px) !important;
-    max-width: 1480px !important;
+    width: min(100%, 1400px) !important;
+    max-width: 1400px !important;
     margin-left: auto !important;
     margin-right: auto !important;
   }
