@@ -119,6 +119,24 @@ html body.pathway-page.is-level-list-view > .lingua-site-logo{margin:0!important
 html body.pathway-page.is-level-list-view > .module-shell{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;}
 html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:10px!important;row-gap:10px!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0 0 20px!important;box-sizing:border-box!important;}
 html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view > .pathway-level-return{grid-column:1/-1!important;justify-self:stretch!important;align-self:stretch!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;}
+
+/* PATHWAY level list: no gap after the return strip; lesson windows stay 2px apart. */
+html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view{
+  display:grid!important;
+  align-content:start!important;
+  grid-auto-rows:max-content!important;
+  row-gap:2px!important;
+  column-gap:2px!important;
+  gap:2px!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view > .pathway-level-return{
+  margin:0!important;
+}
+html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view > .lesson-button{
+  margin:0!important;
+}
 </style>
 </head>
 <body class="module-page pathway-page">
