@@ -915,3 +915,54 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     width:0!important;
   }
 }
+
+
+/* LEXIS DESKTOP DECK-INDEPENDENT LAYOUT STANDARD.
+   All six deck choices share the exact same three-column frame.
+   Only the active controls/lesson content in the center column change. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell {
+    grid-template-columns:minmax(235px,.78fr) minmax(0,1.72fr) minmax(300px,1fr)!important;
+    width:min(100%,1475px)!important;
+    max-width:1475px!important;
+  }
+  html body.lexis-page > .module-shell > .tabs { grid-column:1!important; }
+  html body.lexis-page > .module-shell > .stats,
+  html body.lexis-page > .module-shell > .bar { grid-column:1!important; }
+  html body.lexis-page > .module-shell > .word-search-panel,
+  html body.lexis-page > .module-shell > #structureCategoryFilter,
+  html body.lexis-page > .module-shell > #pronounTypeFilter,
+  html body.lexis-page > .module-shell > #pronounLesson,
+  html body.lexis-page > .module-shell > #pronounReference,
+  html body.lexis-page > .module-shell > #dailyLevelFilter,
+  html body.lexis-page > .module-shell > #phraseCategoryFilter,
+  html body.lexis-page > .module-shell > #phraseVerbSubgroupFilter,
+  html body.lexis-page > .module-shell > #tenseFilter,
+  html body.lexis-page > .module-shell > #tenseLesson,
+  html body.lexis-page > .module-shell > #sentenceTopicFilter,
+  html body.lexis-page > .module-shell > #sentenceSearch,
+  html body.lexis-page > .module-shell > #picker,
+  html body.lexis-page > .module-shell > .lesson {
+    grid-column:2!important;
+    grid-row:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    margin-block:0!important;
+  }
+  html body.lexis-page > .module-shell > .card {
+    grid-column:3!important;
+    grid-row:1!important;
+    width:100%!important;
+    height:clamp(250px,35vh,350px)!important;
+    min-height:0!important;
+  }
+  html body.lexis-page > .module-shell > .nav,
+  html body.lexis-page > .module-shell > .actions {
+    grid-column:3!important;
+    grid-row:1!important;
+    z-index:20!important;
+  }
+  html body.lexis-page > .module-shell > .note {
+    grid-column:1 / -1!important;
+  }
+}
