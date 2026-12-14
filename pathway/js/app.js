@@ -1538,7 +1538,8 @@ function openTenseLesson(name){
   return at>=0?[line.slice(0,at).trim(),line.slice(at+3).trim()]:[line.trim(),""];
  }).filter(pair=>pair[0]);
  const exampleHtml=examples.map((pair,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+esc(pair[0])+' <button type="button" class="speak-button" data-speak="'+esc(pair[0])+'" aria-label="İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+esc(pair[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- const quiz=Array.isArray(source.quiz)?source.quiz:[];
+ const sourceQuiz=Array.isArray(source.quiz)?source.quiz:[];
+ const quiz=(sourceQuiz.length?sourceQuiz:(linked?getLessonQuiz(linked):[])).filter(isValidAssessmentQuestion).slice(0,5);
  const quizHtml=quiz.length?quiz.map((q,i)=>'<div class="q" data-tense-q="'+i+'" role="group"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.opts.map((option,j)=>'<button type="button" class="option" data-tense-answer="'+j+'" aria-pressed="false">'+esc(option)+'</button>').join("")+'<div class="feedback" data-tense-feedback></div></div>').join(""):'<p class="lesson-window-intro">Lexis kaynağında bu ders için ayrı bir test bankası bulunmuyor. Konu anlatımı ve örnekler Lexis kaynağındaki özgün içerikle korunmuştur.</p>';
  $("courseGrid").style.display="none";
  const panel=$("lessonDetail");panel.style.display="block";panel.classList.add("open");
@@ -1548,7 +1549,7 @@ function openTenseLesson(name){
   ["Örnekler",exampleHtml],
   ["Ders Sonu Testi",quizHtml+'<div class="quiz-actions"><button type="button" class="btn primary" data-tense-check>Testi değerlendir</button><div class="feedback" data-tense-result aria-live="polite"></div></div>']
  ];
- panel.innerHTML='<button type="button" class="lesson-return top" data-pathway-return aria-label="Tüm Zamanlara dön"><span class="return-copy">← Tüm Zamanlara dön</span><span class="lesson-return-code">'+(target?target.level:"")+'</span></button>'+sections.map((section,i)=>'<section class="inner-study-window '+(i===0?'lesson-explanation-window':i===1?'lesson-examples-window':'quiz')+'"><h3>'+section[0]+'</h3>'+section[1]+'</section>').join("");
+ panel.innerHTML='<button type="button" class="lesson-return top" data-pathway-return aria-label="Tüm Zamanlara dön"><span class="return-copy">← Tüm Zamanlara dön</span><span class="lesson-return-code">'+(target?target.level:"")+'</span></button>'+sections.map((section,i)=>'<section class="inner-study-window tense-lesson-window '+(i===0?'lesson-explanation-window':i===1?'lesson-examples-window':'quiz')+'"><h3>'+section[0]+'</h3>'+section[1]+'</section>').join("");
  panel.scrollTop=0;
  panel.querySelectorAll("[data-tense-answer]").forEach(button=>button.addEventListener("click",()=>{
   const group=button.closest("[data-tense-q]");
