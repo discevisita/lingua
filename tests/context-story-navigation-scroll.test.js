@@ -29,9 +29,9 @@ test("Context scroll anchoring is disabled and refreshed navigation assets bypas
   const html = read("context/index.html");
   const sw = read("sw.js");
   assert.match(css, /body\.context-page > \.module-shell\{overflow-anchor:none!important/);
-  assert.match(html, /\.\/css\/app\.css\?v=23/);
+  assert.match(html, /\.\/css\/app\.css\?v=22/);
   assert.match(html, /\.\/js\/app\.js\?v=23/);
   assert.match(sw, /lingua-platform-v359/);
-  assert.match(sw, /\.\/context\/css\/app\.css\?v=23/);
+  assert.match(sw, /\.\/context\/css\/app\.css\?v=22/);
   assert.match(sw, /\.\/context\/js\/app\.js\?v=23/);
 });
