@@ -187,8 +187,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app-current.css?v=37"));
-  assert.ok(html.includes("./js/app.js?v=123"));
+  assert.ok(html.includes("./css/app-current.css?v=38"));
+  assert.ok(html.includes("./js/app.js?v=124"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -4348,3 +4348,27 @@ test("Pathway tense lessons use five level-matched questions and overflow-safe s
  assert.ok(sw.includes("./pathway/css/app-current.css?v=37"));
  assert.ok(sw.includes("./pathway/js/app.js?v=123"));
 });
+
+\ntest("Pathway opens the Lexis-style independent 630-card tense study screen",()=>{
+ const app=read("pathway/js/app.js");
+ const html=read("pathway/index.html");
+ const css=read("pathway/css/app-current.css");
+ const shared=read("shared/data/language-data.js");
+ assert.match(app,/function pathwayTenseSourceCards\(\)/);
+ assert.match(app,/decks\?\.sentences/);
+ assert.match(app,/PATHWAY_TENSE_NAMES\.includes\(String\(card\.meaning\|\|""\)\.split\(" — "\)\[0\]\)/);
+ assert.match(app,/function pathwayTenseExplanationHtml/);
+ assert.match(app,/function pathwayTenseRender/);
+ assert.match(app,/data-tense-flip/);
+ assert.match(app,/data-tense-known/);
+ assert.match(app,/data-tense-unknown/);
+ assert.match(app,/pathway-tense-study-progress-v1/);
+ assert.match(app,/pathwayTenseRender\(\);/);
+ assert.ok(css.includes(".tense-study-explanation"));
+ assert.ok(css.includes(".tense-study-flashcard"));
+ assert.ok(css.includes("overflow-wrap:anywhere"));
+ assert.ok(html.includes("app-current.css?v=38"));
+ assert.ok(html.includes("app.js?v=124"));
+ assert.ok(shared.includes("window.DECKS={"));
+});
+\n
