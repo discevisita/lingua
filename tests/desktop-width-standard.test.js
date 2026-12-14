@@ -1,0 +1,48 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "..");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+
+test("desktop workspaces expand their previous maximum widths by 25 percent", () => {
+  const css = read("css/desktop-adaptation.css");
+  assert.match(css, /--lingua-desktop-home-width:\s*1475px/); // 1180 × 1.25
+  assert.match(css, /--lingua-desktop-pathway-width:\s*1475px/); // 1180 × 1.25
+  assert.match(css, /--lingua-desktop-context-width:\s*1400px/); // 1120 × 1.25
+  assert.match(css, /--lingua-desktop-lexis-width:\s*775px/); // 620 × 1.25
+});
+
+test("desktop module logos and primary workspaces share the same width token", () => {
+  const css = read("css/desktop-adaptation.css");
+  for (const module of ["pathway", "context", "lexis"]) {
+    assert.match(css, new RegExp("body\\." + module + "-page > \\.lingua-site-logo"));
+    assert.match(css, new RegExp("body\\." + module + "-page > \\.module-shell"));
+  }
+  assert.match(css, /body\.pathway-page #lessonDetail[\s\S]*?width:100%!important/);
+  assert.match(css, /body\.pathway-page #lessonTopicContent[\s\S]*?max-width:100%!important/);
+  assert.match(css, /body\.context-page #reading > \.panel[\s\S]*?width:100%!important/);
+  assert.match(css, /body\.lexis-page \.semantic-filter-panel[\s\S]*?max-width:100%!important/);
+  assert.match(read("context/css/stories-desktop.css"), /max-width:\s*1400px/);
+});
+
+test("expanded layout overrides are desktop-only and do not change mobile sizing", () => {
+  const css = read("css/desktop-adaptation.css");
+  const marker = "/* DESKTOP WIDTH STANDARD v12";
+  const start = css.indexOf(marker);
+  assert.ok(start >= 0, "desktop width standard must be present");
+  const rules = css.slice(start);
+  assert.match(rules, /@media\s*\(min-width:1024px\)\s*and\s*\(hover:hover\)\s*and\s*\(pointer:fine\)/);
+  assert.doesNotMatch(rules, /@media\s*\(max-width:/);
+});
+
+test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
+  for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
+    assert.match(read(file), /desktop-adaptation\.css\?v=12/, file);
+  }
+  const sw = read("sw.js");
+  assert.match(sw, /lingua-platform-v324/);
+  assert.match(sw, /desktop-adaptation\.css\?v=12/);
+  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=12/);
+});
