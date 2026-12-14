@@ -11,7 +11,7 @@ test("desktop workspaces expand their previous maximum widths by 25 percent", ()
   assert.match(css, /--lingua-desktop-home-width:\s*1475px/); // 1180 × 1.25
   assert.match(css, /--lingua-desktop-pathway-width:\s*1475px/); // 1180 × 1.25
   assert.match(css, /--lingua-desktop-context-width:\s*1400px/); // 1120 × 1.25
-  assert.match(css, /--lingua-desktop-lexis-width:\s*775px/); // 620 × 1.25
+  assert.match(css, /--lingua-desktop-lexis-width:\s*1475px/); // same 1475px outer width as the homepage
 });
 
 test("desktop module logos and primary workspaces share the same width token", () => {
@@ -39,12 +39,12 @@ test("expanded layout overrides are desktop-only and do not change mobile sizing
 
 test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=18/, file);
+    assert.match(read(file), /desktop-adaptation\.css\?v=19/, file);
   }
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v330/);
-  assert.match(sw, /desktop-adaptation\.css\?v=18/);
-  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=18/);
+  assert.match(sw, /lingua-platform-v331/);
+  assert.match(sw, /desktop-adaptation\.css\?v=19/);
+  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=19/);
 });
 
 test("Pathway desktop logo and level cards share one centered outer width", () => {
@@ -61,4 +61,14 @@ test("all desktop pages remove the top inset above the logo without changing mob
   const css = read("css/desktop-adaptation.css");
   assert.match(css, /DESKTOP HEADER TOP ALIGNMENT[\s\S]*?@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\)[\s\S]*?body\.home-page,[\s\S]*?body\.module-page,[\s\S]*?body\.pathway-page,[\s\S]*?body\.context-page,[\s\S]*?body\.lexis-page[\s\S]*?padding-top:0!important/);
   assert.match(css, /@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\)/);
+});
+
+
+test("Lexis desktop uses the homepage width and a left-controls/right-card workspace", () => {
+  const css = read("css/desktop-adaptation.css");
+  assert.match(css, /--lingua-desktop-lexis-width:1475px/);
+  assert.match(css, /LEXIS DESKTOP WORKSPACE[\s\S]*?grid-template-columns:minmax\(340px, \.40fr\) minmax\(0, 1fr\)/);
+  assert.match(css, /grid-template-areas:[\s\S]*?"tabs card"[\s\S]*?"stats card"[\s\S]*?"search card"/);
+  assert.match(css, /\.module-shell > \.card[\s\S]*?grid-area:card!important/);
+  assert.match(css, /\.module-shell > \.tabs[\s\S]*?grid-area:tabs!important/);
 });

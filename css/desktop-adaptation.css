@@ -346,7 +346,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     --lingua-desktop-home-width:1475px;   /* 1180px × 1.25 */
     --lingua-desktop-pathway-width:1475px;
     --lingua-desktop-context-width:1400px; /* 1120px × 1.25 */
-    --lingua-desktop-lexis-width:775px;    /* 620px × 1.25 */
+    --lingua-desktop-lexis-width:1475px;   /* Match the 1180px homepage × 1.25 */
   }
 
   body.home-page > .lingua-site-logo {
@@ -520,5 +520,103 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   html body.context-page,
   html body.lexis-page {
     padding-top:0!important;
+  }
+}
+
+
+/* LEXIS DESKTOP WORKSPACE — left navigation and controls, right study card.
+   The homepage's 1475px outer width is shared; mobile layout is untouched. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell {
+    display:grid!important;
+    grid-template-columns:minmax(340px, .40fr) minmax(0, 1fr)!important;
+    grid-template-areas:
+      "tabs card"
+      "stats card"
+      "search card"
+      "filters card"
+      "lesson card"
+      "picker nav"
+      "progress actions"
+      "note note"!important;
+    align-items:start!important;
+    align-content:start!important;
+    column-gap:clamp(20px,2vw,30px)!important;
+    row-gap:12px!important;
+    width:min(100%,1475px)!important;
+    max-width:1475px!important;
+  }
+  html body.lexis-page > .module-shell > .tabs {
+    grid-area:tabs!important;
+    display:flex!important;
+    flex-direction:column!important;
+    gap:7px!important;
+    margin:0!important;
+    min-width:0!important;
+  }
+  html body.lexis-page > .module-shell > .tabs button {
+    width:100%!important;
+    min-height:48px!important;
+    text-align:left!important;
+    padding:11px 15px!important;
+    font-size:15px!important;
+  }
+  html body.lexis-page > .module-shell > .stats {
+    grid-area:stats!important;
+    margin:0!important;
+    padding:8px 2px!important;
+  }
+  html body.lexis-page > .module-shell > .word-search-panel {
+    grid-area:search!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > select:not(#picker),
+  html body.lexis-page > .module-shell > #sentenceSearch {
+    grid-area:filters!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .lesson,
+  html body.lexis-page > .module-shell > .pronoun-reference {
+    grid-area:lesson!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  html body.lexis-page > .module-shell > #picker {
+    grid-area:picker!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .bar {
+    grid-area:progress!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .card {
+    grid-area:card!important;
+    width:100%!important;
+    height:clamp(520px,68vh,760px)!important;
+    margin:0!important;
+    min-width:0!important;
+  }
+  html body.lexis-page > .module-shell > .card > .inner {
+    height:100%!important;
+    min-height:520px!important;
+  }
+  html body.lexis-page > .module-shell > .nav {
+    grid-area:nav!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .actions {
+    grid-area:actions!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .note {
+    grid-area:note!important;
   }
 }
