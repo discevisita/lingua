@@ -46,6 +46,9 @@ test("Future Perfect Continuous is taught and assessed in the B2 Pathway lesson"
   assert.match(pathway, /will have been \+ V-ing/);
   assert.match(pathway, /How long will you have been living in London by then\?/);
   assert.match(pathway, /Future Perfect Continuous\) By next July/);
+  const b2 = pathway.slice(pathway.indexOf('id:"b2-04"'), pathway.indexOf('id:"b2-05"'));
+  const assessedQuiz = b2.slice(b2.indexOf("quiz:[{"), b2.indexOf("review:[{"));
+  assert.match(assessedQuiz, /Future Perfect Continuous/);
 });
 
 test("Pathway and Lexis assets use fresh cache versions", () => {
