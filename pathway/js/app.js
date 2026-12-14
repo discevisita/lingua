@@ -1542,7 +1542,7 @@ function openTenseLesson(name){
  const quizHtml=quiz.length?quiz.map((q,i)=>'<div class="q" data-tense-q="'+i+'" role="group"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.opts.map((option,j)=>'<button type="button" class="option" data-tense-answer="'+j+'" aria-pressed="false">'+esc(option)+'</button>').join("")+'<div class="feedback" data-tense-feedback></div></div>').join(""):'<p class="lesson-window-intro">Bu konu için ayrı bir değerlendirme bankası henüz tanımlanmamış.</p>';
  $("courseGrid").style.display="none";
  const panel=$("lessonDetail");panel.style.display="block";panel.classList.add("open");
- activeLesson=null;syncPathwayViewState();
+ activeLesson="tense:"+name;syncPathwayViewState();
  const sections=[
   ["Konu Anlatımı",'<h4>'+esc(source.name)+'</h4><h5>Ne zaman kullanılır?</h5><p>'+esc(source.usage)+'</p><h5>Cümle formülleri</h5><p class="formula">'+esc(source.forms).replace(/\n/g,"<br>")+'</p><h5>Sık kullanılan zaman ifadeleri</h5><p>'+esc(source.markers)+'</p><h5>Dikkat edilmesi gereken nokta</h5><p>'+esc(source.note)+'</p><h5>Karıştırılan zamanla farkı</h5><p>'+esc(source.contrast)+'</p>'],
   ["Örnekler",exampleHtml],
