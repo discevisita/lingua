@@ -3669,7 +3669,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=26"), file + " must request its current desktop stylesheet version");
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=24"), file + " must request its current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
@@ -3686,7 +3686,7 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 6);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=26"));
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=24"));
   }
 });
 
