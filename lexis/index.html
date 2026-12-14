@@ -76,7 +76,24 @@
  </div>
  <p class="pronoun-reference-note">Not: Filtre “Tüm zamir türleri” konumundayken beş grubun tamamı görünür. Belirli bir grup seçildiğinde yalnızca o grubun tablosu gösterilir.</p>
 </section>
-<section id="phraseWorkspaceIntro" class="study-workspace-intro" style="display:none"><h2>Günlük Konuşma Kalıpları</h2><p>İletişim amacına göre bir başlık seç. Kalıbı önce kendin tamamla, ardından örneği dinleyip Türkçe karşılığını kontrol et.</p><label for="phraseSearch">Kalıp veya örnek ara</label><input id="phraseSearch" class="search workspace-search" type="search" placeholder="İngilizce veya Türkçe ara..." autocomplete="off"><label for="phraseCategoryFilter">İletişim amacı</label></section>\n<select id="dailyLevelFilter" aria-label="İfade ve kalıp seviyesini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm seviyeler</option><option value="A2">A2</option><option value="B1">B1</option></select>
+<section id="phraseWorkspace" class="phrase-workspace" style="display:none" aria-label="Günlük konuşma kalıpları">
+ <h2>A. Önce iletişim amacını seç</h2>
+ <div id="phrasePurposeGrid" class="phrase-purpose-grid">
+  <button type="button" class="phrase-purpose" data-purpose="chat"><span>💬</span><strong>Sohbet başlatma</strong></button>
+  <button type="button" class="phrase-purpose" data-purpose="requests"><span>🙋</span><strong>Rica ve istekler</strong></button>
+  <button type="button" class="phrase-purpose" data-purpose="opinions"><span>💭</span><strong>Fikir belirtme</strong></button>
+  <button type="button" class="phrase-purpose" data-purpose="questions"><span>❓</span><strong>Soru sorma</strong></button>
+  <button type="button" class="phrase-purpose" data-purpose="agree"><span>🤝</span><strong>Katılma / itiraz</strong></button>
+  <button type="button" class="phrase-purpose" data-purpose="plans"><span>📅</span><strong>Plan yapma</strong></button>
+  <button type="button" class="phrase-purpose" data-purpose="polite"><span>🙏</span><strong>Nezaket ve özür</strong></button>
+  <button type="button" class="phrase-purpose" data-purpose="daily"><span>🛍️</span><strong>Günlük ihtiyaçlar</strong></button>
+  <button type="button" class="phrase-purpose" data-purpose="feelings"><span>❤️</span><strong>Duygu ve tepkiler</strong></button>
+  <button type="button" class="phrase-purpose" data-purpose="phone"><span>☎️</span><strong>Telefon konuşmaları</strong></button>
+ </div>
+ <div class="phrase-pattern-heading"><h2>B. Bir cümle kalıbı seç</h2><p id="phrasePurposeHint">Önce yukarıdan iletişim amacını seç. İlgili kalıplar burada listelenecek.</p></div>
+ <div id="phrasePatternList" class="phrase-pattern-list" aria-live="polite"></div>
+ <button type="button" id="phrasePurposeBack" class="phrase-purpose-back" style="display:none">← İletişim amaçlarına dön</button>
+</section>\n<select id="dailyLevelFilter" aria-label="İfade ve kalıp seviyesini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm seviyeler</option><option value="A2">A2</option><option value="B1">B1</option></select>
 <select id="phraseCategoryFilter" aria-label="İfade ve kalıp kategorisini seç" style="width:100%;margin:8px 0;display:none"><option value="all">Tüm başlıklar</option><option value="Sohbet ve Günlük İletişim">Sohbet ve Günlük İletişim</option><option value="Rica ve Nezaket">Rica ve Nezaket</option><option value="Anlama ve İletişim">Anlama ve İletişim</option><option value="Fikirler ve Tepkiler">Fikirler ve Tepkiler</option><option value="Planlar ve Zaman">Planlar ve Zaman</option><option value="Seyahat ve Günlük İhtiyaçlar">Seyahat ve Günlük İhtiyaçlar</option><option value="Bağlaçlar ve Bağlayıcı Yapılar">Bağlaçlar ve Bağlayıcı Yapılar</option><option value="Sabit İfadeler ve Edat Kalıpları">Sabit İfadeler ve Edat Kalıpları</option><option value="Cümle Kurma Yapıları">Cümle Kurma Yapıları</option></select>
 <select id="phraseVerbSubgroupFilter" aria-label="İfade destesindeki fiil kalıplarını alt gruba göre filtrele" style="width:100%;margin:8px 0;display:none">
  <option value="all">Tüm fiil alt grupları</option><option value="Physical Actions">Physical Actions</option><option value="Daily Life">Daily Life</option><option value="Mental &amp; Communication">Mental &amp; Communication</option><option value="State &amp; Change">State &amp; Change</option><option value="unassigned">Henüz alt grubu atanmamış</option>
