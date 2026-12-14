@@ -20,3 +20,5 @@ test("Context previous and next story buttons reset the module scroll area to it
 });
 
 // Regression coverage is shared by desktop and mobile because both use the same module scroll root.
+
+// Keep this assertion file version-independent for cache-only releases.
