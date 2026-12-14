@@ -18,3 +18,5 @@ test("Context previous and next story buttons reset the module scroll area to it
   assert.match(source, /\$\("prevReadTop"\)\.onclick=\(\)=>navigateStory\(-1\)/);
   assert.match(source, /\$\("nextReadTop"\)\.onclick=\(\)=>navigateStory\(1\)/);
 });
+
+// Regression coverage is shared by desktop and mobile because both use the same module scroll root.
