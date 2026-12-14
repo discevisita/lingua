@@ -1404,3 +1404,14 @@ html body.pathway-page.is-level-list-view #courseGrid > .pathway-level-return{
 html body.pathway-page.is-level-list-view #courseGrid > .pathway-level-return .return-copy::first-letter{
  -webkit-text-stroke:1.5px currentColor;font-weight:900;
 }
+
+
+/* PATHWAY: keep assessment on the left and the next-lesson action on the right. */
+body.pathway-page .quiz-actions{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;flex-wrap:wrap!important;
+}
+body.pathway-page .quiz-actions #nextLessonButton{
+ margin-left:auto!important;min-height:42px!important;height:42px!important;
+ padding:0 16px!important;box-sizing:border-box!important;
+}
