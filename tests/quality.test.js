@@ -889,11 +889,11 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=44"));
   assert.ok(read("pathway/index.html").includes("app.js?v=129"));
-  assert.match(sw, /context\/js\/app\.js\?v=19/);
+  assert.match(sw, /context\/js\/app\.js\?v=23/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
   assert.ok(sw.includes("pathway/css/app-current.css?v=40"));
-  assert.doesNotMatch(sw, /language-data\.js\?v=18|language-data\.js\?v=18|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=24|learning-coach/);
+  assert.doesNotMatch(sw, /language-data\.js\?v=26|language-data\.js\?v=26|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=26|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -1098,10 +1098,10 @@ test("Context restores story answers and saves incomplete attempts without marki
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=129"));
-  assert.match(read("context/index.html"), /app\.js\?v=19/);
+  assert.match(read("context/index.html"), /app\.js\?v=23/);
   const sw = read("sw.js");
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /context\/js\/app\.js\?v=19/);
+  assert.match(sw, /context\/js\/app\.js\?v=23/);
   assert.ok(read("pathway/index.html").includes("app.js?v=129"));
 });
 
@@ -1866,8 +1866,8 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=24/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=39/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=26/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=44/);
 });
 
 test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
@@ -2013,9 +2013,9 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
   assert.match(sw,/lingua-platform-v356/);
-  assert.match(sw,/\.\/lexis\/css\/app\.css\?v=24/);
-  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=39/);
-  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=28/);
+  assert.match(sw,/\.\/lexis\/css\/app\.css\?v=26/);
+  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=44/);
+  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=40/);
 });
 
 
@@ -2041,8 +2041,8 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v356/);
- assert.match(sw,/app\.css\?v=24/);
- assert.match(sw,/app\.js\?v=39/);
+ assert.match(sw,/app\.css\?v=26/);
+ assert.match(sw,/app\.js\?v=44/);
 });
 
 
@@ -2431,9 +2431,9 @@ test("Lexis category tiles use compact height without clipping multi-line labels
   const sw = read("sw.js");
   assert.match(css, /\.tabs button\{min-height:0!important;height:auto!important;padding:8px 8px!important;line-height:1\.15!important;white-space:normal!important/);
   assert.match(css, /@media\(max-width:700px\)\{\.tabs button\{min-height:0!important;padding:7px 8px!important;line-height:1\.15!important\}\}/);
-  assert.match(html, /app\.css\?v=24/);
+  assert.match(html, /app\.css\?v=26/);
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=24/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=26/);
 });
 
 
@@ -3605,20 +3605,21 @@ test("Desktop home module cards do not shift toward the logo on pointer hover", 
   assert.match(css, /a\.home-app:hover\{transform:translateY\(-5px\);filter:brightness\(1\.12\)\}/);
 });
 
-test("Context story picker is the first row, navigation is second, and heading is simplified",()=>{
+test("Context story position is the first row, navigation is second, and heading is simplified",()=>{
  const html=read("context/index.html");
- const panel=html.slice(html.indexOf('<section id="reading"'),html.indexOf('</section>',html.indexOf('<section id="reading"')));
- const picker=panel.indexOf('id="storyPosition"');
+ const panel=html.slice(html.indexOf('<section id="reading"'),html.indexOf("</section>",html.indexOf('<section id="reading"')));
+ const position=panel.indexOf('id="storyPosition"');
  const previous=panel.indexOf('id="prevReadTop"');
  const next=panel.indexOf('id="nextReadTop"');
  const title=panel.indexOf('id="readTitle"');
- assert.ok(picker>=0&&previous>picker&&next>previous&&title>next,"story position, navigation, and story title must appear in that order");
+ assert.ok(position>=0&&previous>position&&next>previous&&title>next,"story position, navigation, and story title must appear in that order");
  assert.ok(html.includes('class="story-section-label">STORIES</div>'));
  assert.doesNotMatch(html,/100 ÖYKÜ · OKUMA VE ANLAMA TESTLERİ/);
  const css=read("context/css/app.css");
  assert.ok(css.includes(".story-picker{"));
  assert.ok(css.includes(".story-top-navigation{"));
 });
+
 
 test("Context vocabulary helper copy is removed and word cards sit close to playback controls",()=>{
  const html=read("context/index.html");
@@ -3668,7 +3669,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=24"), file + " must request its current desktop stylesheet version");
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=26"), file + " must request its current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
@@ -3685,7 +3686,7 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 6);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=24"));
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=26"));
   }
 });
 
@@ -3779,7 +3780,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   const desktop = read("css/desktop-adaptation.css");
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
-    assert.ok(read(file).includes("desktop-adaptation.css?v=24"), file + " must load its current desktop stylesheet");
+    assert.ok(read(file).includes("desktop-adaptation.css?v=26"), file + " must load its current desktop stylesheet");
   }
   assert.ok(desktop.includes("@media (min-width: 1024px) and (hover: hover) and (pointer: fine)"));
   assert.ok(desktop.includes("body.context-page .story-top-navigation"));
@@ -4231,9 +4232,9 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const html=read("pathway/index.html");
  const sw=read("sw.js");
  assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:3px!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=24"));
+ assert.ok(html.includes("desktop-adaptation.css?v=26"));
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=24"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=26"));
 });
 
 
@@ -4242,10 +4243,10 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  const sw=read("sw.js");
  assert.match(css,/@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\) \{[\s\S]*?\.lingua-site-logo > img \{[\s\S]*?transform:scaleY\(\.85\)!important;[\s\S]*?\.lingua-site-logo \{[\s\S]*?margin-bottom:1\.5px!important;[\s\S]*?\.home-apps \{[\s\S]*?gap:clamp\(7px,\.75vw,11px\)!important/);
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=24"),file+" must use the unified desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=26"),file+" must use the unified desktop stylesheet");
  }
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=24"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=26"));
 });
 
 
