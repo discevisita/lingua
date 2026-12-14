@@ -4359,7 +4359,8 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.match(app,/decks\?\.sentences/);
  assert.match(app,/PATHWAY_TENSE_NAMES\.includes\(String\(card\.meaning\|\|""\)\.split\(" — "\)\[0\]\)/);
  assert.match(app,/function pathwayTenseExplanationHtml/);
- assert.match(app,/function pathwayTenseRender/);\n assert.match(app,/renderTenseStudyView\\(\\);/);
+ assert.match(app,/function pathwayTenseRender/);
+ assert.match(app,/renderTenseStudyView\\(\\);/);
  assert.match(app,/data-tense-flip/);
  assert.match(app,/data-tense-known/);
  assert.match(app,/data-tense-unknown/);
@@ -4370,5 +4371,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(css.includes("overflow-wrap:anywhere"));
  assert.ok(html.includes("app-current.css?v=38"));
  assert.ok(html.includes("app.js?v=124"));
- assert.ok(shared.includes("window.DECKS={"));\n const tenseCardCount=(shared.match(/"meaning":"(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple \\(will\\)|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous) —/g)||[]).length;\n assert.equal(tenseCardCount,630);
+ assert.ok(shared.includes("window.DECKS={"));
+ const tenseCardCount=(shared.match(/"meaning":"(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple \\(will\\)|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous) —/g)||[]).length;
+ assert.equal(tenseCardCount,630);
 });
