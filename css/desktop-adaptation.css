@@ -335,3 +335,80 @@
 
 /* Remove the remaining top inset above the home-page logo on every viewport. */
 html:has(body.home-page) body.home-page{padding-top:0!important;}
+
+
+/* DESKTOP WIDTH STANDARD v12
+   Increase each existing desktop workspace by exactly 25%.
+   Keep the three module logo rows aligned to their primary workspace/window.
+   Desktop pointer media query intentionally leaves every mobile breakpoint untouched. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  :root {
+    --lingua-desktop-home-width:1475px;   /* 1180px × 1.25 */
+    --lingua-desktop-pathway-width:1475px;
+    --lingua-desktop-context-width:1400px; /* 1120px × 1.25 */
+    --lingua-desktop-lexis-width:775px;    /* 620px × 1.25 */
+  }
+
+  body.home-page > .lingua-site-logo {
+    width:min(100%,var(--lingua-desktop-home-width))!important;
+    max-width:var(--lingua-desktop-home-width)!important;
+  }
+  body.home-page > .home-shell,
+  body.home-page .home-apps {
+    width:min(100%,var(--lingua-desktop-home-width))!important;
+    max-width:var(--lingua-desktop-home-width)!important;
+  }
+
+  body.pathway-page > .lingua-site-logo,
+  body.pathway-page > .module-shell {
+    width:min(100%,var(--lingua-desktop-pathway-width))!important;
+    max-width:var(--lingua-desktop-pathway-width)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  body.pathway-page > .pathway-back-rail {
+    width:min(100%,var(--lingua-desktop-pathway-width))!important;
+    max-width:var(--lingua-desktop-pathway-width)!important;
+  }
+  body.pathway-page #lessonDetail,
+  body.pathway-page #lessonTopicContent,
+  body.pathway-page .detail > .quiz,
+  body.pathway-page #lessonTopicContent > .lesson-explanation-window,
+  body.pathway-page #lessonTopicContent > .lesson-examples-window,
+  body.pathway-page #lessonTopicContent > .topic-inner-window {
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  body.pathway-page .detail .examples,
+  body.pathway-page .detail .lesson-examples {
+    width:100%!important;
+    max-width:100%!important;
+  }
+
+  body.context-page > .lingua-site-logo,
+  body.context-page > .module-shell {
+    width:min(100%,var(--lingua-desktop-context-width))!important;
+    max-width:var(--lingua-desktop-context-width)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  body.context-page #reading > .panel {
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+
+  body.lexis-page > .lingua-site-logo,
+  body.lexis-page > .module-shell {
+    width:min(100%,var(--lingua-desktop-lexis-width))!important;
+    max-width:var(--lingua-desktop-lexis-width)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  body.lexis-page .semantic-filter-panel {
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
