@@ -430,3 +430,46 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     max-width:1475px!important;
   }
 }
+
+
+/* PATHWAY desktop correction: the logo, return strip and lesson grid must
+   share one centered outer measure. The level-list inline rules previously
+   stretched the shell independently and left its inner content inset. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.pathway-page {
+    align-items:center!important;
+  }
+  html body.pathway-page > a.lingua-site-logo,
+  html body.pathway-page > main.module-shell {
+    align-self:center!important;
+    width:min(calc(100vw - 32px),1475px)!important;
+    max-width:1475px!important;
+    min-width:0!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    box-sizing:border-box!important;
+  }
+  html body.pathway-page > main.module-shell {
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html body.pathway-page > main.module-shell > #courseGrid,
+  html body.pathway-page > main.module-shell > #lessonDetail {
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.pathway-page > main.module-shell > #courseGrid.level-view {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html body.pathway-page > main.module-shell > #courseGrid.level-view > .pathway-level-return {
+    grid-column:1/-1!important;
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}

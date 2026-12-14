@@ -42,7 +42,16 @@ test("all entry points load the refreshed desktop stylesheet and service worker 
     assert.match(read(file), /desktop-adaptation\.css\?v=13/, file);
   }
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v325/);
+  assert.match(sw, /lingua-platform-v326/);
   assert.match(sw, /desktop-adaptation\.css\?v=13/);
   assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=13/);
+});
+
+test("Pathway desktop logo and level cards share one centered outer width", () => {
+  const css = read("css/desktop-adaptation.css");
+  assert.match(css, /PATHWAY desktop correction/);
+  assert.match(css, /body\.pathway-page > a\.lingua-site-logo,[\s\S]*?body\.pathway-page > main\.module-shell/);
+  assert.match(css, /width:min\(calc\(100vw - 32px\),1475px\)!important/);
+  assert.match(css, /main\.module-shell > #courseGrid\.level-view[\s\S]*?padding-left:0!important/);
+  assert.match(css, /#courseGrid\.level-view > \.pathway-level-return[\s\S]*?width:100%!important/);
 });
