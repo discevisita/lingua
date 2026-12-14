@@ -19,10 +19,10 @@ test("PATHWAY tense filter renders the selected lesson without a stale progress 
   assert.doesNotMatch(app, /learned\/visible\.length/);
   assert.doesNotMatch(app, /<div class="tense-study-progress">/);
   assert.match(html, /app-current\.css\?v=40/);
-  assert.match(html, /app\.js\?v=129/);
+  assert.match(html, /app\.js\?v=132/);
   assert.match(sw, /lingua-platform-v358/);
   assert.match(sw, /pathway\/css\/app-current\.css\?v=40/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=129/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=132/);
 });
 
 test("PATHWAY tense filter has a stable, non-disruptive focus state on mobile Safari", () => {
