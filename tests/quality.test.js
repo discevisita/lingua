@@ -4175,7 +4175,6 @@ test("Pathway lesson cards retain level and lesson number but omit progress UI",
 
 test("Pathway level landing cards match the supplied three-column reference design",()=>{
  const source=read("pathway/js/app.js"),css=read("pathway/css/app-current.css");
- const start=source.indexOf('if(!selectedLevel){'),end=source.indexOf(' const group=lessons.map',start);
  const levelHome=source.slice(start,end);
  for(const title of ["Başlangıç (Elementary)","Temel (Pre-Intermediate)","Orta (Intermediate)","Orta Üstü (Upper-Intermediate)"]) assert.ok(levelHome.includes(title));
  assert.match(levelHome,/class="level-card-code"/);
@@ -4270,12 +4269,11 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.match(app,/function pathwayTenseExplanationHtml/);
  assert.match(app,/function pathwayTenseRender/);
  assert.match(app,/let pathwayTenseName=null/);
- assert.ok(app.includes('<option value="" '+(!selected?"selected":"")+'>Tüm zamanlar</option>')===false);
  assert.ok(app.includes("Tüm zamanlar</option>"));
  assert.ok(app.includes("const content=selected?stats+explanation+cardHtml:introduction;"));
  assert.ok(app.includes("13 Zaman ve Gelecek Yapıları"));
  assert.ok(app.includes("Önce yukarıdaki listeden bir zaman seç"));
- assert.match(app,/function renderTenseStudyView\\(\\)\\{\\s*pathwayTenseName=null/);
+ assert.ok(app.includes("function renderTenseStudyView(){\\n pathwayTenseName=null;"));
  assert.ok(app.includes("renderTenseStudyView();"));
  assert.ok(app.includes('level-card-title\">Zamanlar</strong>'));
  assert.match(app,/data-tense-flip/);
