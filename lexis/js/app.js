@@ -137,7 +137,7 @@
   });
   decks.words=combined;decks.verbs=[];
   // Sekme başlıkları gerçek çalışma destelerinin kart sayılarını gösterir.
-  const deckTabLabels={words:'1. Kelimeler',pronouns:'2. Zamirler ve Belirleyiciler',structures:'3. Günlük Konuşma Kalıpları',tenses:'4. Zamanlar',phrases:'5. İfadeler ve Hazır Kalıplar',sentences:'6. En Çok Kullanılan Cümleler'};
+  const deckTabLabels={words:'1. Kelimeler',pronouns:'2. Zamirler ve Belirleyiciler',structures:'3. Cümle Yapıları',tenses:'4. Zamanlar',phrases:'5. Günlük Konuşma Kalıpları',sentences:'6. En Çok Kullanılan Cümleler'};
   Object.entries(deckTabLabels).forEach(([key,label])=>{
    const button=$('tabs').querySelector('[data-deck="'+key+'"]');
    if(button)button.textContent=label+' ('+(decks[key]||[]).length.toLocaleString('tr-TR')+')';
@@ -211,8 +211,11 @@
    const sentenceTopicSelect=$('sentenceTopicFilter');
    f.innerHTML='<option value="all">Tüm zamanlar</option>';names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;f.appendChild(o)});
    f.style.display=deck==='tenses'?'block':'none';
-   lv.style.display='none';lv.value='all';pc.style.display=deck==='phrases'?'block':'none';$('phraseVerbSubgroupFilter').style.display=deck==='phrases'?'block':'none';$('phraseVerbSubgroupFilter').value='all';
+   lv.style.display='none';lv.value='all';pc.style.display='none';$('phraseVerbSubgroupFilter').style.display='none';$('phraseVerbSubgroupFilter').value='all';$('phraseWorkspace').style.display=deck==='phrases'?'block':'none';
+   $('structureWorkspaceIntro').style.display=deck==='structures'?'block':'none';
+   $('structureSearch').style.display=deck==='structures'?'block':'none';$('structureSearch').value='';
    sc.style.display=deck==='structures'?'block':'none';
+   $('phraseWorkspace').style.display=deck==='phrases'?'block':'none';$('phraseSearch').style.display=deck==='phrases'?'block':'none';$('phraseSearch').value='';
    pn.style.display=deck==='pronouns'?'block':'none';
    const phraseCategories=['Sohbet ve Günlük İletişim','Rica ve Nezaket','Anlama ve İletişim','Fikirler ve Tepkiler','Planlar ve Zaman','Seyahat ve Günlük İhtiyaçlar','Bağlaçlar ve Bağlayıcı Yapılar','Sabit İfadeler ve Edat Kalıpları'];
    lv.innerHTML='<option value="all">Tüm seviyeler</option>';
@@ -229,7 +232,7 @@
    $('semanticFilter').style.display=deck==='words'?'block':'none';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
-   q.value='';lv.value='all';pc.value='all';sc.value='all';pn.value='all';
+   q.value='';lv.value='all';pc.value='all';sc.value='all';pn.value='all';if(deck!=='phrases'){selectedPhraseDomain='';selectedPhraseSubdomain='';}
   }
   
   function renderPronounLesson(){
@@ -447,6 +450,113 @@
    if(frontContains.length)return frontContains;
    return rows.filter(row=>norm([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'').includes(q));
   }
+
+  let selectedPhraseDomain='',selectedPhraseSubdomain='';
+  const phraseDomains=[
+   {id:'travel',label:'Seyahat, Turizm ve Günlük Hizmetler',subs:[
+    {id:'police',label:'Polis ve güvenlik / acil durumlar',test:c=>/sorunlar ve acil durumlar|police|security|stolen|theft|lost (?:my )?(?:bag|passport)|emergency|report/i.test(phraseText(c))},
+    {id:'tourism',label:'Turizm, gezi ve müzeler',test:c=>/tour|museum|sightseeing|walking tour|audio guide|attraction|landmark|visit|gezi|müze|turizm/i.test(phraseText(c))||/ulaşım ve şehir gezisi/i.test(String(c.topic||''))&&!/bus|train|taxi|platform|ticket|airport|flight/i.test(phraseText(c))},
+    {id:'restaurant',label:'Restoran, kafe ve yemek',test:c=>/restoran ve kafe/i.test(String(c.topic||''))||/restaurant|menu|table for|order|dish|meal|bill|check to the table|waiter|coffee|food|drink|allerg/i.test(phraseText(c))},
+    {id:'hotel',label:'Otel ve konaklama',test:c=>/otel/i.test(String(c.topic||''))||/hotel|room|check.?in|check.?out|reception|booking|accommodation|breakfast included/i.test(phraseText(c))},
+    {id:'transport',label:'Havaalanı ve ulaşım',test:c=>/havaalanı ve pasaport/i.test(String(c.topic||''))||/airport|flight|passport|boarding|luggage|train|bus|taxi|station|platform|ticket|departure|arrival|how can i get to|where should i get off|walking distance|how often do the buses|which bus/i.test(phraseText(c))},
+    {id:'shopping',label:'Alışveriş ve ödeme',test:c=>/alışveriş ve ödeme/i.test(String(c.topic||''))||/shop|shopping|buy|price|pay|payment|cash|card|refund|receipt|discount|exchange/i.test(phraseText(c))},
+    {id:'family',label:'Aileyle seyahat ve çocuklarla gezi',test:c=>/aileyle seyahat/i.test(String(c.topic||''))||/child|children|baby|family|pushchair|stroller|kids menu/i.test(phraseText(c))},
+    {id:'other',label:'Diğer seyahat ve hizmet ihtiyaçları',test:()=>true}
+   ]},
+   {id:'social',label:'Günlük Sosyal İletişim',subs:[
+    {id:'smalltalk',label:'Sohbet ve tanışma',test:c=>/sohbet ve iletişim|sohbet ve günlük iletişim|misafirlik ve sosyal hayat/i.test(String(c.topic||''))||/hello|hi there|nice to meet|how are you|how have you been|what's up/i.test(String(c.front||''))},
+    {id:'feelings',label:'Duygular ve tepkiler',test:c=>/duyg|tepki|ilişki/i.test(String(c.topic||''))||/happy|glad|pleased|excited|worried|afraid|surprised|unfortunately|that's great|that sounds/i.test(phraseText(c))},
+    {id:'daily',label:'Günlük yaşam ve rutinler',test:c=>/günlük rutinler|günlük yaşam|günlük konuşma/i.test(String(c.topic||''))},
+    {id:'other',label:'Diğer sosyal konuşmalar',test:()=>true}
+   ]},
+   {id:'requests',label:'Rica, Nezaket ve Yardım',subs:[
+    {id:'politeness',label:'Nezaket, teşekkür ve özür',test:c=>/rica ve nezaket|özür ve nezaket/i.test(String(c.topic||''))||/sorry|excuse me|thank you|thanks|you're welcome|pardon|apolog/i.test(phraseText(c))},
+    {id:'asking',label:'Rica ve yardım isteme',test:c=>/could you|can you|would you|would you mind|do you mind|could i|can i|help me|would it be possible/i.test(String(c.front||''))},
+    {id:'offers',label:'Teklif etme ve yardım sunma',test:c=>/let me|can i help|would you like me to|shall i/i.test(String(c.front||''))},
+    {id:'other',label:'Diğer rica ve nezaket kalıpları',test:()=>true}
+   ]},
+   {id:'opinions',label:'Fikirler ve Görüşler',subs:[
+    {id:'opinion',label:'Fikir belirtme',test:c=>/fikir belirtme|fikir ve öneri|fikirler ve tepkiler/i.test(String(c.topic||''))||/i think|i believe|in my opinion|as far as i|i feel|it seems|i guess/i.test(phraseText(c))},
+    {id:'agree',label:'Katılma ve itiraz',test:c=>/agree|disagree|you're right|that's true|not really|absolutely|exactly|i don't think/i.test(phraseText(c))},
+    {id:'advice',label:'Öneri ve tavsiye',test:c=>/tavsiye|öneri/i.test(String(c.topic||''))||/you should|you could try|if i were you|you'd better|why don't we|how about/i.test(phraseText(c))},
+    {id:'other',label:'Diğer fikir ve görüş kalıpları',test:()=>true}
+   ]},
+   {id:'planning',label:'Planlama ve Zaman',subs:[
+    {id:'plans',label:'Plan yapma ve davet',test:c=>/plan ve zaman|planlar ve zaman|karar verme/i.test(String(c.topic||''))||/going to|planning to|thinking of|shall we|let's|decided to|hope to/i.test(phraseText(c))},
+    {id:'time',label:'Zaman, süre ve program',test:c=>/zaman|süre/i.test(String(c.topic||''))||/how long|how often|what time|at the moment|as soon as|before|after/i.test(phraseText(c))},
+    {id:'other',label:'Diğer planlama kalıpları',test:()=>true}
+   ]},
+   {id:'communication',label:'Soru Sorma ve Anlama',subs:[
+    {id:'questions',label:'Bilgi ve yön sorma',test:c=>/soru ve iletişim/i.test(String(c.topic||''))||/^(what|where|when|why|who|whose|which|how|do you know|could you tell me)/i.test(String(c.front||''))},
+    {id:'clarify',label:'Anlama, açıklama ve tekrar isteme',test:c=>/anlama ve iletişim|hafıza ve iletişim|hafıza ve bilgi/i.test(String(c.topic||''))||/what do you mean|could you explain|say that again|repeat|in other words|as far as i know|i didn't know/i.test(phraseText(c))},
+    {id:'other',label:'Diğer soru ve anlama kalıpları',test:()=>true}
+   ]},
+   {id:'phone',label:'Telefon ve İletişim',subs:[
+    {id:'calls',label:'Telefon görüşmeleri',test:c=>/telefon ve iletişim/i.test(String(c.topic||''))||/call me|call back|phone|speak to|talk to|hold on|leave a message|wrong number|put you through/i.test(phraseText(c))},
+    {id:'other',label:'Diğer iletişim kalıpları',test:()=>true}
+   ]},
+   {id:'language',label:'Bağlaçlar ve İfade Yapıları',subs:[
+    {id:'linkers',label:'Bağlaçlar ve cümle bağlama',test:c=>/bağlaçlar ve yapılar/i.test(String(c.topic||''))||/although|however|therefore|because|unless|as long as|even though|in addition/i.test(phraseText(c))},
+    {id:'fixed',label:'Sabit ifadeler ve doğal kalıplar',test:c=>/collocations|phrasal|günlük ifadeler/i.test(String(c.topic||''))||/sabit ifadeler ve edat kalıpları/i.test(String(c.category||''))},
+    {id:'other',label:'Diğer bağlayıcı yapılar',test:()=>true}
+   ]}
+  ];
+  function phraseText(c){return [c.front,c.meaning,c.example,c.translation,c.topic,c.category].filter(Boolean).join(' ');}
+  function phraseSubdomainFor(c,domain){
+   const d=phraseDomains.find(x=>x.id===domain);if(!d)return '';
+   const match=d.subs.find(x=>x.test(c));return match?match.id:'';
+  }
+  function phraseDomainFor(c){
+   const topic=String(c.topic||'').toLocaleLowerCase('tr');
+   if(/havaalanı|pasaport|otel|restoran|kafe|ulaşım ve şehir gezisi|alışveriş ve ödeme|sorunlar ve acil durumlar|aileyle seyahat|günlük yaşam ve seyahat/.test(topic))return 'travel';
+   if(/rica ve nezaket|özür ve nezaket/.test(topic))return 'requests';
+   if(/fikir|tavsiye|öneri|tartışma|karar verme/.test(topic))return 'opinions';
+   if(/plan|zaman|süre/.test(topic))return 'planning';
+   if(/telefon/.test(topic))return 'phone';
+   if(/anlama|iletişim|soru ve|hafıza/.test(topic))return 'communication';
+   if(/bağlaç|collocations|phrasal|sabit ifadeler/.test(topic))return 'language';
+   if(/duygu|tepki|ilişki|misafirlik|sohbet|günlük|rutin/.test(topic))return 'social';
+   const text=phraseText(c);
+   if(/police|police station|stolen|theft|emergency|airport|passport|hotel|restaurant|menu|table for|tour|museum|ticket|bus|train|taxi|shopping|payment/i.test(text))return 'travel';
+   if(/sorry|excuse me|thank you|could you|would you mind|can you help/i.test(text))return 'requests';
+   if(/i think|i believe|in my opinion|i agree|disagree|you should/i.test(text))return 'opinions';
+   if(/going to|planning to|shall we|let's|how long|what time/i.test(text))return 'planning';
+   if(/phone|call back|leave a message/i.test(text))return 'phone';
+   if(/what|where|when|why|how|explain|repeat/i.test(String(c.front||'')))return 'communication';
+   return 'social';
+  }
+  function renderPhraseWorkspace(){
+   const panel=$('phraseWorkspace');if(!panel)return;
+   panel.style.display=deck==='phrases'?'block':'none';if(deck!=='phrases')return;
+   const domainGrid=$('phraseDomainGrid'),subSection=$('phraseSubdomainSection'),subGrid=$('phraseSubdomainGrid'),list=$('phrasePatternList');
+   domainGrid.querySelectorAll('[data-domain]').forEach(b=>b.classList.toggle('selected',b.dataset.domain===selectedPhraseDomain));
+   subSection.style.display=selectedPhraseDomain?'block':'none';
+   $('phrasePurposeBack').style.display=selectedPhraseDomain?'inline-flex':'none';
+   if(!selectedPhraseDomain){$('phraseWorkspaceTitle').textContent='A. Önce kullanım alanını seç';$('phraseSubdomainHint').textContent='Önce yukarıdan bir ana başlık seç.';list.replaceChildren();return;}
+   const domain=phraseDomains.find(x=>x.id===selectedPhraseDomain);$('phraseWorkspaceTitle').textContent='A. '+domain.label;
+   $('phraseDomainHint').textContent=domain.label+' içinden bir alt konu seç.';
+   subGrid.replaceChildren();
+   domain.subs.forEach(sub=>{
+    const count=decks.phrases.filter(c=>phraseSubdomainFor(c,domain.id)===sub.id&&phraseDomainFor(c)===domain.id).length;
+    if(!count)return;
+    const b=document.createElement('button');b.type='button';b.className='phrase-purpose phrase-subdomain'+(selectedPhraseSubdomain===sub.id?' selected':'');b.dataset.subdomain=sub.id;
+    const title=document.createElement('strong');title.textContent=sub.label;
+    const meta=document.createElement('small');meta.textContent=count+' kalıp';
+    b.append(title,meta);b.addEventListener('click',()=>{selectedPhraseSubdomain=sub.id;idx=null;render()});subGrid.appendChild(b);
+   });
+   if(!selectedPhraseSubdomain){$('phraseSubdomainHint').textContent='Bir alt konu seçtiğinde ilgili cümle kalıpları aşağıda listelenir.';list.replaceChildren();return;}
+   const sub=domain.subs.find(x=>x.id===selectedPhraseSubdomain);$('phraseSubdomainHint').textContent=sub.label+' · Bir cümle kalıbı seç.';
+   const rows=decks.phrases.map((card,index)=>({card,index})).filter(x=>phraseDomainFor(x.card)===domain.id&&phraseSubdomainFor(x.card,domain.id)===sub.id);
+   list.replaceChildren();
+   rows.forEach(({card,index})=>{
+    const b=document.createElement('button');b.type='button';b.className='phrase-pattern-card'+(idx===index?' selected':'');
+    const level=document.createElement('span');level.className='phrase-pattern-level';level.textContent='Günlük konuşma · '+(card.level||'A1–B1');
+    const title=document.createElement('strong');title.textContent=card.front;
+    const meaning=document.createElement('span');meaning.textContent=card.meaning||'';
+    const example=document.createElement('span');example.className='phrase-pattern-example';example.textContent=card.example||'';
+    b.append(level,title,meaning,example);b.addEventListener('click',()=>{idx=index;render();$('card').scrollIntoView({behavior:'smooth',block:'start'});});list.appendChild(b);
+   });
+  }
   function visibleCards(){
    const base=decks[deck];
    if(deck==='words'){
@@ -466,14 +576,14 @@
     return uniqueRows.map(x=>x.i);
    }
    if(deck==='phrases'){
-    const category=$('phraseCategoryFilter').value,level=$('dailyLevelFilter').value,verbGroup=$('phraseVerbSubgroupFilter').value;
-    const rows=base.map((c,i)=>({c,i})).filter(x=>(category==='all'||x.c.category===category)&&(level==='all'||x.c.level===level)&&(verbGroup==='all'||(verbGroup==='unassigned'&&!x.c.verbGroup)||x.c.verbGroup===verbGroup))
+    const q=norm($('phraseSearch').value.trim());
+    const rows=base.map((c,i)=>({c,i})).filter(x=>(!selectedPhraseDomain||(phraseDomainFor(x.c)===selectedPhraseDomain&&(!selectedPhraseSubdomain||phraseSubdomainFor(x.c,selectedPhraseDomain)===selectedPhraseSubdomain)))&&(!q||norm([x.c.front,x.c.meaning,x.c.example,x.c.translation,x.c.topic].join(' ')).includes(q)))
      .sort((a,b)=>window.LEXIS_SHARED_DB.levelRank(a.c.level)-window.LEXIS_SHARED_DB.levelRank(b.c.level)||a.i-b.i);
     return uniqueFrontRows(rows).map(x=>x.i);
    }
    if(deck==='structures'){
-    const category=$('structureCategoryFilter').value;
-    return base.map((c,i)=>({c,i})).filter(x=>category==='all'||x.c.structureCategory===category)
+    const category=$('structureCategoryFilter').value,q=norm($('structureSearch').value.trim());
+    return base.map((c,i)=>({c,i})).filter(x=>(category==='all'||x.c.structureCategory===category)&&(!q||norm([x.c.front,x.c.meaning,x.c.example,x.c.translation].join(' ')).includes(q)))
      .sort((a,b)=>window.LEXIS_SHARED_DB.levelRank(a.c.level)-window.LEXIS_SHARED_DB.levelRank(b.c.level)||a.i-b.i)
      .map(x=>x.i);
    }
@@ -494,7 +604,7 @@
    }
    return base.map((_,i)=>i);
   }
-  function render(){const base=decks[deck];renderTenseLesson();renderPronounLesson();visible=visibleCards();const picker=$('picker');picker.innerHTML='';visible.forEach(n=>{const o=document.createElement('option');o.value=String(n);o.textContent=(visible.indexOf(n)+1)+'. '+base[n].front;picker.appendChild(o)});picker.style.display=(deck!=='words'||$('cardSearch').value.trim())?'block':'none';if(!visible.length){$('front').textContent='Aramada kart bulunamadı';$('meaning').textContent='';$('example').textContent='';$('translation').textContent='';$('counter').textContent='0 / 0';$('learned').textContent='Öğrenilen: 0';$('progress').style.width='0';$('inner').classList.remove('flip');return}if(!visible.includes(idx))idx=visible[0];const pos=visible.indexOf(idx),c=base[idx],p=progress(),done=p[deck],learned=visible.filter(n=>done.includes(n)).length,isSentence=deck==='sentences',isPhrase=deck==='phrases',isCover=false;picker.value=String(idx);$('coverTitle').textContent=isCover?(c.meaning||'').split(' — ')[0]:'';$('coverTitle').style.display=isCover?'block':'none';$('coverTurkish').textContent=isCover?(tr[(c.meaning||'').split(' — ')[0]]||''):'';$('coverTurkish').style.display=isCover?'block':'none';$('front').textContent=c.front;$('audio').textContent=isCover?'🔊 Cümleyi dinle':'🔊 Dinle';$('backTitle').textContent='';let backMeaning=c.meaning||'';if(deck==='tenses')backMeaning=backMeaning.replace(/^(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple \(will\)|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous)\s*—\s*/,'');$('meaning').textContent=backMeaning;$('meaning').style.display=backMeaning?'block':'none';const exampleText=String(c.example||'').trim()||(/[.!?]/.test(c.front)?c.front:'');const translationText=String(c.translation||'').trim()||(/[.!?]/.test(c.front)?(c.meaning||''):'');$('example').textContent=exampleText;$('example').style.display=exampleText?'block':'none';const repeatedExample=(isSentence||isPhrase||deck==='tenses')&&norm(exampleText)===norm(c.front);$('exampleAudio').textContent=repeatedExample?'🔊 Cümleyi dinle':'🔊 Örneği dinle';$('translation').textContent=translationText;$('translation').style.display=translationText?'block':'none';$('counter').textContent=(pos+1)+' / '+(visible.length).toLocaleString('tr-TR');$('learned').textContent='Öğrenilen: '+learned;$('progress').style.width=(learned/visible.length*100)+'%';$('inner').classList.remove('flip');$('note').textContent=({words:'Kelimeler ve fiiller',pronouns:'Zamirler ve belirleyiciler',structures:'Günlük konuşma kalıpları',phrases:'Günlük ifadeler ve hazır kalıplar',sentences:'Günlük hayatta kullanılan tam cümleler'}[deck]||'Çalışma destesi')+' · '+visible.length.toLocaleString('tr-TR')+' kart. İlerleme bu cihazda saklanır.'}
+  function render(){const base=decks[deck];renderTenseLesson();renderPronounLesson();visible=visibleCards();const picker=$('picker');picker.innerHTML='';visible.forEach(n=>{const o=document.createElement('option');o.value=String(n);o.textContent=(visible.indexOf(n)+1)+'. '+base[n].front;picker.appendChild(o)});picker.style.display=(deck!=='words'||$('cardSearch').value.trim())?'block':'none';if(!visible.length){$('front').textContent='Aramada kart bulunamadı';$('meaning').textContent='';$('example').textContent='';$('translation').textContent='';$('counter').textContent='0 / 0';$('learned').textContent='Öğrenilen: 0';$('progress').style.width='0';$('inner').classList.remove('flip');return}if(!visible.includes(idx))idx=visible[0];const pos=visible.indexOf(idx),c=base[idx],p=progress(),done=p[deck],learned=visible.filter(n=>done.includes(n)).length,isSentence=deck==='sentences',isPhrase=deck==='phrases',isCover=false;picker.value=String(idx);$('coverTitle').textContent=isCover?(c.meaning||'').split(' — ')[0]:'';$('coverTitle').style.display=isCover?'block':'none';$('coverTurkish').textContent=isCover?(tr[(c.meaning||'').split(' — ')[0]]||''):'';$('coverTurkish').style.display=isCover?'block':'none';$('front').textContent=c.front;$('audio').textContent=isCover?'🔊 Cümleyi dinle':'🔊 Dinle';$('backTitle').textContent='';let backMeaning=c.meaning||'';if(deck==='tenses')backMeaning=backMeaning.replace(/^(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple \(will\)|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous)\s*—\s*/,'');$('meaning').textContent=backMeaning;$('meaning').style.display=backMeaning?'block':'none';const exampleText=String(c.example||'').trim()||(/[.!?]/.test(c.front)?c.front:'');const translationText=String(c.translation||'').trim()||(/[.!?]/.test(c.front)?(c.meaning||''):'');$('example').textContent=exampleText;$('example').style.display=exampleText?'block':'none';const repeatedExample=(isSentence||isPhrase||deck==='tenses')&&norm(exampleText)===norm(c.front);$('exampleAudio').textContent=repeatedExample?'🔊 Cümleyi dinle':'🔊 Örneği dinle';$('translation').textContent=translationText;$('translation').style.display=translationText?'block':'none';$('translationToggle').style.display=(deck==='structures'||deck==='phrases')&&translationText?'block':'none';$('translationToggle').textContent='Türkçeyi gizle';$('translationToggle').setAttribute('aria-expanded','true');$('translation').hidden=false;$('counter').textContent=(pos+1)+' / '+(visible.length).toLocaleString('tr-TR');$('learned').textContent='Öğrenilen: '+learned;$('progress').style.width=(learned/visible.length*100)+'%';$('inner').classList.remove('flip');renderPhraseWorkspace();$('note').textContent=({words:'Kelimeler ve fiiller',pronouns:'Zamirler ve belirleyiciler',structures:'Cümle yapıları ve iletişim kalıpları',phrases:'Günlük konuşma kalıpları',sentences:'Günlük hayatta kullanılan tam cümleler'}[deck]||'Çalışma destesi')+' · '+visible.length.toLocaleString('tr-TR')+' kart. İlerleme bu cihazda saklanır.'}
   function move(step){if(!visible.length)return;let p=visible.indexOf(idx);if(p<0)p=0;idx=visible[(p+step+visible.length)%visible.length];render()}
   function chooseEnglishVoice(){return window.LINGUA_SPEECH?window.LINGUA_SPEECH.americanVoice():null}let cardSpeechRun=0,activeCardSpeechButton=null;function stopCardSpeech(){cardSpeechRun++;if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.cancel();else if('speechSynthesis'in window)window.speechSynthesis.cancel();if(activeCardSpeechButton){activeCardSpeechButton.textContent=activeCardSpeechButton.dataset.idleLabel||'🔊 Dinle';activeCardSpeechButton=null;}}function say(text,button){if(!('speechSynthesis'in window))return;if(activeCardSpeechButton===button){stopCardSpeech();return;}stopCardSpeech();const run=++cardSpeechRun;const idle=button.dataset.idleLabel||button.textContent;button.dataset.idleLabel=idle;activeCardSpeechButton=button;button.textContent='Durdur';const parts=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];let i=0;function next(){if(run!==cardSpeechRun||i>=parts.length)return;const part=parts[i++].trim();if(!part){next();return;}const u=window.LINGUA_SPEECH?window.LINGUA_SPEECH.create(part,{rate:.94}):new SpeechSynthesisUtterance(part);u.lang='en-US';u.rate=.94;u.pitch=1;u.onend=()=>{if(run===cardSpeechRun){if(i<parts.length)setTimeout(next,650);else{button.textContent=idle;activeCardSpeechButton=null;}}};u.onerror=()=>{if(run===cardSpeechRun){button.textContent=idle;activeCardSpeechButton=null;}};window.LINGUA_SPEECH?window.LINGUA_SPEECH.speak(u):window.speechSynthesis.speak(u)}next()}
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
@@ -512,7 +622,7 @@
   $('semanticFilterGroupsToggle').addEventListener('click',()=>{semanticGroupsExpanded=!semanticGroupsExpanded;renderSemanticFilterGroups()});
   $('semanticFilterGroups').addEventListener('change',e=>{if(!e.target.matches('input[type="checkbox"]'))return;const value=e.target.value;if(e.target.checked)selectedSemanticGroups.add(value);else selectedSemanticGroups.delete(value);idx=null;render()});
   $('semanticFilterClear').addEventListener('click',()=>{$('semanticFilterType').value='all';selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
-  $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
+  $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseDomainGrid').addEventListener('click',e=>{const b=e.target.closest('[data-domain]');if(!b)return;selectedPhraseDomain=b.dataset.domain;selectedPhraseSubdomain='';idx=null;render()});$('phrasePurposeBack').addEventListener('click',()=>{selectedPhraseDomain='';selectedPhraseSubdomain='';idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('structureSearch').addEventListener('input',()=>{idx=null;render()});$('phraseSearch').addEventListener('input',()=>{idx=null;render()});$('translationToggle').addEventListener('click',e=>{e.preventDefault();const hidden=!$('translation').hidden;$('translation').hidden=hidden;$('translationToggle').textContent=hidden?'Türkçeyi göster':'Türkçeyi gizle';$('translationToggle').setAttribute('aria-expanded',String(!hidden));});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');
   function flipCardFace(){
