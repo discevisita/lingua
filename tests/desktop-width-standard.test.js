@@ -11,7 +11,7 @@ test("desktop workspaces expand their previous maximum widths by 25 percent", ()
   assert.match(css, /--lingua-desktop-home-width:\s*1475px/); // 1180 × 1.25
   assert.match(css, /--lingua-desktop-pathway-width:\s*1475px/); // 1180 × 1.25
   assert.match(css, /--lingua-desktop-context-width:\s*1400px/); // 1120 × 1.25
-  assert.match(css, /--lingua-desktop-lexis-width:\s*1475px/); // 620 × 1.25
+  assert.match(css, /--lingua-desktop-lexis-width:\s*1475px/); // same 1475px outer width as the homepage
 });
 
 test("desktop module logos and primary workspaces share the same width token", () => {
