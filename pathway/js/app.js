@@ -1218,7 +1218,8 @@ function renderTenseStudyView(){
 function pathwayTenseMove(step){const visible=pathwayTenseVisibleCards();if(!visible.length)return;pathwayTenseIndex=(pathwayTenseIndex+step+visible.length)%visible.length;pathwayTenseFlipped=false;pathwayTenseRender();}
 function pathwayTenseMark(status){const card=pathwayTenseVisibleCards()[pathwayTenseIndex];if(!card)return;pathwayTenseProgress[pathwayTenseCardKey(card)]=status;pathwayTenseSaveProgress();pathwayTenseMove(1);}
 
-pathwayTenseLoadProgress();\nfunction syncPathwayViewState(){
+pathwayTenseLoadProgress();
+function syncPathwayViewState(){
  document.body.classList.toggle("is-lesson-view",!!activeLesson);
  document.body.classList.toggle("is-level-list-view",!!(selectedLevel||selectedTenseLibrary)&&!activeLesson);
  document.body.classList.toggle("is-pathway-home-view",!selectedLevel&&!selectedTenseLibrary&&!activeLesson);
@@ -1231,7 +1232,11 @@ function renderCourses(){
  const levelOrder=["A1","A2","B1","B2"];
  
  
- if(selectedTenseLibrary){\n  pathwayTenseRender();\n  return;\n }\n if(!selectedLevel){
+ if(selectedTenseLibrary){
+  renderTenseStudyView();
+  return;
+ }
+ if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level);
    const content=level==="A1"
