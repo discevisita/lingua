@@ -15,3 +15,20 @@ test("Context Previous/Next changes the story and never focuses the native story
   assert.match(source, /\$\("nextReadTop"\)\.onclick=\(\)=>navigateStory\(1\)/);
   assert.match(source, /picker\.onchange=\(\)=>\{stopStoryPlayback\(\);state\.read=Number\(picker\.value\)/);
 });
+
+test("Context navigation scroll helper does not reference an out-of-scope picker or activate its native menu", () => {
+  const helper = source.slice(source.indexOf("function scrollContextPageToStart()"), source.indexOf("function navigateStory(delta)"));
+  assert.match(helper, /document\.scrollingElement/);
+  assert.match(helper, /window\.scrollTo\(0,0\)/);
+  assert.match(helper, /picker\.value=String\(state\.read\)/);
+  assert.doesNotMatch(helper, /picker\.focus|picker\.click|\.showPicker\(/);
+  assert.doesNotMatch(helper, /let node=picker|const node=picker/);
+});
+
+test("Context deploy uses a new app script and service-worker cache version", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../context/index.html"), "utf8");
+  const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
+  assert.match(html, /\.\/js\/app\.js\?v=22/);
+  assert.match(sw, /lingua-platform-v339/);
+  assert.match(sw, /\.\/context\/js\/app\.js\?v=22/);
+});
