@@ -4264,7 +4264,9 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  const shared=read("shared/data/language-data.js");
  assert.match(app,/function pathwayTenseSourceCards\(\)/);
  assert.match(app,/decks\?\.sentences/);
- assert.match(app,/PATHWAY_TENSE_NAMES\.includes\(String\(card\.meaning\|\|""\)\.split\(" — "\)\[0\]\)/);\n assert.match(app,/Array\.isArray\(window\.TENSE_LESSONS\)\?window\.TENSE_LESSONS:\[\]/);\n assert.doesNotMatch(app,/PATHWAY_TENSE_LESSONS|openTenseLesson|tenseLessonTargets/);
+ assert.match(app,/PATHWAY_TENSE_NAMES\.includes\(String\(card\.meaning\|\|""\)\.split\(" — "\)\[0\]\)/);
+ assert.match(app,/Array\.isArray\(window\.TENSE_LESSONS\)\?window\.TENSE_LESSONS:\[\]/);
+ assert.doesNotMatch(app,/PATHWAY_TENSE_LESSONS|openTenseLesson|tenseLessonTargets/);
  assert.match(app,/function pathwayTenseExplanationHtml/);
  assert.match(app,/function pathwayTenseRender/);
  assert.ok(app.includes("renderTenseStudyView();"));
@@ -4274,12 +4276,15 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.match(app,/data-tense-unknown/);
  assert.match(app,/pathway-tense-study-progress-v1/);
  assert.match(app,/pathwayTenseRender\(\);/);
- assert.ok(css.includes(".tense-study-explanation"));\n assert.ok(!css.includes(".tense-lesson-window"));
+ assert.ok(css.includes(".tense-study-explanation"));
+ assert.ok(!css.includes(".tense-lesson-window"));
  assert.ok(css.includes(".tense-study-flashcard"));
  assert.ok(css.includes("#courseGrid.level-view > .tense-study-shell"));
  assert.ok(css.includes("overflow-wrap:anywhere"));
  assert.ok(html.includes("app-current.css?v=39"));
- assert.ok(html.includes("app.js?v=125"));\n assert.ok(!html.includes("tense-lessons.js"));\n assert.ok(!read("sw.js").includes("tense-lessons.js"));
+ assert.ok(html.includes("app.js?v=125"));
+ assert.ok(!html.includes("tense-lessons.js"));
+ assert.ok(!read("sw.js").includes("tense-lessons.js"));
  assert.ok(shared.includes("window.DECKS={"));
  const tenseCardCount=(shared.match(/"meaning":"(?:Simple Present|Present Continuous|Simple Past|Past Continuous|Present Perfect|Present Perfect Continuous|Past Perfect|Past Perfect Continuous|Future Simple.{0,8}|Be going to|Future Continuous|Future Perfect|Future Perfect Continuous) —/g)||[]).length;
  assert.equal(tenseCardCount,630);
