@@ -4279,6 +4279,8 @@ test("Pathway carries an independent exact copy of all 13 original Lexis tense l
   assert.deepEqual(copied, original, "Pathway lesson records must be an exact copy of Lexis records");
   assert.match(app, /function openPathwayTenseLesson\(name\)/);
   assert.match(app, /window\.PATHWAY_TENSE_LESSONS/);
+  assert.match(app, /const tenseItems=Array\.isArray\(window\.PATHWAY_TENSE_LESSONS\)/);
+  assert.doesNotMatch(app, /const tenseItems=Array\.isArray\(window\.TENSE_LESSONS\)/);
   assert.match(app, /openPathwayTenseLesson\(tense\.dataset\.tenseLesson\)/);
   assert.doesNotMatch(app, /if\(target\)openLesson\(target\.id\)/);
   assert.match(html, /tense-lessons\.js\?v=1/);
