@@ -102,7 +102,8 @@ test("all six Lexis desktop decks preserve the same card and control positions",
   assert.match(css, /grid-template-columns:minmax\(235px,\.78fr\) minmax\(0,1\.72fr\) minmax\(300px,1fr\)/);
   assert.match(css, /\.module-shell > \.card[\s\S]*?grid-column:3!important[\s\S]*?height:clamp\(250px,35vh,350px\)!important/);
   assert.match(css, /\.module-shell > \.nav,[\s\S]*?\.module-shell > \.actions[\s\S]*?grid-column:3!important[\s\S]*?grid-row:1!important/);
-  for (const id of ["wordSearchPanel","structureCategoryFilter","pronounTypeFilter","pronounLesson","pronounReference","dailyLevelFilter","phraseCategoryFilter","phraseVerbSubgroupFilter","tenseFilter","tenseLesson","sentenceTopicFilter","sentenceSearch"]) {
+  assert.match(css, /\.word-search-panel[\s\S]*?grid-column:2!important/);
+  for (const id of ["structureCategoryFilter","pronounTypeFilter","pronounLesson","pronounReference","dailyLevelFilter","phraseCategoryFilter","phraseVerbSubgroupFilter","tenseFilter","tenseLesson","sentenceTopicFilter","sentenceSearch"]) {
     assert.match(css, new RegExp("#" + id + "[\\s\\S]*?grid-column:2!important"));
   }
 });
