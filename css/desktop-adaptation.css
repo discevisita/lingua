@@ -718,3 +718,12 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     grid-area:note!important;
   }
 }
+
+
+/* Resolve simultaneous deck-specific panels into their own middle-column rows. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell > #pronounReference { grid-area:reference!important; }
+  html body.lexis-page > .module-shell > #pronounLesson,
+  html body.lexis-page > .module-shell > #tenseLesson { grid-area:lesson!important; }
+  html body.lexis-page > .module-shell > #sentenceSearch { grid-area:sentenceSearch!important; }
+}
