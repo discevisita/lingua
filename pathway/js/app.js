@@ -1526,6 +1526,52 @@ function buildB1B2LessonContent(l){
  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml);
 }
 
+
+function openTenseLesson(name){
+ const source=(Array.isArray(window.TENSE_LESSONS)?window.TENSE_LESSONS:[]).find(item=>item.name===name);
+ if(!source)return;
+ const target=tenseLessonTargets[name];
+ const linked=target?lessons.find(item=>item.id===target.id):null;
+ const esc=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const examples=String(source.examples||"").split(/\r?\n/).map(line=>{
+  const at=line.indexOf(" — ");
+  return at>=0?[line.slice(0,at).trim(),line.slice(at+3).trim()]:[line.trim(),""];
+ }).filter(pair=>pair[0]);
+ const exampleHtml=examples.map((pair,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+esc(pair[0])+' <button type="button" class="speak-button" data-speak="'+esc(pair[0])+'" aria-label="İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+esc(pair[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
+ const quiz=linked?getLessonQuiz(linked).slice(0,5):[];
+ const quizHtml=quiz.length?quiz.map((q,i)=>'<div class="q" data-tense-q="'+i+'" role="group"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.opts.map((option,j)=>'<button type="button" class="option" data-tense-answer="'+j+'" aria-pressed="false">'+esc(option)+'</button>').join("")+'<div class="feedback" data-tense-feedback></div></div>').join(""):'<p class="lesson-window-intro">Bu konu için ayrı bir değerlendirme bankası henüz tanımlanmamış.</p>';
+ $("courseGrid").style.display="none";
+ const panel=$("lessonDetail");panel.style.display="block";panel.classList.add("open");
+ activeLesson="tense:"+name;syncPathwayViewState();
+ const sections=[
+  ["Konu Anlatımı",'<h4>'+esc(source.name)+'</h4><h5>Ne zaman kullanılır?</h5><p>'+esc(source.usage)+'</p><h5>Cümle formülleri</h5><p class="formula">'+esc(source.forms).replace(/\n/g,"<br>")+'</p><h5>Sık kullanılan zaman ifadeleri</h5><p>'+esc(source.markers)+'</p><h5>Dikkat edilmesi gereken nokta</h5><p>'+esc(source.note)+'</p><h5>Karıştırılan zamanla farkı</h5><p>'+esc(source.contrast)+'</p>'],
+  ["Örnekler",exampleHtml],
+  ["Ders Sonu Testi",quizHtml+'<div class="quiz-actions"><button type="button" class="btn primary" data-tense-check>Testi değerlendir</button><div class="feedback" data-tense-result aria-live="polite"></div></div>']
+ ];
+ panel.innerHTML='<button type="button" class="lesson-return top" data-pathway-return aria-label="Tüm Zamanlara dön"><span class="return-copy">← Tüm Zamanlara dön</span><span class="lesson-return-code">'+(target?target.level:"")+'</span></button>'+sections.map((section,i)=>'<section class="inner-study-window '+(i===0?'lesson-explanation-window':i===1?'lesson-examples-window':'quiz')+'"><h3>'+section[0]+'</h3>'+section[1]+'</section>').join("");
+ panel.scrollTop=0;
+ panel.querySelectorAll("[data-tense-answer]").forEach(button=>button.addEventListener("click",()=>{
+  const group=button.closest("[data-tense-q]");
+  group.querySelectorAll("[data-tense-answer]").forEach(option=>{option.classList.toggle("selected",option===button);option.setAttribute("aria-pressed",String(option===button));});
+ }));
+ const check=panel.querySelector("[data-tense-check]");
+ if(check)check.addEventListener("click",()=>{
+  let correct=0,answered=0;
+  quiz.forEach((q,i)=>{
+   const group=panel.querySelector('[data-tense-q="'+i+'"]');
+   const selected=group?.querySelector(".option.selected");
+   const feedback=group?.querySelector("[data-tense-feedback]");
+   if(!selected){if(feedback)feedback.textContent="Boş bırakıldı.";return;}
+   answered++;
+   const ok=Number(selected.dataset.tenseAnswer)===Number(q.a);
+   if(ok)correct++;
+   if(feedback)feedback.textContent=ok?"Doğru.":("Doğru cevap: "+q.opts[q.a]+". "+q.why);
+  });
+  const result=panel.querySelector("[data-tense-result]");
+  if(result)result.textContent="Doğru: "+correct+" / "+quiz.length+" · Yanıtlanan: "+answered;
+ });
+}
+
 function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
  const levelLessons=lessons.filter(x=>x.level===l.level);
@@ -1705,7 +1751,7 @@ $("courseGrid").addEventListener("click",e=>{
  const tenseLibrary=e.target.closest("[data-tense-library]");
  if(tenseLibrary){selectedTenseLibrary=true;selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}
  const tense=e.target.closest("[data-tense-lesson]");
- if(tense){const target=tenseLessonTargets[tense.dataset.tenseLesson];if(target)openLesson(target.id);return;}
+ if(tense){openTenseLesson(tense.dataset.tenseLesson);return;}
  const back=e.target.closest("[data-pathway-levels]");
  if(back){e.preventDefault();selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}
  const level=e.target.closest("[data-level]");
