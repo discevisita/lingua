@@ -42,7 +42,7 @@ test("all entry points load the refreshed desktop stylesheet and service worker 
     assert.match(read(file), /desktop-adaptation\.css\?v=24/, file);
   }
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v\\d+/);
+  assert.match(sw, /lingua-platform-v\d+/);
   assert.match(sw, /desktop-adaptation\.css\?v=24/);
   assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=24/);
 });
