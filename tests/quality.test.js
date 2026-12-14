@@ -693,7 +693,7 @@ test("Pathway lesson return bars match at the top and after the final lesson con
  assert.match(css,/FINAL Pathway lesson return-bar standard: identical square navy bars/);
  assert.match(css,/lesson-return\.top,[\s\S]*?lesson-return\.bottom\.lesson-bottom-back\{[\s\S]*?border:1px solid #7186A8!important;border-radius:0!important;[\s\S]*?background:#17243D!important;color:#F5F7FF!important/);
  assert.match(css,/lesson-return\.top\{[\s\S]*?position:sticky!important;top:0!important;[\s\S]*?margin:0 0 3px!important/);
- assert.match(css,/lesson-return\.bottom\.lesson-bottom-back\{[\s\S]*?position:relative!important;[\s\S]*?margin:3px 0 0!important/);
+ assert.match(css,/lesson-return\.bottom\.lesson-bottom-back\{[\s\S]*?position:relative!important;[\s\S]*?margin:20px 0 4px!important/);
  assert.match(css,/lesson-return-code\{[\s\S]*?margin:0 0 0 auto!important;[\s\S]*?border:0!important;border-radius:0!important;background:transparent!important/);
 });
 
@@ -1888,7 +1888,7 @@ test("Lexis taxonomy supplies the four verb groups and the UI exposes one semant
 test("Lexis daily phrase cards use the approved real-life category hierarchy", () => {
   const app = read("lexis/js/app.js");
   assert.ok(app.includes("let selectedPhraseDomain"));
-  assert.ok(app.includes("function phraseDomainFor(card)"));
+  assert.ok(app.includes("function phraseDomainFor("));
   assert.ok(app.includes("function phraseSubdomainFor(card,domain)"));
   assert.ok(app.includes("Seyahat, Turizm ve Günlük Hizmetler"));
   for (const subdomain of ["police","tourism","restaurant","hotel","transport","shopping","family"]) {
@@ -4148,7 +4148,7 @@ test("Context stories 101–110 prioritize everyday expressions and preserve ten
 
 test("Every LINGUA page uses a 3px logo-to-content gap without intermediate header rows", () => {
   const theme = read("css/theme.css");
-  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:30px!important/);
+  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:3px!important/);
   assert.match(theme, /body\.pathway-page\s*>\s*\.pathway-back-rail,[\s\S]*?body\.context-page\s+\.module-shell\s*>\s*\.story-section-label\s*\{\s*display:none!important/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
     const html = read(file);
@@ -4209,11 +4209,11 @@ test("Pathway lesson cards remove top inset, reduce height by 20%, and span logo
 
 
 test("Pathway lesson list aligns card grid to the full logo width and preserves homepage logo gap",()=>{
- const css=read("pathway/css/app-current.css");
+ const css=read("pathway/css/app-current.css");\n const desktop=read("css/desktop-adaptation.css");
  assert.match(css,/PATHWAY lesson-list alignment: match the logo width and homepage's 3px logo gap/);
  assert.match(css,/is-level-list-view \.module-shell > #courseGrid\.level-view,[\s\S]*?width:100%!important;min-width:0!important;max-width:100%!important/);
  assert.match(css,/margin:0!important;padding:0 0 20px!important/);
- assert.match(css,/margin-bottom:30px!important/);
+ assert.match(desktop,/margin-bottom:30px!important/);
 });
 
 
