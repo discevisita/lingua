@@ -6,19 +6,14 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-test("Context previous and next story buttons reset the module scroll area to its top", () => {
+test("Context previous and next story buttons return the visible story selector to the top", () => {
   const source = read("context/js/app.js");
-  assert.match(source, /function navigateStory\(delta\)/);
-  assert.match(source, /const scrollArea=document\.querySelector\("body\.module-page \.module-shell"\)/);
-  assert.match(source, /scrollArea\.scrollTop=0/);
-  assert.match(source, /scrollArea\.scrollTo\(\{top:0,left:0,behavior:"smooth"\}\)/);
-  assert.match(source, /requestAnimationFrame\(\(\)=>\{scrollArea\.scrollTop=0;\}\)/);
-  assert.match(source, /\$\("prevRead"\)\.onclick=\(\)=>navigateStory\(-1\)/);
-  assert.match(source, /\$\("nextRead"\)\.onclick=\(\)=>navigateStory\(1\)/);
-  assert.match(source, /\$\("prevReadTop"\)\.onclick=\(\)=>navigateStory\(-1\)/);
-  assert.match(source, /\$\("nextReadTop"\)\.onclick=\(\)=>navigateStory\(1\)/);
+  assert.match(source, /function navigateStory\\(delta\\)/);
+  assert.match(source, /const scrollArea=document\\.querySelector\\("body\\.module-page \\.module-shell"\\)/);
+  assert.match(source, /scrollArea\\.scrollTop=0/);
+  assert.match(source, /picker\\.scrollIntoView\\(\\{block:"start",inline:"nearest",behavior:"auto"\\}\\)/);
+  assert.match(source, /requestAnimationFrame\\(\\(\\)=>\\{/);
+  for (const [id, delta] of [["prevRead",-1],["nextRead",1],["prevReadTop",-1],["nextReadTop",1]]) {
+    assert.ok(source.includes('$("' + id + '").onclick=()=>navigateStory(' + delta + ')'));
+  }
 });
-
-// Regression coverage is shared by desktop and mobile because both use the same module scroll root.
-
-// Keep this assertion file version-independent for cache-only releases.
