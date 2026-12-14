@@ -4227,7 +4227,7 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const html=read("pathway/index.html");
  const sw=read("sw.js");
  assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:3px!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=15"));
- assert.ok(sw.includes("lingua-platform-v327"));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=15"));
+ assert.ok(html.includes("desktop-adaptation.css?v=16"));
+ assert.ok(sw.includes("lingua-platform-v328"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=16"));
 });
