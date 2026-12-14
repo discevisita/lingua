@@ -4283,3 +4283,45 @@ test("Pathway renders the original 13 Lexis tense lessons as independent lessons
   assert.match(app, /openTenseLesson\(tense\.dataset\.tenseLesson\)/);
   assert.doesNotMatch(app, /if\(tense\)\{const target=tenseLessonTargets\[tense\.dataset\.tenseLesson\];if\(target\)openLesson\(target\.id\)/);
 });
+
+
+test("Pathway uses an exact independent copy of Lexis's 13 tense lessons", () => {
+  const originalSource = read("shared/data/language-data.js");
+  const copiedSource = read("pathway/js/tense-lessons.js");
+  const app = read("pathway/js/app.js");
+  const html = read("pathway/index.html");
+  const sw = read("sw.js");
+  const lexisIndex = read("lexis/index.html");
+  const lexisApp = read("lexis/js/app.js");
+  const extract = (source, marker) => {
+    const markerAt = source.indexOf(marker);
+    assert.ok(markerAt >= 0, "Missing data assignment: " + marker);
+    const start = source.indexOf("[", markerAt);
+    let depth = 0, inString = false, escaped = false;
+    for (let i = start; i < source.length; i++) {
+      const ch = source[i];
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (ch.charCodeAt(0) === 92) escaped = true;
+        else if (ch === '"') inString = false;
+      } else {
+        if (ch === '"') inString = true;
+        else if (ch === "[") depth++;
+        else if (ch === "]" && --depth === 0) return JSON.parse(source.slice(start, i + 1));
+      }
+    }
+    throw new Error("Unclosed tense lesson array");
+  };
+  const original = extract(originalSource, "window.TENSE_LESSONS =");
+  const copied = extract(copiedSource, "window.PATHWAY_TENSE_LESSONS =");
+  assert.equal(original.length, 13);
+  assert.deepEqual(copied, original, "Pathway content must exactly match the original Lexis lessons");
+  assert.match(lexisIndex, /data-deck="tenses"/);
+  assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
+  assert.match(app, /const tenseItems=Array\.isArray\(window\.PATHWAY_TENSE_LESSONS\)/);
+  assert.match(app, /function openTenseLesson\(name\)/);
+  assert.match(app, /window\.PATHWAY_TENSE_LESSONS/);
+  assert.doesNotMatch(app, /window\.TENSE_LESSONS/);
+  assert.match(html, /tense-lessons\.js\?v=1/);
+  assert.match(sw, /tense-lessons\.js\?v=1/);
+});
