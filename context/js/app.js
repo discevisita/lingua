@@ -206,21 +206,16 @@ function navigateStory(delta){
  renderStory();
  const picker=$("storyPicker");
  if(picker)picker.value=String(state.read);
- // The module shell is the actual scroll container on both desktop and mobile.
- // The decorative .story-section-label is hidden by the shared theme, so target
- // the visible story picker at the beginning of the reading panel instead.
+ // Return the actual scrollable workspace to its absolute beginning.
+ // The story picker is the first visible control inside this scroll container.
  const scrollArea=document.querySelector("body.module-page .module-shell");
- const storyStart=$("storyPicker")||$("readTitle");
- if(scrollArea&&storyStart){
-  const offset=storyStart.getBoundingClientRect().top-scrollArea.getBoundingClientRect().top;
-  const target=scrollArea.scrollTop+offset-8;
-  scrollArea.scrollTo({top:Math.max(0,target),behavior:"smooth"});
+ if(scrollArea){
+  scrollArea.scrollTop=0;
+  scrollArea.scrollTo({top:0,left:0,behavior:"smooth"});
+  requestAnimationFrame(()=>{scrollArea.scrollTop=0;});
+ } else {
+  window.scrollTo({top:0,left:0,behavior:"smooth"});
  }
-}
-$("prevRead").onclick=()=>navigateStory(-1);
-$("nextRead").onclick=()=>navigateStory(1);
-$("prevReadTop").onclick=()=>navigateStory(-1);
-$("nextReadTop").onclick=()=>navigateStory(1);
 renderRead();
 
 })();
