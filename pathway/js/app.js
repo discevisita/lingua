@@ -1161,12 +1161,27 @@ for(const [index,lesson] of b1TopicLessons.entries()){
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
 function renderBars(){const skills=["grammar","vocabulary","reading","listening","speaking","writing"];const vals=skills.map(s=>{const done=Object.values(progress).filter(p=>p.completed&&p.skills&&p.skills.includes(s)).length;return Math.min(100,done*25)});$("skillBars").innerHTML=skills.map((s,i)=>'<div class="barline"><span>'+labels[s]+'</span><div class="track"><i style="width:'+vals[i]+'%"></i></div><b>'+vals[i]+'%</b></div>').join("");const levels=["A1","A2","B1","B2"];$("levelBars").innerHTML=levels.map(l=>{const total=lessons.filter(x=>x.level===l).length,done=lessons.filter(x=>x.level===l&&progress[x.id]?.completed).length;return '<div class="barline"><span>'+l+'</span><div class="track"><i style="width:'+(total?done/total*100:0)+'%"></i></div><b>'+done+'/'+total+'</b></div>'}).join("");const completed=lessons.filter(x=>progress[x.id]?.completed).length,pct=Math.round(completed/lessons.length*100),scores=Object.values(progress).filter(p=>typeof p.score==="number").map(p=>p.score);$("doneCount").textContent=completed;$("totalCount").textContent=lessons.length;$("overallScore").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—";$("statusText").textContent=completed===0?"Başlangıç":completed===lessons.length?"Tamamlandı":"Devam ediyor";$("progressPct").textContent=pct+"%";$("progressRing").style.background="conic-gradient(var(--green) "+pct*3.6+"deg,#33445d 0deg)";$("progressCaption").textContent=completed+" / "+lessons.length+" ders tamamlandı. Küçük ama düzenli adımlarla ilerle."}
-let selectedLevel=null,selectedUnit=null;
+const tenseLessonTargets={
+ "Simple Present":{id:"a1-01",level:"A1"},
+ "Present Continuous":{id:"a1-02",level:"A1"},
+ "Simple Past":{id:"a1-04",level:"A1"},
+ "Past Continuous":{id:"a2-05",level:"A2"},
+ "Present Perfect":{id:"a2p-01",level:"A2"},
+ "Present Perfect Continuous":{id:"b1-06",level:"B1"},
+ "Past Perfect":{id:"b2-02",level:"B2"},
+ "Past Perfect Continuous":{id:"b2-02",level:"B2"},
+ "Future Simple (will)":{id:"a2-06",level:"A2"},
+ "Be going to":{id:"a2-01",level:"A2"},
+ "Future Continuous":{id:"b2-04",level:"B2"},
+ "Future Perfect":{id:"b2-04",level:"B2"},
+ "Future Perfect Continuous":{id:"b2-04",level:"B2"}
+};
+let selectedLevel=null,selectedUnit=null,selectedTenseLibrary=false;
 function syncPathwayViewState(){
  document.body.classList.toggle("is-lesson-view",!!activeLesson);
- document.body.classList.toggle("is-level-list-view",!!selectedLevel&&!activeLesson);
- document.body.classList.toggle("is-pathway-home-view",!selectedLevel&&!activeLesson);
- $("courseGrid").classList.toggle("level-view",!!selectedLevel&&!activeLesson);
+ document.body.classList.toggle("is-level-list-view",!!(selectedLevel||selectedTenseLibrary)&&!activeLesson);
+ document.body.classList.toggle("is-pathway-home-view",!selectedLevel&&!selectedTenseLibrary&&!activeLesson);
+ $("courseGrid").classList.toggle("level-view",!!(selectedLevel||selectedTenseLibrary)&&!activeLesson);
 }
 function renderCourses(){
  const grid=$("courseGrid");
@@ -1175,6 +1190,17 @@ function renderCourses(){
  const levelOrder=["A1","A2","B1","B2"];
  
  
+ if(selectedTenseLibrary){
+  const tenseItems=Array.isArray(window.TENSE_LESSONS)?window.TENSE_LESSONS:[];
+  $("courseGrid").innerHTML='<button type="button" class="lesson-return pathway-level-return" data-pathway-home aria-label="PATHWAY ana ekrana dön"><span class="return-copy">← PATHWAY ana ekranı</span></button>'+
+   tenseItems.map((item,i)=>{
+    const target=tenseLessonTargets[item.name];
+    const level=target?target.level:"";
+    return '<button type="button" class="lesson-card lesson-button tense-library-item" data-tense-lesson="'+item.name.replace(/"/g,"&quot;")+'" '+(target?'':'disabled')+'><div class="lesson-top"><span class="pill">'+level+'</span><span class="lesson-number">'+String(i+1).padStart(2,"0")+'</span></div><h3>'+item.name+'</h3><p>'+item.usage+'</p><span class="level-count">İlgili derse git →</span></button>';
+   }).join("");
+  grid.scrollTop=0;
+  return;
+ }
  if(!selectedLevel){
   $("courseGrid").innerHTML=levelOrder.map(level=>{
    const group=lessons.filter(l=>l.level===level);
@@ -1186,7 +1212,7 @@ function renderCourses(){
     ?{title:"Orta (Intermediate)",description:"Daha karmaşık konular, detaylı anlatım ve akıcı iletişim."}
     :{title:"Orta Üstü (Upper-Intermediate)",description:"İleri düzey konular, daha doğal ve akıcı İngilizce kullanımı."};
    return '<button type="button" class="lesson-card lesson-button level-card" data-level="'+level+'"><span class="level-card-code">'+level+'</span><span class="level-card-content"><strong class="level-card-title">'+content.title+'</strong><span class="level-description">'+content.description+'</span></span><span class="level-count">'+group.length+' Ders</span></button>';
-  }).join("");
+  }).join("")+'<button type="button" class="lesson-card lesson-button tense-library-card" data-tense-library><span class="level-card-code">A1–B2</span><span class="level-card-content"><strong class="level-card-title">Zamanlar ve Gelecek Yapıları</strong><span class="level-description">13 zaman yapısını sırayla çalış; her başlık mevcut PATHWAY dersine ve testine bağlanır.</span></span><span class="level-count">13 konu →</span></button>';
   return;
  }
  const group=lessons.map((l,i)=>({l,i})).filter(x=>x.l.level===selectedLevel);
@@ -1673,7 +1699,19 @@ function checkQuiz(l){
  renderCourses();
 }
 $("lessonDetail").addEventListener("click",e=>{const back=e.target.closest("[data-pathway-return]");if(back){e.preventDefault();closeLesson();}});
-$("courseGrid").addEventListener("click",e=>{const back=e.target.closest("[data-pathway-levels]");if(back){e.preventDefault();selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}const level=e.target.closest("[data-level]");if(level){selectedLevel=level.dataset.level;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open)});
+$("courseGrid").addEventListener("click",e=>{
+ const home=e.target.closest("[data-pathway-home]");
+ if(home){e.preventDefault();selectedTenseLibrary=false;selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}
+ const tenseLibrary=e.target.closest("[data-tense-library]");
+ if(tenseLibrary){selectedTenseLibrary=true;selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}
+ const tense=e.target.closest("[data-tense-lesson]");
+ if(tense){const target=tenseLessonTargets[tense.dataset.tenseLesson];if(target)openLesson(target.id);return;}
+ const back=e.target.closest("[data-pathway-levels]");
+ if(back){e.preventDefault();selectedLevel=null;selectedUnit=null;renderCourses();$("courseGrid").scrollTop=0;return;}
+ const level=e.target.closest("[data-level]");
+ if(level){selectedLevel=level.dataset.level;selectedTenseLibrary=false;selectedUnit=null;const grid=$("courseGrid");grid.scrollTop=0;renderCourses();grid.scrollTop=0;return;}
+ const b=e.target.closest("[data-open]");if(b)openLesson(b.dataset.open);
+});
 
 // Capture translation-button clicks before nested lesson controls can intercept them.
 $("lessonDetail").addEventListener("click",e=>{
