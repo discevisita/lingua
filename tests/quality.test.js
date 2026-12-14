@@ -3575,7 +3575,7 @@ test("Context story navigation labels are consistent and jump back to story star
  assert.ok(html.includes('id="nextRead">Next Story</button>'));
  assert.doesNotMatch(html,/id="(?:prevReadTop|nextReadTop|prevRead|nextRead)"[^>]*>[^<]*[→←]/);
  assert.ok(app.includes('const scrollArea=document.querySelector("body.module-page .module-shell");'));
- assert.ok(app.includes('scrollArea.scrollTo({top:0,left:0,behavior:"smooth"});'));
+ assert.ok(app.includes('picker.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"});'));
  assert.ok(app.includes('scrollArea.scrollTop=0'));
  assert.ok(app.includes('$("nextRead").textContent="Next Story";'));
 });
