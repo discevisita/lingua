@@ -508,3 +508,17 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     gap:clamp(7px,.75vw,11px)!important;
   }
 }
+
+
+/* DESKTOP HEADER TOP ALIGNMENT
+   Match every module page to the homepage: the logo starts at the top edge.
+   Only desktop pointer devices are affected; mobile spacing remains unchanged. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.home-page,
+  html body.module-page,
+  html body.pathway-page,
+  html body.context-page,
+  html body.lexis-page {
+    padding-top:0!important;
+  }
+}
