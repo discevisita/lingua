@@ -1889,7 +1889,7 @@ test("Lexis daily phrase cards use the approved real-life category hierarchy", (
   const app = read("lexis/js/app.js");
   assert.ok(app.includes("let selectedPhraseDomain"));
   assert.ok(app.includes("function phraseDomainFor("));
-  assert.ok(app.includes("function phraseSubdomainFor(card,domain)"));
+  assert.ok(app.includes("function phraseSubdomainFor(c,domain)"));
   assert.ok(app.includes("Seyahat, Turizm ve Günlük Hizmetler"));
   for (const subdomain of ["police","tourism","restaurant","hotel","transport","shopping","family"]) {
     assert.ok(app.includes("id:'"+subdomain+"'"), "missing phrase subdomain: "+subdomain);
