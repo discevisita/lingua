@@ -1444,3 +1444,20 @@ body.pathway-page .tense-library-card .tense-home-count{
  body.pathway-page .tense-library-card .tense-home-title{font-size:16px!important;}
  body.pathway-page .tense-library-card .tense-home-count{font-size:12px!important;}
 }
+
+
+/* Tüm Zamanlar: same three-cell level-card system as A1–B2. */
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card{
+ display:grid!important;grid-template-columns:18% minmax(0,1fr) 24%!important;align-items:stretch!important;justify-content:stretch!important;gap:0!important;
+ width:100%!important;height:112px!important;min-height:112px!important;max-height:112px!important;margin:0!important;padding:10px 14px!important;box-sizing:border-box!important;overflow:hidden!important;text-align:left!important;
+}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-card-code,
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-card-content,
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-count{
+ display:flex!important;align-items:center!important;min-width:0!important;height:100%!important;margin:0!important;padding:0 12px!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-card-code,
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-card-content{border-right:1px solid #b7c9e8!important}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-card-title{display:block!important;margin:0!important;color:#fff!important;font-size:clamp(15px,4vw,19px)!important;font-weight:850!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-count{justify-content:center!important;padding:0 6px!important;color:#fff!important;font-size:15px!important;font-weight:850!important;line-height:1.2!important;white-space:nowrap!important;text-align:center!important}
+@media(max-width:380px){body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card{padding:9px 11px!important}body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-card-code,body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-card-content{padding-left:9px!important;padding-right:9px!important}body.pathway-page.is-pathway-home-view .module-shell > #courseGrid > .tense-library-card .level-count{font-size:13px!important}}
