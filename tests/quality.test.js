@@ -4231,3 +4231,15 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  assert.ok(sw.includes("lingua-platform-v328"));
  assert.ok(sw.includes("./css/desktop-adaptation.css?v=16"));
 });
+
+
+test("Desktop-wide logo and spacing standard is applied on every page without mobile overrides",()=>{
+ const css=read("css/desktop-adaptation.css");
+ const sw=read("sw.js");
+ assert.match(css,/@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\) \{[\s\S]*?\.lingua-site-logo > img \{[\s\S]*?transform:scaleY\(\.85\)!important;[\s\S]*?\.lingua-site-logo \{[\s\S]*?margin-bottom:1\.5px!important;[\s\S]*?\.home-apps \{[\s\S]*?gap:clamp\(7px,\.75vw,11px\)!important/);
+ for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
+  assert.ok(read(file).includes("desktop-adaptation.css?v=17"),file+" must use the unified desktop stylesheet");
+ }
+ assert.ok(sw.includes("lingua-platform-v329"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=17"));
+});
