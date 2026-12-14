@@ -206,8 +206,11 @@ function navigateStory(delta){
  renderStory();
  const picker=$("storyPicker");
  if(picker)picker.value=String(state.read);
+ // The module shell is the actual scroll container on both desktop and mobile.
+ // The decorative .story-section-label is hidden by the shared theme, so target
+ // the visible story picker at the beginning of the reading panel instead.
  const scrollArea=document.querySelector("body.module-page .module-shell");
- const storyStart=scrollArea&&scrollArea.querySelector(".story-section-label");
+ const storyStart=$("storyPicker")||$("readTitle");
  if(scrollArea&&storyStart){
   const offset=storyStart.getBoundingClientRect().top-scrollArea.getBoundingClientRect().top;
   const target=scrollArea.scrollTop+offset-8;
