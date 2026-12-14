@@ -1571,3 +1571,5 @@ body.pathway-page.is-lesson-view #lessonDetail.open > .tense-lesson-window .opti
 .tense-study-progress span{display:block;height:100%;border-radius:inherit;background:#8fa9d3;transition:width .2s ease}
 .tense-study-missing{padding:18px;border:1px solid #52627e;border-radius:14px;color:#e0e7f4}
 @media(max-width:560px){.tense-study-explanation{padding:14px}.tense-study-explanation h2{font-size:19px}.tense-study-flashcard{min-height:210px;padding:20px 14px}.tense-study-flashcard strong{font-size:21px}.tense-study-card-actions,.tense-study-navigation{gap:8px}}
+
+body.pathway-page.is-level-list-view #courseGrid.level-view > .tense-study-shell{grid-column:1/-1!important;width:100%!important;min-width:0!important;max-width:100%!important;}
