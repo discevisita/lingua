@@ -502,7 +502,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     transform-origin:top center!important;
   }
   html body > a.lingua-site-logo {
-    margin-bottom:1.5px!important;
+    margin-bottom:.3px!important;
   }
   html body.home-page .home-apps {
     gap:clamp(7px,.75vw,11px)!important;
@@ -964,5 +964,24 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   }
   html body.lexis-page > .module-shell > .note {
     grid-column:1 / -1!important;
+  }
+}
+
+
+/* UNIVERSAL DESKTOP LOGO-TO-CONTENT GAP — reduce the former 3px gap by 90%.
+   Applies to the homepage and every logo-bearing subpage; mobile is unchanged. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body > a.lingua-site-logo {
+    margin-bottom:.3px!important;
+  }
+  html body > a.lingua-site-logo + .home-shell,
+  html body > a.lingua-site-logo + .module-shell,
+  html body > a.lingua-site-logo + .pathway-back-rail {
+    margin-top:0!important;
+    padding-top:0!important;
+  }
+  html body > a.lingua-site-logo + .home-shell > :first-child,
+  html body > a.lingua-site-logo + .module-shell > :first-child {
+    margin-top:0!important;
   }
 }
