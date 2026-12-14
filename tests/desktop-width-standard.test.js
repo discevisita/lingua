@@ -39,12 +39,12 @@ test("expanded layout overrides are desktop-only and do not change mobile sizing
 
 test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=19/, file);
+    assert.match(read(file), /desktop-adaptation\.css\?v=21/, file);
   }
   const sw = read("sw.js");
-  assert.match(sw, /lingua-platform-v331/);
-  assert.match(sw, /desktop-adaptation\.css\?v=19/);
-  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=19/);
+  assert.match(sw, /lingua-platform-v333/);
+  assert.match(sw, /desktop-adaptation\.css\?v=21/);
+  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=21/);
 });
 
 test("Pathway desktop logo and level cards share one centered outer width", () => {
@@ -71,4 +71,15 @@ test("Lexis desktop uses the homepage width and a left-controls/right-card works
   assert.match(css, /grid-template-areas:[\s\S]*?"tabs card"[\s\S]*?"stats card"[\s\S]*?"search card"/);
   assert.match(css, /\.module-shell > \.card[\s\S]*?grid-area:card!important/);
   assert.match(css, /\.module-shell > \.tabs[\s\S]*?grid-area:tabs!important/);
+});
+
+
+test("Lexis desktop uses three columns for navigation, active deck content and card", () => {
+  const css = read("css/desktop-adaptation.css");
+  assert.match(css, /LEXIS DESKTOP WORKSPACE v2[\s\S]*?grid-template-columns:minmax\(255px,\.78fr\) minmax\(0,1\.55fr\) minmax\(350px,1\.08fr\)/);
+  assert.match(css, /"tabs filters card"[\s\S]*?"stats lesson card"[\s\S]*?"search sentenceSearch card"[\s\S]*?"search reference card"/);
+  assert.match(css, /\.module-shell > \.word-search-panel[\s\S]*?grid-area:search!important/);
+  assert.match(css, /#pronounReference\s*\{\s*grid-area:reference!important/);
+  assert.match(css, /#sentenceSearch\s*\{\s*grid-area:sentenceSearch!important/);
+  assert.match(css, /\.module-shell > \.card[\s\S]*?grid-area:card!important/);
 });

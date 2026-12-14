@@ -578,11 +578,22 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     min-width:0!important;
     margin:0!important;
   }
-  html body.lexis-page > .module-shell > .lesson,
-  html body.lexis-page > .module-shell > .pronoun-reference {
+  html body.lexis-page > .module-shell > .lesson {
     grid-area:lesson!important;
     width:100%!important;
     min-width:0!important;
+  }
+  html body.lexis-page > .module-shell > .pronoun-reference {
+    grid-area:reference!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > #sentenceSearch {
+    grid-area:sentenceSearch!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
   }
   html body.lexis-page > .module-shell > #picker {
     grid-area:picker!important;
@@ -619,4 +630,100 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   html body.lexis-page > .module-shell > .note {
     grid-area:note!important;
   }
+}
+
+
+/* LEXIS DESKTOP WORKSPACE v2 — three balanced columns.
+   Left: deck navigation and search. Center: active deck's filters, lessons,
+   reference content and result picker. Right: study card and card actions.
+   Desktop-only so mobile retains its existing single-column flow. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell {
+    display:grid!important;
+    grid-template-columns:minmax(255px,.78fr) minmax(0,1.55fr) minmax(350px,1.08fr)!important;
+    grid-template-areas:
+      "tabs filters card"
+      "stats lesson card"
+      "search sentenceSearch card"
+      "search reference card"
+      "search picker card"
+      "progress nav actions"
+      "note note note"!important;
+    align-items:start!important;
+    align-content:start!important;
+    column-gap:clamp(16px,1.6vw,26px)!important;
+    row-gap:12px!important;
+    width:min(100%,1475px)!important;
+    max-width:1475px!important;
+  }
+  html body.lexis-page > .module-shell > .tabs {
+    grid-area:tabs!important;
+  }
+  html body.lexis-page > .module-shell > .stats {
+    grid-area:stats!important;
+    align-self:end!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .word-search-panel {
+    grid-area:search!important;
+    align-self:start!important;
+  }
+  html body.lexis-page > .module-shell > select:not(#picker),
+  html body.lexis-page > .module-shell > #sentenceSearch {
+    grid-area:filters!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .lesson,
+  html body.lexis-page > .module-shell > .pronoun-reference {
+    grid-area:lesson!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > #picker {
+    grid-area:picker!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .bar {
+    grid-area:progress!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .card {
+    grid-area:card!important;
+    width:100%!important;
+    height:clamp(500px,66vh,720px)!important;
+    margin:0!important;
+    min-width:0!important;
+  }
+  html body.lexis-page > .module-shell > .card > .inner {
+    height:100%!important;
+    min-height:500px!important;
+  }
+  html body.lexis-page > .module-shell > .nav {
+    grid-area:nav!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .actions {
+    grid-area:actions!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > .note {
+    grid-area:note!important;
+  }
+}
+
+
+/* Resolve simultaneous deck-specific panels into their own middle-column rows. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell > #pronounReference { grid-area:reference!important; }
+  html body.lexis-page > .module-shell > #pronounLesson,
+  html body.lexis-page > .module-shell > #tenseLesson { grid-area:lesson!important; }
+  html body.lexis-page > .module-shell > #sentenceSearch { grid-area:sentenceSearch!important; }
 }
