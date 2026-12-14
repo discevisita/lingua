@@ -30,8 +30,8 @@ test("Pathway tense library is an independent study view sourced from Lexis sent
   assert.match(pathway, /function pathwayTenseRender\(\)/);
   assert.match(pathway, /pathway-tense-study-progress-v1/);
   assert.match(pathway, /data-tense-flip/);
-  assert.match(pathway, /data-tense-known/);
-  assert.match(pathway, /data-tense-unknown/);
+  assert.doesNotMatch(pathway, /data-tense-known/);
+  assert.doesNotMatch(pathway, /data-tense-unknown/);
 });
 
 test("Pathway tense selection filters the independent study deck and preserves return navigation", () => {
