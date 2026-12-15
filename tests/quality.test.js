@@ -3670,7 +3670,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=25"), file + " must request its current desktop stylesheet version");
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=26"), file + " must request its current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
@@ -3687,7 +3687,7 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 17);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=25"));
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=26"));
   }
 });
 
@@ -4246,7 +4246,7 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + four lesson columns."));
  assert.ok(css.includes("width:50% !important;"));
  assert.ok(css.includes("height:auto !important;"));
- assert.ok(css.includes("margin-bottom: .15px !important;"));
+ assert.ok(css.includes("margin:0 auto 1.5px !important;"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   assert.ok(read(file).includes("desktop-adaptation.css?v=26"),file+" must use the unified desktop stylesheet");
  }
