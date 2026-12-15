@@ -39,6 +39,7 @@ test("Lexis Turkish and English search uses real token-boundary matching", () =>
   assert.deepEqual(rankSearchRows(rows, "aci").map(row => row.c.front), ["pain", "spicy"]);
   const noisyRows = [
     { c: { front: "urgent", meaning: "acil" } },
+    { c: { front: "acid", meaning: "asit" } },
     { c: { front: "starving", meaning: "acıkmak" } },
     { c: { front: "cruel", meaning: "acımasız" } },
     { c: { front: "pain", meaning: "acı, ağrı" } },
