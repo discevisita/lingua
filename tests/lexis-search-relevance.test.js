@@ -23,7 +23,10 @@ test("Lexis Turkish and English search uses real token-boundary matching", () =>
 
   assert.equal(searchTextMatches("facility", "aci"), false, "acı must not match the middle of facility");
   assert.equal(searchTextMatches("acı biber", "aci"), true);
-  assert.equal(searchTextMatches("acılı sos", "aci"), true);
+  assert.equal(searchTextMatches("acılı sos", "aci"), true, "prefix mode remains available for English/headword searches");
+  assert.equal(searchTextMatches("acil servis", "aci", false), false, "Turkish fallback requires a complete token");
+  assert.equal(searchTextMatches("acımasız bir söz", "aci", false), false);
+  assert.equal(searchTextMatches("acı biber", "aci", false), true);
   assert.equal(searchTextMatches("I have a headache", "head"), true);
   assert.equal(searchTextMatches("pain and spicy food", "pain spi"), false, "multiword query tokens must be adjacent");
   assert.equal(searchTextMatches("painful spicy food", "pain spi"), true);
@@ -34,6 +37,15 @@ test("Lexis Turkish and English search uses real token-boundary matching", () =>
     { c: { front: "spicy", meaning: "acı, baharatlı" } }
   ];
   assert.deepEqual(rankSearchRows(rows, "aci").map(row => row.c.front), ["pain", "spicy"]);
+  const noisyRows = [
+    { c: { front: "urgent", meaning: "acil" } },
+    { c: { front: "starving", meaning: "acıkmak" } },
+    { c: { front: "cruel", meaning: "acımasız" } },
+    { c: { front: "pain", meaning: "acı, ağrı" } },
+    { c: { front: "bitter", meaning: "acı tat" } },
+    { c: { front: "spicy", meaning: "acı biberli" } }
+  ];
+  assert.deepEqual(rankSearchRows(noisyRows, "aci").map(row => row.c.front), ["pain", "bitter"]);
   assert.deepEqual(rankSearchRows(rows, "facility").map(row => row.c.front), ["facility"]);
 });
 
