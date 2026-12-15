@@ -4244,9 +4244,9 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  const css=read("css/desktop-adaptation.css");
  const sw=read("sw.js");
  assert.match(css,/DESKTOP COMPACT LOGO \+ SHARED PAGE SPACING/);
- assert.match(css,/width:50% !important;[\\s\\S]*?height:auto !important/);
- assert.match(css,/margin-bottom: \\.15px !important/);
- for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
+ assert.ok(css.includes("width:50% !important;"));
+ assert.ok(css.includes("height:auto !important;"));
+ assert.ok(css.includes("margin-bottom: .15px !important;"));
   assert.ok(read(file).includes("desktop-adaptation.css?v=25"),file+" must use the unified desktop stylesheet");
  }
  assert.ok((/lingua-platform-v\d+/).test(sw));
