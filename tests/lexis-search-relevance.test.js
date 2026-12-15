@@ -34,7 +34,7 @@ function getWords() {
 
 test("Lexis word search prioritizes exact English headword matches", () => {
   assert.match(source, /function rankSearchRows\(rows,q\)/);
-  assert.match(source, /const exact=rows\.filter\(row=>frontOf\(row\.c\.front\)===q\)/);
+  assert.match(source, /const exact=rows\.filter\(row=>frontOf\(row\)===q\)/);
   assert.match(source, /if\(exact\.length\)return exact/);
 });
 
