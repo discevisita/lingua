@@ -436,25 +436,27 @@
   }
   // Match complete word tokens (or their prefixes), never arbitrary letter
   // substrings. This prevents Turkish "acı" (aci) matching inside "facility".
-  function searchTextMatches(value,q){
+  function searchTextMatches(value,q,allowPrefix=true){
    const tokens=norm(value).replace(/[’']/g,' ').match(/[a-z0-9]+/g)||[];
    const queryTokens=q.split(/\s+/).filter(Boolean);
    if(!queryTokens.length)return false;
-   if(queryTokens.length===1)return tokens.some(token=>token.startsWith(queryTokens[0]));
+   const matches=(token,part)=>allowPrefix?token.startsWith(part):token===part;
+   if(queryTokens.length===1)return tokens.some(token=>matches(token,queryTokens[0]));
    for(let i=0;i<=tokens.length-queryTokens.length;i++){
-    if(queryTokens.every((part,j)=>tokens[i+j].startsWith(part)))return true;
+    if(queryTokens.every((part,j)=>matches(tokens[i+j],part)))return true;
    }
    return false;
   }
-  // Prefer English headwords; Turkish meanings/examples are a token-boundary fallback.
+  // English headwords support prefix search. Turkish meanings require complete
+  // tokens so "acı" cannot match "acil", "acıkmak", or "acımasız".
   function rankSearchRows(rows,q){
    if(!q)return rows;
    const frontOf=row=>norm(row.c.front).replace(/[’']/g,'');
    const exact=rows.filter(row=>frontOf(row)===q);
    if(exact.length)return exact;
-   const starts=rows.filter(row=>searchTextMatches(frontOf(row),q));
+   const starts=rows.filter(row=>searchTextMatches(frontOf(row),q,true));
    if(starts.length)return starts;
-   return rows.filter(row=>searchTextMatches([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' '),q));
+   return rows.filter(row=>searchTextMatches([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' '),q,false));
   }
 
   let selectedPhraseDomain='',selectedPhraseSubdomain='';
