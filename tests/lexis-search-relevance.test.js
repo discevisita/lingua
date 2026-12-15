@@ -23,7 +23,7 @@ test("Lexis Turkish and English search uses real token-boundary matching", () =>
 
   assert.equal(searchTextMatches("facility", "aci"), false, "acı must not match the middle of facility");
   assert.equal(searchTextMatches("acı biber", "aci"), true);
-  assert.equal(searchTextMatches("acılı sos", "aci"), true);
+  assert.equal(searchTextMatches("acılı sos", "aci"), true);\n  assert.equal(searchTextMatches("acımasız", "aci"), false, "unrelated words sharing the first letters must not match");
   assert.equal(searchTextMatches("I have a headache", "head"), true);
   assert.equal(searchTextMatches("pain and spicy food", "pain spi"), false, "multiword query tokens must be adjacent");
   assert.equal(searchTextMatches("painful spicy food", "pain spi"), true);
@@ -45,6 +45,6 @@ test("Both vocabulary and sentence searches use relevance-first matching", () =>
 
 test("Lexis script and service worker cache are refreshed", () => {
   assert.match(html, /app\.js\?v=45/);
-  assert.match(sw, /lingua-platform-v362/);
+  assert.match(sw, /lingua-platform-v363/);
   assert.match(sw, /lexis\/js\/app\.js\?v=45/);
 });
