@@ -985,3 +985,44 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     margin-top:0!important;
   }
 }
+
+
+/* DESKTOP COMPACT LOGO + SHARED PAGE SPACING
+   Shrink the logo proportionally (not by squeezing its height), and halve
+   the desktop logo-to-workspace separation. Mobile is intentionally unchanged. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body > a.lingua-site-logo {
+    margin-bottom: .15px !important;
+  }
+  html body > a.lingua-site-logo > img {
+    display:block !important;
+    width:50% !important;
+    height:auto !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    transform:none !important;
+  }
+  html body > a.lingua-site-logo + .home-shell,
+  html body > a.lingua-site-logo + .module-shell,
+  html body > a.lingua-site-logo + .pathway-back-rail {
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+}
+
+/* PATHWAY desktop level list: four lesson links per row.
+   The return control spans all columns and sits 1px above the first lesson row. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    column-gap:2px !important;
+    row-gap:2px !important;
+    align-content:start !important;
+  }
+  html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view > .pathway-level-return {
+    grid-column:1 / -1 !important;
+    width:100% !important;
+    margin:0 0 1px !important;
+  }
+}
