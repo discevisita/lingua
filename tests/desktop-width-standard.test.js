@@ -109,7 +109,7 @@ test("all six Lexis desktop decks preserve the same card and control positions",
 });
 
 
-test("all desktop pages reduce the logo-to-content gap to one tenth", () => {
+test("all desktop pages use the compact desktop logo-to-content gap", () => {
   const css = read("css/desktop-adaptation.css");
   assert.match(css, /UNIVERSAL DESKTOP LOGO-TO-CONTENT GAP/);
   assert.match(css, /html body > a\.lingua-site-logo\s*\{\s*margin-bottom:\.3px!important/);
