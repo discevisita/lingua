@@ -112,7 +112,7 @@ test("all six Lexis desktop decks preserve the same card and control positions",
 test("all desktop pages use the compact desktop logo-to-content gap", () => {
   const css = read("css/desktop-adaptation.css");
   assert.match(css, /UNIVERSAL DESKTOP LOGO-TO-CONTENT GAP/);
-  assert.match(css, /html body > a\.lingua-site-logo\s*\{\s*margin-bottom:\.15px!important/);
+  assert.match(css, /html body > a\.lingua-site-logo\s*\{\s*margin-bottom:\s*\.15px!important/);
   for (const page of ["index.html","pathway/index.html","context/index.html","lexis/index.html"]) {
     const html = read(page);
     assert.match(html, /desktop-adaptation\.css\?v=25/, page + " must load the shared desktop spacing rule");
