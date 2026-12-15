@@ -18,7 +18,7 @@ test("Lexis Turkish and English search uses real token-boundary matching", () =>
   const end = source.indexOf("let selectedPhraseDomain", start);
   assert.notEqual(start, -1, "searchTextMatches must exist");
   assert.notEqual(end, -1, "rankSearchRows must exist");
-  const normalize = value => String(value || "").toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+  const normalize = value => String(value || "").toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const { searchTextMatches, rankSearchRows } = new Function("norm", source.slice(start, end) + "; return { searchTextMatches, rankSearchRows };")(normalize);
 
   assert.equal(searchTextMatches("facility", "aci"), false, "acı must not match the middle of facility");
