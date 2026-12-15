@@ -123,13 +123,13 @@ test("all desktop pages use the compact desktop logo-to-content gap", () => {
 
 test("desktop logo is proportionally reduced and shared spacing is compact", () => {
   const css = read("css/desktop-adaptation.css");
-  assert.match(css, /DESKTOP COMPACT LOGO \+ SHARED PAGE SPACING/);
+  assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + four lesson columns."));
   assert.match(css, /width:50% !important/);
   assert.match(css, /height:auto !important/);
-  assert.match(css, /margin-bottom:1\.5px !important/);
-  assert.match(css, /Four lesson links per row on the Pathway level lesson list/);
+  assert.ok(css.includes("margin:0 auto 1.5px !important;"));
+  assert.ok(css.includes("Four lesson links per row on the Pathway level lesson list"));
   assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
-  assert.match(css, /margin:0 0 -9px !important/);
+  assert.ok(css.includes("margin:0 0 -9px !important;"));
   const pathway = read("pathway/index.html");
   assert.match(pathway, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
 });
