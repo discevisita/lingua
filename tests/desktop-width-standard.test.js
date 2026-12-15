@@ -39,12 +39,12 @@ test("expanded layout overrides are desktop-only and do not change mobile sizing
 
 test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=24/, file);
+    assert.match(read(file), /desktop-adaptation\.css\?v=26/, file);
   }
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /desktop-adaptation\.css\?v=24/);
-  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=24/);
+  assert.match(sw, /desktop-adaptation\.css\?v=26/);
+  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=26/);
 });
 
 test("Pathway desktop logo and level cards share one centered outer width", () => {
@@ -109,13 +109,27 @@ test("all six Lexis desktop decks preserve the same card and control positions",
 });
 
 
-test("all desktop pages reduce the logo-to-content gap to one tenth", () => {
+test("all desktop pages use the compact desktop logo-to-content gap", () => {
   const css = read("css/desktop-adaptation.css");
-  assert.match(css, /UNIVERSAL DESKTOP LOGO-TO-CONTENT GAP/);
-  assert.match(css, /html body > a\.lingua-site-logo\s*\{\s*margin-bottom:\.3px!important/);
+  assert.match(css, /FINAL DESKTOP SPEC — proportional half-height logo row \+ four lesson columns/);
+  assert.match(css, /margin:0 auto 1\.5px !important/);
   for (const page of ["index.html","pathway/index.html","context/index.html","lexis/index.html"]) {
     const html = read(page);
-    assert.match(html, /desktop-adaptation\.css\?v=24/, page + " must load the shared desktop spacing rule");
+    assert.match(html, /desktop-adaptation\.css\?v=26/, page + " must load the shared desktop spacing rule");
     assert.match(html, /lingua-site-logo/, page + " must retain the shared logo");
   }
+});
+
+
+test("desktop logo is proportionally reduced and shared spacing is compact", () => {
+  const css = read("css/desktop-adaptation.css");
+  assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + four lesson columns."));
+  assert.match(css, /width:50% !important/);
+  assert.match(css, /height:auto !important/);
+  assert.ok(css.includes("margin:0 auto 1.5px !important;"));
+  assert.ok(css.includes("grid-template-columns:repeat(4,minmax(0,1fr)) !important;"));
+  assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.ok(css.includes("margin:0 0 -9px !important;"));
+  const pathway = read("pathway/index.html");
+  assert.match(pathway, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
 });

@@ -497,6 +497,12 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
    Halve the home module-card spacing and apply the compact logo/content gap
    consistently to every page. Mobile styles are intentionally untouched. */
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html:has(body.home-page) body.home-page > a.lingua-site-logo,
+  html body.pathway-page > a.lingua-site-logo,
+  html body.context-page > a.lingua-site-logo,
+  html body.lexis-page > a.lingua-site-logo {
+    margin-bottom:1.5px !important;
+  }
   html body > a.lingua-site-logo > img {
     transform:scaleY(.85)!important;
     transform-origin:top center!important;
@@ -983,5 +989,70 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   html body > a.lingua-site-logo + .home-shell > :first-child,
   html body > a.lingua-site-logo + .module-shell > :first-child {
     margin-top:0!important;
+  }
+}
+
+
+/* FINAL DESKTOP SPEC — proportional half-height logo row + four lesson columns.
+   Keep the full banner width and navy field; render the SVG at half width with
+   its natural ratio so the logo row becomes half as tall without distortion. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body > a.lingua-site-logo {
+    display:block !important;
+    min-height:0 !important;
+    height:auto !important;
+    margin:0 auto 1.5px !important;
+    padding:0 !important;
+    overflow:hidden !important;
+    background:#060b45 !important;
+    line-height:0 !important;
+  }
+  html body > a.lingua-site-logo > img {
+    display:block !important;
+    width:50% !important;
+    max-width:50% !important;
+    height:auto !important;
+    max-height:none !important;
+    margin:0 !important;
+    transform:none !important;
+    object-fit:contain !important;
+  }
+  html body > a.lingua-site-logo .lingua-module-name {
+    right:52.5% !important;
+    bottom:30.8% !important;
+    font-size:6.5px !important;
+  }
+  html body > a.lingua-site-logo + .home-shell,
+  html body > a.lingua-site-logo + .module-shell,
+  html body > a.lingua-site-logo + .pathway-back-rail {
+    margin-top:0 !important;
+    padding-top:0 !important;
+  }
+  html body.home-page > .home-shell > .home-apps,
+  html body.module-page > .module-shell {
+    margin-top:0 !important;
+  }
+
+  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    grid-auto-flow:row !important;
+    column-gap:10px !important;
+    row-gap:10px !important;
+    align-content:start !important;
+    align-items:stretch !important;
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 !important;
+    padding:0 0 20px !important;
+    box-sizing:border-box !important;
+  }
+  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view > .pathway-level-return {
+    grid-column:1 / -1 !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    margin:0 0 -9px !important;
+    box-sizing:border-box !important;
   }
 }
