@@ -28,7 +28,7 @@ test("Turkish search uses whole words and avoids misleading substrings", () => {
   const { searchTextMatches } = searchFunctions();
   assert.equal(searchTextMatches("facility", "aci"), false);
   assert.equal(searchTextMatches("acı biber", "aci"), true);
-  assert.equal(searchTextMatches("acılı sos", "aci"), true);
+  assert.equal(searchTextMatches("acılı sos", "aci"), true);\n  assert.equal(searchTextMatches("açı", "aci"), false, "acı and açı must remain distinct");
   assert.equal(searchTextMatches("acımasız", "aci"), false);
   assert.equal(searchTextMatches("I have a headache", "head", true), true);
   assert.equal(searchTextMatches("pain and spicy food", "pain spi"), false);
