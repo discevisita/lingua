@@ -10,11 +10,7 @@ const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
 const dataSource = fs.readFileSync(path.join(__dirname, "../shared/data/language-data.js"), "utf8");
 
 function normalizeSearch(value) {
-  return String(value || "").toLocaleLowerCase("tr")
-    .replace(/ı/g, "i")
-    .normalize("NFD")
-    .replace(/[\u0300-\u0326\u0328-\u036f]/g, "")
-    .normalize("NFC");
+  return String(value || "").toLocaleLowerCase("tr").normalize("NFC");
 }
 
 function searchFunctions() {
