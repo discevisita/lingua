@@ -454,9 +454,10 @@
    const frontOf=row=>norm(row.c.front).replace(/[’']/g,'');
    const exact=rows.filter(row=>frontOf(row)===q);
    if(exact.length)return exact;
-   const starts=rows.filter(row=>searchTextMatches(frontOf(row),q,true));
-   if(starts.length)return starts;
-   return rows.filter(row=>searchTextMatches([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' '),q,false));
+   // Exact Turkish meaning tokens outrank coincidental English prefixes (e.g. aci -> acid).
+   const turkishExact=rows.filter(row=>searchTextMatches([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' '),q,false));
+   if(turkishExact.length)return turkishExact;
+   return rows.filter(row=>searchTextMatches(frontOf(row),q,true));
   }
 
   let selectedPhraseDomain='',selectedPhraseSubdomain='';
