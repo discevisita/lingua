@@ -193,8 +193,9 @@
   }
   function save(p){try{if(window.LEARNING_PLATFORM_DB){const current=window.LEARNING_PLATFORM_DB.getModule('lexis')||{};window.LEARNING_PLATFORM_DB.setModule('lexis',{...current,...p,recall:current.recall||recallState});}else localStorage.setItem('ik-progress-six-section',JSON.stringify(p))}catch(e){}}
   function norm(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u0326\u0328-\u036f]/g,'').normalize('NFC')}
-  // Preserve Turkish ç/ş so acı and açı remain different search terms.
-  const searchNorm=norm;
+  // Search normalization deliberately preserves every Turkish letter (ı/i, c/ç, g/ğ, o/ö, s/ş, u/ü).
+  // The general-purpose norm() remains unchanged for legacy IDs and frequency metadata.
+  function searchNorm(s){return String(s||'').toLocaleLowerCase('tr').normalize('NFC')}
   // Aktif hatırlama: Türkçe ipucundan İngilizce karşılığı üret; aralıklı tekrar verisini eski kart ilerlemesinden ayrı sakla.
   const recallState=(()=>{try{const stored=window.LEARNING_PLATFORM_DB&&window.LEARNING_PLATFORM_DB.getModule('lexis');return stored&&stored.recall&&typeof stored.recall==='object'?stored.recall:{items:{}}}catch(e){return {items:{}}}})();
   if(!recallState.items||typeof recallState.items!=='object')recallState.items={};
@@ -440,11 +441,11 @@
   // prefix lookup; Turkish meanings require a whole word or a reviewed suffix.
   // Thus "acı" can find "acı" / "acılı", but never the middle of "facility".
   function searchTextMatches(value,q,allowPrefix=false){
-   const tokens=searchNorm(value).replace(/[’']/g,' ').match(/[a-z0-9çş]+/g)||[];
+   const tokens=searchNorm(value).replace(/[’']/g,' ').match(/[a-z0-9çğıöşü]+/g)||[];
    const queryTokens=q.split(/\s+/).filter(Boolean);
    if(!queryTokens.length)return false;
    const matches=(token,part)=>token===part||(allowPrefix&&token.startsWith(part))||
-    (part==='aci'&&/^(acili|acilu)$/.test(token));
+    (part==='acı'&&/^(acılı|acıyı|acıya|acının|acıdan|acıyla)$/.test(token));
    if(queryTokens.length===1)return tokens.some(token=>matches(token,queryTokens[0]));
    for(let i=0;i<=tokens.length-queryTokens.length;i++){
     if(queryTokens.every((part,j)=>matches(tokens[i+j],part)))return true;
