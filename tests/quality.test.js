@@ -4243,7 +4243,7 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
 test("Desktop-wide logo and spacing standard is applied on every page without mobile overrides",()=>{
  const css=read("css/desktop-adaptation.css");
  const sw=read("sw.js");
- assert.match(css,/DESKTOP COMPACT LOGO \+ SHARED PAGE SPACING/);
+ assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + four lesson columns."));
  assert.ok(css.includes("width:50% !important;"));
  assert.ok(css.includes("height:auto !important;"));
  assert.ok(css.includes("margin-bottom: .15px !important;"));
