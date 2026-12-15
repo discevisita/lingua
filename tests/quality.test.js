@@ -3684,7 +3684,7 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.match(desktopCss, /body\.pathway-page \.lesson-explanation-window p \{[\s\S]*?font-size: 16px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-en \{[\s\S]*?font-size: 17px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-tr \{[\s\S]*?font-size: 15px !important/);
-  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 16);
+  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 18);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
     assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=24"));
