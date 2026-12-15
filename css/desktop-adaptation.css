@@ -497,6 +497,12 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
    Halve the home module-card spacing and apply the compact logo/content gap
    consistently to every page. Mobile styles are intentionally untouched. */
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html:has(body.home-page) body.home-page > a.lingua-site-logo,
+  html body.pathway-page > a.lingua-site-logo,
+  html body.context-page > a.lingua-site-logo,
+  html body.lexis-page > a.lingua-site-logo {
+    margin-bottom:1.5px !important;
+  }
   html body > a.lingua-site-logo > img {
     transform:scaleY(.85)!important;
     transform-origin:top center!important;
@@ -993,8 +999,6 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
   html body > a.lingua-site-logo {
     display:block !important;
-    width:min(100%,1475px) !important;
-    max-width:1475px !important;
     min-height:0 !important;
     height:auto !important;
     margin:0 auto 1.5px !important;
