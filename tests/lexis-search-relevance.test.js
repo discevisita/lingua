@@ -40,12 +40,16 @@ test("Lexis word search prioritizes exact English headword matches", () => {
 
 test("Turkish search uses whole words and preserves Turkish letter distinctions", () => {
   const { searchTextMatches } = searchFunctions();
-  assert.equal(searchTextMatches("facility", "aci"), false);
-  assert.equal(searchTextMatches("acı biber", "aci"), true);
-  assert.equal(searchTextMatches("acılı sos", "aci"), true);
-  assert.equal(searchTextMatches("acımasız", "aci"), false);
-  assert.equal(searchTextMatches("açı", "aci"), false, "acı and açı must remain distinct");
+  assert.equal(searchTextMatches("facility", "acı"), false);
+  assert.equal(searchTextMatches("acı biber", "acı"), true);
+  assert.equal(searchTextMatches("acılı sos", "acı"), true);
+  assert.equal(searchTextMatches("acımasız", "acı"), false);
+  assert.equal(searchTextMatches("açı", "acı"), false, "acı and açı must remain distinct");
   assert.equal(searchTextMatches("I have a headache", "head", true), true);
+  assert.equal(searchTextMatches("sık", "sik"), false, "dotless ı and dotted i must remain distinct");
+  assert.equal(searchTextMatches("ışık", "isik"), false, "ı/i distinction must be preserved in every Turkish query");
+  assert.equal(searchTextMatches("çay", "cay"), false, "ç/c distinction must be preserved");
+  assert.equal(searchTextMatches("gül", "gul"), false, "ü/u distinction must be preserved");
   assert.equal(searchTextMatches("pain and spicy food", "pain spi"), false);
   assert.equal(searchTextMatches("painful spicy food", "pain spi", true), true);
 });
@@ -78,7 +82,7 @@ test("Both vocabulary and sentence searches use relevance-first matching", () =>
 
 test("Lexis script, data and service worker cache are refreshed", () => {
   assert.match(html, /app\.js\?v=46/);
-  assert.match(sw, /lingua-platform-v363/);
+  assert.match(sw, /lingua-platform-v364/);
   assert.match(sw, /language-data\.js\?v=47/);
   assert.match(sw, /lexis\/js\/app\.js\?v=46/);
 });
