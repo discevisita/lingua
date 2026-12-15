@@ -440,7 +440,7 @@
   // prefix lookup; Turkish meanings require a whole word or a reviewed suffix.
   // Thus "acı" can find "acı" / "acılı", but never the middle of "facility".
   function searchTextMatches(value,q,allowPrefix=false){
-   const tokens=searchNorm(value).replace(/[’']/g,' ').match(/[\\p{L}\\p{N}]+/gu)||[];
+   const tokens=searchNorm(value).replace(/[’']/g,' ').match(/[a-z0-9çş]+/g)||[];
    const queryTokens=q.split(/\s+/).filter(Boolean);
    if(!queryTokens.length)return false;
    const matches=(token,part)=>token===part||(allowPrefix&&token.startsWith(part))||
