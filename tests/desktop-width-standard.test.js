@@ -127,7 +127,7 @@ test("desktop logo is proportionally reduced and shared spacing is compact", () 
   assert.match(css, /width:50% !important/);
   assert.match(css, /height:auto !important/);
   assert.ok(css.includes("margin:0 auto 1.5px !important;"));
-  assert.ok(css.includes("Four lesson links per row on the Pathway level lesson list"));
+  assert.ok(css.includes("grid-template-columns:repeat(4,minmax(0,1fr)) !important;"));
   assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   assert.ok(css.includes("margin:0 0 -9px !important;"));
   const pathway = read("pathway/index.html");
