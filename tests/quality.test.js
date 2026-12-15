@@ -3781,7 +3781,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   const desktop = read("css/desktop-adaptation.css");
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
-    assert.ok(read(file).includes("desktop-adaptation.css?v=25"), file + " must load its current desktop stylesheet");
+    assert.ok(read(file).includes("desktop-adaptation.css?v=26"), file + " must load its current desktop stylesheet");
   }
   assert.ok(desktop.includes("@media (min-width: 1024px) and (hover: hover) and (pointer: fine)"));
   assert.ok(desktop.includes("body.context-page .story-top-navigation"));
@@ -4234,9 +4234,9 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const html=read("pathway/index.html");
  const sw=read("sw.js");
  assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:30px!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=25"));
+ assert.ok(html.includes("desktop-adaptation.css?v=26"));
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=25"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=26"));
 });
 
 
@@ -4248,10 +4248,10 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  assert.ok(css.includes("height:auto !important;"));
  assert.ok(css.includes("margin-bottom: .15px !important;"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=25"),file+" must use the unified desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=26"),file+" must use the unified desktop stylesheet");
  }
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=25"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=26"));
 });
 
 
@@ -4331,4 +4331,22 @@ test("Pathway tense study hides the card position and learned progress row",()=>
  const app=read("pathway/js/app.js");
  assert.doesNotMatch(app,/tense-study-stats|Öğrenilen:/);
  assert.match(app,/const stats="";/);
+});
+
+
+test("desktop logo row is half-height without SVG distortion and Pathway lessons use four columns",()=>{
+ const css=read("css/desktop-adaptation.css");
+ assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + four lesson columns."));
+ assert.ok(css.includes("width:50% !important;"));
+ assert.ok(css.includes("height:auto !important;"));
+ assert.ok(css.includes("margin:0 auto 1.5px !important;"));
+ assert.ok(css.includes("background:#060b45 !important;"));
+ assert.ok(css.includes("grid-template-columns:repeat(4,minmax(0,1fr)) !important;"));
+ assert.ok(css.includes("margin:0 0 -9px !important;"));
+ const pathway=read("pathway/index.html");
+ assert.ok(pathway.includes("grid-template-columns:repeat(4,minmax(0,1fr))!important;"));
+ assert.ok(pathway.includes("margin:0 0 -9px!important;"));
+ for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
+  assert.ok(read(file).includes("desktop-adaptation.css?v=26"),file+" must load the corrected desktop stylesheet");
+ }
 });
