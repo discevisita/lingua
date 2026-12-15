@@ -192,7 +192,9 @@
    const migrated=Object.fromEntries(keys.map(k=>[k,[...done[k]]]));save(migrated);return migrated;
   }
   function save(p){try{if(window.LEARNING_PLATFORM_DB){const current=window.LEARNING_PLATFORM_DB.getModule('lexis')||{};window.LEARNING_PLATFORM_DB.setModule('lexis',{...current,...p,recall:current.recall||recallState});}else localStorage.setItem('ik-progress-six-section',JSON.stringify(p))}catch(e){}}
-  function norm(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  function norm(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u0326\u0328-\u036f]/g,'').normalize('NFC')}
+  // Preserve Turkish ç/ş so acı and açı remain different search terms.
+  const searchNorm=norm;
   // Aktif hatırlama: Türkçe ipucundan İngilizce karşılığı üret; aralıklı tekrar verisini eski kart ilerlemesinden ayrı sakla.
   const recallState=(()=>{try{const stored=window.LEARNING_PLATFORM_DB&&window.LEARNING_PLATFORM_DB.getModule('lexis');return stored&&stored.recall&&typeof stored.recall==='object'?stored.recall:{items:{}}}catch(e){return {items:{}}}})();
   if(!recallState.items||typeof recallState.items!=='object')recallState.items={};
@@ -438,7 +440,7 @@
   // prefix lookup; Turkish meanings require a whole word or a reviewed suffix.
   // Thus "acı" can find "acı" / "acılı", but never the middle of "facility".
   function searchTextMatches(value,q,allowPrefix=false){
-   const tokens=norm(value).replace(/[’']/g,' ').match(/[a-z0-9]+/g)||[];
+   const tokens=searchNorm(value).replace(/[’']/g,' ').match(/[\\p{L}\\p{N}]+/gu)||[];
    const queryTokens=q.split(/\s+/).filter(Boolean);
    if(!queryTokens.length)return false;
    const matches=(token,part)=>token===part||(allowPrefix&&token.startsWith(part))||
@@ -453,7 +455,7 @@
   // meaning, example and translation. Every fallback is token-boundary safe.
   function rankSearchRows(rows,q){
    if(!q)return rows;
-   const frontOf=row=>norm(row.c.front).replace(/[’']/g,'');
+   const frontOf=row=>searchNorm(row.c.front).replace(/[’']/g,'');
    const exact=rows.filter(row=>frontOf(row)===q);
    if(exact.length)return exact;
    const starts=rows.filter(row=>searchTextMatches(frontOf(row),q,true));
@@ -573,7 +575,7 @@
   function visibleCards(){
    const base=decks[deck];
    if(deck==='words'){
-    const q=norm($('cardSearch').value.trim()).replace(/[’']/g,'');
+    const q=searchNorm($('cardSearch').value.trim()).replace(/[’']/g,'');
     const selectedType=$('semanticFilterType').value;
     const rows=base.map((c,i)=>({c,i})).filter(x=>{
      const pos=semanticPOS(x.c),group=semanticGroupFor(x.c,selectedType==='all'?pos:selectedType);
@@ -606,7 +608,7 @@
    }
    if(deck==='tenses'){const selected=$('tenseFilter').value;return base.map((c,i)=>({c,i})).filter(x=>selected==='all'||(x.c.meaning||'').split(' — ')[0]===selected).map(x=>x.i);}
    if(deck==='sentences'){
-    const q=norm($('sentenceSearch').value.trim()),topic=$('sentenceTopicFilter').value;
+    const q=searchNorm($('sentenceSearch').value.trim()),topic=$('sentenceTopicFilter').value;
     const rows=base.map((c,i)=>({c,i})).filter(x=>topic==='all'||sentenceTopic(x.c)===topic);
     const matchedRows=rankSearchRows(rows,q);
     return uniqueFrontRows(matchedRows).sort((a,b)=>{
