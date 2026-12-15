@@ -13,11 +13,28 @@ test("Lexis word search prioritizes exact English headword matches", () => {
   assert.match(source, /if\(exact\.length\)return exact/);
 });
 
-test("Lexis word search ranks headword prefixes and substrings before definition fallback", () => {
-  assert.match(source, /const starts=rows\.filter\(row=>frontOf\(row\)\.startsWith\(q\)/);
-  assert.match(source, /if\(starts\.length\)return starts/);
-  assert.match(source, /const frontContains=rows\.filter\(row=>frontOf\(row\)\.includes\(q\)\)/);
-  assert.match(source, /return rows\.filter\(row=>norm\(\[row\.c\.meaning,row\.c\.example,row\.c\.translation\]/);
+test("Lexis Turkish and English search uses real token-boundary matching", () => {
+  const start = source.indexOf("function searchTextMatches");
+  const end = source.indexOf("let selectedPhraseDomain", start);
+  assert.notEqual(start, -1, "searchTextMatches must exist");
+  assert.notEqual(end, -1, "rankSearchRows must exist");
+  const normalize = value => String(value || "").toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const { searchTextMatches, rankSearchRows } = new Function("norm", source.slice(start, end) + "; return { searchTextMatches, rankSearchRows };")(normalize);
+
+  assert.equal(searchTextMatches("facility", "aci"), false, "acı must not match the middle of facility");
+  assert.equal(searchTextMatches("acı biber", "aci"), true);
+  assert.equal(searchTextMatches("acılı sos", "aci"), true);
+  assert.equal(searchTextMatches("I have a headache", "head"), true);
+  assert.equal(searchTextMatches("pain and spicy food", "pain spi"), false, "multiword query tokens must be adjacent");
+  assert.equal(searchTextMatches("painful spicy food", "pain spi"), true);
+
+  const rows = [
+    { c: { front: "facility", meaning: "tesis" } },
+    { c: { front: "pain", meaning: "acı, ağrı" } },
+    { c: { front: "spicy", meaning: "acı, baharatlı" } }
+  ];
+  assert.deepEqual(rankSearchRows(rows, "aci").map(row => row.c.front), ["pain", "spicy"]);
+  assert.deepEqual(rankSearchRows(rows, "facility").map(row => row.c.front), ["facility"]);
 });
 
 test("Both vocabulary and sentence searches use relevance-first matching", () => {
@@ -27,7 +44,7 @@ test("Both vocabulary and sentence searches use relevance-first matching", () =>
 });
 
 test("Lexis script and service worker cache are refreshed", () => {
-  assert.match(html, /app\.js\?v=44/);
-  assert.match(sw, /lingua-platform-v361/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=44/);
+  assert.match(html, /app\.js\?v=45/);
+  assert.match(sw, /lingua-platform-v362/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=45/);
 });

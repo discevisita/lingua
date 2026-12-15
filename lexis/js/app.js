@@ -434,18 +434,27 @@
    const seen=new Set();
    return rows.filter(({c})=>{const key=norm(c.front);if(!key||seen.has(key))return false;seen.add(key);return true;});
   }
-  // Search the card front first. Meaning/example matches are a fallback only,
-  // so a query for "opposite" cannot be polluted by unrelated example sentences.
+  // Match complete word tokens (or their prefixes), never arbitrary letter
+  // substrings. This prevents Turkish "acı" (aci) matching inside "facility".
+  function searchTextMatches(value,q){
+   const tokens=norm(value).replace(/[’']/g,' ').match(/[a-z0-9]+/g)||[];
+   const queryTokens=q.split(/\s+/).filter(Boolean);
+   if(!queryTokens.length)return false;
+   if(queryTokens.length===1)return tokens.some(token=>token.startsWith(queryTokens[0]));
+   for(let i=0;i<=tokens.length-queryTokens.length;i++){
+    if(queryTokens.every((part,j)=>tokens[i+j].startsWith(part)))return true;
+   }
+   return false;
+  }
+  // Prefer English headwords; Turkish meanings/examples are a token-boundary fallback.
   function rankSearchRows(rows,q){
    if(!q)return rows;
    const frontOf=row=>norm(row.c.front).replace(/[’']/g,'');
    const exact=rows.filter(row=>frontOf(row)===q);
    if(exact.length)return exact;
-   const starts=rows.filter(row=>frontOf(row).startsWith(q)||frontOf(row).split(/\s+/).some(token=>token.startsWith(q)));
+   const starts=rows.filter(row=>searchTextMatches(frontOf(row),q));
    if(starts.length)return starts;
-   const frontContains=rows.filter(row=>frontOf(row).includes(q));
-   if(frontContains.length)return frontContains;
-   return rows.filter(row=>norm([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' ')).replace(/[’']/g,'').includes(q));
+   return rows.filter(row=>searchTextMatches([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' '),q));
   }
 
   let selectedPhraseDomain='',selectedPhraseSubdomain='';
