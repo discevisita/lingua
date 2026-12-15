@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10131b"><meta name="description" content="English Learning Platform — Context ile İngilizce okuma, hikâyeler ve bağlam içinde öğrenme."><title>Context | İngilizce Okuma ve Bağlam</title>
-<link rel="stylesheet" href="./css/app.css?v=22">
+<link rel="stylesheet" href="./css/app.css?v=23">
 <link rel="stylesheet" href="../css/theme.css?v=59">
 <link rel="stylesheet" href="../css/desktop-adaptation.css?v=26"><link rel="stylesheet" href="./css/stories-desktop.css?v=6"></head><body class="module-page context-page">
 <a class="lingua-site-logo" href="../" aria-label="LINGUA CONTEXT"><img src="../assets/lingua-logo.svg" alt="LINGUA"><span class="lingua-module-name" aria-hidden="true">CONTEXT</span></a>
@@ -9,7 +9,7 @@
 
 <div class="story-section-label">STORIES</div>
 
-<section id="reading" class="page"><div class="panel"><div id="storyPosition" class="story-picker" aria-live="polite">Öykü 1</div><div class="row story-top-navigation"><button type="button" id="prevReadTop" aria-label="Previous Story" title="Previous Story" class="secondary context-story-nav">Previous Story</button><button type="button" id="nextReadTop" aria-label="Next Story" title="Next Story" class="secondary context-story-nav">Next Story</button></div><div class="title" id="readTitle"></div><p class="muted" id="readMeta" hidden>Öykü 1 / 100</p><div class="reading" id="readText" lang="en-US" aria-label="İngilizce öykü metni"></div><div class="row reading-controls"><button id="listenStory" class="primary" aria-pressed="false">Listen</button><button id="showTranslation" class="secondary" aria-expanded="false" aria-controls="readTranslation">Translate</button></div><div id="readTranslation" class="translation" lang="tr"></div><section class="vocab-section"><div class="vocab" id="vocab"></div></section><section class="quiz" id="storyQuiz"><p id="storyQuestionCount" class="muted" hidden></p><h2 class="english-questions-title">Questions</h2><div id="storyQuestions" lang="en-US"></div><button type="button" id="storyCheck" class="primary">Check Answers</button><p id="storyFeedback" class="feedback" aria-live="polite"></p></section><div class="row story-navigation" style="margin-top:16px"><button class="secondary context-story-nav" id="prevRead">Previous Story</button><button class="secondary context-story-nav" id="nextRead">Next Story</button></div></div></section>
+<section id="reading" class="page"><div class="panel"><button type="button" id="storyPosition" class="story-picker" aria-live="polite" aria-haspopup="listbox" aria-expanded="false">Öykü 1</button><div id="storyList" class="story-list" role="listbox" aria-label="Choose a story" hidden></div><div class="row story-top-navigation"><button type="button" id="prevReadTop" aria-label="Previous Story" title="Previous Story" class="secondary context-story-nav">Previous Story</button><button type="button" id="nextReadTop" aria-label="Next Story" title="Next Story" class="secondary context-story-nav">Next Story</button></div><div class="title" id="readTitle"></div><p class="muted" id="readMeta" hidden>Öykü 1 / 100</p><div class="reading" id="readText" lang="en-US" aria-label="İngilizce öykü metni"></div><div class="row reading-controls"><button id="listenStory" class="primary" aria-pressed="false">Listen</button><button id="showTranslation" class="secondary" aria-expanded="false" aria-controls="readTranslation">Translate</button></div><div id="readTranslation" class="translation" lang="tr"></div><section class="vocab-section"><div class="vocab" id="vocab"></div></section><section class="quiz" id="storyQuiz"><p id="storyQuestionCount" class="muted" hidden></p><h2 class="english-questions-title">Questions</h2><div id="storyQuestions" lang="en-US"></div><button type="button" id="storyCheck" class="primary">Check Answers</button><p id="storyFeedback" class="feedback" aria-live="polite"></p></section><div class="row story-navigation" style="margin-top:16px"><button class="secondary context-story-nav" id="prevRead">Previous Story</button><button class="secondary context-story-nav" id="nextRead">Next Story</button></div></div></section>
 
 
 <div class="foot">CONTEXT · Okuma, dinleme ve anlama çalışmaları</div>
@@ -20,6 +20,6 @@
 <script defer src="./stories.js?v=56"></script>
 
 <script defer src="../shared/core/american-speech.js?v=3"></script>
-<script defer src="./js/app.js?v=23"></script>
+<script defer src="./js/app.js?v=24"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));}</script>
 </body></html>

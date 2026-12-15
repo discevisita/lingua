@@ -28,17 +28,30 @@ test("Context navigation scroll helper does not reference an out-of-scope picker
 test("Context deploy uses a new app script and service-worker cache version", () => {
   const html = fs.readFileSync(path.join(__dirname, "../context/index.html"), "utf8");
   const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
-  assert.match(html, /\.\/js\/app\.js\?v=23/);
-  assert.match(sw, /lingua-platform-v364/);
-  assert.match(sw, /\.\/context\/js\/app\.js\?v=23/);
+  assert.match(html, /\.\/js\/app\.js\?v=24/);
+  assert.match(sw, /lingua-platform-v365/);
+  assert.match(sw, /\.\/context\/js\/app\.js\?v=24/);
 });
 
-test("Context story header is read-only and contains no native select picker", () => {
+test("Context existing story header opens a selectable list of all 110 stories", () => {
   const html = fs.readFileSync(path.join(__dirname, "../context/index.html"), "utf8");
-  assert.match(html, /id="storyPosition"[^>]*aria-live="polite"/);
-  assert.doesNotMatch(html, /id="storyPicker"|<select[^>]*story/i);
-  assert.doesNotMatch(source, /storyPicker|picker\.onchange|picker\.focus|showPicker/);
-  assert.match(source, /position\.textContent="Öykü "/);
+  const stories = fs.readFileSync(path.join(__dirname, "../context/stories.js"), "utf8");
+  assert.match(html, /id="storyPosition"[^>]*aria-haspopup="listbox"/);
+  assert.match(html, /id="storyList"[^>]*role="listbox"/);
+  assert.doesNotMatch(html, /<select[^>]*story/i);
+  assert.equal((stories.match(/"title":"/g) || []).length, 110);
+  assert.match(source, /function toggleStoryList\(\)/);
+  assert.match(source, /lessons\.forEach\(\(story,index\)=>/);
+  assert.match(source, /state\.read=index/);
+  assert.match(source, /storyPositionButton\?\.addEventListener\("click",toggleStoryList\)/);
+  assert.match(source, /event\.key==="Escape"/);
+});
+
+test("Story selector and list options keep neutral borders on focus and tap", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../context/css/app.css"), "utf8");
+  assert.match(css, /\.story-picker:focus-visible[\s\S]*?border-color:var\(--line\)!important/);
+  assert.match(css, /\.story-list-option:focus-visible[\s\S]*?border-color:var\(--line\)!important/);
+  assert.match(css, /box-shadow:none!important/);
 });
 
 test("Previous and Next controls still navigate and reset the page to the story start", () => {

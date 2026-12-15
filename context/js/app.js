@@ -187,6 +187,43 @@ $("nextRead").onclick=()=>{state.read=(state.read+1)%lessons.length;save();rende
 
 
 renderRead=renderStory;
+const storyPositionButton=$("storyPosition");
+const storyList=$("storyList");
+function closeStoryList(){
+ if(!storyList||!storyPositionButton)return;
+ storyList.hidden=true;
+ storyPositionButton.setAttribute("aria-expanded","false");
+}
+function toggleStoryList(){
+ if(!storyList||!storyPositionButton)return;
+ const opening=storyList.hidden;
+ if(!opening){closeStoryList();return;}
+ storyList.replaceChildren();
+ lessons.forEach((story,index)=>{
+  const option=document.createElement("button");
+  option.type="button";
+  option.className="story-list-option";
+  option.setAttribute("role","option");
+  option.setAttribute("aria-selected",String(index===state.read));
+  option.textContent=(index+1)+". "+story.title;
+  option.addEventListener("click",()=>{
+   state.read=index;
+   stopStoryPlayback();
+   save();
+   renderStory();
+   closeStoryList();
+   scrollContextPageToStart();
+  });
+  storyList.append(option);
+ });
+ storyList.hidden=false;
+ storyPositionButton.setAttribute("aria-expanded","true");
+}
+storyPositionButton?.addEventListener("click",toggleStoryList);
+document.addEventListener("click",event=>{
+ if(storyList&&!storyList.hidden&&!event.target.closest("#storyPosition")&&!event.target.closest("#storyList"))closeStoryList();
+});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeStoryList();});
 function scrollContextPageToStart(){
  const panel=$("reading")?.querySelector(".panel");
  const shell=document.querySelector("body.context-page > .module-shell");
