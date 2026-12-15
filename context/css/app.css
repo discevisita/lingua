@@ -232,3 +232,49 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 
 /* Context navigation rule: prevent scroll anchoring from restoring the old story position. */
 body.context-page > .module-shell{overflow-anchor:none!important;scroll-behavior:auto!important;}
+
+
+/* Story selector: keep the existing header control neutral on tap and focus. */
+.story-picker{
+ appearance:none;
+ -webkit-appearance:none;
+ text-align:left;
+ font:inherit;
+ cursor:pointer;
+}
+.story-picker:focus,.story-picker:focus-visible,.story-picker:active{
+ outline:none!important;
+ border-color:var(--line)!important;
+ box-shadow:none!important;
+}
+.story-list{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:6px;
+ max-height:min(52vh,420px);
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ margin:0 0 12px;
+ padding:8px;
+ border:1px solid var(--line);
+ border-radius:14px;
+ background:#172235;
+}
+.story-list[hidden]{display:none!important}
+.story-list-option{
+ width:100%;
+ min-height:42px;
+ padding:9px 12px;
+ border:1px solid var(--line)!important;
+ border-radius:9px;
+ background:#222f46!important;
+ color:#f5f7ff!important;
+ text-align:left;
+ font:inherit;
+}
+.story-list-option[aria-selected="true"]{background:#293a56!important;font-weight:800}
+.story-list-option:focus,.story-list-option:focus-visible,.story-list-option:active{
+ outline:none!important;
+ border-color:var(--line)!important;
+ box-shadow:none!important;
+}
