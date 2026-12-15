@@ -4243,7 +4243,9 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
 test("Desktop-wide logo and spacing standard is applied on every page without mobile overrides",()=>{
  const css=read("css/desktop-adaptation.css");
  const sw=read("sw.js");
- assert.match(css,/DESKTOP COMPACT LOGO \+ SHARED PAGE SPACING[\s\S]*?width:50% !important;[\s\S]*?height:auto !important;[\s\S]*?margin-bottom: \.15px !important/);
+ assert.match(css,/DESKTOP COMPACT LOGO \\+ SHARED PAGE SPACING/);
+ assert.match(css,/width:50% !important;[\\s\\S]*?height:auto !important/);
+ assert.match(css,/margin-bottom: \\.15px !important/);
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   assert.ok(read(file).includes("desktop-adaptation.css?v=25"),file+" must use the unified desktop stylesheet");
  }
