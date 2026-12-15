@@ -119,3 +119,17 @@ test("all desktop pages reduce the logo-to-content gap to one tenth", () => {
     assert.match(html, /lingua-site-logo/, page + " must retain the shared logo");
   }
 });
+
+
+test("desktop logo is proportionally reduced and shared spacing is compact", () => {
+  const css = read("css/desktop-adaptation.css");
+  assert.match(css, /DESKTOP COMPACT LOGO \+ SHARED PAGE SPACING/);
+  assert.match(css, /width:50% !important/);
+  assert.match(css, /height:auto !important/);
+  assert.match(css, /margin-bottom:\s*\.15px/);
+  assert.match(css, /PATHWAY desktop level list: four lesson links per row/);
+  assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /margin:0 0 1px !important/);
+  const pathway = read("pathway/index.html");
+  assert.match(pathway, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+});
