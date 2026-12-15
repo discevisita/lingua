@@ -17,7 +17,7 @@ test("Oxford 3000 batch 7 adds 25 complete cards in descending SUBTLEX-US order"
   const words = window.DECKS.words;
   const cards = words.filter(card => card.expansionBatch === "2026-12-08-07");
   assert.equal(cards.length, 25);
-  assert.equal(words.length, 1658);
+  assert.equal(words.length, 1659);
   assert.equal(new Set(words.map(card => normalize(card.front))).size, words.length);
   const ids = words.map(card => card.id).filter(Boolean);
   assert.equal(new Set(ids).size, ids.length);
@@ -102,7 +102,7 @@ test("Stage 2 shared scripts load in all modules and are precached", () => {
   assert.match(lexis, /lexis-stage2-metadata\.js\?v=1/);
   assert.match(context, /lexis-stage2-content\.js\?v=1/);
   assert.match(pathway, /lexis-stage2-content\.js\?v=1/);
-  assert.match(sw, /lingua-platform-v362/);
+  assert.match(sw, /lingua-platform-v364/);
   assert.match(sw, /lexis-stage2-content\.js\?v=1/);
   assert.match(sw, /lexis-stage2-metadata\.js\?v=1/);
 });
