@@ -1018,9 +1018,10 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     object-fit:contain !important;
   }
   html body > a.lingua-site-logo .lingua-module-name {
-    right:52.5% !important;
+    right:50% !important;
     bottom:30.8% !important;
     font-size:6.5px !important;
+    line-height:1 !important;
   }
   html body > a.lingua-site-logo + .home-shell,
   html body > a.lingua-site-logo + .module-shell,
