@@ -1056,3 +1056,23 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     box-sizing:border-box !important;
   }
 }
+
+
+/* DESKTOP ONLY — six lesson cards, precise 2px grid rhythm, lesson-page return gap,
+   and PATHWAY label anchored to the lower-right edge of the half-width logo. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view {
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    column-gap:2px!important;
+    row-gap:2px!important;
+  }
+  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view > .pathway-level-return {
+    margin:0 0 1px!important;
+  }
+  html body > a.lingua-site-logo .lingua-module-name {
+    right:50%!important;
+    bottom:30.8%!important;
+    font-size:6.5px!important;
+    line-height:1!important;
+  }
+}
