@@ -3,9 +3,9 @@
   /* LINGUA layout rule: logo width follows its content panel; Context is intentionally narrower. */
   --lingua-logo-max-width:1180px;
   --lingua-context-logo-max-width:1120px;
-  --lingua-logo-gap:3px;
-  --lingua-logo-gap-desktop:3px;
-  --lingua-logo-gap-mobile:3px;
+  --lingua-logo-gap:1px;
+  --lingua-logo-gap-desktop:1px;
+  --lingua-logo-gap-mobile:1px;
   color-scheme:dark;
   background-color:#10131b;
 }
@@ -205,7 +205,7 @@ body.pathway-page > .lingua-site-logo + .pathway-back-rail{padding-top:0!importa
 /* UNIVERSAL HEADER CLEANUP: no intermediate rows between the logo and page content. */
 body.home-page > .lingua-site-logo,
 body.module-page > .lingua-site-logo{
-  margin-bottom:3px!important;
+  margin-bottom:1px!important;
 }
 body.home-page > .lingua-site-logo + .home-shell,
 body.module-page > .lingua-site-logo + .module-shell{
@@ -337,4 +337,16 @@ html body.module-page .course-grid.level-view{
   overscroll-behavior:none!important;
   overscroll-behavior-y:none!important;
   touch-action:pan-y!important;
+}
+
+
+/* FINAL SHARED SPACING CONTRACT: exactly 1px below the logo on every page and viewport. */
+html body.home-page > .lingua-site-logo,
+html body.module-page > .lingua-site-logo,
+html body.pathway-page.is-level-list-view > .lingua-site-logo{
+  margin-bottom:1px!important;
+}
+html body.home-page > .lingua-site-logo + .home-shell,
+html body.module-page > .lingua-site-logo + .module-shell{
+  margin-top:0!important;
 }
