@@ -1056,5 +1056,15 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     margin:0 0 1px !important;
     box-sizing:border-box !important;
   }
+  /* Match the A1 return-button-to-explanation spacing (14px) below every
+     Pathway back/return bar. Desktop-only; mobile remains unchanged. */
+  html body.pathway-page > .pathway-back-rail {
+    margin-bottom:14px !important;
+  }
+  html body.pathway-page.is-lesson-view > main.module-shell > #globalBackButton {
+    margin-bottom:14px !important;
+  }
+  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view > .pathway-level-return {
+    margin-bottom:14px !important;
+  }
 }
-
