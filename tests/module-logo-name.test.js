@@ -8,8 +8,8 @@ const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 test("module names appear unboxed on the shared logo row",()=>{
  const css=read("css/theme.css");
  assert.match(css,/--lingua-logo-gap:1px/);
- assert.match(css,/--lingua-logo-gap-desktop:3px/);
- assert.match(css,/--lingua-logo-gap-mobile:3px/);
+ assert.match(css,/--lingua-logo-gap-desktop:1px/);
+ assert.match(css,/--lingua-logo-gap-mobile:1px/);
  assert.match(css,/\.lingua-site-logo\{[\s\S]*?position:relative!important/);
  const labelRule=css.match(/\.lingua-site-logo \.lingua-module-name\{([^}]*)\}/);
  assert.ok(labelRule);
@@ -20,7 +20,7 @@ test("module names appear unboxed on the shared logo row",()=>{
  for(const [file,name] of [["pathway/index.html","PATHWAY"],["lexis/index.html","LEXIS"],["context/index.html","CONTEXT"]]){
   const html=read(file);
   assert.ok(html.includes('<span class="lingua-module-name" aria-hidden="true">'+name+'</span>'));
-  assert.match(html,/theme\.css\?v=59/);
+  assert.match(html,/theme\.css\?v=60/);
  }
- assert.match(read("sw.js"),/lingua-platform-v369/);
+ assert.match(read("sw.js"),/lingua-platform-v370/);
 });
