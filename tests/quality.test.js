@@ -3670,7 +3670,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=28"), file + " must request its current desktop stylesheet version");
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=30"), file + " must request its current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
@@ -3687,7 +3687,7 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 17);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=28"));
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=30"));
   }
 });
 
@@ -4214,7 +4214,7 @@ test("Pathway lesson list aligns card grid to the full logo width and preserves 
  assert.match(css,/PATHWAY lesson-list alignment: match the logo width and homepage's 3px logo gap/);
  assert.match(css,/is-level-list-view \.module-shell > #courseGrid\.level-view,[\s\S]*?width:100%!important;min-width:0!important;max-width:100%!important/);
  assert.match(css,/margin:0!important;padding:0 0 20px!important/);
- assert.match(desktop,/margin-bottom:14px!important/);
+ assert.match(desktop,/margin-bottom:\s*14px\s*!important/);
 });
 
 
