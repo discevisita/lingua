@@ -869,7 +869,7 @@ body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton{
 
 /* PATHWAY lesson-only layout: supersedes legacy 58px global-back rules. */
 body.pathway-page.is-lesson-view > .lingua-site-logo {
-  margin-bottom: 8px !important;
+  margin-bottom: 1px !important;
 }
 body.pathway-page.is-lesson-view > .pathway-back-rail {
   flex: 0 0 38px !important;
