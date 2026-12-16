@@ -1038,8 +1038,8 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     display:grid !important;
     grid-template-columns:repeat(6,minmax(0,1fr)) !important;
     grid-auto-flow:row !important;
-    column-gap:2px !important;
-    row-gap:2px !important;
+    column-gap:4px !important;
+    row-gap:4px !important;
     align-content:start !important;
     align-items:stretch !important;
     width:100% !important;
@@ -1053,7 +1053,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     width:100% !important;
     min-width:0 !important;
     max-width:100% !important;
-    margin:0 0 1px !important;
+    margin:0 0 14px !important;
     box-sizing:border-box !important;
   }
   /* Match the A1 return-button-to-explanation spacing (14px) below every
