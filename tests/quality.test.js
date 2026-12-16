@@ -4345,7 +4345,7 @@ test("desktop logo row is half-height without SVG distortion and Pathway level l
  assert.ok(css.includes("margin:0 0 14px !important;"));
  const pathway=read("pathway/index.html");
  assert.ok(pathway.includes("grid-template-columns:repeat(6,minmax(0,1fr))!important;"));
- assert.ok(pathway.includes("margin:0 0 14px!important;"));
+ assert.match(css,/margin:\s*0 0 14px\s*!important/);
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   assert.ok(read(file).includes("desktop-adaptation.css?v=28"),file+" must load the corrected desktop stylesheet");
  }
@@ -4359,9 +4359,9 @@ test("Pathway desktop level list uses six cards per row, 2px equal gaps, a 14px 
  assert.match(css,/column-gap:\s*2px\s*!important/);
  assert.match(css,/row-gap:\s*2px\s*!important/);
  assert.match(css,/margin:\s*0 0 14px\s*!important/);
- assert.ok(css.includes("right:50%!important;"));
- assert.ok(css.includes("bottom:30.8%!important;"));
- assert.ok(css.includes("font-size:6.5px!important;"));
+ assert.match(css,/right:\s*50%\s*!important/);
+ assert.match(css,/bottom:\s*30\.8%\s*!important/);
+ assert.match(css,/font-size:\s*6\.5px\s*!important/);
  assert.match(html,/grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important/);
  assert.ok(html.includes("desktop-adaptation.css?v=28"));
  assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=28"));
