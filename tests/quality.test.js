@@ -2012,7 +2012,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v366/);
+  assert.match(sw,/lingua-platform-v367/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=26/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=47/);
   assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=40/);
@@ -2040,7 +2040,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v366/);
+ assert.match(sw,/lingua-platform-v367/);
  assert.match(sw,/app\.css\?v=26/);
  assert.match(sw,/app\.js\?v=47/);
 });
@@ -2063,7 +2063,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
  assert.ok(html.includes("app.js?v=47"));
- assert.match(sw,/lingua-platform-v366/);
+ assert.match(sw,/lingua-platform-v367/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
  const allowedNounGroups=["Family & Relationships","Home & Daily Routines","Food & Drink","Clothes & Appearance","Time, Numbers & Measurements","Weather & Seasons","Town, Places & Directions","Body & Health","Travel & Transport","Shopping & Money","Education","Work & Career","Hobbies, Sports & Arts","Feelings & Personality","Nature & Environment","Science, Tech & Media","Society, Law & Politics","Abstract Concepts & Linking Words"];
@@ -3670,7 +3670,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   assert.match(desktopCss, /body\.context-page \.vocab \{[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\) !important/);
   assert.match(desktopCss, /body\.context-page \.vocab-word \{[\s\S]*?min-height: 92px/);
   for (const file of pages) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=26"), file + " must request its current desktop stylesheet version");
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=28"), file + " must request its current desktop stylesheet version");
   }
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
     "mobile breakpoints must not be added to the desktop-only stylesheet");
@@ -3684,10 +3684,10 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.match(desktopCss, /body\.pathway-page \.lesson-explanation-window p \{[\s\S]*?font-size: 16px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-en \{[\s\S]*?font-size: 17px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-tr \{[\s\S]*?font-size: 15px !important/);
-  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 18);
+  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 17);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=26"));
+    assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=28"));
   }
 });
 
@@ -3781,7 +3781,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   const desktop = read("css/desktop-adaptation.css");
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
-    assert.ok(read(file).includes("desktop-adaptation.css?v=27"), file + " must load its current desktop stylesheet");
+    assert.ok(read(file).includes("desktop-adaptation.css?v=28"), file + " must load its current desktop stylesheet");
   }
   assert.ok(desktop.includes("@media (min-width: 1024px) and (hover: hover) and (pointer: fine)"));
   assert.ok(desktop.includes("body.context-page .story-top-navigation"));
@@ -4234,24 +4234,24 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const html=read("pathway/index.html");
  const sw=read("sw.js");
  assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:30px!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=27"));
+ assert.ok(html.includes("desktop-adaptation.css?v=28"));
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=27"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=28"));
 });
 
 
 test("Desktop-wide logo and spacing standard is applied on every page without mobile overrides",()=>{
  const css=read("css/desktop-adaptation.css");
  const sw=read("sw.js");
- assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + four lesson columns."));
+ assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + six lesson columns."));
  assert.ok(css.includes("width:50% !important;"));
  assert.ok(css.includes("height:auto !important;"));
  assert.ok(css.includes("margin:0 auto 1.5px !important;"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=27"),file+" must use the unified desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=28"),file+" must use the unified desktop stylesheet");
  }
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=27"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=28"));
 });
 
 
@@ -4295,7 +4295,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(css.includes("overflow-wrap:anywhere"));
  assert.ok(html.includes("app-current.css?v=40"));
  assert.ok(html.includes("app.js?v=132"));
- assert.ok(read("sw.js").includes("lingua-platform-v366"));
+ assert.ok(read("sw.js").includes("lingua-platform-v367"));
  assert.ok(read("sw.js").includes("pathway/js/app.js?v=132"));
  assert.ok(!html.includes("tense-lessons.js"));
  assert.ok(!read("sw.js").includes("tense-lessons.js"));
@@ -4334,35 +4334,35 @@ test("Pathway tense study hides the card position and learned progress row",()=>
 });
 
 
-test("desktop logo row is half-height without SVG distortion and Pathway lessons use four columns",()=>{
+test("desktop logo row is half-height without SVG distortion and Pathway level list uses six columns",()=>{
  const css=read("css/desktop-adaptation.css");
- assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + four lesson columns."));
+ assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + six lesson columns."));
  assert.ok(css.includes("width:50% !important;"));
  assert.ok(css.includes("height:auto !important;"));
  assert.ok(css.includes("margin:0 auto 1.5px !important;"));
  assert.ok(css.includes("background:#060b45 !important;"));
- assert.ok(css.includes("grid-template-columns:repeat(4,minmax(0,1fr)) !important;"));
- assert.ok(css.includes("margin:0 0 -9px !important;"));
+ assert.ok(css.includes("grid-template-columns:repeat(6,minmax(0,1fr)) !important;"));
+ assert.ok(css.includes("margin:0 0 14px !important;"));
  const pathway=read("pathway/index.html");
- assert.ok(pathway.includes("grid-template-columns:repeat(4,minmax(0,1fr))!important;"));
- assert.ok(pathway.includes("margin:0 0 -9px!important;"));
+ assert.ok(pathway.includes("grid-template-columns:repeat(6,minmax(0,1fr))!important;"));
+ assert.match(css,/margin:\s*0 0 14px\s*!important/);
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=27"),file+" must load the corrected desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=28"),file+" must load the corrected desktop stylesheet");
  }
 });
 
 
-test("Pathway desktop level list uses six cards per row, 2px equal gaps, a 3px return gap, and lower-right logo label",()=>{
+test("Pathway desktop level list uses six cards per row, 2px equal gaps, a 14px return gap, and lower-right logo label",()=>{
  const css=read("css/desktop-adaptation.css");
  const html=read("pathway/index.html");
- assert.ok(css.includes("grid-template-columns:repeat(6,minmax(0,1fr))!important;"));
- assert.ok(css.includes("column-gap:2px!important;"));
- assert.ok(css.includes("row-gap:2px!important;"));
- assert.ok(css.includes("margin:0 0 1px!important;"));
- assert.ok(css.includes("right:50%!important;"));
- assert.ok(css.includes("bottom:30.8%!important;"));
- assert.ok(css.includes("font-size:6.5px!important;"));
- assert.ok(html.includes("grid-template-columns:repeat(6,minmax(0,1fr))!important;"));
- assert.ok(html.includes("desktop-adaptation.css?v=27"));
- assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=27"));
+ assert.match(css,/grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important/);
+ assert.match(css,/column-gap:\s*2px\s*!important/);
+ assert.match(css,/row-gap:\s*2px\s*!important/);
+ assert.match(css,/margin:\s*0 0 14px\s*!important/);
+ assert.match(css,/right:\s*50%\s*!important/);
+ assert.match(css,/bottom:\s*30\.8%\s*!important/);
+ assert.match(css,/font-size:\s*6\.5px\s*!important/);
+ assert.match(html,/grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important/);
+ assert.ok(html.includes("desktop-adaptation.css?v=28"));
+ assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=28"));
 });

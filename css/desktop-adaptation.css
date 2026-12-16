@@ -993,7 +993,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
 }
 
 
-/* FINAL DESKTOP SPEC — proportional half-height logo row + four lesson columns.
+/* FINAL DESKTOP SPEC — proportional half-height logo row + six lesson columns.
    Keep the full banner width and navy field; render the SVG at half width with
    its natural ratio so the logo row becomes half as tall without distortion. */
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
@@ -1018,9 +1018,10 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     object-fit:contain !important;
   }
   html body > a.lingua-site-logo .lingua-module-name {
-    right:52.5% !important;
+    right:50% !important;
     bottom:30.8% !important;
     font-size:6.5px !important;
+    line-height:1 !important;
   }
   html body > a.lingua-site-logo + .home-shell,
   html body > a.lingua-site-logo + .module-shell,
@@ -1035,10 +1036,10 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
 
   html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view {
     display:grid !important;
-    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
     grid-auto-flow:row !important;
-    column-gap:10px !important;
-    row-gap:10px !important;
+    column-gap:2px !important;
+    row-gap:2px !important;
     align-content:start !important;
     align-items:stretch !important;
     width:100% !important;
@@ -1052,27 +1053,18 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     width:100% !important;
     min-width:0 !important;
     max-width:100% !important;
-    margin:0 0 -9px !important;
+    margin:0 0 1px !important;
     box-sizing:border-box !important;
   }
-}
-
-
-/* DESKTOP ONLY — six lesson cards, precise 2px grid rhythm, lesson-page return gap,
-   and PATHWAY label anchored to the lower-right edge of the half-width logo. */
-@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
-  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view {
-    grid-template-columns:repeat(6,minmax(0,1fr))!important;
-    column-gap:2px!important;
-    row-gap:2px!important;
+  /* Match the A1 return-button-to-explanation spacing (14px) below every
+     Pathway back/return bar. Desktop-only; mobile remains unchanged. */
+  html body.pathway-page > .pathway-back-rail {
+    margin-bottom:14px !important;
+  }
+  html body.pathway-page.is-lesson-view > main.module-shell > #globalBackButton {
+    margin-bottom:14px !important;
   }
   html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view > .pathway-level-return {
-    margin:0 0 1px!important;
-  }
-  html body > a.lingua-site-logo .lingua-module-name {
-    right:50%!important;
-    bottom:30.8%!important;
-    font-size:6.5px!important;
-    line-height:1!important;
+    margin:0 0 14px !important;
   }
 }
