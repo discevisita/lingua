@@ -4223,7 +4223,7 @@ test("Pathway lesson header places lesson code in right side of return bar and u
  const css=read("pathway/css/app-current.css");
  assert.match(js,/lesson-return top[\s\S]*?lesson-return-code[\s\S]*?\+lessonIntro/);
  assert.doesNotMatch(js,/const lessonIntro='<div class="detail-head"><span class="pill">/);
- assert.match(css,/is-lesson-view > \.lingua-site-logo\{\s*margin-bottom:1px!important/);
+ assert.match(css,/is-lesson-view\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:\s*1px\s*!important/);
  assert.match(css,/lesson-return\.top\{[\s\S]*?margin:0 0 3px!important/);
  assert.match(css,/lesson-return-code\{/);
 });
