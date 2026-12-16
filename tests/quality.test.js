@@ -3781,7 +3781,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   const desktop = read("css/desktop-adaptation.css");
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
-    assert.ok(read(file).includes("desktop-adaptation.css?v=26"), file + " must load its current desktop stylesheet");
+    assert.ok(read(file).includes("desktop-adaptation.css?v=27"), file + " must load its current desktop stylesheet");
   }
   assert.ok(desktop.includes("@media (min-width: 1024px) and (hover: hover) and (pointer: fine)"));
   assert.ok(desktop.includes("body.context-page .story-top-navigation"));
@@ -4234,9 +4234,9 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const html=read("pathway/index.html");
  const sw=read("sw.js");
  assert.match(css,/PATHWAY level-list spacing:[\s\S]*?row-gap:2px!important;[\s\S]*?column-gap:2px!important;[\s\S]*?margin-bottom:30px!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=26"));
+ assert.ok(html.includes("desktop-adaptation.css?v=27"));
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=26"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=27"));
 });
 
 
@@ -4248,10 +4248,10 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  assert.ok(css.includes("height:auto !important;"));
  assert.ok(css.includes("margin:0 auto 1.5px !important;"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=26"),file+" must use the unified desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=27"),file+" must use the unified desktop stylesheet");
  }
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=26"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=27"));
 });
 
 
@@ -4347,6 +4347,17 @@ test("desktop logo row is half-height without SVG distortion and Pathway lessons
  assert.ok(pathway.includes("grid-template-columns:repeat(4,minmax(0,1fr))!important;"));
  assert.ok(pathway.includes("margin:0 0 -9px!important;"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=26"),file+" must load the corrected desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=27"),file+" must load the corrected desktop stylesheet");
  }
+});
+
+
+test("Pathway desktop level list uses six cards per row, 2px equal gaps, a 3px return gap, and lower-right logo label",()=>{
+ const css=read("css/desktop-adaptation.css");
+ const html=read("pathway/index.html");
+ assert.match(css,/DESKTOP ONLY — six lesson cards[\\s\\S]*?grid-template-columns:repeat\\(6,minmax\\(0,1fr\\)\\)!important;[\\s\\S]*?column-gap:2px!important;[\\s\\S]*?row-gap:2px!important;[\\s\\S]*?margin:0 0 1px!important/);
+ assert.match(css,/right:50%!important;[\\s\\S]*?bottom:30\\.8%!important;[\\s\\S]*?font-size:6\\.5px!important/);
+ assert.match(html,/grid-template-columns:repeat\\(6,minmax\\(0,1fr\\)\\)!important;[\\s\\S]*?column-gap:2px!important;[\\s\\S]*?row-gap:2px!important/);
+ assert.ok(html.includes("desktop-adaptation.css?v=27"));
+ assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=27"));
 });
