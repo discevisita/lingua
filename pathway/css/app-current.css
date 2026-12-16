@@ -869,7 +869,7 @@ body.pathway-page.is-lesson-view > .pathway-back-rail #globalBackButton{
 
 /* PATHWAY lesson-only layout: supersedes legacy 58px global-back rules. */
 body.pathway-page.is-lesson-view > .lingua-site-logo {
-  margin-bottom: 8px !important;
+  margin-bottom: 1px !important;
 }
 body.pathway-page.is-lesson-view > .pathway-back-rail {
   flex: 0 0 38px !important;
@@ -1318,7 +1318,7 @@ body.pathway-page .module-shell #courseGrid.level-view > .lesson-button p{
  }
 }
 
-/* PATHWAY lesson-list alignment: match the logo width and homepage's 3px logo gap. */
+/* PATHWAY lesson-list alignment: match the logo width and homepage's 1px logo gap. */
 html body.pathway-page.is-level-list-view > .lingua-site-logo,
 html body.pathway-page.is-lesson-view > .lingua-site-logo{
  margin-bottom:3px!important;
