@@ -129,8 +129,8 @@ test("desktop logo is proportionally reduced and shared spacing is compact", () 
   assert.ok(css.includes("margin:0 auto 1.5px !important;"));
   assert.ok(css.includes("grid-template-columns:repeat(6,minmax(0,1fr)) !important;"));
   assert.match(css, /grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important/);
-  assert.match(css, /column-gap:4px!important/);
-  assert.match(css, /row-gap:4px!important/);
+  assert.match(css, /column-gap:\\s*4px\\s*!important/);
+  assert.match(css, /row-gap:\\s*4px\\s*!important/);
   assert.ok(css.includes("margin:0 0 14px !important;"));
   assert.match(css, /\.pathway-back-rail\s*\{[\s\S]*?margin-bottom:14px !important/);
   const pathway = read("pathway/index.html");
