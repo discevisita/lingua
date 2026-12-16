@@ -1001,7 +1001,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     display:block !important;
     min-height:0 !important;
     height:auto !important;
-    margin:0 auto 1.5px !important;
+    margin:0 auto 1px !important;
     padding:0 !important;
     overflow:hidden !important;
     background:#060b45 !important;
