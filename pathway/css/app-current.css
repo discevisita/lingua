@@ -756,7 +756,7 @@ html body>.module-shell>#lessonDetail{
 
 /* Pathway level landing: right-align the live page label and close the gap to the lesson grid. */
 body.pathway-page .pathway-back-rail{
-  margin-bottom:0!important;
+  margin-bottom:1px!important;
 }
 body.pathway-page .pathway-rail-actions{
   width:100%!important;
@@ -1340,7 +1340,7 @@ html body.pathway-page.is-lesson-view .module-shell > #courseGrid.level-view > .
 }
 
 /* PATHWAY lesson header: flush return bar under logo, lesson code on its right,
-   then use the homepage's 3px content spacing below the bar. */
+   then use the shared 1px content spacing below the bar. */
 html body.pathway-page.is-lesson-view > .lingua-site-logo{
  margin-bottom:0!important;
 }
@@ -1561,3 +1561,7 @@ body.pathway-page .tense-study-filter:active{
   border-color:#7186a8!important;
   -webkit-tap-highlight-color:transparent!important;
 }
+
+
+/* FINAL PATHWAY OVERRIDE: logo-to-first-window gap is exactly 1px in every view. */
+html body.pathway-page > .lingua-site-logo{margin-bottom:1px!important;}

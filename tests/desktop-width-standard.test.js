@@ -112,7 +112,7 @@ test("all six Lexis desktop decks preserve the same card and control positions",
 test("all desktop pages use the compact desktop logo-to-content gap", () => {
   const css = read("css/desktop-adaptation.css");
   assert.match(css, /FINAL DESKTOP SPEC — proportional half-height logo row \+ six lesson columns/);
-  assert.match(css, /margin:0 auto 1\.5px !important/);
+  assert.match(css, /margin:0 auto 1px !important/);
   for (const page of ["index.html","pathway/index.html","context/index.html","lexis/index.html"]) {
     const html = read(page);
     assert.match(html, /desktop-adaptation\.css\?v=30/, page + " must load the shared desktop spacing rule");
@@ -126,7 +126,7 @@ test("desktop logo is proportionally reduced and shared spacing is compact", () 
   assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + six lesson columns."));
   assert.match(css, /width:50% !important/);
   assert.match(css, /height:auto !important/);
-  assert.ok(css.includes("margin:0 auto 1.5px !important;"));
+  assert.ok(css.includes("margin:0 auto 1px !important;"));
   assert.ok(css.includes("grid-template-columns:repeat(6,minmax(0,1fr)) !important;"));
   assert.match(css, /grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important/);
   assert.match(css, /column-gap:\s*4px\s*!important/);

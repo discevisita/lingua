@@ -656,7 +656,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html","lexis/index.html","context/index.html","pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=59"), file + " must load the current shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=60"), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -669,7 +669,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
     assert.match(html, /<main class="module-shell">/);
-    assert.ok(html.includes("theme.css?v=59"));
+    assert.ok(html.includes("theme.css?v=60"));
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
@@ -912,7 +912,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const [html,version] of [[read("index.html"),30],[read("lexis/index.html"),30],[read("context/index.html"),30],[read("pathway/index.html"),30]]) {
-    assert.ok(html.includes("theme.css?v=59"));
+    assert.ok(html.includes("theme.css?v=60"));
   }
 });
 
@@ -2012,7 +2012,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v369/);
+  assert.match(sw,/lingua-platform-v370/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=26/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=47/);
   assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=40/);
@@ -2040,7 +2040,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v369/);
+ assert.match(sw,/lingua-platform-v370/);
  assert.match(sw,/app\.css\?v=26/);
  assert.match(sw,/app\.js\?v=47/);
 });
@@ -2063,7 +2063,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
  assert.ok(html.includes("app.js?v=47"));
- assert.match(sw,/lingua-platform-v369/);
+ assert.match(sw,/lingua-platform-v370/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
  const allowedNounGroups=["Family & Relationships","Home & Daily Routines","Food & Drink","Clothes & Appearance","Time, Numbers & Measurements","Weather & Seasons","Town, Places & Directions","Body & Health","Travel & Transport","Shopping & Money","Education","Work & Career","Hobbies, Sports & Arts","Feelings & Personality","Nature & Environment","Science, Tech & Media","Society, Law & Politics","Abstract Concepts & Linking Words"];
@@ -3518,7 +3518,7 @@ test("All four LINGUA pages show a clickable logo that returns to the home page"
   assert.match(html,/<a class="lingua-site-logo" href="[^"]+"/,file+" must show a linked logo");
   assert.ok(html.includes('href="'+home+'"'),file+" must link to home");
   assert.ok(html.includes('src="'+(file==="index.html"?"./":"../")+'assets/lingua-logo.svg"'),file+" must load the shared logo");
-  assert.ok(html.includes("theme.css?v=59"),file);
+  assert.ok(html.includes("theme.css?v=60"),file);
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes(".lingua-site-logo img"));
@@ -4146,9 +4146,9 @@ test("Context stories 101–110 prioritize everyday expressions and preserve ten
 });
 
 
-test("Every LINGUA page uses a 3px logo-to-content gap without intermediate header rows", () => {
+test("Every LINGUA page uses a 1px logo-to-content gap without intermediate header rows", () => {
   const theme = read("css/theme.css");
-  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:3px!important/);
+  assert.match(theme, /body\.home-page\s*>\s*\.lingua-site-logo,[\s\S]*?body\.module-page\s*>\s*\.lingua-site-logo\s*\{\s*margin-bottom:1px!important/);
   assert.match(theme, /body\.pathway-page\s*>\s*\.pathway-back-rail,[\s\S]*?body\.context-page\s+\.module-shell\s*>\s*\.story-section-label\s*\{\s*display:none!important/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
     const html = read(file);
@@ -4211,7 +4211,7 @@ test("Pathway lesson cards remove top inset, reduce height by 20%, and span logo
 test("Pathway lesson list aligns card grid to the full logo width and preserves homepage logo gap",()=>{
  const css=read("pathway/css/app-current.css");
  const desktop=read("css/desktop-adaptation.css");
- assert.match(css,/PATHWAY lesson-list alignment: match the logo width and homepage's 3px logo gap/);
+ assert.match(css,/PATHWAY lesson-list alignment: match the logo width and homepage's 1px logo gap/);
  assert.match(css,/is-level-list-view \.module-shell > #courseGrid\.level-view,[\s\S]*?width:100%!important;min-width:0!important;max-width:100%!important/);
  assert.match(css,/margin:0!important;padding:0 0 20px!important/);
  assert.match(desktop,/margin-bottom:\s*14px\s*!important/);
@@ -4223,7 +4223,7 @@ test("Pathway lesson header places lesson code in right side of return bar and u
  const css=read("pathway/css/app-current.css");
  assert.match(js,/lesson-return top[\s\S]*?lesson-return-code[\s\S]*?\+lessonIntro/);
  assert.doesNotMatch(js,/const lessonIntro='<div class="detail-head"><span class="pill">/);
- assert.match(css,/is-lesson-view > \.lingua-site-logo\{\s*margin-bottom:0!important/);
+ assert.match(css,/is-lesson-view > \.lingua-site-logo\{\s*margin-bottom:1px!important/);
  assert.match(css,/lesson-return\.top\{[\s\S]*?margin:0 0 3px!important/);
  assert.match(css,/lesson-return-code\{/);
 });
@@ -4246,7 +4246,7 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + six lesson columns."));
  assert.ok(css.includes("width:50% !important;"));
  assert.ok(css.includes("height:auto !important;"));
- assert.ok(css.includes("margin:0 auto 1.5px !important;"));
+ assert.ok(css.includes("margin:0 auto 1px !important;"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
   assert.ok(read(file).includes("desktop-adaptation.css?v=30"),file+" must use the unified desktop stylesheet");
  }
@@ -4295,7 +4295,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(css.includes("overflow-wrap:anywhere"));
  assert.ok(html.includes("app-current.css?v=40"));
  assert.ok(html.includes("app.js?v=132"));
- assert.ok(read("sw.js").includes("lingua-platform-v369"));
+ assert.ok(read("sw.js").includes("lingua-platform-v370"));
  assert.ok(read("sw.js").includes("pathway/js/app.js?v=132"));
  assert.ok(!html.includes("tense-lessons.js"));
  assert.ok(!read("sw.js").includes("tense-lessons.js"));
@@ -4339,7 +4339,7 @@ test("desktop logo row is half-height without SVG distortion and Pathway level l
  assert.ok(css.includes("FINAL DESKTOP SPEC — proportional half-height logo row + six lesson columns."));
  assert.ok(css.includes("width:50% !important;"));
  assert.ok(css.includes("height:auto !important;"));
- assert.ok(css.includes("margin:0 auto 1.5px !important;"));
+ assert.ok(css.includes("margin:0 auto 1px !important;"));
  assert.ok(css.includes("background:#060b45 !important;"));
  assert.ok(css.includes("grid-template-columns:repeat(6,minmax(0,1fr)) !important;"));
  assert.ok(css.includes("margin:0 0 14px !important;"));
