@@ -17,7 +17,7 @@ const SHELL=[
   './index.html',
   './assets/lingua-logo.svg',
   './css/platform.css?v=15',
-  './css/theme.css?v=59',
+  './css/theme.css?v=60',
   './css/desktop-adaptation.css?v=30',
 ];
 
