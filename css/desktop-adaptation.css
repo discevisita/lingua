@@ -1036,6 +1036,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
 
   html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view {
     display:grid !important;
+    grid-auto-rows:max-content !important;
     grid-template-columns:repeat(6,minmax(0,1fr)) !important;
     grid-auto-flow:row !important;
     column-gap:4px !important;
