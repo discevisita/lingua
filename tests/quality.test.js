@@ -656,7 +656,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html","lexis/index.html","context/index.html","pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=59"), file + " must load the current shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=60"), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -669,7 +669,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
     assert.match(html, /<main class="module-shell">/);
-    assert.ok(html.includes("theme.css?v=59"));
+    assert.ok(html.includes("theme.css?v=60"));
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
@@ -912,7 +912,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const [html,version] of [[read("index.html"),30],[read("lexis/index.html"),30],[read("context/index.html"),30],[read("pathway/index.html"),30]]) {
-    assert.ok(html.includes("theme.css?v=59"));
+    assert.ok(html.includes("theme.css?v=60"));
   }
 });
 
@@ -2012,7 +2012,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v369/);
+  assert.match(sw,/lingua-platform-v370/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=26/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=47/);
   assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=40/);
@@ -2040,7 +2040,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v369/);
+ assert.match(sw,/lingua-platform-v370/);
  assert.match(sw,/app\.css\?v=26/);
  assert.match(sw,/app\.js\?v=47/);
 });
@@ -2063,7 +2063,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
  assert.ok(html.includes("app.js?v=47"));
- assert.match(sw,/lingua-platform-v369/);
+ assert.match(sw,/lingua-platform-v370/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
  const allowedNounGroups=["Family & Relationships","Home & Daily Routines","Food & Drink","Clothes & Appearance","Time, Numbers & Measurements","Weather & Seasons","Town, Places & Directions","Body & Health","Travel & Transport","Shopping & Money","Education","Work & Career","Hobbies, Sports & Arts","Feelings & Personality","Nature & Environment","Science, Tech & Media","Society, Law & Politics","Abstract Concepts & Linking Words"];
@@ -3518,7 +3518,7 @@ test("All four LINGUA pages show a clickable logo that returns to the home page"
   assert.match(html,/<a class="lingua-site-logo" href="[^"]+"/,file+" must show a linked logo");
   assert.ok(html.includes('href="'+home+'"'),file+" must link to home");
   assert.ok(html.includes('src="'+(file==="index.html"?"./":"../")+'assets/lingua-logo.svg"'),file+" must load the shared logo");
-  assert.ok(html.includes("theme.css?v=59"),file);
+  assert.ok(html.includes("theme.css?v=60"),file);
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes(".lingua-site-logo img"));
@@ -4295,7 +4295,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(css.includes("overflow-wrap:anywhere"));
  assert.ok(html.includes("app-current.css?v=40"));
  assert.ok(html.includes("app.js?v=132"));
- assert.ok(read("sw.js").includes("lingua-platform-v369"));
+ assert.ok(read("sw.js").includes("lingua-platform-v370"));
  assert.ok(read("sw.js").includes("pathway/js/app.js?v=132"));
  assert.ok(!html.includes("tense-lessons.js"));
  assert.ok(!read("sw.js").includes("tense-lessons.js"));
