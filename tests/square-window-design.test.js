@@ -19,7 +19,7 @@ test("shared theme makes all main and nested content windows square", () => {
 
 test("every app entry point loads the refreshed shared theme", () => {
   for (const file of ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"]) {
-    assert.match(read(file), /theme\.css\?v=59/, file);
+    assert.match(read(file), /theme\.css\?v=60/, file);
   }
-  assert.match(read("sw.js"), /theme\.css\?v=59/);
+  assert.match(read("sw.js"), /theme\.css\?v=60/);
 });
