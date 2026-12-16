@@ -39,12 +39,12 @@ test("expanded layout overrides are desktop-only and do not change mobile sizing
 
 test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=27/, file);
+    assert.match(read(file), /desktop-adaptation\.css\?v=28/, file);
   }
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /desktop-adaptation\.css\?v=27/);
-  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=27/);
+  assert.match(sw, /desktop-adaptation\.css\?v=28/);
+  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=28/);
 });
 
 test("Pathway desktop logo and level cards share one centered outer width", () => {
@@ -115,7 +115,7 @@ test("all desktop pages use the compact desktop logo-to-content gap", () => {
   assert.match(css, /margin:0 auto 1\.5px !important/);
   for (const page of ["index.html","pathway/index.html","context/index.html","lexis/index.html"]) {
     const html = read(page);
-    assert.match(html, /desktop-adaptation\.css\?v=27/, page + " must load the shared desktop spacing rule");
+    assert.match(html, /desktop-adaptation\.css\?v=28/, page + " must load the shared desktop spacing rule");
     assert.match(html, /lingua-site-logo/, page + " must retain the shared logo");
   }
 });
@@ -128,7 +128,7 @@ test("desktop logo is proportionally reduced and shared spacing is compact", () 
   assert.match(css, /height:auto !important/);
   assert.ok(css.includes("margin:0 auto 1.5px !important;"));
   assert.ok(css.includes("grid-template-columns:repeat(6,minmax(0,1fr)) !important;"));
-  assert.match(css, /grid-template-columns:repeat\(6,minmax\(0,1fr\)\)!important/);
+  assert.match(css, /grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important/);
   assert.match(css, /column-gap:2px!important/);
   assert.match(css, /row-gap:2px!important/);
   assert.ok(css.includes("margin:0 0 14px !important;"));
