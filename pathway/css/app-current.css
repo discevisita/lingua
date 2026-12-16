@@ -1565,3 +1565,24 @@ body.pathway-page .tense-study-filter:active{
 
 /* FINAL PATHWAY OVERRIDE: logo-to-first-window gap is exactly 1px in every view. */
 html body.pathway-page > .lingua-site-logo{margin-bottom:1px!important;}
+
+
+/* MOBILE-ONLY Pathway spacing correction. Desktop layout remains untouched. */
+@media (max-width:700px) {
+ html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view,
+ html body.pathway-page.is-lesson-view > .module-shell > #courseGrid.level-view {
+  column-gap:4px!important;
+  row-gap:4px!important;
+ }
+ html body.pathway-page.is-level-list-view #courseGrid > .pathway-level-return {
+  margin-bottom:14px!important;
+ }
+ html body.pathway-page.is-lesson-view #lessonDetail.open > .lesson-return.top {
+  margin-bottom:14px!important;
+ }
+ html body.pathway-page .module-shell #courseGrid.level-view > .lesson-button {
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+ }
+}
