@@ -1561,3 +1561,7 @@ body.pathway-page .tense-study-filter:active{
   border-color:#7186a8!important;
   -webkit-tap-highlight-color:transparent!important;
 }
+
+
+/* FINAL PATHWAY OVERRIDE: logo-to-first-window gap is exactly 1px in every view. */
+html body.pathway-page > .lingua-site-logo{margin-bottom:1px!important;}
