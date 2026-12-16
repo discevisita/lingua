@@ -8,7 +8,7 @@
 <title>PATHWAY | English Learning Platform</title>
 <link rel="stylesheet" href="./css/app-current.css?v=40">
 <link rel="stylesheet" href="../css/theme.css?v=59">
-<link rel="stylesheet" href="../css/desktop-adaptation.css?v=26">
+<link rel="stylesheet" href="../css/desktop-adaptation.css?v=27">
 <style>@media(max-width:370px){}
 
 
@@ -119,6 +119,17 @@ html body.pathway-page.is-level-list-view > .lingua-site-logo{margin:0!important
 html body.pathway-page.is-level-list-view > .module-shell{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;}
 html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:10px!important;row-gap:10px!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0 0 20px!important;box-sizing:border-box!important;}
 html body.pathway-page.is-level-list-view > .module-shell > #courseGrid.level-view > .pathway-level-return{grid-column:1/-1!important;justify-self:stretch!important;align-self:stretch!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0 0 -9px!important;}
+
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view {
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    column-gap:2px!important;
+    row-gap:2px!important;
+  }
+  html body.pathway-page.is-level-list-view > main.module-shell > #courseGrid.level-view > .pathway-level-return {
+    margin:0 0 1px!important;
+  }
+}
 </style>
 </head>
 <body class="module-page pathway-page">
