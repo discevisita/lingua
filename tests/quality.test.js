@@ -2012,7 +2012,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v365/);
+  assert.match(sw,/lingua-platform-v366/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=26/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=47/);
   assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=40/);
@@ -2040,7 +2040,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v365/);
+ assert.match(sw,/lingua-platform-v366/);
  assert.match(sw,/app\.css\?v=26/);
  assert.match(sw,/app\.js\?v=47/);
 });
@@ -2063,7 +2063,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
  assert.ok(html.includes("app.js?v=47"));
- assert.match(sw,/lingua-platform-v365/);
+ assert.match(sw,/lingua-platform-v366/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
  const allowedNounGroups=["Family & Relationships","Home & Daily Routines","Food & Drink","Clothes & Appearance","Time, Numbers & Measurements","Weather & Seasons","Town, Places & Directions","Body & Health","Travel & Transport","Shopping & Money","Education","Work & Career","Hobbies, Sports & Arts","Feelings & Personality","Nature & Environment","Science, Tech & Media","Society, Law & Politics","Abstract Concepts & Linking Words"];
@@ -3684,7 +3684,7 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.match(desktopCss, /body\.pathway-page \.lesson-explanation-window p \{[\s\S]*?font-size: 16px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-en \{[\s\S]*?font-size: 17px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-tr \{[\s\S]*?font-size: 15px !important/);
-  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 17);
+  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 18);
   assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
     assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=26"));
@@ -4295,7 +4295,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(css.includes("overflow-wrap:anywhere"));
  assert.ok(html.includes("app-current.css?v=40"));
  assert.ok(html.includes("app.js?v=132"));
- assert.ok(read("sw.js").includes("lingua-platform-v365"));
+ assert.ok(read("sw.js").includes("lingua-platform-v366"));
  assert.ok(read("sw.js").includes("pathway/js/app.js?v=132"));
  assert.ok(!html.includes("tense-lessons.js"));
  assert.ok(!read("sw.js").includes("tense-lessons.js"));
