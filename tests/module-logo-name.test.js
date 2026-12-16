@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,"..");
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 test("module names appear unboxed on the shared logo row",()=>{
  const css=read("css/theme.css");
- assert.match(css,/--lingua-logo-gap:3px/);
+ assert.match(css,/--lingua-logo-gap:1px/);
  assert.match(css,/--lingua-logo-gap-desktop:3px/);
  assert.match(css,/--lingua-logo-gap-mobile:3px/);
  assert.match(css,/\.lingua-site-logo\{[\s\S]*?position:relative!important/);
