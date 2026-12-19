@@ -52,10 +52,10 @@ test("Future Perfect Continuous is taught and assessed in the B2 Pathway lesson"
 });
 
 test("Pathway and Lexis assets use fresh cache versions", () => {
-  assert.match(pathwayHtml, /app-current\.css\?v=40/);
-  assert.match(pathwayHtml, /app\.js\?v=132/);
-  assert.match(lexis, /app\.js\?v=47/);
-  assert.match(sw, /lingua-platform-v370/);
-  assert.match(sw, /pathway\/js\/app\.js\?v=132/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=47/);
+  assert.match(pathwayHtml, /app-current\.css\?v=41/);
+  assert.match(pathwayHtml, /app\.js\?v=134/);
+  assert.match(lexis, /app\.js\?v=49/);
+  assert.match(sw, /lingua-platform-v373/);
+  assert.match(sw, /pathway\/js\/app\.js\?v=134/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=49/);
 });
