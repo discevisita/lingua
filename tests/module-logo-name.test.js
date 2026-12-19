@@ -9,7 +9,7 @@ test("module names appear unboxed on the shared logo row",()=>{
  const css=read("css/theme.css");
  assert.match(css,/--lingua-logo-gap:1px/);
  assert.match(css,/--lingua-logo-gap-desktop:1px/);
- assert.match(css,/--lingua-logo-gap-mobile:3px/);
+ assert.match(css,/--lingua-logo-gap-mobile:1px/);
  assert.match(css,/\.lingua-site-logo\{[\s\S]*?position:relative!important/);
  const labelRule=css.match(/\.lingua-site-logo \.lingua-module-name\{([^}]*)\}/);
  assert.ok(labelRule);
