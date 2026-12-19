@@ -1299,7 +1299,11 @@ test("A1 and A2 explanations use natural prose without forced subtopic headings"
     window: {},
     PATHWAY_LESSON_WINDOWS: ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"],
     topicDetails: {},
-    topicCoaching: {}
+    topicCoaching: {},
+    a1WelcomeLessonContent: {
+      explanation: "<p>İlk kez tanışırken <i>Nice to meet you</i> ve <i>I'm from</i> ifadelerini kullanırsın.</p>",
+      examples: [["Nice to meet you.", "Tanıştığıma memnun oldum."]]
+    }
   };
   const code = source.slice(start, end) +
     "\nglobalThis.renderA1A2 = buildA1LessonContent;\nglobalThis.renderA1Greeting = buildA1Lesson01Content;";
@@ -4510,6 +4514,6 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   const app = html.indexOf("./js/app.js");
   assert.ok(registry >= 0 && data > registry && app > data,
     "content registry, single lesson data source, and app runtime must load in order");
-  assert.match(html, /lesson-data\.js\?v=1/);
-  assert.match(html, /app\.js\?v=143/);
+  assert.match(html, /lesson-data\\.js\\?v=2/);
+  assert.match(html, /app\\.js\\?v=144/);
 });
