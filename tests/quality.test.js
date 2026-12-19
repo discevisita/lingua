@@ -188,8 +188,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app-current.css?v=41"));
-  assert.ok(html.includes("./js/app.js?v=133"));
-  assert.ok(html.includes("../shared/core/teaching-method.js?v=1"));
+  assert.ok(html.includes("./js/app.js?v=134"));
+  assert.ok(html.includes("../shared/core/teaching-method.js?v=2"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -204,8 +204,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.ok(sw.includes("./pathway/css/app-current.css?v=41"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=133"));
-  assert.ok(sw.includes("./shared/core/teaching-method.js?v=1"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=134"));
+  assert.ok(sw.includes("./shared/core/teaching-method.js?v=2"));
 });
 
 test("shared broadcast-inspired teaching method is integrated without changing module windows", () => {
@@ -226,7 +226,7 @@ test("shared broadcast-inspired teaching method is integrated without changing m
   assert.match(context, /Useful expressions/);
   assert.match(context, /Key words/);
   for (const html of [pathwayHtml, lexisHtml, contextHtml]) {
-    assert.ok(html.includes("../shared/core/teaching-method.js?v=1"));
+    assert.ok(html.includes("../shared/core/teaching-method.js?v=2"));
   }
   assert.match(contextHtml, /id="storyFocus"/);
   assert.match(pathway, /PATHWAY_LESSON_WINDOWS\[0\]/);
