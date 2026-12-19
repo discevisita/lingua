@@ -76,16 +76,17 @@ test("every active A1-B2 lesson has a natural explanation, translated examples, 
   assert.deepEqual(weakTests, [], "lessons with incomplete or invalid final tests");
 });
 
-test("PATHWAY teaching renderer avoids forced subtopic headings and numbered teaching stages", () => {
+test("PATHWAY teaching renderer presents each authored topic as a structured teaching section", () => {
   const app = fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
   const engine = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-engine.js"), "utf8");
   const start = engine.indexOf("function buildNaturalLessonExplanation(");
   const end = engine.indexOf("\n  root.PATHWAY_LESSON_ENGINE", start);
   assert.ok(start >= 0 && end > start, "natural lesson renderer must exist");
   const renderer = engine.slice(start, end);
-  assert.ok(!renderer.includes('add("h4"'), "lesson subtopics must not become forced headings");
-  assert.ok(!renderer.includes("Aşama"), "lesson explanations must not be divided into artificial stages");
-  assert.ok(renderer.includes("Cümlenin temel kuruluşu"), "grammar patterns should be explained naturally in the prose");
+  assert.ok(renderer.includes("lesson-topic-unit"), "each authored topic should have its own visible section");
+  assert.ok(renderer.includes("<h5>"), "topic headings should be visible and numbered");
+  assert.ok(renderer.includes("Cümle nasıl kurulur?"), "the form should be clearly identified");
+  assert.ok(renderer.includes("Dikkat edilmesi gereken nokta"), "common errors should be clearly identified");
   for (const windowTitle of ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"]) assert.ok(engine.includes(windowTitle));
 });
 
@@ -109,7 +110,8 @@ test("one shared engine renders all active A1-B2 lessons into the same three app
     assert.equal((html.match(/class="lesson-explanation-window/g) || []).length, 1, lesson.id + " needs one explanation window");
     assert.equal((html.match(/class="lesson-examples-window/g) || []).length, 1, lesson.id + " needs one examples window");
     assert.ok((html.match(/class="example sentence-example"/g) || []).length >= 4, lesson.id + " needs bilingual examples");
-    assert.doesNotMatch(html, /<h[5-6]|(?:Aşama|Adım)\s+\d+|lesson-summary-window/, lesson.id + " must not add artificial stages or a summary window");
+    assert.ok(html.includes("lesson-topic-unit"), lesson.id + " needs visible topic-specific teaching sections");
+    assert.doesNotMatch(html, /(?:Aşama|Adım)\s+\d+|lesson-summary-window/, lesson.id + " must not add artificial stages or a summary window");
 
     const questions = [
       ...(Array.isArray(lesson.quiz) ? lesson.quiz : []),
