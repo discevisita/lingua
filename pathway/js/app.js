@@ -1383,7 +1383,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
  const format=(value,unit)=>emphasize?emphasize(safe(value),unit||{},l):safe(value);
  const getPair=item=>{
   if(Array.isArray(item)&&item.length>=2)return [item[0],item[1]];
-  if(typeof item==="string"){const m=item.match(/\s+[—–]\s+/);if(m){const i=item.indexOf(m[0]);return [item.slice(0,i).trim(),item.slice(i+m[0].length).trim()];}}
+  if(typeof item==="string"){const m=item.match(/\\s+[—–]\\s+/);if(m){const i=item.indexOf(m[0]);return [item.slice(0,i).trim(),item.slice(i+m[0].length).trim()];}}
   if(item&&typeof item==="object"){const en=item.english||item.en||item.front||"",tr=item.turkish||item.tr||item.translation||item.meaning||"";if(en&&tr)return [en,tr];}
   return null;
  };
@@ -1401,15 +1401,9 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   const practice=String(unit.t||note[2]||"").trim();
   if(title)add("h4",safe(title));
   if(teaching)add("p",format(teaching,unit));
-  if(formula){
-   add("p","<strong>Cümle nasıl kurulur?</strong> "+format(formula,unit));
-  }
+  if(formula)add("p",format(formula,unit),'class="lesson-formula"');
   const pairs=examples.map(getPair).filter(pair=>pair&&String(pair[0]||"").trim()&&String(pair[1]||"").trim());
-  if(pairs.length){
-   add("p","<strong>Örnekler</strong>");
-   const items=pairs.map(pair=>"<li><span lang=\"en-US\">"+safe(pair[0])+"</span> <span aria-hidden=\"true\">→</span> <span lang=\"tr\">"+safe(pair[1])+"</span></li>").join("");
-   add("ul",items);
-  }
+  pairs.forEach(pair=>add("p",'<span lang="en-US">'+safe(pair[0])+'</span> <span aria-hidden="true">→</span> <span lang="tr">'+safe(pair[1])+'</span>','class="lesson-example"'));
   if(context)add("p",format(context,unit));
   if(mistake)add("p",format(mistake,unit));
   if(practice)add("p",format(practice,unit));
@@ -1417,7 +1411,6 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
  if(!blocks.length&&l.explain)add("p",safe(l.explain));
  return '<article class="lesson-topic-explanation">'+blocks.join("")+'</article>';
 }
-
 function buildA1Lesson01Content(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const explanation=[
