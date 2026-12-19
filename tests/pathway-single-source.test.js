@@ -19,7 +19,7 @@ function loadPathwayData() {
   const apiSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-content.js"), "utf8");
   const dataSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-data.js"), "utf8");
   vm.runInNewContext(apiSource, sandbox, { timeout: 5000 });
-  vm.runInNewContext(dataSource + "\n;globalThis.__pathwayAudit = { lessons, topicDetails, topicCoaching, topicClarity, quizExtension, fourSkillData, modelDialogues, listeningPractice, phraseBanks };", sandbox, { timeout: 15000 });
+  vm.runInNewContext(dataSource + "\n;globalThis.__pathwayAudit = { lessons, topicDetails, topicCoaching, topicClarity, quizExtension, fourSkillData, modelDialogues, listeningPractice, phraseBanks, a1WelcomeLessonContent };", sandbox, { timeout: 15000 });
   return { ...sandbox.__pathwayAudit, api: window.PATHWAY_LESSON_CONTENT_API };
 }
 
@@ -87,4 +87,39 @@ test("PATHWAY teaching renderer avoids forced subtopic headings and numbered tea
   assert.ok(!renderer.includes("Aşama"), "lesson explanations must not be divided into artificial stages");
   assert.ok(renderer.includes("Cümlenin temel kuruluşu"), "grammar patterns should be explained naturally in the prose");
   for (const windowTitle of ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"]) assert.ok(engine.includes(windowTitle));
+});
+
+test("one shared engine renders all active A1-B2 lessons into the same three approved windows", () => {
+  const { lessons, topicDetails, topicCoaching, quizExtension, a1WelcomeLessonContent } = loadPathwayData();
+  const window = {};
+  const engineSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-engine.js"), "utf8");
+  vm.runInNewContext(engineSource, { window, Object, Array, String, Number, Set, RegExp }, { timeout: 5000 });
+  const engine = window.PATHWAY_LESSON_ENGINE;
+  const renderedLevels = new Set();
+
+  for (const lesson of lessons) {
+    if (!["A1", "A2", "B1", "B2"].includes(lesson.level)) continue;
+    renderedLevels.add(lesson.level);
+    const html = lesson.id === "a1-09"
+      ? engine.renderA1WelcomeLesson(lesson, a1WelcomeLessonContent, value => value)
+      : ["A1", "A2"].includes(lesson.level)
+        ? engine.renderA1Lesson(lesson, topicDetails, topicCoaching, value => value)
+        : engine.renderB1B2Lesson(lesson, topicDetails, topicCoaching);
+
+    assert.equal((html.match(/class="lesson-explanation-window/g) || []).length, 1, lesson.id + " needs one explanation window");
+    assert.equal((html.match(/class="lesson-examples-window/g) || []).length, 1, lesson.id + " needs one examples window");
+    assert.ok((html.match(/class="example sentence-example"/g) || []).length >= 4, lesson.id + " needs bilingual examples");
+    assert.doesNotMatch(html, /<h[5-6]|(?:Aşama|Adım)\s+\d+|lesson-summary-window/, lesson.id + " must not add artificial stages or a summary window");
+
+    const questions = [
+      ...(Array.isArray(lesson.quiz) ? lesson.quiz : []),
+      ...(["A2", "B1"].includes(lesson.level) && Array.isArray(lesson.review) ? lesson.review : []),
+      ...(Array.isArray(quizExtension[lesson.id]) ? quizExtension[lesson.id] : [])
+    ];
+    assert.ok(questions.length >= 5, lesson.id + " needs its end-of-lesson assessment");
+    const assessment = engine.renderAssessmentWindow(questions, [], false);
+    assert.equal((assessment.match(/class="q"/g) || []).length, questions.length, lesson.id + " must render every assessment question");
+    assert.ok(assessment.includes("Ders Sonu Testi"), lesson.id + " needs the third approved window");
+  }
+  assert.deepEqual([...renderedLevels].sort(), ["A1", "A2", "B1", "B2"]);
 });
