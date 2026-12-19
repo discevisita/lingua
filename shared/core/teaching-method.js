@@ -1,28 +1,33 @@
 (function(){
  "use strict";
  const clean=value=>String(value==null?"":value).trim();
- const deckNames={words:"kelime",pronouns:"zamir",structures:"cümle yapısı",tenses:"zaman",phrases:"günlük konuşma kalıbı",sentences:"tam cümle"};
- function lessonSequence(goal){
+ const deckNames={words:"kelime",verbs:"fiil",pronouns:"zamir",structures:"cümle yapısı",tenses:"zaman",phrases:"günlük konuşma kalıbı",sentences:"tam cümle"};
+ function lessonSequence(goal,level){
   const purpose=clean(goal);
-  return purpose
-   ? "Önce bu derste hangi iletişim ihtiyacını karşılayacağını anlayacaksın: "+purpose+" Ardından örneklerde insanların bunu nasıl söylediğini görecek, en son cümle yapısını fark edeceksin."
-   : "Önce konuşanın ne anlatmak istediğini anla. Sonra örneklerden kullanılan ifadeyi fark et ve cümle yapısını incele.";
+  const opening=purpose?"Bu derste gerçek bir konuşma ihtiyacını karşılayacaksın: "+purpose:"Önce konuşanın ne anlatmak istediğini ve neden söylediğini anla.";
+  return opening+" Önce durumu ve anlamı kavra; sonra doğal İngilizce örnekleri dinle. Örneklerde tekrar eden ifadeyi fark ettikten sonra cümle yapısını incele ve aynı düşünceyi kendi hayatından bir örnekle söyle.";
+ }
+ function lessonStages(){
+  return [
+   {label:"Durumu anla",detail:"Kim konuşuyor, ne oluyor ve ne anlatılmak isteniyor?"},
+   {label:"Doğal ifadeyi duy",detail:"Örneklerde kullanılan gerçek ve gündelik ifadeyi fark et."},
+   {label:"Yapıyı keşfet",detail:"Anlamı taşıyan kelime sırasını ve dilbilgisi biçimini incele."},
+   {label:"Kendin kullan",detail:"Aynı kalıbı yeni kişi, yer veya durumla yeniden söyle."}
+  ];
  }
  function cardPrompt(deck,card){
-  const kind=deckNames[deck]||"dil";
-  const example=clean(card&&card.example);
-  if(deck==="words")return "Bu "+kind+"yi yalnızca Türkçe karşılığıyla ezberleme. Örnekte hangi nesneyi, eylemi veya durumu anlattığını fark et; ardından kendi hayatından benzer bir cümle kur.";
-  if(deck==="phrases"||deck==="structures")return "Bu kalıp, belirli bir iletişim amacına hizmet eder. Önce ne zaman söylendiğini düşün; sonra kalıbı sesli tekrar edip kendi durumuna uyarla.";
-  if(deck==="sentences")return "Cümleyi tek parça olarak dinle. Kimin ne söylediğini ve hangi amaçla söylediğini anla; ardından özne veya yer bilgisini değiştirerek yeniden kur.";
-  if(deck==="tenses")return "Önce olayın ne zaman gerçekleştiğini ve konuşanın zaman bakışını anla. Sonra örnek cümlede bu anlamı hangi kelimelerin ve yapının verdiğini fark et.";
-  if(deck==="pronouns")return "Bu kelimenin cümlede kimi veya neyi temsil ettiğini bul. Ardından aynı cümleyi başka bir kişi ya da nesneyle yeniden söyle.";
-  return example?"Örneği dinle, anlamı bağlamdan çıkar ve kendi cümleni kur.":"Kartı anlamı ve kullanım amacıyla birlikte öğren.";
+  const kind=deckNames[deck]||"dil öğesi",usage=clean(card&&(card.usage||card.context||card.note));
+  if(deck==="words"||deck==="verbs")return "Bu "+kind+"yi yalnızca Türkçe karşılığıyla ezberleme. Hangi kişi, nesne, eylem veya durumu anlattığını ve hangi kelimelerle doğal biçimde kullanıldığını örnekte fark et; ardından kendi hayatından benzer bir cümle kur."+(usage?" Kullanım notu: "+usage:"");
+  if(deck==="phrases"||deck==="structures")return "Bu kalıp tek tek kelimelerden çok, bir iletişim amacını karşılar. Hangi durumda söylendiğini düşün; sesli tekrar et ve kişi, zaman ya da ayrıntıyı değiştirerek kendine uyarla."+(usage?" Kullanım yeri: "+usage:"");
+  if(deck==="sentences")return "Cümleyi tek parça olarak dinle. Kimin ne söylediğini, kime söylediğini ve amacını anla; ardından özne, yer veya zamanı değiştirerek yeniden kur."+(usage?" Bağlam: "+usage:"");
+  if(deck==="tenses")return "Önce olayın ne zaman gerçekleştiğini ve konuşanın olaya hangi açıdan baktığını anla. Sonra zaman ifadesiyle fiil biçiminin birlikte nasıl anlam kurduğunu fark et ve aynı durumu başka bir zamanla anlat."+(usage?" Bağlam: "+usage:"");
+  if(deck==="pronouns")return "Bu kelimenin cümlede kimi veya neyi temsil ettiğini bul. Ardından aynı cümleyi başka bir kişi ya da nesneyle yeniden söyle."+(usage?" Kullanım notu: "+usage:"");
+  return "Örneği dinle, anlamı bağlamdan çıkar ve kendi cümleni kur.";
  }
  function storyPrompt(story){
-  const unit=clean(story&&story.unit);
-  const level=clean(story&&story.level);
+  const unit=clean(story&&story.unit),level=clean(story&&story.level);
   const prefix=unit?"Konu: "+unit+". ":"";
-  return prefix+(level?level+" düzeyinde ":"")+"önce öykünün tamamında ne olduğunu anlamaya çalış. Her bilinmeyen kelimede durma. Sonra çok sözcüklü ifadeleri bir bütün olarak, tek kelimeleri de metindeki görevleriyle incele. Son olarak öyküyü kendi cümlelerinle anlat.";
+  return prefix+(level?level+" düzeyinde ":"")+"öyküyü önce kesintisiz oku veya dinle; kimlerin nerede olduğunu, ne yaşandığını ve sonucun ne olduğunu yakala. İlk okumada her bilinmeyen kelimede durma. İkinci geçişte çok sözcüklü ifadeleri bir bütün olarak öğren, ardından tek kelimelerin metindeki görevine bak. Son olarak soruları yanıtla ve öyküyü kendi cümlelerinle yeniden anlat.";
  }
- window.LINGUA_TEACHING=Object.freeze({lessonSequence,cardPrompt,storyPrompt});
+ window.LINGUA_TEACHING=Object.freeze({lessonSequence,lessonStages,cardPrompt,storyPrompt});
 })();
