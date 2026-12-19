@@ -10,7 +10,7 @@ const { execFileSync } = require("node:child_process");
 const ROOT = path.resolve(__dirname, "..");
 const read = (file) => {
   if (file === "pathway/js/app.js") {
-    return fs.readFileSync(path.join(ROOT, "pathway/js/lesson-data.js"), "utf8") + "\\n" +
+    return fs.readFileSync(path.join(ROOT, "pathway/js/lesson-data.js"), "utf8") + "\n" +
       fs.readFileSync(path.join(ROOT, file), "utf8");
   }
   return fs.readFileSync(path.join(ROOT, file), "utf8");
