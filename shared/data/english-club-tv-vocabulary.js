@@ -162,6 +162,39 @@
   ["interest rate","faiz oranı","The bank changed its interest rate.","Banka faiz oranını değiştirdi.","B2","phrase","banking","Business Words"],
   ["cash flow","nakit akışı","The business has a healthy cash flow.","İşletmenin sağlıklı bir nakit akışı var.","B2","phrase","finance","Business Words"]
 
+
+  // 3Ways2: expressions for the officially listed communication situations.
+  ["How are you doing?","Nasılsın? (samimi)","Hi, how are you doing?","Merhaba, nasılsın?","A1","phrase","greetings","3Ways2"],
+  ["Pleased to meet you.","Tanıştığıma memnun oldum.","Pleased to meet you. I've heard a lot about you.","Tanıştığıma memnun oldum. Hakkınızda çok şey duydum.","A2","phrase","greetings","3Ways2"],
+  ["What's up?","Ne haber? (çok samimi)","Hey, what's up?","Selam, ne haber?","A2","phrase","greetings","3Ways2"],
+  ["I'm sorry to hear that.","Bunu duyduğuma üzüldüm.","I'm sorry to hear that. Is there anything I can do?","Bunu duyduğuma üzüldüm. Yapabileceğim bir şey var mı?","A2","phrase","sympathy","3Ways2"],
+  ["That's too bad.","Çok kötü olmuş.","That's too bad. I hope things get better.","Çok kötü olmuş. Umarım işler düzelir.","A2","phrase","sympathy","3Ways2"],
+  ["What a shame!","Ne yazık!","What a shame you couldn't come.","Gelememiş olman ne yazık.","B1","phrase","sympathy","3Ways2"],
+  ["I'm afraid I can't.","Maalesef yapamam.","I'm afraid I can't join you tonight.","Maalesef bu akşam size katılamam.","B1","phrase","refusal","3Ways2"],
+  ["I'd rather not.","Yapmamayı tercih ederim.","I'd rather not discuss it right now.","Şu anda bunu konuşmamayı tercih ederim.","B1","phrase","refusal","3Ways2"],
+  ["No way!","Asla!; mümkün değil! (samimi)","No way! I'm not doing that.","Asla! Bunu yapmıyorum.","A2","phrase","refusal","3Ways2"],
+  ["See you later.","Sonra görüşürüz.","Thanks for coming. See you later.","Geldiğin için teşekkürler. Sonra görüşürüz.","A1","phrase","goodbyes","3Ways2"],
+  ["Take care.","Kendine iyi bak.","It was lovely seeing you. Take care.","Seni görmek güzeldi. Kendine iyi bak.","A2","phrase","goodbyes","3Ways2"],
+  ["Catch you later.","Sonra görüşürüz. (samimi)","I've got to go. Catch you later!","Gitmem gerek. Sonra görüşürüz!","B1","phrase","goodbyes","3Ways2"],
+  ["Congratulations!","Tebrikler!","Congratulations on your new job!","Yeni işin için tebrikler!","A1","phrase","congratulations","3Ways2"],
+  ["Well done!","Aferin!; iyi iş çıkardın!","Well done! You worked really hard.","Aferin! Gerçekten çok çalıştın.","A2","phrase","congratulations","3Ways2"],
+  ["You nailed it!","Harika başardın! (samimi)","You nailed it! That was a great presentation.","Harika başardın! Çok iyi bir sunumdu.","B2","phrase","congratulations","3Ways2"],
+  ["Are you serious?","Ciddi misin?","Are you serious? That's amazing!","Ciddi misin? Bu harika!","A2","phrase","amazement","3Ways2"],
+  ["I can't believe it!","İnanamıyorum!","I can't believe it! You won the competition.","İnanamıyorum! Yarışmayı kazandın.","A2","phrase","surprise","3Ways2"],
+  ["You've got to be kidding!","Şaka yapıyor olmalısın!","You've got to be kidding! It's already sold out?","Şaka yapıyor olmalısın! Şimdiden tükenmiş mi?","B1","phrase","surprise","3Ways2"],
+  ["Would you mind helping me?","Bana yardım etmenizin sakıncası var mı?","Would you mind helping me with these bags?","Şu çantalarla bana yardım eder misiniz?","B1","phrase","requests","3Ways2"],
+  ["Could you possibly...?","Acaba ... yapabilir misiniz?","Could you possibly send me the details?","Acaba ayrıntıları bana gönderebilir misiniz?","B2","phrase","requests","3Ways2"],
+  ["Can you give me a hand?","Bana yardım edebilir misin?","Can you give me a hand with this box?","Şu kutuda bana yardım edebilir misin?","A2","phrase","requests","3Ways2"],
+  ["Would that be okay?","Bu uygun olur mu?","I'd like to leave a little early. Would that be okay?","Biraz erken çıkmak istiyorum. Bu uygun olur mu?","B1","phrase","approval","3Ways2"],
+  ["Do you have any objections?","Herhangi bir itirazınız var mı?","We can move the meeting to Friday. Do you have any objections?","Toplantıyı cumaya alabiliriz. Bir itirazınız var mı?","B2","phrase","approval","3Ways2"],
+  ["That works for me.","Benim için uygun.","Tuesday at ten? That works for me.","Salı saat onda mı? Benim için uygun.","B1","phrase","agreement","3Ways2"],
+  ["I couldn't agree more.","Kesinlikle katılıyorum.","I couldn't agree more. It's the best solution.","Kesinlikle katılıyorum. En iyi çözüm bu.","B2","phrase","agreement","3Ways2"],
+  ["Absolutely!","Kesinlikle!","Absolutely! Let's go ahead with the plan.","Kesinlikle! Planla devam edelim.","A2","phrase","agreement","3Ways2"],
+  ["I'm running late.","Gecikiyorum.","I'm running late. I'll be there in ten minutes.","Gecikiyorum. On dakika içinde orada olacağım.","A2","phrase","hurry","3Ways2"],
+  ["Hurry up!","Acele et!","Hurry up or we'll miss the bus.","Acele et, yoksa otobüsü kaçıracağız.","A1","phrase","hurry","3Ways2"],
+  ["We'd better get going.","Artık yola çıksak iyi olacak.","We'd better get going if we want to catch the train.","Trene yetişmek istiyorsak artık yola çıksak iyi olacak.","B1","phrase","hurry","3Ways2"],
+  ["I owe you one.","Sana bir iyilik borçluyum.","Thanks for covering my shift. I owe you one.","Vardiyamı üstlendiğin için sağ ol. Sana bir iyilik borçluyum.","B2","phrase","gratitude","3Ways2"]
+
  ];
  window.SPOKEN_SUPPLEMENT = cards.map((r,i)=>({
   front:r[0],meaning:r[1],example:r[2],translation:r[3],level:r[4],category:r[5],
