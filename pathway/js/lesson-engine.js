@@ -98,33 +98,38 @@
   }
 
 function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
- const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const paragraphs=[];
+ const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ const sections=[];
  const format=(value,unit)=>{
   const escaped=safe(value);
   const emphasized=emphasize?emphasize(escaped,unit||{},l):escaped;
   return emphasized.split(/\n\s*\n/).map(part=>part.replace(/\n/g," ").trim()).filter(Boolean);
  };
- const count=Math.max(units.length,details.length,1);
+ const count=Math.max(units.length,details.length,Array.isArray(l.topics)?l.topics.length:0,1);
  for(let index=0;index<count;index++){
   const unit=units[index]||{};
   const detail=details[index]||[];
   const note=coaching[index]||[];
+  const topic=String(unit.topic||(Array.isArray(l.topics)?l.topics[index]:"")||detail.topic||"").trim();
+  const topicLabel=topic.replace(/^\s*\d+[.)]\s*/,"");
   const teaching=String(unit.e||detail[0]||(index===0?l.explain:"")||"").trim();
   const formula=String(unit.f||detail[1]||"").trim();
   const context=String(unit.c||note[0]||"").trim();
   const mistake=String(unit.m||note[1]||"").trim();
   const practice=String(unit.t||note[2]||"").trim();
   const parts=[];
-  if(teaching)parts.push(...format(teaching,unit));
-  if(formula)parts.push("Cümlenin temel kuruluşu şöyledir: <span class=\"lesson-formula\">"+safe(formula)+"</span>.");
-  if(context)parts.push(...format(context,unit));
-  if(mistake)parts.push(...format(mistake,unit));
-  if(practice)parts.push(...format(practice,unit));
-  paragraphs.push(...parts.map(part=>"<p>"+part+"</p>"));
+  if(teaching)parts.push(...format(teaching,unit).map(part=>"<p>"+part+"</p>"));
+  if(formula)parts.push('<div class="lesson-teaching-detail"><h6>Cümle nasıl kurulur?</h6><p class="formula"><span class="lesson-formula">'+safe(formula)+'</span></p></div>');
+  if(context)parts.push('<div class="lesson-teaching-detail"><h6>Kullanım ve anlam</h6>'+format(context,unit).map(part=>"<p>"+part+"</p>").join("")+'</div>');
+  if(mistake)parts.push('<div class="lesson-teaching-detail"><h6>Dikkat edilmesi gereken nokta</h6>'+format(mistake,unit).map(part=>"<p>"+part+"</p>").join("")+'</div>');
+  if(practice)parts.push('<div class="lesson-teaching-detail"><h6>Kendin dene</h6>'+format(practice,unit).map(part=>"<p>"+part+"</p>").join("")+'</div>');
+  if(parts.length){
+   const heading=topicLabel?'<h5>'+(index+1)+'. '+safe(topicLabel)+'</h5>':'';
+   sections.push('<section class="lesson-topic-unit">'+heading+parts.join("")+'</section>');
+  }
  }
- if(!paragraphs.length&&l.explain)paragraphs.push("<p>"+safe(l.explain)+"</p>");
- return '<article class="lesson-topic-explanation">'+paragraphs.join("")+'</article>';
+ if(!sections.length&&l.explain)sections.push('<section class="lesson-topic-unit"><p>'+safe(l.explain)+'</p></section>');
+ return '<article class="lesson-topic-explanation">'+sections.join("")+'</article>';
 }
 
 function renderA1WelcomeLesson(l,welcomeContent,highlight,windowTitles=WINDOW_TITLES){

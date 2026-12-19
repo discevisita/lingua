@@ -61,9 +61,9 @@ test("Pathway loads the engine before app.js and includes it in the service-work
   const html = fs.readFileSync(path.join(__dirname, "../pathway/index.html"), "utf8");
   const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
   const app = fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
-  assert.ok(html.indexOf("./js/lesson-engine.js?v=3") > html.indexOf("./js/lesson-data.js?v=4"));
-  assert.ok(html.indexOf("./js/app.js?v=147") > html.indexOf("./js/lesson-engine.js?v=3"));
-  assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=3"));
+  assert.ok(html.indexOf("./js/lesson-engine.js?v=4") > html.indexOf("./js/lesson-data.js?v=4"));
+  assert.ok(html.indexOf("./js/app.js?v=147") > html.indexOf("./js/lesson-engine.js?v=4"));
+  assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=4"));
   assert.equal((app.match(/PATHWAY_LESSON_ENGINE\.renderA1WelcomeLesson|PATHWAY_LESSON_ENGINE\.renderA1Lesson|PATHWAY_LESSON_ENGINE\.renderB1B2Lesson/g) || []).length, 3);
 });
 
@@ -97,7 +97,9 @@ test("shared engine builds natural topic explanations from each lesson's own tea
   assert.ok(html.includes("This is the context."));
   assert.ok(html.includes("Do not use the wrong form."));
   assert.ok(html.includes("Try it in your own sentence."));
-  assert.equal((html.match(/<h[1-6]/g) || []).length, 0);
+  assert.ok(html.includes("lesson-topic-unit"));
+  assert.ok(html.includes("Cümle nasıl kurulur?"));
+  assert.ok(html.includes("Dikkat edilmesi gereken nokta"));
 });
 
 test("shared engine owns A1 welcome, A1/A2 and B1/B2 lesson rendering", () => {
