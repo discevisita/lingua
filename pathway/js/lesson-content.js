@@ -49,7 +49,7 @@
     if (!entry || typeof entry !== "object") return ["lesson must be an object"];
     if (typeof entry.id !== "string" || !entry.id.trim()) errors.push("id is required");
     if (typeof entry.title !== "string" || !entry.title.trim()) errors.push("title is required");
-    if (typeof entry.goal !== "string" || !entry.goal.trim()) errors.push("goal is required");
+    if (typeof entry.goal !== "string" || entry.goal.trim().length < 20) errors.push("goal must describe a meaningful learning outcome");
     if (typeof entry.explanation !== "string" || entry.explanation.trim().length < 80) errors.push("explanation must contain at least 80 characters");
     if (!Array.isArray(entry.examples) || entry.examples.length < 4) errors.push("at least four translated examples are required");
     else entry.examples.forEach((pair, i) => {
