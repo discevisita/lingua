@@ -4384,15 +4384,16 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
 });
 
 
-test("A2 Past Continuous teaches was/were, negatives, questions and bilingual context examples",()=>{
- const source=read("pathway/js/app.js");
+test("A2 Past Continuous follows the learner-approved comprehensive explanation format",()=>{
+ const source=read("pathway/js/lesson-data.js");
  const start=source.indexOf('"id":"a2-core-05"');
  const end=source.indexOf('"id":"a2-core-06"',start);
- assert.ok(start>=0 && end>start,"Active A2 Past Progressive lesson must exist");
+ assert.ok(start>=0 && end>start,"Active A2 Past Continuous lesson must exist in the single lesson-data source");
  const lesson=source.slice(start,end);
- for(const phrase of ["Past Progressive (Past Continuous)","was veya were","Olumsuzluk için not","Soru sorarken was/were öznenin önüne geçer","I was driving when it started to snow.","Kar yağmaya başladığında araba kullanıyordum."]) assert.ok(lesson.includes(phrase),"Missing approved teaching detail: "+phrase);
+ for(const phrase of ["Was / Were + V-ing (Past Continuous Tense): Geçmişte Devam Eden Zaman","Past Continuous ne anlatır?","Olumlu cüm: was / were + V-ing","Olumsuz cüm, soru ve kısa cevaplar","When ve while","Past Simple farkı","was / were + V-ing","Yes, I was. / No, I wasn't.","I was driving when it started to snow.","Kar yağmaya başladığında araba kullanıyordum.","Dün saat 20.00"]) assert.ok(lesson.includes(phrase),"Missing approved teaching detail: "+phrase);
+ const units=lesson.slice(lesson.indexOf('"units":['),lesson.indexOf('],"quiz"',lesson.indexOf('"units":[')));
+ assert.equal((units.match(/"topic":/g)||[]).length,5,"Past Continuous must have five distinct teaching sections");
 });
-
 test("Pathway tense study uses Lexis source data only, without generated lesson or quiz fallbacks",()=>{
  const app=read("pathway/js/app.js");
  const html=read("pathway/index.html");
