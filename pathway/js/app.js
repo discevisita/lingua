@@ -1419,7 +1419,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   const unit=units[index]||{};
   const detail=details[index]||[];
   const note=coaching[index]||[];
-  const title=String(unit.topic||unit.h||unit.title||"").trim();
+  const title=String(unit.topic||unit.h||unit.title||"").trim().replace(/^\\s*\\d+[.)]\\s*/,"");
   const teaching=String(unit.e||detail[0]||(index===0?l.explain:"")||"").trim();
   const formula=String(unit.f||detail[1]||"").trim();
   const examples=Array.isArray(unit.x)?unit.x:(Array.isArray(detail[2])?detail[2]:[]);
