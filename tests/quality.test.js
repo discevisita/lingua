@@ -1346,7 +1346,7 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   assert.ok(naturalHelper.includes("const formula=String(unit.f||detail[1]"));
   assert.ok(naturalHelper.includes("const context=String(unit.c||note[0]"));
   assert.ok(naturalHelper.includes("const pairs=examples.map(getPair)"));
-  assert.ok(naturalHelper.includes('class="lesson-example"'));
+  assert.doesNotMatch(naturalHelper, /lesson-example|<strong>Örnekler<\/strong>/);
   assert.ok(naturalHelper.includes('lang="en-US"'));
   assert.ok(naturalHelper.includes('lang="tr"'));
   assert.doesNotMatch(naturalHelper, /Bu yapıda cümle şu sırayla kurulur|Cümle yapısı|Kullanım bağlamı|Sık yapılan hata/);
