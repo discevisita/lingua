@@ -716,7 +716,7 @@ for(const [id,data] of Object.entries(a1SystematicCourse)){
  lesson.topics=data.units.map(u=>u[0]);
  lesson.units=data.units.map(u=>({topic:u[0],e:u[1],f:u[2],x:u[3],c:u[4],m:u[5],t:u[6]}));
  lesson.minutes=Math.max(30,lesson.minutes||30);
- lesson.explain="Bu ders, önce anlamı ve kullanım amacını; sonra cümle yapısını; ardından örnekleri ve bağımsız uygulamayı adım adım öğretir.";
+ lesson.explain=data.units.map(unit=>String(unit[1]||"").trim()).filter(Boolean).join(" ");
  lesson.quiz=(a1QuizChecks[id]||[]).map(q=>({q:q[0],opts:q[1],a:q[2],why:q[3]}));
  lesson.cardDescription=data.goal;
 }
