@@ -17,7 +17,7 @@
  }
  function cardPrompt(deck,card){
   const kind=deckNames[deck]||"dil öğesi",usage=clean(card&&(card.usage||card.context||card.note));
-  if(deck==="words"||deck==="verbs")return "Bu "+kind+"yi yalnızca Türkçe karşılığıyla ezberleme. Hangi kişi, nesne, eylem veya durumu anlattığını ve hangi kelimelerle doğal biçimde kullanıldığını örnekte fark et; ardından kendi hayatından benzer bir cümle kur."+(usage?" Kullanım notu: "+usage:"");
+  if(deck==="words"||deck==="verbs")return "Bu "+(deck==="verbs"?"fiili":"kelimeyi")+" yalnızca Türkçe karşılığıyla ezberleme. Hangi kişi, nesne, eylem veya durumu anlattığını ve hangi kelimelerle doğal biçimde kullanıldığını örnekte fark et; ardından kendi hayatından benzer bir cümle kur."+(usage?" Kullanım notu: "+usage:"");
   if(deck==="phrases"||deck==="structures")return "Bu kalıp tek tek kelimelerden çok, bir iletişim amacını karşılar. Hangi durumda söylendiğini düşün; sesli tekrar et ve kişi, zaman ya da ayrıntıyı değiştirerek kendine uyarla."+(usage?" Kullanım yeri: "+usage:"");
   if(deck==="sentences")return "Cümleyi tek parça olarak dinle. Kimin ne söylediğini, kime söylediğini ve amacını anla; ardından özne, yer veya zamanı değiştirerek yeniden kur."+(usage?" Bağlam: "+usage:"");
   if(deck==="tenses")return "Önce olayın ne zaman gerçekleştiğini ve konuşanın olaya hangi açıdan baktığını anla. Sonra zaman ifadesiyle fiil biçiminin birlikte nasıl anlam kurduğunu fark et ve aynı durumu başka bir zamanla anlat."+(usage?" Bağlam: "+usage:"");
