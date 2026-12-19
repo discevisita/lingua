@@ -1341,6 +1341,9 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   const naturalHelper = source.slice(naturalHelperStart, naturalHelperEnd);
   assert.ok(naturalHelper.includes("const teaching=unit.e||detail?.[0]"));
   assert.ok(naturalHelper.includes("const formula=unit.f||detail?.[1]"));
+  assert.ok(naturalHelper.includes("const context=unit.c||note?.[0]"));
+  assert.ok(naturalHelper.includes('addParagraph("Bu yapıda cümle şu sırayla kurulur: "'));
+  assert.doesNotMatch(naturalHelper, /Cümle yapısı:|Bu yapıyı kullanırken şu ayrımı kaçırma/);
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
   assert.ok(source.includes("Ders sonu testi"));
   assert.ok(!source.includes("Soru-cevap çalışması"));
