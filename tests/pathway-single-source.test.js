@@ -194,7 +194,7 @@ test("compressed B2 teaching units are expanded into complete, topic-specific ex
     ["b2-08", 1, 700, ["must have", "might have", "can't have"]],
     ["b2-09", 2, 700, ["It-cleft", "What-cleft"]],
     ["b2-10", 1, 700, ["Having finished", "Having been warned"]],
-    ["b2-13", 1, 700, ["separable", "inseparable"]]
+    ["b2-13", 1, 700, ["ayrılabilir", "ayrılmaz"]]
   ];
   for (const [id, unitIndex, minimum, terms] of expected) {
     const lesson = lessons.find(item => item.id === id);
