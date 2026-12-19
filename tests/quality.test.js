@@ -193,7 +193,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app-current.css?v=41"));
+  assert.ok(html.includes("./css/app-current.css?v=42"));
   assert.ok(/\.\/js\/app\.js\?v=\d+/.test(html));
   assert.ok(html.includes("../shared/core/teaching-method.js?v=2"));
   assert.ok(app.includes("data-translation-toggle"));
@@ -209,7 +209,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./pathway/css/app-current.css?v=41"));
+  assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
   assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
   assert.ok(sw.includes("./shared/core/teaching-method.js?v=2"));
 });
@@ -929,7 +929,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /context\/js\/app\.js\?v=25/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
-  assert.ok(sw.includes("pathway/css/app-current.css?v=41"));
+  assert.ok(sw.includes("pathway/css/app-current.css?v=42"));
   assert.doesNotMatch(sw, /language-data\.js\?v=26|language-data\.js\?v=26|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=26|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -1292,7 +1292,7 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 });
 
 
-test("A1 and A2 explanations use natural prose without forced subtopic headings", () => {
+test("A1 and A2 explanations use clear, topic-specific teaching sections", () => {
   const source = read("pathway/js/app.js");
   const start = source.indexOf("function buildStandardLessonPanels(");
   const end = source.indexOf("function buildB1B2LessonContent(l){", start);
@@ -1324,7 +1324,9 @@ test("A1 and A2 explanations use natural prose without forced subtopic headings"
   assert.equal((a1.match(/class="lesson-topic-explanation"/g) || []).length, 1);
   assert.doesNotMatch(a1, /<h4>Be fiilinin olumlu biçimleri<\/h4>/);
   assert.doesNotMatch(a1, /<h4>Günlük rutinler<\/h4>/);
-  assert.ok(a1.includes("Cümlenin temel kuruluşu şöyledir"));
+  assert.ok(a1.includes("Cümle nasıl kurulur?"));
+  assert.ok(a1.includes("<h5>1. Be fiilinin olumlu biçimleri</h5>"));
+  assert.ok(a1.includes("Dikkat edilmesi gereken nokta"));
   assert.ok(a1.includes('class="teaching-term">Be</strong>'));
   assert.ok(a1.includes('class="teaching-term">Present Simple</strong>'));
   assert.ok(a1.includes('class="teaching-term">usually</strong>'));
@@ -4370,7 +4372,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(css.includes(".tense-study-flashcard"));
  assert.ok(css.includes("#courseGrid.level-view > .tense-study-shell"));
  assert.ok(css.includes("overflow-wrap:anywhere"));
- assert.ok(html.includes("app-current.css?v=41"));
+ assert.ok(html.includes("app-current.css?v=42"));
  assert.ok(html.match(/app\.js\?v=\d+/));
  assert.ok(read("sw.js").match(/lingua-platform-v\d+/));
  assert.ok(/pathway\/js\/app\.js\?v=\d+/.test(read("sw.js")));
