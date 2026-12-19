@@ -1406,7 +1406,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
  const format=(value,unit)=>{
   const escaped=safe(value);
   const emphasized=emphasize?emphasize(escaped,unit||{},l):escaped;
-  return emphasized.replace(/\\n\\s*\\n/g,"</p><p>").replace(/\\n/g," ");
+  return emphasized.replace(/\n\s*\n/g,"</p><p>").replace(/\n/g," ");
  };
  const getPair=item=>{
   if(Array.isArray(item)&&item.length>=2)return [item[0],item[1]];
