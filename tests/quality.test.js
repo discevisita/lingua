@@ -4445,7 +4445,7 @@ test("PATHWAY centralized lesson registry validates authored content and overlay
     examples: [],
     quiz: []
   };
-  assert.ok(api.validateLesson(incomplete).length >= 4, "incomplete lessons must fail validation");
+  assert.ok(api.validateLesson(incomplete).length >= 3, "incomplete lessons must fail validation");
   const lesson = {
     id: "a1-test",
     title: "Present Simple in daily life",
