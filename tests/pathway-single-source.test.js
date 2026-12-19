@@ -123,3 +123,15 @@ test("one shared engine renders all active A1-B2 lessons into the same three app
   }
   assert.deepEqual([...renderedLevels].sort(), ["A1", "A2", "B1", "B2"]);
 });
+
+test("all 20 systematic A1 lessons keep their own topic-specific explanation instead of a generic template", () => {
+  const { lessons } = loadPathwayData();
+  const a1 = lessons.filter(lesson => lesson.level === "A1");
+  assert.equal(a1.length, 20, "the systematic A1 course must retain all 20 lessons");
+  for (const lesson of a1) {
+    const authored = lesson.units.map(unit => String(unit.e || "").trim()).filter(Boolean);
+    assert.ok(authored.length >= 3, lesson.id + " needs its authored teaching paragraphs");
+    assert.ok(lesson.explain && lesson.explain.includes(authored[0]), lesson.id + " explanation must be derived from its own topic content");
+    assert.doesNotMatch(lesson.explain, /Bu ders, önce anlamı ve kullanım amacını|adım adım öğretir/, lesson.id + " must not use a generic staged explanation");
+  }
+});
