@@ -4391,7 +4391,7 @@ test("A2 Past Continuous follows the learner-approved comprehensive explanation 
  const end=source.indexOf('"id":"a2-core-06"',start);
  assert.ok(start>=0 && end>start,"Active A2 Past Continuous lesson must exist in the single lesson-data source");
  const lesson=source.slice(start,end);
- for(const phrase of ["Was / Were + V-ing (Past Continuous Tense): Geçmişte Devam Eden Zaman","Past Continuous ne anlatır?","Olumlu cümle: was / were + V-ing","Olumsuz cüm, soru ve kısa cevaplar","When ve while","Past Simple farkı","was / were + V-ing","Yes, I was. / No, I wasn't.","I was driving when it started to snow.","Kar yağmaya başladığında araba kullanıyordum.","Dün saat 20.00"]) assert.ok(lesson.includes(phrase),"Missing approved teaching detail: "+phrase);
+ for(const phrase of ["Was / Were + V-ing (Past Continuous Tense): Geçmişte Devam Eden Zaman","Past Continuous ne anlatır?","Olumlu cümle: was / were + V-ing","Olumsuz cümle, soru ve kısa cevaplar","When ve while","Past Simple farkı","was / were + V-ing","Yes, I was. / No, I wasn't.","I was driving when it started to snow.","Kar yağmaya başladığında araba kullanıyordum.","Dün saat 20.00"]) assert.ok(lesson.includes(phrase),"Missing approved teaching detail: "+phrase);
  const units=lesson.slice(lesson.indexOf('"units":['),lesson.indexOf('],"quiz"',lesson.indexOf('"units":[')));
  assert.equal((units.match(/"topic":/g)||[]).length,5,"Past Continuous must have five distinct teaching sections");
 });
