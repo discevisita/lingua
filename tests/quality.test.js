@@ -405,7 +405,7 @@ test("American English examples avoid remaining British informal terms", () => {
 test("all modules load the same canonical content and progress stores", () => {
   const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
   for (const [index, page] of pages.entries()) {
-    assert.match(page, /language-data\.js\?v=47/, "module " + index + " must load the shared language payload");
+    assert.match(page, /language-data\.js\?v=49/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
   assert.ok(read("pathway/index.html").includes("app.js?v=134"));
@@ -917,11 +917,11 @@ test("Service worker cache matches current module assets and all entry points re
   const context = read("context/index.html");
   const pathway = read("pathway/index.html");
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /language-data\.js\?v=47/);
+  assert.match(sw, /language-data\.js\?v=49/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=49"));
   assert.ok(read("pathway/index.html").includes("app.js?v=134"));
-  assert.match(sw, /context\/js\/app\.js\?v=24/);
+  assert.match(sw, /context\/js\/app\.js\?v=25/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
   assert.ok(sw.includes("pathway/css/app-current.css?v=41"));
@@ -931,7 +931,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(context, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   assert.match(pathway, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
   for (const html of [read("lexis/index.html"), context, pathway]) {
-    assert.match(html, /language-data\.js\?v=47/);
+    assert.match(html, /language-data\.js\?v=49/);
   }
 });
 
@@ -1130,10 +1130,10 @@ test("Context restores story answers and saves incomplete attempts without marki
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").includes("app.js?v=134"));
-  assert.match(read("context/index.html"), /app\.js\?v=24/);
+  assert.match(read("context/index.html"), /app\.js\?v=25/);
   const sw = read("sw.js");
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /context\/js\/app\.js\?v=24/);
+  assert.match(sw, /context\/js\/app\.js\?v=25/);
   assert.ok(read("pathway/index.html").includes("app.js?v=134"));
 });
 
@@ -1899,7 +1899,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v\d+/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=26/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=47/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=49/);
 });
 
 test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
@@ -2046,8 +2046,8 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
   assert.match(sw,/lingua-platform-v372/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=26/);
-  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=47/);
-  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=40/);
+  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=49/);
+  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=41/);
 });
 
 
@@ -2074,7 +2074,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v372/);
  assert.match(sw,/app\.css\?v=26/);
- assert.match(sw,/app\.js\?v=47/);
+ assert.match(sw,/app\.js\?v=49/);
 });
 
 
