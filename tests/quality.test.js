@@ -8,7 +8,13 @@ const vm = require("node:vm");
 const { execFileSync } = require("node:child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
+const read = (file) => {
+  if (file === "pathway/js/app.js") {
+    return fs.readFileSync(path.join(ROOT, "pathway/js/lesson-data.js"), "utf8") + "\n" +
+      fs.readFileSync(path.join(ROOT, file), "utf8");
+  }
+  return fs.readFileSync(path.join(ROOT, file), "utf8");
+};
 
 function readAssignedArrayForB1(app) {
   const assignment = app.indexOf("const b1TopicLessons=");
@@ -1284,7 +1290,7 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 });
 
 
-test("A1 and A2 explanations render each topic separately and emphasize taught English terms", () => {
+test("A1 and A2 explanations use natural prose without forced subtopic headings", () => {
   const source = read("pathway/js/app.js");
   const start = source.indexOf("function buildStandardLessonPanels(");
   const end = source.indexOf("function buildB1B2LessonContent(l){", start);
@@ -1293,7 +1299,11 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
     window: {},
     PATHWAY_LESSON_WINDOWS: ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"],
     topicDetails: {},
-    topicCoaching: {}
+    topicCoaching: {},
+    a1WelcomeLessonContent: {
+      explanation: "<p>İlk kez tanışırken <i>Nice to meet you</i> ve <i>I'm from</i> ifadelerini kullanırsın.</p>",
+      examples: [["Nice to meet you.", "Tanıştığıma memnun oldum."]]
+    }
   };
   const code = source.slice(start, end) +
     "\nglobalThis.renderA1A2 = buildA1LessonContent;\nglobalThis.renderA1Greeting = buildA1Lesson01Content;";
@@ -1309,8 +1319,9 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
   assert.ok(a1.includes("fiili kimlik ve durum anlatır"));
   assert.ok(a1.includes("alışkanlıkları anlatır"));
   assert.equal((a1.match(/class="lesson-topic-explanation"/g) || []).length, 1);
-  assert.ok(a1.includes("<h4>Be fiilinin olumlu biçimleri</h4>"));
-  assert.ok(a1.includes("<h4>Günlük rutinler</h4>"));
+  assert.doesNotMatch(a1, /<h4>Be fiilinin olumlu biçimleri<\/h4>/);
+  assert.doesNotMatch(a1, /<h4>Günlük rutinler<\/h4>/);
+  assert.ok(a1.includes("Cümlenin temel kuruluşu şöyledir"));
   assert.ok(a1.includes('class="teaching-term">Be</strong>'));
   assert.ok(a1.includes('class="teaching-term">Present Simple</strong>'));
   assert.ok(a1.includes('class="teaching-term">usually</strong>'));
@@ -1345,10 +1356,10 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   assert.ok(naturalHelper.includes("const teaching=String(unit.e||detail[0]"));
   assert.ok(naturalHelper.includes("const formula=String(unit.f||detail[1]"));
   assert.ok(naturalHelper.includes("const context=String(unit.c||note[0]"));
-  assert.ok(naturalHelper.includes("const examples=Array.isArray(unit.x)?unit.x"));
+  assert.ok(naturalHelper.includes("const examples=a1WelcomeLessonContent.examples"));
   assert.doesNotMatch(naturalHelper, /lesson-example|<strong>Örnekler<\/strong>/);
-  assert.ok(naturalHelper.includes('lang="en-US"'));
-  assert.ok(naturalHelper.includes('lang="tr"'));
+  assert.ok(source.includes('lang="en-US"'));
+  assert.ok(source.includes('lang="tr"'));
   assert.doesNotMatch(naturalHelper, /Bu yapıda cümle şu sırayla kurulur|Cümle yapısı|Kullanım bağlamı|Sık yapılan hata/);
   assert.doesNotMatch(naturalHelper, /Cümle yapısı:|Bu yapıyı kullanırken şu ayrımı kaçırma/);
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
@@ -4499,8 +4510,10 @@ test("PATHWAY centralized lesson registry validates authored content and overlay
 test("PATHWAY lesson registry loads before the app runtime", () => {
   const html = read("pathway/index.html");
   const registry = html.indexOf("./js/lesson-content.js");
+  const data = html.indexOf("./js/lesson-data.js");
   const app = html.indexOf("./js/app.js");
-  assert.ok(registry >= 0 && app >= 0 && registry < app,
-    "lesson-content registry must load before app.js");
-  assert.match(html, /app\.js\?v=142/);
+  assert.ok(registry >= 0 && data > registry && app > data,
+    "content registry, single lesson data source, and app runtime must load in order");
+  assert.match(html, /lesson-data\.js\?v=2/);
+  assert.match(html, /app\.js\?v=144/);
 });
