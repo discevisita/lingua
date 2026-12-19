@@ -207,3 +207,8 @@ The Pathway curriculum sequence and lesson-level four-skill practice have been s
 ## Current B1 architecture
 
 B1 contains exactly **17 lessons**, matching the approved topic headings in [B1_CURRICULUM.md](./B1_CURRICULUM.md). Related subtopics remain inside the appropriate lesson and do not create additional lesson cards. Each lesson uses the three approved windows: **Konu Anlatımı → Örnekler → Ders Sonu Testi**. The Pathway runtime total is **77 active lesson records: 20 A1, 22 A2, 17 B1 and 18 B2**. Earlier counts in historical audit notes refer to prior versions.
+
+
+## Broadcast-inspired, meaning-first teaching standard
+
+PATHWAY follows the shared Lingua teaching standard in [ENGLISH_CLUB_TV_TEACHING_STANDARD.md](./ENGLISH_CLUB_TV_TEACHING_STANDARD.md), which also governs LEXIS and CONTEXT. It changes the teaching sequence rather than selecting a few grammar topics: communication need first, meaning in simple Turkish, related language in context, short natural examples, then form and meaningful practice. Existing lesson windows, teaching order, IDs and learner progress remain unchanged.
