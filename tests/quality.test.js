@@ -255,7 +255,7 @@ test("removed coaching and program-evaluation interfaces stay absent", () => {
   assert.equal(fs.existsSync(path.join(ROOT, "shared/core/learning-coach.js")), false, "the removed coach implementation must not remain as dead code");
   assert.doesNotMatch(pathwayHtml + pathwayApp + pathwayCss, /assessment-hub|application-assessment|application-task|assessmentSummary/i);
   assert.match(contextHtml, /id="storyCheck"/, "Context comprehension tests must remain");
-  assert.match(pathwayApp, /id="checkQuiz"/, "Pathway lesson quizzes must remain");
+  assert.match(read("pathway/js/lesson-engine.js"), /id="checkQuiz"/, "Pathway lesson quizzes must remain");
   assert.match(pathwayApp, /data-speaking-record/);
   assert.match(pathwayApp, /data-speaking-playback/);
 });
