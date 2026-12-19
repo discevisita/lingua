@@ -968,8 +968,9 @@ test("Lexis flashcard can be flipped using keyboard without hijacking its audio 
 
 test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const pathway = read("pathway/js/app.js");
+  const engine = read("pathway/js/lesson-engine.js");
   const context = read("context/js/app.js");
-  assert.ok(pathway.includes('aria-pressed="\'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+\'"'));
+  assert.ok(engine.includes('aria-pressed="\'+(Number(answers[index]) === optionIndex ? "true" : "false")+\'"'));
   assert.ok(pathway.includes('setAttribute("aria-pressed",String(active))'));
   assert.match(pathway, /setAttribute\("aria-expanded",String\(!panel.hidden\)\)/);
   assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
@@ -1062,7 +1063,7 @@ test("Stage 7 Context answer feedback is announced to assistive technology", () 
   assert.match(context, /\$\("storyFeedback"\)\.setAttribute\("aria-live","polite"\)/);
 });
 
-test("Pathway lesson content keeps focus management and matching return controls",()=>{const app=read("pathway/js/app.js");assert.match(app,/data-pathway-return/);assert.match(app,/lesson-return bottom lesson-bottom-back/);assert.match(app,/lesson-return-code/);assert.doesNotMatch(app,/lesson-return bottom lesson-bottom-back[\s\S]*?lesson-return-code/);assert.doesNotMatch(app,/bottom-back-label/);assert.match(app,/id="lessonTitle" tabindex="-1"/);assert.match(app,/\$\("lessonTitle"\)\.focus\(\)/);});
+test("Pathway lesson content keeps focus management and matching return controls",()=>{const app=read("pathway/js/app.js");assert.match(app,/data-pathway-return/);assert.match(app,/lesson-return bottom lesson-bottom-back/);assert.match(app,/lesson-return-code/);assert.doesNotMatch(app,/lesson-return bottom lesson-bottom-back[\s\S]*?lesson-return-code/);assert.doesNotMatch(app,/bottom-back-label/);assert.match(read("pathway/js/lesson-engine.js"), /id="lessonTitle" tabindex="-1"/);assert.match(app,/\$\("lessonTitle"\)\.focus\(\)/);});
 
 
 test("Context announces each comprehension answer and identifies correct, wrong, and unanswered results", () => {
@@ -1116,7 +1117,7 @@ test("The Wrong Suitcase question key matches the story", () => {
 test("Pathway restores quiz answers and the latest incomplete or completed attempt", () => {
   const app = read("pathway/js/app.js");
   assert.match(app, /quizAnswers:\s*answerSnapshot/);
-  assert.match(app, /progress\[l\.id\]\?\.quizAnswers\?\.\[i\]/);
+  assert.match(read("pathway/js/lesson-engine.js"), /Number\(answers\[index\]\) === optionIndex/);
   assert.match(app, /savedAttempt\.blank/);
   assert.match(app, /if\(progress\[l\.id\]\?\.completed\)/);
   assert.match(app, /if\(blank>0\)return;/);
@@ -2532,8 +2533,8 @@ test("A1/A2 lesson detail uses the shared three approved learning windows", () =
   const source = read("pathway/js/app.js");
   const explanationBuilder = source.slice(source.indexOf("function buildA1Lesson01Content"), source.indexOf("function buildA1LessonContent"));
   const generalBuilder = source.slice(source.indexOf("function buildA1LessonContent"), source.indexOf("function buildB1B2LessonContent"));
-  assert.match(source, /const PATHWAY_STANDARD_LEVELS=Object\.freeze\(\["A1","A2","B1","B2"\]\)/);
-  assert.match(source, /const PATHWAY_LESSON_WINDOWS=Object\.freeze\(\["Konu Anlatımı","Örnekler","Ders Sonu Testi"\]\)/);
+  assert.match(source, /const PATHWAY_STANDARD_LEVELS=window\.PATHWAY_LESSON_ENGINE\.standardLevels/);
+  assert.match(source, /const PATHWAY_LESSON_WINDOWS=window\.PATHWAY_LESSON_ENGINE\.windowTitles/);
   assert.match(source, /function buildStandardLessonPanels\(explanationContent,examplesContent\)/);
   assert.match(explanationBuilder, /buildStandardLessonPanels\(/);
   assert.match(generalBuilder, /buildStandardLessonPanels\(/);
@@ -3491,7 +3492,7 @@ test("A2 temporary-stay assessment preserves the authored answer through renderi
   assert.deepEqual(question.opts, ["stay", "am staying", "stays"]);
   assert.equal(question.opts[question.a], "am staying");
   assert.match(question.why, /geçici düzenleme Present Progressive/);
-  assert.match(app, /q\.opts\.map\(\(o,j\)=>/);
+  assert.match(read("pathway/js/lesson-engine.js"), /question\.opts\.map\(\(option, optionIndex\) =>/);
   assert.match(app, /q\.opts\[q\.a\]/);
 });
 
