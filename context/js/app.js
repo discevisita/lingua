@@ -65,7 +65,7 @@ function markTask(k){const key=today()+":"+k;if(!state.doneToday.includes(key))s
 function speakVocabWord(word){if(!("speechSynthesis" in window))return;storySpeechRun++;if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.cancel();else window.speechSynthesis.cancel();const u=window.LINGUA_SPEECH?window.LINGUA_SPEECH.create(word,{rate:.94}):new SpeechSynthesisUtterance(word);u.lang="en-US";u.rate=.94;u.pitch=1.0;if(window.LINGUA_SPEECH)window.LINGUA_SPEECH.speak(u);else window.speechSynthesis.speak(u)}
 function renderRead(){const l=lessons[state.read%lessons.length];$("readMeta").textContent="Öykü "+(state.read+1)+" / "+lessons.length+" · "+l.level+" · "+l.text.split(" ").length+" kelime";$("readTitle").textContent=l.title;
  $("readText").textContent=l.text;
- $("readMeta").textContent="Metin "+(state.read+1)+" · "+l.text.split(" ").length+" kelime";$("readText").textContent=l.text;$("readTranslation").textContent=l.tr;$("readTranslation").style.display="none";$("showTranslation").textContent="Translate";$("showTranslation").setAttribute("aria-expanded","false");const vocab=$("vocab");vocab.innerHTML="";l.words.forEach(w=>{const word=window.getSharedStoryTerm(w);const button=document.createElement("button");button.type="button";button.className="word vocab-word";button.setAttribute("aria-label",word+" kelimesini İngilizce dinle");const term=document.createElement("b");term.textContent=word;const meaning=document.createElement("span");meaning.textContent=window.getSharedStoryMeaning(w);button.append(term,meaning);button.addEventListener("click",()=>speakVocabWord(word));vocab.appendChild(button)})}
+ $("readMeta").textContent="Metin "+(state.read+1)+" · "+l.text.split(" ").length+" kelime";if($("storyFocus"))$("storyFocus").textContent=window.LINGUA_TEACHING?window.LINGUA_TEACHING.storyPrompt(l):"Önce öykünün tamamını anla; sonra ifadeleri ve kelimeleri bağlam içinde incele.";$("readText").textContent=l.text;$("readTranslation").textContent=l.tr;$("readTranslation").style.display="none";$("showTranslation").textContent="Translate";$("showTranslation").setAttribute("aria-expanded","false");const vocab=$("vocab");vocab.innerHTML="";l.words.forEach(w=>{const word=window.getSharedStoryTerm(w);const button=document.createElement("button");button.type="button";button.className="word vocab-word";button.setAttribute("aria-label",word+" kelimesini İngilizce dinle");const term=document.createElement("b");term.textContent=word;const meaning=document.createElement("span");meaning.textContent=window.getSharedStoryMeaning(w);button.append(term,meaning);button.addEventListener("click",()=>speakVocabWord(word));vocab.appendChild(button)})}
 function chooseEnglishVoice(){
  return window.LINGUA_SPEECH?window.LINGUA_SPEECH.americanVoice():null;
 }
@@ -110,6 +110,7 @@ function renderStory(){
  const levelCode=String(l.level||"A2").toUpperCase().replace(/\s+.*/,"");
  $("storyLevelBadge").textContent=levelCode;
  $("readTitle").textContent=l.title;
+ if($("storyFocus"))$("storyFocus").textContent=window.LINGUA_TEACHING?window.LINGUA_TEACHING.storyPrompt(l):"Önce öykünün tamamını anla; sonra ifadeleri ve kelimeleri bağlam içinde incele.";
  $("readText").textContent=l.text;
  
  $("readTranslation").textContent=l.tr;
@@ -120,7 +121,13 @@ function renderStory(){
   const words=Array.isArray(l.words)?l.words:[];
   const storyText=String(l.text||"").toLocaleLowerCase("en");
   const orderedWords=words.map((w,i)=>{const term=window.getSharedStoryTerm(w);return {w,term,i,pos:storyText.indexOf(String(term).toLocaleLowerCase("en"))}}).sort((a,b)=>{const ap=a.pos<0?Number.MAX_SAFE_INTEGER:a.pos;const bp=b.pos<0?Number.MAX_SAFE_INTEGER:b.pos;return ap-bp||a.i-b.i;});
-  orderedWords.forEach(({w,term})=>{const b=document.createElement("button");b.type="button";b.className="word vocab-word";b.setAttribute("aria-label",term+" kelimesini İngilizce dinle");const a=document.createElement("b");a.textContent=term;const m=document.createElement("span");m.textContent=window.getSharedStoryMeaning(w);b.append(a,m);b.onclick=()=>speakVocabWord(term);vocab.append(b)});
+  const addVocabularyGroup=(label,items)=>{
+   if(!items.length)return;
+   const heading=document.createElement("h3");heading.className="vocab-group-title";heading.textContent=label;vocab.append(heading);
+   items.forEach(({w,term})=>{const b=document.createElement("button");b.type="button";b.className="word vocab-word";b.setAttribute("aria-label",term+" ifadesini İngilizce dinle");const a=document.createElement("b");a.textContent=term;const m=document.createElement("span");m.textContent=window.getSharedStoryMeaning(w);b.append(a,m);b.onclick=()=>speakVocabWord(term);vocab.append(b)});
+  };
+  addVocabularyGroup("Useful expressions",orderedWords.filter(item=>String(item.term).trim().includes(" ")));
+  addVocabularyGroup("Key words",orderedWords.filter(item=>!String(item.term).trim().includes(" ")));
   if(!words.length)vocab.textContent="Bu hikâyenin kelime listesi yüklenemedi.";
  }catch(error){console.error("Kelime listesi çizilemedi:",error);vocab.textContent="Kelime listesi yüklenirken hata oluştu."}
  try{renderQuestion()}catch(error){console.error("Sorular çizilemedi:",error);$("storyQuestions").textContent="Sorular yüklenirken hata oluştu."}
