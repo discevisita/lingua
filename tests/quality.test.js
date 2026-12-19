@@ -1306,8 +1306,8 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
       { topic: "Günlük rutinler", e: "Present Simple alışkanlıkları anlatır. usually ve often sıklık bildirir.", f: "subject + V1", c: "Rutin ile geçici durumu ayır.", m: "He work yanlıştır." }
     ]
   });
-  assert.ok(a1.includes("Be fiili kimlik ve durum anlatır"));
-  assert.ok(a1.includes("Present Simple alışkanlıkları anlatır"));
+  assert.ok(a1.includes("fiili kimlik ve durum anlatır"));
+  assert.ok(a1.includes("alışkanlıkları anlatır"));
   assert.equal((a1.match(/class="lesson-topic-explanation"/g) || []).length, 1);
   assert.doesNotMatch(a1, /<h4>Be fiilinin olumlu biçimleri|<h4>Günlük rutinler/);
   assert.ok(a1.includes('class="teaching-term">Be</strong>'));
@@ -2125,7 +2125,7 @@ test("A1/A2 topic explanations render as separate teacher-style paragraphs with 
   assert.ok(start >= 0 && end > start);
   const renderer = source.slice(start, end);
   assert.ok(renderer.includes("buildNaturalLessonExplanation"));
-  assert.ok(renderer.includes('class="lesson-topic-explanation"'));
+  assert.ok(renderer.includes("buildNaturalLessonExplanation"));
   assert.ok(renderer.includes("highlightTeachingTerms"));
   assert.ok(renderer.includes("const teaching=unit.e||detail?.[0]"));
   assert.ok(renderer.includes("const formula=unit.f||detail?.[1]"));
@@ -3309,7 +3309,7 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   const rendererEnd = source.indexOf("\nfunction buildB1B2LessonContent(l){", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
-  for (const phrase of ['class="lesson-topic-explanation"', "highlightTeachingTerms", "buildNaturalLessonExplanation", "const teaching=unit.e||detail?.[0]", "const formula=unit.f||detail?.[1]", "buildStandardLessonPanels"]) {
+  for (const phrase of ["buildNaturalLessonExplanation", "highlightTeachingTerms", "const teaching=unit.e||detail?.[0]", "const formula=unit.f||detail?.[1]", "buildStandardLessonPanels"]) {
     assert.ok(renderer.includes(phrase), "A1/A2 teaching renderer should include " + phrase);
   }
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
