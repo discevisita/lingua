@@ -1402,7 +1402,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   if(title)add("h4",safe(title));
   if(teaching)add("p",format(teaching,unit));
   if(formula){
-   add("p","<strong>Cümle nasıl kurulur?</strong> "+format(formula));
+   add("p","<strong>Cümle nasıl kurulur?</strong> "+format(formula,unit));
   }
   const pairs=examples.map(getPair).filter(pair=>pair&&String(pair[0]||"").trim()&&String(pair[1]||"").trim());
   if(pairs.length){
