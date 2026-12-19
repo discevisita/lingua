@@ -195,11 +195,36 @@ function buildStandardLessonPanels(explanationContent,examplesContent){
  return window.PATHWAY_LESSON_ENGINE.renderLessonWindows(
   explanationContent,examplesContent,[PATHWAY_LESSON_WINDOWS[0],PATHWAY_LESSON_WINDOWS[1]]);
 }
+function highlightTeachingTerms(html,unit={},lesson={}){
+ const known=["Present Simple","Present Progressive","Present Continuous","Past Simple","Past Progressive","Past Continuous","Present Perfect","Past Perfect","Future Simple","Future Progressive","Future Perfect","First Conditional","Second Conditional","Third Conditional","Zero Conditional","Passive Voice","Reported Speech","Relative Clauses","Stative Verbs","Gerund","Infinitive","Comparative","Superlative","be going to","to be","be","going to","used to","be used to","get used to","have got","be","there is","there are","how much","how many","a few","a little","some","any","much","many","a lot of","too much","too many","enough","as ... as","will","would","could","should","must","might","may","can","have to","don't","doesn't","didn't","do","does","did","am","is","are","was","were","has","have","had","I'm","you're","he's","she's","we're","they're","Hi","Hello","Nice to meet you","What's your name","I'm from","I live in","years old","a","an","the","this","that","these","those","I","you","he","she","it","we","they","me","him","her","us","them","my","your","his","our","their","mine","yours","ours","theirs","usually","often","sometimes","hardly ever","never","always","already","yet","ever","for","since","just","still","because","although","however","therefore","when","while","before","after","until","as soon as","if","unless","who","which","that","whose","where","whose","than"];
+ const candidates=[...known,...(Array.isArray(unit.keyTerms)?unit.keyTerms:[]),...(Array.isArray(unit.vocab)?unit.vocab:[]),unit.topic,...(Array.isArray(lesson.topics)?lesson.topics:[])];
+ const formula=String(unit.f||"");
+ candidates.push(...formula.split(/[·;|,]/).map(x=>x.trim()));
+ const explanation=String(unit.e||"");
+ for(const match of explanation.matchAll(/\(([^()]{2,70})\)/g)){
+  const term=match[1].trim();
+  if(/^[A-Za-z0-9 ,/'-]+$/.test(term))candidates.push(term);
+ }
+ const stop=new Set(["subject","object","verb","verbs","noun","nouns","clause","clauses","tense","form","forms","simple","progressive","perfect","voice","speech","structure","positive","negative","question","base","word","words","sentence","sentences","person","people","singular","plural","regular","irregular","consonant","vowel","sound","present","past","future","and","or","with","the"]);
+ const terms=[...new Set(candidates.map(x=>String(x||"").trim()).filter(x=>x.length>1&&x.length<72&&!stop.has(x.toLowerCase())&&/[A-Za-z]/.test(x)&&!/^\d/.test(x)))].sort((a,b)=>b.length-a.length);
+ if(!terms.length)return html;
+ const escaped=terms.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+ const pattern=new RegExp("(^|[^A-Za-z0-9])("+escaped.join("|")+")(?=$|[^A-Za-z0-9])","gi");
+ return String(html).replace(pattern,(match,prefix,word)=>prefix+'<strong class="teaching-term">'+word+'</strong>');
+}
+
+function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
+ return window.PATHWAY_LESSON_ENGINE.buildNaturalLessonExplanation(l,units,details,coaching,emphasize);
+}
+function buildAssessmentWindow(questions,selectedAnswers,hasNextLesson){
+ return window.PATHWAY_LESSON_ENGINE.renderAssessmentWindow(
+  questions,selectedAnswers,hasNextLesson,PATHWAY_LESSON_WINDOWS[2]);
+}
 function buildA1Lesson01Content(l){
   const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const explanation=a1WelcomeLessonContent.explanation;
   const examples=a1WelcomeLessonContent.examples;
-  const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);;
+  const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);
   const emphasizedExplanation=highlightTeachingTerms(explanation,{topic:l.title,e:explanation,f:"",keyTerms:["Hi","Hello","I'm","My name is","What's your name","Nice to meet you","be","I am","you are","he is","she is","we are","they are","I'm from","I live in","years old","a student","I'm Turkish","I'm not","isn't","aren't","Are you","Where are you from","How old are you","Yes, I am","No, I'm not"]},l);
   return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+emphasizedExplanation,exampleHtml);
 }
@@ -223,7 +248,7 @@ function buildA1LessonContent(l){
  units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);;
+ const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);
  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
 }
 
@@ -257,7 +282,7 @@ function buildB1B2LessonContent(l){
  units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);;
+ const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);
  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
 }
 
