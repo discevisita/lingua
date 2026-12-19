@@ -1272,8 +1272,8 @@ test("Explicit a.m./p.m. details are preserved in Pathway time-question answers"
 
 test("Every Pathway lesson provides a retake control after passing and resets only quiz progress", () => {
   const source = read("pathway/js/app.js");
-  assert.match(source, /id="checkQuiz">Testi değerlendir/);
-  assert.match(source, /id="resetQuiz" hidden>Yenile/);
+  assert.match(read("pathway/js/lesson-engine.js"), /id="checkQuiz">Testi değerlendir/);
+  assert.match(read("pathway/js/lesson-engine.js"), /id="resetQuiz" hidden>Yenile/);
   assert.match(source, /if\(progress\[l\.id\]\?\.completed\)[\s\S]*?\$\("resetQuiz"\)\.hidden=false/);
   const resetStart = source.indexOf('$("resetQuiz").onclick=()=>{');
   const resetEnd = source.indexOf('renderCourses();', resetStart);
@@ -1354,17 +1354,17 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   const naturalHelperStart = source.indexOf("function buildNaturalLessonExplanation(");
   const naturalHelperEnd = source.indexOf("\nfunction buildA1LessonContent(", naturalHelperStart);
   const naturalHelper = source.slice(naturalHelperStart, naturalHelperEnd);
-  assert.ok(naturalHelper.includes("const teaching=String(unit.e||detail[0]"));
-  assert.ok(naturalHelper.includes("const formula=String(unit.f||detail[1]"));
-  assert.ok(naturalHelper.includes("const context=String(unit.c||note[0]"));
-  assert.ok(naturalHelper.includes("const examples=a1WelcomeLessonContent.examples"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("const teaching=String(unit.e||detail[0]"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("const formula=String(unit.f||detail[1]"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("const context=String(unit.c||note[0]"));
+  assert.ok(source.includes("const examples=a1WelcomeLessonContent.examples"));
   assert.doesNotMatch(naturalHelper, /lesson-example|<strong>Örnekler<\/strong>/);
   assert.ok(source.includes('lang="en-US"'));
   assert.ok(source.includes('lang="tr"'));
   assert.doesNotMatch(naturalHelper, /Bu yapıda cümle şu sırayla kurulur|Cümle yapısı|Kullanım bağlamı|Sık yapılan hata/);
   assert.doesNotMatch(naturalHelper, /Cümle yapısı:|Bu yapıyı kullanırken şu ayrımı kaçırma/);
-  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
-  assert.ok(source.includes("Ders sonu testi"));
+  assert.ok(source.includes("const PATHWAY_LESSON_WINDOWS=window.PATHWAY_LESSON_ENGINE.windowTitles"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("Ders sonu testi"));
   assert.ok(!source.includes("Soru-cevap çalışması"));
   assert.ok(!source.includes("lesson-qa-practice"));
   assert.ok(!source.includes("buildA1QuestionAnswerPractice"));
@@ -1422,7 +1422,7 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /Soru-cevap çalışması|lesson-qa-practice|data-qa-reveal|conversationQA/);
   assert.doesNotMatch(source, /buildA1QuestionAnswerPractice|buildA1Lesson01QA/);
-  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  assert.ok(source.includes("const PATHWAY_LESSON_WINDOWS=window.PATHWAY_LESSON_ENGINE.windowTitles"));
   assert.match(source, /Ders sonu testi/);
 });
 
@@ -1513,10 +1513,10 @@ test("PATHWAY lesson view omits the short application panel while preserving exa
   const source = read("pathway/js/app.js");
   assert.doesNotMatch(source, /function buildLessonPracticeHtml|lesson-practice-block|Kısa uygulama/);
   assert.doesNotMatch(source, /buildLessonPracticeHtml\s*\(/);
-  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  assert.ok(source.includes("const PATHWAY_LESSON_WINDOWS=window.PATHWAY_LESSON_ENGINE.windowTitles"));
   assert.ok(source.includes('buildStandardLessonPanels') && source.includes('PATHWAY_LESSON_WINDOWS[1]'));
   assert.ok(source.includes('PATHWAY_LESSON_WINDOWS[2]'));
-  assert.ok(source.includes('id="quizQuestions"'));
+  assert.ok(read("pathway/js/lesson-engine.js").includes('id="quizQuestions"'));
 });
 
 
@@ -1524,7 +1524,7 @@ test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish
   const source = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   assert.ok(source.includes("function buildStandardLessonPanels(") && source.includes("PATHWAY_LESSON_WINDOWS[0]"));
-  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  assert.ok(source.includes("const PATHWAY_LESSON_WINDOWS=window.PATHWAY_LESSON_ENGINE.windowTitles"));
   assert.ok(source.includes('buildStandardLessonPanels') && source.includes('PATHWAY_LESSON_WINDOWS[1]'));
   const firstPaneRender = source.indexOf("} showTopic(0);");
   const titleFocus = source.indexOf('if($("lessonTitle"))$("lessonTitle").focus();');
@@ -1536,8 +1536,8 @@ test("A1/A2 lessons use the three agreed windows and let learners reveal Turkish
   assert.ok(css.includes('.sentence-translation-row'));
   assert.ok(css.includes('.translation-toggle'));
   assert.ok(source.includes('PATHWAY_LESSON_WINDOWS[2]'));
-  assert.ok(source.includes('id="quizQuestions"'));
-  assert.ok(source.includes('id="checkQuiz"'));
+  assert.ok(read("pathway/js/lesson-engine.js").includes('id="quizQuestions"'));
+  assert.ok(read("pathway/js/lesson-engine.js").includes('id="checkQuiz"'));
 });
 
 
@@ -1547,7 +1547,7 @@ test("A1/A2 lessons show the actual lesson title inside the first independent wi
   assert.ok(source.includes('function buildStandardLessonPanels') && source.includes('PATHWAY_LESSON_WINDOWS[0]'));
   assert.ok(!source.includes('<b>Bu dersin sonunda:</b>'));
   assert.ok(!source.includes('<h2 id="lessonTitle"'));
-  assert.ok(source.includes('<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>\'+PATHWAY_LESSON_WINDOWS[2]'));
+  assert.ok(read("pathway/js/lesson-engine.js").includes('<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>'));
   assert.ok(css.includes(".lesson-explanation-window,.lesson-examples-window,.quiz{") && css.includes("border:1px solid"));
   assert.doesNotMatch(css, /\.lesson-practice-block/);
 });
@@ -2157,9 +2157,9 @@ test("A1/A2 topic explanations render as separate teacher-style paragraphs with 
   const helperStart = source.indexOf("function buildNaturalLessonExplanation(");
   const helperEnd = source.indexOf("\nfunction buildA1LessonContent(", helperStart);
   const helper = source.slice(helperStart, helperEnd);
-  assert.ok(helper.includes("const teaching=String(unit.e||detail[0]"));
-  assert.ok(helper.includes("const formula=String(unit.f||detail[1]"));
-  assert.ok(helper.includes("const mistake=String(unit.m||note[1]"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("const teaching=String(unit.e||detail[0]"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("const formula=String(unit.f||detail[1]"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("const mistake=String(unit.m||note[1]"));
   assert.ok(renderer.includes("buildStandardLessonPanels("));
   assert.doesNotMatch(renderer, /<h4>.*topic|teaching-stage-list|Cümle kalıbı|Önce durum|Karıştırma/);
 });
@@ -2504,8 +2504,8 @@ test("Lexis category tiles use compact height without clipping multi-line labels
 test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () => {
   const app = read("pathway/js/app.js");
   assert.ok(app.includes("PATHWAY_LESSON_WINDOWS[2]"));
-  assert.ok(app.includes('id="quizQuestions"'));
-  assert.ok(app.includes('id="checkQuiz"'));
+  assert.ok(read("pathway/js/lesson-engine.js").includes('id="quizQuestions"'));
+  assert.ok(read("pathway/js/lesson-engine.js").includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
   assert.ok(read("pathway/index.html").match(/app\.js\?v=\d+/));
@@ -2537,7 +2537,7 @@ test("A1/A2 lesson detail uses the shared three approved learning windows", () =
   assert.match(source, /function buildStandardLessonPanels\(explanationContent,examplesContent\)/);
   assert.match(explanationBuilder, /buildStandardLessonPanels\(/);
   assert.match(generalBuilder, /buildStandardLessonPanels\(/);
-  assert.match(source, /<section class="quiz inner-study-window"[\s\S]*?PATHWAY_LESSON_WINDOWS\[2\]/);
+  assert.match(source, /buildAssessmentWindow\(lessonQuiz/);
   assert.match(source, /\$\("lessonTopicContent"\)\.innerHTML = lessonContent;/);
   assert.match(source, /const isStandardLevel=isPathwayStandardLevel\(l\.level\)/);
 });
@@ -3344,7 +3344,7 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   for (const phrase of ["buildNaturalLessonExplanation", "highlightTeachingTerms", "buildStandardLessonPanels"]) {
     assert.ok(renderer.includes(phrase), "A1/A2 teaching renderer should include " + phrase);
   }
-  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  assert.ok(source.includes("const PATHWAY_LESSON_WINDOWS=window.PATHWAY_LESSON_ENGINE.windowTitles"));
   const boundary = source.indexOf("function buildA1Lesson01Content(l){");
   const helper = source.slice(source.indexOf("function highlightTeachingTerms("), boundary);
   const sandbox = {};
@@ -3355,8 +3355,8 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
 
 test("A1, A2, B1 and B2 preserve the exact three-window lesson architecture", () => {
   const source = read("pathway/js/app.js");
-  assert.ok(source.includes('const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"])'));
-  assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
+  assert.ok(source.includes("const PATHWAY_STANDARD_LEVELS=window.PATHWAY_LESSON_ENGINE.standardLevels"));
+  assert.ok(source.includes("const PATHWAY_LESSON_WINDOWS=window.PATHWAY_LESSON_ENGINE.windowTitles"));
   assert.ok(source.includes('PATHWAY_LESSON_WINDOWS[0]') && source.includes('PATHWAY_LESSON_WINDOWS[1]') && source.includes('PATHWAY_LESSON_WINDOWS[2]'));
   assert.doesNotMatch(source, /lesson-summary-window|summaryHtml/);
   const b1b2Start = source.indexOf("function buildB1B2LessonContent");
@@ -4514,9 +4514,11 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   const html = read("pathway/index.html");
   const registry = html.indexOf("./js/lesson-content.js");
   const data = html.indexOf("./js/lesson-data.js");
+  const engine = html.indexOf("./js/lesson-engine.js");
   const app = html.indexOf("./js/app.js");
-  assert.ok(registry >= 0 && data > registry && app > data,
+  assert.ok(registry >= 0 && data > registry && engine > data && app > engine,
     "content registry, single lesson data source, and app runtime must load in order");
   assert.match(html, /lesson-data\.js\?v=2/);
-  assert.match(html, /app\.js\?v=145/);
+  assert.match(html, /lesson-engine\.js\?v=2/);
+  assert.match(html, /app\.js\?v=146/);
 });
