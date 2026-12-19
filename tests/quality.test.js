@@ -4529,7 +4529,7 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   const app = html.indexOf("./js/app.js");
   assert.ok(registry >= 0 && data > registry && engine > data && app > engine,
     "content registry, single lesson data source, and app runtime must load in order");
-  assert.match(html, /lesson-data\\.js\\?v=5/);
+  assert.match(html, /lesson-data\.js\?v=5/);
   assert.match(html, /lesson-engine\.js\?v=4/);
   assert.match(html, /app\.js\?v=147/);
 });
