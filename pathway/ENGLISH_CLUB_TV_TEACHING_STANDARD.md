@@ -72,3 +72,20 @@ The method is not a list of selected grammar topics. It changes the teaching log
 - [ ] Shared data links remain valid.
 - [ ] Automated integrity tests pass.
 - [ ] Mobile and desktop views are checked before publication.
+
+
+## PATHWAY comprehensive explanation format — approved learner reference
+The learner-approved Past Continuous example is the minimum clarity and teaching-depth reference for PATHWAY explanations. The explanation window must visibly teach the topic; a short definition plus a formula is not sufficient.
+
+- Give the English topic name and a clear Turkish equivalent where useful.
+- Explain what the learner means in a real situation and how the idea is naturally expressed in Turkish.
+- Explain the sentence pattern in plain Turkish, including subject/auxiliary/verb choices.
+- Cover affirmative, negative and question forms, short answers and contractions whenever the topic uses them.
+- Give natural English examples with faithful Turkish meanings in the lesson's explanation or the existing Examples window, without turning the Examples window into prose.
+- Contrast a nearby tense or structure when it helps the learner choose correctly.
+- Add a timeline, sequence or concrete situation when it clarifies time or meaning.
+- Explain the most important rule and a likely Turkish-speaker error with its reason.
+- Use numbered, topic-specific subsections when they improve navigation. Their headings must come from the actual lesson content; never force irrelevant sections onto a topic.
+- Keep the three existing windows and all lesson identities/progress intact. This is a richer explanation inside the first window, not a new window.
+
+The rendering engine must visibly distinguish each authored topic, its explanation, form, use, common error and optional guided task. Tests must reject an explanation that is merely a generic paragraph or a formula-only card.
