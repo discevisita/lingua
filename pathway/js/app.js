@@ -220,7 +220,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
  const format=(value,unit)=>{
   const escaped=safe(value);
   const emphasized=emphasize?emphasize(escaped,unit||{},l):escaped;
-  return emphasized.replace(/\n\s*\n/g,"</p><p>").replace(/\n/g," ");
+  return emphasized.split(/\n\s*\n/).map(part=>part.replace(/\n/g," ").trim()).filter(Boolean);
  };
  const count=Math.max(units.length,details.length,1);
  for(let index=0;index<count;index++){
@@ -233,49 +233,23 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   const mistake=String(unit.m||note[1]||"").trim();
   const practice=String(unit.t||note[2]||"").trim();
   const parts=[];
-  if(teaching)parts.push(format(teaching,unit));
+  if(teaching)parts.push(...format(teaching,unit));
   if(formula)parts.push("Cümlenin temel kuruluşu şöyledir: <span class=\"lesson-formula\">"+safe(formula)+"</span>.");
-  if(context)parts.push(format(context,unit));
-  if(mistake)parts.push(format(mistake,unit));
-  if(practice)parts.push(format(practice,unit));
-  if(parts.length)paragraphs.push("<p>"+parts.join(" ")+"</p>");
+  if(context)parts.push(...format(context,unit));
+  if(mistake)parts.push(...format(mistake,unit));
+  if(practice)parts.push(...format(practice,unit));
+  paragraphs.push(...parts.map(part=>"<p>"+part+"</p>"));
  }
  if(!paragraphs.length&&l.explain)paragraphs.push("<p>"+safe(l.explain)+"</p>");
  return '<article class="lesson-topic-explanation">'+paragraphs.join("")+'</article>';
 }
 function buildA1Lesson01Content(l){
- const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const explanation=[
-  "<p>Önce kısa bir selam verirsin. <i>Hi</i> gündelik, <i>Hello</i> ise nötr ve her durumda güvenli bir selamdır. Ardından adını <i>I'm ...</i> veya <i>My name is ...</i> diyerek söylersin. Karşı tarafın adını öğrenmek için <i>What's your name?</i> diye sorabilirsin. İlk kez tanıştığında <i>Nice to meet you.</i> demek doğaldır. <i>I'm</i>, <i>I am</i> ifadesinin konuşmada çok kullanılan kısa biçimidir.</p>",
-  "<p>İngilizcede <i>be</i> fiilinin biçimi özneye göre değişir: <i>I am</i>, <i>you are</i>, <i>he / she / it is</i>, <i>we are</i> ve <i>they are</i>. Kısaltmalar günlük konuşmada yaygındır: <i>I'm, you're, he's, she's, we're, they're</i>. Be fiili İngilizce cümlede atlanmaz; bu nedenle <i>I'm from Turkey</i> dersin, <i>I from Turkey</i> demezsin.</p>",
-  "<p>Nereli olduğunu <i>I'm from + yer</i> ile, nerede yaşadığını <i>I live in + şehir</i> ile söylersin. Yaşını <i>I'm 28</i> veya <i>I'm 28 years old</i> biçiminde anlatırsın; Türkçedeki gibi <i>I have 28 years</i> denmez. Milliyet sıfatı tek başına kullanılır: <i>I'm Turkish</i>. Meslek veya öğrenci gibi tekil bir rolü isimle söylüyorsan <i>a / an</i> gerekir: <i>I'm a student</i>.</p>",
-  "<p>Böylece <i>I'm not</i>, <i>he isn't</i>, <i>she isn't</i> ve <i>we aren't</i> gibi biçimler oluşur. Burada <i>do / does</i> kullanmazsın; çünkü cümlenin ana fiili be fiilidir. Örneğin <i>She isn't tired</i> doğrudur; <i>She doesn't be tired</i> yanlıştır.</p>",
-  "<p><i>You are ready.</i> cümlesi <i>Are you ready?</i> olur. Bilgi sorularında soru sözcüğü en başta yer alır: <i>Where are you from?</i> ve <i>How old are you?</i> Kısa cevapta özneyle be fiilini korursun: <i>Yes, I am.</i> veya <i>No, I'm not.</i> <i>Yes, I'm</i> tek başına doğru kısa cevap değildir.</p>"
- ].join("");
- const examples=[
-  ["Hi!","Selam!"],
-  ["Hello, I'm Ece.","Merhaba, ben Ece."],
-  ["What's your name?","Adın ne?"],
-  ["Nice to meet you.","Tanıştığıma memnun oldum."],
-  ["I'm ready.","Hazırım."],
-  ["She's from Turkey.","O Türkiye'den."],
-  ["We're students.","Biz öğrenciyiz."],
-  ["They're here.","Onlar burada."],
-  ["I'm from Ankara.","Ankara'danım."],
-  ["I'm 28 years old.","28 yaşındayım."],
-  ["I live in Boston.","Boston'da yaşıyorum."],
-  ["I'm a student.","Öğrenciyim."],
-  ["I'm Turkish.","Türküm."],
-  ["I'm not from the US.","ABD'den değilim."],
-  ["She isn't tired.","O yorgun değil."],
-  ["Are you a student?","Öğrenci misin?"],
-  ["Yes, I am. / No, I'm not.","Evet. / Hayır."],
-  ["Where are you from?","Nerelisin?"],
-  ["How old are you?","Kaç yaşındasın?"]
- ];
- const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- const emphasizedExplanation=highlightTeachingTerms(explanation,{topic:l.title,e:explanation,f:"",keyTerms:["Hi","Hello","I'm","My name is","What's your name","Nice to meet you","be","I am","you are","he is","she is","we are","they are","I'm from","I live in","years old","a student","I'm Turkish","I'm not","isn't","aren't","Are you","Where are you from","How old are you","Yes, I am","No, I'm not"]},l);
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+emphasizedExplanation,exampleHtml);
+  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const explanation=a1WelcomeLessonContent.explanation;
+  const examples=a1WelcomeLessonContent.examples;
+  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
+  const emphasizedExplanation=highlightTeachingTerms(explanation,{topic:l.title,e:explanation,f:"",keyTerms:["Hi","Hello","I'm","My name is","What's your name","Nice to meet you","be","I am","you are","he is","she is","we are","they are","I'm from","I live in","years old","a student","I'm Turkish","I'm not","isn't","aren't","Are you","Where are you from","How old are you","Yes, I am","No, I'm not"]},l);
+  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+emphasizedExplanation,exampleHtml);
 }
 function buildA1LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
