@@ -111,6 +111,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   const detail=details[index]||[];
   const note=coaching[index]||[];
   const topic=String(unit.topic||(Array.isArray(l.topics)?l.topics[index]:"")||detail.topic||"").trim();
+  const topicLabel=topic.replace(/^\s*\d+[.)]\s*/,"");
   const teaching=String(unit.e||detail[0]||(index===0?l.explain:"")||"").trim();
   const formula=String(unit.f||detail[1]||"").trim();
   const context=String(unit.c||note[0]||"").trim();
@@ -123,7 +124,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   if(mistake)parts.push('<div class="lesson-teaching-detail"><h6>Dikkat edilmesi gereken nokta</h6>'+format(mistake,unit).map(part=>"<p>"+part+"</p>").join("")+'</div>');
   if(practice)parts.push('<div class="lesson-teaching-detail"><h6>Kendin dene</h6>'+format(practice,unit).map(part=>"<p>"+part+"</p>").join("")+'</div>');
   if(parts.length){
-   const heading=topic?'<h5>'+(index+1)+'. '+safe(topic)+'</h5>':'';
+   const heading=topicLabel?'<h5>'+(index+1)+'. '+safe(topicLabel)+'</h5>':'';
    sections.push('<section class="lesson-topic-unit">'+heading+parts.join("")+'</section>');
   }
  }
