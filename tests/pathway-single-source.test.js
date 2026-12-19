@@ -19,7 +19,7 @@ function loadPathwayData() {
   const apiSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-content.js"), "utf8");
   const dataSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-data.js"), "utf8");
   vm.runInNewContext(apiSource, sandbox, { timeout: 5000 });
-  vm.runInNewContext(dataSource + "\n;globalThis.__pathwayAudit = { lessons, topicDetails, topicCoaching, topicClarity, quizExtension, fourSkillData, modelDialogues, listeningPractice, phraseBanks };", sandbox, { timeout: 15000 });
+  vm.runInNewContext(dataSource + "\n;globalThis.__pathwayAudit = { lessons, topicDetails, topicCoaching, topicClarity, quizExtension, fourSkillData, modelDialogues, listeningPractice, phraseBanks, a1WelcomeLessonContent };", sandbox, { timeout: 15000 });
   return { ...sandbox.__pathwayAudit, api: window.PATHWAY_LESSON_CONTENT_API };
 }
 
