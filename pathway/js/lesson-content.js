@@ -170,6 +170,23 @@
     return lessons;
   }
 
+  // Backward-compatible bridge for focused unit tests and incremental migration.
+  function applyToLegacyLessons(legacyLessons) {
+    if (!Array.isArray(legacyLessons)) throw new TypeError("Expected the legacy lesson catalogue");
+    for (const id of registry.authoredIds) {
+      const entry = registry.lessons[id];
+      const target = legacyLessons.find(lesson => lesson.id === id);
+      if (!target) throw new Error("PATHWAY content references unknown lesson: " + id);
+      target.title = entry.title;
+      target.goal = entry.goal;
+      target.explain = entry.explanation;
+      target.examples = copy(entry.examples);
+      target.quiz = entry.quiz.map(q => ({ q:q.question, opts:copy(q.options), a:q.answer, why:q.explanation }));
+      target.pathwayAuthored = true;
+    }
+    return legacyLessons;
+  }
+
   function getLesson(id) { return registry.lessons[id] || null; }
   function getAll() { return Object.values(registry.lessons); }
   function getCoverage() {
@@ -185,7 +202,7 @@
 
   root.PATHWAY_LESSON_CONTENT = registry;
   root.PATHWAY_LESSON_CONTENT_API = Object.freeze({
-    schemaVersion: SCHEMA_VERSION, validateLesson, registerLesson, composeCatalog, applyToLegacyLessons,
+    schemaVersion: SCHEMA_VERSION, validateLesson, registerLesson, composeCatalog, applyToLegacyLessons, applyToLegacyLessons,
     getLesson, getAll, getCoverage
   });
 })(typeof window !== "undefined" ? window : globalThis);
