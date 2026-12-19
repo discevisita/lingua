@@ -163,8 +163,11 @@ test("all active B1 and B2 lessons open with topic-specific, meaning-first expla
         ...(Array.isArray(lesson.units) ? lesson.units.map(unit => String(unit?.e || "").trim()) : [])
       ].filter(Boolean);
       assert.ok(authored.length > 0, lesson.id + " needs authored teaching prose");
-      assert.ok(authored[0].length >= 350, lesson.id + " needs a developed, topic-specific opening explanation");
-      assert.doesNotMatch(authored[0], /^(?:First Conditional|Second Conditional|Past Perfect|Present Perfect|Passive voice|Reported speech|Future Perfect|Future Continuous|Wish|Gerunds|Infinitives|Narrative tenses|Advanced modals|Articles|Inversion|Participle clauses)\s*(?:,|:|\+|is|are|ana)/i, lesson.id + " must begin with the communication meaning, not a grammar label");
+      const opening = Array.isArray(lesson.units) && lesson.units.length
+        ? String(lesson.units[0]?.e || "").trim()
+        : String(lesson.explain || "").trim();
+      assert.ok(opening.length >= 350, lesson.id + " needs a developed, topic-specific opening explanation");
+      assert.doesNotMatch(opening, /^(?:First Conditional|Second Conditional|Past Perfect|Present Perfect|Passive voice|Reported speech|Future Perfect|Future Continuous|Wish|Gerunds|Infinitives|Narrative tenses|Advanced modals|Articles|Inversion|Participle clauses)\s*(?:,|:|\+|is|are|ana)/i, lesson.id + " must begin with the communication meaning, not a grammar label");
     }
   }
 });
