@@ -1183,6 +1183,10 @@ for(const [index,lesson] of b1TopicLessons.entries()){
  // Remove legacy add-on questions from the retired grouped B1 course; the authored quiz + review are authoritative.
  quizExtension[lesson.id]=[];
 }
+// Central lesson-content registry overrides legacy records by stable lesson ID.
+const pathwayContentCatalog=window.PATHWAY_LESSON_CONTENT_API
+ ? window.PATHWAY_LESSON_CONTENT_API.composeCatalog(lessons,{topicDetails,topicCoaching,topicClarity,quizExtension})
+ : null;
 const $=id=>document.getElementById(id);
 function save(){if(window.LEARNING_PLATFORM_DB)window.LEARNING_PLATFORM_DB.setModule("pathway",progress);else localStorage.setItem(key,JSON.stringify(progress))}
 function renderBars(){const skills=["grammar","vocabulary","reading","listening","speaking","writing"];const vals=skills.map(s=>{const done=Object.values(progress).filter(p=>p.completed&&p.skills&&p.skills.includes(s)).length;return Math.min(100,done*25)});$("skillBars").innerHTML=skills.map((s,i)=>'<div class="barline"><span>'+labels[s]+'</span><div class="track"><i style="width:'+vals[i]+'%"></i></div><b>'+vals[i]+'%</b></div>').join("");const levels=["A1","A2","B1","B2"];$("levelBars").innerHTML=levels.map(l=>{const total=lessons.filter(x=>x.level===l).length,done=lessons.filter(x=>x.level===l&&progress[x.id]?.completed).length;return '<div class="barline"><span>'+l+'</span><div class="track"><i style="width:'+(total?done/total*100:0)+'%"></i></div><b>'+done+'/'+total+'</b></div>'}).join("");const completed=lessons.filter(x=>progress[x.id]?.completed).length,pct=Math.round(completed/lessons.length*100),scores=Object.values(progress).filter(p=>typeof p.score==="number").map(p=>p.score);$("doneCount").textContent=completed;$("totalCount").textContent=lessons.length;$("overallScore").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—";$("statusText").textContent=completed===0?"Başlangıç":completed===lessons.length?"Tamamlandı":"Devam ediyor";$("progressPct").textContent=pct+"%";$("progressRing").style.background="conic-gradient(var(--green) "+pct*3.6+"deg,#33445d 0deg)";$("progressCaption").textContent=completed+" / "+lessons.length+" ders tamamlandı. Küçük ama düzenli adımlarla ilerle."}
@@ -1472,9 +1476,9 @@ function buildA1Lesson01Content(l){
 }
 function buildA1LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const units=Array.isArray(l.units)?l.units:[];
- const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
- const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
+ const units=Array.isArray(l.content?.units)?l.content.units:(Array.isArray(l.units)?l.units:[]);
+ const details=Array.isArray(l.content?.topicDetails)?l.content.topicDetails:(Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[]);
+ const coaching=Array.isArray(l.content?.topicCoaching)?l.content.topicCoaching:(Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[]);
  const explanation=buildNaturalLessonExplanation(l,units,details,coaching,highlightTeachingTerms);
  const examples=[],seen=new Set();
  const addExample=item=>{
@@ -1496,9 +1500,9 @@ function buildA1LessonContent(l){
 
 function buildB1B2LessonContent(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const units=Array.isArray(l.units)?l.units:[];
- const details=Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[];
- const coaching=Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[];
+ const units=Array.isArray(l.content?.units)?l.content.units:(Array.isArray(l.units)?l.units:[]);
+ const details=Array.isArray(l.content?.topicDetails)?l.content.topicDetails:(Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[]);
+ const coaching=Array.isArray(l.content?.topicCoaching)?l.content.topicCoaching:(Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[]);
  const emphasize=(value,unit)=>{
   let html=value;
   const coreTerms=["Present Simple","Present Progressive","Present Continuous","Present Perfect","Present Perfect Simple","Present Perfect Progressive","Past Simple","Past Progressive","Past Continuous","Past Perfect","Past Perfect Simple","Past Perfect Progressive","Future Progressive","Future Perfect","Stative Verbs","Relative Clauses","Passive Voice","Reported Speech","Gerund","Infinitive","First Conditional","Second Conditional","Third Conditional","Zero Conditional","Causative","had better","would rather","should have","could have","might have","must have","can't have","have to","get used to","be used to","used to","although","even though","despite","in spite of","unless","as soon as","by the time","so that","in order to","as long as","provided that","whether or not","already","yet","ever","just","still","for","since","who","which","whose","where","when","while","before","after","until","because","however","therefore","as a result","so...that","such...that","V-ing","V3","have/has + V3","had + V3","will have + V3","will be + V-ing","have/get something done"];

@@ -4431,3 +4431,76 @@ test("Pathway desktop level list uses six cards per row, 2px equal gaps, a 14px 
  assert.ok(html.includes("desktop-adaptation.css?v=30"));
  assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=30"));
 });
+
+
+test("PATHWAY centralized lesson registry validates authored content and overlays by stable ID", () => {
+  const window = {};
+  vm.runInNewContext(read("pathway/js/lesson-content.js"), { window }, { timeout: 5000 });
+  const api = window.PATHWAY_LESSON_CONTENT_API;
+  assert.ok(api, "central lesson-content API must be available");
+  assert.equal(api.schemaVersion, 2);
+  const incomplete = {
+    id: "a1-test", title: "Test", goal: "A goal",
+    explanation: "Too short",
+    examples: [],
+    quiz: []
+  };
+  assert.ok(api.validateLesson(incomplete).length >= 3, "incomplete lessons must fail validation");
+  const lesson = {
+    id: "a1-test",
+    title: "Present Simple in daily life",
+    goal: "Talk about routines and repeated actions.",
+    explanation: "Present Simple is used for habits, routines and facts. The subject determines whether the verb takes -s or -es. Questions and negatives use do or does, and the main verb stays in its base form after these auxiliaries.",
+    examples: [
+      ["I walk to work every day.", "Her gün işe yürüyerek giderim."],
+      ["She works near the station.", "İstasyonun yakınında çalışır."],
+      ["We don't eat late.", "Geç saatte yemek yemeyiz."],
+      ["Does he drive to work?", "İşe arabayla mı gider?"]
+    ],
+    quiz: [{
+      question: "She ___ near here.",
+      options: ["live", "lives", "living"],
+      answer: 1,
+      explanation: "She üçüncü tekil şahıstır; olumlu cümlede fiile -s gelir."
+    }, {
+      question: "They ___ coffee.",
+      options: ["doesn't drink", "don't drink", "not drink"],
+      answer: 1,
+      explanation: "They ile olumsuz yardımcı fiil don't kullanılır."
+    }, {
+      question: "___ your brother work here?",
+      options: ["Do", "Does", "Is"],
+      answer: 1,
+      explanation: "Your brother tekil üçüncü şahıstır; does kullanılır."
+    }, {
+      question: "I ___ get up early on Sundays.",
+      options: ["doesn't", "am not", "don't"],
+      answer: 2,
+      explanation: "I ile Present Simple olumsuzunda don't kullanılır."
+    }, {
+      question: "Water ___ at 100°C.",
+      options: ["boil", "boils", "is boiling"],
+      answer: 1,
+      explanation: "Genel bilimsel gerçek Present Simple ile anlatılır."
+    }]
+  };
+  assert.deepEqual(Array.from(api.validateLesson(lesson)), []);
+  api.registerLesson(lesson);
+  const target = { id: "a1-test", title: "Legacy title", goal: "Legacy goal", examples: [], quiz: [] };
+  api.applyToLegacyLessons([target]);
+  assert.equal(target.title, lesson.title);
+  assert.equal(target.explain, lesson.explanation);
+  assert.equal(target.examples.length, 4);
+  assert.equal(target.quiz.length, 5);
+  assert.equal(target.pathwayAuthored, true);
+  assert.equal(api.getLesson("a1-test").id, "a1-test");
+});
+
+test("PATHWAY lesson registry loads before the app runtime", () => {
+  const html = read("pathway/index.html");
+  const registry = html.indexOf("./js/lesson-content.js");
+  const app = html.indexOf("./js/app.js");
+  assert.ok(registry >= 0 && app >= 0 && registry < app,
+    "lesson-content registry must load before app.js");
+  assert.match(html, /app\.js\?v=142/);
+});
