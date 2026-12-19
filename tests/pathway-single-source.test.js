@@ -135,3 +135,17 @@ test("all 20 systematic A1 lessons keep their own topic-specific explanation ins
     assert.doesNotMatch(lesson.explain, /Bu ders, önce anlamı ve kullanım amacını|adım adım öğretir/, lesson.id + " must not use a generic staged explanation");
   }
 });
+
+
+test("all 22 A2 lessons use meaning-first, topic-specific teaching prose", () => {
+  const { lessons } = loadPathwayData();
+  const a2 = lessons.filter(lesson => lesson.level === "A2");
+  assert.equal(a2.length, 22, "the active A2 course must retain all 22 lessons");
+  for (const lesson of a2) {
+    const authored = (Array.isArray(lesson.units) ? lesson.units : [])
+      .map(unit => String(unit.e || "").trim()).filter(Boolean);
+    assert.ok(authored.length >= 1, lesson.id + " needs authored teaching prose");
+    assert.ok(authored.every(paragraph => paragraph.length >= 350), lesson.id + " needs a developed explanation, not a compressed rule summary");
+    assert.doesNotMatch(authored[0], /^(?:Present Simple|Present Progressive|Past Simple|Past Progressive|First Conditional|Comparatives|Superlatives|Used To|Will|May|Might|Could)\s*(?:,|:|have|is|are|\+|alışkanlıkları|geçmişte)/i, lesson.id + " must not open with a grammar label or formula");
+  }
+});
