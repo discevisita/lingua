@@ -1609,3 +1609,5 @@ body.pathway-page .teaching-stage-list li{
 body.pathway-page .teaching-stage-list li b{font-size:.92em;}
 body.pathway-page .teaching-stage-list li span{font-size:.84em;line-height:1.45;opacity:.86;}
 @media(max-width:520px){body.pathway-page .teaching-stage-list{grid-template-columns:1fr;gap:6px;}}
+
+html body.pathway-page.is-lesson-view > .lingua-site-logo{margin-bottom:1px!important;}
