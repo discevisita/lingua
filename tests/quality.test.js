@@ -3180,7 +3180,7 @@ test("All B1 lessons render each subtopic, separate teaching paragraphs, example
   const isolated = app.slice(panelStart, panelEnd) + "\n" +
     app.slice(rendererStart, rendererEnd) +
     "\nglobalThis.renderB1Lesson = buildB1B2LessonContent;";
-  const sandbox = { topicDetails: { "b1-01": [["legacy explanation", "legacy formula", []]] }, topicCoaching: { "b1-01": [["legacy coaching", "legacy mistake"]] } };
+  const sandbox = { window: {}, topicDetails: { "b1-01": [["legacy explanation", "legacy formula", []]] }, topicCoaching: { "b1-01": [["legacy coaching", "legacy mistake"]] } };
   vm.runInNewContext("const PATHWAY_LESSON_WINDOWS=['Konu Anlatımı','Örnekler','Ders Sonu Testi'];\n" + isolated, sandbox, { timeout: 5000 });
   for (const lesson of lessons) {
     const html = sandbox.renderB1Lesson(lesson);
