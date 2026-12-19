@@ -115,6 +115,14 @@ test("one shared engine renders all active A1-B2 lessons into the same three app
       assert.ok(teachingSections >= 1, lesson.id + " needs a visible topic-specific explanation section");
       assert.match(html, /<h5>\d+\./, lesson.id + " needs visible, numbered topic headings");
       assert.ok(html.includes("Cümle nasıl kurulur?") || html.includes("Kullanım ve anlam"), lesson.id + " needs a clearly labelled teaching explanation");
+      assert.doesNotMatch(html, /<h5>\d+\. \d+\./, lesson.id + " must not repeat numbering in authored topic names");
+      if (lesson.id === "a2-core-05") {
+        assert.equal(teachingSections, 5, "Past Continuous must be taught in five clear, topic-specific sections");
+        for (const heading of ["Past Continuous ne anlatır?", "Olumlu cüm", "Olumsuz cüm", "When ve while", "Past Simple farkı"]) {
+          assert.ok(html.includes(heading), "Past Continuous is missing " + heading);
+        }
+        assert.ok(html.includes("Dün saat 20.00"), "Past Continuous should include a concrete past-time reference");
+      }
     }
     assert.doesNotMatch(html, /(?:Aşama|Adım)\s+\d+|lesson-summary-window/, lesson.id + " must not add artificial stages or a summary window");
 
