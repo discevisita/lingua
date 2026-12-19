@@ -1462,10 +1462,11 @@ test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed three-stage f
   assert.ok(lessons.every((lesson) => lesson.category === "grammar"), "the curated list must not contain higher-level add-on topics");
   assert.ok(!source.includes("lesson.quiz.push"), "A2 assessments must not append generic cross-topic questions");
   for (const lesson of lessons) {
-    assert.equal(lesson.units.length, 1, lesson.title + " should have a structured explanation unit");
-    assert.ok(lesson.units[0].e && lesson.units[0].f && lesson.units[0].c && lesson.units[0].m);
-    assert.ok(!("t" in lesson.units[0]), lesson.title + " must not retain a Q&A task");
-    assert.ok(lesson.units[0].x.length >= 4, lesson.title + " should have at least four bilingual examples");
+    const isPastContinuous = lesson.id === "a2-core-05";
+    assert.equal(lesson.units.length, isPastContinuous ? 5 : 1, lesson.title + " should have the approved number of topic-specific explanation units");
+    assert.ok(lesson.units.every(unit => unit.e && unit.f && unit.c && unit.m));
+    assert.ok(lesson.units.every(unit => !("t" in unit)), lesson.title + " must not add a separate Q&A task");
+    assert.ok(lesson.units.every(unit => unit.x.length >= (isPastContinuous ? 3 : 4)), lesson.title + " should have bilingual examples in every explanation unit");
     assert.equal(lesson.quiz.length, 5, lesson.title + " should keep five focused core questions");
     assert.equal(lesson.review.length, 10, lesson.title + " must add ten lesson-specific review questions");
     assert.equal(lesson.quiz.length + lesson.review.length, 15, lesson.title + " must provide fifteen questions in the displayed test");
