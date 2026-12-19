@@ -204,7 +204,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.ok(sw.includes("./pathway/css/app-current.css?v=41"));
-  assert.ok(sw.match(/\\.\\/pathway\\/js\\/app\.js\?v=\d+/));
+  assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
   assert.ok(sw.includes("./shared/core/teaching-method.js?v=2"));
 });
 
@@ -2573,7 +2573,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(/\.\/js\/app\.js\?v=\d+/.test(html));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.match(/\\.\\/pathway\\/js\\/app\.js\?v=\d+/));
+  assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
 });
 
 
@@ -4329,7 +4329,7 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(html.includes("app-current.css?v=41"));
  assert.ok(html.match(/app\.js\?v=\d+/));
  assert.ok(read("sw.js").match(/lingua-platform-v\d+/));
- assert.ok(read("sw.js").includes("pathway/js/app.js?v=135"));
+ assert.ok(/pathway\/js\/app\.js\?v=\d+/.test(read("sw.js")));
  assert.ok(!html.includes("tense-lessons.js"));
  assert.ok(!read("sw.js").includes("tense-lessons.js"));
  assert.ok(shared.includes("window.DECKS={"));
