@@ -1380,7 +1380,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const blocks=[];
  const add=(tag,html,attrs="")=>blocks.push("<"+tag+(attrs?" "+attrs:"")+">"+html+"</"+tag+">");
- const format=value=>emphasize?emphasize(safe(value),{},l):safe(value);
+ const format=(value,unit)=>emphasize?emphasize(safe(value),unit||{},l):safe(value);
  const getPair=item=>{
   if(Array.isArray(item)&&item.length>=2)return [item[0],item[1]];
   if(typeof item==="string"){const m=item.match(/\s+[—–]\s+/);if(m){const i=item.indexOf(m[0]);return [item.slice(0,i).trim(),item.slice(i+m[0].length).trim()];}}
@@ -1392,7 +1392,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   const unit=units[index]||{};
   const detail=details[index]||[];
   const note=coaching[index]||[];
-  const title=String(unit.h||unit.title||"").trim();
+  const title=String(unit.topic||unit.h||unit.title||"").trim();
   const teaching=String(unit.e||detail[0]||(index===0?l.explain:"")||"").trim();
   const formula=String(unit.f||detail[1]||"").trim();
   const examples=Array.isArray(unit.x)?unit.x:(Array.isArray(detail[2])?detail[2]:[]);
@@ -1400,7 +1400,7 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   const mistake=String(unit.m||note[1]||"").trim();
   const practice=String(unit.t||note[2]||"").trim();
   if(title)add("h4",safe(title));
-  if(teaching)add("p",format(teaching));
+  if(teaching)add("p",format(teaching,unit));
   if(formula){
    add("p","<strong>Cümle nasıl kurulur?</strong> "+format(formula));
   }
@@ -1410,9 +1410,9 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
    const items=pairs.map(pair=>"<li><span lang=\"en-US\">"+safe(pair[0])+"</span> <span aria-hidden=\"true\">→</span> <span lang=\"tr\">"+safe(pair[1])+"</span></li>").join("");
    add("ul",items);
   }
-  if(context)add("p",format(context));
-  if(mistake)add("p",format(mistake));
-  if(practice)add("p",format(practice));
+  if(context)add("p",format(context,unit));
+  if(mistake)add("p",format(mistake,unit));
+  if(practice)add("p",format(practice,unit));
  }
  if(!blocks.length&&l.explain)add("p",safe(l.explain));
  return '<article class="lesson-topic-explanation">'+blocks.join("")+'</article>';
