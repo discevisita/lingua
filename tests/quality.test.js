@@ -216,10 +216,10 @@ test("shared broadcast-inspired teaching method is integrated without changing m
   const pathwayHtml = read("pathway/index.html");
   const lexisHtml = read("lexis/index.html");
   const contextHtml = read("context/index.html");
-  assert.match(method, /lessonSequence/);
+  assert.match(method, /lessonSequence/);\n  assert.match(method, /lessonStages/);\n  assert.match(method, /öyküyü önce kesintisiz oku veya dinle/);
   assert.match(method, /cardPrompt/);
   assert.match(method, /storyPrompt/);
-  assert.match(pathway, /Önce anlam ve iletişim amacı/);
+  assert.match(pathway, /Önce anlam ve iletişim amacı/);\n  assert.match(pathway, /teaching-stage-list/);\n  assert.match(pathway, /Durumu anla/);
   assert.match(pathway, /Cümle kalıbı/);
   assert.match(lexis, /LINGUA_TEACHING\.cardPrompt/);
   assert.match(context, /LINGUA_TEACHING\.storyPrompt/);
