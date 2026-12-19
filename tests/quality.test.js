@@ -187,8 +187,9 @@ test("Pathway example translations and first-tap speech controls work", () => {
   const app = read("pathway/js/app.js");
   const css = read("pathway/css/app.css");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app-current.css?v=40"));
-  assert.ok(html.includes("./js/app.js?v=132"));
+  assert.ok(html.includes("./css/app-current.css?v=41"));
+  assert.ok(html.includes("./js/app.js?v=133"));
+  assert.ok(html.includes("../shared/core/teaching-method.js?v=1"));
   assert.ok(app.includes("data-translation-toggle"));
   assert.ok(app.includes("translation.hidden=!translation.hidden"));
   assert.ok(app.includes("e.stopImmediatePropagation()"));
@@ -202,8 +203,35 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./pathway/css/app-current.css?v=40"));
-  assert.ok(sw.includes("./pathway/js/app.js?v=132"));
+  assert.ok(sw.includes("./pathway/css/app-current.css?v=41"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=133"));
+  assert.ok(sw.includes("./shared/core/teaching-method.js?v=1"));
+});
+
+test("shared broadcast-inspired teaching method is integrated without changing module windows", () => {
+  const method = read("shared/core/teaching-method.js");
+  const pathway = read("pathway/js/app.js");
+  const lexis = read("lexis/js/app.js");
+  const context = read("context/js/app.js");
+  const pathwayHtml = read("pathway/index.html");
+  const lexisHtml = read("lexis/index.html");
+  const contextHtml = read("context/index.html");
+  assert.match(method, /lessonSequence/);
+  assert.match(method, /cardPrompt/);
+  assert.match(method, /storyPrompt/);
+  assert.match(pathway, /Önce anlam ve iletişim amacı/);
+  assert.match(pathway, /Cümle kalıbı/);
+  assert.match(lexis, /LINGUA_TEACHING\.cardPrompt/);
+  assert.match(context, /LINGUA_TEACHING\.storyPrompt/);
+  assert.match(context, /Useful expressions/);
+  assert.match(context, /Key words/);
+  for (const html of [pathwayHtml, lexisHtml, contextHtml]) {
+    assert.ok(html.includes("../shared/core/teaching-method.js?v=1"));
+  }
+  assert.match(contextHtml, /id="storyFocus"/);
+  assert.match(pathway, /PATHWAY_LESSON_WINDOWS\[0\]/);
+  assert.match(pathway, /PATHWAY_LESSON_WINDOWS\[1\]/);
+  assert.match(pathway, /PATHWAY_LESSON_WINDOWS\[2\]/);
 });
 
 test("removed coaching and program-evaluation interfaces stay absent", () => {
