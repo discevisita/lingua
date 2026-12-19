@@ -1224,3 +1224,22 @@ listeningPractice["a1-02"]=[{"title":"Şu anda ne yapıyorlar?","text":"Look out
 
 modelDialogues["a1-int-02"]=[{"title":"Genelde ve bugün","turns":[["A: Do you usually walk to work?","A: Genellikle işe yürüyerek mi gidersin?"],["B: Yes, I do. But I'm taking the bus today.","B: Evet. Ama bugün otobüse biniyorum."],["A: Why?","A: Neden?"],["B: It's raining, and I don't want to get wet.","B: Yağmur yağıyor ve ıslanmak istemiyorum."],["A: Are you working late tonight?","A: Bu akşam geç saate kadar mı çalışıyorsun?"],["B: No, I usually finish at five.","B: Hayır, genellikle beşte bitiririm."]]}];
 listeningPractice["a1-int-02"]=[{"title":"Günlük alışkanlık ve bugünkü değişiklik","text":"Sam usually works in the office, but he's working from home today. He normally has lunch at noon, but he's eating early because he has a meeting. He often drives to work, but he's taking the train this week.","question":"Where is Sam working today?","answer":"He's working from home."}];
+
+
+/* One-off welcome lesson content belongs in the same source as every other lesson. */
+const a1WelcomeLessonContent=Object.freeze({
+ explanation:[
+  "<p>İlk kez tanışırken konuşmayı kısa bir selamla başlatırsın. <i>Hi</i> gündelik, <i>Hello</i> ise daha nötr bir selamdır. Ardından adını <i>I'm ...</i> veya <i>My name is ...</i> diyerek söylersin. Karşı tarafın adını öğrenmek için <i>What's your name?</i> diye sorabilirsin. İlk kez tanıştığında <i>Nice to meet you.</i> demek doğaldır. <i>I'm</i>, <i>I am</i> ifadesinin konuşmada çok kullanılan kısa biçimidir.</p>",
+  "<p>Kimliğini, nereli olduğunu veya nasıl hissettiğini anlatırken <i>be</i> fiilini kullanırsın. Bu fiilin biçimi özneye göre değişir: <i>I am</i>, <i>you are</i>, <i>he / she / it is</i>, <i>we are</i> ve <i>they are</i>. Günlük konuşmada <i>I'm, you're, he's, she's, we're, they're</i> biçimleri yaygındır. İngilizcede be fiilini atlamazsın; bu nedenle <i>I'm from Turkey</i> dersin, <i>I from Turkey</i> demezsin.</p>",
+  "<p>Kişisel bilgileri verirken ifadelerin anlamını birbirinden ayır. Nereli olduğunu <i>I'm from + yer</i> ile, nerede yaşadığını <i>I live in + şehir</i> ile söylersin. Yaşını <i>I'm 28</i> veya <i>I'm 28 years old</i> biçiminde anlatırsın; <i>I have 28 years</i> denmez. Milliyet sıfatı tek başına kullanılır: <i>I'm Turkish</i>. Meslek veya öğrenci gibi tekil bir rolü isimle söylüyorsan <i>a / an</i> gerekir: <i>I'm a student</i>.</p>",
+  "<p>Olumsuz cümlede <i>not</i>, be fiilinden sonra gelir. Böylece <i>I'm not</i>, <i>he isn't</i>, <i>she isn't</i> ve <i>we aren't</i> gibi biçimler oluşur. Bu cümlelerde <i>do / does</i> kullanmazsın; çünkü ana fiil <i>be</i> fiilidir. Örneğin <i>She isn't tired</i> doğrudur, <i>She doesn't be tired</i> yanlıştır.</p>",
+  "<p>Soru sorarken be fiilini öznenin önüne alırsın: <i>You are ready.</i> cümlesi <i>Are you ready?</i> olur. Bilgi sorularında soru sözcüğü en başa gelir: <i>Where are you from?</i> veya <i>How old are you?</i> Kısa cevapta özneyle be fiilini korursun: <i>Yes, I am.</i> ya da <i>No, I'm not.</i> <i>Yes, I'm</i> tek başına doğru bir kısa cevap değildir.</p>"
+ ].join(""),
+ examples:[
+  ["Hi!","Selam!"],["Hello, I'm Ece.","Merhaba, ben Ece."],["What's your name?","Adın ne?"],["Nice to meet you.","Tanıştığıma memnun oldum."],
+  ["I'm ready.","Hazırım."],["She's from Turkey.","O Türkiye'den."],["We're students.","Biz öğrenciyiz."],["They're here.","Onlar burada."],
+  ["I'm from Ankara.","Ankara'danım."],["I'm 28 years old.","28 yaşındayım."],["I live in Boston.","Boston'da yaşıyorum."],["I'm a student.","Öğrenciyim."],
+  ["I'm Turkish.","Türküm."],["I'm not from the US.","ABD'den değilim."],["She isn't tired.","O yorgun değil."],["Are you a student?","Öğrenci misin?"],
+  ["Yes, I am. / No, I'm not.","Evet. / Hayır."],["Where are you from?","Nerelisin?"],["How old are you?","Kaç yaşındasın?"]
+ ]
+});
