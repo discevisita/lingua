@@ -2147,7 +2147,7 @@ test("A1/A2 topic explanations render as separate teacher-style paragraphs with 
   const helper = source.slice(helperStart, helperEnd);
   assert.ok(helper.includes("const teaching=String(unit.e||detail[0]"));
   assert.ok(helper.includes("const formula=String(unit.f||detail[1]"));
-  assert.ok(helper.includes("const mistake=unit.m||note[1]"));
+  assert.ok(helper.includes("const mistake=String(unit.m||note[1]"));
   assert.ok(renderer.includes("buildStandardLessonPanels("));
   assert.doesNotMatch(renderer, /<h4>.*topic|teaching-stage-list|Cümle kalıbı|Önce durum|Karıştırma/);
 });
