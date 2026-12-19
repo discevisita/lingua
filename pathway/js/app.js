@@ -1403,7 +1403,11 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const blocks=[];
  const add=(tag,html,attrs="")=>blocks.push("<"+tag+(attrs?" "+attrs:"")+">"+html+"</"+tag+">");
- const format=(value,unit)=>emphasize?emphasize(safe(value),unit||{},l):safe(value);
+ const format=(value,unit)=>{
+  const escaped=safe(value);
+  const emphasized=emphasize?emphasize(escaped,unit||{},l):escaped;
+  return emphasized.replace(/\\n\\s*\\n/g,"</p><p>").replace(/\\n/g," ");
+ };
  const getPair=item=>{
   if(Array.isArray(item)&&item.length>=2)return [item[0],item[1]];
   if(typeof item==="string"){const m=item.match(/\\s+[—–]\\s+/);if(m){const i=item.indexOf(m[0]);return [item.slice(0,i).trim(),item.slice(i+m[0].length).trim()];}}
