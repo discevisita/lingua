@@ -1424,19 +1424,16 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   const detail=details[index]||null;
   const note=coaching[index]||[];
   const teaching=unit.e||detail?.[0]||(index===0?l.explain:"");
-  const context=unit.c||"";
+  const context=unit.c||note?.[0]||"";
   const formula=unit.f||detail?.[1]||"";
   const mistake=unit.m||note[1]||"";
   addParagraph(teaching,unit);
   if(context&&!teaching.includes(context))addParagraph(context,unit);
   if(formula){
    const formulaText=String(formula).trim();
-   const natural=/^(?:Subject|I\s*\/|positive:|negative:|question:|if\s*\+|many\s*\+|more\s*\+)/i.test(formulaText)
-    ?"Cümle yapısında "+formulaText+" biçimini kullan."
-    :"Cümle yapısı: "+formulaText+".";
-   addParagraph(natural,unit);
+   addParagraph("Bu yapıda cümle şu sırayla kurulur: "+formulaText+".",unit);
   }
-  if(mistake)addParagraph("Bu yapıyı kullanırken şu ayrımı kaçırma: "+mistake,unit);
+  if(mistake)addParagraph(mistake,unit);
  }
  if(!paragraphs.length&&l.explain)addParagraph(l.explain,{});
  if(!paragraphs.length)addParagraph(l.title+" konusunu günlük İngilizcede kullanılan doğal örneklerle öğren.",{});
