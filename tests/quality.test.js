@@ -1359,7 +1359,7 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   assert.ok(read("pathway/js/lesson-engine.js").includes("const teaching=String(unit.e||detail[0]"));
   assert.ok(read("pathway/js/lesson-engine.js").includes("const formula=String(unit.f||detail[1]"));
   assert.ok(read("pathway/js/lesson-engine.js").includes("const context=String(unit.c||note[0]"));
-  assert.ok(source.includes("const examples=a1WelcomeLessonContent.examples"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("const examples=welcomeContent.examples"));
   assert.doesNotMatch(naturalHelper, /lesson-example|<strong>Örnekler<\/strong>/);
   assert.ok(source.includes('lang="en-US"'));
   assert.ok(source.includes('lang="tr"'));
@@ -2154,8 +2154,8 @@ test("A1/A2 topic explanations render as separate teacher-style paragraphs with 
   assert.ok(start >= 0 && end > start);
   const renderer = source.slice(start, end);
   assert.ok(renderer.includes("buildNaturalLessonExplanation"));
-  assert.ok(renderer.includes("buildNaturalLessonExplanation"));
-  assert.ok(renderer.includes("highlightTeachingTerms"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("function renderA1Lesson("));
+  assert.ok(renderer.includes("renderA1Lesson"));
   const helperStart = source.indexOf("function buildNaturalLessonExplanation(");
   const helperEnd = source.indexOf("\nfunction buildA1LessonContent(", helperStart);
   const helper = source.slice(helperStart, helperEnd);
@@ -2569,9 +2569,9 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   const renderer = source.slice(start, end);
   assert.ok(renderer.includes("buildStandardLessonPanels("));
   assert.ok(renderer.includes("buildNaturalLessonExplanation"));
-  assert.ok(renderer.includes("Array.isArray(unit?.x)"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("Array.isArray(unit?.x)"));
   assert.ok(read("pathway/js/lesson-engine.js").includes("Türkçeyi göster"));
-  assert.ok(renderer.includes('class="teaching-term"'));
+  assert.ok(read("pathway/js/lesson-engine.js").includes('class="teaching-term"'));
   assert.doesNotMatch(renderer, /<h4>.*topic|teaching-stage-list|Cümle kalıbı|Önce durum|Karıştırma/);
   assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window/);
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
@@ -3292,8 +3292,8 @@ test("B1 lesson data teaches every subtopic separately with explanation, structu
   const start = app.indexOf("function buildB1B2LessonContent(l){");
   const end = app.indexOf("function openLesson(id){", start);
   const renderer = app.slice(start, end);
-  assert.ok(renderer.includes("buildNaturalLessonExplanation"));
-  assert.ok(renderer.includes("emphasize"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("function renderB1B2Lesson"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("const emphasize="));
   assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window|teaching-stage-list|Cümle kalıbı|Önce durum|Karıştırma/);
 });
 
@@ -3343,9 +3343,11 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   const rendererEnd = source.indexOf("\nfunction buildB1B2LessonContent(l){", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
-  for (const phrase of ["buildNaturalLessonExplanation", "highlightTeachingTerms", "buildStandardLessonPanels"]) {
-    assert.ok(renderer.includes(phrase), "A1/A2 teaching renderer should include " + phrase);
+  const engine = read("pathway/js/lesson-engine.js");
+  for (const phrase of ["function renderA1Lesson(", "buildNaturalLessonExplanation", "renderLessonWindows"]) {
+    assert.ok(engine.includes(phrase), "shared A1/A2 renderer should include " + phrase);
   }
+  assert.ok(renderer.includes("PATHWAY_LESSON_ENGINE.renderA1Lesson"));
   assert.ok(source.includes("const PATHWAY_LESSON_WINDOWS=window.PATHWAY_LESSON_ENGINE.windowTitles"));
   const boundary = source.indexOf("function buildA1Lesson01Content(l){");
   const helper = source.slice(source.indexOf("function highlightTeachingTerms("), boundary);
