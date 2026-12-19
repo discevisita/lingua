@@ -221,71 +221,17 @@ function buildAssessmentWindow(questions,selectedAnswers,hasNextLesson){
   questions,selectedAnswers,hasNextLesson,PATHWAY_LESSON_WINDOWS[2]);
 }
 function buildA1Lesson01Content(l){
-  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  const explanation=a1WelcomeLessonContent.explanation;
-  const examples=a1WelcomeLessonContent.examples;
-  const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);
-  const emphasizedExplanation=highlightTeachingTerms(explanation,{topic:l.title,e:explanation,f:"",keyTerms:["Hi","Hello","I'm","My name is","What's your name","Nice to meet you","be","I am","you are","he is","she is","we are","they are","I'm from","I live in","years old","a student","I'm Turkish","I'm not","isn't","aren't","Are you","Where are you from","How old are you","Yes, I am","No, I'm not"]},l);
-  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+emphasizedExplanation,exampleHtml);
+ return window.PATHWAY_LESSON_ENGINE.renderA1WelcomeLesson(
+  l,a1WelcomeLessonContent,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
 }
 function buildA1LessonContent(l){
- const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const units=Array.isArray(l.content?.units)?l.content.units:(Array.isArray(l.units)?l.units:[]);
- const details=Array.isArray(l.content?.topicDetails)?l.content.topicDetails:(Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[]);
- const coaching=Array.isArray(l.content?.topicCoaching)?l.content.topicCoaching:(Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[]);
- const explanation=buildNaturalLessonExplanation(l,units,details,coaching,highlightTeachingTerms);
- const examples=[],seen=new Set();
- const addExample=item=>{
-  let pair=null;
-  if(Array.isArray(item))pair=[item[0],item[1]];
-  else if(typeof item==="string"){const split=item.indexOf(" — ");if(split>=0)pair=[item.slice(0,split).trim(),item.slice(split+3).trim()];}
-  else if(item&&typeof item==="object"){const en=item.english||item.en||item.front||"",tr=item.turkish||item.tr||item.translation||"";if(en&&tr)pair=[en,tr];}
-  if(!pair)return;
-  const en=String(pair[0]||"").trim(),tr=String(pair[1]||"").trim(),key=en.toLocaleLowerCase("en");
-  if(!en||!tr||!/[A-Za-z]/.test(en)||seen.has(key))return;
-  seen.add(key);examples.push([en,tr]);
- };
- units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
- details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
- (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
+ return window.PATHWAY_LESSON_ENGINE.renderA1Lesson(
+  l,topicDetails,topicCoaching,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
 }
-
 function buildB1B2LessonContent(l){
- const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const units=Array.isArray(l.content?.units)?l.content.units:(Array.isArray(l.units)?l.units:[]);
- const details=Array.isArray(l.content?.topicDetails)?l.content.topicDetails:(Array.isArray(topicDetails[l.id])?topicDetails[l.id]:[]);
- const coaching=Array.isArray(l.content?.topicCoaching)?l.content.topicCoaching:(Array.isArray(topicCoaching[l.id])?topicCoaching[l.id]:[]);
- const emphasize=(value,unit)=>{
-  let html=value;
-  const coreTerms=["Present Simple","Present Progressive","Present Continuous","Present Perfect","Present Perfect Simple","Present Perfect Progressive","Past Simple","Past Progressive","Past Continuous","Past Perfect","Past Perfect Simple","Past Perfect Progressive","Future Progressive","Future Perfect","Stative Verbs","Relative Clauses","Passive Voice","Reported Speech","Gerund","Infinitive","First Conditional","Second Conditional","Third Conditional","Zero Conditional","Causative","had better","would rather","should have","could have","might have","must have","can't have","have to","get used to","be used to","used to","although","even though","despite","in spite of","unless","as soon as","by the time","so that","in order to","as long as","provided that","whether or not","already","yet","ever","just","still","for","since","who","which","whose","where","when","while","before","after","until","because","however","therefore","as a result","so...that","such...that","V-ing","V3","have/has + V3","had + V3","will have + V3","will be + V-ing","have/get something done"];
-  const terms=[unit?.topic,...(Array.isArray(unit?.targetTerms)?unit.targetTerms:[]),...(Array.isArray(unit?.keyTerms)?unit.keyTerms:[]),...(Array.isArray(unit?.vocab)?unit.vocab:[]),...coreTerms].map(x=>String(x||"").trim()).filter(Boolean).sort((a,b)=>b.length-a.length);
-  for(const term of terms){
-   const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-   html=html.replace(new RegExp("(^|[^A-Za-z0-9])("+escaped+")(?=$|[^A-Za-z0-9])","gi"),(match,prefix,word)=>prefix+'<strong class="teaching-term">'+word+"</strong>");
-  }
-  return html;
- };
- const explanation=buildNaturalLessonExplanation(l,units,details,coaching,emphasize);
- const examples=[],seen=new Set();
- const addExample=item=>{
-  let pair=null;
-  if(Array.isArray(item)&&item.length>=2)pair=[item[0],item[1]];
-  else if(typeof item==="string"){const split=item.match(/\s+[—–]\s+/);if(split){const at=item.indexOf(split[0]);pair=[item.slice(0,at).trim(),item.slice(at+split[0].length).trim()];}}
-  else if(item&&typeof item==="object"){const en=item.english||item.en||item.front||"",tr=item.turkish||item.tr||item.translation||item.meaning||"";if(en&&tr)pair=[en,tr];}
-  if(!pair)return;
-  const en=String(pair[0]||"").trim(),tr=String(pair[1]||"").trim(),key=en.toLocaleLowerCase("en");
-  if(!en||!tr||!/[A-Za-z]/.test(en)||seen.has(key))return;
-  seen.add(key);examples.push([en,tr]);
- };
- units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
- details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
- (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
+ return window.PATHWAY_LESSON_ENGINE.renderB1B2Lesson(
+  l,topicDetails,topicCoaching,PATHWAY_LESSON_WINDOWS);
 }
-
 function openLesson(id){
  const l=lessons.find(x=>x.id===id);if(!l)return;
  const levelLessons=lessons.filter(x=>x.level===l.level);

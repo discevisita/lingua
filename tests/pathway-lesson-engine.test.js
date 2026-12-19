@@ -61,10 +61,10 @@ test("Pathway loads the engine before app.js and includes it in the service-work
   const html = fs.readFileSync(path.join(__dirname, "../pathway/index.html"), "utf8");
   const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
   const app = fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
-  assert.ok(html.indexOf("./js/lesson-engine.js?v=2") > html.indexOf("./js/lesson-data.js?v=2"));
-  assert.ok(html.indexOf("./js/app.js?v=146") > html.indexOf("./js/lesson-engine.js?v=2"));
-  assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=2"));
-  assert.equal((app.match(/PATHWAY_LESSON_ENGINE\.renderExamples\(examples\)/g) || []).length, 3);
+  assert.ok(html.indexOf("./js/lesson-engine.js?v=3") > html.indexOf("./js/lesson-data.js?v=2"));
+  assert.ok(html.indexOf("./js/app.js?v=147") > html.indexOf("./js/lesson-engine.js?v=3"));
+  assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=3"));
+  assert.equal((app.match(/PATHWAY_LESSON_ENGINE\.renderA1WelcomeLesson|PATHWAY_LESSON_ENGINE\.renderA1Lesson|PATHWAY_LESSON_ENGINE\.renderB1B2Lesson/g) || []).length, 3);
 });
 
 test("shared engine renders the first two windows separately and keeps the assessment as the third", () => {
@@ -98,4 +98,29 @@ test("shared engine builds natural topic explanations from each lesson's own tea
   assert.ok(html.includes("Do not use the wrong form."));
   assert.ok(html.includes("Try it in your own sentence."));
   assert.equal((html.match(/<h[1-6]/g) || []).length, 0);
+});
+
+test("shared engine owns A1 welcome, A1/A2 and B1/B2 lesson rendering", () => {
+  const engine = loadEngine();
+  const highlight = value => value;
+  const welcome = engine.renderA1WelcomeLesson(
+    { title: "Selamlaşma ve To Be" },
+    { explanation: "<p>Nice to meet you.</p>", examples: [["Nice to meet you.", "Tanıştığıma memnun oldum."]] },
+    highlight
+  );
+  assert.ok(welcome.includes("Selamlaşma ve To Be"));
+  assert.ok(welcome.includes("Örnekler"));
+  const lesson = {
+    id: "fixture-a1", level: "A1", title: "Present Simple",
+    units: [{ topic: "Present Simple", e: "Present Simple alışkanlıkları anlatır.", f: "subject + V1", c: "Günlük rutinlerde kullanılır.", m: "He work yanlıştır.", t: "Kendi rutinini anlat.", x: [["I work here.", "Burada çalışırım."]] }]
+  };
+  const a1 = engine.renderA1Lesson(lesson, {}, {}, highlight);
+  assert.ok(a1.includes("Present Simple alışkanlıkları anlatır."));
+  assert.ok(a1.includes("I work here."));
+  const b1 = engine.renderB1B2Lesson({
+    ...lesson, level: "B1",
+    units: [{ ...lesson.units[0], topic: "Past Simple", e: "Past Simple geçmişte tamamlanan olayları anlatır.", f: "subject + V2", c: "Bitmiş olaylar için kullanılır.", m: "Did went yanlıştır.", t: "Dün yaptığın bir şeyi anlat." }]
+  }, {}, {});
+  assert.ok(b1.includes('class="teaching-term">Past Simple</strong>'));
+  assert.ok(b1.includes("Örnekler"));
 });
