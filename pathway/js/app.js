@@ -1467,7 +1467,7 @@ function buildA1LessonContent(l){
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
  const lead=window.LINGUA_TEACHING?window.LINGUA_TEACHING.lessonSequence(l.goal):"Önce iletişim amacını anla; sonra örneklerden ifadeyi ve cümle yapısını keşfet.";
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4><div class="lesson-window-intro"><b>Önce anlam ve iletişim amacı</b><p>'+safe(lead)+'</p></div>'+explanationParts.join(""),exampleHtml);
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4><div class="lesson-window-intro teaching-sequence"><b>Önce anlam ve iletişim amacı</b><p>'+safe(lead)+'</p><ol class="teaching-stage-list">'+(window.LINGUA_TEACHING?window.LINGUA_TEACHING.lessonStages():[{label:"Durumu anla",detail:"İletişim amacını kavra."},{label:"Doğal ifadeyi duy",detail:"Örnekleri incele."},{label:"Yapıyı keşfet",detail:"Cümle düzenini fark et."},{label:"Kendin kullan",detail:"Yeni bir cümle kur."}]).map(stage=>'<li><b>'+safe(stage.label)+'</b><span>'+safe(stage.detail)+'</span></li>').join("")+'</ol></div>'+explanationParts.join(""),exampleHtml);
 }
 
 function buildB1B2LessonContent(l){
@@ -1545,7 +1545,7 @@ function buildB1B2LessonContent(l){
  const exampleHtml=examples.length?examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join(""):'<p class="lesson-window-intro">Bu derse ait örnek cümleler içerik denetiminde tamamlanacak.</p>';
 
  const lead=window.LINGUA_TEACHING?window.LINGUA_TEACHING.lessonSequence(l.goal):"Önce iletişim amacını anla; sonra örneklerden ifadeyi ve cümle yapısını keşfet.";
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4><div class="lesson-window-intro"><b>Önce anlam ve iletişim amacı</b><p>'+safe(lead)+'</p></div>'+explanationHtml,exampleHtml);
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4><div class="lesson-window-intro teaching-sequence"><b>Önce anlam ve iletişim amacı</b><p>'+safe(lead)+'</p><ol class="teaching-stage-list">'+(window.LINGUA_TEACHING?window.LINGUA_TEACHING.lessonStages():[{label:"Durumu anla",detail:"İletişim amacını kavra."},{label:"Doğal ifadeyi duy",detail:"Örnekleri incele."},{label:"Yapıyı keşfet",detail:"Cümle düzenini fark et."},{label:"Kendin kullan",detail:"Yeni bir cümle kur."}]).map(stage=>'<li><b>'+safe(stage.label)+'</b><span>'+safe(stage.detail)+'</span></li>').join("")+'</ol></div>'+explanationHtml,exampleHtml);
 }
 
 
