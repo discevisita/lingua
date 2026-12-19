@@ -188,14 +188,13 @@ function buildFourSkillPractice(l){
 
 // PATHWAY lesson contract: every A1/A2/B1/B2 lesson has exactly three learning windows.
 // The explanation contains the complete, logically ordered teaching; examples and the final test stay separate.
-const PATHWAY_STANDARD_LEVELS=Object.freeze(["A1","A2","B1","B2"]);
-const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"]);
-function isPathwayStandardLevel(level){return PATHWAY_STANDARD_LEVELS.includes(level);}
+const PATHWAY_STANDARD_LEVELS=window.PATHWAY_LESSON_ENGINE.standardLevels;
+const PATHWAY_LESSON_WINDOWS=window.PATHWAY_LESSON_ENGINE.windowTitles;
+function isPathwayStandardLevel(level){return window.PATHWAY_LESSON_ENGINE.isStandardLevel(level);}
 function buildStandardLessonPanels(explanationContent,examplesContent){
- return '<section class="lesson-explanation-window inner-study-window" aria-labelledby="lessonTitle"><h3 id="lessonTitle" tabindex="-1">'+PATHWAY_LESSON_WINDOWS[0]+'</h3>'+explanationContent+'</section>'+
-  '<section class="lesson-examples-window inner-study-window" aria-labelledby="lessonExamplesTitle"><h3 id="lessonExamplesTitle">'+PATHWAY_LESSON_WINDOWS[1]+'</h3>'+examplesContent+'</section>';
+ return window.PATHWAY_LESSON_ENGINE.renderLessonWindows(
+  explanationContent,examplesContent,[PATHWAY_LESSON_WINDOWS[0],PATHWAY_LESSON_WINDOWS[1]]);
 }
-
 function highlightTeachingTerms(html,unit={},lesson={}){
  const known=["Present Simple","Present Progressive","Present Continuous","Past Simple","Past Progressive","Past Continuous","Present Perfect","Past Perfect","Future Simple","Future Progressive","Future Perfect","First Conditional","Second Conditional","Third Conditional","Zero Conditional","Passive Voice","Reported Speech","Relative Clauses","Stative Verbs","Gerund","Infinitive","Comparative","Superlative","be going to","to be","be","going to","used to","be used to","get used to","have got","be","there is","there are","how much","how many","a few","a little","some","any","much","many","a lot of","too much","too many","enough","as ... as","will","would","could","should","must","might","may","can","have to","don't","doesn't","didn't","do","does","did","am","is","are","was","were","has","have","had","I'm","you're","he's","she's","we're","they're","Hi","Hello","Nice to meet you","What's your name","I'm from","I live in","years old","a","an","the","this","that","these","those","I","you","he","she","it","we","they","me","him","her","us","them","my","your","his","our","their","mine","yours","ours","theirs","usually","often","sometimes","hardly ever","never","always","already","yet","ever","for","since","just","still","because","although","however","therefore","when","while","before","after","until","as soon as","if","unless","who","which","that","whose","where","whose","than"];
  const candidates=[...known,...(Array.isArray(unit.keyTerms)?unit.keyTerms:[]),...(Array.isArray(unit.vocab)?unit.vocab:[]),unit.topic,...(Array.isArray(lesson.topics)?lesson.topics:[])];
@@ -215,39 +214,17 @@ function highlightTeachingTerms(html,unit={},lesson={}){
 }
 
 function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
- const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const paragraphs=[];
- const format=(value,unit)=>{
-  const escaped=safe(value);
-  const emphasized=emphasize?emphasize(escaped,unit||{},l):escaped;
-  return emphasized.split(/\n\s*\n/).map(part=>part.replace(/\n/g," ").trim()).filter(Boolean);
- };
- const count=Math.max(units.length,details.length,1);
- for(let index=0;index<count;index++){
-  const unit=units[index]||{};
-  const detail=details[index]||[];
-  const note=coaching[index]||[];
-  const teaching=String(unit.e||detail[0]||(index===0?l.explain:"")||"").trim();
-  const formula=String(unit.f||detail[1]||"").trim();
-  const context=String(unit.c||note[0]||"").trim();
-  const mistake=String(unit.m||note[1]||"").trim();
-  const practice=String(unit.t||note[2]||"").trim();
-  const parts=[];
-  if(teaching)parts.push(...format(teaching,unit));
-  if(formula)parts.push("Cümlenin temel kuruluşu şöyledir: <span class=\"lesson-formula\">"+safe(formula)+"</span>.");
-  if(context)parts.push(...format(context,unit));
-  if(mistake)parts.push(...format(mistake,unit));
-  if(practice)parts.push(...format(practice,unit));
-  paragraphs.push(...parts.map(part=>"<p>"+part+"</p>"));
- }
- if(!paragraphs.length&&l.explain)paragraphs.push("<p>"+safe(l.explain)+"</p>");
- return '<article class="lesson-topic-explanation">'+paragraphs.join("")+'</article>';
+ return window.PATHWAY_LESSON_ENGINE.buildNaturalLessonExplanation(l,units,details,coaching,emphasize);
+}
+function buildAssessmentWindow(questions,selectedAnswers,hasNextLesson){
+ return window.PATHWAY_LESSON_ENGINE.renderAssessmentWindow(
+  questions,selectedAnswers,hasNextLesson,PATHWAY_LESSON_WINDOWS[2]);
 }
 function buildA1Lesson01Content(l){
   const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const explanation=a1WelcomeLessonContent.explanation;
   const examples=a1WelcomeLessonContent.examples;
-  const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);;
+  const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);
   const emphasizedExplanation=highlightTeachingTerms(explanation,{topic:l.title,e:explanation,f:"",keyTerms:["Hi","Hello","I'm","My name is","What's your name","Nice to meet you","be","I am","you are","he is","she is","we are","they are","I'm from","I live in","years old","a student","I'm Turkish","I'm not","isn't","aren't","Are you","Where are you from","How old are you","Yes, I am","No, I'm not"]},l);
   return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+emphasizedExplanation,exampleHtml);
 }
@@ -271,7 +248,7 @@ function buildA1LessonContent(l){
  units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);;
+ const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);
  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
 }
 
@@ -305,7 +282,7 @@ function buildB1B2LessonContent(l){
  units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);;
+ const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);
  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
 }
 
@@ -343,7 +320,7 @@ const phraseBankHtml=phraseBank.length
  const lessonIntro=''+
   (isThreeWindowLesson?"":'<p><b>Ders hedefi:</b> '+l.goal+'</p><div class="example lesson-reinforcement"><b>Pekiştirme notu</b><p>'+(l.explain||((topicDetails[l.id]||[]).map(d=>d[0]).filter(Boolean).join(" "))||"Konuyu örnekler üzerinden yeniden kur. Her cümlede anlamı, kullanılan yapıyı ve fiil biçimini kendin açıklamaya çalış.")+'</p><p><b>Kendini sına:</b> Konu başlıklarını kapatıp bu derste öğrendiğin yapıyı kendi hayatından üç farklı cümlede kullan. Ardından örneklerle karşılaştır; yalnızca doğru cevabı değil, neden doğru olduğunu da açıklayabiliyor musun?</p></div>');
  const topicNavigation=isThreeWindowLesson?"":'<h3>Konular</h3><div class="filters lesson-topic-filters" id="lessonTopicFilters">'+topicButtons+'</div>';
- $("lessonDetail").innerHTML='<button type="button" class="lesson-return top" data-pathway-return aria-label="'+l.level+' derslerine dön"><span class="return-copy">← '+l.level+' Derslerine dön</span><span class="lesson-return-code">'+lessonCode+'</span></button>'+lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+'<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>'+PATHWAY_LESSON_WINDOWS[2]+'</h3><div id="quizQuestions">'+lessonQuiz.map((q,i)=>'<div class="q" data-q="'+i+'" role="group" aria-labelledby="quizQuestion'+i+'"><p id="quizQuestion'+i+'">'+(i+1)+'. '+q.q+'</p>'+q.opts.map((o,j)=>'<button type="button" class="option '+(Number(progress[l.id]?.quizAnswers?.[i])===j?"selected":"")+'" data-answer="'+j+'" aria-pressed="'+(Number(progress[l.id]?.quizAnswers?.[i])===j?"true":"false")+'">'+o+'</button>').join("")+'<div class="feedback" id="feedback'+i+'"></div></div>').join("")+'</div><div class="quiz-actions"><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button>'+(lessons[lessons.findIndex(item=>item.id===l.id)+1]?'<button type="button" class="btn secondary" id="nextLessonButton">Sonraki Ders</button>':'')+'</div><div id="quizResult" class="feedback" aria-live="polite"></div></section>'+'<button type="button" class="lesson-return bottom lesson-bottom-back" data-pathway-return aria-label="'+l.level+' derslerine dön"><span class="return-copy">← '+l.level+' Derslerine dön</span></button>';
+ $("lessonDetail").innerHTML='<button type="button" class="lesson-return top" data-pathway-return aria-label="'+l.level+' derslerine dön"><span class="return-copy">← '+l.level+' Derslerine dön</span><span class="lesson-return-code">'+lessonCode+'</span></button>'+lessonIntro+topicNavigation+'<div id="lessonTopicContent"></div>'+buildAssessmentWindow(lessonQuiz,progress[l.id]?.quizAnswers,!!lessons[lessons.findIndex(item=>item.id===l.id)+1])+'<button type="button" class="lesson-return bottom lesson-bottom-back" data-pathway-return aria-label="'+l.level+' derslerine dön"><span class="return-copy">← '+l.level+' Derslerine dön</span></button>';
  lessonPanel.scrollTop=0;
  function showTopic(index){
   if(l.level==="A1"||l.level==="A2"){

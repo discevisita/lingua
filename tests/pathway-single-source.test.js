@@ -78,12 +78,13 @@ test("every active A1-B2 lesson has a natural explanation, translated examples, 
 
 test("PATHWAY teaching renderer avoids forced subtopic headings and numbered teaching stages", () => {
   const app = fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
-  const start = app.indexOf("function buildNaturalLessonExplanation(");
-  const end = app.indexOf("\nfunction buildA1Lesson01Content(", start);
+  const engine = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-engine.js"), "utf8");
+  const start = engine.indexOf("function buildNaturalLessonExplanation(");
+  const end = engine.indexOf("\n  root.PATHWAY_LESSON_ENGINE", start);
   assert.ok(start >= 0 && end > start, "natural lesson renderer must exist");
-  const renderer = app.slice(start, end);
+  const renderer = engine.slice(start, end);
   assert.ok(!renderer.includes('add("h4"'), "lesson subtopics must not become forced headings");
   assert.ok(!renderer.includes("Aşama"), "lesson explanations must not be divided into artificial stages");
   assert.ok(renderer.includes("Cümlenin temel kuruluşu"), "grammar patterns should be explained naturally in the prose");
-  for (const windowTitle of ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"]) assert.ok(app.includes(windowTitle));
+  for (const windowTitle of ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"]) assert.ok(engine.includes(windowTitle));
 });
