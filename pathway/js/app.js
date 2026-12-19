@@ -1423,9 +1423,9 @@ function buildA1LessonContent(l){
   const mistake=source.m||note?.[1]||"";
   const record={...source,topic:topic||source.topic||l.title,e:teaching,f:formula};
   const paragraphs=[];
-  if(teaching)paragraphs.push('<p>'+highlightTeachingTerms(safe(teaching),record,l)+'</p>');
-  if(formula)paragraphs.push('<p class="formula">Bu düşünceyi İngilizce cümleye dönüştürürken şu biçimi kullanırsın: '+highlightTeachingTerms(safe(formula),record,l)+'.</p>');
-  if(context)paragraphs.push('<p>'+highlightTeachingTerms(safe(context),record,l)+'</p>');
+  if(context)paragraphs.push('<p><b>Bu durumda ne söylersin?</b> '+highlightTeachingTerms(safe(context),record,l)+'</p>');
+  if(teaching)paragraphs.push('<p><b>İngilizcede bunu nasıl ifade edersin?</b> '+highlightTeachingTerms(safe(teaching),record,l)+'</p>');
+  if(formula)paragraphs.push('<p class="formula"><b>Cümle kalıbı:</b> '+highlightTeachingTerms(safe(formula),record,l)+'.</p>');
   if(mistake)paragraphs.push('<p>Burada dikkat etmen gereken nokta şu: '+highlightTeachingTerms(safe(mistake),record,l)+'</p>');
   if(paragraphs.length)explanationParts.push('<article class="lesson-topic-explanation"><h4>'+safe(topic||l.title)+'</h4>'+paragraphs.join("")+'</article>');
  };
@@ -1466,7 +1466,8 @@ function buildA1LessonContent(l){
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanationParts.join(""),exampleHtml);
+ const lead=window.LINGUA_TEACHING?window.LINGUA_TEACHING.lessonSequence(l.goal):"Önce iletişim amacını anla; sonra örneklerden ifadeyi ve cümle yapısını keşfet.";
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4><div class="lesson-window-intro"><b>Önce anlam ve iletişim amacı</b><p>'+safe(lead)+'</p></div>'+explanationParts.join(""),exampleHtml);
 }
 
 function buildB1B2LessonContent(l){
@@ -1532,8 +1533,8 @@ function buildB1B2LessonContent(l){
   const mistake=(coaching[index]&&coaching[index][1])||(unit&&unit.m)||"";
   const teachHtml=teachingParagraphs(teach).map(paragraph=>'<p>'+emphasize(paragraph,unit)+'</p>').join("");
   const keyTerms=Array.isArray(unit?.vocab)?unit.vocab.filter(Boolean):[];
-  const keyTermsHtml=keyTerms.length?'<p class="lesson-key-vocabulary"><b>Öğretilen kelime ve kalıplar:</b> '+keyTerms.map(term=>'<strong class="teaching-term">'+safe(term)+'</strong>').join(" · ")+'</p>':"";
-  explanationParts.push('<article class="lesson-topic-explanation"><h4>'+safe(topic)+'</h4>'+teachHtml+keyTermsHtml+(formula?'<p class="formula">'+emphasize(formula,unit)+'</p>':"")+(context?'<p><b>Kullanım bağlamı:</b> '+emphasize(context,unit)+'</p>':"")+(mistake?'<p><b>Sık yapılan hata:</b> '+emphasize(mistake,unit)+'</p>':"")+'</article>');
+  const keyTermsHtml=keyTerms.length?'<p class="lesson-key-vocabulary"><b>Bu durumda duyacağın kelime ve kalıplar:</b> '+keyTerms.map(term=>'<strong class="teaching-term">'+safe(term)+'</strong>').join(" · ")+'</p>':"";
+  explanationParts.push('<article class="lesson-topic-explanation"><h4>'+safe(topic)+'</h4>'+(context?'<p><b>Önce durum:</b> '+emphasize(context,unit)+'</p>':"")+teachHtml+keyTermsHtml+(formula?'<p class="formula"><b>Cümle kalıbı:</b> '+emphasize(formula,unit)+'</p>':"")+(mistake?'<p><b>Karıştırma:</b> '+emphasize(mistake,unit)+'</p>':"")+'</article>');
   const detailExamples=detail&&Array.isArray(detail[2])?detail[2]:[];
   const unitExamples=unit&&Array.isArray(unit.x)?unit.x:[];
   (detailExamples.length?detailExamples:unitExamples).forEach(addExample);
@@ -1543,7 +1544,8 @@ function buildB1B2LessonContent(l){
  const explanationHtml=explanationParts.join("")+(explanationFallback&&l.explain?'<p>'+safe(l.explain)+'</p>':"");
  const exampleHtml=examples.length?examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join(""):'<p class="lesson-window-intro">Bu derse ait örnek cümleler içerik denetiminde tamamlanacak.</p>';
 
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+(l.goal?'<p><b>Ders hedefi:</b> '+safe(l.goal)+'</p>':"")+explanationHtml,exampleHtml);
+ const lead=window.LINGUA_TEACHING?window.LINGUA_TEACHING.lessonSequence(l.goal):"Önce iletişim amacını anla; sonra örneklerden ifadeyi ve cümle yapısını keşfet.";
+ return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4><div class="lesson-window-intro"><b>Önce anlam ve iletişim amacı</b><p>'+safe(lead)+'</p></div>'+explanationHtml,exampleHtml);
 }
 
 
