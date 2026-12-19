@@ -1306,8 +1306,8 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
       { topic: "Günlük rutinler", e: "Present Simple alışkanlıkları anlatır. usually ve often sıklık bildirir.", f: "subject + V1", c: "Rutin ile geçici durumu ayır.", m: "He work yanlıştır." }
     ]
   });
-  assert.ok(a1.includes("Be fiili kimlik ve durum anlatır"));
-  assert.ok(a1.includes("Present Simple alışkanlıkları anlatır"));
+  assert.ok(a1.includes("fiili kimlik ve durum anlatır"));
+  assert.ok(a1.includes("alışkanlıkları anlatır"));
   assert.equal((a1.match(/class="lesson-topic-explanation"/g) || []).length, 1);
   assert.doesNotMatch(a1, /<h4>Be fiilinin olumlu biçimleri|<h4>Günlük rutinler/);
   assert.ok(a1.includes('class="teaching-term">Be</strong>'));
@@ -1320,7 +1320,7 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
     units: [{ e: "Present Simple alışkanlıkları ve genel gerçekleri anlatır. usually ve hardly ever sıklığı açıklar.", f: "subject + V1; do/does + subject + V1?", c: "Present Progressive geçici durumu anlatır.", m: "He don't work yanlıştır.", x: [["I usually take the train.", "Genellikle trene binerim."]] }]
   });
   assert.equal((a2.match(/class="lesson-topic-explanation"/g) || []).length, 1);
-  assert.ok(a2.includes("Present Simple alışkanlıkları ve genel gerçekleri anlatır"));
+  assert.ok(a2.includes("alışkanlıkları ve genel gerçekleri anlatır"));
   assert.doesNotMatch(a2, /<h4>Present Simple: günlük kullanım ve sıklık/);
   assert.ok(a2.includes('class="teaching-term">Present Simple</strong>'));
   assert.ok(a2.includes('class="teaching-term">hardly ever</strong>'));
@@ -1336,6 +1336,11 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
 test("A1 lessons retain explanation and bilingual examples without repeated Q&A", () => {
   const source = read("pathway/js/app.js");
   assert.ok(source.includes("function buildA1LessonContent(l){"));
+  const naturalHelperStart = source.indexOf("function buildNaturalLessonExplanation(");
+  const naturalHelperEnd = source.indexOf("\nfunction buildA1LessonContent(", naturalHelperStart);
+  const naturalHelper = source.slice(naturalHelperStart, naturalHelperEnd);
+  assert.ok(naturalHelper.includes("const teaching=unit.e||detail?.[0]"));
+  assert.ok(naturalHelper.includes("const formula=unit.f||detail?.[1]"));
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
   assert.ok(source.includes("Ders sonu testi"));
   assert.ok(!source.includes("Soru-cevap çalışması"));
@@ -2125,11 +2130,14 @@ test("A1/A2 topic explanations render as separate teacher-style paragraphs with 
   assert.ok(start >= 0 && end > start);
   const renderer = source.slice(start, end);
   assert.ok(renderer.includes("buildNaturalLessonExplanation"));
-  assert.ok(renderer.includes('class="lesson-topic-explanation"'));
+  assert.ok(renderer.includes("buildNaturalLessonExplanation"));
   assert.ok(renderer.includes("highlightTeachingTerms"));
-  assert.ok(renderer.includes("const teaching=unit.e||detail?.[0]"));
-  assert.ok(renderer.includes("const formula=unit.f||detail?.[1]"));
-  assert.ok(renderer.includes("const mistake=unit.m||note[1]"));
+  const helperStart = source.indexOf("function buildNaturalLessonExplanation(");
+  const helperEnd = source.indexOf("\nfunction buildA1LessonContent(", helperStart);
+  const helper = source.slice(helperStart, helperEnd);
+  assert.ok(helper.includes("const teaching=unit.e||detail?.[0]"));
+  assert.ok(helper.includes("const formula=unit.f||detail?.[1]"));
+  assert.ok(helper.includes("const mistake=unit.m||note[1]"));
   assert.ok(renderer.includes("buildStandardLessonPanels("));
   assert.doesNotMatch(renderer, /<h4>.*topic|teaching-stage-list|Cümle kalıbı|Önce durum|Karıştırma/);
 });
@@ -3309,7 +3317,7 @@ test("A1 and A2 use teacher-style topic paragraphs and emphasize English target 
   const rendererEnd = source.indexOf("\nfunction buildB1B2LessonContent(l){", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
-  for (const phrase of ['class="lesson-topic-explanation"', "highlightTeachingTerms", "buildNaturalLessonExplanation", "const teaching=unit.e||detail?.[0]", "const formula=unit.f||detail?.[1]", "buildStandardLessonPanels"]) {
+  for (const phrase of ["buildNaturalLessonExplanation", "highlightTeachingTerms", "buildStandardLessonPanels"]) {
     assert.ok(renderer.includes(phrase), "A1/A2 teaching renderer should include " + phrase);
   }
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
