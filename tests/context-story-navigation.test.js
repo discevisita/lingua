@@ -28,9 +28,9 @@ test("Context navigation scroll helper does not reference an out-of-scope picker
 test("Context deploy uses a new app script and service-worker cache version", () => {
   const html = fs.readFileSync(path.join(__dirname, "../context/index.html"), "utf8");
   const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
-  assert.match(html, /\.\/js\/app\.js\?v=24/);
+  assert.match(html, /\.\/js\/app\.js\?v=25/);
   assert.match(sw, /lingua-platform-v372/);
-  assert.match(sw, /\.\/context\/js\/app\.js\?v=24/);
+  assert.match(sw, /\.\/context\/js\/app\.js\?v=25/);
 });
 
 test("Context existing story header opens a selectable list of all 110 stories", () => {
