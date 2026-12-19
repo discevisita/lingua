@@ -1339,11 +1339,13 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   const naturalHelperStart = source.indexOf("function buildNaturalLessonExplanation(");
   const naturalHelperEnd = source.indexOf("\nfunction buildA1LessonContent(", naturalHelperStart);
   const naturalHelper = source.slice(naturalHelperStart, naturalHelperEnd);
-  assert.ok(naturalHelper.includes("const teaching=unit.e||detail?.[0]"));
-  assert.ok(naturalHelper.includes("const formula=unit.f||detail?.[1]"));
-  assert.ok(naturalHelper.includes("const context=unit.c||note?.[0]"));
-  assert.ok(naturalHelper.includes("Bu düşünceyi İngilizcede "));
-  assert.ok(naturalHelper.includes("lastUnit.t||lastNote[2]"));
+  assert.ok(naturalHelper.includes("const teaching=String(unit.e||detail[0]"));
+  assert.ok(naturalHelper.includes("const formula=String(unit.f||detail[1]"));
+  assert.ok(naturalHelper.includes("const context=String(unit.c||note[0]"));
+  assert.ok(naturalHelper.includes("const pairs=examples.map(getPair)"));
+  assert.ok(naturalHelper.includes("<strong>Örnekler</strong>"));
+  assert.ok(naturalHelper.includes("lang=\\"en-US\\""));
+  assert.ok(naturalHelper.includes("lang=\\"tr\\""));
   assert.doesNotMatch(naturalHelper, /Bu yapıda cümle şu sırayla kurulur|Cümle yapısı|Kullanım bağlamı|Sık yapılan hata/);
   assert.doesNotMatch(naturalHelper, /Cümle yapısı:|Bu yapıyı kullanırken şu ayrımı kaçırma/);
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
