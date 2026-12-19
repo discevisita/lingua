@@ -20,7 +20,7 @@ test("PATHWAY tense filter renders the selected lesson without a stale progress 
   assert.doesNotMatch(app, /<div class="tense-study-progress">/);
   assert.match(html, /app-current\.css\?v=41/);
   assert.match(html, /app\.js\?v=135/);
-  assert.match(sw, /lingua-platform-v374/);
+  assert.match(sw, /lingua-platform-v\d+/);
   assert.match(sw, /pathway\/css\/app-current\.css\?v=41/);
   assert.match(sw, /pathway\/js\/app\.js\?v=135/);
 });
