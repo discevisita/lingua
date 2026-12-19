@@ -408,7 +408,7 @@ test("all modules load the same canonical content and progress stores", () => {
     assert.match(page, /language-data\.js\?v=47/, "module " + index + " must load the shared language payload");
     assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
   }
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
 });
 
 test("Lexis shared vocabulary avoids British-only wording in core examples", () => {
@@ -919,12 +919,12 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.match(sw, /language-data\.js\?v=47/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=47"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=49"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
   assert.match(sw, /context\/js\/app\.js\?v=24/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
-  assert.ok(sw.includes("pathway/css/app-current.css?v=40"));
+  assert.ok(sw.includes("pathway/css/app-current.css?v=41"));
   assert.doesNotMatch(sw, /language-data\.js\?v=26|language-data\.js\?v=26|lexis-context-examples\.js\?v=3|pathway\/js\/app\.js\?v=26|learning-coach/);
   assert.match(root, /serviceWorker\.register\('\.\/sw\.js'\)/);
   assert.match(lexis, /serviceWorker\.register\('\.\.\/sw\.js'\)/);
@@ -991,7 +991,7 @@ test("English and Turkish learning text declares its correct language for assist
     assert.ok(pathway.includes('class="'+selector+'" lang="tr"'), "Missing Turkish language marker: "+selector);
   }
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
 });
 
 
@@ -1129,12 +1129,12 @@ test("Context restores story answers and saves incomplete attempts without marki
 });
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
   assert.match(read("context/index.html"), /app\.js\?v=24/);
   const sw = read("sw.js");
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.match(sw, /context\/js\/app\.js\?v=24/);
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
 });
 
 test("Versioned application assets are served cache-first on repeat visits", () => {
@@ -1975,7 +1975,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=47"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=49"));
 });
 
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
@@ -2044,7 +2044,7 @@ test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () =>
   assert.match(css,/\.semantic-filter-panel\[hidden\]/);
   assert.match(css,/\.semantic-filter-groups-toggle/);
   assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v370/);
+  assert.match(sw,/lingua-platform-v372/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=26/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=47/);
   assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=40/);
@@ -2072,7 +2072,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
- assert.match(sw,/lingua-platform-v370/);
+ assert.match(sw,/lingua-platform-v372/);
  assert.match(sw,/app\.css\?v=26/);
  assert.match(sw,/app\.js\?v=47/);
 });
@@ -2094,8 +2094,8 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(entries.filter(entry=>entry.category==="verb").every(entry=>Boolean(entry.group)));
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
- assert.ok(html.includes("app.js?v=47"));
- assert.match(sw,/lingua-platform-v370/);
+ assert.ok(html.includes("app.js?v=49"));
+ assert.match(sw,/lingua-platform-v372/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
  const allowedNounGroups=["Family & Relationships","Home & Daily Routines","Food & Drink","Clothes & Appearance","Time, Numbers & Measurements","Weather & Seasons","Town, Places & Directions","Body & Health","Travel & Transport","Shopping & Money","Education","Work & Career","Hobbies, Sports & Arts","Feelings & Personality","Nature & Environment","Science, Tech & Media","Society, Law & Politics","Abstract Concepts & Linking Words"];
@@ -2476,7 +2476,7 @@ test("Pathway end-of-lesson quizzes omit the redundant scoring instruction", () 
   assert.ok(app.includes('id="checkQuiz"'));
   assert.ok(!app.includes("Her soru eşit puan değerindedir"));
   assert.ok(!app.includes("70/100 başarı puanına ulaştığında ders tamamlanır"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2490,7 +2490,7 @@ test("Pathway examples omit introductory guidance while retaining example contro
   assert.ok(!app.includes("Örnekler, konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2523,7 +2523,7 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   assert.ok(renderer.includes('const coaching=l.level==="B1"?[]'));
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2542,7 +2542,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window/);
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){'));
   assert.ok(source.includes("buildB1B2LessonContent(l)"));
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -2570,9 +2570,9 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
-  assert.ok(html.includes("./js/app.js?v=132"));
+  assert.ok(html.includes("./js/app.js?v=134"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.ok(sw.includes("./pathway/js/app.js?v=132"));
+  assert.ok(sw.includes("./pathway/js/app.js?v=134"));
 });
 
 
@@ -3236,7 +3236,7 @@ test("B1 content gaps identified in the audit are closed without changing B2 cur
   assert.ok(!first.units.some(unit => ["Future: Will ve Be Going To","Must, Have To ve Need To","Articles: A, An, The ve Zero Article"].includes(unit.topic)),
     "B1 lesson 1 must stay aligned with its approved tense-focused curriculum");
   assert.ok(app.includes('feedback.textContent=(ok?"Doğru. "'));
-  assert.ok(read("pathway/index.html").includes("app.js?v=132"));
+  assert.ok(read("pathway/index.html").includes("app.js?v=134"));
   assert.match(read("sw.js"), /lingua-platform-v\d+/);
 });
 
@@ -4325,10 +4325,10 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.ok(css.includes(".tense-study-flashcard"));
  assert.ok(css.includes("#courseGrid.level-view > .tense-study-shell"));
  assert.ok(css.includes("overflow-wrap:anywhere"));
- assert.ok(html.includes("app-current.css?v=40"));
- assert.ok(html.includes("app.js?v=132"));
- assert.ok(read("sw.js").includes("lingua-platform-v370"));
- assert.ok(read("sw.js").includes("pathway/js/app.js?v=132"));
+ assert.ok(html.includes("app-current.css?v=41"));
+ assert.ok(html.includes("app.js?v=134"));
+ assert.ok(read("sw.js").includes("lingua-platform-v372"));
+ assert.ok(read("sw.js").includes("pathway/js/app.js?v=134"));
  assert.ok(!html.includes("tense-lessons.js"));
  assert.ok(!read("sw.js").includes("tense-lessons.js"));
  assert.ok(shared.includes("window.DECKS={"));
