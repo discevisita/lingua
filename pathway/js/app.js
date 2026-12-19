@@ -1377,67 +1377,7 @@ function highlightTeachingTerms(html,unit={},lesson={}){
 }
 
 function buildA1Lesson01Content(l){
- const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const explanation=[
-  "<p><b>İlk tanışmada konuşmayı nasıl başlatırsın?</b> Önce kısa bir selam verirsin. <i>Hi</i> gündelik, <i>Hello</i> ise nötr ve her durumda güvenli bir selamdır. Ardından adını <i>I'm ...</i> veya <i>My name is ...</i> diyerek söylersin. Karşı tarafın adını öğrenmek için <i>What's your name?</i> diye sorabilirsin. İlk kez tanıştığında <i>Nice to meet you.</i> demek doğaldır. <i>I'm</i>, <i>I am</i> ifadesinin konuşmada çok kullanılan kısa biçimidir.</p>",
-  "<p><b>Kimliğini ve durumunu anlatırken be fiilini kullanırsın.</b> İngilizcede <i>be</i> fiilinin biçimi özneye göre değişir: <i>I am</i>, <i>you are</i>, <i>he / she / it is</i>, <i>we are</i> ve <i>they are</i>. Kısaltmalar günlük konuşmada yaygındır: <i>I'm, you're, he's, she's, we're, they're</i>. Be fiili İngilizce cümlede atlanmaz; bu nedenle <i>I'm from Turkey</i> dersin, <i>I from Turkey</i> demezsin.</p>",
-  "<p><b>Kişisel bilgileri verirken kalıpların anlamını birbirinden ayır.</b> Nereli olduğunu <i>I'm from + yer</i> ile, nerede yaşadığını <i>I live in + şehir</i> ile söylersin. Yaşını <i>I'm 28</i> veya <i>I'm 28 years old</i> biçiminde anlatırsın; Türkçedeki gibi <i>I have 28 years</i> denmez. Milliyet sıfatı tek başına kullanılır: <i>I'm Turkish</i>. Meslek veya öğrenci gibi tekil bir rolü isimle söylüyorsan <i>a / an</i> gerekir: <i>I'm a student</i>.</p>",
-  "<p><b>Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir.</b> Böylece <i>I'm not</i>, <i>he isn't</i>, <i>she isn't</i> ve <i>we aren't</i> gibi biçimler oluşur. Burada <i>do / does</i> kullanmazsın; çünkü cümlenin ana fiili be fiilidir. Örneğin <i>She isn't tired</i> doğrudur; <i>She doesn't be tired</i> yanlıştır.</p>",
-  "<p><b>Soru sorarken be fiilini öznenin önüne al.</b> <i>You are ready.</i> cümlesi <i>Are you ready?</i> olur. Bilgi sorularında soru sözcüğü en başta yer alır: <i>Where are you from?</i> ve <i>How old are you?</i> Kısa cevapta özneyle be fiilini korursun: <i>Yes, I am.</i> veya <i>No, I'm not.</i> <i>Yes, I'm</i> tek başına doğru kısa cevap değildir.</p>"
- ].join("");
- const examples=[
-  ["Hi!","Selam!"],
-  ["Hello, I'm Ece.","Merhaba, ben Ece."],
-  ["What's your name?","Adın ne?"],
-  ["Nice to meet you.","Tanıştığıma memnun oldum."],
-  ["I'm ready.","Hazırım."],
-  ["She's from Turkey.","O Türkiye'den."],
-  ["We're students.","Biz öğrenciyiz."],
-  ["They're here.","Onlar burada."],
-  ["I'm from Ankara.","Ankara'danım."],
-  ["I'm 28 years old.","28 yaşındayım."],
-  ["I live in Boston.","Boston'da yaşıyorum."],
-  ["I'm a student.","Öğrenciyim."],
-  ["I'm Turkish.","Türküm."],
-  ["I'm not from the US.","ABD'den değilim."],
-  ["She isn't tired.","O yorgun değil."],
-  ["Are you a student?","Öğrenci misin?"],
-  ["Yes, I am. / No, I'm not.","Evet. / Hayır."],
-  ["Where are you from?","Nerelisin?"],
-  ["How old are you?","Kaç yaşındasın?"]
- ];
- const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
- const emphasizedExplanation=highlightTeachingTerms(explanation,{topic:l.title,e:explanation,f:"",keyTerms:["Hi","Hello","I'm","My name is","What's your name","Nice to meet you","be","I am","you are","he is","she is","we are","they are","I'm from","I live in","years old","a student","I'm Turkish","I'm not","isn't","aren't","Are you","Where are you from","How old are you","Yes, I am","No, I'm not"]},l);
- return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+emphasizedExplanation,exampleHtml);
-}
-function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
- const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const paragraphs=[];
- const addParagraph=(value,unit)=>{
-  const clean=String(value||"").trim();
-  if(!clean)return;
-  paragraphs.push("<p>"+(emphasize?emphasize(safe(clean),unit||{},l):safe(clean))+"</p>");
- };
- const count=Math.max(units.length,details.length,Array.isArray(l.topics)?l.topics.length:0,1);
- for(let index=0;index<count;index++){
-  const unit=units[index]||{};
-  const detail=details[index]||null;
-  const note=coaching[index]||[];
-  const teaching=unit.e||detail?.[0]||(index===0?l.explain:"");
-  const context=unit.c||note?.[0]||"";
-  const formula=unit.f||detail?.[1]||"";
-  const mistake=unit.m||note[1]||"";
-  addParagraph(teaching,unit);
-  if(context&&!teaching.includes(context))addParagraph(context,unit);
-  if(formula){
-   const formulaText=String(formula).trim();
-   addParagraph("Bu yapıda cümle şu sırayla kurulur: "+formulaText+".",unit);
-  }
-  if(mistake)addParagraph(mistake,unit);
- }
- if(!paragraphs.length&&l.explain)addParagraph(l.explain,{});
- if(!paragraphs.length)addParagraph(l.title+" konusunu günlük İngilizcede kullanılan doğal örneklerle öğren.",{});
- return '<article class="lesson-topic-explanation">'+paragraphs.join("")+'</article>';
+ return buildA1LessonContent(l);
 }
 
 function buildA1LessonContent(l){
