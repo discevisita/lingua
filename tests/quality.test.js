@@ -1345,10 +1345,10 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   assert.ok(naturalHelper.includes("const teaching=String(unit.e||detail[0]"));
   assert.ok(naturalHelper.includes("const formula=String(unit.f||detail[1]"));
   assert.ok(naturalHelper.includes("const context=String(unit.c||note[0]"));
-  assert.ok(naturalHelper.includes("const pairs=examples.map(getPair)"));
-  assert.ok(naturalHelper.includes("<strong>Örnekler</strong>"));
-  assert.ok(naturalHelper.includes("lang=\\"en-US\\""));
-  assert.ok(naturalHelper.includes("lang=\\"tr\\""));
+  assert.ok(naturalHelper.includes("const examples=Array.isArray(unit.x)?unit.x"));
+  assert.doesNotMatch(naturalHelper, /lesson-example|<strong>Örnekler<\/strong>/);
+  assert.ok(naturalHelper.includes('lang="en-US"'));
+  assert.ok(naturalHelper.includes('lang="tr"'));
   assert.doesNotMatch(naturalHelper, /Bu yapıda cümle şu sırayla kurulur|Cümle yapısı|Kullanım bağlamı|Sık yapılan hata/);
   assert.doesNotMatch(naturalHelper, /Cümle yapısı:|Bu yapıyı kullanırken şu ayrımı kaçırma/);
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
@@ -2145,9 +2145,9 @@ test("A1/A2 topic explanations render as separate teacher-style paragraphs with 
   const helperStart = source.indexOf("function buildNaturalLessonExplanation(");
   const helperEnd = source.indexOf("\nfunction buildA1LessonContent(", helperStart);
   const helper = source.slice(helperStart, helperEnd);
-  assert.ok(helper.includes("const teaching=unit.e||detail?.[0]"));
-  assert.ok(helper.includes("const formula=unit.f||detail?.[1]"));
-  assert.ok(helper.includes("const mistake=unit.m||note[1]"));
+  assert.ok(helper.includes("const teaching=String(unit.e||detail[0]"));
+  assert.ok(helper.includes("const formula=String(unit.f||detail[1]"));
+  assert.ok(helper.includes("const mistake=String(unit.m||note[1]"));
   assert.ok(renderer.includes("buildStandardLessonPanels("));
   assert.doesNotMatch(renderer, /<h4>.*topic|teaching-stage-list|Cümle kalıbı|Önce durum|Karıştırma/);
 });
@@ -2353,7 +2353,7 @@ test("Every A1 lesson has four distinct, lesson-specific skills and two tasks pe
 test("A1 four-skill renderer keeps Reading and Listening separate and hides Listening transcript initially", () => {
   const source = read("pathway/js/app.js");
   const rendererStart = source.indexOf("function buildFourSkillPractice(l){");
-  const rendererEnd = source.indexOf("\n\nfunction buildA1Lesson01Content", rendererStart);
+  const rendererEnd = source.indexOf("\nfunction buildA1Lesson01Content", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
   assert.match(renderer, /<h4>1\. Reading<\/h4>/);
@@ -4360,6 +4360,15 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
  assert.equal(tenseCardCount,630);
 });
 
+
+test("A2 Past Continuous teaches was/were, negatives, questions and bilingual context examples",()=>{
+ const source=read("pathway/js/app.js");
+ const start=source.indexOf('"id":"a2-core-05"');
+ const end=source.indexOf('"id":"a2-core-06"',start);
+ assert.ok(start>=0 && end>start,"Active A2 Past Progressive lesson must exist");
+ const lesson=source.slice(start,end);
+ for(const phrase of ["Past Progressive (Past Continuous)","was veya were","Olumsuzluk için not","Soru sorarken was/were öznenin önüne geçer","I was driving when it started to snow.","Kar yağmaya başladığında araba kullanıyordum."]) assert.ok(lesson.includes(phrase),"Missing approved teaching detail: "+phrase);
+});
 
 test("Pathway tense study uses Lexis source data only, without generated lesson or quiz fallbacks",()=>{
  const app=read("pathway/js/app.js");
