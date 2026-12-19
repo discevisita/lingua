@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const pathway = fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
+const pathway = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-data.js"), "utf8") + "\\n" + fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
 const pathwayHtml = fs.readFileSync(path.join(__dirname, "../pathway/index.html"), "utf8");
 const pathwayCss = fs.readFileSync(path.join(__dirname, "../pathway/css/app-current.css"), "utf8");
 const lexis = fs.readFileSync(path.join(__dirname, "../lexis/index.html"), "utf8");
