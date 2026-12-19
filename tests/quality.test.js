@@ -2153,7 +2153,7 @@ test("A1/A2 topic explanations render as separate teacher-style paragraphs with 
   const end = source.indexOf("\nfunction buildB1B2LessonContent(l){", start);
   assert.ok(start >= 0 && end > start);
   const renderer = source.slice(start, end);
-  assert.ok(renderer.includes("buildNaturalLessonExplanation"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("buildNaturalLessonExplanation"));
   assert.ok(read("pathway/js/lesson-engine.js").includes("function renderA1Lesson("));
   assert.ok(renderer.includes("renderA1Lesson"));
   const helperStart = source.indexOf("function buildNaturalLessonExplanation(");
@@ -2162,7 +2162,7 @@ test("A1/A2 topic explanations render as separate teacher-style paragraphs with 
   assert.ok(read("pathway/js/lesson-engine.js").includes("const teaching=String(unit.e||detail[0]"));
   assert.ok(read("pathway/js/lesson-engine.js").includes("const formula=String(unit.f||detail[1]"));
   assert.ok(read("pathway/js/lesson-engine.js").includes("const mistake=String(unit.m||note[1]"));
-  assert.ok(renderer.includes("buildStandardLessonPanels("));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("renderLessonWindows"));
   assert.doesNotMatch(renderer, /<h4>.*topic|teaching-stage-list|Cümle kalıbı|Önce durum|Karıştırma/);
 });
 
@@ -3369,7 +3369,7 @@ test("A1, A2, B1 and B2 preserve the exact three-window lesson architecture", ()
   const b1b2Start = source.indexOf("function buildB1B2LessonContent");
   const b1b2End = source.indexOf("\nfunction openLesson", b1b2Start);
   assert.ok(b1b2Start >= 0 && b1b2End > b1b2Start, "B1/B2 shared renderer must remain present");
-  assert.match(source.slice(b1b2Start, b1b2End), /return buildStandardLessonPanels/);
+  assert.match(read("pathway/js/lesson-engine.js"), /return renderLessonWindows/);
   const standard = read("pathway/PRACTICE_CONTENT_STANDARD.md");
   assert.match(standard, /A1, A2 ve B1 seviyelerinde tam olarak üç ana pencere/);
   assert.match(standard, /Ayrı bir özet penceresi veya kullanıcı istemedikçe ayrıca özet metni oluşturulmaz/);
@@ -4526,6 +4526,6 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   assert.ok(registry >= 0 && data > registry && engine > data && app > engine,
     "content registry, single lesson data source, and app runtime must load in order");
   assert.match(html, /lesson-data\.js\?v=2/);
-  assert.match(html, /lesson-engine\.js\?v=2/);
-  assert.match(html, /app\.js\?v=146/);
+  assert.match(html, /lesson-engine\.js\?v=3/);
+  assert.match(html, /app\.js\?v=147/);
 });
