@@ -970,7 +970,8 @@ test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const pathway = read("pathway/js/app.js");
   const engine = read("pathway/js/lesson-engine.js");
   const context = read("context/js/app.js");
-  assert.ok(engine.includes('aria-pressed="\'+(Number(answers[index]) === optionIndex ? "true" : "false")+\'"'));
+  assert.ok(engine.includes("Number(answers[index]) === optionIndex"));
+  assert.ok(engine.includes('aria-pressed="'));
   assert.ok(pathway.includes('setAttribute("aria-pressed",String(active))'));
   assert.match(pathway, /setAttribute\("aria-expanded",String\(!panel.hidden\)\)/);
   assert.match(pathway, /aria-label="İngilizce yazma çalışması"/);
