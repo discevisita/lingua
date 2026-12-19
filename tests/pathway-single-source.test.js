@@ -193,7 +193,7 @@ test("compressed B2 teaching units are expanded into complete, topic-specific ex
   const expected = [
     ["b2-08", 1, 700, ["must have", "might have", "can't have"]],
     ["b2-09", 2, 700, ["It-cleft", "What-cleft"]],
-    ["b2-10", 1, 700, ["Having + V3", "Having been + V3"]],
+    ["b2-10", 1, 700, ["Having finished", "Having been warned"]],
     ["b2-13", 1, 700, ["separable", "inseparable"]]
   ];
   for (const [id, unitIndex, minimum, terms] of expected) {
