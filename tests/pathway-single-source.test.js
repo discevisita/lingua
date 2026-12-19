@@ -26,10 +26,12 @@ function loadPathwayData() {
 test("all active PATHWAY lesson content is owned by the single lesson-data source", () => {
   const app = fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
   const data = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-data.js"), "utf8");
-  for (const declaration of ["const lessons=", "const topicDetails=", "const topicCoaching=", "const topicClarity=", "const quizExtension=", "let modelDialogues", "let modelDialogues"]) {
+  for (const declaration of ["const lessons=", "const topicDetails=", "const topicCoaching=", "const topicClarity=", "const quizExtension=", "let modelDialogues", "const a1WelcomeLessonContent="]) {
     assert.ok(data.includes(declaration), "lesson-data.js must own " + declaration);
     assert.ok(!app.includes(declaration), "app.js must not duplicate " + declaration);
   }
+  assert.ok(data.includes("const a1WelcomeLessonContent="));
+  assert.ok(!app.includes("İlk kez tanışırken konuşmayı kısa bir selamla başlatırsın."));
   assert.ok(data.includes('modelDialogues["a1-17"]'));
   assert.ok(data.includes('listeningPractice["a1-17"]'));
   assert.ok(!app.includes('modelDialogues["a1-17"]'));
