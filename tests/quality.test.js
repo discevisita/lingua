@@ -1307,6 +1307,7 @@ test("A1 and A2 explanations use natural prose without forced subtopic headings"
   };
   const code = source.slice(start, end) +
     "\nglobalThis.renderA1A2 = buildA1LessonContent;\nglobalThis.renderA1Greeting = buildA1Lesson01Content;";
+  vm.runInNewContext(read("pathway/js/lesson-engine.js"), sandbox, { timeout: 3000 });
   vm.runInNewContext(code, sandbox, { timeout: 5000 });
   const a1 = sandbox.renderA1A2({
     id: "a1-fixture", level: "A1", title: "Temel yapılar",
@@ -2516,8 +2517,9 @@ test("Pathway examples omit introductory guidance while retaining example contro
   const app = read("pathway/js/app.js");
   assert.ok(app.includes("buildStandardLessonPanels") && app.includes("PATHWAY_LESSON_WINDOWS[1]"));
   assert.ok(app.includes("buildStandardLessonPanels") && app.includes("PATHWAY_LESSON_WINDOWS[1]"));
-  assert.ok(app.includes('class="speak-button" data-speak='));
-  assert.ok(app.includes('class="translation-toggle" data-translation-toggle'));
+  const engine = read("pathway/js/lesson-engine.js");
+  assert.ok(engine.includes('class="speak-button" data-speak='));
+  assert.ok(engine.includes('class="translation-toggle" data-translation-toggle'));
   assert.ok(!app.includes("Örnekler, konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Örnekler konu anlatımındaki sırayı izler"));
   assert.ok(!app.includes("Dinle düğmesiyle yalnızca İngilizce cümleyi dinle"));
@@ -2566,7 +2568,7 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   assert.ok(renderer.includes("buildStandardLessonPanels("));
   assert.ok(renderer.includes("buildNaturalLessonExplanation"));
   assert.ok(renderer.includes("Array.isArray(unit?.x)"));
-  assert.ok(renderer.includes("Türkçeyi göster"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("Türkçeyi göster"));
   assert.ok(renderer.includes('class="teaching-term"'));
   assert.doesNotMatch(renderer, /<h4>.*topic|teaching-stage-list|Cümle kalıbı|Önce durum|Karıştırma/);
   assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window/);
@@ -3214,6 +3216,7 @@ test("All B1 lessons render each subtopic, separate teaching paragraphs, example
     app.slice(rendererStart, rendererEnd) +
     "\nglobalThis.renderB1Lesson = buildB1B2LessonContent;";
   const sandbox = { window: {}, topicDetails: { "b1-01": [["legacy explanation", "legacy formula", []]] }, topicCoaching: { "b1-01": [["legacy coaching", "legacy mistake"]] } };
+  vm.runInNewContext(read("pathway/js/lesson-engine.js"), sandbox, { timeout: 3000 });
   vm.runInNewContext("const PATHWAY_LESSON_WINDOWS=['Konu Anlatımı','Örnekler','Ders Sonu Testi'];\n" + isolated, sandbox, { timeout: 5000 });
   for (const lesson of lessons) {
     const html = sandbox.renderB1Lesson(lesson);
@@ -4515,5 +4518,5 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   assert.ok(registry >= 0 && data > registry && app > data,
     "content registry, single lesson data source, and app runtime must load in order");
   assert.match(html, /lesson-data\.js\?v=2/);
-  assert.match(html, /app\.js\?v=144/);
+  assert.match(html, /app\.js\?v=145/);
 });
