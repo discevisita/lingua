@@ -1290,7 +1290,7 @@ test("Every Pathway lesson provides a retake control after passing and resets on
 });
 
 
-test("A1 and A2 explanations render each topic separately and emphasize taught English terms", () => {
+test("A1 and A2 explanations use natural prose without forced subtopic headings", () => {
   const source = read("pathway/js/app.js");
   const start = source.indexOf("function buildStandardLessonPanels(");
   const end = source.indexOf("function buildB1B2LessonContent(l){", start);
@@ -1315,8 +1315,9 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
   assert.ok(a1.includes("fiili kimlik ve durum anlatır"));
   assert.ok(a1.includes("alışkanlıkları anlatır"));
   assert.equal((a1.match(/class="lesson-topic-explanation"/g) || []).length, 1);
-  assert.ok(a1.includes("<h4>Be fiilinin olumlu biçimleri</h4>"));
-  assert.ok(a1.includes("<h4>Günlük rutinler</h4>"));
+  assert.doesNotMatch(a1, /<h4>Be fiilinin olumlu biçimleri<\/h4>/);
+  assert.doesNotMatch(a1, /<h4>Günlük rutinler<\/h4>/);
+  assert.ok(a1.includes("Cümlenin temel kuruluşu şöyledir"));
   assert.ok(a1.includes('class="teaching-term">Be</strong>'));
   assert.ok(a1.includes('class="teaching-term">Present Simple</strong>'));
   assert.ok(a1.includes('class="teaching-term">usually</strong>'));
@@ -1351,10 +1352,10 @@ test("A1 lessons retain explanation and bilingual examples without repeated Q&A"
   assert.ok(naturalHelper.includes("const teaching=String(unit.e||detail[0]"));
   assert.ok(naturalHelper.includes("const formula=String(unit.f||detail[1]"));
   assert.ok(naturalHelper.includes("const context=String(unit.c||note[0]"));
-  assert.ok(naturalHelper.includes("const examples=Array.isArray(unit.x)?unit.x"));
+  assert.ok(naturalHelper.includes("const examples=a1WelcomeLessonContent.examples"));
   assert.doesNotMatch(naturalHelper, /lesson-example|<strong>Örnekler<\/strong>/);
-  assert.ok(naturalHelper.includes('lang="en-US"'));
-  assert.ok(naturalHelper.includes('lang="tr"'));
+  assert.ok(source.includes('lang="en-US"'));
+  assert.ok(source.includes('lang="tr"'));
   assert.doesNotMatch(naturalHelper, /Bu yapıda cümle şu sırayla kurulur|Cümle yapısı|Kullanım bağlamı|Sık yapılan hata/);
   assert.doesNotMatch(naturalHelper, /Cümle yapısı:|Bu yapıyı kullanırken şu ayrımı kaçırma/);
   assert.ok(source.includes('const PATHWAY_LESSON_WINDOWS=Object.freeze(["Konu Anlatımı","Örnekler","Ders Sonu Testi"])'));
