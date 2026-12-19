@@ -2,19 +2,8 @@
  "use strict";
  const clean=value=>String(value==null?"":value).trim();
  const deckNames={words:"kelime",verbs:"fiil",pronouns:"zamir",structures:"cümle yapısı",tenses:"zaman",phrases:"günlük konuşma kalıbı",sentences:"tam cümle"};
- function lessonSequence(goal,level){
-  const purpose=clean(goal);
-  const opening=purpose?"Bu derste gerçek bir konuşma ihtiyacını karşılayacaksın: "+purpose:"Önce konuşanın ne anlatmak istediğini ve neden söylediğini anla.";
-  return opening+" Önce durumu ve anlamı kavra; sonra doğal İngilizce örnekleri dinle. Örneklerde tekrar eden ifadeyi fark ettikten sonra cümle yapısını incele ve aynı düşünceyi kendi hayatından bir örnekle söyle.";
- }
- function lessonStages(){
-  return [
-   {label:"Durumu anla",detail:"Kim konuşuyor, ne oluyor ve ne anlatılmak isteniyor?"},
-   {label:"Doğal ifadeyi duy",detail:"Örneklerde kullanılan gerçek ve gündelik ifadeyi fark et."},
-   {label:"Yapıyı keşfet",detail:"Anlamı taşıyan kelime sırasını ve dilbilgisi biçimini incele."},
-   {label:"Kendin kullan",detail:"Aynı kalıbı yeni kişi, yer veya durumla yeniden söyle."}
-  ];
- }
+ function lessonSequence(){ return ""; }
+ function lessonStages(){ return []; }
  function cardPrompt(deck,card){
   const kind=deckNames[deck]||"dil öğesi",usage=clean(card&&(card.usage||card.context||card.note));
   if(deck==="words"||deck==="verbs")return "Bu "+(deck==="verbs"?"fiili":"kelimeyi")+" yalnızca Türkçe karşılığıyla ezberleme. Hangi kişi, nesne, eylem veya durumu anlattığını ve hangi kelimelerle doğal biçimde kullanıldığını örnekte fark et; ardından kendi hayatından benzer bir cümle kur."+(usage?" Kullanım notu: "+usage:"");
