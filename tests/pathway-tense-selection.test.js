@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const read = file => {
   if (file === "pathway/js/app.js") {
-    return fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-data.js"), "utf8") + "\\n" +
+    return fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-data.js"), "utf8") + "\n" +
       fs.readFileSync(path.join(__dirname, "..", file), "utf8");
   }
   return fs.readFileSync(path.join(__dirname, "..", file), "utf8");
