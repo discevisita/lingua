@@ -172,3 +172,19 @@ Describe your own routine in four sentences: one with **I**, one with **he/she**
 5. Only after A1 passes, apply the same editorial method to A2, then B1 and B2.
 
 **Release rule:** This document establishes the editorial gate. It does not certify that lessons have passed. A lesson is complete only after its actual learner-facing content has been revised and verified.
+
+
+## 6. Learner-approved comprehensive explanation acceptance
+The Past Continuous teaching example supplied by the learner is the reference for the level of clarity and completeness. Every active lesson must visibly explain its own topic rather than rely on a short definition and formula.
+
+For each applicable lesson, verify that the explanation:
+- Opens with the meaning and a realistic communication purpose.
+- Explains the form and why each part is present.
+- Covers affirmative, negative and question forms, including short answers/contractions where relevant.
+- Includes natural, translated examples in the existing lesson experience.
+- Explains a meaningful contrast, timeline or sequence where the topic requires it.
+- Identifies a likely Turkish-speaker error and explains why it is wrong.
+- Ends with a relevant use/transfer prompt where appropriate.
+- Uses numbered topic-specific headings only when they reflect the lesson's actual content; no generic stages or forced sections.
+
+A lesson passes only when its own authored content supports these points. A renderer that merely adds headings to inadequate source text does not make the lesson complete. The renderer must keep the three approved windows unchanged, and automated tests must check content depth and visible topic sections separately.
