@@ -151,6 +151,25 @@
     });
   }
 
+  function applyToLegacyLessons(lessons) {
+    if (!Array.isArray(lessons)) throw new TypeError("Expected the active PATHWAY lesson list");
+    for (const [id, entry] of Object.entries(registry.lessons)) {
+      const target = lessons.find(lesson => lesson.id === id);
+      if (!target) {
+        if (registry.authoredIds.has(id)) throw new Error("Authored PATHWAY content references unknown lesson ID: " + id);
+        continue;
+      }
+      target.content = entry;
+      target.title = entry.title;
+      target.goal = entry.goal;
+      target.explain = entry.explanation;
+      target.examples = copy(entry.examples);
+      target.quiz = entry.quiz.map(q => ({ q:q.question, opts:copy(q.options), a:q.answer, why:q.explanation }));
+      target.pathwayAuthored = registry.authoredIds.has(id);
+    }
+    return lessons;
+  }
+
   function getLesson(id) { return registry.lessons[id] || null; }
   function getAll() { return Object.values(registry.lessons); }
   function getCoverage() {
@@ -166,7 +185,7 @@
 
   root.PATHWAY_LESSON_CONTENT = registry;
   root.PATHWAY_LESSON_CONTENT_API = Object.freeze({
-    schemaVersion: SCHEMA_VERSION, validateLesson, registerLesson, composeCatalog,
+    schemaVersion: SCHEMA_VERSION, validateLesson, registerLesson, composeCatalog, applyToLegacyLessons,
     getLesson, getAll, getCoverage
   });
 })(typeof window !== "undefined" ? window : globalThis);
