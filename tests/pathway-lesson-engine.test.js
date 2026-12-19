@@ -97,7 +97,9 @@ test("shared engine builds natural topic explanations from each lesson's own tea
   assert.ok(html.includes("This is the context."));
   assert.ok(html.includes("Do not use the wrong form."));
   assert.ok(html.includes("Try it in your own sentence."));
-  assert.equal((html.match(/<h[1-6]/g) || []).length, 0);
+  assert.ok(html.includes("lesson-topic-unit"));
+  assert.ok(html.includes("Cümle nasıl kurulur?"));
+  assert.ok(html.includes("Dikkat edilmesi gereken nokta"));
 });
 
 test("shared engine owns A1 welcome, A1/A2 and B1/B2 lesson rendering", () => {
