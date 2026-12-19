@@ -216,49 +216,41 @@ function highlightTeachingTerms(html,unit={},lesson={}){
 
 function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const blocks=[];
- const add=(tag,html,attrs="")=>blocks.push("<"+tag+(attrs?" "+attrs:"")+">"+html+"</"+tag+">");
+ const paragraphs=[];
  const format=(value,unit)=>{
   const escaped=safe(value);
   const emphasized=emphasize?emphasize(escaped,unit||{},l):escaped;
   return emphasized.replace(/\n\s*\n/g,"</p><p>").replace(/\n/g," ");
- };
- const getPair=item=>{
-  if(Array.isArray(item)&&item.length>=2)return [item[0],item[1]];
-  if(typeof item==="string"){const m=item.match(/\\s+[—–]\\s+/);if(m){const i=item.indexOf(m[0]);return [item.slice(0,i).trim(),item.slice(i+m[0].length).trim()];}}
-  if(item&&typeof item==="object"){const en=item.english||item.en||item.front||"",tr=item.turkish||item.tr||item.translation||item.meaning||"";if(en&&tr)return [en,tr];}
-  return null;
  };
  const count=Math.max(units.length,details.length,1);
  for(let index=0;index<count;index++){
   const unit=units[index]||{};
   const detail=details[index]||[];
   const note=coaching[index]||[];
-  const title=String(unit.topic||unit.h||unit.title||"").trim().replace(/^\s*\d+[.)]\s*/,"");
   const teaching=String(unit.e||detail[0]||(index===0?l.explain:"")||"").trim();
   const formula=String(unit.f||detail[1]||"").trim();
-  const examples=Array.isArray(unit.x)?unit.x:(Array.isArray(detail[2])?detail[2]:[]);
   const context=String(unit.c||note[0]||"").trim();
   const mistake=String(unit.m||note[1]||"").trim();
   const practice=String(unit.t||note[2]||"").trim();
-  if(title)add("h4",safe(title));
-  if(teaching)add("p",format(teaching,unit));
-  if(formula)add("p",format(formula,unit),'class="lesson-formula"');
-  if(context)add("p",format(context,unit));
-  if(mistake)add("p",format(mistake,unit));
-  if(practice)add("p",format(practice,unit));
+  const parts=[];
+  if(teaching)parts.push(format(teaching,unit));
+  if(formula)parts.push("Cümlenin temel kuruluşu şöyledir: <span class=\"lesson-formula\">"+safe(formula)+"</span>.");
+  if(context)parts.push(format(context,unit));
+  if(mistake)parts.push(format(mistake,unit));
+  if(practice)parts.push(format(practice,unit));
+  if(parts.length)paragraphs.push("<p>"+parts.join(" ")+"</p>");
  }
- if(!blocks.length&&l.explain)add("p",safe(l.explain));
- return '<article class="lesson-topic-explanation">'+blocks.join("")+'</article>';
+ if(!paragraphs.length&&l.explain)paragraphs.push("<p>"+safe(l.explain)+"</p>");
+ return '<article class="lesson-topic-explanation">'+paragraphs.join("")+'</article>';
 }
 function buildA1Lesson01Content(l){
  const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const explanation=[
-  "<p><b>İlk tanışmada konuşmayı nasıl başlatırsın?</b> Önce kısa bir selam verirsin. <i>Hi</i> gündelik, <i>Hello</i> ise nötr ve her durumda güvenli bir selamdır. Ardından adını <i>I'm ...</i> veya <i>My name is ...</i> diyerek söylersin. Karşı tarafın adını öğrenmek için <i>What's your name?</i> diye sorabilirsin. İlk kez tanıştığında <i>Nice to meet you.</i> demek doğaldır. <i>I'm</i>, <i>I am</i> ifadesinin konuşmada çok kullanılan kısa biçimidir.</p>",
-  "<p><b>Kimliğini ve durumunu anlatırken be fiilini kullanırsın.</b> İngilizcede <i>be</i> fiilinin biçimi özneye göre değişir: <i>I am</i>, <i>you are</i>, <i>he / she / it is</i>, <i>we are</i> ve <i>they are</i>. Kısaltmalar günlük konuşmada yaygındır: <i>I'm, you're, he's, she's, we're, they're</i>. Be fiili İngilizce cümlede atlanmaz; bu nedenle <i>I'm from Turkey</i> dersin, <i>I from Turkey</i> demezsin.</p>",
-  "<p><b>Kişisel bilgileri verirken kalıpların anlamını birbirinden ayır.</b> Nereli olduğunu <i>I'm from + yer</i> ile, nerede yaşadığını <i>I live in + şehir</i> ile söylersin. Yaşını <i>I'm 28</i> veya <i>I'm 28 years old</i> biçiminde anlatırsın; Türkçedeki gibi <i>I have 28 years</i> denmez. Milliyet sıfatı tek başına kullanılır: <i>I'm Turkish</i>. Meslek veya öğrenci gibi tekil bir rolü isimle söylüyorsan <i>a / an</i> gerekir: <i>I'm a student</i>.</p>",
-  "<p><b>Olumsuz cümle kurarken not kelimesini be fiilinden sonra getir.</b> Böylece <i>I'm not</i>, <i>he isn't</i>, <i>she isn't</i> ve <i>we aren't</i> gibi biçimler oluşur. Burada <i>do / does</i> kullanmazsın; çünkü cümlenin ana fiili be fiilidir. Örneğin <i>She isn't tired</i> doğrudur; <i>She doesn't be tired</i> yanlıştır.</p>",
-  "<p><b>Soru sorarken be fiilini öznenin önüne al.</b> <i>You are ready.</i> cümlesi <i>Are you ready?</i> olur. Bilgi sorularında soru sözcüğü en başta yer alır: <i>Where are you from?</i> ve <i>How old are you?</i> Kısa cevapta özneyle be fiilini korursun: <i>Yes, I am.</i> veya <i>No, I'm not.</i> <i>Yes, I'm</i> tek başına doğru kısa cevap değildir.</p>"
+  "<p>Önce kısa bir selam verirsin. <i>Hi</i> gündelik, <i>Hello</i> ise nötr ve her durumda güvenli bir selamdır. Ardından adını <i>I'm ...</i> veya <i>My name is ...</i> diyerek söylersin. Karşı tarafın adını öğrenmek için <i>What's your name?</i> diye sorabilirsin. İlk kez tanıştığında <i>Nice to meet you.</i> demek doğaldır. <i>I'm</i>, <i>I am</i> ifadesinin konuşmada çok kullanılan kısa biçimidir.</p>",
+  "<p>İngilizcede <i>be</i> fiilinin biçimi özneye göre değişir: <i>I am</i>, <i>you are</i>, <i>he / she / it is</i>, <i>we are</i> ve <i>they are</i>. Kısaltmalar günlük konuşmada yaygındır: <i>I'm, you're, he's, she's, we're, they're</i>. Be fiili İngilizce cümlede atlanmaz; bu nedenle <i>I'm from Turkey</i> dersin, <i>I from Turkey</i> demezsin.</p>",
+  "<p>Nereli olduğunu <i>I'm from + yer</i> ile, nerede yaşadığını <i>I live in + şehir</i> ile söylersin. Yaşını <i>I'm 28</i> veya <i>I'm 28 years old</i> biçiminde anlatırsın; Türkçedeki gibi <i>I have 28 years</i> denmez. Milliyet sıfatı tek başına kullanılır: <i>I'm Turkish</i>. Meslek veya öğrenci gibi tekil bir rolü isimle söylüyorsan <i>a / an</i> gerekir: <i>I'm a student</i>.</p>",
+  "<p>Böylece <i>I'm not</i>, <i>he isn't</i>, <i>she isn't</i> ve <i>we aren't</i> gibi biçimler oluşur. Burada <i>do / does</i> kullanmazsın; çünkü cümlenin ana fiili be fiilidir. Örneğin <i>She isn't tired</i> doğrudur; <i>She doesn't be tired</i> yanlıştır.</p>",
+  "<p><i>You are ready.</i> cümlesi <i>Are you ready?</i> olur. Bilgi sorularında soru sözcüğü en başta yer alır: <i>Where are you from?</i> ve <i>How old are you?</i> Kısa cevapta özneyle be fiilini korursun: <i>Yes, I am.</i> veya <i>No, I'm not.</i> <i>Yes, I'm</i> tek başına doğru kısa cevap değildir.</p>"
  ].join("");
  const examples=[
   ["Hi!","Selam!"],
