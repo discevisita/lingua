@@ -1611,3 +1611,12 @@ body.pathway-page .teaching-stage-list li span{font-size:.84em;line-height:1.45;
 @media(max-width:520px){body.pathway-page .teaching-stage-list{grid-template-columns:1fr;gap:6px;}}
 
 html body.pathway-page.is-lesson-view > .lingua-site-logo{margin-bottom:1px!important;}
+
+/* Clear, topic-specific teaching hierarchy inside the existing explanation window. */
+.lesson-topic-unit{margin:0 0 20px;padding:0 0 18px;border-bottom:1px solid rgba(160,180,210,.22)}
+.lesson-topic-unit:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.lesson-topic-unit>h5{margin:0 0 12px;color:#f5f7ff;font-size:16px;line-height:1.45;font-weight:800}
+.lesson-topic-unit h6{margin:14px 0 6px;color:#cbd9ef;font-size:13px;line-height:1.4;font-weight:800}
+.lesson-topic-unit p{margin:0 0 10px;line-height:1.78}
+.lesson-topic-unit .lesson-teaching-detail{margin-top:8px}
+.lesson-topic-unit .lesson-teaching-detail p.formula{padding:10px 12px;border-left:3px solid #9bb7e3;border-radius:0 8px 8px 0;background:rgba(120,150,190,.12);overflow-wrap:anywhere}
