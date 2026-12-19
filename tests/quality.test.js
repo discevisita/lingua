@@ -4499,8 +4499,10 @@ test("PATHWAY centralized lesson registry validates authored content and overlay
 test("PATHWAY lesson registry loads before the app runtime", () => {
   const html = read("pathway/index.html");
   const registry = html.indexOf("./js/lesson-content.js");
+  const data = html.indexOf("./js/lesson-data.js");
   const app = html.indexOf("./js/app.js");
-  assert.ok(registry >= 0 && app >= 0 && registry < app,
-    "lesson-content registry must load before app.js");
-  assert.match(html, /app\.js\?v=142/);
+  assert.ok(registry >= 0 && data > registry && app > data,
+    "content registry, single lesson data source, and app runtime must load in order");
+  assert.match(html, /lesson-data\.js\?v=1/);
+  assert.match(html, /app\.js\?v=143/);
 });
