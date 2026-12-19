@@ -4363,11 +4363,11 @@ test("Pathway opens the Lexis-style independent 630-card tense study screen",()=
 
 test("A2 Past Continuous teaches was/were, negatives, questions and bilingual context examples",()=>{
  const source=read("pathway/js/app.js");
- const start=source.indexOf('id:"a2-05"');
- const end=source.indexOf('id:"a2-06"',start);
- assert.ok(start>=0 && end>start,"A2 Past Continuous lesson must exist");
+ const start=source.indexOf('"id":"a2-core-05"');
+ const end=source.indexOf('"id":"a2-core-06"',start);
+ assert.ok(start>=0 && end>start,"Active A2 Past Progressive lesson must exist");
  const lesson=source.slice(start,end);
- for(const phrase of ["Geçmişte belirli bir anda devam eden eylem","I / He / She / It + was + V-ing","Was / Were + subject + V-ing?","weren't watching television","When ve while ile iki olayı birbirine bağlama","Hikâyede arka planı ve ana olayı anlatma","I was taking a shower when the phone rang.","Telefon çaldığında duş alıyordum."]) assert.ok(lesson.includes(phrase),"Missing approved teaching detail: "+phrase);
+ for(const phrase of ["Past Progressive (Past Continuous)","was or were","Olumsuzluk için not","Soru sorarken was/were öznenin önüne geçer","I was driving when it started to snow.","Kar yağmaya başladığında araba kullanıyordum."]) assert.ok(lesson.includes(phrase),"Missing approved teaching detail: "+phrase);
 });
 
 test("Pathway tense study uses Lexis source data only, without generated lesson or quiz fallbacks",()=>{
