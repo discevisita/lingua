@@ -37,10 +37,21 @@
   }
   article.dataset.clearTeachingFormat="v1";
  }
+ function formatCustomWindow(windowNode){
+  if(windowNode.querySelector(".lesson-topic-explanation"))return;
+  const title=windowNode.querySelector(":scope > h4");
+  const paragraphs=[...windowNode.querySelectorAll(":scope > p")];
+  if(!paragraphs.length)return;
+  const article=document.createElement("article");article.className="lesson-topic-explanation";
+  if(title)article.appendChild(title);
+  paragraphs.forEach(node=>article.appendChild(node));
+  windowNode.appendChild(article);
+ }
  function clean(){
   const root=document.querySelector("#lessonDetail");
   if(!root)return;
   root.querySelectorAll(".teaching-sequence,.teaching-stage-list").forEach(node=>node.remove());
+  root.querySelectorAll(".lesson-explanation-window").forEach(formatCustomWindow);
   root.querySelectorAll(".lesson-explanation-window .lesson-topic-explanation").forEach(formatArticle);
   root.querySelectorAll(".lesson-explanation-window .lesson-window-intro").forEach(node=>{
    if(/önce anlam ve iletişim amacı|önce iletişim amacını anla|durumu anla/i.test(text(node)))node.remove();
