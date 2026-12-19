@@ -1423,7 +1423,7 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
   assert.doesNotMatch(source, /Soru-cevap çalışması|lesson-qa-practice|data-qa-reveal|conversationQA/);
   assert.doesNotMatch(source, /buildA1QuestionAnswerPractice|buildA1Lesson01QA/);
   assert.ok(source.includes("const PATHWAY_LESSON_WINDOWS=window.PATHWAY_LESSON_ENGINE.windowTitles"));
-  assert.match(source, /Ders sonu testi/);
+  assert.match(read("pathway/js/lesson-engine.js"), /Ders sonu testi/);
 });
 
 
