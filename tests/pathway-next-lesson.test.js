@@ -24,5 +24,5 @@ test("Next Lesson uses standard secondary styling and current assets are cache-b
   assert.match(css, /#nextLessonButton[\s\S]*?height:42px/);
   assert.match(css, /justify-content:space-between/);
   assert.match(html, /app-current\.css\?v=41/);
-  assert.match(html, /app\\.js\\?v=\\d+/);
+  assert.match(html, /app\.js\?v=\d+/);
 });
