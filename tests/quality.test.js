@@ -1291,6 +1291,7 @@ test("A1 and A2 explanations render each topic separately and emphasize taught E
   const end = source.indexOf("function buildB1B2LessonContent(l){", start);
   assert.ok(start >= 0 && end > start);
   const sandbox = {
+    window: {},
     PATHWAY_LESSON_WINDOWS: ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"],
     topicDetails: {},
     topicCoaching: {}
