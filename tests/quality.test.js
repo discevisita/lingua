@@ -4502,5 +4502,5 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   const app = html.indexOf("./js/app.js");
   assert.ok(registry >= 0 && app >= 0 && registry < app,
     "lesson-content registry must load before app.js");
-  assert.match(html, /app\.js\?v=141/);
+  assert.match(html, /app\\.js\\?v=142/);
 });
