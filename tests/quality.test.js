@@ -4438,7 +4438,7 @@ test("PATHWAY centralized lesson registry validates authored content and overlay
   vm.runInNewContext(read("pathway/js/lesson-content.js"), { window }, { timeout: 5000 });
   const api = window.PATHWAY_LESSON_CONTENT_API;
   assert.ok(api, "central lesson-content API must be available");
-  assert.equal(api.schemaVersion, 1);
+  assert.equal(api.schemaVersion, 2);
   const incomplete = {
     id: "a1-test", title: "Test", goal: "A goal",
     explanation: "Too short",
