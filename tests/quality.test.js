@@ -2537,8 +2537,9 @@ test("A1/A2 lesson detail uses the shared three approved learning windows", () =
   assert.match(source, /const PATHWAY_STANDARD_LEVELS=window\.PATHWAY_LESSON_ENGINE\.standardLevels/);
   assert.match(source, /const PATHWAY_LESSON_WINDOWS=window\.PATHWAY_LESSON_ENGINE\.windowTitles/);
   assert.match(source, /function buildStandardLessonPanels\(explanationContent,examplesContent\)/);
-  assert.match(explanationBuilder, /buildStandardLessonPanels\(/);
-  assert.match(generalBuilder, /buildStandardLessonPanels\(/);
+  assert.ok(read("pathway/js/lesson-engine.js").includes("function renderA1WelcomeLesson"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("function renderA1Lesson"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("renderLessonWindows"));
   assert.match(source, /buildAssessmentWindow\(lessonQuiz/);
   assert.match(source, /\$\("lessonTopicContent"\)\.innerHTML = lessonContent;/);
   assert.match(source, /const isStandardLevel=isPathwayStandardLevel\(l\.level\)/);
@@ -2551,9 +2552,10 @@ test("B1 lessons use the same three-window structure as A1/A2 without a summary 
   const rendererEnd = source.indexOf("function openLesson(id){", rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = source.slice(rendererStart, rendererEnd);
-  assert.ok(renderer.includes("buildStandardLessonPanels("));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("function renderB1B2Lesson"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("renderLessonWindows"));
   assert.doesNotMatch(renderer, /summaryHtml|lesson-summary-window/);
-  assert.ok(renderer.includes("buildNaturalLessonExplanation"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("buildNaturalLessonExplanation"));
   assert.doesNotMatch(renderer, /teaching-stage-list|Önce anlam ve iletişim amacı|Cümle kalıbı|Önce durum|Karıştırma/);
   assert.ok(source.includes('if(l.level==="B1"||l.level==="B2"){ '.trim()));
   assert.ok(source.includes("PATHWAY_LESSON_WINDOWS[2]"));
@@ -2567,8 +2569,9 @@ test("B1/B2 renderer presents separate teaching paragraphs and emphasized target
   const end = source.indexOf("function openLesson(id){", start);
   assert.ok(start >= 0 && end > start, "B1/B2 renderer must exist");
   const renderer = source.slice(start, end);
-  assert.ok(renderer.includes("buildStandardLessonPanels("));
-  assert.ok(renderer.includes("buildNaturalLessonExplanation"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("function renderB1B2Lesson"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("renderLessonWindows"));
+  assert.ok(read("pathway/js/lesson-engine.js").includes("buildNaturalLessonExplanation"));
   assert.ok(read("pathway/js/lesson-engine.js").includes("Array.isArray(unit?.x)"));
   assert.ok(read("pathway/js/lesson-engine.js").includes("Türkçeyi göster"));
   assert.ok(read("pathway/js/lesson-engine.js").includes('class="teaching-term"'));
