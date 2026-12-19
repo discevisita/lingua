@@ -135,3 +135,39 @@ test("all 20 systematic A1 lessons keep their own topic-specific explanation ins
     assert.doesNotMatch(lesson.explain, /Bu ders, önce anlamı ve kullanım amacını|adım adım öğretir/, lesson.id + " must not use a generic staged explanation");
   }
 });
+
+
+test("all 22 A2 lessons use meaning-first, topic-specific teaching prose", () => {
+  const { lessons } = loadPathwayData();
+  const a2 = lessons.filter(lesson => lesson.level === "A2");
+  assert.equal(a2.length, 22, "the active A2 course must retain all 22 lessons");
+  for (const lesson of a2) {
+    const authored = (Array.isArray(lesson.units) ? lesson.units : [])
+      .map(unit => String(unit.e || "").trim()).filter(Boolean);
+    assert.ok(authored.length >= 1, lesson.id + " needs authored teaching prose");
+    assert.ok(authored.every(paragraph => paragraph.length >= 350), lesson.id + " needs a developed explanation, not a compressed rule summary");
+    assert.doesNotMatch(authored[0], /^(?:Present Simple|Present Progressive|Past Simple|Past Progressive|First Conditional|Comparatives|Superlatives|Used To|Will|May|Might|Could)\s*(?:,|:|have|is|are|\+|alışkanlıkları|geçmişte)/i, lesson.id + " must not open with a grammar label or formula");
+  }
+});
+
+
+test("all active B1 and B2 lessons open with topic-specific, meaning-first explanations", () => {
+  const { lessons } = loadPathwayData();
+  const expected = { B1: 17, B2: 18 };
+  for (const [level, count] of Object.entries(expected)) {
+    const levelLessons = lessons.filter(lesson => lesson.level === level);
+    assert.equal(levelLessons.length, count, level + " must retain its approved active lesson count");
+    for (const lesson of levelLessons) {
+      const authored = [
+        String(lesson.explain || "").trim(),
+        ...(Array.isArray(lesson.units) ? lesson.units.map(unit => String(unit?.e || "").trim()) : [])
+      ].filter(Boolean);
+      assert.ok(authored.length > 0, lesson.id + " needs authored teaching prose");
+      const opening = Array.isArray(lesson.units) && lesson.units.length
+        ? String(lesson.units[0]?.e || "").trim()
+        : String(lesson.explain || "").trim();
+      assert.ok(opening.length >= 350, lesson.id + " needs a developed, topic-specific opening explanation");
+      assert.doesNotMatch(opening, /^(?:First Conditional|Second Conditional|Past Perfect|Present Perfect|Passive voice|Reported speech|Future Perfect|Future Continuous|Wish|Gerunds|Infinitives|Narrative tenses|Advanced modals|Articles|Inversion|Participle clauses)\s*(?:,|:|\+|is|are|ana)/i, lesson.id + " must begin with the communication meaning, not a grammar label");
+    }
+  }
+});
