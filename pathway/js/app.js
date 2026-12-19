@@ -247,7 +247,7 @@ function buildA1Lesson01Content(l){
   const safe=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const explanation=a1WelcomeLessonContent.explanation;
   const examples=a1WelcomeLessonContent.examples;
-  const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
+  const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);;
   const emphasizedExplanation=highlightTeachingTerms(explanation,{topic:l.title,e:explanation,f:"",keyTerms:["Hi","Hello","I'm","My name is","What's your name","Nice to meet you","be","I am","you are","he is","she is","we are","they are","I'm from","I live in","years old","a student","I'm Turkish","I'm not","isn't","aren't","Are you","Where are you from","How old are you","Yes, I am","No, I'm not"]},l);
   return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+emphasizedExplanation,exampleHtml);
 }
@@ -271,7 +271,7 @@ function buildA1LessonContent(l){
  units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
+ const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);;
  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
 }
 
@@ -305,7 +305,7 @@ function buildB1B2LessonContent(l){
  units.forEach(unit=>(Array.isArray(unit?.x)?unit.x:[]).forEach(addExample));
  details.forEach(detail=>(Array.isArray(detail?.[2])?detail[2]:[]).forEach(addExample));
  (Array.isArray(l.examples)?l.examples:[]).forEach(addExample);
- const exampleHtml=examples.map((item,i)=>'<article class="example sentence-example"><b class="sentence-en" lang="en-US">'+(i+1)+'. '+safe(item[0])+' <button type="button" class="speak-button" data-speak="'+safe(item[0])+'" aria-label="Yalnızca İngilizce cümleyi dinle">▶ Dinle</button></b><div class="sentence-translation-row"><span class="sentence-tr" lang="tr" hidden>'+safe(item[1])+'</span><button type="button" class="translation-toggle" data-translation-toggle aria-expanded="false">Türkçeyi göster</button></div></article>').join("");
+ const exampleHtml=window.PATHWAY_LESSON_ENGINE.renderExamples(examples);;
  return buildStandardLessonPanels('<h4>'+safe(l.title)+'</h4>'+explanation,exampleHtml);
 }
 
