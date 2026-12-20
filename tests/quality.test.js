@@ -209,8 +209,9 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v390'/);
+  assert.match(sw, /const CACHE='lingua-platform-v391'/);
   assert.ok(sw.includes("./pathway/js/lesson-data.js?v=5"), "service worker must cache the same PATHWAY lesson-data version as the page");
+  assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=5"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
   assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
   assert.ok(sw.includes("./shared/core/teaching-method.js?v=2"));
@@ -1326,9 +1327,9 @@ test("A1 and A2 explanations use clear, topic-specific teaching sections", () =>
   assert.equal((a1.match(/class="lesson-topic-explanation"/g) || []).length, 1);
   assert.doesNotMatch(a1, /<h4>Be fiilinin olumlu biçimleri<\/h4>/);
   assert.doesNotMatch(a1, /<h4>Günlük rutinler<\/h4>/);
-  assert.ok(a1.includes("Cümle nasıl kurulur?"));
-  assert.ok(a1.includes("<h5>1. Be fiilinin olumlu biçimleri</h5>"));
-  assert.ok(a1.includes("Dikkat edilmesi gereken nokta"));
+  assert.ok(a1.includes('class="formula lesson-formula-line"'));
+  assert.ok(a1.includes("<h5>Be fiilinin olumlu biçimleri</h5>"));
+  assert.ok(a1.includes('class="lesson-common-error"'));
   assert.ok(a1.includes('class="teaching-term">Be</strong>'));
   assert.ok(a1.includes('class="teaching-term">Present Simple</strong>'));
   assert.ok(a1.includes('class="teaching-term">usually</strong>'));
@@ -4532,6 +4533,6 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   assert.ok(registry >= 0 && data > registry && engine > data && app > engine,
     "content registry, single lesson data source, and app runtime must load in order");
   assert.match(html, /lesson-data\.js\?v=5/);
-  assert.match(html, /lesson-engine\.js\?v=4/);
+  assert.match(html, /lesson-engine\.js\?v=5/);
   assert.match(html, /app\.js\?v=147/);
 });
