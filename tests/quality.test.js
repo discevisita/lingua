@@ -549,13 +549,14 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
   // Correct-answer balance is verified per lesson/level, not across the entire mixed-level bank.
 });
 
-test("A1 number lesson keeps phone, room, and price guidance in their proper contexts", () => {
-  const source = read("pathway/js/app.js");
+test("A1 number lesson keeps phone, room, and price guidance in the centralized lesson source", () => {
+  const source = read("pathway/js/lesson-data.js");
   assert.ok(source.includes("Telefon numarasını rakam rakam, gerekirse kısa gruplar hâlinde söyle; karşı tarafın doğru kaydettiğini teyit et."));
-  assert.ok(source.includes("Üç ayrı mini durumda sayıları sesli söyle: bir telefon numarası ver, otelde oda numaranı bildir ve bir biletin fiyatını belirt."));
-  assert.ok(source.includes("iletişim için telefon numaranı ver ve karşı tarafın doğru anladığını teyit et."));
+  assert.ok(source.includes("My room number is 204. That's two-oh-four."));
+  assert.ok(source.includes("The ticket costs thirty dollars."));
+  assert.ok(source.includes("The room costs eighty-five dollars a night."));
+  assert.ok(source.includes("Telefon numaranı, bir oda numarasını ve bir fiyatı İngilizce söyle."));
   assert.ok(!source.includes("oda numarası ile fiyatı karıştırma"));
-  assert.ok(!source.includes("telefon numaranı ve bir fiyatı da doğal biçimde söyle"));
 });
 
 test("Pathway renders the complete A1-B2 course in its authored teaching sequence", () => {
