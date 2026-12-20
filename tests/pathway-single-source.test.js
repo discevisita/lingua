@@ -186,3 +186,21 @@ test("all active B1 and B2 lessons open with topic-specific, meaning-first expla
     }
   }
 });
+
+
+test("compressed B2 teaching units are expanded into complete, topic-specific explanations", () => {
+  const { lessons } = loadPathwayData();
+  const expected = [
+    ["b2-08", 1, 700, ["must have", "might have", "can't have"]],
+    ["b2-09", 2, 700, ["It-cleft", "What-cleft"]],
+    ["b2-10", 1, 700, ["Having finished", "Having been warned"]],
+    ["b2-13", 1, 700, ["ayrılabilir", "ayrılmaz"]]
+  ];
+  for (const [id, unitIndex, minimum, terms] of expected) {
+    const lesson = lessons.find(item => item.id === id);
+    assert.ok(lesson, "missing B2 lesson " + id);
+    const explanation = String(lesson.units?.[unitIndex]?.e || "");
+    assert.ok(explanation.length >= minimum, id + " unit " + (unitIndex + 1) + " needs a developed explanation");
+    for (const term of terms) assert.ok(explanation.toLowerCase().includes(term.toLowerCase()), id + " is missing the teaching distinction " + term);
+  }
+});
