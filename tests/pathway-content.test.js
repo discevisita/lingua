@@ -49,3 +49,34 @@ test("rejects duplicate or missing stable lesson IDs", () => {
   const api = loadApi();
   assert.throws(() => api.composeCatalog([{id:"same",level:"A1"},{id:"same",level:"A2"}]), /duplicate PATHWAY lesson ID/);
 });
+
+
+test("PATHWAY explanation renderer keeps natural topic flow without numbered generic stages", () => {
+  const window = {};
+  const engineSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-engine.js"), "utf8");
+  vm.runInNewContext(engineSource, { window, Object, Array, Set, String, Number, TypeError, Error, JSON });
+  const engine = window.PATHWAY_LESSON_ENGINE;
+  const lesson = {
+    id: "b1-render-test",
+    title: "Past Continuous in a real situation",
+    topics: ["An action in progress in the past"],
+    units: [{
+      topic: "An action in progress in the past",
+      e: "When you describe what was happening at a particular moment in the past, you use this form. The action was already in progress at that point.",
+      f: "Subject + was / were + verb-ing",
+      c: "Compare the background action with the shorter event that happened during it.",
+      m: "Do not use did before the -ing form; the past form of be carries the tense.",
+      t: "Describe what you were doing when someone called you."
+    }]
+  };
+  const html = engine.renderB1B2Lesson(lesson, {}, {}, engine.windowTitles);
+  assert.match(html, /<h5>An action in progress in the past<\/h5>/);
+  assert.match(html, /Subject \+ was \/ were \+ verb-ing/);
+  assert.match(html, /Compare the background action/);
+  assert.match(html, /Do not use did/);
+  assert.match(html, /Describe what you were doing/);
+  assert.doesNotMatch(html, /<h6>|<h5>1\./);
+  assert.doesNotMatch(html, /Cümle nasıl kurulur\?|Kullanım ve anlam|Dikkat edilmesi gereken nokta|Kendin dene/);
+  assert.match(html, /Konu Anlatımı/);
+  assert.match(html, /Örnekler/);
+});
