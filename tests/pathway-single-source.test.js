@@ -114,9 +114,9 @@ test("one shared engine renders all active A1-B2 lessons into the same three app
     if (lesson.id !== "a1-09") {
       const teachingSections = (html.match(/class="lesson-topic-unit"/g) || []).length;
       assert.ok(teachingSections >= 1, lesson.id + " needs a visible topic-specific explanation section");
-      assert.match(html, /<h5>\d+\./, lesson.id + " needs visible, numbered topic headings");
+      assert.match(html, /<h5>[^<]+<\/h5>/, lesson.id + " needs visible, topic-specific headings");
       assert.ok(html.includes("lesson-formula-line") || html.includes("lesson-context-note"), lesson.id + " needs visible teaching content beyond its opening paragraph");
-      assert.doesNotMatch(html, /<h5>\d+\. \d+\./, lesson.id + " must not repeat numbering in authored topic names");
+      assert.doesNotMatch(html, /<h5>\s*\d+\./, lesson.id + " must not mechanically number topic headings");
       if (lesson.id === "a2-core-05") {
         assert.equal(teachingSections, 5, "Past Continuous must be taught in five clear, topic-specific sections");
         for (const heading of ["Past Continuous ne anlatır?", "Olumlu cüm", "Olumsuz cüm", "When ve while", "Past Simple farkı"]) {
