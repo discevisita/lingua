@@ -84,9 +84,10 @@ test("PATHWAY teaching renderer presents each authored topic as a structured tea
   assert.ok(start >= 0 && end > start, "natural lesson renderer must exist");
   const renderer = engine.slice(start, end);
   assert.ok(renderer.includes("lesson-topic-unit"), "each authored topic should have its own visible section");
-  assert.ok(renderer.includes("<h5>"), "topic headings should be visible and numbered");
-  assert.ok(renderer.includes("Cümle nasıl kurulur?"), "the form should be clearly identified");
-  assert.ok(renderer.includes("Dikkat edilmesi gereken nokta"), "common errors should be clearly identified");
+  assert.ok(renderer.includes("<h5>"), "authored topic headings should remain visible");
+  assert.doesNotMatch(renderer, /<h5>\\s*\\d+\\./, "topic headings must not be mechanically numbered");
+  assert.ok(renderer.includes("lesson-formula-line"), "the authored form should remain visible");
+  assert.ok(renderer.includes("lesson-common-error"), "authored common-error guidance should remain visible");
   for (const windowTitle of ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"]) assert.ok(engine.includes(windowTitle));
 });
 
@@ -113,9 +114,9 @@ test("one shared engine renders all active A1-B2 lessons into the same three app
     if (lesson.id !== "a1-09") {
       const teachingSections = (html.match(/class="lesson-topic-unit"/g) || []).length;
       assert.ok(teachingSections >= 1, lesson.id + " needs a visible topic-specific explanation section");
-      assert.match(html, /<h5>\d+\./, lesson.id + " needs visible, numbered topic headings");
-      assert.ok(html.includes("Cümle nasıl kurulur?") || html.includes("Kullanım ve anlam"), lesson.id + " needs a clearly labelled teaching explanation");
-      assert.doesNotMatch(html, /<h5>\d+\. \d+\./, lesson.id + " must not repeat numbering in authored topic names");
+      assert.match(html, /<h5>[^<]+<\/h5>/, lesson.id + " needs visible, topic-specific headings");
+      assert.ok(html.includes("lesson-formula-line") || html.includes("lesson-context-note"), lesson.id + " needs visible teaching content beyond its opening paragraph");
+      assert.doesNotMatch(html, /<h5>\s*\d+\./, lesson.id + " must not mechanically number topic headings");
       if (lesson.id === "a2-core-05") {
         assert.equal(teachingSections, 5, "Past Continuous must be taught in five clear, topic-specific sections");
         for (const heading of ["Past Continuous ne anlatır?", "Olumlu cüm", "Olumsuz cüm", "When ve while", "Past Simple farkı"]) {

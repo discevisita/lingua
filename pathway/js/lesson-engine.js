@@ -119,12 +119,12 @@ function buildNaturalLessonExplanation(l,units,details,coaching,emphasize){
   const practice=String(unit.t||note[2]||"").trim();
   const parts=[];
   if(teaching)parts.push(...format(teaching,unit).map(part=>"<p>"+part+"</p>"));
-  if(formula)parts.push('<div class="lesson-teaching-detail"><h6>Cümle nasıl kurulur?</h6><p class="formula"><span class="lesson-formula">'+safe(formula)+'</span></p></div>');
-  if(context)parts.push('<div class="lesson-teaching-detail"><h6>Kullanım ve anlam</h6>'+format(context,unit).map(part=>"<p>"+part+"</p>").join("")+'</div>');
-  if(mistake)parts.push('<div class="lesson-teaching-detail"><h6>Dikkat edilmesi gereken nokta</h6>'+format(mistake,unit).map(part=>"<p>"+part+"</p>").join("")+'</div>');
-  if(practice)parts.push('<div class="lesson-teaching-detail"><h6>Kendin dene</h6>'+format(practice,unit).map(part=>"<p>"+part+"</p>").join("")+'</div>');
+  if(formula)parts.push('<p class="formula lesson-formula-line">'+safe(formula)+'</p>');
+  if(context)parts.push(...format(context,unit).map(part=>'<p class="lesson-context-note">'+part+'</p>'));
+  if(mistake)parts.push(...format(mistake,unit).map(part=>'<p class="lesson-common-error">'+part+'</p>'));
+  if(practice)parts.push(...format(practice,unit).map(part=>'<p class="lesson-transfer-prompt">'+part+'</p>'));
   if(parts.length){
-   const heading=topicLabel?'<h5>'+(index+1)+'. '+safe(topicLabel)+'</h5>':'';
+   const heading=topicLabel?'<h5>'+safe(topicLabel)+'</h5>':'';
    sections.push('<section class="lesson-topic-unit">'+heading+parts.join("")+'</section>');
   }
  }
