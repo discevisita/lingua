@@ -205,3 +205,23 @@ test("compressed B2 teaching units are expanded into complete, topic-specific ex
     for (const term of terms) assert.ok(explanation.toLowerCase().includes(term.toLowerCase()), id + " is missing the teaching distinction " + term);
   }
 });
+
+
+test("all active B1 and B2 teaching units have fully developed topic-specific explanations", () => {
+  const { lessons } = loadPathwayData();
+  for (const [level, expectedCount] of [["B1", 17], ["B2", 18]]) {
+    const levelLessons = lessons.filter(lesson => lesson.level === level);
+    assert.equal(levelLessons.length, expectedCount, level + " must retain the complete active curriculum");
+    for (const lesson of levelLessons) {
+      assert.ok(Array.isArray(lesson.units) && lesson.units.length >= 3, lesson.id + " needs its full set of teaching sections");
+      for (const [index, unit] of lesson.units.entries()) {
+        const label = lesson.id + " unit " + (index + 1);
+        assert.ok(String(unit.e || "").trim().length >= 350, label + " needs a developed explanation, not a compressed note");
+        for (const field of ["f", "c", "m", "t"]) {
+          assert.ok(String(unit[field] || "").trim(), label + " is missing its " + field + " teaching element");
+        }
+        assert.ok(Array.isArray(unit.x) && unit.x.length >= 2, label + " needs contextual examples");
+      }
+    }
+  }
+});
