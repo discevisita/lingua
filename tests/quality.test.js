@@ -1440,10 +1440,10 @@ test("A1-1 To Be lesson is first, focused, and teaches states, adjectives, and a
   const lessonData = read("pathway/js/lesson-data.js");
   const lexical = read("shared/data/language-data.js");
   assert.ok(app.includes('const a1TeachingOrder=["a1-09","a1-06"'));
-  const start = app.indexOf('{id:"a1-09"');
-  const end = app.indexOf('},{id:"a2-09"', start);
-  assert.ok(start >= 0 && end > start, "A1-1 To Be lesson should exist");
-  const lesson = app.slice(start, end);
+  const start = lessonData.indexOf('{id:"a1-09"');
+  const end = lessonData.indexOf("\n];", start);
+  assert.ok(start >= 0 && end > start, "A1-1 To Be lesson should exist in the shared lesson registry");
+  const lesson = lessonData.slice(start, end);
   assert.ok(lesson.includes('title:"To Be (Am / Is / Are)"'));
   assert.ok(lesson.includes("To Be hangi durumlarda kullanılır?"));
   assert.ok(lesson.includes("To Be + sıfat: 30 temel durum ve duygu kelimesi"));
@@ -4539,7 +4539,7 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   const app = html.indexOf("./js/app.js");
   assert.ok(registry >= 0 && data > registry && engine > data && app > engine,
     "content registry, single lesson data source, and app runtime must load in order");
-  assert.match(html, /lesson-data\.js\?v=6/);
+  assert.match(html, /lesson-data\.js\?v=8/);
   assert.match(html, /lesson-engine\.js\?v=5/);
   assert.match(html, /app\.js\?v=147/);
 });
