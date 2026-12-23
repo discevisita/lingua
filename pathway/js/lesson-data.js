@@ -654,7 +654,7 @@ lessons.push(
  }
 
  // A1 teaching sequence: establish core sentence patterns before tense contrasts; stable IDs preserve learner progress.
- const a1TeachingOrder=["a1-09","a1-06","a1-11","a1-05","a1-07","a1-10","a1-01","a1-08","a1-15","a1-02","a1-int-02","a1-16","a1-13","a1-12","a1-14","a1-int-01","a1-17","a1-18","a1-04","a1-03"];
+ const a1TeachingOrder=["a1-01"];
  const a2TeachingOrder=["a2-core-01","a2-core-02","a2-core-03","a2-core-04","a2-core-05","a2-core-06","a2-core-07","a2-core-08","a2-core-09","a2-core-10","a2-core-11","a2-core-12","a2-core-13","a2-core-14","a2-core-15","a2-core-16","a2-core-17","a2-core-18","a2-core-19","a2-core-20","a2-core-21","a2-core-22"];
  const a2Rank=new Map(a2TeachingOrder.map((id,index)=>[id,index]));
  const a2Lessons=lessons.filter(l=>l.level==="A2").sort((a,b)=>(a2Rank.get(a.id)??999)-(a2Rank.get(b.id)??999));
