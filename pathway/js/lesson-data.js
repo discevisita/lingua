@@ -1253,6 +1253,11 @@ const a2PastContinuous = a2CoreLessons.find(lesson => lesson.id === "a2-core-05"
 topicDetails["a2-core-05"] = a2PastContinuous.units.map(unit => [unit.e, unit.f, unit.x]);
 topicClarity["a2-core-05"] = a2PastContinuous.units.map(unit => unit.c);
 topicCoaching["a2-core-05"] = a2PastContinuous.units.map(unit => [unit.c, unit.m, ""]);
+/* A1 is retired: remove its lesson records and keyed teaching data before composing the active catalogue. */
+for(let i=lessons.length-1;i>=0;i--){if(lessons[i]?.level==="A1")lessons.splice(i,1);}
+for(const map of [topicDetails,topicCoaching,topicClarity,quizExtension]){
+ for(const id of Object.keys(map)){if(/^a1(?:-|$)/i.test(id))delete map[id];}
+}
 const pathwayContentCatalog=window.PATHWAY_LESSON_CONTENT_API
  ? window.PATHWAY_LESSON_CONTENT_API.composeCatalog(lessons,{topicDetails,topicCoaching,topicClarity,quizExtension})
  : null;
@@ -1312,5 +1317,7 @@ const a1WelcomeLessonContent=Object.freeze({
 });
 
 
-/* Remove A1 lessons from the active PATHWAY catalogue. */
-for(let i=lessons.length-1;i>=0;i--){if(lessons[i]?.level==="A1")lessons.splice(i,1);}
+/* A1 dialogue, listening and four-skill records are not part of the active PATHWAY data store. */
+for(const map of [modelDialogues,listeningPractice,fourSkillData]){
+ for(const id of Object.keys(map)){if(/^a1(?:-|$)/i.test(id))delete map[id];}
+}
