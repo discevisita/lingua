@@ -1267,9 +1267,9 @@ for(let i=lessons.length-1;i>=0;i--){if(lessons[i]?.level==="A1"&&lessons[i]?.id
 for(const map of [topicDetails,topicCoaching,topicClarity,quizExtension,phraseBanks]){
  for(const id of Object.keys(map)){if(/^a1(?:-|$)/i.test(id)&&id!=="a1-01")delete map[id];}
 }
-topicDetails["a1-01"]=[];
-topicCoaching["a1-01"]=[];
-topicClarity["a1-01"]=[];
+topicDetails["a1-01"]=a1ToBeLesson.units.map(unit=>[unit.e,unit.f,[]]);
+topicCoaching["a1-01"]=a1ToBeLesson.units.map(unit=>[unit.c,unit.m,""]);
+topicClarity["a1-01"]=a1ToBeLesson.units.map(unit=>unit.c);
 quizExtension["a1-01"]=[];
 const pathwayContentCatalog=window.PATHWAY_LESSON_CONTENT_API
  ? window.PATHWAY_LESSON_CONTENT_API.composeCatalog(lessons,{topicDetails,topicCoaching,topicClarity,quizExtension})
