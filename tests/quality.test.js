@@ -1368,11 +1368,17 @@ test("A1 and A2 explanations use clear, topic-specific teaching sections", () =>
   assert.ok(a2.includes("I usually take the train."));
   assert.ok(a2.includes("Genellikle trene binerim."));
 
-  const greeting = sandbox.renderA1Greeting({ title: "Selamlaşma ve To Be", topics: [] });
-  assert.ok(greeting.includes('class="teaching-term">Nice to meet you</strong>'));
-  assert.ok(greeting.includes("class=\"teaching-term\">I'm from</strong>"));
-  assert.equal((greeting.match(/lesson-explanation-window/g) || []).length, 1);
-  assert.equal((greeting.match(/lesson-examples-window/g) || []).length, 1);
+  const toBe = sandbox.renderA1Greeting({
+    id: "a1-01", level: "A1", title: "To Be (Am / Is / Are)",
+    topics: ["To Be ne işe yarar?"],
+    units: [{ topic: "To Be ne işe yarar?", e: "To Be kimlik, durum ve konum anlatır. I am happy cümlesinde am özne ile sıfatı bağlar.", f: "I + am + adjective", c: "To Be bir durum bildirir.", m: "I happy yanlıştır; I am happy denir." }],
+    examples: [], quiz: []
+  });
+  assert.ok(toBe.includes('class="teaching-term">To Be</strong>'));
+  assert.ok(toBe.includes("kimlik, durum ve konum anlatır"));
+  assert.equal((toBe.match(/lesson-explanation-window/g) || []).length, 1);
+  assert.equal((toBe.match(/lesson-examples-window/g) || []).length, 1);
+  assert.doesNotMatch(toBe, /sentence-example/, "A1-1 examples window must remain blank");
 });
 
 
