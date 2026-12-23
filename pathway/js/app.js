@@ -225,7 +225,8 @@ function buildA1Lesson01Content(l){
   l,topicDetails,topicCoaching,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
 }
 function buildA1LessonContent(l){
- return buildA1Lesson01Content(l);
+ return window.PATHWAY_LESSON_ENGINE.renderA1Lesson(
+  l,topicDetails,topicCoaching,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
 }
 function buildB1B2LessonContent(l){
  return window.PATHWAY_LESSON_ENGINE.renderB1B2Lesson(
@@ -244,7 +245,7 @@ function openLesson(id){
  const isStandardLevel=isPathwayStandardLevel(l.level);
  const isThreeWindowLesson=isStandardLevel;
  const phraseBank=id==="a1-01"?[]:(phraseBanks[id]||[]);
- const fourSkillHtml=id==="a1-01"?"":buildFourSkillPractice(l);
+ const fourSkillHtml=buildFourSkillPractice(l);
  const dialogues=id==="a1-01"?[]:(modelDialogues[id]||[]);
  const listeningItems=id==="a1-01"?[]:(listeningPractice[id]||[]);
  const listeningHtml=listeningItems.length?'<section class="listening-practice"><h3>Dinleme çalışması</h3>'+listeningItems.map((item,i)=>'<article class="listening-item"><b>Dinleme '+(i+1)+': '+item.title+'</b><div class="listening-transcript" lang="en-US" id="listenTranscript'+i+'">'+item.text+'</div><div class="listening-controls"><button type="button" data-listen-transcript="'+i+'" aria-expanded="true" aria-controls="listenTranscript'+i+'">Metni gizle</button><button type="button" data-listen-play="'+i+'">Dinle</button><button type="button" data-listen-answer="'+i+'" aria-expanded="false" aria-controls="listenAnswer'+i+'">Cevabı göster</button></div><p class="listening-question" lang="en-US">'+item.question+'</p><p class="listening-answer" lang="en-US" id="listenAnswer'+i+'" hidden>Kontrol: '+item.answer+'</p></article>').join("")+'</section>':"";
