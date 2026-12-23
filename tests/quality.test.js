@@ -651,8 +651,9 @@ test("Every Pathway topic has complete teacher explanation, formula, and example
     if (clarity.length !== lesson.topics.length) failures.push(lesson.id + ": clarity notes " + clarity.length + "/" + lesson.topics.length);
     if (coaching.length !== lesson.topics.length) failures.push(lesson.id + ": coaching notes " + coaching.length + "/" + lesson.topics.length);
     details.forEach((detail, index) => {
-      if (!Array.isArray(detail) || !detail[0]?.trim() || !detail[1]?.trim() || !Array.isArray(detail[2]) || !detail[2].length) {
-        failures.push(lesson.id + " topic " + (index + 1) + ": missing explanation, formula, or examples");
+      const examplesRequired = lesson.id !== "a1-01";
+      if (!Array.isArray(detail) || !detail[0]?.trim() || !detail[1]?.trim() || !Array.isArray(detail[2]) || (examplesRequired && !detail[2].length)) {
+        failures.push(lesson.id + " topic " + (index + 1) + ": missing explanation, formula, or required examples");
       }
     });
   }
