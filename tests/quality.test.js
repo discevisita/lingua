@@ -1456,7 +1456,7 @@ test("A1-1 To Be lesson is first, focused, and teaches states, adjectives, and a
   assert.ok(app.includes('"a1-09":{\nreading:'));
   assert.ok(app.includes("Where is Maya from?") && app.includes("How old is Maya?"));
   assert.ok(lexical.includes('"front":"how old are you?"'));
-  assert.ok(lexical.includes('"front":"i\\u0027m ... years old"'));
+  assert.ok(lexical.includes('"front":"i\'m ... years old"'));
   for (const phrase of ['"front":"good morning"', '"front":"good afternoon"', '"front":"good evening"', '"front":"nice to meet you"', '"front":"what\'s your name?"', '"front":"see you later"']) {
     assert.ok(lexical.includes(phrase), "Lexis should include " + phrase);
   }
