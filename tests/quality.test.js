@@ -601,7 +601,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   assert.equal(a1UnitLessonIds.length, 20, "A1 units should contain exactly twenty lesson placements");
   assert.equal(new Set(a1UnitLessonIds).size, 20, "A1 unit map must not repeat lesson IDs");
   const seen = new Set();
-  assert.deepEqual(data.lessons.filter(lesson => lesson.level === "A1").map(lesson => lesson.id), ["a1-01"], "only A1-1 To Be should remain active");
+  assert.deepEqual(Array.from(data.lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-01"], "only A1-1 To Be should remain active");
   for (const level of ["A1", "A2", "B1", "B2"]) {
     const group = data.lessons.filter((lesson) => lesson.level === level);
     assert.equal(group.length, expectedCounts[level], level + " lesson count changed; review the curriculum before updating this guard");
@@ -2629,7 +2629,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.units.length >= 1 && lesson.topics.length === 1 && lesson.topics[0] === lesson.title));
   assert.ok(b1Lessons.every(lesson => lesson.quiz.length >= 2 && lesson.examples.length >= 3));
   assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
-  assert.match(app, /const levelOrder=\["A2","B1","B2"\]/);
+  assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(/\.\/js\/app\.js\?v=\d+/.test(html));
