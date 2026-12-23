@@ -19,37 +19,43 @@ function loadPathwayData() {
   const apiSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-content.js"), "utf8");
   const dataSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-data.js"), "utf8");
   vm.runInNewContext(apiSource, sandbox, { timeout: 5000 });
-  vm.runInNewContext(dataSource + "\n;globalThis.__pathwayAudit = { lessons, topicDetails, topicCoaching, topicClarity, quizExtension, fourSkillData, modelDialogues, listeningPractice, phraseBanks, a1WelcomeLessonContent };", sandbox, { timeout: 15000 });
+  vm.runInNewContext(dataSource + "\n;globalThis.__pathwayAudit = { lessons, topicDetails, topicCoaching, topicClarity, quizExtension, fourSkillData, modelDialogues, listeningPractice, phraseBanks };", sandbox, { timeout: 15000 });
   return { ...sandbox.__pathwayAudit, api: window.PATHWAY_LESSON_CONTENT_API };
 }
 
 test("all active PATHWAY lesson content is owned by the single lesson-data source", () => {
   const app = fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
   const data = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-data.js"), "utf8");
-  for (const declaration of ["const lessons=", "const topicDetails=", "const topicCoaching=", "const topicClarity=", "const quizExtension=", "let modelDialogues", "const a1WelcomeLessonContent="]) {
+  for (const declaration of ["const lessons=", "const topicDetails=", "const topicCoaching=", "const topicClarity=", "const quizExtension=", "let modelDialogues"]) {
     assert.ok(data.includes(declaration), "lesson-data.js must own " + declaration);
     assert.ok(!app.includes(declaration), "app.js must not duplicate " + declaration);
   }
-  assert.ok(data.includes("const a1WelcomeLessonContent="));
+  assert.ok(data.includes('title:"To Be (Am / Is / Are)"'), "lesson-data.js must own the A1-1 To Be lesson");
   assert.ok(!app.includes("İlk kez tanışırken konuşmayı kısa bir selamla başlatırsın."));
   assert.ok(data.includes('modelDialogues["a1-17"]'));
   assert.ok(data.includes('listeningPractice["a1-17"]'));
   assert.ok(!app.includes('modelDialogues["a1-17"]'));
 });
 
-test("every active A2-B2 lesson has a natural explanation, translated examples, and a valid final test", () => {
+test("active PATHWAY lessons have level-specific explanations, with A1-1 windows left empty", () => {
   const { lessons, topicDetails, topicCoaching, quizExtension } = loadPathwayData();
   assert.ok(lessons.length >= 50, "expected the full PATHWAY course catalogue");
   const ids = lessons.map(lesson => lesson.id);
   assert.equal(new Set(ids).size, ids.length, "lesson IDs must be unique");
-  assert.deepEqual([...new Set(lessons.map(lesson => lesson.level))].sort(), ["A2", "B1", "B2"]);
-  assert.equal(lessons.some(lesson => lesson.level === "A1"), false, "retired A1 lessons must not remain in the active catalogue");
+  assert.deepEqual([...new Set(lessons.map(lesson => lesson.level))].sort(), ["A1", "A2", "B1", "B2"]);
+  assert.deepEqual(lessons.filter(lesson => lesson.level === "A1").map(lesson => lesson.id), ["a1-01"]);
 
   const missing = [];
   const shortExplanations = [];
   const weakExamples = [];
   const weakTests = [];
   for (const lesson of lessons) {
+    if (lesson.id === "a1-01") {
+      assert.ok(lesson.units.length >= 5, "A1-1 needs a complete To Be explanation");
+      assert.equal(lesson.examples.length, 0, "A1-1 examples are intentionally reserved for later");
+      assert.equal(lesson.quiz.length, 0, "A1-1 test is intentionally reserved for later");
+      continue;
+    }
     const units = Array.isArray(lesson.units) ? lesson.units : [];
     const details = Array.isArray(topicDetails[lesson.id]) ? topicDetails[lesson.id] : [];
     const prose = [
@@ -93,7 +99,7 @@ test("PATHWAY teaching renderer presents each authored topic as a structured tea
 });
 
 test("one shared engine renders all active A2-B2 lessons into the same three approved windows", () => {
-  const { lessons, topicDetails, topicCoaching, quizExtension, a1WelcomeLessonContent } = loadPathwayData();
+  const { lessons, topicDetails, topicCoaching, quizExtension } = loadPathwayData();
   const window = {};
   const engineSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-engine.js"), "utf8");
   vm.runInNewContext(engineSource, { window, Object, Array, String, Number, Set, RegExp }, { timeout: 5000 });
@@ -139,10 +145,14 @@ test("one shared engine renders all active A2-B2 lessons into the same three app
   assert.deepEqual([...renderedLevels].sort(), ["A2", "B1", "B2"]);
 });
 
-test("retired A1 lessons are excluded from the active PATHWAY catalogue", () => {
+test("only A1-1 To Be is active and its examples and test are blank", () => {
   const { lessons } = loadPathwayData();
   const a1 = lessons.filter(lesson => lesson.level === "A1");
-  assert.equal(a1.length, 0, "A1 lesson records must not remain in the active catalogue");
+  assert.equal(a1.length, 1, "only one A1 lesson is active");
+  assert.equal(a1[0].id, "a1-01");
+  assert.equal(a1[0].title, "To Be (Am / Is / Are)");
+  assert.equal(a1[0].examples.length, 0);
+  assert.equal(a1[0].quiz.length, 0);
 });
 
 
