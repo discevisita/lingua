@@ -43,7 +43,7 @@ test("active PATHWAY lessons have level-specific explanations, with A1-1 windows
   const ids = lessons.map(lesson => lesson.id);
   assert.equal(new Set(ids).size, ids.length, "lesson IDs must be unique");
   assert.deepEqual([...new Set(lessons.map(lesson => lesson.level))].sort(), ["A1", "A2", "B1", "B2"]);
-  assert.deepEqual(lessons.filter(lesson => lesson.level === "A1").map(lesson => lesson.id), ["a1-01"]);
+  assert.deepEqual(Array.from(lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-01"]);
 
   const missing = [];
   const shortExplanations = [];
