@@ -164,13 +164,17 @@ test("shared learning store isolates modules, clones values, and migrates legacy
   assert.equal(db.version, 1);
   assert.equal(db.setModule("lexis", { known: [1, 2] }), true);
   assert.equal(db.setModule("context", { readDone: [3] }), true);
-  assert.equal(db.setModule("pathway", { "a1-01": { completed: true } }), true);
+  assert.equal(db.setModule("pathway", {
+    "a1-01": { completed: true },
+    "a2-01": { completed: true }
+  }), true);
 
   const lexisCopy = db.getModule("lexis");
   lexisCopy.known.push(99);
   assert.deepEqual(Array.from(db.getModule("lexis").known), [1, 2]);
   assert.deepEqual(Array.from(db.getSnapshot().modules.context.readDone), [3]);
-  assert.equal(db.getSnapshot().modules.pathway["a1-01"].completed, true);
+  assert.equal(db.getSnapshot().modules.pathway["a1-01"], undefined, "A1 PATHWAY progress must be purged");
+  assert.equal(db.getSnapshot().modules.pathway["a2-01"].completed, true, "A2 progress must be preserved");
 
   values.clear();
   values.set("coach-state", JSON.stringify({ readDone: [1, 4] }));
@@ -178,6 +182,16 @@ test("shared learning store isolates modules, clones values, and migrates legacy
   assert.deepEqual(Array.from(migrated.readDone), [1, 4]);
   assert.ok(values.has("coach-state"), "migration must preserve the legacy source key");
   assert.deepEqual(JSON.parse(values.get(db.storageKey)).modules.context.readDone, [1, 4]);
+
+  values.clear();
+  values.set("pathway_progress_v1", JSON.stringify({
+    "a1-09": { completed: true },
+    "a2-core-01": { completed: true }
+  }));
+  const migratedPathway = db.getModule("pathway");
+  assert.equal(migratedPathway["a1-09"], undefined, "legacy A1 progress must be purged during migration");
+  assert.equal(migratedPathway["a2-core-01"].completed, true, "legacy A2 progress must survive migration");
+  assert.equal(JSON.parse(values.get("pathway_progress_v1"))["a1-09"], undefined, "legacy backup must not retain A1 progress");
   assert.equal(db.setModule("", {}), false);
   assert.equal(db.setModule("unknown", {}), false);
   assert.equal(db.setModule("lexis", []), false);
