@@ -61,7 +61,7 @@ test("Pathway loads the engine before app.js and includes it in the service-work
   const html = fs.readFileSync(path.join(__dirname, "../pathway/index.html"), "utf8");
   const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
   const app = fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
-  assert.ok(html.indexOf("./js/lesson-engine.js?v=5") > html.indexOf("./js/lesson-data.js?v=8"));
+  assert.ok(html.indexOf("./js/lesson-engine.js?v=6") > html.indexOf("./js/lesson-data.js?v=9"));
   assert.ok(html.indexOf("./js/app.js?v=151") > html.indexOf("./js/lesson-engine.js?v=5"));
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=5"));
   assert.ok(sw.includes("./pathway/js/lesson-data.js?v=8"));
