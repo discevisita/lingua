@@ -225,6 +225,10 @@ function buildA1Lesson01Content(l){
   l,a1WelcomeLessonContent,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
 }
 function buildA1LessonContent(l){
+ if(l.id==="a1-09"){
+  return window.PATHWAY_LESSON_ENGINE.renderA1WelcomeLesson(
+   l,a1WelcomeLessonContent,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
+ }
  return window.PATHWAY_LESSON_ENGINE.renderA1Lesson(
   l,topicDetails,topicCoaching,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
 }
