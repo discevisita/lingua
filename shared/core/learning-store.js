@@ -21,13 +21,44 @@
     return value !== null && typeof value === "object" && !Array.isArray(value);
   }
 
+  function stripA1PathwayProgress(value) {
+    if (!isRecord(value)) return { value, changed: false };
+    const cleaned = {};
+    let changed = false;
+    for (const [key, entry] of Object.entries(value)) {
+      if (/^a1(?:-|$)/i.test(key)) changed = true;
+      else cleaned[key] = entry;
+    }
+    return { value: cleaned, changed };
+  }
+
+  function cleanLegacyPathwayBackup() {
+    try {
+      const raw = localStorage.getItem("pathway_progress_v1");
+      if (raw == null) return;
+      const legacy = JSON.parse(raw);
+      const result = stripA1PathwayProgress(legacy);
+      if (result.changed) localStorage.setItem("pathway_progress_v1", JSON.stringify(result.value));
+    } catch (error) {}
+  }
+
   function readDatabase() {
     try {
       const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (isRecord(value) && value.version === 1 && isRecord(value.modules)) {
+        cleanLegacyPathwayBackup();
+        if (isRecord(value.modules.pathway)) {
+          const cleaned = stripA1PathwayProgress(value.modules.pathway);
+          if (cleaned.changed) {
+            value.modules.pathway = cleaned.value;
+            value.updatedAt = new Date().toISOString();
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); } catch (error) {}
+          }
+        }
         return value;
       }
     } catch (error) {}
+    cleanLegacyPathwayBackup();
     return { version: 1, modules: {}, updatedAt: null };
   }
 
@@ -47,8 +78,14 @@
         const legacyValue = JSON.parse(raw);
         if (!isRecord(legacyValue)) continue;
 
-        db.modules[name] = legacyValue;
+        const migratedValue = name === "pathway"
+          ? stripA1PathwayProgress(legacyValue).value
+          : legacyValue;
+        db.modules[name] = migratedValue;
         db.updatedAt = new Date().toISOString();
+        if (name === "pathway") {
+          try { localStorage.setItem(key, JSON.stringify(migratedValue)); } catch (error) {}
+        }
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
         } catch (error) {
@@ -64,7 +101,13 @@
     if (!MODULES.has(name) || !isRecord(value)) return false;
     try {
       const db = readDatabase();
-      db.modules[name] = clone(value);
+      const nextValue = name === "pathway"
+        ? stripA1PathwayProgress(value).value
+        : value;
+      db.modules[name] = clone(nextValue);
+      if (name === "pathway") {
+        try { localStorage.setItem("pathway_progress_v1", JSON.stringify(nextValue)); } catch (error) {}
+      }
       db.updatedAt = new Date().toISOString();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       return true;
