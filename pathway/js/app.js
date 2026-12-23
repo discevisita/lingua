@@ -54,7 +54,7 @@ function renderCourses(){
  const grid=$("courseGrid");
  grid.scrollTop=0;
  syncPathwayViewState();
- const levelOrder=["A1","A2","B1","B2"];
+ const levelOrder=["A2","B1","B2"];
  
  
  if(selectedTenseLibrary){
