@@ -3537,7 +3537,7 @@ test("B1 explains Past Perfect reference points and distinct passive layers", ()
 
 
 test("A1-A2-B1 topic coverage explicitly teaches listed words, forms and examples", () => {
-  const app = read("pathway/js/app.js");
+  const app = read("pathway/js/app.js") + read("pathway/js/lesson-data.js");
   const required = [
     "hate ise 'nefret etmek' anlamındadır",
     "I hate cold coffee.",
