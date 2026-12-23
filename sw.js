@@ -1,15 +1,15 @@
-const CACHE='lingua-platform-v399';
+const CACHE='lingua-platform-v400';
 const ON_DEMAND_ASSETS=new Set([
   './css/theme.css?v=60','./css/desktop-adaptation.css?v=30','./css/desktop-adaptation.css?v=14','./css/desktop-adaptation.css?v=11','./css/desktop-adaptation.css?v=10','./css/desktop-adaptation.css?v=9',
   './shared/data/language-data.js?v=47','./shared/data/english-club-tv-vocabulary.js?v=1','./shared/data/lexis-filter-taxonomy.js?v=2',
   './shared/data/lexis-filter-metadata.js?v=4','./shared/data/lexis-stage2-metadata.js?v=1',
   './shared/data/lexis-stage2-content.js?v=1','./shared/data/lexis-pos-audit.js?v=3',
-  './shared/data/lexis-context-examples.js?v=4','./shared/core/learning-store.js?v=3',
+  './shared/data/lexis-context-examples.js?v=4','./shared/core/learning-store.js?v=4',
   './shared/core/american-speech.js?v=3','./shared/core/teaching-method.js?v=2',
   './lexis/css/app.css?v=26','./lexis/js/app.js?v=49',
   './context/css/app.css?v=23','./context/css/stories-desktop.css?v=6',
   './context/js/app.js?v=25','./context/stories.js?v=56',
-  './pathway/css/app-current.css?v=42','./pathway/js/lesson-content.js?v=3','./pathway/js/lesson-data.js?v=8','./pathway/js/lesson-engine.js?v=5','./pathway/js/app.js?v=150'
+  './pathway/css/app-current.css?v=42','./pathway/js/lesson-content.js?v=3','./pathway/js/lesson-data.js?v=9','./pathway/js/lesson-engine.js?v=6','./pathway/js/app.js?v=151'
 ]);
 
 const SHELL=[
