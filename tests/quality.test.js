@@ -1464,7 +1464,7 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
 test("A1-1 is the active To Be lesson and intentionally contains only its teaching window", () => {
   const app = read("pathway/js/app.js");
   const lessonData = read("pathway/js/lesson-data.js");
-  assert.ok(app.includes('const a1TeachingOrder=["a1-01"]'));
+  assert.ok(lessonData.includes('const a1TeachingOrder=["a1-01"]'));
   assert.ok(app.includes('const levelOrder=["A1","A2","B1","B2"]'));
   assert.ok(lessonData.includes('"title":"To Be (Am / Is / Are)"'));
   for (const topic of ["To Be ne işe yarar?", "Özneye göre am / is / are seçimi", "Olumsuz cümle: am not / isn't / aren't", "Soru cümlesi ve kısa cevaplar", "To Be ile normal fiillerin farkı"]) {
