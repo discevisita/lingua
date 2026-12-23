@@ -1441,9 +1441,9 @@ test("A1-1 To Be lesson is first, focused, and teaches states, adjectives, and a
   const lexical = read("shared/data/language-data.js");
   assert.ok(app.includes('const a1TeachingOrder=["a1-09","a1-06"'));
   const start = lessonData.indexOf('{id:"a1-09"');
-  const end = lessonData.indexOf("\n];", start);
+  const end = lessonData.indexOf("}];", start);
   assert.ok(start >= 0 && end > start, "A1-1 To Be lesson should exist in the shared lesson registry");
-  const lesson = lessonData.slice(start, end);
+  const lesson = lessonData.slice(start, end + 1);
   assert.ok(lesson.includes('title:"To Be (Am / Is / Are)"'));
   assert.ok(lesson.includes("To Be hangi durumlarda kullanılır?"));
   assert.ok(lesson.includes("To Be + sıfat: 30 temel durum ve duygu kelimesi"));
