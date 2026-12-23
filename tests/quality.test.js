@@ -209,8 +209,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v392'/);
-  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=6"), "service worker must cache the same PATHWAY lesson-data version as the page");
+  assert.match(sw, /const CACHE='lingua-platform-v393'/);
+  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=7"), "service worker must cache the same PATHWAY lesson-data version as the page");
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=5"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
   assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
@@ -1435,26 +1435,32 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
 });
 
 
-test("A1-1 greeting lesson is first, focused, and has its own communicative practice", () => {
+test("A1-1 To Be lesson is first, focused, and teaches states, adjectives, and action-verb contrast", () => {
   const app = read("pathway/js/app.js");
+  const lessonData = read("pathway/js/lesson-data.js");
   const lexical = read("shared/data/language-data.js");
   assert.ok(app.includes('const a1TeachingOrder=["a1-09","a1-06"'));
   const start = app.indexOf('{id:"a1-09"');
-  const end = app.indexOf('\n{id:"', start + 5);
-  assert.ok(start >= 0 && end > start, "A1-1 greeting lesson should exist");
+  const end = app.indexOf('},{id:"a2-09"', start);
+  assert.ok(start >= 0 && end > start, "A1-1 To Be lesson should exist");
   const lesson = app.slice(start, end);
-  assert.ok(lesson.includes('title:"Selamlaşma, tanışma ve To Be"'));
-  assert.ok(lesson.includes("I am / You are / He is: olumlu cümle"));
-  assert.ok(lesson.includes("To Be ile olumsuz cümle"));
+  assert.ok(lesson.includes('title:"To Be (Am / Is / Are)"'));
+  assert.ok(lesson.includes("To Be hangi durumlarda kullanılır?"));
+  assert.ok(lesson.includes("To Be + sıfat: 30 temel durum ve duygu kelimesi"));
+  assert.ok(lesson.includes("To Be ile normal fiilin farkı"));
+  assert.equal((lesson.match(/"q":/g) || []).length, 15, "To Be lesson should have fifteen assessment questions");
+  for (const word of ["Happy", "Sad", "Angry", "Tired", "Excited", "Bored", "Worried", "Afraid", "Scared", "Nervous", "Relaxed", "Surprised", "Upset", "Lonely", "Proud", "Hungry", "Thirsty", "Sick", "Ill", "Healthy", "Weak", "Strong", "Sleepy", "Awake", "Exhausted", "Cold", "Hot", "Busy", "Free", "Dizzy"]) {
+    assert.ok(lessonData.includes(word), "To Be lesson should teach the adjective: " + word);
+  }
+  assert.ok(lessonData.includes("I am work") && lessonData.includes("I work every day"), "the lesson must contrast To Be with a normal action verb");
   assert.ok(app.includes('"a1-09":{\nreading:'));
   assert.ok(app.includes("Where is Maya from?") && app.includes("How old is Maya?"));
   assert.ok(lexical.includes('"front":"how old are you?"'));
-  assert.ok(lexical.includes('"front":"i\u0027m ... years old"'));
-  for (const phrase of ['"front":"good morning"', '"front":"good afternoon"', '"front":"good evening"', '"front":"nice to meet you"', "\"front\":\"what's your name?\"", '"front":"see you later"']) {
+  assert.ok(lexical.includes('"front":"i\\u0027m ... years old"'));
+  for (const phrase of ['"front":"good morning"', '"front":"good afternoon"', '"front":"good evening"', '"front":"nice to meet you"', '"front":"what\'s your name?"', '"front":"see you later"']) {
     assert.ok(lexical.includes(phrase), "Lexis should include " + phrase);
   }
 });
-
 test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed three-stage format", () => {
   const source = read("pathway/js/app.js");
   const dataStart = source.indexOf("const a2CoreLessons=") + "const a2CoreLessons=".length;
