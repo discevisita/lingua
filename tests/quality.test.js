@@ -223,7 +223,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v394'/);
+  assert.match(sw, /const CACHE='lingua-platform-v398'/);
   assert.ok(sw.includes("./pathway/js/lesson-data.js?v=8"), "service worker must cache the same PATHWAY lesson-data version as the page");
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=5"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
@@ -586,7 +586,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 20, A2: 22, B1: 17, B2: 18 };
+  const expectedCounts = { A2: 22, B1: 17, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -596,7 +596,8 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   assert.equal(a1UnitLessonIds.length, 20, "A1 units should contain exactly twenty lesson placements");
   assert.equal(new Set(a1UnitLessonIds).size, 20, "A1 unit map must not repeat lesson IDs");
   const seen = new Set();
-  for (const level of ["A1", "A2", "B1", "B2"]) {
+  assert.equal(data.lessons.some(lesson => lesson.level === "A1"), false, "retired A1 lessons must not remain in the active data catalogue");
+  for (const level of ["A2", "B1", "B2"]) {
     const group = data.lessons.filter((lesson) => lesson.level === level);
     assert.equal(group.length, expectedCounts[level], level + " lesson count changed; review the curriculum before updating this guard");
     const order = data[level.toLowerCase() + "TeachingOrder"];
@@ -613,14 +614,14 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       ...(["A2", "B1"].includes(lesson.level) && Array.isArray(lesson.review) ? lesson.review : []),
       ...(Array.isArray(data.quizExtension[lesson.id]) ? data.quizExtension[lesson.id] : [])
     ];
-    if (["A1", "A2", "B1"].includes(lesson.level)) assert.ok(questions.length >= 15, lesson.id + " needs at least 15 active assessment questions");
+    if (["A2", "B1"].includes(lesson.level)) assert.ok(questions.length >= 15, lesson.id + " needs at least 15 active assessment questions");
     for (const [index, question] of questions.entries()) {
       assert.ok(question.q && Array.isArray(question.opts) && question.opts.length >= 2, lesson.id + " Q" + (index + 1) + " has incomplete question data");
       assert.ok(Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length, lesson.id + " Q" + (index + 1) + " has an invalid answer key");
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 77, "unexpected total lesson count; review all CEFR levels");
+  assert.equal(data.lessons.length, 57, "unexpected active lesson count after A1 retirement");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
@@ -2404,7 +2405,7 @@ test("A1 four-skill renderer keeps Reading and Listening separate and hides List
   assert.match(renderer, /data-reading-listening-text hidden/);
   assert.match(renderer, /data-skill-answer/);
   assert.match(source, /const fourSkillHtml=buildFourSkillPractice\(l\);/);
-  assert.ok(source.includes('const lessonContent = l.id === "a1-09" ? buildA1Lesson01Content(l) : buildA1LessonContent(l);'));
+  assert.ok(!source.includes('const lessonContent = l.id === "a1-09" ? buildA1Lesson01Content(l) : buildA1LessonContent(l);'), "retired A1 special route must not be used by the active lesson renderer");
   assert.ok(source.includes('$("lessonTopicContent").innerHTML = lessonContent;'), "A1/A2 lesson content must not append extra skill-practice windows");
   assert.ok(!source.includes('$("lessonTopicContent").innerHTML = lessonContent + (l.level === "A1" ? fourSkillHtml : "");'));
 });
@@ -2631,7 +2632,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.units.length >= 1 && lesson.topics.length === 1 && lesson.topics[0] === lesson.title));
   assert.ok(b1Lessons.every(lesson => lesson.quiz.length >= 2 && lesson.examples.length >= 3));
   assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
-  assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
+  assert.match(app, /const levelOrder=\["A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(/\.\/js\/app\.js\?v=\d+/.test(html));
