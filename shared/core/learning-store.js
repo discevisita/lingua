@@ -26,7 +26,7 @@
     const cleaned = {};
     let changed = false;
     for (const [key, entry] of Object.entries(value)) {
-      if (/^a1(?:-|$)/i.test(key)) changed = true;
+      if (/^a1(?:-|$)/i.test(key) && key.toLowerCase() !== "a1-01") changed = true;
       else cleaned[key] = entry;
     }
     return { value: cleaned, changed };
