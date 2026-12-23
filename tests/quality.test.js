@@ -209,8 +209,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v392'/);
-  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=6"), "service worker must cache the same PATHWAY lesson-data version as the page");
+  assert.match(sw, /const CACHE='lingua-platform-v393'/);
+  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=7"), "service worker must cache the same PATHWAY lesson-data version as the page");
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=5"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
   assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
