@@ -54,7 +54,7 @@ function renderCourses(){
  const grid=$("courseGrid");
  grid.scrollTop=0;
  syncPathwayViewState();
- const levelOrder=["A2","B1","B2"];
+ const levelOrder=["A1","A2","B1","B2"];
  
  
  if(selectedTenseLibrary){
@@ -221,14 +221,10 @@ function buildAssessmentWindow(questions,selectedAnswers,hasNextLesson){
   questions,selectedAnswers,hasNextLesson,PATHWAY_LESSON_WINDOWS[2]);
 }
 function buildA1Lesson01Content(l){
- return window.PATHWAY_LESSON_ENGINE.renderA1WelcomeLesson(
-  l,a1WelcomeLessonContent,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
+ return window.PATHWAY_LESSON_ENGINE.renderA1Lesson(
+  l,topicDetails,topicCoaching,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
 }
 function buildA1LessonContent(l){
- if(l.id==="a1-09"){
-  return window.PATHWAY_LESSON_ENGINE.renderA1WelcomeLesson(
-   l,a1WelcomeLessonContent,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
- }
  return window.PATHWAY_LESSON_ENGINE.renderA1Lesson(
   l,topicDetails,topicCoaching,highlightTeachingTerms,PATHWAY_LESSON_WINDOWS);
 }
@@ -248,10 +244,10 @@ function openLesson(id){
   const lessonQuiz=[...baseQuiz,...buildSupplementalQuiz(l,baseQuiz.length)];
  const isStandardLevel=isPathwayStandardLevel(l.level);
  const isThreeWindowLesson=isStandardLevel;
- const phraseBank=id==="a1-09"?[]:(phraseBanks[id]||[]);
+ const phraseBank=id==="a1-01"?[]:(phraseBanks[id]||[]);
  const fourSkillHtml=buildFourSkillPractice(l);
- const dialogues=id==="a1-09"?[]:(modelDialogues[id]||[]);
- const listeningItems=id==="a1-09"?[]:(listeningPractice[id]||[]);
+ const dialogues=id==="a1-01"?[]:(modelDialogues[id]||[]);
+ const listeningItems=id==="a1-01"?[]:(listeningPractice[id]||[]);
  const listeningHtml=listeningItems.length?'<section class="listening-practice"><h3>Dinleme çalışması</h3>'+listeningItems.map((item,i)=>'<article class="listening-item"><b>Dinleme '+(i+1)+': '+item.title+'</b><div class="listening-transcript" lang="en-US" id="listenTranscript'+i+'">'+item.text+'</div><div class="listening-controls"><button type="button" data-listen-transcript="'+i+'" aria-expanded="true" aria-controls="listenTranscript'+i+'">Metni gizle</button><button type="button" data-listen-play="'+i+'">Dinle</button><button type="button" data-listen-answer="'+i+'" aria-expanded="false" aria-controls="listenAnswer'+i+'">Cevabı göster</button></div><p class="listening-question" lang="en-US">'+item.question+'</p><p class="listening-answer" lang="en-US" id="listenAnswer'+i+'" hidden>Kontrol: '+item.answer+'</p></article>').join("")+'</section>':"";
  const dialogueSpeechText=value=>{const text=String(value||"");const colon=text.indexOf(":");return colon>=0&&colon<32?text.slice(colon+1).trim():text.trim();};
  const dialogueHtml=dialogues.length

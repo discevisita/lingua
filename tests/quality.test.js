@@ -166,6 +166,7 @@ test("shared learning store isolates modules, clones values, and migrates legacy
   assert.equal(db.setModule("context", { readDone: [3] }), true);
   assert.equal(db.setModule("pathway", {
     "a1-01": { completed: true },
+    "a1-09": { completed: true },
     "a2-01": { completed: true }
   }), true);
 
@@ -173,7 +174,8 @@ test("shared learning store isolates modules, clones values, and migrates legacy
   lexisCopy.known.push(99);
   assert.deepEqual(Array.from(db.getModule("lexis").known), [1, 2]);
   assert.deepEqual(Array.from(db.getSnapshot().modules.context.readDone), [3]);
-  assert.equal(db.getSnapshot().modules.pathway["a1-01"], undefined, "A1 PATHWAY progress must be purged");
+  assert.equal(db.getSnapshot().modules.pathway["a1-01"].completed, true, "active A1-1 progress must be preserved");
+  assert.equal(db.getSnapshot().modules.pathway["a1-09"], undefined, "retired A1 progress must be purged");
   assert.equal(db.getSnapshot().modules.pathway["a2-01"].completed, true, "A2 progress must be preserved");
 
   values.clear();
@@ -185,13 +187,16 @@ test("shared learning store isolates modules, clones values, and migrates legacy
 
   values.clear();
   values.set("pathway_progress_v1", JSON.stringify({
+    "a1-01": { started: true },
     "a1-09": { completed: true },
     "a2-core-01": { completed: true }
   }));
   const migratedPathway = db.getModule("pathway");
-  assert.equal(migratedPathway["a1-09"], undefined, "legacy A1 progress must be purged during migration");
+  assert.equal(migratedPathway["a1-01"].started, true, "active A1-1 progress must survive migration");
+  assert.equal(migratedPathway["a1-09"], undefined, "retired A1 progress must be purged during migration");
   assert.equal(migratedPathway["a2-core-01"].completed, true, "legacy A2 progress must survive migration");
-  assert.equal(JSON.parse(values.get("pathway_progress_v1"))["a1-09"], undefined, "legacy backup must not retain A1 progress");
+  assert.equal(JSON.parse(values.get("pathway_progress_v1"))["a1-01"].started, true, "legacy backup must preserve A1-1 progress");
+  assert.equal(JSON.parse(values.get("pathway_progress_v1"))["a1-09"], undefined, "legacy backup must not retain retired A1 progress");
   assert.equal(db.setModule("", {}), false);
   assert.equal(db.setModule("unknown", {}), false);
   assert.equal(db.setModule("lexis", []), false);
@@ -223,9 +228,9 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v399'/);
-  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=8"), "service worker must cache the same PATHWAY lesson-data version as the page");
-  assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=5"), "service worker must cache the current PATHWAY lesson engine");
+  assert.match(sw, /const CACHE='lingua-platform-v400'/);
+  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=9"), "service worker must cache the same PATHWAY lesson-data version as the page");
+  assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=6"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
   assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
   assert.ok(sw.includes("./shared/core/teaching-method.js?v=2"));
@@ -333,7 +338,7 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
   ]) assert.ok(standard.includes(requirement), "A1 quality standard is missing: " + requirement);
   assert.match(curriculum, /A1 quality gate — normative standard/);
   assert.match(curriculum, /exactly three sibling windows/);
-  assert.match(curriculum, /77 lesson records/);
+  assert.match(curriculum, /58 active PATHWAY lesson records/);
   assert.doesNotMatch(curriculum, /A2 work is blocked/);
   const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "A1 teaching order must be explicit");
@@ -355,9 +360,9 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
     counts[level] = ids.length;
   }
-  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 17, b2: 18 });
-  assert.match(curriculum, /77 active lesson records/);
-  assert.match(curriculum, /20 A1, 22 A2, 17 B1 and 18 B2/);
+  assert.deepEqual(counts, { a1: 1, a2: 22, b1: 17, b2: 18 });
+  assert.match(curriculum, /58 active PATHWAY lesson records/);
+  assert.match(curriculum, /1 A1, 22 A2, 17 B1 and 18 B2/);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
@@ -428,7 +433,7 @@ test("all modules load the same canonical content and progress stores", () => {
   const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
   for (const [index, page] of pages.entries()) {
     assert.match(page, /language-data\.js\?v=47/, "module " + index + " must load the shared language payload");
-    assert.match(page, /learning-store\.js\?v=3/, "module " + index + " must load the shared progress store");
+    assert.match(page, /learning-store\.js\?v=4/, "module " + index + " must load the shared progress store");
   }
   assert.ok(read("pathway/index.html").match(/app\.js\?v=\d+/));
 });
@@ -546,7 +551,7 @@ test("Pathway lesson assessments have valid, unambiguous questions and answer ke
     if (new Set(promptKeys).size !== promptKeys.length) failures.push(lesson.id + ": duplicate assessment prompts");
     const normalizedPromptKeys = promptKeys.map(prompt => prompt.replace(/^tekrar:\s*/, ""));
     if (new Set(normalizedPromptKeys).size !== normalizedPromptKeys.length) failures.push(lesson.id + ": repeated prompts hidden by a review prefix");
-    if (["A1", "A2", "B1"].includes(lesson.level) && questions.length < 15) failures.push(lesson.id + ": fewer than 15 active assessment questions for " + lesson.level);
+    if (["A1", "A2", "B1"].includes(lesson.level) && lesson.id !== "a1-01" && questions.length < 15) failures.push(lesson.id + ": fewer than 15 active assessment questions for " + lesson.level);
     questions.forEach((q, index) => {
       const options = q && q.opts;
       if (!q || typeof q.q !== "string" || !q.q.trim()) failures.push(lesson.id + " Q" + (index + 1) + ": missing prompt");
@@ -586,7 +591,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A2: 22, B1: 17, B2: 18 };
+  const expectedCounts = { A1: 1, A2: 22, B1: 17, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -596,8 +601,8 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   assert.equal(a1UnitLessonIds.length, 20, "A1 units should contain exactly twenty lesson placements");
   assert.equal(new Set(a1UnitLessonIds).size, 20, "A1 unit map must not repeat lesson IDs");
   const seen = new Set();
-  assert.equal(data.lessons.some(lesson => lesson.level === "A1"), false, "retired A1 lessons must not remain in the active data catalogue");
-  for (const level of ["A2", "B1", "B2"]) {
+  assert.deepEqual(Array.from(data.lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-01"], "only A1-1 To Be should remain active");
+  for (const level of ["A1", "A2", "B1", "B2"]) {
     const group = data.lessons.filter((lesson) => lesson.level === level);
     assert.equal(group.length, expectedCounts[level], level + " lesson count changed; review the curriculum before updating this guard");
     const order = data[level.toLowerCase() + "TeachingOrder"];
@@ -621,7 +626,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 57, "unexpected active lesson count after A1 retirement");
+  assert.equal(data.lessons.length, 58, "unexpected active lesson count with A1-1 restored");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
@@ -646,8 +651,9 @@ test("Every Pathway topic has complete teacher explanation, formula, and example
     if (clarity.length !== lesson.topics.length) failures.push(lesson.id + ": clarity notes " + clarity.length + "/" + lesson.topics.length);
     if (coaching.length !== lesson.topics.length) failures.push(lesson.id + ": coaching notes " + coaching.length + "/" + lesson.topics.length);
     details.forEach((detail, index) => {
-      if (!Array.isArray(detail) || !detail[0]?.trim() || !detail[1]?.trim() || !Array.isArray(detail[2]) || !detail[2].length) {
-        failures.push(lesson.id + " topic " + (index + 1) + ": missing explanation, formula, or examples");
+      const examplesRequired = lesson.id !== "a1-01";
+      if (!Array.isArray(detail) || !detail[0]?.trim() || !detail[1]?.trim() || !Array.isArray(detail[2]) || (examplesRequired && !detail[2].length)) {
+        failures.push(lesson.id + " topic " + (index + 1) + ": missing explanation, formula, or required examples");
       }
     });
   }
@@ -1363,11 +1369,17 @@ test("A1 and A2 explanations use clear, topic-specific teaching sections", () =>
   assert.ok(a2.includes("I usually take the train."));
   assert.ok(a2.includes("Genellikle trene binerim."));
 
-  const greeting = sandbox.renderA1Greeting({ title: "Selamlaşma ve To Be", topics: [] });
-  assert.ok(greeting.includes('class="teaching-term">Nice to meet you</strong>'));
-  assert.ok(greeting.includes("class=\"teaching-term\">I'm from</strong>"));
-  assert.equal((greeting.match(/lesson-explanation-window/g) || []).length, 1);
-  assert.equal((greeting.match(/lesson-examples-window/g) || []).length, 1);
+  const toBe = sandbox.renderA1Greeting({
+    id: "a1-01", level: "A1", title: "To Be (Am / Is / Are)",
+    topics: ["To Be ne işe yarar?"],
+    units: [{ topic: "To Be ne işe yarar?", e: "To Be kimlik, durum ve konum anlatır. I am happy cümlesinde am özne ile sıfatı bağlar.", f: "I + am + adjective", c: "To Be bir durum bildirir.", m: "I happy yanlıştır; I am happy denir." }],
+    examples: [], quiz: []
+  });
+  assert.ok(toBe.includes('class="teaching-term">To Be</strong>'));
+  assert.ok(toBe.includes("kimlik, durum ve konum anlatır"));
+  assert.equal((toBe.match(/lesson-explanation-window/g) || []).length, 1);
+  assert.equal((toBe.match(/lesson-examples-window/g) || []).length, 1);
+  assert.doesNotMatch(toBe, /sentence-example/, "A1-1 examples window must remain blank");
 });
 
 
@@ -1450,31 +1462,17 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
 });
 
 
-test("A1-1 To Be lesson is first, focused, and teaches states, adjectives, and action-verb contrast", () => {
+test("A1-1 is the active To Be lesson and intentionally contains only its teaching window", () => {
   const app = read("pathway/js/app.js");
   const lessonData = read("pathway/js/lesson-data.js");
-  const lexical = read("shared/data/language-data.js");
-  assert.ok(app.includes('const a1TeachingOrder=["a1-09","a1-06"'));
-  const start = lessonData.indexOf('{id:"a1-09"');
-  const end = lessonData.indexOf("}];", start);
-  assert.ok(start >= 0 && end > start, "A1-1 To Be lesson should exist in the shared lesson registry");
-  const lesson = lessonData.slice(start, end + 1);
-  assert.ok(lesson.includes('title:"To Be (Am / Is / Are)"'));
-  assert.ok(lesson.includes("To Be hangi durumlarda kullanılır?"));
-  assert.ok(lesson.includes("To Be + sıfat: 30 temel durum ve duygu kelimesi"));
-  assert.ok(lesson.includes("To Be ile normal fiilin farkı"));
-  assert.equal((lesson.match(/"q":/g) || []).length, 15, "To Be lesson should have fifteen assessment questions");
-  for (const word of ["Happy", "Sad", "Angry", "Tired", "Excited", "Bored", "Worried", "Afraid", "Scared", "Nervous", "Relaxed", "Surprised", "Upset", "Lonely", "Proud", "Hungry", "Thirsty", "Sick", "Ill", "Healthy", "Weak", "Strong", "Sleepy", "Awake", "Exhausted", "Cold", "Hot", "Busy", "Free", "Dizzy"]) {
-    assert.ok(lessonData.includes(word), "To Be lesson should teach the adjective: " + word);
+  assert.ok(lessonData.includes('const a1TeachingOrder=["a1-01"]'));
+  assert.ok(app.includes('const levelOrder=["A1","A2","B1","B2"]'));
+  assert.ok(lessonData.includes('"title":"To Be (Am / Is / Are)"'));
+  for (const topic of ["To Be ne işe yarar?", "Özneye göre am / is / are seçimi", "Olumsuz cümle: am not / isn't / aren't", "Soru cümlesi ve kısa cevaplar", "To Be ile normal fiillerin farkı"]) {
+    assert.ok(lessonData.includes(topic), "A1-1 is missing " + topic);
   }
-  assert.ok(lessonData.includes("I am work") && lessonData.includes("I work every day"), "the lesson must contrast To Be with a normal action verb");
-  assert.ok(app.includes('"a1-09":{\nreading:'));
-  assert.ok(app.includes("Where is Maya from?") && app.includes("How old is Maya?"));
-  assert.ok(lexical.includes('"front":"how old are you?"'));
-  assert.ok(lexical.includes('"front":"i\'m ... years old"'));
-  for (const phrase of ['"front":"good morning"', '"front":"good afternoon"', '"front":"good evening"', '"front":"nice to meet you"', '"front":"what\'s your name?"', '"front":"see you later"']) {
-    assert.ok(lexical.includes(phrase), "Lexis should include " + phrase);
-  }
+  assert.ok(lessonData.includes('"examples":[]') && lessonData.includes('"quiz":[]'), "examples and test remain empty for later authoring");
+  assert.ok(lessonData.includes("I am work") && lessonData.includes("I work every day"));
 });
 test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed three-stage format", () => {
   const source = read("pathway/js/app.js");
@@ -2632,7 +2630,7 @@ test("B1 reference headings are separate lessons directly under the B1 level car
   assert.ok(b1Lessons.every(lesson => lesson.level === "B1" && lesson.units.length >= 1 && lesson.topics.length === 1 && lesson.topics[0] === lesson.title));
   assert.ok(b1Lessons.every(lesson => lesson.quiz.length >= 2 && lesson.examples.length >= 3));
   assert.ok(b1Lessons.every(lesson => ["B1 temel","B1 temel / genişletme","B1+","B1+ / B2 geçişi"].includes(lesson.courseBand)));
-  assert.match(app, /const levelOrder=\["A2","B1","B2"\]/);
+  assert.match(app, /const levelOrder=\["A1","A2","B1","B2"\]/);
   assert.match(app, /const b1TeachingOrder=/);
   assert.match(app, /lesson\.topics=\[lesson\.title\]/);
   assert.ok(/\.\/js\/app\.js\?v=\d+/.test(html));
@@ -4554,7 +4552,7 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   const app = html.indexOf("./js/app.js");
   assert.ok(registry >= 0 && data > registry && engine > data && app > engine,
     "content registry, single lesson data source, and app runtime must load in order");
-  assert.match(html, /lesson-data\.js\?v=8/);
-  assert.match(html, /lesson-engine\.js\?v=5/);
-  assert.match(html, /app\.js\?v=150/);
+  assert.match(html, /lesson-data\.js\?v=9/);
+  assert.match(html, /lesson-engine\.js\?v=6/);
+  assert.match(html, /app\.js\?v=151/);
 });

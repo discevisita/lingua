@@ -82,6 +82,8 @@
   function renderAssessmentWindow(questions, selectedAnswers, hasNextLesson, title = WINDOW_TITLES[2]) {
     const items = Array.isArray(questions) ? questions : [];
     const answers = Array.isArray(selectedAnswers) ? selectedAnswers : [];
+    if (!items.length) return '<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>' + title +
+      '</h3><div id="quizQuestions"></div><div class="quiz-actions" hidden><button type="button" class="btn primary" id="checkQuiz">Testi değerlendir</button><button type="button" class="btn secondary" id="resetQuiz" hidden>Yenile</button></div><div id="quizResult" class="feedback" aria-live="polite" hidden></div></section>';
     return '<section class="quiz inner-study-window" aria-label="Ders sonu testi"><h3>' + title +
       '</h3><div id="quizQuestions">' + items.map((question, index) =>
         '<div class="q" data-q="' + index + '" role="group" aria-labelledby="quizQuestion' + index +
