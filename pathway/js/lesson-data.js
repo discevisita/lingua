@@ -1310,3 +1310,7 @@ const a1WelcomeLessonContent=Object.freeze({
   ["I am happy.","Mutluyum."],["I am tired.","Yorgunum."],["She is sad.","O üzgün."],["He is angry.","O kızgın."],["We are excited.","Heyecanlıyız."],["They are worried.","Endişeliler."],["You are relaxed.","Rahatlamışsın."],["I am hungry.","Açım."],["She is thirsty.","O susamış."],["He is sick.","O hasta."],["We are healthy.","Sağlıklıyız."],["They are busy.","Meşguller."],["I am a teacher.","Öğretmenim."],["She is from Turkey.","O Türkiye'den."],["We are at home.","Evdeyiz."],["It is cold today.","Bugün hava soğuk."],["I am not tired.","Yorgun değilim."],["She isn't angry.","O kızgın değil."],["They aren't ready.","Hazır değiller."],["Are you happy?","Mutlu musun?"],["Is he hungry?","O aç mı?"],["Are they busy?","Meşguller mi?"],["Yes, I am. / No, I'm not.","Evet. / Hayır."],["I work every day.","Her gün çalışırım."],["She works in a bank.","Bir bankada çalışır."],["Do you work here?","Burada çalışır mısın?"],["I am working now.","Şu anda çalışıyorum."]
  ]
 });
+
+
+/* Remove A1 lessons from the active PATHWAY catalogue. */
+for(let i=lessons.length-1;i>=0;i--){if(lessons[i]?.level==="A1")lessons.splice(i,1);}
