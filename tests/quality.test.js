@@ -428,7 +428,7 @@ test("all modules load the same canonical content and progress stores", () => {
   const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
   for (const [index, page] of pages.entries()) {
     assert.match(page, /language-data\.js\?v=47/, "module " + index + " must load the shared language payload");
-    assert.match(page, /learning-store\.js\?v=2/, "module " + index + " must load the shared progress store");
+    assert.match(page, /learning-store\.js\?v=3/, "module " + index + " must load the shared progress store");
   }
   assert.ok(read("pathway/index.html").match(/app\.js\?v=\d+/));
 });
