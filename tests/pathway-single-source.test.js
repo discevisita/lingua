@@ -37,12 +37,13 @@ test("all active PATHWAY lesson content is owned by the single lesson-data sourc
   assert.ok(!app.includes('modelDialogues["a1-17"]'));
 });
 
-test("every active A1-B2 lesson has a natural explanation, translated examples, and a valid final test", () => {
+test("every active A2-B2 lesson has a natural explanation, translated examples, and a valid final test", () => {
   const { lessons, topicDetails, topicCoaching, quizExtension } = loadPathwayData();
   assert.ok(lessons.length >= 50, "expected the full PATHWAY course catalogue");
   const ids = lessons.map(lesson => lesson.id);
   assert.equal(new Set(ids).size, ids.length, "lesson IDs must be unique");
-  assert.deepEqual([...new Set(lessons.map(lesson => lesson.level))].sort(), ["A1", "A2", "B1", "B2"]);
+  assert.deepEqual([...new Set(lessons.map(lesson => lesson.level))].sort(), ["A2", "B1", "B2"]);
+  assert.equal(lessons.some(lesson => lesson.level === "A1"), false, "retired A1 lessons must not remain in the active catalogue");
 
   const missing = [];
   const shortExplanations = [];
@@ -91,7 +92,7 @@ test("PATHWAY teaching renderer presents each authored topic as a structured tea
   for (const windowTitle of ["Konu Anlatımı", "Örnekler", "Ders Sonu Testi"]) assert.ok(engine.includes(windowTitle));
 });
 
-test("one shared engine renders all active A1-B2 lessons into the same three approved windows", () => {
+test("one shared engine renders all active A2-B2 lessons into the same three approved windows", () => {
   const { lessons, topicDetails, topicCoaching, quizExtension, a1WelcomeLessonContent } = loadPathwayData();
   const window = {};
   const engineSource = fs.readFileSync(path.join(__dirname, "../pathway/js/lesson-engine.js"), "utf8");
@@ -100,13 +101,11 @@ test("one shared engine renders all active A1-B2 lessons into the same three app
   const renderedLevels = new Set();
 
   for (const lesson of lessons) {
-    if (!["A1", "A2", "B1", "B2"].includes(lesson.level)) continue;
+    if (!["A2", "B1", "B2"].includes(lesson.level)) continue;
     renderedLevels.add(lesson.level);
-    const html = lesson.id === "a1-09"
-      ? engine.renderA1WelcomeLesson(lesson, a1WelcomeLessonContent, value => value)
-      : ["A1", "A2"].includes(lesson.level)
-        ? engine.renderA1Lesson(lesson, topicDetails, topicCoaching, value => value)
-        : engine.renderB1B2Lesson(lesson, topicDetails, topicCoaching);
+    const html = lesson.level === "A2"
+      ? engine.renderA1Lesson(lesson, topicDetails, topicCoaching, value => value)
+      : engine.renderB1B2Lesson(lesson, topicDetails, topicCoaching);
 
     assert.equal((html.match(/class="lesson-explanation-window/g) || []).length, 1, lesson.id + " needs one explanation window");
     assert.equal((html.match(/class="lesson-examples-window/g) || []).length, 1, lesson.id + " needs one examples window");
@@ -137,19 +136,13 @@ test("one shared engine renders all active A1-B2 lessons into the same three app
     assert.equal((assessment.match(/class="q"/g) || []).length, questions.length, lesson.id + " must render every assessment question");
     assert.ok(assessment.includes("Ders Sonu Testi"), lesson.id + " needs the third approved window");
   }
-  assert.deepEqual([...renderedLevels].sort(), ["A1", "A2", "B1", "B2"]);
+  assert.deepEqual([...renderedLevels].sort(), ["A2", "B1", "B2"]);
 });
 
-test("all 20 systematic A1 lessons keep their own topic-specific explanation instead of a generic template", () => {
+test("retired A1 lessons are excluded from the active PATHWAY catalogue", () => {
   const { lessons } = loadPathwayData();
   const a1 = lessons.filter(lesson => lesson.level === "A1");
-  assert.equal(a1.length, 20, "the systematic A1 course must retain all 20 lessons");
-  for (const lesson of a1) {
-    const authored = lesson.units.map(unit => String(unit.e || "").trim()).filter(Boolean);
-    assert.ok(authored.length >= 3, lesson.id + " needs its authored teaching paragraphs");
-    assert.ok(lesson.explain && lesson.explain.includes(authored[0]), lesson.id + " explanation must be derived from its own topic content");
-    assert.doesNotMatch(lesson.explain, /Bu ders, önce anlamı ve kullanım amacını|adım adım öğretir/, lesson.id + " must not use a generic staged explanation");
-  }
+  assert.equal(a1.length, 0, "A1 lesson records must not remain in the active catalogue");
 });
 
 
