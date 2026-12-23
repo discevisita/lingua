@@ -228,9 +228,9 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v399'/);
-  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=8"), "service worker must cache the same PATHWAY lesson-data version as the page");
-  assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=5"), "service worker must cache the current PATHWAY lesson engine");
+  assert.match(sw, /const CACHE='lingua-platform-v400'/);
+  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=9"), "service worker must cache the same PATHWAY lesson-data version as the page");
+  assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=6"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
   assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
   assert.ok(sw.includes("./shared/core/teaching-method.js?v=2"));
@@ -433,7 +433,7 @@ test("all modules load the same canonical content and progress stores", () => {
   const pages = ["lexis/index.html", "context/index.html", "pathway/index.html"].map(read);
   for (const [index, page] of pages.entries()) {
     assert.match(page, /language-data\.js\?v=47/, "module " + index + " must load the shared language payload");
-    assert.match(page, /learning-store\.js\?v=3/, "module " + index + " must load the shared progress store");
+    assert.match(page, /learning-store\.js\?v=4/, "module " + index + " must load the shared progress store");
   }
   assert.ok(read("pathway/index.html").match(/app\.js\?v=\d+/));
 });
