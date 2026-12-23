@@ -1448,7 +1448,7 @@ test("A1-1 To Be lesson is first, focused, and teaches states, adjectives, and a
   assert.ok(lesson.includes("To Be hangi durumlarda kullanılır?"));
   assert.ok(lesson.includes("To Be + sıfat: 30 temel durum ve duygu kelimesi"));
   assert.ok(lesson.includes("To Be ile normal fiilin farkı"));
-  assert.equal((lesson.match(/\{q:/g) || []).length, 15, "To Be lesson should have fifteen assessment questions");
+  assert.equal((lesson.match(/"q":/g) || []).length, 15, "To Be lesson should have fifteen assessment questions");
   for (const word of ["Happy", "Sad", "Angry", "Tired", "Excited", "Bored", "Worried", "Afraid", "Scared", "Nervous", "Relaxed", "Surprised", "Upset", "Lonely", "Proud", "Hungry", "Thirsty", "Sick", "Ill", "Healthy", "Weak", "Strong", "Sleepy", "Awake", "Exhausted", "Cold", "Hot", "Busy", "Free", "Dizzy"]) {
     assert.ok(lessonData.includes(word), "To Be lesson should teach the adjective: " + word);
   }
