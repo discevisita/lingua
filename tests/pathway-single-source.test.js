@@ -9,7 +9,7 @@ function loadPathwayData() {
   const window = { LEARNING_PLATFORM_DB: null };
   const localStorage = {
     getItem(key) {
-      if (key === "pathway_progress_fix_a1_01_v1") return "1";
+      if (key === "pathway_progress_fix_a1_01_v1" || key === "pathway_progress_fix_a1_to_be_v1") return "1";
       if (key === "pathway_progress_v1") return "{}";
       return null;
     },
