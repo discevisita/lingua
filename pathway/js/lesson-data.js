@@ -1271,6 +1271,14 @@ for(const map of [topicDetails,topicCoaching,topicClarity,quizExtension,phraseBa
  for(const id of Object.keys(map)){if(/^a1(?:-|$)/i.test(id)&&!["a1-01","a1-02"].includes(id))delete map[id];}
 }
 
+const a1ContinuousLesson=lessons.find(lesson=>lesson.id==="a1-02");
+if(a1ContinuousLesson){
+ a1ContinuousLesson.quiz.push(
+  {q:"Listen! Someone ___ at the door.",opts:["knocks","is knocking","knock"],a:1,why:"Listen! konuşma anında duyulan eylemi vurgular; is knocking kullanılır."},
+  {q:"We usually eat at home, but tonight we ___ at a restaurant.",opts:["are eating","eat","eats"],a:0,why:"Tonight burada normal rutinden farklı, geçici bir planı anlatır; are eating uygundur."},
+  {q:"Which question is correct?",opts:["Does he working today?","Is he work today?","Is he working today?"],a:2,why:"Present Continuous sorusunda am/is/are özneden önce gelir ve ana fiil -ing alır."}
+ );
+}
 const pathwayContentCatalog=window.PATHWAY_LESSON_CONTENT_API
  ? window.PATHWAY_LESSON_CONTENT_API.composeCatalog(lessons,{topicDetails,topicCoaching,topicClarity,quizExtension})
  : null;
