@@ -1273,6 +1273,12 @@ for(const map of [topicDetails,topicCoaching,topicClarity,quizExtension,phraseBa
 
 const a1ContinuousLesson=lessons.find(lesson=>lesson.id==="a1-02");
 if(a1ContinuousLesson){
+ topicDetails["a1-02"]=a1ContinuousLesson.units.map(unit=>[unit.e,unit.f,unit.x||[]]);
+ topicCoaching["a1-02"]=a1ContinuousLesson.units.map(unit=>[unit.c,unit.m,unit.t||""]);
+ topicClarity["a1-02"]=a1ContinuousLesson.units.map(unit=>unit.c);
+}
+
+if(a1ContinuousLesson){
  a1ContinuousLesson.quiz.push(
   {q:"Listen! Someone ___ at the door.",opts:["knocks","is knocking","knock"],a:1,why:"Listen! konuşma anında duyulan eylemi vurgular; is knocking kullanılır."},
   {q:"We usually eat at home, but tonight we ___ at a restaurant.",opts:["are eating","eat","eats"],a:0,why:"Tonight burada normal rutinden farklı, geçici bir planı anlatır; are eating uygundur."},
