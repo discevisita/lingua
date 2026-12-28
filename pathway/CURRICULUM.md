@@ -86,7 +86,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The current active PATHWAY catalogue contains **58 active PATHWAY lesson records** — **1 A1, 22 A2, 17 B1 and 18 B2**. A1 currently exposes only **A1-1: To Be (Am / Is / Are)**; the remaining A1 lesson records are inactive. Additional skill/practice records do not create extra topic lessons.
+The current active PATHWAY catalogue contains **58 active PATHWAY lesson records** — **1 A1, 22 A2, 17 B1 and 18 B2**. A1 currently exposes only **A1-1: Cümle Kurma Temelleri (Basic Sentence Structure)**; the remaining A1 lesson records are inactive. Additional skill/practice records do not create extra topic lessons.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
@@ -95,7 +95,7 @@ Every active lesson has a communicative goal, learning content and a formative a
 
 The acceptance criteria for every active A1 lesson are defined in [A1_QUALITY_STANDARD.md](./A1_QUALITY_STANDARD.md). This standard is the baseline for all later levels. A1 remains subject to its own content, skill-practice, assessment, American-English, Lexis, pronunciation, and data-integrity sign-off. This quality gate does not block the already-approved A2 and B1 workstreams.
 
-The standard is a target and sign-off gate, not a claim that all current A1 lessons already comply. A1-1 currently has only its first teaching window authored; its Examples and End-of-Lesson Test windows are deliberately empty pending the next authoring step. It is therefore an in-progress lesson, not a completed A1 course. Skill practice is not the same as separately scored skill assessment; the platform must not claim validated reading, listening, speaking, or writing proficiency without appropriate evidence.
+The standard is a target and sign-off gate, not a claim that all current A1 lessons already comply. A1-1 now teaches basic English sentence order, subject pronouns, verbs and objects, and Present Simple positive, negative and question patterns. Its three approved windows are populated with a topic explanation, bilingual examples and a formative end-of-lesson test. Skill practice is not the same as separately scored skill assessment; the platform must not claim validated reading, listening, speaking, or writing proficiency without appropriate evidence.
 
 ## Reference framework
 - Council of Europe, CEFR Companion Volume (2020): https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions
@@ -138,7 +138,7 @@ Grammar topics alone do not determine CEFR level. Level decisions must be justif
 The active A1 sequence now contains **20 lessons**: the 9 original core lessons, 7 foundational expansion lessons, 2 dedicated skill modules and 2 applied communication lessons (shopping and travel). Existing lesson IDs are retained; the two new skill modules use new IDs.
 
 ### Active A1 teaching sequence
-1. Verb to be: identity, nationality, jobs, states, negatives and questions
+1. Sentence foundations: subject, verb, object and basic Present Simple statements, negatives and questions
 2. Pronouns & possessives: subject/object forms and ownership
 3. Articles & demonstratives: a/an/the, this/that/these/those
 4. Nouns: singular/plural forms and agreement

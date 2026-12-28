@@ -30,14 +30,14 @@ test("all active PATHWAY lesson content is owned by the single lesson-data sourc
     assert.ok(data.includes(declaration), "lesson-data.js must own " + declaration);
     assert.ok(!app.includes(declaration), "app.js must not duplicate " + declaration);
   }
-  assert.ok(data.includes('title:"To Be (Am / Is / Are)"'), "lesson-data.js must own the A1-1 To Be lesson");
+  assert.ok(data.includes('title:"Cümle Kurma Temelleri"'), "lesson-data.js must own the A1-1 sentence structure lesson");
   assert.ok(!app.includes("İlk kez tanışırken konuşmayı kısa bir selamla başlatırsın."));
   assert.ok(data.includes('modelDialogues["a1-17"]'));
   assert.ok(data.includes('listeningPractice["a1-17"]'));
   assert.ok(!app.includes('modelDialogues["a1-17"]'));
 });
 
-test("active PATHWAY lessons have level-specific explanations, with A1-1 windows left empty", () => {
+test("active PATHWAY lessons have level-specific explanations and complete A1-1 windows", () => {
   const { lessons, topicDetails, topicCoaching, quizExtension } = loadPathwayData();
   assert.ok(lessons.length >= 50, "expected the full PATHWAY course catalogue");
   const ids = lessons.map(lesson => lesson.id);
@@ -50,12 +50,6 @@ test("active PATHWAY lessons have level-specific explanations, with A1-1 windows
   const weakExamples = [];
   const weakTests = [];
   for (const lesson of lessons) {
-    if (lesson.id === "a1-01") {
-      assert.ok(lesson.units.length >= 5, "A1-1 needs a complete To Be explanation");
-      assert.equal(lesson.examples.length, 0, "A1-1 examples are intentionally reserved for later");
-      assert.equal(lesson.quiz.length, 0, "A1-1 test is intentionally reserved for later");
-      continue;
-    }
     const units = Array.isArray(lesson.units) ? lesson.units : [];
     const details = Array.isArray(topicDetails[lesson.id]) ? topicDetails[lesson.id] : [];
     const prose = [
@@ -67,7 +61,7 @@ test("active PATHWAY lessons have level-specific explanations, with A1-1 windows
     if (!prose.trim()) missing.push(lesson.id);
     else if (prose.replace(/\s+/g, " ").trim().length < 120) shortExplanations.push(lesson.id);
 
-    const examples = Array.isArray(lesson.content?.examples) ? lesson.content.examples : [];
+    const examples = Array.isArray(lesson.content?.examples) ? lesson.content.examples : (Array.isArray(lesson.examples) ? lesson.examples : []);
     if (examples.filter(pair => Array.isArray(pair) && pair[0]?.trim() && pair[1]?.trim()).length < 4) weakExamples.push(lesson.id);
 
     const quiz = [
@@ -145,14 +139,15 @@ test("one shared engine renders all active A2-B2 lessons into the same three app
   assert.deepEqual([...renderedLevels].sort(), ["A2", "B1", "B2"]);
 });
 
-test("only A1-1 To Be is active and its examples and test are blank", () => {
+test("A1-1 sentence structure is the only active A1 lesson and has all three windows populated", () => {
   const { lessons } = loadPathwayData();
   const a1 = lessons.filter(lesson => lesson.level === "A1");
   assert.equal(a1.length, 1, "only one A1 lesson is active");
   assert.equal(a1[0].id, "a1-01");
-  assert.equal(a1[0].title, "To Be (Am / Is / Are)");
-  assert.equal(a1[0].examples.length, 0);
-  assert.equal(a1[0].quiz.length, 0);
+  assert.equal(a1[0].title, "Cümle Kurma Temelleri");
+  assert.ok(a1[0].units.length >= 5);
+  assert.ok(a1[0].examples.length >= 4);
+  assert.ok(a1[0].quiz.length >= 5);
 });
 
 
