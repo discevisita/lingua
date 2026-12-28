@@ -86,7 +86,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The current active PATHWAY catalogue contains **58 active PATHWAY lesson records** — **1 A1, 22 A2, 17 B1 and 18 B2**. A1 currently exposes only **A1-1: Cümle Kurma Temelleri (Basic Sentence Structure)**; the remaining A1 lesson records are inactive. Additional skill/practice records do not create extra topic lessons.
+The current active PATHWAY catalogue contains **59 active PATHWAY lesson records** — **2 A1, 22 A2, 17 B1 and 18 B2**. A1 currently exposes **A1-1: Cümle Kurma Temelleri (Basic Sentence Structure)** and **A1-2: Present Continuous: şu anda olanlar**; remaining A1 lesson records stay inactive pending their quality gates. Additional skill/practice records do not create extra topic lessons.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
