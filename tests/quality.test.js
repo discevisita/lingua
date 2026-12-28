@@ -338,7 +338,7 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
   ]) assert.ok(standard.includes(requirement), "A1 quality standard is missing: " + requirement);
   assert.match(curriculum, /A1 quality gate — normative standard/);
   assert.match(curriculum, /exactly three sibling windows/);
-  assert.match(curriculum, /58 active PATHWAY lesson records/);
+  assert.match(curriculum, /59 active PATHWAY lesson records/);
   assert.doesNotMatch(curriculum, /A2 work is blocked/);
   const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "A1 teaching order must be explicit");
@@ -360,9 +360,9 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
     counts[level] = ids.length;
   }
-  assert.deepEqual(counts, { a1: 1, a2: 22, b1: 17, b2: 18 });
-  assert.match(curriculum, /58 active PATHWAY lesson records/);
-  assert.match(curriculum, /1 A1, 22 A2, 17 B1 and 18 B2/);
+  assert.deepEqual(counts, { a1: 2, a2: 22, b1: 17, b2: 18 });
+  assert.match(curriculum, /59 active PATHWAY lesson records/);
+  assert.match(curriculum, /2 A1, 22 A2, 17 B1 and 18 B2/);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
@@ -1464,12 +1464,13 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
 });
 
 
-test("A1-1 sentence structure is active with explanation, bilingual examples and final test", () => {
+test("A1-1 and A1-2 are active with explanations, bilingual examples and final tests", () => {
   const app = read("pathway/js/app.js");
   const lessonData = read("pathway/js/lesson-data.js");
-  assert.ok(lessonData.includes('const a1TeachingOrder=["a1-01"]'));
+  assert.ok(lessonData.includes('const a1TeachingOrder=["a1-01","a1-02"]'));
   assert.ok(app.includes('const levelOrder=["A1","A2","B1","B2"]'));
   assert.ok(lessonData.includes('"title":"Cümle Kurma Temelleri"'));
+  assert.ok(lessonData.includes('"title":"Present Continuous: şu anda olanlar"'));
   for (const topic of ["İngilizcede temel cümle sırası", "Özneler (Subject)", "Fiiller (Verb) ve nesneler (Object)", "Olumlu, olumsuz ve soru cümleleri", "He / She / It ile fiil uyumu"]) {
     assert.ok(lessonData.includes(topic), "A1-1 is missing " + topic);
   }
