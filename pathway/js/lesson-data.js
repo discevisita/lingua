@@ -1261,6 +1261,7 @@ topicCoaching["a2-core-05"] = a2PastContinuous.units.map(unit => [unit.c, unit.m
 /* A1-1 canonical authored content: Cümle Kurma Temelleri. */
 const a1SentenceLesson=lessons.find(lesson=>lesson.id==="a1-01");
 if(!a1SentenceLesson)throw new Error("The A1-1 sentence structure lesson record is missing.");
+a1SentenceLesson.title="Cümle Kurma Temelleri";
 topicDetails["a1-01"]=a1SentenceLesson.units.map(unit=>[unit.e,unit.f,unit.x||[]]);
 topicCoaching["a1-01"]=a1SentenceLesson.units.map(unit=>[unit.c,unit.m,unit.t||""]);
 topicClarity["a1-01"]=a1SentenceLesson.units.map(unit=>unit.c);
@@ -1273,6 +1274,7 @@ for(const map of [topicDetails,topicCoaching,topicClarity,quizExtension,phraseBa
 
 const a1ContinuousLesson=lessons.find(lesson=>lesson.id==="a1-02");
 if(a1ContinuousLesson){
+ a1ContinuousLesson.title="Present Continuous: şu anda olanlar";
  topicDetails["a1-02"]=a1ContinuousLesson.units.map(unit=>[unit.e,unit.f,unit.x||[]]);
  topicCoaching["a1-02"]=a1ContinuousLesson.units.map(unit=>[unit.c,unit.m,unit.t||""]);
  topicClarity["a1-02"]=a1ContinuousLesson.units.map(unit=>unit.c);
