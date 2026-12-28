@@ -1265,6 +1265,12 @@ topicDetails["a1-01"]=a1SentenceLesson.units.map(unit=>[unit.e,unit.f,unit.x||[]
 topicCoaching["a1-01"]=a1SentenceLesson.units.map(unit=>[unit.c,unit.m,unit.t||""]);
 topicClarity["a1-01"]=a1SentenceLesson.units.map(unit=>unit.c);
 quizExtension["a1-01"]=[];
+/* Keep the approved active catalogue scope: A1-1 only until the next A1 lesson passes its quality gate. */
+for(let i=lessons.length-1;i>=0;i--){if(lessons[i]?.level==="A1"&&lessons[i]?.id!=="a1-01")lessons.splice(i,1);}
+for(const map of [topicDetails,topicCoaching,topicClarity,quizExtension,phraseBanks]){
+ for(const id of Object.keys(map)){if(/^a1(?:-|$)/i.test(id)&&id!=="a1-01")delete map[id];}
+}
+
 const pathwayContentCatalog=window.PATHWAY_LESSON_CONTENT_API
  ? window.PATHWAY_LESSON_CONTENT_API.composeCatalog(lessons,{topicDetails,topicCoaching,topicClarity,quizExtension})
  : null;
