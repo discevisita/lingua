@@ -1266,15 +1266,26 @@ topicCoaching["a1-01"]=a1SentenceLesson.units.map(unit=>[unit.c,unit.m,unit.t||"
 topicClarity["a1-01"]=a1SentenceLesson.units.map(unit=>unit.c);
 quizExtension["a1-01"]=[];
 /* Keep the approved active catalogue scope: A1-1 only until the next A1 lesson passes its quality gate. */
-for(let i=lessons.length-1;i>=0;i--){if(lessons[i]?.level==="A1"&&lessons[i]?.id!=="a1-01")lessons.splice(i,1);}
+for(let i=lessons.length-1;i>=0;i--){if(lessons[i]?.level==="A1"&&!["a1-01","a1-02"].includes(lessons[i]?.id))lessons.splice(i,1);}
 for(const map of [topicDetails,topicCoaching,topicClarity,quizExtension,phraseBanks]){
- for(const id of Object.keys(map)){if(/^a1(?:-|$)/i.test(id)&&id!=="a1-01")delete map[id];}
+ for(const id of Object.keys(map)){if(/^a1(?:-|$)/i.test(id)&&!["a1-01","a1-02"].includes(id))delete map[id];}
 }
 
 const pathwayContentCatalog=window.PATHWAY_LESSON_CONTENT_API
  ? window.PATHWAY_LESSON_CONTENT_API.composeCatalog(lessons,{topicDetails,topicCoaching,topicClarity,quizExtension})
  : null;
 
+fourSkillData["a1-02"]={
+ reading:{text:"It's Saturday morning. Nina is at home, but she isn't relaxing. She's cleaning the kitchen and her brother is making breakfast. Their parents are talking in the living room. Nina usually studies on Saturday, but today she's helping her family because guests are coming this afternoon.",questions:[{q:"Where is Nina?",a:"At home."},{q:"What is her brother doing?",a:"He's making breakfast."},{q:"Why is Nina helping her family today?",a:"Because guests are coming this afternoon."}],focus:"Metinde şu anda devam eden işleri bul ve usually ile today ifadelerinin anlattığı farkı belirle."},
+ listening:{text:"A: Hi, Ben. What are you doing?
+B: I'm waiting for the bus. It's taking a long time.
+A: Are you going downtown?
+B: No, I'm meeting my sister at the library.
+A: Is she studying there today?
+B: Yes. She's preparing for an exam.",questions:[{q:"What is Ben waiting for?",a:"The bus."},{q:"Where is Ben meeting his sister?",a:"At the library."},{q:"What is his sister doing?",a:"She's preparing for an exam."}],focus:"İlk dinlemede kişilerin nerede olduğunu, ikinci dinlemede yaptıkları işleri yakala."},
+ speaking:{prompt:"Bir arkadaşınla telefonda konuşuyormuş gibi şu anda ne yaptığını anlat. Sonra arkadaşına ne yaptığını sor. En az dört Present Continuous cümlesi ve iki soru kullan.",starter:"I'm ... right now. I'm not ... . My family is ... . What are you doing? Are you ...?",targets:["am/is/are ile doğru özneyi eşleştirdim.","Ana fiile uygun -ing biçimini ekledim.","En az bir olumsuz cümle kurdum.","En az iki doğal soru sordum."]},
+ writing:{prompt:"Bir arkadaşına şu anda yaptığın şeyleri anlatan 5–7 cümlelik kısa bir mesaj yaz. Bugünkü durumunu normal rutininle en az bir kez karşılaştır.",starter:"Hi! I'm at ... right now. I'm ... . I usually ..., but today I'm ... .",checklist:["Şu anda devam eden eylemler için am/is/are + V-ing kullandım.","En az bir olumsuz cümle yazdım.","Usually ile alışkanlığı, today ile geçici durumu ayırdım.","Her cümlede özne ve fiil uyumunu kontrol ettim."]}
+};
 /* Lesson dialogue and listening content, kept with the lesson catalogue. */
 modelDialogues["a1-17"]=[{"title":"Mağazada kıyafet alışverişi","turns":[["Customer: Hi. I'm looking for a jacket.","Müşteri: Merhaba. Bir ceket arıyorum."],["Clerk: Sure. What size do you need?","Görevli: Tabii. Hangi bedene ihtiyacınız var?"],["Customer: Medium. Do you have this in black?","Müşteri: Medium. Bunun siyahı var mı?"],["Clerk: Yes. Would you like to try it on?","Görevli: Evet. Denemek ister misiniz?"],["Customer: Yes, please. How much is it?","Müşteri: Evet, lütfen. Ne kadar?"],["Clerk: It's forty dollars.","Görevli: Kırk dolar."]]}];
 listeningPractice["a1-17"]=[{"title":"Mağazada beden ve fiyat","text":"Clerk: Can I help you?\nCustomer: Yes, I'm looking for a blue shirt.\nClerk: What size do you need?\nCustomer: A large, please. How much is this one?\nClerk: It's thirty dollars.\nCustomer: Great. I'll take it.","question":"How much is the shirt?","answer":"It's thirty dollars."}];
