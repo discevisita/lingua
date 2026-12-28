@@ -228,8 +228,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v400'/);
-  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=9"), "service worker must cache the same PATHWAY lesson-data version as the page");
+  assert.match(sw, /const CACHE='lingua-platform-v401'/);
+  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=10"), "service worker must cache the same PATHWAY lesson-data version as the page");
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=6"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
   assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
@@ -1370,17 +1370,18 @@ test("A1 and A2 explanations use clear, topic-specific teaching sections", () =>
   assert.ok(a2.includes("I usually take the train."));
   assert.ok(a2.includes("Genellikle trene binerim."));
 
-  const toBe = sandbox.renderA1Greeting({
-    id: "a1-01", level: "A1", title: "To Be (Am / Is / Are)",
-    topics: ["To Be ne işe yarar?"],
-    units: [{ topic: "To Be ne işe yarar?", e: "To Be kimlik, durum ve konum anlatır. I am happy cümlesinde am özne ile sıfatı bağlar.", f: "I + am + adjective", c: "To Be bir durum bildirir.", m: "I happy yanlıştır; I am happy denir." }],
-    examples: [], quiz: []
+  const sentence = sandbox.renderA1Greeting({
+    id: "a1-01", level: "A1", title: "Cümle Kurma Temelleri",
+    topics: ["İngilizcede temel cümle sırası"],
+    units: [{ topic: "İngilizcede temel cümle sırası", e: "İngilizcede olumlu cümlede önce özne, sonra fiil, ardından varsa nesne gelir. I drink coffee doğal cümle sırasıdır.", f: "Subject + Verb + Object", c: "Her cümlede nesne bulunması gerekmez.", m: "I coffee drink yanlıştır; I drink coffee denir." }],
+    examples: [["I drink coffee.", "Ben kahve içerim."], ["We watch movies.", "Film izleriz."], ["She works here.", "O burada çalışır."], ["They live in London.", "Londra'da yaşarlar."]],
+    quiz: []
   });
-  assert.ok(toBe.includes('class="teaching-term">To Be</strong>'));
-  assert.ok(toBe.includes("kimlik, durum ve konum anlatır"));
-  assert.equal((toBe.match(/lesson-explanation-window/g) || []).length, 1);
-  assert.equal((toBe.match(/lesson-examples-window/g) || []).length, 1);
-  assert.doesNotMatch(toBe, /sentence-example/, "A1-1 examples window must remain blank");
+  assert.ok(sentence.includes("Subject + Verb + Object"));
+  assert.ok(sentence.includes("I drink coffee."));
+  assert.equal((sentence.match(/lesson-explanation-window/g) || []).length, 1);
+  assert.equal((sentence.match(/lesson-examples-window/g) || []).length, 1);
+  assert.match(sentence, /sentence-example/);
 });
 
 
@@ -1463,17 +1464,17 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
 });
 
 
-test("A1-1 is the active To Be lesson and intentionally contains only its teaching window", () => {
+test("A1-1 sentence structure is active with explanation, bilingual examples and final test", () => {
   const app = read("pathway/js/app.js");
   const lessonData = read("pathway/js/lesson-data.js");
   assert.ok(lessonData.includes('const a1TeachingOrder=["a1-01"]'));
   assert.ok(app.includes('const levelOrder=["A1","A2","B1","B2"]'));
-  assert.ok(lessonData.includes('"title":"To Be (Am / Is / Are)"'));
-  for (const topic of ["To Be ne işe yarar?", "Özneye göre am / is / are seçimi", "Olumsuz cümle: am not / isn't / aren't", "Soru cümlesi ve kısa cevaplar", "To Be ile normal fiillerin farkı"]) {
+  assert.ok(lessonData.includes('"title":"Cümle Kurma Temelleri"'));
+  for (const topic of ["İngilizcede temel cümle sırası", "Özneler (Subject)", "Fiiller (Verb) ve nesneler (Object)", "Olumlu, olumsuz ve soru cümleleri", "He / She / It ile fiil uyumu"]) {
     assert.ok(lessonData.includes(topic), "A1-1 is missing " + topic);
   }
-  assert.ok(lessonData.includes('"examples":[]') && lessonData.includes('"quiz":[]'), "examples and test remain empty for later authoring");
-  assert.ok(lessonData.includes("I am work") && lessonData.includes("I work every day"));
+  assert.ok(lessonData.includes("I drink coffee.") && lessonData.includes("She works here."));
+  assert.ok(lessonData.includes('"quiz":['), "A1-1 formative test must be populated");
 });
 test("A2 PATHWAY contains exactly 22 A2-only lessons in the agreed three-stage format", () => {
   const source = read("pathway/js/app.js");
