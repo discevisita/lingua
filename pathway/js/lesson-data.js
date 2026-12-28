@@ -1291,12 +1291,7 @@ const pathwayContentCatalog=window.PATHWAY_LESSON_CONTENT_API
 
 fourSkillData["a1-02"]={
  reading:{text:"It's Saturday morning. Nina is at home, but she isn't relaxing. She's cleaning the kitchen and her brother is making breakfast. Their parents are talking in the living room. Nina usually studies on Saturday, but today she's helping her family because guests are coming this afternoon.",questions:[{q:"Where is Nina?",a:"At home."},{q:"What is her brother doing?",a:"He's making breakfast."},{q:"Why is Nina helping her family today?",a:"Because guests are coming this afternoon."}],focus:"Metinde şu anda devam eden işleri bul ve usually ile today ifadelerinin anlattığı farkı belirle."},
- listening:{text:"A: Hi, Ben. What are you doing?
-B: I'm waiting for the bus. It's taking a long time.
-A: Are you going downtown?
-B: No, I'm meeting my sister at the library.
-A: Is she studying there today?
-B: Yes. She's preparing for an exam.",questions:[{q:"What is Ben waiting for?",a:"The bus."},{q:"Where is Ben meeting his sister?",a:"At the library."},{q:"What is his sister doing?",a:"She's preparing for an exam."}],focus:"İlk dinlemede kişilerin nerede olduğunu, ikinci dinlemede yaptıkları işleri yakala."},
+ listening:{text:"A: Hi, Ben. What are you doing?\\nB: I'm waiting for the bus. It's taking a long time.\\nA: Are you going downtown?\\nB: No, I'm meeting my sister at the library.\\nA: Is she studying there today?\\nB: Yes. She's preparing for an exam.",questions:[{q:"What is Ben waiting for?",a:"The bus."},{q:"Where is Ben meeting his sister?",a:"At the library."},{q:"What is his sister doing?",a:"She's preparing for an exam."}],focus:"İlk dinlemede kişilerin nerede olduğunu, ikinci dinlemede yaptıkları işleri yakala."},
  speaking:{prompt:"Bir arkadaşınla telefonda konuşuyormuş gibi şu anda ne yaptığını anlat. Sonra arkadaşına ne yaptığını sor. En az dört Present Continuous cümlesi ve iki soru kullan.",starter:"I'm ... right now. I'm not ... . My family is ... . What are you doing? Are you ...?",targets:["am/is/are ile doğru özneyi eşleştirdim.","Ana fiile uygun -ing biçimini ekledim.","En az bir olumsuz cümle kurdum.","En az iki doğal soru sordum."]},
  writing:{prompt:"Bir arkadaşına şu anda yaptığın şeyleri anlatan 5–7 cümlelik kısa bir mesaj yaz. Bugünkü durumunu normal rutininle en az bir kez karşılaştır.",starter:"Hi! I'm at ... right now. I'm ... . I usually ..., but today I'm ... .",checklist:["Şu anda devam eden eylemler için am/is/are + V-ing kullandım.","En az bir olumsuz cümle yazdım.","Usually ile alışkanlığı, today ile geçici durumu ayırdım.","Her cümlede özne ve fiil uyumunu kontrol ettim."]}
 };
