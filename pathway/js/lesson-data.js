@@ -623,7 +623,7 @@ lessons.push(
  for(const l of lessons.filter(x=>x.level==="A1"))l.cardDescription=a1LessonDescriptions[l.id]||l.goal;
 
  const a1CurriculumTitles={
- "a1-09":"To Be (Am / Is / Are)","a1-06":"Zamirler ve İyelik Yapıları","a1-11":"İsimler ve Artikeller","a1-05":"İşaret Sözcükleri ve Betimleme","a1-07":"Have Got ve Sahiplik","a1-10":"There Is / There Are ve Yer Edatları","a1-01":"Simple Present – Temel Kullanım","a1-08":"Simple Present – Soru ve Olumsuz","a1-15":"Beğeniler ve Tercihler","a1-02":"Present Continuous","a1-int-02":"İki Temel Zamanın Karşılaştırılması","a1-16":"Wh- Soruları ve Soru Kalıpları","a1-13":"Can / Can't ve Rica İfadeleri","a1-12":"Sayılar, Saatler ve Tarihler","a1-14":"Sayılabilen ve Sayılamayan İsimler","a1-int-01":"Yiyecek, İçecek ve Sipariş","a1-17":"Alışveriş ve Günlük Hizmetler","a1-18":"Seyahat ve Ulaşım","a1-04":"Geçmiş Zaman – Was/Were ve Past Simple","a1-03":"A1 Bütünleşik Uygulama ve Değerlendirme"
+ "a1-09":"To Be (Am / Is / Are)","a1-06":"Zamirler ve İyelik Yapıları","a1-11":"İsimler ve Artikeller","a1-05":"İşaret Sözcükleri ve Betimleme","a1-07":"Have Got ve Sahiplik","a1-10":"There Is / There Are ve Yer Edatları","a1-01":"Cümle Kurma Temelleri","a1-08":"Simple Present – Soru ve Olumsuz","a1-15":"Beğeniler ve Tercihler","a1-02":"Present Continuous","a1-int-02":"İki Temel Zamanın Karşılaştırılması","a1-16":"Wh- Soruları ve Soru Kalıpları","a1-13":"Can / Can't ve Rica İfadeleri","a1-12":"Sayılar, Saatler ve Tarihler","a1-14":"Sayılabilen ve Sayılamayan İsimler","a1-int-01":"Yiyecek, İçecek ve Sipariş","a1-17":"Alışveriş ve Günlük Hizmetler","a1-18":"Seyahat ve Ulaşım","a1-04":"Geçmiş Zaman – Was/Were ve Past Simple","a1-03":"A1 Bütünleşik Uygulama ve Değerlendirme"
  };
  const a1CurriculumDescriptions={
  "a1-09":"To Be fiili; am/is/are, kimlik ve durum cümleleri, 30 temel sıfat, olumlu-olumsuz-soru yapıları ve normal fiillerle karşılaştırma.",
@@ -653,7 +653,7 @@ lessons.push(
  }
 
  // A1 teaching sequence: establish core sentence patterns before tense contrasts; stable IDs preserve learner progress.
- const a1TeachingOrder=["a1-01"];
+ const a1TeachingOrder=["a1-01","a1-02"];
  const a2TeachingOrder=["a2-core-01","a2-core-02","a2-core-03","a2-core-04","a2-core-05","a2-core-06","a2-core-07","a2-core-08","a2-core-09","a2-core-10","a2-core-11","a2-core-12","a2-core-13","a2-core-14","a2-core-15","a2-core-16","a2-core-17","a2-core-18","a2-core-19","a2-core-20","a2-core-21","a2-core-22"];
  const a2Rank=new Map(a2TeachingOrder.map((id,index)=>[id,index]));
  const a2Lessons=lessons.filter(l=>l.level==="A2").sort((a,b)=>(a2Rank.get(a.id)??999)-(a2Rank.get(b.id)??999));
@@ -1258,18 +1258,44 @@ const a2PastContinuous = a2CoreLessons.find(lesson => lesson.id === "a2-core-05"
 topicDetails["a2-core-05"] = a2PastContinuous.units.map(unit => [unit.e, unit.f, unit.x]);
 topicClarity["a2-core-05"] = a2PastContinuous.units.map(unit => unit.c);
 topicCoaching["a2-core-05"] = a2PastContinuous.units.map(unit => [unit.c, unit.m, ""]);
-/* Only A1-1 is active while its remaining lesson windows are being authored. */
-const a1ToBeLesson=lessons.find(lesson=>lesson.id==="a1-01");
-if(!a1ToBeLesson)throw new Error("The A1-1 To Be lesson record is missing.");
-Object.assign(a1ToBeLesson,{"id":"a1-01","level":"A1","title":"To Be (Am / Is / Are)","category":"grammar","minutes":25,"goal":"Kişileri ve nesneleri kimlik, meslek, milliyet, yaş, duygu, özellik ve konum bakımından tanıtmak; olumlu, olumsuz ve soru cümlelerinde am, is ve are biçimlerini doğru seçmek.","topics":["To Be ne işe yarar?","Özneye göre am / is / are seçimi","Olumlu cümle: kimlik, meslek, özellik ve konum","Olumsuz cümle: am not / isn't / aren't","Soru cümlesi ve kısa cevaplar","To Be ile normal fiillerin farkı"],"explain":"Bir kişiyi tanıtırken, nasıl olduğunu veya nerede bulunduğunu söylerken İngilizcede çoğu zaman To Be kullanırsın. Bu fiilin şimdiki zamandaki biçimleri özneye göre am, is ve are olur. İngilizce cümlede bu fiil genellikle zorunludur; Türkçede ayrı bir kelime olarak çevrilmese bile İngilizcede cümleyi tamamlar.","formula":"Subject + am / is / are + complement","units":[{"topic":"To Be ne işe yarar?","e":"Bir insanın kim olduğunu, nasıl hissettiğini, hangi özellikte olduğunu veya nerede bulunduğunu anlatmak istediğinde İngilizcede çoğunlukla To Be kullanırsın. To Be, sözlükte “olmak” anlamına gelir; ancak Türkçeye her cümlede ayrı bir “olmak” kelimesiyle çevrilmez. “I am tired” derken doğal Türkçe karşılık “Yorgunum” olur. İngilizcede özne ile onu tanımlayan bilgi arasında am, is veya are bulunur. Bu nedenle Türkçede fiil görünmüyor diye İngilizce cümlede de bu parçayı atlayamazsın.","f":"Subject + am / is / are + information","c":"Kimlik, meslek, duygu, fiziksel durum, yaş, milliyet, hava ve konum anlatımı To Be'nin temel kullanım alanlarıdır.","m":"“I happy” eksiktir. İngilizcede sıfatın önüne özneye uygun To Be gelmelidir: “I am happy.”"},{"topic":"Özneye göre am / is / are seçimi","e":"To Be'nin hangi biçimini kullanacağını cümlenin öznesi belirler. “I” öznesiyle yalnızca am; “he, she, it” ile is; “you, we, they” ile are kullanılır. You hem tek bir kişiye hem birden fazla kişiye hitap edebilir, fakat her iki durumda da are değişmez. It; bir nesne, hayvan, hava veya saat gibi kişisel olmayan özneler için kullanılabilir. Önce cümlenin öznesini bul, sonra ona ait biçimi seç. Bu eşleşme olumlu, olumsuz ve soru cümlelerinde de korunur.","f":"I → am  ·  He / She / It → is  ·  You / We / They → are","c":"Konuşmada uzun biçimler yerine I'm, you're, he's, she's, it's, we're ve they're çok yaygındır. Yazılı ve resmî anlatımda tam biçimler de doğaldır.","m":"“She are” veya “They is” yanlış özne-fiil eşleşmeleridir. You için “are” kullanılır; “you is” denmez."},{"topic":"Olumlu cümle: kimlik, meslek, özellik ve konum","e":"Olumlu bir To Be cümlesinde önce özne, ardından am, is veya are, sonra da özne hakkında verdiğin bilgi gelir. Bu son bölüm bir isim, sıfat ya da yer bildiren ifade olabilir. Meslek söylerken tekil sayılabilen meslek adının önüne genellikle a veya an gelir; sıfatlardan önce ise bu artikel kullanılmaz. Yaş İngilizcede To Be ile ifade edilir. Bir yer belirtirken at, in veya from gibi uygun edatları kullanırsın. Böylece aynı temel yapı farklı kişisel bilgileri ve durumları anlatabilir.","f":"Subject + am / is / are + noun / adjective / place phrase","c":"Meslek: a teacher; özellik: friendly; yaş: 30 years old; konum: at home; köken: from Türkiye. Anlamı tamamlayan kelime türü değişse de To Be cümlede kalır.","m":"“She is teacher” yanlıştır; “She is a teacher” denir. “I have 30 years” yerine “I am 30” veya “I am 30 years old” kullanılır."},{"topic":"Olumsuz cümle: am not / isn't / aren't","e":"Bir kişinin o durumda olmadığını, o özelliği taşımadığını veya o yerde bulunmadığını söylemek için not kelimesini To Be'den hemen sonra getirirsin. I ile “am not” kullanılır; konuşmada “I'm not” biçimi yaygındır. Is not çoğunlukla isn't, are not ise aren't olarak kısaltılır. Olumsuzluk kurarken To Be'nin önüne ayrıca do veya does getirmezsin; çünkü cümlenin fiili zaten am, is veya are biçimindedir. Olumsuzluk yalnızca anlamı değiştirir, özneye göre doğru To Be biçimini seçme kuralını değiştirmez.","f":"Subject + am / is / are + not + complement","c":"I'm not, isn't ve aren't günlük konuşmada doğal ve sık kullanılan biçimlerdir. Tam biçimler özellikle vurgulama veya daha resmî anlatımda görülebilir.","m":"“I don't am tired” ve “She doesn't is ready” yanlıştır. To Be ile olumsuzlukta don't/doesn't değil, be + not kullanılır."},{"topic":"Soru cümlesi ve kısa cevaplar","e":"To Be ile evet-hayır sorusu kurarken am, is veya are öznenin önüne geçer. Olumlu cümledeki kelimeleri büyük ölçüde korursun; yalnızca To Be'yi başa alır ve soru tonlaması ile soru işaretini eklersin. Kısa cevap verirken de aynı To Be biçimini kullanırsın. Olumlu kısa cevaplarda “Yes, I am” gibi tam biçim tercih edilir; “Yes, I'm” tek başına doğal standart kısa cevap değildir. Bilgi sorularında what, where, who ve how old gibi soru ifadeleri başa gelir, ardından aynı soru düzeni devam eder.","f":"Am / Is / Are + subject + complement?  ·  Yes, subject + am / is / are.  ·  No, subject + am not / isn't / aren't.","c":"“Are you ready?” sorusuna “Yes, I am.” veya “No, I'm not.” diye cevap verirsin. Sorudaki you, cevapta I olduğunda fiil de am olur.","m":"“Do you are ready?” yanlış soru sırasıdır. To Be sorusunda do/does kullanma; “Are you ready?” de."},{"topic":"To Be ile normal fiillerin farkı","e":"To Be bir durum, kimlik, özellik veya konum bildirirken work, live, like ve need gibi normal fiiller eylemi, alışkanlığı veya düşünceyi anlatır. Bu iki yapıyı aynı olumlu cümlede gereksiz yere üst üste koymazsın. “I am tired” bir durumdur; “I work every day” bir eylem veya alışkanlıktır. Normal fiillerin Present Simple olumsuz ve soru biçimlerinde do/does kullanılır; To Be ise kendi başına olumsuzlaşır ve soru oluşturmak için öznenin önüne geçer. Bu ayrımı anlarsan “I am work” gibi hatalardan kaçınırsın.","f":"To Be: subject + am / is / are + complement  ·  Action verb: subject + verb","c":"Bir cümlede durum mu yoksa eylem mi anlattığını belirle. “I am at home” konum; “I work at home” çalışma eylemidir.","m":"“I am work” yanlıştır. “I work” veya anlamına göre “I am working” denir. “She is works” de yanlıştır; “She works” kullanılır."}],"examples":[],"quiz":[],"review":[]});
-for(let i=lessons.length-1;i>=0;i--){if(lessons[i]?.level==="A1"&&lessons[i]?.id!=="a1-01")lessons.splice(i,1);}
-for(const map of [topicDetails,topicCoaching,topicClarity,quizExtension,phraseBanks]){
- for(const id of Object.keys(map)){if(/^a1(?:-|$)/i.test(id)&&id!=="a1-01")delete map[id];}
-}
-topicDetails["a1-01"]=a1ToBeLesson.units.map(unit=>[unit.e,unit.f,[]]);
-topicCoaching["a1-01"]=a1ToBeLesson.units.map(unit=>[unit.c,unit.m,""]);
-topicClarity["a1-01"]=a1ToBeLesson.units.map(unit=>unit.c);
+/* A1-1 canonical authored content: Cümle Kurma Temelleri. */
+const a1SentenceLesson=lessons.find(lesson=>lesson.id==="a1-01");
+if(!a1SentenceLesson)throw new Error("The A1-1 sentence structure lesson record is missing.");
+a1SentenceLesson.title="Cümle Kurma Temelleri";
+topicDetails["a1-01"]=a1SentenceLesson.units.map(unit=>[unit.e,unit.f,unit.x||[]]);
+topicCoaching["a1-01"]=a1SentenceLesson.units.map(unit=>[unit.c,unit.m,unit.t||""]);
+topicClarity["a1-01"]=a1SentenceLesson.units.map(unit=>unit.c);
 quizExtension["a1-01"]=[];
+/* Keep only A1 lessons that have passed the current content and skill-practice gate. */
+for(let i=lessons.length-1;i>=0;i--){if(lessons[i]?.level==="A1"&&!["a1-01","a1-02"].includes(lessons[i]?.id))lessons.splice(i,1);}
+for(const map of [topicDetails,topicCoaching,topicClarity,quizExtension,phraseBanks]){
+ for(const id of Object.keys(map)){if(/^a1(?:-|$)/i.test(id)&&!["a1-01","a1-02"].includes(id))delete map[id];}
+}
+
+const a1ContinuousLesson=lessons.find(lesson=>lesson.id==="a1-02");
+if(a1ContinuousLesson){
+ a1ContinuousLesson.title="Present Continuous: şu anda olanlar";
+ topicDetails["a1-02"]=a1ContinuousLesson.units.map(unit=>[unit.e,unit.f,unit.x||[]]);
+ topicCoaching["a1-02"]=a1ContinuousLesson.units.map(unit=>[unit.c,unit.m,unit.t||""]);
+ topicClarity["a1-02"]=a1ContinuousLesson.units.map(unit=>unit.c);
+}
+
+if(a1ContinuousLesson){
+ a1ContinuousLesson.quiz.push(
+  {q:"We usually eat at home, but tonight we ___ at a restaurant.",opts:["are eating","eat","eats"],a:0,why:"Tonight burada normal rutinden farklı, geçici bir planı anlatır; are eating uygundur."},
+  {q:"Which question is correct?",opts:["Does he working today?","Is he work today?","Is he working today?"],a:2,why:"Present Continuous sorusunda am/is/are özneden önce gelir ve ana fiil -ing alır."},
+  {q:"My parents ___ TV right now.",opts:["watch","are watching","watches"],a:1,why:"My parents çoğul öznedir; şu anda süren eylem için are watching kullanılır."},
+  {q:"I ___ my homework at the moment.",opts:["am doing","do","does"],a:0,why:"At the moment konuşma anında devam eden işi gösterir; I ile am doing kullanılır."},
+  {q:"She ___ a blue coat today.",opts:["wear","wears","is wearing"],a:2,why:"Today burada geçici olarak üzerinde olan kıyafeti anlatır; is wearing uygundur."},
+  {q:"Choose the correct negative sentence.",opts:["They not are sleeping.","They aren't sleeping.","They don't sleeping."],a:1,why:"Present Continuous olumsuzunda be + not kullanılır: aren't sleeping."},
+  {q:"___ your brother working this week?",opts:["Does","Is","Do"],a:1,why:"Your brother tekil öznedir; Present Continuous sorusunda is başa gelir."},
+  {q:"The students ___ English now.",opts:["are studying","study","studies"],a:0,why:"Now, şu anda süren eylemi belirtir; the students ile are studying kullanılır."},
+  {q:"Why ___ you laughing?",opts:["do","are","does"],a:1,why:"Present Continuous soru yapısında are özneden önce gelir."},
+  {q:"He usually drives, but today he ___ the bus.",opts:["takes","is taking","take"],a:1,why:"Today, alışkanlıktan farklı geçici durumu anlatır; is taking kullanılır."},
+  {q:"Choose the correct spelling of run + -ing.",opts:["runing","running","runeing"],a:1,why:"Kısa ünlü + tek son ünsüzle biten run fiilinde son n çiftlenir: running."},
+  {q:"What are you doing? — I ___ dinner.",opts:["cook","am cooking","cooks"],a:1,why:"Soru şu anda yapılan işi sorar; I am cooking şeklinde cevaplanır."}
+ );
+}
 const pathwayContentCatalog=window.PATHWAY_LESSON_CONTENT_API
  ? window.PATHWAY_LESSON_CONTENT_API.composeCatalog(lessons,{topicDetails,topicCoaching,topicClarity,quizExtension})
  : null;
