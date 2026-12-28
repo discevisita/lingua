@@ -43,7 +43,7 @@ test("active PATHWAY lessons have level-specific explanations and complete A1-1 
   const ids = lessons.map(lesson => lesson.id);
   assert.equal(new Set(ids).size, ids.length, "lesson IDs must be unique");
   assert.deepEqual([...new Set(lessons.map(lesson => lesson.level))].sort(), ["A1", "A2", "B1", "B2"]);
-  assert.deepEqual(Array.from(lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-01"]);
+  assert.deepEqual(Array.from(lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-01","a1-02"]);
 
   const missing = [];
   const shortExplanations = [];
@@ -139,15 +139,18 @@ test("one shared engine renders all active A2-B2 lessons into the same three app
   assert.deepEqual([...renderedLevels].sort(), ["A2", "B1", "B2"]);
 });
 
-test("A1-1 sentence structure is the only active A1 lesson and has all three windows populated", () => {
+test("A1-1 and A1-2 are active and have complete lesson content", () => {
   const { lessons } = loadPathwayData();
   const a1 = lessons.filter(lesson => lesson.level === "A1");
-  assert.equal(a1.length, 1, "only one A1 lesson is active");
+  assert.equal(a1.length, 2, "A1-1 and A1-2 should be active");
   assert.equal(a1[0].id, "a1-01");
   assert.equal(a1[0].title, "Cümle Kurma Temelleri");
   assert.ok(a1[0].units.length >= 5);
   assert.ok(a1[0].examples.length >= 4);
   assert.ok(a1[0].quiz.length >= 5);
+  assert.equal(a1[1].id, "a1-02");
+  assert.match(a1[1].title, /Present Continuous/);
+  assert.ok(a1[1].units.length >= 3 && a1[1].examples.length >= 4 && a1[1].quiz.length >= 6);
 });
 
 
