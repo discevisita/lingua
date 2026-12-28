@@ -591,7 +591,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 1, A2: 22, B1: 17, B2: 18 };
+  const expectedCounts = { A1: 2, A2: 22, B1: 17, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -601,7 +601,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   assert.equal(a1UnitLessonIds.length, 20, "A1 units should contain exactly twenty lesson placements");
   assert.equal(new Set(a1UnitLessonIds).size, 20, "A1 unit map must not repeat lesson IDs");
   const seen = new Set();
-  assert.deepEqual(Array.from(data.lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-01"], "only A1-1 sentence structure should remain active");
+  assert.deepEqual(Array.from(data.lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-01","a1-02"], "A1-1 and A1-2 should remain active");
   assert.equal(data.lessons.find(lesson => lesson.id === "a1-01")?.title, "Cümle Kurma Temelleri");
   for (const level of ["A1", "A2", "B1", "B2"]) {
     const group = data.lessons.filter((lesson) => lesson.level === level);
@@ -627,7 +627,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 58, "unexpected active lesson count with A1-1 restored");
+  assert.equal(data.lessons.length, 59, "unexpected active lesson count with A1-2 activated");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
