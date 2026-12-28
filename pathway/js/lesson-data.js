@@ -623,7 +623,7 @@ lessons.push(
  for(const l of lessons.filter(x=>x.level==="A1"))l.cardDescription=a1LessonDescriptions[l.id]||l.goal;
 
  const a1CurriculumTitles={
- "a1-09":"To Be (Am / Is / Are)","a1-06":"Zamirler ve İyelik Yapıları","a1-11":"İsimler ve Artikeller","a1-05":"İşaret Sözcükleri ve Betimleme","a1-07":"Have Got ve Sahiplik","a1-10":"There Is / There Are ve Yer Edatları","a1-01":"Simple Present – Temel Kullanım","a1-08":"Simple Present – Soru ve Olumsuz","a1-15":"Beğeniler ve Tercihler","a1-02":"Present Continuous","a1-int-02":"İki Temel Zamanın Karşılaştırılması","a1-16":"Wh- Soruları ve Soru Kalıpları","a1-13":"Can / Can't ve Rica İfadeleri","a1-12":"Sayılar, Saatler ve Tarihler","a1-14":"Sayılabilen ve Sayılamayan İsimler","a1-int-01":"Yiyecek, İçecek ve Sipariş","a1-17":"Alışveriş ve Günlük Hizmetler","a1-18":"Seyahat ve Ulaşım","a1-04":"Geçmiş Zaman – Was/Were ve Past Simple","a1-03":"A1 Bütünleşik Uygulama ve Değerlendirme"
+ "a1-09":"To Be (Am / Is / Are)","a1-06":"Zamirler ve İyelik Yapıları","a1-11":"İsimler ve Artikeller","a1-05":"İşaret Sözcükleri ve Betimleme","a1-07":"Have Got ve Sahiplik","a1-10":"There Is / There Are ve Yer Edatları","a1-01":"Cümle Kurma Temelleri","a1-08":"Simple Present – Soru ve Olumsuz","a1-15":"Beğeniler ve Tercihler","a1-02":"Present Continuous","a1-int-02":"İki Temel Zamanın Karşılaştırılması","a1-16":"Wh- Soruları ve Soru Kalıpları","a1-13":"Can / Can't ve Rica İfadeleri","a1-12":"Sayılar, Saatler ve Tarihler","a1-14":"Sayılabilen ve Sayılamayan İsimler","a1-int-01":"Yiyecek, İçecek ve Sipariş","a1-17":"Alışveriş ve Günlük Hizmetler","a1-18":"Seyahat ve Ulaşım","a1-04":"Geçmiş Zaman – Was/Were ve Past Simple","a1-03":"A1 Bütünleşik Uygulama ve Değerlendirme"
  };
  const a1CurriculumDescriptions={
  "a1-09":"To Be fiili; am/is/are, kimlik ve durum cümleleri, 30 temel sıfat, olumlu-olumsuz-soru yapıları ve normal fiillerle karşılaştırma.",
@@ -653,7 +653,7 @@ lessons.push(
  }
 
  // A1 teaching sequence: establish core sentence patterns before tense contrasts; stable IDs preserve learner progress.
- const a1TeachingOrder=["a1-01"];
+ const a1TeachingOrder=["a1-01","a1-02"];
  const a2TeachingOrder=["a2-core-01","a2-core-02","a2-core-03","a2-core-04","a2-core-05","a2-core-06","a2-core-07","a2-core-08","a2-core-09","a2-core-10","a2-core-11","a2-core-12","a2-core-13","a2-core-14","a2-core-15","a2-core-16","a2-core-17","a2-core-18","a2-core-19","a2-core-20","a2-core-21","a2-core-22"];
  const a2Rank=new Map(a2TeachingOrder.map((id,index)=>[id,index]));
  const a2Lessons=lessons.filter(l=>l.level==="A2").sort((a,b)=>(a2Rank.get(a.id)??999)-(a2Rank.get(b.id)??999));
@@ -1280,21 +1280,24 @@ if(a1ContinuousLesson){
 
 if(a1ContinuousLesson){
  a1ContinuousLesson.quiz.push(
-  {q:"Listen! Someone ___ at the door.",opts:["knocks","is knocking","knock"],a:1,why:"Listen! konuşma anında duyulan eylemi vurgular; is knocking kullanılır."},
   {q:"We usually eat at home, but tonight we ___ at a restaurant.",opts:["are eating","eat","eats"],a:0,why:"Tonight burada normal rutinden farklı, geçici bir planı anlatır; are eating uygundur."},
-  {q:"Which question is correct?",opts:["Does he working today?","Is he work today?","Is he working today?"],a:2,why:"Present Continuous sorusunda am/is/are özneden önce gelir ve ana fiil -ing alır."}
+  {q:"Which question is correct?",opts:["Does he working today?","Is he work today?","Is he working today?"],a:2,why:"Present Continuous sorusunda am/is/are özneden önce gelir ve ana fiil -ing alır."},
+  {q:"My parents ___ TV right now.",opts:["watch","are watching","watches"],a:1,why:"My parents çoğul öznedir; şu anda süren eylem için are watching kullanılır."},
+  {q:"I ___ my homework at the moment.",opts:["am doing","do","does"],a:0,why:"At the moment konuşma anında devam eden işi gösterir; I ile am doing kullanılır."},
+  {q:"She ___ a blue coat today.",opts:["wear","wears","is wearing"],a:2,why:"Today burada geçici olarak üzerinde olan kıyafeti anlatır; is wearing uygundur."},
+  {q:"Choose the correct negative sentence.",opts:["They not are sleeping.","They aren't sleeping.","They don't sleeping."],a:1,why:"Present Continuous olumsuzunda be + not kullanılır: aren't sleeping."},
+  {q:"___ your brother working this week?",opts:["Does","Is","Do"],a:1,why:"Your brother tekil öznedir; Present Continuous sorusunda is başa gelir."},
+  {q:"The students ___ English now.",opts:["are studying","study","studies"],a:0,why:"Now, şu anda süren eylemi belirtir; the students ile are studying kullanılır."},
+  {q:"Why ___ you laughing?",opts:["do","are","does"],a:1,why:"Present Continuous soru yapısında are özneden önce gelir."},
+  {q:"He usually drives, but today he ___ the bus.",opts:["takes","is taking","take"],a:1,why:"Today, alışkanlıktan farklı geçici durumu anlatır; is taking kullanılır."},
+  {q:"Choose the correct spelling of run + -ing.",opts:["runing","running","runeing"],a:1,why:"Kısa ünlü + tek son ünsüzle biten run fiilinde son n çiftlenir: running."},
+  {q:"What are you doing? — I ___ dinner.",opts:["cook","am cooking","cooks"],a:1,why:"Soru şu anda yapılan işi sorar; I am cooking şeklinde cevaplanır."}
  );
 }
 const pathwayContentCatalog=window.PATHWAY_LESSON_CONTENT_API
  ? window.PATHWAY_LESSON_CONTENT_API.composeCatalog(lessons,{topicDetails,topicCoaching,topicClarity,quizExtension})
  : null;
 
-fourSkillData["a1-02"]={
- reading:{text:"It's Saturday morning. Nina is at home, but she isn't relaxing. She's cleaning the kitchen and her brother is making breakfast. Their parents are talking in the living room. Nina usually studies on Saturday, but today she's helping her family because guests are coming this afternoon.",questions:[{q:"Where is Nina?",a:"At home."},{q:"What is her brother doing?",a:"He's making breakfast."},{q:"Why is Nina helping her family today?",a:"Because guests are coming this afternoon."}],focus:"Metinde şu anda devam eden işleri bul ve usually ile today ifadelerinin anlattığı farkı belirle."},
- listening:{text:"A: Hi, Ben. What are you doing?\\nB: I'm waiting for the bus. It's taking a long time.\\nA: Are you going downtown?\\nB: No, I'm meeting my sister at the library.\\nA: Is she studying there today?\\nB: Yes. She's preparing for an exam.",questions:[{q:"What is Ben waiting for?",a:"The bus."},{q:"Where is Ben meeting his sister?",a:"At the library."},{q:"What is his sister doing?",a:"She's preparing for an exam."}],focus:"İlk dinlemede kişilerin nerede olduğunu, ikinci dinlemede yaptıkları işleri yakala."},
- speaking:{prompt:"Bir arkadaşınla telefonda konuşuyormuş gibi şu anda ne yaptığını anlat. Sonra arkadaşına ne yaptığını sor. En az dört Present Continuous cümlesi ve iki soru kullan.",starter:"I'm ... right now. I'm not ... . My family is ... . What are you doing? Are you ...?",targets:["am/is/are ile doğru özneyi eşleştirdim.","Ana fiile uygun -ing biçimini ekledim.","En az bir olumsuz cümle kurdum.","En az iki doğal soru sordum."]},
- writing:{prompt:"Bir arkadaşına şu anda yaptığın şeyleri anlatan 5–7 cümlelik kısa bir mesaj yaz. Bugünkü durumunu normal rutininle en az bir kez karşılaştır.",starter:"Hi! I'm at ... right now. I'm ... . I usually ..., but today I'm ... .",checklist:["Şu anda devam eden eylemler için am/is/are + V-ing kullandım.","En az bir olumsuz cümle yazdım.","Usually ile alışkanlığı, today ile geçici durumu ayırdım.","Her cümlede özne ve fiil uyumunu kontrol ettim."]}
-};
 /* Lesson dialogue and listening content, kept with the lesson catalogue. */
 modelDialogues["a1-17"]=[{"title":"Mağazada kıyafet alışverişi","turns":[["Customer: Hi. I'm looking for a jacket.","Müşteri: Merhaba. Bir ceket arıyorum."],["Clerk: Sure. What size do you need?","Görevli: Tabii. Hangi bedene ihtiyacınız var?"],["Customer: Medium. Do you have this in black?","Müşteri: Medium. Bunun siyahı var mı?"],["Clerk: Yes. Would you like to try it on?","Görevli: Evet. Denemek ister misiniz?"],["Customer: Yes, please. How much is it?","Müşteri: Evet, lütfen. Ne kadar?"],["Clerk: It's forty dollars.","Görevli: Kırk dolar."]]}];
 listeningPractice["a1-17"]=[{"title":"Mağazada beden ve fiyat","text":"Clerk: Can I help you?\nCustomer: Yes, I'm looking for a blue shirt.\nClerk: What size do you need?\nCustomer: A large, please. How much is this one?\nClerk: It's thirty dollars.\nCustomer: Great. I'll take it.","question":"How much is the shirt?","answer":"It's thirty dollars."}];
