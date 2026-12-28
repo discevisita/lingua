@@ -30,7 +30,7 @@ test("all active PATHWAY lesson content is owned by the single lesson-data sourc
     assert.ok(data.includes(declaration), "lesson-data.js must own " + declaration);
     assert.ok(!app.includes(declaration), "app.js must not duplicate " + declaration);
   }
-  assert.ok(data.includes('title:"Cümle Kurma Temelleri"'), "lesson-data.js must own the A1-1 sentence structure lesson");
+  assert.ok(data.includes('"title":"Cümle Kurma Temelleri"'), "lesson-data.js must own the A1-1 sentence structure lesson");
   assert.ok(!app.includes("İlk kez tanışırken konuşmayı kısa bir selamla başlatırsın."));
   assert.ok(data.includes('modelDialogues["a1-17"]'));
   assert.ok(data.includes('listeningPractice["a1-17"]'));
