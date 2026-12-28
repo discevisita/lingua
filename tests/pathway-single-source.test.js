@@ -61,7 +61,7 @@ test("active PATHWAY lessons have level-specific explanations and complete A1-1 
     if (!prose.trim()) missing.push(lesson.id);
     else if (prose.replace(/\s+/g, " ").trim().length < 120) shortExplanations.push(lesson.id);
 
-    const examples = Array.isArray(lesson.content?.examples) ? lesson.content.examples : [];
+    const examples = Array.isArray(lesson.content?.examples) ? lesson.content.examples : (Array.isArray(lesson.examples) ? lesson.examples : []);
     if (examples.filter(pair => Array.isArray(pair) && pair[0]?.trim() && pair[1]?.trim()).length < 4) weakExamples.push(lesson.id);
 
     const quiz = [
