@@ -617,6 +617,7 @@
   const cardSurface=$('card'),cardInner=$('inner');
   function flipCardFace(){
    const flipped=cardInner.classList.toggle('flip');
+   cardSurface.setAttribute('aria-pressed',String(flipped));
    cardSurface.setAttribute('aria-label',flipped?'Kartın arka yüzü. '+$('meaning').textContent+' '+$('example').textContent:'Kartın ön yüzü. '+$('front').textContent+'. Çevirmek için Enter veya Boşluk tuşuna bas.');
   }
   cardSurface.addEventListener('click',e=>{

@@ -992,6 +992,21 @@ test("Lexis flashcard can be flipped using keyboard without hijacking its audio 
 });
 
 
+test("Lexis card flip swaps front and back faces on touch and desktop without blocking audio controls", () => {
+  const html = read("lexis/index.html");
+  const app = read("lexis/js/app.js");
+  const css = read("lexis/css/app.css");
+  assert.match(html, /lexis\/css\/app\.css\?v=30/);
+  assert.match(html, /lexis\/js\/app\.js\?v=56/);
+  assert.match(app, /cardSurface\.addEventListener\('click'/);
+  assert.match(app, /cardInner\.classList\.toggle\('flip'\)/);
+  assert.match(app, /cardSurface\.setAttribute\('aria-pressed',String\(flipped\)\)/);
+  assert.match(app, /e\.target\.closest\('button,select,input,a'\)/);
+  assert.match(css, /\.card \.inner > \.face\.back\s*\{[\s\S]*?opacity:0!important/);
+  assert.match(css, /\.card \.inner\.flip > \.face\.back\s*\{[\s\S]*?opacity:1!important/);
+  assert.match(css, /transform-style:flat!important/);
+});
+
 test("Stage 7 quiz choices and topic controls expose accessible state", () => {
   const pathway = read("pathway/js/app.js");
   const engine = read("pathway/js/lesson-engine.js");
