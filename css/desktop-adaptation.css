@@ -1632,3 +1632,20 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     transform:translateY(-18px)!important;
   }
 }
+
+/* Lexis sentence-structure workspace */
+.structure-workspace{margin:18px 0 28px;color:var(--text,#f4f6fb)}
+.structure-workspace>label{display:block;margin-bottom:8px;font-weight:750}
+.structure-workspace>select{display:block;width:100%;min-height:52px;margin-bottom:18px;padding:10px 14px;border:1px solid #536b91;border-radius:12px;background:#17243a;color:#fff;font:inherit}
+.structure-workspace-content{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(300px,1.2fr);gap:18px}
+.structure-detail,.structure-examples{padding:20px;border:1px solid #344b70;border-radius:16px;background:#152239}
+.structure-detail>span{color:#8fc3ff;font-size:.82rem;font-weight:800}.structure-detail h2{margin:10px 0;font-size:1.3rem}.structure-detail p{line-height:1.6}
+.structure-examples h3{margin:0 0 12px;font-size:1.1rem}
+.structure-example-card{min-height:145px;padding:20px;border:1px solid #526c93;border-radius:14px;background:#1a2a43;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+.structure-example-front,.structure-example-back{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.structure-example-front>span,.structure-example-back>span{font-size:1.2rem;font-weight:750;line-height:1.5}
+.structure-example-front button{padding:8px 14px;border:1px solid #6f91bd;border-radius:9px;background:#263f62;color:#fff;font:inherit;cursor:pointer}
+.structure-example-card small{color:#aebdd1;font-size:.78rem}.structure-example-back{display:none}
+.structure-example-card.is-flipped .structure-example-front{display:none}.structure-example-card.is-flipped .structure-example-back{display:flex}
+body.structures-active #picker,body.structures-active #card{display:none!important}
+@media(max-width:760px){.structure-workspace-content{grid-template-columns:1fr}.structure-detail,.structure-examples{padding:16px}}
