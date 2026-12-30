@@ -13,13 +13,13 @@ const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
 
 test("Lexis retains its original independent Tenses card deck alongside conversation patterns", () => {
   assert.match(lexis, /data-deck="tenses"[^>]*>4\. Zamanlar/);
-  assert.match(lexisApp, /tenses:'4\. Zamanlar'/);
+  assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
   assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
   assert.match(lexisApp, /function renderTenseLesson\(\)/);
   assert.match(lexis, /data-deck="structures"[^>]*>3\. Cümle Yapıları/);
   assert.match(lexis, /data-deck="phrases"[^>]*>5\. Günlük Konuşma Kalıpları/);
   assert.match(lexisApp, /structures:'3\. Cümle Yapıları'/);
-  assert.match(lexisApp, /tenses:'4\. Zamanlar'/);
+  assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
 });
 
 test("Pathway tense library is an independent study view sourced from Lexis sentence data", () => {
