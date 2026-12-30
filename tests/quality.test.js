@@ -338,7 +338,7 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
   ]) assert.ok(standard.includes(requirement), "A1 quality standard is missing: " + requirement);
   assert.match(curriculum, /A1 quality gate — normative standard/);
   assert.match(curriculum, /exactly three sibling windows/);
-  assert.match(curriculum, /58 active PATHWAY lesson records/);
+  assert.match(curriculum, /77 active PATHWAY lesson records/);
   assert.doesNotMatch(curriculum, /A2 work is blocked/);
   const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "A1 teaching order must be explicit");
@@ -360,9 +360,9 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
     counts[level] = ids.length;
   }
-  assert.deepEqual(counts, { a1: 1, a2: 22, b1: 17, b2: 18 });
-  assert.match(curriculum, /58 active PATHWAY lesson records/);
-  assert.match(curriculum, /1 A1, 22 A2, 17 B1 and 18 B2/);
+  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 17, b2: 18 });
+  assert.match(curriculum, /77 active PATHWAY lesson records/);
+  assert.match(curriculum, /20 A1, 22 A2, 17 B1 and 18 B2/);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
@@ -1972,7 +1972,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /lingua-platform-v436/);
+  assert.match(sw, /lingua-platform-v437/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=34/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=61/);
 });
@@ -2107,7 +2107,7 @@ test("Lexis words page keeps a single search field and frequency ordering withou
   assert.match(app,/frequencySource==='SUBTLEX-US'/);
   assert.match(app,/const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\);/);
   assert.match(css,/\.word-search-input/);
-  assert.match(sw,/lingua-platform-v436/);
+  assert.match(sw,/lingua-platform-v437/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=34/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=61/);
 });
@@ -4566,5 +4566,5 @@ test("Lexis word deck renders without a removed pronoun filter and hides the emp
  assert.doesNotMatch(app, /\$\('pronounTypeFilter'\)\.addEventListener/);
  assert.match(app, /picker\.style\.display=deck==='words'\?'none':'block'/);
  assert.match(html, /app\.js\?v=61/);
- assert.match(read("sw.js"), /lingua-platform-v436/);
+ assert.match(read("sw.js"), /lingua-platform-v437/);
 });
