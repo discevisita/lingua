@@ -3761,7 +3761,7 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   const mediaQueries = [...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{]*)\{/g)];
   assert.ok(mediaQueries.length >= 17, "desktop adaptation blocks must remain explicitly bounded");
   assert.equal(mediaQueries.filter(item => /max-width\s*:/.test(item[1] + item[2])).length, 1, "only the documented mobile compatibility override may use a max-width query");
-  for (const match of mediaQueries.filter(item => !/max-width\\s*:/.test(item[1] + item[2]))) {
+  for (const match of mediaQueries.filter(item => !/max-width\s*:/.test(item[1] + item[2]))) {
     const condition = match[1] + match[2];
     assert.match(condition, /min-width:\s*1024px/);
     assert.match(condition, /hover:\s*hover/);
