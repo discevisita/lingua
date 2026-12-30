@@ -1362,12 +1362,6 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     margin:0!important;
     box-sizing:border-box!important;
   }
-  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > #phraseSearch {
-    grid-area:studyControls!important;
-    align-self:end!important;
-    margin:0!important;
-    width:100%!important;
-  }
   html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > #sentenceFilterPanel > #sentenceSearch {display:none!important}
   html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > #sentenceFilterPanel > #sentenceTopicFilter {
     display:block!important;
@@ -1415,4 +1409,24 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     margin:0!important;
   }
   html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .note {grid-area:note!important}
+}
+
+
+/* Daily phrase workspace keeps its search row between topic selection and picker. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell:has(> .card.phrase-study-card) {
+    grid-template-areas:
+      "tabs studyControls nav"
+      "tabs phraseSearch card"
+      "stats studyPicker actions"
+      "bar bar actions"
+      "note note note"!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.phrase-study-card) > #phraseSearch {
+    grid-area:phraseSearch!important;
+    align-self:start!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
 }
