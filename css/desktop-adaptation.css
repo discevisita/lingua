@@ -1142,3 +1142,29 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     overflow-wrap:anywhere!important;
   }
 }
+
+
+/* Pin the sentence search controls to consecutive center-column rows.
+   This overrides the generic auto-placement rules above on desktop only. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell > #sentenceSearch {
+    grid-column:2!important;
+    grid-row:2!important;
+    align-self:start!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > #sentenceTopicFilter {
+    grid-column:2!important;
+    grid-row:3!important;
+    align-self:start!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > #picker {
+    grid-column:2!important;
+    grid-row:4!important;
+  }
+}
