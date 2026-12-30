@@ -13,6 +13,6 @@ test('desktop Words deck has one sentence-sized bilingual search field only',()=
  assert.match(block,/height:52px!important/);
  assert.match(block,/height:52px!important[\s\S]*?grid-area:studyControls!important/);
  assert.match(block,/grid-area:studyControls!important/);
- assert.match(block,/grid-area:card!important/);
+ assert.match(block,/"tabs studyControls nav"[\s\S]*?"tabs studyPicker card"/);
  assert.match(block,/ > #semanticFilter \{\s*display:none!important/);
 });
