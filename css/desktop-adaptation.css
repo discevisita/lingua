@@ -1580,3 +1580,46 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     visibility:hidden!important;
   }
 }
+
+
+/* Words deck must show the same bilingual search input used in the Pronouns deck,
+   never the sentence-topic selector. Scope strictly to desktop Words. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > #sentenceFilterPanel,
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > #sentenceTopicFilter {
+    display:none!important;
+    visibility:hidden!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > #wordSearchPanel {
+    display:block!important;
+    visibility:visible!important;
+    grid-area:studyControls!important;
+    grid-column:2!important;
+    grid-row:1!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > #wordSearchPanel > #cardSearch {
+    display:block!important;
+    visibility:visible!important;
+    width:100%!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > #wordSearchPanel > #semanticFilter {
+    display:none!important;
+    visibility:hidden!important;
+  }
+}
