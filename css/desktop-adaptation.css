@@ -1224,14 +1224,13 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
   html body.lexis-page > .module-shell:has(> .card.sentence-card) {
     display:grid!important;
-    grid-template-columns:minmax(245px,.72fr) minmax(0,2fr)!important;
+    grid-template-columns:minmax(245px,.72fr) minmax(320px,1.1fr) minmax(390px,1fr)!important;
     grid-template-areas:
-      "tabs sentenceFilters"
-      "stats sentenceCard"
-      "progress sentenceNav"
-      "search sentenceActions"
-      "picker picker"
-      "note note"!important;
+      "tabs sentenceFilters sentenceCard"
+      "stats picker sentenceCard"
+      "progress sentenceNav sentenceCard"
+      "search sentenceActions sentenceCard"
+      "note note note"!important;
     align-items:start!important;
     align-content:start!important;
     column-gap:clamp(16px,1.6vw,26px)!important;
@@ -1294,8 +1293,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     margin:0!important;
   }
   html body.lexis-page > .module-shell:has(> .card.sentence-card) > #picker {
-    grid-column:2!important;
-    grid-row:5!important;
+    grid-area:picker!important;
     width:100%!important;
     margin:0!important;
   }
