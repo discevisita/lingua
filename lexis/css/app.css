@@ -272,3 +272,55 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 @media(prefers-reduced-motion:reduce){
   .card .inner > .face{transition:none!important}
 }
+
+
+/* Lexis card backs: dynamically scale content so every line stays inside the card. */
+.card .inner{height:clamp(310px,42vh,390px)!important;min-height:310px!important}
+.card .face.back{
+  overflow:hidden!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:0!important;
+  padding:12px!important;
+}
+.card .face.back .meaning{
+  flex:0 1 auto!important;
+  min-height:0!important;
+  margin:2px 0 5px!important;
+  padding:3px 6px!important;
+  font-size:calc(20px * var(--card-fit-scale,1))!important;
+  line-height:1.22!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+.card .face.back .example{
+  flex:0 1 auto!important;
+  min-height:0!important;
+  margin:5px 0 3px!important;
+  padding:8px!important;
+  font-size:calc(17px * var(--card-fit-scale,1))!important;
+  line-height:1.28!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+.card .face.back .translation{
+  flex:0 1 auto!important;
+  min-height:0!important;
+  margin:2px 0!important;
+  padding:3px 6px!important;
+  font-size:calc(14px * var(--card-fit-scale,1))!important;
+  line-height:1.25!important;
+  overflow-wrap:anywhere!important;
+}
+.card .face.back #exampleAudio{
+  flex:0 0 auto!important;
+  align-self:center!important;
+  min-height:34px!important;
+  margin:7px 0 0!important;
+  padding:6px 12px!important;
+  font-size:calc(14px * var(--card-fit-scale,1))!important;
+}
+@media(max-width:700px){
+ .card .inner{height:clamp(300px,48vh,390px)!important}
+ .card .face.back{padding:10px!important}
+}
