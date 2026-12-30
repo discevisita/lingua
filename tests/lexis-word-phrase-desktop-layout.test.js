@@ -1,0 +1,21 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const app=fs.readFileSync(path.join(root,'lexis/js/app.js'),'utf8');
+const css=fs.readFileSync(path.join(root,'css/desktop-adaptation.css'),'utf8');
+test('words and daily phrases use the shared desktop study-card layout',()=>{
+ assert.match(app,/classList\.toggle\('desktop-study-card',isDesktopStudy\)/);
+ assert.match(app,/classList\.toggle\('word-study-card',isDesktopStudy&&deck==='words'\)/);
+ assert.match(app,/classList\.toggle\('phrase-study-card',isDesktopStudy&&deck==='phrases'\)/);
+ const block=css.slice(css.lastIndexOf('Reuse the sentence-deck desktop geometry'));
+ assert.match(block,/grid-template-columns:minmax\(245px,\.72fr\) minmax\(320px,1\.1fr\) minmax\(390px,1fr\)/);
+ assert.match(block,/"tabs studyControls nav"/);
+ assert.match(block,/height:268px!important/);
+ assert.match(block,/grid-area:actions!important/);
+ const phrase=css.slice(css.lastIndexOf('Daily phrase workspace keeps its search row'));
+ assert.match(phrase,/"tabs phraseSearch card"/);
+ assert.match(phrase,/grid-area:phraseSearch!important/);
+});
