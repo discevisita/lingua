@@ -82,3 +82,24 @@ test("Lexis script, data and service worker cache are refreshed", () => {
   assert.match(sw, /language-data\.js\?v=47/);
   assert.match(sw, /lexis\/js\/app\.js\?v=61/);
 });
+
+
+test("Turkish meaning matches outrank incidental matches in examples and translations", () => {
+  const { rankSearchRows } = searchFunctions();
+  const rows = getWords().map((c, i) => ({ c, i }));
+  const results = rankSearchRows(rows, normalizeSearch("iş"));
+  assert.ok(results.length > 0, "iş should return Turkish meaning matches");
+  assert.equal(results[0].c.front, "business");
+  assert.ok(results.some(row => row.c.front === "work"), "work should also be found by its Turkish meaning");
+  assert.equal(results.some(row => row.c.front === "great"), false,
+    "great must not appear when the query only occurs in its example/translation");
+});
+
+test("Translation matches are used only when no Turkish meaning matches exist", () => {
+  const { rankSearchRows } = searchFunctions();
+  const rows = [
+    { c: { front: "first", meaning: "başka", translation: "iş burada", example: "" }, i: 0 },
+    { c: { front: "second", meaning: "iş", translation: "başka", example: "" }, i: 1 }
+  ];
+  assert.deepEqual(rankSearchRows(rows, normalizeSearch("iş")).map(row => row.c.front), ["second"]);
+});

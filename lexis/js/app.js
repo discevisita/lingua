@@ -391,8 +391,10 @@
    }
    return false;
   }
-  // Exact English headword first, then English headword prefix, then Turkish
-  // meaning, example and translation. Every fallback is token-boundary safe.
+  // Exact English headword first, then English headword prefix. For Turkish
+  // queries, prioritize the card's actual meaning; examples/translations are
+  // secondary so incidental words (e.g. "iş" in "great job") cannot lead.
+  // Every fallback remains token-boundary safe.
   function rankSearchRows(rows,q){
    if(!q)return rows;
    const frontOf=row=>searchNorm(row.c.front).replace(/[’']/g,'');
@@ -400,7 +402,11 @@
    if(exact.length)return exact;
    const starts=rows.filter(row=>searchTextMatches(frontOf(row),q,true));
    if(starts.length)return starts;
-   return rows.filter(row=>searchTextMatches([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' '),q,false));
+   const meaning=rows.filter(row=>searchTextMatches(row.c.meaning||'',q,false));
+   if(meaning.length)return meaning;
+   const translation=rows.filter(row=>searchTextMatches(row.c.translation||'',q,false));
+   if(translation.length)return translation;
+   return rows.filter(row=>searchTextMatches(row.c.example||'',q,false));
   }
 
   let selectedPhraseDomain='',selectedPhraseSubdomain='';
