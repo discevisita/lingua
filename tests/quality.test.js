@@ -4568,5 +4568,5 @@ test("Lexis word deck renders without a removed pronoun filter and hides the emp
  assert.doesNotMatch(app, /\$\('pronounTypeFilter'\)\.addEventListener/);
  assert.match(app, /picker\.style\.display=deck==='words'\?'none':'block'/);
  assert.match(html, /app\.js\?v=61/);
- assert.match(read("sw.js"), /lingua-platform-v434/);
+ assert.match(read("sw.js"), /lingua-platform-v435/);
 });
