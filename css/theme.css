@@ -352,20 +352,14 @@ html body.module-page > .lingua-site-logo + .module-shell{
 }
 
 
-/* Context label: readable and anchored to the lower-right corner of the logo. */
-body.context-page > .lingua-site-logo .lingua-module-name{
-  right:2.2%!important;
-  bottom:8%!important;
-  font-size:clamp(16px,1.5vw,22px)!important;
-  letter-spacing:.04em!important;
-}
-
-
-/* Keep the LEXIS and PATHWAY module labels readable at the lower-right of the logo. */
-body.lexis-page > .lingua-site-logo .lingua-module-name,
-body.pathway-page > .lingua-site-logo .lingua-module-name{
-  right:2.2%!important;
-  bottom:8%!important;
-  font-size:clamp(16px,1.5vw,22px)!important;
-  letter-spacing:.04em!important;
+/* Desktop-only module labels; preserve the original mobile header layout. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  body.context-page > .lingua-site-logo .lingua-module-name,
+  body.lexis-page > .lingua-site-logo .lingua-module-name,
+  body.pathway-page > .lingua-site-logo .lingua-module-name{
+    right:2.2%!important;
+    bottom:8%!important;
+    font-size:clamp(16px,1.5vw,22px)!important;
+    letter-spacing:.04em!important;
+  }
 }
