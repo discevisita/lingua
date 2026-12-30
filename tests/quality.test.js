@@ -4560,3 +4560,13 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   assert.match(html, /lesson-engine\.js\?v=6/);
   assert.match(html, /app\.js\?v=151/);
 });
+
+
+test("Lexis word deck renders without a removed pronoun filter and hides the empty picker", () => {
+ const app=read("lexis/js/app.js");
+ const html=read("lexis/index.html");
+ assert.doesNotMatch(app, /\$\('pronounTypeFilter'\)\.addEventListener/);
+ assert.match(app, /picker\.style\.display=deck==='words'\?'none':'block'/);
+ assert.match(html, /app\.js\?v=61/);
+ assert.match(read("sw.js"), /lingua-platform-v434/);
+});
