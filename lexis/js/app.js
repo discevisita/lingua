@@ -137,7 +137,7 @@
   });
   decks.words=combined;decks.verbs=[];
   // Sekme başlıkları gerçek çalışma destelerinin kart sayılarını gösterir.
-  const deckTabLabels={words:'1. Kelimeler',pronouns:'2. Zamirler ve Belirleyiciler',structures:'3. Cümle Yapıları',tenses:'4. Zamanlar',phrases:'5. Günlük Konuşma Kalıpları',sentences:'6. En Çok Kullanılan Cümleler'};
+  const deckTabLabels={words:'1. Kelimeler',pronouns:'',structures:'2. Cümle Yapıları',tenses:'3. Zamanlar',phrases:'4. Günlük Konuşma Kalıpları',sentences:'5. En Çok Kullanılan Cümleler'};
   Object.entries(deckTabLabels).forEach(([key,label])=>{
    const button=$('tabs').querySelector('[data-deck="'+key+'"]');
    if(button)button.textContent=label+' ('+(decks[key]||[]).length.toLocaleString('tr-TR')+')';

@@ -1,4 +1,4 @@
-const CACHE='lingua-platform-v425';
+const CACHE='lingua-platform-v426';
 const ON_DEMAND_ASSETS=new Set([
   './css/theme.css?v=62','./css/desktop-adaptation.css?v=47','./css/desktop-adaptation.css?v=14','./css/desktop-adaptation.css?v=11','./css/desktop-adaptation.css?v=10','./css/desktop-adaptation.css?v=9',
   './shared/data/language-data.js?v=47','./shared/data/english-club-tv-vocabulary.js?v=1','./shared/data/lexis-filter-taxonomy.js?v=2',
