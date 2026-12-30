@@ -400,7 +400,12 @@
    if(exact.length)return exact;
    const starts=rows.filter(row=>searchTextMatches(frontOf(row),q,true));
    if(starts.length)return starts;
-   return rows.filter(row=>searchTextMatches([row.c.meaning,row.c.example,row.c.translation].filter(Boolean).join(' '),q,false));
+   // Prefer reviewed Turkish meanings over incidental matches in example sentences.
+   // A query such as "iş" must return "work" / "job" before unrelated cards whose
+   // example translation merely contains the word "iş" (for example "great job").
+   const meaningMatches=rows.filter(row=>searchTextMatches(String(row.c.meaning||''),q,false));
+   if(meaningMatches.length)return meaningMatches;
+   return rows.filter(row=>searchTextMatches([row.c.example,row.c.translation].filter(Boolean).join(' '),q,false));
   }
 
   let selectedPhraseDomain='',selectedPhraseSubdomain='';
