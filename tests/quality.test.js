@@ -228,7 +228,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v401'/);
+  assert.match(sw, /const CACHE='lingua-platform-v436'/);
   assert.ok(sw.includes("./pathway/js/lesson-data.js?v=11"), "service worker must cache the same PATHWAY lesson-data version as the page");
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=6"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
@@ -719,7 +719,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html","lexis/index.html","context/index.html","pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=60"), file + " must load the current shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=62"), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -732,7 +732,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
     assert.match(html, /<main class="module-shell">/);
-    assert.ok(html.includes("theme.css?v=60"));
+    assert.ok(html.includes("theme.css?v=62"));
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
@@ -952,7 +952,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
   assert.ok(sw.includes("./lexis/js/app.js?v=49"));
   assert.ok(read("pathway/index.html").match(/app\.js\?v=\d+/));
-  assert.match(sw, /context\/js\/app\.js\?v=25/);
+  assert.match(sw, /context\/js\/app\.js\?v=26/);
   assert.match(sw, /context\/stories\.js\?v=56/);
   assert.match(sw, /context\/css\/app\.css\?v=\d+/);
   assert.ok(sw.includes("pathway/css/app-current.css?v=42"));
@@ -975,7 +975,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const [html,version] of [[read("index.html"),30],[read("lexis/index.html"),30],[read("context/index.html"),30],[read("pathway/index.html"),30]]) {
-    assert.ok(html.includes("theme.css?v=60"));
+    assert.ok(html.includes("theme.css?v=62"));
   }
 });
 
@@ -1181,7 +1181,7 @@ test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.match(read("context/index.html"), /app\.js\?v=25/);
   const sw = read("sw.js");
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /context\/js\/app\.js\?v=25/);
+  assert.match(sw, /context\/js\/app\.js\?v=26/);
   assert.ok(read("pathway/index.html").match(/app\.js\?v=\d+/));
 });
 
@@ -1972,7 +1972,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /lingua-platform-v433/);
+  assert.match(sw, /lingua-platform-v436/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=34/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=60/);
 });
@@ -2107,7 +2107,7 @@ test("Lexis words page keeps a single search field and frequency ordering withou
   assert.match(app,/frequencySource==='SUBTLEX-US'/);
   assert.match(app,/const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\);/);
   assert.match(css,/\.word-search-input/);
-  assert.match(sw,/lingua-platform-v433/);
+  assert.match(sw,/lingua-platform-v436/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=34/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=60/);
 });
@@ -2135,7 +2135,7 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v\d+/);
  assert.match(sw,/app\.css\?v=26/);
- assert.match(sw,/app\.js\?v=49/);
+ assert.match(sw,/app\.js\?v=61/);
 });
 
 
@@ -3625,7 +3625,7 @@ test("All four LINGUA pages show a clickable logo that returns to the home page"
   assert.match(html,/<a class="lingua-site-logo" href="[^"]+"/,file+" must show a linked logo");
   assert.ok(html.includes('href="'+home+'"'),file+" must link to home");
   assert.ok(html.includes('src="'+(file==="index.html"?"./":"../")+'assets/lingua-logo.svg"'),file+" must load the shared logo");
-  assert.ok(html.includes("theme.css?v=60"),file);
+  assert.ok(html.includes("theme.css?v=62"),file);
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes(".lingua-site-logo img"));
@@ -3888,7 +3888,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   const desktop = read("css/desktop-adaptation.css");
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
-    assert.ok(read(file).includes("desktop-adaptation.css?v=30"), file + " must load its current desktop stylesheet");
+    assert.ok(read(file).includes("desktop-adaptation.css?v=47"), file + " must load its current desktop stylesheet");
   }
   assert.ok(desktop.includes("@media (min-width: 1024px) and (hover: hover) and (pointer: fine)"));
   assert.ok(desktop.includes("body.context-page .story-top-navigation"));
@@ -4341,9 +4341,9 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const html=read("pathway/index.html");
  const sw=read("sw.js");
  assert.match(css,/grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important[\s\S]*?column-gap:\s*4px\s*!important[\s\S]*?row-gap:\s*4px\s*!important[\s\S]*?margin:\s*0 0 14px\s*!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=30"));
+ assert.ok(html.includes("desktop-adaptation.css?v=47"));
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=30"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=47"));
 });
 
 
@@ -4355,10 +4355,10 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  assert.ok(css.includes("height:auto !important;"));
  assert.ok(css.includes("margin:0 auto 1px !important;"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=30"),file+" must use the unified desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=47"),file+" must use the unified desktop stylesheet");
  }
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=30"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=47"));
 });
 
 
@@ -4464,7 +4464,7 @@ test("desktop logo row is half-height without SVG distortion and Pathway level l
  assert.ok(pathway.includes("grid-template-columns:repeat(6,minmax(0,1fr))!important;"));
  assert.match(css,/margin:\s*0 0 14px\s*!important/);
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=30"),file+" must load the corrected desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=47"),file+" must load the corrected desktop stylesheet");
  }
 });
 
@@ -4480,8 +4480,8 @@ test("Pathway desktop level list uses six cards per row, 2px equal gaps, a 14px 
  assert.match(css,/bottom:\s*30\.8%\s*!important/);
  assert.match(css,/font-size:\s*6\.5px\s*!important/);
  assert.match(html,/grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=30"));
- assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=30"));
+ assert.ok(html.includes("desktop-adaptation.css?v=47"));
+ assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=47"));
 });
 
 
