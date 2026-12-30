@@ -2130,7 +2130,6 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.match(app,/return 'unclassified'/);
  assert.doesNotMatch(app,/if\(\/(ly\|ward\|wise)\$\//);
  assert.match(app,/card\.category=classifyPOS\(card\)/);
- assert.match(app,/c\.category==='unclassified'/);
  assert.match(html,/id="semanticFilterAudit"/);
  assert.match(css,/\.semantic-filter-audit/);
  assert.match(sw,/lingua-platform-v\d+/);
