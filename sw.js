@@ -1,4 +1,4 @@
-const CACHE='lingua-platform-v436';
+const CACHE='lingua-platform-v437';
 const ON_DEMAND_ASSETS=new Set([
   './css/theme.css?v=62','./css/desktop-adaptation.css?v=47','./css/desktop-adaptation.css?v=14','./css/desktop-adaptation.css?v=11','./css/desktop-adaptation.css?v=10','./css/desktop-adaptation.css?v=9',
   './shared/data/language-data.js?v=47','./shared/data/english-club-tv-vocabulary.js?v=1','./shared/data/lexis-filter-taxonomy.js?v=2',
@@ -9,7 +9,7 @@ const ON_DEMAND_ASSETS=new Set([
   './lexis/css/app.css?v=34','./lexis/js/app.js?v=61',
   './context/css/app.css?v=23','./context/css/stories-desktop.css?v=6',
   './context/js/app.js?v=27','./context/stories.js?v=56',
-  './pathway/css/app-current.css?v=42','./pathway/js/lesson-content.js?v=3','./pathway/js/lesson-data.js?v=11','./pathway/js/lesson-engine.js?v=6','./pathway/js/app.js?v=151'
+  './pathway/css/app-current.css?v=42','./pathway/js/lesson-content.js?v=3','./pathway/js/lesson-data.js?v=12','./pathway/js/lesson-engine.js?v=6','./pathway/js/app.js?v=152'
 ]);
 
 const SHELL=[
