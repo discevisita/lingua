@@ -211,12 +211,12 @@
   function setup(){
    document.body.classList.add('card-style-standard');
    const f=$('tenseFilter'),q=$('cardSearch'),wordSearchPanel=$('wordSearchPanel'),lv=$('dailyLevelFilter'),pc=$('phraseCategoryFilter'),sc=$('structureCategoryFilter');
+   // The old pronoun filter control was removed from the page; do not abort startup on a missing element.
    const sentenceTopicSelect=$('sentenceTopicFilter');
    f.innerHTML='<option value="all">Tüm zamanlar</option>';names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;f.appendChild(o)});
    f.style.display=deck==='tenses'?'block':'none';
    lv.style.display='none';lv.value='all';pc.style.display='none';$('phraseVerbSubgroupFilter').style.display='none';$('phraseVerbSubgroupFilter').value='all';$('phraseWorkspace').style.display=deck==='phrases'?'block':'none';$('phraseSearch').style.display=deck==='phrases'?'block':'none';$('phraseSearch').value='';
    sc.style.display=deck==='structures'?'block':'none';
-   pn.style.display=deck==='pronouns'?'block':'none';
    const phraseCategories=['Sohbet ve Günlük İletişim','Rica ve Nezaket','Anlama ve İletişim','Fikirler ve Tepkiler','Planlar ve Zaman','Seyahat ve Günlük İhtiyaçlar','Bağlaçlar ve Bağlayıcı Yapılar','Sabit İfadeler ve Edat Kalıpları'];
    lv.innerHTML='<option value="all">Tüm seviyeler</option>';
    [...new Set(dailyPhraseCards.map(c=>c.level).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en')).forEach(level=>{const o=document.createElement('option');o.value=level;o.textContent=level;lv.appendChild(o)});
@@ -618,15 +618,11 @@
   const cardFront=cardInner.querySelector('.face:not(.back)');
   const cardBack=cardInner.querySelector('.face.back');
   function setCardFace(flipped){
-   cardInner.classList.toggle('flip',flipped);
-   // Inline display is intentional: it overrides legacy 3D/backface CSS on iOS Safari.
+   cardInner.classList.toggle('flip',Boolean(flipped));
+   // Inline display plus the single CSS state rule avoids 3D/backface quirks on mobile Safari.
    cardFront.style.display=flipped?'none':'flex';
    cardBack.style.display=flipped?'flex':'none';
-   cardFront.style.transform='none';
-   cardBack.style.transform='none';
-   cardFront.style.backfaceVisibility='visible';
-   cardBack.style.backfaceVisibility='visible';
-   cardSurface.setAttribute('aria-pressed',String(flipped));
+   cardSurface.setAttribute('aria-pressed',String(Boolean(flipped)));
    cardSurface.setAttribute('aria-label',flipped?'Kartın arka yüzü. '+$('meaning').textContent+' '+$('example').textContent:'Kartın ön yüzü. '+$('front').textContent+'. Çevirmek için Enter veya Boşluk tuşuna bas.');
   }
   function flipCardFace(){setCardFace(!cardInner.classList.contains('flip'));}
