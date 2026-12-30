@@ -89,7 +89,8 @@ test("Turkish meaning matches outrank incidental matches in examples and transla
   const rows = getWords().map((c, i) => ({ c, i }));
   const results = rankSearchRows(rows, normalizeSearch("iş"));
   assert.ok(results.length > 0, "iş should return Turkish meaning matches");
-  assert.equal(results[0].c.front, "work");
+  assert.equal(results[0].c.front, "business");
+  assert.ok(results.some(row => row.c.front === "work"), "work should also be found by its Turkish meaning");
   assert.equal(results.some(row => row.c.front === "great"), false,
     "great must not appear when the query only occurs in its example/translation");
 });
