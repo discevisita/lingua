@@ -1499,3 +1499,42 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     display:none!important;
   }
 }
+
+
+/* Final desktop Words rule: only the bilingual search input is visible. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page .module-shell .word-search-panel {
+    display:block!important;
+    grid-area:studyControls!important;
+    width:100%!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  html body.lexis-page .module-shell .word-search-panel #cardSearch {
+    display:block!important;
+    width:100%!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.lexis-page .module-shell .word-search-panel #semanticFilter,
+  html body.lexis-page .module-shell .word-search-panel #semanticFilter *,
+  html body.lexis-page .module-shell .word-search-panel .semantic-filter {
+    display:none!important;
+    visibility:hidden!important;
+    height:0!important;
+    min-height:0!important;
+    max-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+  }
+}
