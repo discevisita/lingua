@@ -1538,3 +1538,45 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     border:0!important;
   }
 }
+
+
+/* Desktop Words: explicitly expose the existing bilingual search bar in the center top slot. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  body.lexis-page #wordSearchPanel {
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    grid-area:studyControls!important;
+    grid-column:2!important;
+    grid-row:1!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  body.lexis-page #wordSearchPanel > #cardSearch {
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    margin:0!important;
+    padding:0 16px!important;
+    box-sizing:border-box!important;
+  }
+  body.lexis-page #wordSearchPanel > #semanticFilter {
+    display:none!important;
+    visibility:hidden!important;
+  }
+}
