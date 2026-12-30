@@ -1455,3 +1455,47 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     display:none!important;
   }
 }
+
+
+/* Words desktop: exact sentence-workspace dimensions, with one search field only. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) {
+    grid-template-columns:minmax(245px,.72fr) minmax(320px,1.1fr) minmax(390px,1fr)!important;
+    grid-template-areas:
+      "tabs studyControls nav"
+      "tabs studyPicker card"
+      "stats progress actions"
+      "bar bar actions"
+      "note note note"!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > .word-search-panel {
+    grid-area:studyControls!important;
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    box-sizing:border-box!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > .word-search-panel > #cardSearch {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > .word-search-panel > #semanticFilter {
+    display:none!important;
+  }
+}
