@@ -359,3 +359,13 @@ body.context-page > .lingua-site-logo .lingua-module-name{
   font-size:clamp(16px,1.5vw,22px)!important;
   letter-spacing:.04em!important;
 }
+
+
+/* Keep the LEXIS and PATHWAY module labels readable at the lower-right of the logo. */
+body.lexis-page > .lingua-site-logo .lingua-module-name,
+body.pathway-page > .lingua-site-logo .lingua-module-name{
+  right:2.2%!important;
+  bottom:8%!important;
+  font-size:clamp(16px,1.5vw,22px)!important;
+  letter-spacing:.04em!important;
+}
