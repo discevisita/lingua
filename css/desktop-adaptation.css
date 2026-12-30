@@ -1097,3 +1097,48 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     min-width:0!important;
   }
 }
+
+
+/* LEXIS sentence deck desktop layout: search then topic filter in center column. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell > #sentenceSearch,
+  html body.lexis-page > .module-shell > #sentenceTopicFilter {
+    grid-area:auto!important;
+    grid-column:2!important;
+    grid-row:auto!important;
+    align-self:start!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell > #sentenceTopicFilter {
+    margin-top:0!important;
+  }
+  html body.lexis-page > .module-shell > .card.sentence-card {
+    height:clamp(390px,48vh,480px)!important;
+  }
+  html body.lexis-page > .module-shell > .card.sentence-card .face:not(.back) {
+    justify-content:center!important;
+    padding:62px 24px 58px!important;
+  }
+  html body.lexis-page > .module-shell > .card.sentence-card .face:not(.back) .word {
+    max-width:100%!important;
+    font-size:clamp(22px,2vw,31px)!important;
+    line-height:1.28!important;
+    overflow-wrap:anywhere!important;
+    text-wrap:pretty;
+  }
+  html body.lexis-page > .module-shell > .card.sentence-card .face.back {
+    justify-content:center!important;
+    padding:58px 24px 58px!important;
+  }
+  html body.lexis-page > .module-shell > .card.sentence-card .face.back .meaning {
+    font-size:clamp(20px,1.8vw,27px)!important;
+    line-height:1.4!important;
+    font-style:normal!important;
+    font-weight:750!important;
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+  }
+}
