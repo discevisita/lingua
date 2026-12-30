@@ -30,3 +30,12 @@ test('Lexis navigation controls are wired to the shared move function', () => {
   assert.match(html, /id="next"/);
   assert.match(html, /id="prev"/);
 });
+
+test('Words deck exposes only the search field and never applies semantic filters', () => {
+  assert.match(html, /id="wordSearchPanel"[^>]*aria-label="Kelime arama"/);
+  assert.match(html, /id="cardSearch"/);
+  assert.doesNotMatch(html, /semanticFilter|Kelime filtreleri|Alt grupları/);
+  assert.doesNotMatch(app, /semanticFilter(Type|Groups|Clear|Toggle|Panel)/);
+  assert.match(app, /const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\);/);
+  assert.match(app, /frequencyRankByFront\.get\(norm\(a\.c\.front\)\)/);
+});
