@@ -144,7 +144,7 @@ test("A1-1 sentence structure is the only active A1 lesson and has all three win
   const a1 = lessons.filter(lesson => lesson.level === "A1");
   assert.equal(a1.length, 1, "only one A1 lesson is active");
   assert.equal(a1[0].id, "a1-01");
-  assert.equal(a1[0].title, "Cümle Kurma Temelleri");
+  assert.equal(a1[0].title, "To Be (Am / Is / Are)");
   assert.ok(a1[0].units.length >= 5);
   assert.ok(a1[0].examples.length >= 4);
   assert.ok(a1[0].quiz.length >= 5);
