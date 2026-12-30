@@ -30,7 +30,7 @@ test("all active PATHWAY lesson content is owned by the single lesson-data sourc
     assert.ok(data.includes(declaration), "lesson-data.js must own " + declaration);
     assert.ok(!app.includes(declaration), "app.js must not duplicate " + declaration);
   }
-  assert.ok(data.includes('title:"Cümle Kurma Temelleri"'), "lesson-data.js must own the A1-1 sentence structure lesson");
+  assert.ok(data.includes('title:"To Be (Am / Is / Are)"'), "lesson-data.js must own the A1-1 sentence structure lesson");
   assert.ok(!app.includes("İlk kez tanışırken konuşmayı kısa bir selamla başlatırsın."));
   assert.ok(data.includes('modelDialogues["a1-17"]'));
   assert.ok(data.includes('listeningPractice["a1-17"]'));
@@ -144,7 +144,7 @@ test("A1-1 sentence structure is the only active A1 lesson and has all three win
   const a1 = lessons.filter(lesson => lesson.level === "A1");
   assert.equal(a1.length, 1, "only one A1 lesson is active");
   assert.equal(a1[0].id, "a1-01");
-  assert.equal(a1[0].title, "Cümle Kurma Temelleri");
+  assert.equal(a1[0].title, "To Be (Am / Is / Are)");
   assert.ok(a1[0].units.length >= 5);
   assert.ok(a1[0].examples.length >= 4);
   assert.ok(a1[0].quiz.length >= 5);

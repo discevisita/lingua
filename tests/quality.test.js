@@ -229,7 +229,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.match(sw, /const CACHE='lingua-platform-v401'/);
-  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=10"), "service worker must cache the same PATHWAY lesson-data version as the page");
+  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=11"), "service worker must cache the same PATHWAY lesson-data version as the page");
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=6"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
   assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
@@ -602,7 +602,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   assert.equal(new Set(a1UnitLessonIds).size, 20, "A1 unit map must not repeat lesson IDs");
   const seen = new Set();
   assert.deepEqual(Array.from(data.lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-01"], "only A1-1 sentence structure should remain active");
-  assert.equal(data.lessons.find(lesson => lesson.id === "a1-01")?.title, "Cümle Kurma Temelleri");
+  assert.equal(data.lessons.find(lesson => lesson.id === "a1-01")?.title, "To Be (Am / Is / Are)");
   for (const level of ["A1", "A2", "B1", "B2"]) {
     const group = data.lessons.filter((lesson) => lesson.level === level);
     assert.equal(group.length, expectedCounts[level], level + " lesson count changed; review the curriculum before updating this guard");
@@ -4556,7 +4556,7 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   const app = html.indexOf("./js/app.js");
   assert.ok(registry >= 0 && data > registry && engine > data && app > engine,
     "content registry, single lesson data source, and app runtime must load in order");
-  assert.match(html, /lesson-data\.js\?v=9/);
+  assert.match(html, /lesson-data\.js\?v=11/);
   assert.match(html, /lesson-engine\.js\?v=6/);
   assert.match(html, /app\.js\?v=151/);
 });
@@ -4568,5 +4568,5 @@ test("Lexis word deck renders without a removed pronoun filter and hides the emp
  assert.doesNotMatch(app, /\$\('pronounTypeFilter'\)\.addEventListener/);
  assert.match(app, /picker\.style\.display=deck==='words'\?'none':'block'/);
  assert.match(html, /app\.js\?v=61/);
- assert.match(read("sw.js"), /lingua-platform-v435/);
+ assert.match(read("sw.js"), /lingua-platform-v436/);
 });
