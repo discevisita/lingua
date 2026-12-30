@@ -719,7 +719,7 @@ test("all LINGUA pages share the same dark canvas, including iOS Safari overscro
   const pages = ["index.html","lexis/index.html","context/index.html","pathway/index.html"];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes("theme.css?v=60"), file + " must load the current shared theme after its module stylesheet");
+    assert.ok(html.includes("theme.css?v=62"), file + " must load the current shared theme after its module stylesheet");
   }
   const theme = read("css/theme.css");
   assert.match(theme, /html\s*\{[^}]*background-color:\s*#10131b/s);
@@ -732,7 +732,7 @@ test("module pages share a responsive desktop content width and grid standard", 
   for (const file of ["lexis/index.html", "context/index.html", "pathway/index.html"]) {
     const html = read(file);
     assert.match(html, /<main class="module-shell">/);
-    assert.ok(html.includes("theme.css?v=60"));
+    assert.ok(html.includes("theme.css?v=62"));
   }
   const theme = read("css/theme.css");
   assert.match(theme, /\.module-shell\{[\s\S]*?width:min\(100%,1180px\)!important/);
@@ -950,7 +950,7 @@ test("Service worker cache matches current module assets and all entry points re
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.match(sw, /language-data\.js\?v=47/);
   assert.match(sw, /lexis-context-examples\.js\?v=4/);
-  assert.ok(sw.includes("./lexis/js/app.js?v=49"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=60"));
   assert.ok(read("pathway/index.html").match(/app\.js\?v=\d+/));
   assert.match(sw, /context\/js\/app\.js\?v=25/);
   assert.match(sw, /context\/stories\.js\?v=56/);
@@ -975,7 +975,7 @@ test("Stage 7 shared UI safeguards support narrow phones, readable wrapping, and
   assert.match(theme, /\.module-shell \.course-grid\{grid-template-columns:1fr\}/);
   assert.match(theme, /overflow-wrap:anywhere/);
   for (const [html,version] of [[read("index.html"),30],[read("lexis/index.html"),30],[read("context/index.html"),30],[read("pathway/index.html"),30]]) {
-    assert.ok(html.includes("theme.css?v=60"));
+    assert.ok(html.includes("theme.css?v=62"));
   }
 });
 
@@ -1976,16 +1976,16 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=49/);
 });
 
-test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
+test("Lexis taxonomy retains reviewed verb groups without exposing a word filter UI", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   vm.runInNewContext(read("shared/data/lexis-filter-taxonomy.js"), { window: lexicalWindow }, { timeout: 10000 });
   const taxonomy = lexicalWindow.LEXIS_FILTER_TAXONOMY;
   assert.deepEqual(Object.keys(taxonomy.verbGroups), ["Physical Actions", "Daily Life", "Mental & Communication", "State & Change"]);
   const html=read("lexis/index.html"), app=read("lexis/js/app.js");
-  assert.match(html,/id="semanticFilterType"/);
-  assert.match(html,/semanticFilterToggle|semanticFilterPanel/);
-  assert.match(html,/id="semanticFilterType"/);
+  assert.match(html,/id="cardSearch"/);
+  assert.doesNotMatch(html,/semanticFilter|Kelime filtreleri|Alt grupları/);
+  assert.doesNotMatch(app,/semanticFilter(Type|Groups|Clear|Toggle|Panel)/);
   assert.match(app,/const semanticWordGroups=\[/);
   assert.match(app,/const semanticRules=\[/);
   assert.match(app,/classifyPOS\(card\)/);
@@ -2049,7 +2049,7 @@ test("Lexis reviewed metadata classifies legacy words and supplies CEFR and SUBT
   assert.ok(app.includes("card.frequencyCount=metadata.frequencyCount"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.ok(sw.includes("lexis-filter-metadata.js?v=4"));
-  assert.ok(sw.includes("./lexis/js/app.js?v=49"));
+  assert.ok(sw.includes("./lexis/js/app.js?v=60"));
 });
 
 test("Lexis default word order uses descending SUBTLEX-US frequency ranks", () => {
@@ -2080,7 +2080,7 @@ test("Lexis HTML loads the cache-busted stylesheet used by the service worker", 
   const html = read("lexis/index.html");
   const sw = read("sw.js");
   assert.ok(html.includes("./css/app.css?v=26"));
-  assert.ok(sw.includes("./lexis/css/app.css?v=26"));
+  assert.ok(sw.includes("./lexis/css/app.css?v=34"));
 });
 
 
@@ -2088,42 +2088,31 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
  const html=read("lexis/index.html"),js=read("lexis/js/app.js"),css=read("lexis/css/app.css"),sw=read("sw.js");
  for(const id of ["wordFilters","categoryFilter","wordGroupFilter","verbSubgroupFilter"]) assert.doesNotMatch(html,new RegExp('id="'+id+'"'));
  assert.ok(html.includes('id="cardSearch"'));
- assert.ok(html.includes('placeholder="İngilizce veya Türkçe ara..."'));
+ assert.ok(html.includes('placeholder="İngilizce veya Türkçe kelime ara..."'));
  assert.ok(js.includes("cardSearch")&&js.includes("addEventListener('input'"));
  assert.ok(js.includes("frequencyRankByFront")&&js.includes("frequencySource==='SUBTLEX-US'"));
  assert.doesNotMatch(js,/categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
  assert.ok(css.includes(".word-search-input")&&css.includes("min-height:44px"));
- assert.ok((/lingua-platform-v\d+/).test(sw)&&sw.includes("./lexis/css/app.css?v=26"));
+ assert.ok((/lingua-platform-v\d+/).test(sw)&&sw.includes("./lexis/css/app.css?v=34"));
 });
 
 
 
-test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () => {
+test("Lexis words page keeps a single search field and frequency ordering without filters", () => {
   const html=read("lexis/index.html"), app=read("lexis/js/app.js"), css=read("lexis/css/app.css"), sw=read("sw.js");
-  assert.match(html,/id="semanticFilterToggle"[^>]*aria-expanded="false"/);
-  assert.match(html,/id="semanticFilterPanel"[^>]*hidden/);
-  assert.match(html,/id="semanticFilterType"/);
-  assert.match(html,/<option value="all">Tüm kelimeler<\/option><option value="noun">İsimler<\/option><option value="verb">Fiiller<\/option>/);
-  assert.doesNotMatch(html,/<option value="(?:adjective|adverb|other)">/);
-  assert.match(html,/id="semanticFilterGroupsToggle"/);
-  assert.match(html,/id="semanticFilterClose"/);
-  assert.match(app,/function setSemanticFilterOpen\(open\)/);
-  assert.match(app,/semanticFilterPanel'\)\.hidden=!open/);
-  assert.match(app,/semanticFilterGroupsToggle'\)\.addEventListener\('click'/);
-  assert.match(app,/const semanticGroupsByType=\{noun:semanticWordGroups,verb:\[/);
-  assert.match(app,/const text=normalizeSemantic\(card\.front\)/);
-  assert.match(app,/const hay=normalizeSemantic\(card\.front\),rule=semanticRules\.find/);
-  assert.match(app,/return 'Other Verbs';/);
-  assert.match(app,/return card\.semanticGroup\|\|'Other Nouns'/);
-  assert.match(css,/\.semantic-filter-panel\[hidden\]/);
-  assert.match(css,/\.semantic-filter-groups-toggle/);
-  assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v\d+/);
-  assert.match(sw,/\.\/lexis\/css\/app\.css\?v=26/);
-  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=49/);
+  assert.match(html,/<section id="wordSearchPanel"[^>]*>[\s\S]*?id="cardSearch"[\s\S]*?<\/section>/);
+  assert.doesNotMatch(html,/semanticFilter|Kelime filtreleri|Alt grupları/);
+  assert.doesNotMatch(app,/semanticFilter(Type|Groups|Clear|Toggle|Panel)/);
+  assert.match(app,/frequencyRankByFront/);
+  assert.match(app,/frequencySource==='SUBTLEX-US'/);
+  assert.match(app,/const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\);/);
+  assert.match(css,/\.word-search-input/);
+  assert.doesNotMatch(css,/\.semantic-filter/);
+  assert.match(sw,/lingua-platform-v433/);
+  assert.match(sw,/\.\/lexis\/css\/app\.css\?v=34/);
+  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=60/);
   assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=42/);
 });
-
 
 
 test("Lexis separates verified parts of speech from unresolved and function words", () => {
@@ -2144,8 +2133,8 @@ test("Lexis never guesses a POS for unverified vocabulary",()=>{
  assert.doesNotMatch(app,/if\(\/(ly\|ward\|wise)\$\//);
  assert.match(app,/card\.category=classifyPOS\(card\)/);
  assert.match(app,/c\.category==='unclassified'/);
- assert.match(html,/id="semanticFilterAudit"/);
- assert.match(css,/\.semantic-filter-audit/);
+ assert.doesNotMatch(html,/semanticFilter|Kelime filtreleri/);
+ assert.doesNotMatch(css,/\.semantic-filter/);
  assert.match(sw,/lingua-platform-v\d+/);
  assert.match(sw,/app\.css\?v=26/);
  assert.match(sw,/app\.js\?v=49/);
@@ -3638,7 +3627,7 @@ test("All four LINGUA pages show a clickable logo that returns to the home page"
   assert.match(html,/<a class="lingua-site-logo" href="[^"]+"/,file+" must show a linked logo");
   assert.ok(html.includes('href="'+home+'"'),file+" must link to home");
   assert.ok(html.includes('src="'+(file==="index.html"?"./":"../")+'assets/lingua-logo.svg"'),file+" must load the shared logo");
-  assert.ok(html.includes("theme.css?v=60"),file);
+  assert.ok(html.includes("theme.css?v=62"),file);
  }
  const theme=read("css/theme.css"),sw=read("sw.js");
  assert.ok(theme.includes(".lingua-site-logo img"));
@@ -3901,7 +3890,7 @@ test("desktop reading and lesson refinements remain isolated from mobile", () =>
   const desktop = read("css/desktop-adaptation.css");
   const pages = ["index.html", "lexis/index.html", "context/index.html", "pathway/index.html"];
   for (const file of pages) {
-    assert.ok(read(file).includes("desktop-adaptation.css?v=30"), file + " must load its current desktop stylesheet");
+    assert.ok(read(file).includes("desktop-adaptation.css?v=47"), file + " must load its current desktop stylesheet");
   }
   assert.ok(desktop.includes("@media (min-width: 1024px) and (hover: hover) and (pointer: fine)"));
   assert.ok(desktop.includes("body.context-page .story-top-navigation"));
@@ -4354,9 +4343,9 @@ test("Pathway desktop level list uses lesson-page top spacing and 2px card gaps"
  const html=read("pathway/index.html");
  const sw=read("sw.js");
  assert.match(css,/grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important[\s\S]*?column-gap:\s*4px\s*!important[\s\S]*?row-gap:\s*4px\s*!important[\s\S]*?margin:\s*0 0 14px\s*!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=30"));
+ assert.ok(html.includes("desktop-adaptation.css?v=47"));
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=30"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=47"));
 });
 
 
@@ -4368,10 +4357,10 @@ test("Desktop-wide logo and spacing standard is applied on every page without mo
  assert.ok(css.includes("height:auto !important;"));
  assert.ok(css.includes("margin:0 auto 1px !important;"));
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=30"),file+" must use the unified desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=47"),file+" must use the unified desktop stylesheet");
  }
  assert.ok((/lingua-platform-v\d+/).test(sw));
- assert.ok(sw.includes("./css/desktop-adaptation.css?v=30"));
+ assert.ok(sw.includes("./css/desktop-adaptation.css?v=47"));
 });
 
 
@@ -4477,7 +4466,7 @@ test("desktop logo row is half-height without SVG distortion and Pathway level l
  assert.ok(pathway.includes("grid-template-columns:repeat(6,minmax(0,1fr))!important;"));
  assert.match(css,/margin:\s*0 0 14px\s*!important/);
  for(const file of ["index.html","pathway/index.html","lexis/index.html","context/index.html"]){
-  assert.ok(read(file).includes("desktop-adaptation.css?v=30"),file+" must load the corrected desktop stylesheet");
+  assert.ok(read(file).includes("desktop-adaptation.css?v=47"),file+" must load the corrected desktop stylesheet");
  }
 });
 
@@ -4493,8 +4482,8 @@ test("Pathway desktop level list uses six cards per row, 2px equal gaps, a 14px 
  assert.match(css,/bottom:\s*30\.8%\s*!important/);
  assert.match(css,/font-size:\s*6\.5px\s*!important/);
  assert.match(html,/grid-template-columns:\s*repeat\(6,minmax\(0,1fr\)\)\s*!important/);
- assert.ok(html.includes("desktop-adaptation.css?v=30"));
- assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=30"));
+ assert.ok(html.includes("desktop-adaptation.css?v=47"));
+ assert.ok(read("sw.js").includes("./css/desktop-adaptation.css?v=47"));
 });
 
 
