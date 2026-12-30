@@ -16,7 +16,7 @@ test('Lexis startup does not reference the removed pronoun filter element', () =
 test('Lexis card face state is controlled consistently on every device', () => {
   assert.match(app, /cardInner\.classList\.toggle\('flip',Boolean\(flipped\)\)/);
   assert.match(app, /cardFront\.style\.display=flipped\?'none':'flex'/);
-  assert.match(app, /cardBack\.style\.display=flipped\?'flex':'none'/);
+  assert.match(app, /cardBack\.style\.display=flipped\?'flex':'none'/);\n  assert.match(app, /iOS Safari may omit a synthetic click after touchend/);
   assert.match(app, /cardSurface\.addEventListener\('click'/);
   assert.match(css, /#inner\{transform:none!important;transform-style:flat!important\}/);
   assert.match(css, /#inner > \.face\.back\{transform:none!important\}/);
