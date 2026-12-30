@@ -8,6 +8,6 @@ test('desktop sentence navigation is above card and answer buttons below',()=>{
  assert.match(block,/"tabs sentenceFilters sentenceNav"/);
  assert.match(block,/"tabs picker sentenceCard"/);
  assert.match(block,/"stats progress sentenceActions"/);
- assert.match(block,/height:clamp\(330px,40vh,430px\)!important/);
+ assert.match(block,/height:268px!important/);
  assert.match(block,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
 });
