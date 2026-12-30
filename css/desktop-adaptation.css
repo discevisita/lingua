@@ -1623,3 +1623,12 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     visibility:hidden!important;
   }
 }
+
+
+/* Desktop Words card: align its vertical position with the standard sentence-card
+   workspace while keeping the card width, height, and mobile layout unchanged. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > .card.word-study-card {
+    transform:translateY(-18px)!important;
+  }
+}
