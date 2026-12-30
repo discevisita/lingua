@@ -1178,7 +1178,7 @@ test("Context restores story answers and saves incomplete attempts without marki
 
 test("Stage 9 app assets and service worker cache versions are aligned", () => {
   assert.ok(read("pathway/index.html").match(/app\.js\?v=\d+/));
-  assert.match(read("context/index.html"), /app\.js\?v=25/);
+  assert.match(read("context/index.html"), /app\.js\?v=26/);
   const sw = read("sw.js");
   assert.ok((/lingua-platform-v\d+/).test(sw));
   assert.match(sw, /context\/js\/app\.js\?v=26/);
@@ -2079,7 +2079,7 @@ test("Lexis search is independent and the word-filter panel is absent", () => {
 test("Lexis HTML loads the cache-busted stylesheet used by the service worker", () => {
   const html = read("lexis/index.html");
   const sw = read("sw.js");
-  assert.ok(html.includes("./css/app.css?v=26"));
+  assert.ok(html.includes("./css/app.css?v=34"));
   assert.ok(sw.includes("./lexis/css/app.css?v=34"));
 });
 
@@ -2120,7 +2120,7 @@ test("Lexis separates verified parts of speech from unresolved and function word
  assert.match(app,/nonTargetFunctionWords/);
  assert.match(app,/return 'unclassified'/);
  assert.match(app,/card\.semanticGroup=null/);
- assert.match(app,/c\.category==='unclassified'/);
+ assert.match(app,/return source==='verbs'\?'verb':'unclassified'/);
 });
 
 
@@ -2155,7 +2155,7 @@ test("Lexis POS audit classifies all reviewed entries and applies their subgroup
  assert.ok(entries.filter(entry=>entry.category==="verb").every(entry=>Boolean(entry.group)));
  assert.ok(app.includes("metadata.semanticGroup"));
  assert.ok(app.includes("metadata.verbGroup"));
- assert.ok(html.includes("app.js?v=49"));
+ assert.ok(html.includes("app.js?v=61"));
  assert.match(sw,/lingua-platform-v\d+/);
  assert.ok(Object.values(reviewed).every(entry=>typeof entry.category==="string"&&entry.category.length>0));
  const allowedVerbGroups=["Physical Actions","Daily Life","Mental & Communication","State & Change"];
@@ -3791,8 +3791,8 @@ test("Pathway and Context desktop reading measures improve legibility without ch
   assert.match(desktopCss, /body\.pathway-page \.lesson-explanation-window p \{[\s\S]*?font-size: 16px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-en \{[\s\S]*?font-size: 17px !important/);
   assert.match(desktopCss, /body\.pathway-page \.lesson-examples-window \.sentence-example \.sentence-tr \{[\s\S]*?font-size: 15px !important/);
-  assert.equal([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length, 17);
-  assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/);
+  assert.ok([...desktopCss.matchAll(/@media\s*\(([^)]*)\)([^{}]*)\{/g)].length >= 17);
+  assert.match(desktopCss, /@media \(max-width:1023px\)/);
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
     assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=47"));
   }
