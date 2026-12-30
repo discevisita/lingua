@@ -225,9 +225,6 @@
    sc.innerHTML='<option value="all">Tüm yapı türleri</option>';
    [...new Set(structureCards.map(c=>c.structureCategory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')).forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;sc.appendChild(o)});
    wordSearchPanel.style.display=deck==='words'?'block':'none';q.style.display=deck==='words'?'block':'block';
-   renderSemanticFilterGroups();
-   const unresolved=combined.filter(c=>c.category==='unclassified').length;const nounUnassigned=combined.filter(c=>c.category==='noun'&&!c.semanticGroup).length;const verbUnassigned=combined.filter(c=>c.category==='verb'&&!c.verbGroup).length;const notes=[];if(unresolved)notes.push(unresolved+' kelimenin türü doğrulanmayı bekliyor');if(nounUnassigned)notes.push(nounUnassigned+' ismin alt grubu eksik');if(verbUnassigned)notes.push(verbUnassigned+' fiilin alt grubu eksik');$('semanticFilterAudit').textContent=notes.length?notes.join(' · ')+'. Tahminî atama yapılmaz.':'';
-   $('semanticFilter').style.display=deck==='words'&&!window.matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)').matches?'block':'none';
    sentenceTopicSelect.style.display=deck==='sentences'?'block':'none';sentenceTopicSelect.size=1;$('sentenceFilterPanel').style.display=deck==='sentences'?(window.matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)').matches?'flex':'contents'):'none';sentenceTopicSelect.innerHTML='<option value="all">Tüm konular</option>';sentenceTopics.forEach(topic=>{const o=document.createElement('option');o.value=topic;o.textContent=topic;sentenceTopicSelect.appendChild(o)});sentenceTopicSelect.value='all';
    $('sentenceSearch').style.display=deck==='sentences'?'block':'none';$('sentenceSearch').value='';
    q.value='';lv.value='all';pc.value='all';sc.value='all';if(deck!=='phrases'){selectedPhraseDomain='';selectedPhraseSubdomain='';}
@@ -323,27 +320,6 @@
    if(type==='adverb')return card.adverbGroup||'Other Adverbs';
    if(type==='other')return card.otherGroup||(pos==='preposition'?'Prepositions':pos==='conjunction'?'Conjunctions & Linking Words':pos==='interjection'?'Interjections':pos==='grammar'?'Grammar & Function Words':'Other Items');
    return null;
-  }
-  let semanticGroupsExpanded=true;
-  function renderSemanticFilterGroups(){
-   const type=$('semanticFilterType').value,container=$('semanticFilterGroups'),toggle=$('semanticFilterGroupsToggle');
-   if(!container)return;
-   container.replaceChildren();
-   const groups=semanticGroupsByType[type]||[];
-   const available=groups.filter(group=>combined.some(card=>matchesSemanticType(card,type)&&semanticGroupFor(card,type)===group));
-   available.forEach(group=>{
-    const label=document.createElement('label');label.className='semantic-filter-group';
-    const input=document.createElement('input');input.type='checkbox';input.value=group;input.checked=selectedSemanticGroups.has(group);
-    const caption=document.createElement('span');caption.textContent=group;
-    label.append(input,caption);container.appendChild(label);
-   });
-   if(type!=='all')semanticGroupsExpanded=true;
-   const hasGroups=type!=='all'&&available.length>0;
-   container.style.display=hasGroups&&semanticGroupsExpanded?'grid':'none';
-   if(toggle){toggle.style.display=hasGroups?'inline-flex':'none';toggle.textContent=semanticGroupsExpanded?'Alt grupları gizle':'Alt grupları göster';toggle.setAttribute('aria-expanded',String(semanticGroupsExpanded));}
-   const audit=$('semanticFilterAudit');
-   if(audit&&type!=='all'&&!available.length)audit.textContent='Bu kelime türü için henüz alt grup bulunamadı.';
-   else if(audit){const unresolved=combined.filter(card=>semanticPOS(card)==='unclassified').length;const nounUnassigned=combined.filter(card=>semanticPOS(card)==='noun'&&!card.semanticGroup).length;const verbUnassigned=combined.filter(card=>semanticPOS(card)==='verb'&&!card.verbGroup).length;const notes=[];if(unresolved)notes.push(unresolved+' kelimenin kelime türü doğrulanmayı bekliyor');if(nounUnassigned)notes.push(nounUnassigned+' ismin alt grubu doğrulanmayı bekliyor');if(verbUnassigned)notes.push(verbUnassigned+' fiilin alt grubu doğrulanmayı bekliyor');audit.textContent=notes.length?notes.join(' · ')+'. Bu kayıtlar tahminle sınıflandırılmaz.':'';}
   }
   const semanticVerbIndex=new Set([...originalVerbs.map(c=>normalizeSemantic(c.front)),...phraseCards.filter(c=>/^Tür:\s*(Phrasal verb|Fiil)/i.test(c.meaning||'')).map(c=>normalizeSemantic(c.front))]);
   function classifyVerbGroup(card){
@@ -541,11 +517,7 @@
    const base=decks[deck];
    if(deck==='words'){
     const q=searchNorm($('cardSearch').value.trim()).replace(/[’']/g,'');
-    const selectedType=$('semanticFilterType').value;
-    const rows=base.map((c,i)=>({c,i})).filter(x=>{
-     const pos=semanticPOS(x.c),group=semanticGroupFor(x.c,selectedType==='all'?pos:selectedType);
-     return matchesSemanticType(x.c,selectedType)&&(selectedSemanticGroups.size===0||selectedSemanticGroups.has(group));
-    });
+    const rows=base.map((c,i)=>({c,i}));
     const matchedRows=rankSearchRows(rows,q);
     const uniqueRows=uniqueFrontRows(matchedRows);
     uniqueRows.sort((a,b)=>{
@@ -600,18 +572,6 @@
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-deck]');if(!b)return;deck=b.dataset.deck;idx=null;document.querySelectorAll('#tabs button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});setup();render()});
   $('next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});$('prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   $('picker').addEventListener('change',()=>{idx=Number($('picker').value);render()});
-  function setSemanticFilterOpen(open){
-   $('semanticFilterPanel').hidden=!open;
-   $('semanticFilterToggle').setAttribute('aria-expanded',String(open));
-   $('semanticFilterToggle').textContent=open?'Kelime filtreleri açık':'Kelime filtrelerini göster';
-   $('semanticFilterToggle').style.display=open?'none':'block';
-  }
-  $('semanticFilterToggle').addEventListener('click',()=>setSemanticFilterOpen(true));
-  $('semanticFilterClose').addEventListener('click',()=>setSemanticFilterOpen(false));
-  $('semanticFilterType').addEventListener('change',()=>{selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
-  $('semanticFilterGroupsToggle').addEventListener('click',()=>{semanticGroupsExpanded=!semanticGroupsExpanded;renderSemanticFilterGroups()});
-  $('semanticFilterGroups').addEventListener('change',e=>{if(!e.target.matches('input[type="checkbox"]'))return;const value=e.target.value;if(e.target.checked)selectedSemanticGroups.add(value);else selectedSemanticGroups.delete(value);idx=null;render()});
-  $('semanticFilterClear').addEventListener('click',()=>{$('semanticFilterType').value='all';selectedSemanticGroups.clear();renderSemanticFilterGroups();idx=null;render()});
   $('tenseFilter').addEventListener('change',()=>{idx=null;render()});$('dailyLevelFilter').addEventListener('change',()=>{idx=null;render()});$('phraseCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('phraseVerbSubgroupFilter').addEventListener('change',()=>{idx=null;render()});$('phraseDomainGrid').addEventListener('click',e=>{const b=e.target.closest('[data-domain]');if(!b)return;selectedPhraseDomain=b.dataset.domain;selectedPhraseSubdomain='';idx=null;render()});$('phraseSubdomainGrid').addEventListener('click',e=>{const b=e.target.closest('[data-subdomain]');if(!b)return;selectedPhraseSubdomain=b.dataset.subdomain;idx=null;render()});$('phrasePurposeBack').addEventListener('click',()=>{selectedPhraseDomain='';selectedPhraseSubdomain='';idx=null;render()});$('phraseSearch').addEventListener('input',()=>{idx=null;render()});$('structureCategoryFilter').addEventListener('change',()=>{idx=null;render()});$('pronounTypeFilter').addEventListener('change',()=>{idx=null;render()});$('cardSearch').addEventListener('input',()=>{idx=null;render()});$('sentenceTopicFilter').addEventListener('change',()=>{idx=null;render()});$('sentenceSearch').addEventListener('input',()=>{idx=null;render()});
   let suppressCardClickUntil=0;
   const cardSurface=$('card'),cardInner=$('inner');
