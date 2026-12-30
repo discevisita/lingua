@@ -1230,6 +1230,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
       "stats sentenceCard"
       "progress sentenceNav"
       "search sentenceActions"
+      "picker picker"
       "note note"!important;
     align-items:start!important;
     align-content:start!important;
