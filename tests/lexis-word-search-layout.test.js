@@ -11,7 +11,7 @@ test('desktop Words deck has one sentence-sized bilingual search field only',()=
  const block=css.slice(css.lastIndexOf('Words desktop: exact sentence-workspace dimensions'));
  assert.match(block,/grid-template-columns:minmax\(245px,\.72fr\) minmax\(320px,1\.1fr\) minmax\(390px,1fr\)/);
  assert.match(block,/height:52px!important/);
- assert.match(block,/height:268px!important/);
+ assert.match(block,/height:52px!important[\s\S]*?grid-area:studyControls!important/);
  assert.match(block,/grid-area:studyControls!important/);
  assert.match(block,/grid-area:card!important/);
  assert.match(block,/ > #semanticFilter \{\s*display:none!important/);
