@@ -226,7 +226,7 @@
    [...new Set(structureCards.map(c=>c.structureCategory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')).forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;sc.appendChild(o)});
    pn.innerHTML='<option value="all">Tüm zamir türleri</option>';
    [...new Set(pronounCards.map(c=>c.pronounType).filter(Boolean))].forEach(category=>{const o=document.createElement('option');o.value=category;o.textContent=category;pn.appendChild(o)});
-   wordSearchPanel.style.display=deck==='words'?'block':'none';q.style.display='block';
+   wordSearchPanel.style.display=deck==='words'?'block':'none';q.style.display=deck==='words'?'block':'block';
    renderSemanticFilterGroups();
    const unresolved=combined.filter(c=>c.category==='unclassified').length;const nounUnassigned=combined.filter(c=>c.category==='noun'&&!c.semanticGroup).length;const verbUnassigned=combined.filter(c=>c.category==='verb'&&!c.verbGroup).length;const notes=[];if(unresolved)notes.push(unresolved+' kelimenin türü doğrulanmayı bekliyor');if(nounUnassigned)notes.push(nounUnassigned+' ismin alt grubu eksik');if(verbUnassigned)notes.push(verbUnassigned+' fiilin alt grubu eksik');$('semanticFilterAudit').textContent=notes.length?notes.join(' · ')+'. Tahminî atama yapılmaz.':'';
    $('semanticFilter').style.display=deck==='words'&&!window.matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)').matches?'block':'none';
