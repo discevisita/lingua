@@ -328,51 +328,13 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 }
 
 
-/* Lexis card flip: use a cross-device face swap instead of 3D backface rendering. */
-.card .inner{
- transform:none!important;
- transform-style:flat!important;
-}
-.card .inner > .face{
- backface-visibility:visible!important;
- transform:none!important;
- transition:opacity .16s ease!important;
-}
-.card .inner > .face:first-child{
- opacity:1!important;
- pointer-events:auto!important;
-}
-.card .inner > .face.back{
- opacity:0!important;
- pointer-events:none!important;
-}
-.card .inner.flip > .face:first-child{
- opacity:0!important;
- pointer-events:none!important;
-}
-.card .inner.flip > .face.back{
- opacity:1!important;
- pointer-events:auto!important;
-}
-@media(prefers-reduced-motion:reduce){.card .inner > .face{transition:none!important}}
-
-
-/* Definitive Lexis face switch: display only one side at a time.
-   This avoids relying on opacity, 3D transforms, or backface-visibility on iOS Safari. */
-#inner > .face{display:none!important}
-#inner:not(.flip) > .face:not(.back){display:flex!important}
-#inner.flip > .face.back{display:flex!important}
-#inner.flip > .face:not(.back){display:none!important}
-#inner:not(.flip) > .face.back{display:none!important}
-
-
-/* Mobile-safe card faces: remove the old 3D rotation from both faces.
-   The back face is now shown by display switching, never by rotating it. */
+/* Single cross-device card state: JS owns the active face; no 3D transforms. */
 #inner{transform:none!important;transform-style:flat!important}
-#inner > .face{backface-visibility:visible!important;transform:none!important}
+#inner > .face{
+ transform:none!important;
+ backface-visibility:visible!important;
+ opacity:1!important;
+ transition:none!important;
+}
 #inner > .face.back{transform:none!important}
-#inner:not(.flip) > .face:not(.back){display:flex!important}
-#inner:not(.flip) > .face.back{display:none!important}
-#inner.flip > .face:not(.back){display:none!important}
-#inner.flip > .face.back{display:flex!important}
 #card{cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
