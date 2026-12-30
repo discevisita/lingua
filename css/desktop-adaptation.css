@@ -1226,10 +1226,10 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     display:grid!important;
     grid-template-columns:minmax(245px,.72fr) minmax(320px,1.1fr) minmax(390px,1fr)!important;
     grid-template-areas:
-      "tabs sentenceFilters sentenceCard"
-      "stats picker sentenceCard"
-      "progress sentenceNav sentenceCard"
-      "search sentenceActions sentenceCard"
+      "tabs sentenceFilters sentenceNav"
+      "tabs picker sentenceCard"
+      "stats progress sentenceActions"
+      "bar bar sentenceActions"
       "note note note"!important;
     align-items:start!important;
     align-content:start!important;
@@ -1274,7 +1274,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     grid-area:sentenceCard!important;
     width:100%!important;
     max-width:100%!important;
-    height:clamp(390px,52vh,560px)!important;
+    height:clamp(330px,40vh,430px)!important;
     min-width:0!important;
     margin:0!important;
   }
@@ -1284,14 +1284,23 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   }
   html body.lexis-page > .module-shell:has(> .card.sentence-card) > .nav {
     grid-area:sentenceNav!important;
+    align-self:end!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
     width:100%!important;
     margin:0!important;
   }
   html body.lexis-page > .module-shell:has(> .card.sentence-card) > .actions {
     grid-area:sentenceActions!important;
+    align-self:start!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
     width:100%!important;
     margin:0!important;
   }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .bar {grid-area:bar!important}
   html body.lexis-page > .module-shell:has(> .card.sentence-card) > #picker {
     grid-area:picker!important;
     width:100%!important;
