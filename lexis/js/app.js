@@ -76,7 +76,7 @@
   decks.pronouns=pronounCards;
   const tenseNames=['Simple Present','Present Continuous','Simple Past','Past Continuous','Present Perfect','Present Perfect Continuous','Past Perfect','Past Perfect Continuous','Future Simple (will)','Be going to','Future Continuous','Future Perfect','Future Perfect Continuous'];
   decks.tenses=originalSentences.filter(c=>tenseNames.includes((c.meaning||'').split(' — ')[0]));
-  decks.sentences=originalSentences.filter(c=>!tenseNames.includes((c.meaning||'').split(' — ')[0])&&!phraseIndexByFront.has(normalize(c.front))&&/\\s/.test(String(c.front||'').trim()));
+  decks.sentences=originalSentences.filter(c=>!tenseNames.includes((c.meaning||'').split(' — ')[0])&&!phraseIndexByFront.has(normalize(c.front))&&/\s/.test(String(c.front||'').trim()));
   const sentenceIndexByFront=new Map(decks.sentences.map((c,i)=>[normalize(c.front),i]));
   const tenseIndexByFront=new Map(decks.tenses.map((c,i)=>[normalize(c.front),i]));
   // US spelling: favorite. Keep American English lexical conventions.
