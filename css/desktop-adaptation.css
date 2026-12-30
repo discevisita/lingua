@@ -554,7 +554,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   }
   html body.lexis-page > .module-shell > .tabs {
     grid-area:tabs!important;
-    display:flex!important;
+    display:flex;
     flex-direction:column!important;
     gap:7px!important;
     margin:0!important;
@@ -1166,5 +1166,54 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   html body.lexis-page > .module-shell > #picker {
     grid-column:2!important;
     grid-row:4!important;
+  }
+}
+
+
+/* Rebuilt sentence filter window: one visible, contained center-column panel. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell > #sentenceFilterPanel {
+    grid-column:2!important;
+    grid-row:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-self:start!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    gap:10px!important;
+    padding:12px!important;
+    margin:0!important;
+    border:1px solid #526786!important;
+    border-radius:14px!important;
+    background:rgba(31,43,65,.72)!important;
+    overflow:hidden!important;
+  }
+  html body.lexis-page > .module-shell > #sentenceFilterPanel > #sentenceSearch,
+  html body.lexis-page > .module-shell > #sentenceFilterPanel > #sentenceTopicFilter {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.lexis-page > .module-shell > #sentenceFilterPanel > #sentenceTopicFilter {
+    height:auto!important;
+    min-height:0!important;
+    max-height:210px!important;
+    overflow-y:auto!important;
+    scrollbar-width:thin!important;
+  }
+  html body.lexis-page > .module-shell > #picker {
+    grid-column:2!important;
+    grid-row:auto!important;
+  }
+}
+@media (max-width:1023px) {
+  html body.lexis-page > .module-shell > #sentenceFilterPanel {
+    display:contents;
   }
 }
