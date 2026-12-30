@@ -1965,27 +1965,27 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   const html = read("lexis/index.html"), js = read("lexis/js/app.js"), css = read("lexis/css/app.css"), sw = read("sw.js");
   assert.doesNotMatch(html, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter/);
   assert.match(html, /<section id="wordSearchPanel"[^>]*>[\s\S]*?id="cardSearch"[\s\S]*?<\/section>/);
-  assert.match(html, /placeholder="İngilizce veya Türkçe ara\.\.\."/);
+  assert.match(html, /placeholder="İngilizce veya Türkçe kelime ara\.\.\."/);
   assert.match(js, /frequencyRankByFront/);
   assert.match(js, /frequencySource==='SUBTLEX-US'/);
   assert.doesNotMatch(js, /wordFilters|categoryFilter|wordGroupFilter|verbSubgroupFilter|updateWordSubfilterVisibility/);
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=26/);
-  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=49/);
+  assert.match(sw, /lingua-platform-v433/);
+  assert.match(sw, /\.\/lexis\/css\/app\.css\?v=34/);
+  assert.match(sw, /\.\/lexis\/js\/app\.js\?v=60/);
 });
 
-test("Lexis taxonomy supplies the four verb groups and the UI exposes one semantic filter", () => {
+test("Lexis taxonomy supplies the four verb groups without exposing a semantic filter", () => {
   const lexicalWindow = {};
   vm.runInNewContext(read("shared/data/language-data.js"), { window: lexicalWindow }, { timeout: 10000 });
   vm.runInNewContext(read("shared/data/lexis-filter-taxonomy.js"), { window: lexicalWindow }, { timeout: 10000 });
   const taxonomy = lexicalWindow.LEXIS_FILTER_TAXONOMY;
   assert.deepEqual(Object.keys(taxonomy.verbGroups), ["Physical Actions", "Daily Life", "Mental & Communication", "State & Change"]);
   const html=read("lexis/index.html"), app=read("lexis/js/app.js");
-  assert.match(html,/id="semanticFilterType"/);
-  assert.match(html,/semanticFilterToggle|semanticFilterPanel/);
-  assert.match(html,/id="semanticFilterType"/);
+  assert.match(html,/id="cardSearch"/);
+  assert.doesNotMatch(html,/semanticFilter|Kelime filtreleri|Alt grupları/);
   assert.match(app,/const semanticWordGroups=\[/);
   assert.match(app,/const semanticRules=\[/);
   assert.match(app,/classifyPOS\(card\)/);
@@ -2098,32 +2098,19 @@ test("Lexis compact search remains active with automatic SUBTLEX-US ordering and
 
 
 
-test("Lexis uses one expandable noun/verb filter with reviewed subgroups", () => {
+test("Lexis words page keeps a single search field and frequency ordering without filters", () => {
   const html=read("lexis/index.html"), app=read("lexis/js/app.js"), css=read("lexis/css/app.css"), sw=read("sw.js");
-  assert.match(html,/id="semanticFilterToggle"[^>]*aria-expanded="false"/);
-  assert.match(html,/id="semanticFilterPanel"[^>]*hidden/);
-  assert.match(html,/id="semanticFilterType"/);
-  assert.match(html,/<option value="all">Tüm kelimeler<\/option><option value="noun">İsimler<\/option><option value="verb">Fiiller<\/option>/);
-  assert.doesNotMatch(html,/<option value="(?:adjective|adverb|other)">/);
-  assert.match(html,/id="semanticFilterGroupsToggle"/);
-  assert.match(html,/id="semanticFilterClose"/);
-  assert.match(app,/function setSemanticFilterOpen\(open\)/);
-  assert.match(app,/semanticFilterPanel'\)\.hidden=!open/);
-  assert.match(app,/semanticFilterGroupsToggle'\)\.addEventListener\('click'/);
-  assert.match(app,/const semanticGroupsByType=\{noun:semanticWordGroups,verb:\[/);
-  assert.match(app,/const text=normalizeSemantic\(card\.front\)/);
-  assert.match(app,/const hay=normalizeSemantic\(card\.front\),rule=semanticRules\.find/);
-  assert.match(app,/return 'Other Verbs';/);
-  assert.match(app,/return card\.semanticGroup\|\|'Other Nouns'/);
-  assert.match(css,/\.semantic-filter-panel\[hidden\]/);
-  assert.match(css,/\.semantic-filter-groups-toggle/);
-  assert.match(css,/\.tabs button\{min-height:0!important;height:auto!important/);
-  assert.match(sw,/lingua-platform-v\d+/);
-  assert.match(sw,/\.\/lexis\/css\/app\.css\?v=26/);
-  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=49/);
-  assert.match(sw,/\.\/pathway\/css\/app-current\.css\?v=42/);
+  assert.match(html,/<section id="wordSearchPanel"[^>]*>[\s\S]*?id="cardSearch"[\s\S]*?<\/section>/);
+  assert.doesNotMatch(html,/semanticFilter|Kelime filtreleri|Alt grupları/);
+  assert.doesNotMatch(app,/semanticFilter(Type|Groups|Clear|Toggle|Panel)/);
+  assert.match(app,/frequencyRankByFront/);
+  assert.match(app,/frequencySource==='SUBTLEX-US'/);
+  assert.match(app,/const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\);/);
+  assert.match(css,/\.word-search-input/);
+  assert.match(sw,/lingua-platform-v433/);
+  assert.match(sw,/\.\/lexis\/css\/app\.css\?v=34/);
+  assert.match(sw,/\.\/lexis\/js\/app\.js\?v=60/);
 });
-
 
 
 test("Lexis separates verified parts of speech from unresolved and function words", () => {
