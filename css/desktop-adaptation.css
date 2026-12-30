@@ -1274,7 +1274,10 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     grid-area:sentenceCard!important;
     width:100%!important;
     max-width:100%!important;
-    height:clamp(330px,40vh,430px)!important;
+    height:268px!important;
+    min-height:268px!important;
+    max-height:268px!important;
+    box-sizing:border-box!important;
     min-width:0!important;
     margin:0!important;
   }
