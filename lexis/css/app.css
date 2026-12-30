@@ -326,3 +326,32 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
    .card .face.back{padding:10px!important}
   }
 }
+
+
+/* Lexis card flip: use a cross-device face swap instead of 3D backface rendering. */
+.card .inner{
+ transform:none!important;
+ transform-style:flat!important;
+}
+.card .inner > .face{
+ backface-visibility:visible!important;
+ transform:none!important;
+ transition:opacity .16s ease!important;
+}
+.card .inner > .face:first-child{
+ opacity:1!important;
+ pointer-events:auto!important;
+}
+.card .inner > .face.back{
+ opacity:0!important;
+ pointer-events:none!important;
+}
+.card .inner.flip > .face:first-child{
+ opacity:0!important;
+ pointer-events:none!important;
+}
+.card .inner.flip > .face.back{
+ opacity:1!important;
+ pointer-events:auto!important;
+}
+@media(prefers-reduced-motion:reduce){.card .inner > .face{transition:none!important}}
