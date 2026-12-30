@@ -320,27 +320,6 @@
    if(type==='other')return card.otherGroup||(pos==='preposition'?'Prepositions':pos==='conjunction'?'Conjunctions & Linking Words':pos==='interjection'?'Interjections':pos==='grammar'?'Grammar & Function Words':'Other Items');
    return null;
   }
-  let semanticGroupsExpanded=true;
-  function renderSemanticFilterGroups(){
-   const type=$('semanticFilterType').value,container=$('semanticFilterGroups'),toggle=$('semanticFilterGroupsToggle');
-   if(!container)return;
-   container.replaceChildren();
-   const groups=semanticGroupsByType[type]||[];
-   const available=groups.filter(group=>combined.some(card=>matchesSemanticType(card,type)&&semanticGroupFor(card,type)===group));
-   available.forEach(group=>{
-    const label=document.createElement('label');label.className='semantic-filter-group';
-    const input=document.createElement('input');input.type='checkbox';input.value=group;input.checked=selectedSemanticGroups.has(group);
-    const caption=document.createElement('span');caption.textContent=group;
-    label.append(input,caption);container.appendChild(label);
-   });
-   if(type!=='all')semanticGroupsExpanded=true;
-   const hasGroups=type!=='all'&&available.length>0;
-   container.style.display=hasGroups&&semanticGroupsExpanded?'grid':'none';
-   if(toggle){toggle.style.display=hasGroups?'inline-flex':'none';toggle.textContent=semanticGroupsExpanded?'Alt grupları gizle':'Alt grupları göster';toggle.setAttribute('aria-expanded',String(semanticGroupsExpanded));}
-   const audit=$('semanticFilterAudit');
-   if(audit&&type!=='all'&&!available.length)audit.textContent='Bu kelime türü için henüz alt grup bulunamadı.';
-   else if(audit){const unresolved=combined.filter(card=>semanticPOS(card)==='unclassified').length;const nounUnassigned=combined.filter(card=>semanticPOS(card)==='noun'&&!card.semanticGroup).length;const verbUnassigned=combined.filter(card=>semanticPOS(card)==='verb'&&!card.verbGroup).length;const notes=[];if(unresolved)notes.push(unresolved+' kelimenin kelime türü doğrulanmayı bekliyor');if(nounUnassigned)notes.push(nounUnassigned+' ismin alt grubu doğrulanmayı bekliyor');if(verbUnassigned)notes.push(verbUnassigned+' fiilin alt grubu doğrulanmayı bekliyor');audit.textContent=notes.length?notes.join(' · ')+'. Bu kayıtlar tahminle sınıflandırılmaz.':'';}
-  }
   const semanticVerbIndex=new Set([...originalVerbs.map(c=>normalizeSemantic(c.front)),...phraseCards.filter(c=>/^Tür:\s*(Phrasal verb|Fiil)/i.test(c.meaning||'')).map(c=>normalizeSemantic(c.front))]);
   function classifyVerbGroup(card){
    const text=normalizeSemantic(card.front);
