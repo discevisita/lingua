@@ -1217,3 +1217,88 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     display:contents;
   }
 }
+
+
+/* Sentence deck: topic list above the active sentence card in the center workspace.
+   The English/Turkish search box is removed from this view. Desktop only. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) {
+    display:grid!important;
+    grid-template-columns:minmax(245px,.72fr) minmax(0,2fr)!important;
+    grid-template-areas:
+      "tabs sentenceFilters"
+      "stats sentenceCard"
+      "progress sentenceNav"
+      "search sentenceActions"
+      "note note"!important;
+    align-items:start!important;
+    align-content:start!important;
+    column-gap:clamp(16px,1.6vw,26px)!important;
+    row-gap:14px!important;
+    width:min(100%,1475px)!important;
+    max-width:1475px!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .tabs {grid-area:tabs!important}
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .stats {grid-area:stats!important}
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .bar {grid-area:progress!important}
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .word-search-panel {grid-area:search!important}
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > #sentenceFilterPanel {
+    grid-area:sentenceFilters!important;
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    padding:12px!important;
+    margin:0!important;
+    gap:0!important;
+    overflow:hidden!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > #sentenceFilterPanel > #sentenceSearch {
+    display:none!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > #sentenceFilterPanel > #sentenceTopicFilter {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:240px!important;
+    margin:0!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    box-sizing:border-box!important;
+    scrollbar-width:thin!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .card.sentence-card {
+    grid-area:sentenceCard!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:clamp(390px,52vh,560px)!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .card.sentence-card > .inner {
+    height:100%!important;
+    min-height:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .nav {
+    grid-area:sentenceNav!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .actions {
+    grid-area:sentenceActions!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > #picker {
+    grid-column:2!important;
+    grid-row:5!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.sentence-card) > .note {grid-area:note!important}
+}
