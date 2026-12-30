@@ -8,7 +8,7 @@ const ON_DEMAND_ASSETS=new Set([
   './shared/core/american-speech.js?v=3','./shared/core/teaching-method.js?v=2',
   './lexis/css/app.css?v=34','./lexis/js/app.js?v=61',
   './context/css/app.css?v=23','./context/css/stories-desktop.css?v=6',
-  './context/js/app.js?v=26','./context/stories.js?v=56',
+  './context/js/app.js?v=27','./context/stories.js?v=56',
   './pathway/css/app-current.css?v=42','./pathway/js/lesson-content.js?v=3','./pathway/js/lesson-data.js?v=11','./pathway/js/lesson-engine.js?v=6','./pathway/js/app.js?v=151'
 ]);
 

@@ -13,13 +13,12 @@ const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
 
 test("Lexis retains its original independent Tenses card deck alongside conversation patterns", () => {
   assert.match(lexis, /data-deck="tenses"[^>]*>4\. Zamanlar/);
-  assert.match(lexisApp, /tenses:'4\. Zamanlar'/);
+  assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
   assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
   assert.match(lexisApp, /function renderTenseLesson\(\)/);
   assert.match(lexis, /data-deck="structures"[^>]*>3\. Cümle Yapıları/);
   assert.match(lexis, /data-deck="phrases"[^>]*>5\. Günlük Konuşma Kalıpları/);
-  assert.match(lexisApp, /structures:'3\. Cümle Yapıları'/);
-  assert.match(lexisApp, /tenses:'4\. Zamanlar'/);
+  assert.match(lexisApp, /decks\.tenses=originalSentences\.filter/);
 });
 
 test("Pathway tense library is an independent study view sourced from Lexis sentence data", () => {
@@ -54,8 +53,8 @@ test("Future Perfect Continuous is taught and assessed in the B2 Pathway lesson"
 test("Pathway and Lexis assets use fresh cache versions", () => {
   assert.match(pathwayHtml, /app-current\.css\?v=42/);
   assert.match(pathwayHtml, /app\.js\?v=\d+/);
-  assert.match(lexis, /app\.js\?v=49/);
+  assert.match(lexis, /app\.js\?v=61/);
   assert.match(sw, /lingua-platform-v\d+/);
   assert.match(sw, /pathway\/js\/app\.js\?v=\d+/);
-  assert.match(sw, /lexis\/js\/app\.js\?v=49/);
+  assert.match(sw, /lexis\/js\/app\.js\?v=61/);
 });

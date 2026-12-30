@@ -34,17 +34,18 @@ test("expanded layout overrides are desktop-only and do not change mobile sizing
   assert.ok(start >= 0, "desktop width standard must be present");
   const rules = css.slice(start);
   assert.match(rules, /@media\s*\(min-width:1024px\)\s*and\s*\(hover:hover\)\s*and\s*\(pointer:fine\)/);
-  assert.doesNotMatch(rules, /@media\s*\(max-width:/);
+  assert.match(rules, /@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\)/ );
+  assert.match(rules, /@media \(max-width:1023px\)/, "the isolated mobile compatibility rule remains explicit");
 });
 
 test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
   for (const file of ["index.html", "pathway/index.html", "lexis/index.html", "context/index.html"]) {
-    assert.match(read(file), /desktop-adaptation\.css\?v=30/, file);
+    assert.match(read(file), /desktop-adaptation\.css\?v=47/, file);
   }
   const sw = read("sw.js");
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /desktop-adaptation\.css\?v=30/);
-  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=30/);
+  assert.match(sw, /desktop-adaptation\.css\?v=47/);
+  assert.match(sw, /const SHELL=\[[\s\S]*?desktop-adaptation\.css\?v=47/);
 });
 
 test("Pathway desktop logo and level cards share one centered outer width", () => {
@@ -115,7 +116,7 @@ test("all desktop pages use the compact desktop logo-to-content gap", () => {
   assert.match(css, /margin:0 auto 1px !important/);
   for (const page of ["index.html","pathway/index.html","context/index.html","lexis/index.html"]) {
     const html = read(page);
-    assert.match(html, /desktop-adaptation\.css\?v=30/, page + " must load the shared desktop spacing rule");
+    assert.match(html, /desktop-adaptation\.css\?v=47/, page + " must load the shared desktop spacing rule");
     assert.match(html, /lingua-site-logo/, page + " must retain the shared logo");
   }
 });

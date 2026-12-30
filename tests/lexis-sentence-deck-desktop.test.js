@@ -20,8 +20,8 @@ test('sentence deck excludes the six single-word records on desktop only', () =>
 });
 
 test('desktop sentence cards speak only from the front and show Turkish only on the back', () => {
-  assert.ok(app.includes("isDesktopSentence=isSentence&&window.matchMedia"));
-  assert.ok(app.includes("backMeaning=isDesktopSentence?(c.translation||c.meaning||'')"));
+  assert.match(app,/isDesktopSentence=isSentence&&isDesktopStudy/);
+  assert.match(app,/let backMeaning=isDesktopSentence\?\(c\.translation\|\|c\.meaning\|\|\x27\x27\)/);
   assert.ok(app.includes("const exampleText=isDesktopSentence?'':"));
   assert.ok(app.includes("const translationText=isDesktopSentence?'':"));
   assert.ok(app.includes("$('exampleAudio').style.display=isDesktopSentence?'none'"));

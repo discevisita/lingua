@@ -9,9 +9,9 @@ const html = fs.readFileSync(path.join(root, 'lexis/index.html'), 'utf8');
 
 test('Lexis phrase workspace exposes all domain and subtopic cards on desktop', () => {
   const rule = css.slice(css.lastIndexOf('LEXIS phrase workspace:'));
-  assert.match(rule, /#phraseWorkspaces*{[^}]*overflow-y:auto!important/s);
-  assert.match(rule, /#phraseWorkspaces*{[^}]*min-height:0!important/s);
-  assert.match(rule, /#phraseWorkspaces*{[^}]*max-height:100%!important/s);
+  assert.match(rule, /#phraseWorkspace\s*\{[^}]*overflow-y:auto!important/s);
+  assert.match(rule, /#phraseWorkspace\s*\{[^}]*min-height:0!important/s);
+  assert.match(rule, /#phraseWorkspace\s*\{[^}]*max-height:100%!important/s);
   assert.match(html, /id="phraseWorkspace"/);
   assert.match(html, /id="phraseSubdomainGrid"/);
 });
