@@ -645,7 +645,17 @@
    if(startX===null||startY===null)return;
    const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
    startX=null;startY=null;
-   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){suppressCardClickUntil=Date.now()+500;move(dx<0?1:-1)}
+   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){
+    suppressCardClickUntil=Date.now()+500;
+    move(dx<0?1:-1);
+    return;
+   }
+   const target=e.target instanceof Element?e.target:null;
+   if(target&&!target.closest('button,select,input,a')){
+    // iOS Safari may omit a synthetic click after touchend; handle taps directly.
+    suppressCardClickUntil=Date.now()+500;
+    flipCardFace();
+   }
   },{passive:true});
   renderRecallCount();const recallStart=$('recallStart'),recallCheckButton=$('recallCheck'),recallNextButton=$('recallNext');if(recallStart)recallStart.addEventListener('click',startRecall);if(recallCheckButton)recallCheckButton.addEventListener('click',checkRecall);if(recallNextButton)recallNextButton.addEventListener('click',nextRecall);if($('recallAnswer'))$('recallAnswer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('recallCheck').disabled)checkRecall();});
   try {
