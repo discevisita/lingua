@@ -143,7 +143,6 @@
    if(button)button.textContent=label+' ('+(decks[key]||[]).length.toLocaleString('tr-TR')+')';
   });
   let deck='words',idx=null,visible=[];
-  let selectedSemanticGroups=new Set();
   const names=['Simple Present','Present Continuous','Simple Past','Past Continuous','Present Perfect','Present Perfect Continuous','Past Perfect','Past Perfect Continuous','Future Simple (will)','Be going to','Future Continuous','Future Perfect','Future Perfect Continuous'];
   const tr={'Simple Present':'Geniş Zaman','Present Continuous':'Şimdiki Zaman','Simple Past':'Geçmiş Zaman','Past Continuous':'Geçmişte Devam Eden Zaman','Present Perfect':'Geçmişin Bugünle Bağlantısı','Present Perfect Continuous':'Geçmişten Bugüne Süreklilik','Past Perfect':'Geçmişin Öncesi','Past Perfect Continuous':'Geçmişte Süreklilik','Future Simple (will)':'Gelecek Zaman (will)','Be going to':'Planlı Gelecek Zaman','Future Continuous':'Gelecekte Devam Eden Zaman','Future Perfect':'Gelecekte Tamamlanmış Zaman','Future Perfect Continuous':'Gelecekte Süreklilik'};
   function progress(){
