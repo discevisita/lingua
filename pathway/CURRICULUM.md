@@ -86,7 +86,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The current active PATHWAY catalogue contains **77 active PATHWAY lesson records** — **20 A1, 22 A2, 17 B1 and 18 B2**. The complete 20-lesson A1 sequence is active in its authored teaching order. Automated regression coverage verifies the restored lesson IDs, teaching order, bilingual examples, and assessment banks, including the updated cache-busting asset references. Additional skill/practice records do not create extra topic lessons.
+The current active PATHWAY catalogue contains **77 active PATHWAY lesson records** — **20 A1, 22 A2, 17 B1 and 18 B2**. The complete 20-lesson A1 sequence is active in its authored teaching order. Automated regression coverage verifies the restored lesson IDs, teaching order, bilingual examples, and assessment banks, including the updated cache-busting asset references and test guards. Additional skill/practice records do not create extra topic lessons.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
