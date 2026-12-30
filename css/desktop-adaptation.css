@@ -1328,3 +1328,105 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     min-height:0!important;
   }
 }
+
+
+/* Reuse the sentence-deck desktop geometry for word and daily-phrase study.
+   Three columns: deck navigation, controls/picker, and the study card. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) {
+    display:grid!important;
+    grid-template-columns:minmax(245px,.72fr) minmax(320px,1.1fr) minmax(390px,1fr)!important;
+    grid-template-areas:
+      "tabs studyControls nav"
+      "tabs studyPicker card"
+      "stats progress actions"
+      "bar bar actions"
+      "note note note"!important;
+    align-items:start!important;
+    align-content:start!important;
+    column-gap:clamp(16px,1.6vw,26px)!important;
+    row-gap:14px!important;
+    width:min(100%,1475px)!important;
+    max-width:1475px!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .tabs {grid-area:tabs!important}
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .stats {grid-area:stats!important}
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .bar {grid-area:bar!important}
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .word-search-panel,
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > #phraseWorkspace,
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > #sentenceFilterPanel {
+    grid-area:studyControls!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > #sentenceFilterPanel > #sentenceSearch {display:none!important}
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > #sentenceFilterPanel > #sentenceTopicFilter {
+    display:block!important;
+    width:100%!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > #picker {
+    grid-area:studyPicker!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .card.desktop-study-card {
+    grid-area:card!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:268px!important;
+    min-height:268px!important;
+    max-height:268px!important;
+    box-sizing:border-box!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .card.desktop-study-card > .inner {
+    height:100%!important;
+    min-height:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .nav {
+    grid-area:nav!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .actions {
+    grid-area:actions!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.desktop-study-card) > .note {grid-area:note!important}
+}
+
+
+/* Daily phrase workspace keeps its search row between topic selection and picker. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell:has(> .card.phrase-study-card) {
+    grid-template-areas:
+      "tabs studyControls nav"
+      "tabs phraseSearch card"
+      "stats studyPicker actions"
+      "bar bar actions"
+      "note note note"!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.phrase-study-card) > #phraseSearch {
+    grid-area:phraseSearch!important;
+    align-self:start!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+}
