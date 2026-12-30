@@ -1311,3 +1311,20 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   }
   html body.lexis-page > .module-shell:has(> .card.sentence-card) > .note {grid-area:note!important}
 }
+
+
+/* Sentence cards show only the Turkish translation on the back.
+   Hide the empty example placeholder that otherwise leaves a faint bordered box. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell > .card.sentence-card .face.back > #example {
+    display:none!important;
+    visibility:hidden!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    padding:0!important;
+    margin:0!important;
+    height:0!important;
+    min-height:0!important;
+  }
+}
