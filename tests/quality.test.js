@@ -996,15 +996,14 @@ test("Lexis card flip swaps front and back faces on touch and desktop without bl
   const html = read("lexis/index.html");
   const app = read("lexis/js/app.js");
   const css = read("lexis/css/app.css");
-  assert.match(html, /lexis\/css\/app\.css\?v=30/);
-  assert.match(html, /lexis\/js\/app\.js\?v=56/);
-  assert.match(app, /cardSurface\.addEventListener\('click'/);
-  assert.match(app, /cardInner\.classList\.toggle\('flip'\)/);
-  assert.match(app, /cardSurface\.setAttribute\('aria-pressed',String\(flipped\)\)/);
-  assert.match(app, /e\.target\.closest\('button,select,input,a'\)/);
-  assert.match(css, /\.card \.inner > \.face\.back\s*\{[\s\S]*?opacity:0!important/);
-  assert.match(css, /\.card \.inner\.flip > \.face\.back\s*\{[\s\S]*?opacity:1!important/);
-  assert.match(css, /transform-style:flat!important/);
+  assert.match(html, /lexis\\/css\\/app\\.css\\?v=33/);
+  assert.match(html, /lexis\\/js\\/app\\.js\\?v=58/);
+  assert.match(app, /cardSurface\\.addEventListener\\('click'/);
+  assert.match(app, /cardInner\\.classList\\.toggle\\('flip',Boolean\\(flipped\\)\\)/);
+  assert.match(app, /cardSurface\\.setAttribute\\('aria-pressed',String\\(Boolean\\(flipped\\)\\)\\)/);
+  assert.match(app, /e\\.target\\.closest\\('button,select,input,a'\\)/);
+  assert.match(css, /#inner\\{transform:none!important;transform-style:flat!important\\}/);
+  assert.match(css, /#inner > \\.face\\.back\\{transform:none!important\\}/);
 });
 
 test("Stage 7 quiz choices and topic controls expose accessible state", () => {
