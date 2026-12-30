@@ -34,7 +34,7 @@ test("expanded layout overrides are desktop-only and do not change mobile sizing
   assert.ok(start >= 0, "desktop width standard must be present");
   const rules = css.slice(start);
   assert.match(rules, /@media\s*\(min-width:1024px\)\s*and\s*\(hover:hover\)\s*and\s*\(pointer:fine\)/);
-  assert.doesNotMatch(rules, /@media\\s*\\(max-width:/);
+  assert.match(rules, /@media \(min-width:1024px\) and \(hover:hover\) and \(pointer:fine\)/);\n  assert.match(rules, /@media \(max-width:1023px\)/, "the isolated mobile compatibility rule remains explicit");
 });
 
 test("all entry points load the refreshed desktop stylesheet and service worker caches it", () => {
