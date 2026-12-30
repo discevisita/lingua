@@ -554,7 +554,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   }
   html body.lexis-page > .module-shell > .tabs {
     grid-area:tabs!important;
-    display:flex!important;
+    display:flex;
     flex-direction:column!important;
     gap:7px!important;
     margin:0!important;
@@ -1207,7 +1207,7 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     overflow-y:auto!important;
     scrollbar-width:thin!important;
   }
-  html body.lexis-page > .module-shell > #sentenceFilterPanel + #picker {
+  html body.lexis-page > .module-shell > #picker {
     grid-column:2!important;
     grid-row:auto!important;
   }
