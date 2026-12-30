@@ -228,8 +228,8 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v436'/);
-  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=11"), "service worker must cache the same PATHWAY lesson-data version as the page");
+  assert.match(sw, /const CACHE='lingua-platform-v437'/);
+  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=12"), "service worker must cache the same PATHWAY lesson-data version as the page");
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=6"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
   assert.ok(/\.\/pathway\/js\/app\.js\?v=\d+/.test(sw));
@@ -338,7 +338,7 @@ test("A1 quality standard is documented and A1 teaching order remains complete a
   ]) assert.ok(standard.includes(requirement), "A1 quality standard is missing: " + requirement);
   assert.match(curriculum, /A1 quality gate — normative standard/);
   assert.match(curriculum, /exactly three sibling windows/);
-  assert.match(curriculum, /58 active PATHWAY lesson records/);
+  assert.match(curriculum, /77 active PATHWAY lesson records/);
   assert.doesNotMatch(curriculum, /A2 work is blocked/);
   const order = app.match(/const b1TeachingOrder=\[([^\]]+)\]/);
   assert.ok(order, "A1 teaching order must be explicit");
@@ -360,9 +360,9 @@ test("CEFR teaching-order counts match the documented active curriculum", () => 
     assert.equal(new Set(ids).size, ids.length, level + " teaching order must contain unique IDs");
     counts[level] = ids.length;
   }
-  assert.deepEqual(counts, { a1: 1, a2: 22, b1: 17, b2: 18 });
-  assert.match(curriculum, /58 active PATHWAY lesson records/);
-  assert.match(curriculum, /1 A1, 22 A2, 17 B1 and 18 B2/);
+  assert.deepEqual(counts, { a1: 20, a2: 22, b1: 17, b2: 18 });
+  assert.match(curriculum, /77 active PATHWAY lesson records/);
+  assert.match(curriculum, /20 A1, 22 A2, 17 B1 and 18 B2/);
 });
 
 test("A1 opens directly to its complete lesson list without an experimental unit screen", () => {
@@ -591,7 +591,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   const harness = source.slice(0, boundary) + "\nwindow.__COURSE_DATA__ = { lessons, quizExtension, a1TeachingOrder, a2TeachingOrder, b1TeachingOrder, b2TeachingOrder };";
   vm.runInNewContext(harness, { window, localStorage, Date }, { timeout: 10000 });
   const data = window.__COURSE_DATA__;
-  const expectedCounts = { A1: 1, A2: 22, B1: 17, B2: 18 };
+  const expectedCounts = { A1: 20, A2: 22, B1: 17, B2: 18 };
   const a1UnitsStart = source.indexOf("const a1UnitDefinitions=");
   const a1UnitsEnd = source.indexOf("const a1LessonDescriptions=", a1UnitsStart);
   assert.ok(a1UnitsStart >= 0 && a1UnitsEnd > a1UnitsStart, "A1 unit map should exist");
@@ -601,7 +601,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
   assert.equal(a1UnitLessonIds.length, 20, "A1 units should contain exactly twenty lesson placements");
   assert.equal(new Set(a1UnitLessonIds).size, 20, "A1 unit map must not repeat lesson IDs");
   const seen = new Set();
-  assert.deepEqual(Array.from(data.lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-01"], "only A1-1 sentence structure should remain active");
+  assert.deepEqual(Array.from(data.lessons.filter(lesson => lesson.level === "A1"), lesson => lesson.id), ["a1-09","a1-06","a1-11","a1-05","a1-07","a1-10","a1-01","a1-08","a1-15","a1-02","a1-int-02","a1-16","a1-13","a1-12","a1-14","a1-int-01","a1-17","a1-18","a1-04","a1-03"], "A1 must render all twenty restored lessons in the authored sequence");
   assert.equal(data.lessons.find(lesson => lesson.id === "a1-01")?.title, "To Be (Am / Is / Are)");
   for (const level of ["A1", "A2", "B1", "B2"]) {
     const group = data.lessons.filter((lesson) => lesson.level === level);
@@ -627,7 +627,7 @@ test("Pathway renders the complete A1-B2 course in its authored teaching sequenc
       assert.ok(typeof question.why === "string" && question.why.trim(), lesson.id + " Q" + (index + 1) + " needs an explanation");
     }
   }
-  assert.equal(data.lessons.length, 58, "unexpected active lesson count with A1-1 restored");
+  assert.equal(data.lessons.length, 77, "unexpected active lesson count after restoring the full A1 course");
 });
 
 test("Every Pathway topic has complete teacher explanation, formula, and examples", () => {
@@ -1482,7 +1482,7 @@ test("A1 and A2 omit the repeated question-and-answer stage", () => {
 test("A1-1 sentence structure is active with explanation, bilingual examples and final test", () => {
   const app = read("pathway/js/app.js");
   const lessonData = read("pathway/js/lesson-data.js");
-  assert.ok(lessonData.includes('const a1TeachingOrder=["a1-01"]'));
+  assert.ok(lessonData.includes('const a1TeachingOrder=["a1-09","a1-06","a1-11","a1-05","a1-07","a1-10","a1-01","a1-08","a1-15","a1-02","a1-int-02","a1-16","a1-13","a1-12","a1-14","a1-int-01","a1-17","a1-18","a1-04","a1-03"]'));
   assert.ok(app.includes('const levelOrder=["A1","A2","B1","B2"]'));
   assert.ok(lessonData.includes('"title":"Cümle Kurma Temelleri"'));
   for (const topic of ["İngilizcede temel cümle sırası", "Özneler (Subject)", "Fiiller (Verb) ve nesneler (Object)", "Olumlu, olumsuz ve soru cümleleri", "He / She / It ile fiil uyumu"]) {
@@ -1972,7 +1972,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /lingua-platform-v436/);
+  assert.match(sw, /lingua-platform-v437/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=34/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=61/);
 });
@@ -2107,7 +2107,7 @@ test("Lexis words page keeps a single search field and frequency ordering withou
   assert.match(app,/frequencySource==='SUBTLEX-US'/);
   assert.match(app,/const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\);/);
   assert.match(css,/\.word-search-input/);
-  assert.match(sw,/lingua-platform-v436/);
+  assert.match(sw,/lingua-platform-v437/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=34/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=61/);
 });
@@ -4554,9 +4554,9 @@ test("PATHWAY lesson registry loads before the app runtime", () => {
   const app = html.indexOf("./js/app.js");
   assert.ok(registry >= 0 && data > registry && engine > data && app > engine,
     "content registry, single lesson data source, and app runtime must load in order");
-  assert.match(html, /lesson-data\.js\?v=11/);
+  assert.match(html, /lesson-data\.js\?v=12/);
   assert.match(html, /lesson-engine\.js\?v=6/);
-  assert.match(html, /app\.js\?v=151/);
+  assert.match(html, /app\.js\?v=152/);
 });
 
 
@@ -4566,5 +4566,5 @@ test("Lexis word deck renders without a removed pronoun filter and hides the emp
  assert.doesNotMatch(app, /\$\('pronounTypeFilter'\)\.addEventListener/);
  assert.match(app, /picker\.style\.display=deck==='words'\?'none':'block'/);
  assert.match(html, /app\.js\?v=61/);
- assert.match(read("sw.js"), /lingua-platform-v436/);
+ assert.match(read("sw.js"), /lingua-platform-v437/);
 });

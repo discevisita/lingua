@@ -61,10 +61,10 @@ test("Pathway loads the engine before app.js and includes it in the service-work
   const html = fs.readFileSync(path.join(__dirname, "../pathway/index.html"), "utf8");
   const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
   const app = fs.readFileSync(path.join(__dirname, "../pathway/js/app.js"), "utf8");
-  assert.ok(html.indexOf("./js/lesson-engine.js?v=6") > html.indexOf("./js/lesson-data.js?v=11"));
-  assert.ok(html.indexOf("./js/app.js?v=151") > html.indexOf("./js/lesson-engine.js?v=6"));
+  assert.ok(html.indexOf("./js/lesson-engine.js?v=6") > html.indexOf("./js/lesson-data.js?v=12"));
+  assert.ok(html.indexOf("./js/app.js?v=152") > html.indexOf("./js/lesson-engine.js?v=6"));
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=6"));
-  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=11"));
+  assert.ok(sw.includes("./pathway/js/lesson-data.js?v=12"));
   assert.equal((app.match(/PATHWAY_LESSON_ENGINE\.renderA1WelcomeLesson|PATHWAY_LESSON_ENGINE\.renderA1Lesson|PATHWAY_LESSON_ENGINE\.renderB1B2Lesson/g) || []).length, 3);
 });
 

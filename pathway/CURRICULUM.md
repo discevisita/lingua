@@ -86,7 +86,7 @@ Every complete lesson should contain:
 
 ## Verified implementation status
 
-The current active PATHWAY catalogue contains **58 active PATHWAY lesson records** — **1 A1, 22 A2, 17 B1 and 18 B2**. A1 currently exposes only **A1-1: To Be (Am / Is / Are)**; the remaining A1 lesson records are inactive. Additional skill/practice records do not create extra topic lessons.
+The current active PATHWAY catalogue contains **77 active PATHWAY lesson records** — **20 A1, 22 A2, 17 B1 and 18 B2**. The complete 20-lesson A1 sequence is active in its authored teaching order. Automated regression coverage verifies the restored lesson IDs, teaching order, bilingual examples, and assessment banks, including the updated cache-busting asset references and test guards. Additional skill/practice records do not create extra topic lessons.
 
 Every active lesson has a communicative goal, learning content and a formative assessment source (lesson quiz, review questions or unit-level questions). A1 now includes dedicated reading/listening and writing/speaking modules. A2, B1 and B2 also include integrated skill modules. These are practice opportunities, not proof that all four skills are separately and reliably assessed. Lesson completion quizzes remain formative and do not certify CEFR proficiency.
 
@@ -95,7 +95,7 @@ Every active lesson has a communicative goal, learning content and a formative a
 
 The acceptance criteria for every active A1 lesson are defined in [A1_QUALITY_STANDARD.md](./A1_QUALITY_STANDARD.md). This standard is the baseline for all later levels. A1 remains subject to its own content, skill-practice, assessment, American-English, Lexis, pronunciation, and data-integrity sign-off. This quality gate does not block the already-approved A2 and B1 workstreams.
 
-The standard is a target and sign-off gate, not a claim that all current A1 lessons already comply. A1-1 now teaches basic English sentence order, subject pronouns, verbs and objects, and Present Simple positive, negative and question patterns. Its three approved windows are populated with a topic explanation, bilingual examples and a formative end-of-lesson test. Skill practice is not the same as separately scored skill assessment; the platform must not claim validated reading, listening, speaking, or writing proficiency without appropriate evidence.
+The standard is a target and sign-off gate, not a claim that all current A1 lessons already comply. A1-1 is the To Be (Am / Is / Are) lesson. Its three approved windows are populated with a topic explanation, bilingual examples and a formative end-of-lesson test. The remaining nineteen A1 lessons retain their stable IDs and authored content. Skill practice is not the same as separately scored skill assessment; the platform must not claim validated reading, listening, speaking, or writing proficiency without appropriate evidence.
 
 ## Reference framework
 - Council of Europe, CEFR Companion Volume (2020): https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions
