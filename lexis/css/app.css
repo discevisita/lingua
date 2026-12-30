@@ -364,3 +364,15 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 #inner.flip > .face.back{display:flex!important}
 #inner.flip > .face:not(.back){display:none!important}
 #inner:not(.flip) > .face.back{display:none!important}
+
+
+/* Mobile-safe card faces: remove the old 3D rotation from both faces.
+   The back face is now shown by display switching, never by rotating it. */
+#inner{transform:none!important;transform-style:flat!important}
+#inner > .face{backface-visibility:visible!important;transform:none!important}
+#inner > .face.back{transform:none!important}
+#inner:not(.flip) > .face:not(.back){display:flex!important}
+#inner:not(.flip) > .face.back{display:none!important}
+#inner.flip > .face:not(.back){display:none!important}
+#inner.flip > .face.back{display:flex!important}
+#card{cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
