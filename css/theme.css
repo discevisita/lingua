@@ -350,3 +350,12 @@ html body.home-page > .lingua-site-logo + .home-shell,
 html body.module-page > .lingua-site-logo + .module-shell{
   margin-top:0!important;
 }
+
+
+/* Context label: readable and anchored to the lower-right corner of the logo. */
+body.context-page > .lingua-site-logo .lingua-module-name{
+  right:2.2%!important;
+  bottom:8%!important;
+  font-size:clamp(16px,1.5vw,22px)!important;
+  letter-spacing:.04em!important;
+}
