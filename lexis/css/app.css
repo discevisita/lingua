@@ -237,3 +237,38 @@ main{max-width:620px;width:100%;margin-left:auto;margin-right:auto}
 .phrase-pattern-example{color:#c5cede}
 .phrase-purpose-back{margin:12px 0;padding:9px 13px;border:1px solid rgba(145,160,190,.35);border-radius:9px;background:#202a3b;color:#fff;font-weight:700}
 @media(max-width:380px){.phrase-purpose-grid{gap:6px;padding:6px}.phrase-purpose{min-height:94px;padding:9px}.phrase-purpose strong{font-size:13px}}
+
+
+/* Reliable card flip: avoid mirrored back-face text across browser/GPU renderers.
+   Both faces stay in normal reading orientation; the active face fades in. */
+.card .inner{
+  transform:none!important;
+  transform-style:flat!important;
+}
+.card .inner.flip{
+  transform:none!important;
+}
+.card .inner > .face{
+  backface-visibility:visible!important;
+  transform:none!important;
+  transition:opacity .16s ease!important;
+}
+.card .inner > .face:first-child{
+  opacity:1;
+  pointer-events:auto;
+}
+.card .inner > .face.back{
+  opacity:0;
+  pointer-events:none;
+}
+.card .inner.flip > .face:first-child{
+  opacity:0;
+  pointer-events:none;
+}
+.card .inner.flip > .face.back{
+  opacity:1;
+  pointer-events:auto;
+}
+@media(prefers-reduced-motion:reduce){
+  .card .inner > .face{transition:none!important}
+}
