@@ -1625,9 +1625,9 @@ test("Lexis part-of-speech hints use American spelling for favorite", () => {
 
 test("Lexis Turkish meaning matches outrank incidental example translations", () => {
   const source = read("lexis/js/app.js");
-  assert.match(source, /const meaningMatches=rows\\.filter\\(row=>searchTextMatches\\(String\\(row\\.c\\.meaning\\|\\|''\\),q,false\\)\\)/);
-  assert.match(source, /if\\(meaningMatches\\.length\\)return meaningMatches/);
-  assert.match(source, /return rows\\.filter\\(row=>searchTextMatches\\(\\[row\\.c\\.example,row\\.c\\.translation\\]\\.filter\\(Boolean\\)\\.join\\(' '\\),q,false\\)\\)/);
+  assert.match(source, /const meaningMatches=rows\.filter\(row=>searchTextMatches\(String\(row\.c\.meaning\|\|''\),q,false\)\)/);
+  assert.match(source, /if\(meaningMatches\.length\)return meaningMatches/);
+  assert.match(source, /return rows\.filter\(row=>searchTextMatches\(\[row\.c\.example,row\.c\.translation\]\.filter\(Boolean\)\.join\(' '\),q,false\)\)/);
 });
 
 test("Lexis word search preserves automatic SUBTLEX-US frequency order", () => {
