@@ -997,8 +997,9 @@ test("Lexis card flip swaps front and back faces on touch and desktop without bl
   const app = read("lexis/js/app.js");
   const css = read("lexis/css/app.css");
   assert.match(html, /css\/app\.css\?v=33/);
-  assert.match(html, /js\/app\.js\?v=58/);
+  assert.match(html, /js\/app\.js\?v=59/);
   assert.match(app, /cardSurface\.addEventListener\('click'/);
+  assert.match(app, /iOS Safari may omit a synthetic click after touchend/);
   assert.match(app, /cardInner\.classList\.toggle\('flip',Boolean\(flipped\)\)/);
   assert.match(app, /cardSurface\.setAttribute\('aria-pressed',String\(Boolean\(flipped\)\)\)/);
   assert.match(app, /e\.target\.closest\('button,select,input,a'\)/);
