@@ -1245,13 +1245,12 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
   html body.lexis-page > .module-shell:has(> .card.sentence-card) > .word-search-panel {grid-area:search!important}
   html body.lexis-page > .module-shell:has(> .card.sentence-card) > #sentenceFilterPanel {
     grid-area:sentenceFilters!important;
-    display:flex!important;
-    flex-direction:column!important;
+    display:block!important;
     width:100%!important;
     min-width:0!important;
     max-width:100%!important;
     box-sizing:border-box!important;
-    padding:12px!important;
+    padding:0!important;
     margin:0!important;
     gap:0!important;
     overflow:hidden!important;
@@ -1264,12 +1263,11 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     width:100%!important;
     min-width:0!important;
     max-width:100%!important;
-    height:auto!important;
-    min-height:0!important;
-    max-height:240px!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
     margin:0!important;
-    overflow-y:auto!important;
-    overflow-x:hidden!important;
+    overflow:visible!important;
     box-sizing:border-box!important;
     scrollbar-width:thin!important;
   }
