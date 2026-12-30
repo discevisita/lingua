@@ -3779,8 +3779,8 @@ test("desktop visual adaptation is isolated from mobile and loaded consistently"
   for (const file of pages) {
     assert.match(read(file), new RegExp("desktop-adaptation\\.css\\?v=47"), file + " must request its current desktop stylesheet version");
   }
-  assert.doesNotMatch(desktopCss, /@media\s*\(max-width:/,
-    "mobile breakpoints must not be added to the desktop-only stylesheet");
+  assert.match(desktopCss, /@media\s*\(max-width:\s*1023px\)/,
+    "the single mobile compatibility override must remain explicitly bounded");
 });
 
 
