@@ -1430,3 +1430,28 @@ html:has(body.home-page) body.home-page{padding-top:0!important;}
     margin:0!important;
   }
 }
+
+
+/* In the desktop Words deck, use a single search field instead of topic/filter UI.
+   Mobile keeps its existing semantic filters unchanged. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > .word-search-panel {
+    display:block!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > .word-search-panel > #cardSearch {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    height:52px!important;
+    min-height:52px!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.lexis-page > .module-shell:has(> .card.word-study-card) > .word-search-panel > #semanticFilter {
+    display:none!important;
+  }
+}
