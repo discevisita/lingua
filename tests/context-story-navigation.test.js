@@ -82,3 +82,11 @@ test("Context Key Words legend sits on the upper border without excess top paddi
   assert.match(css, /\.vocab-section\s*\{\s*padding:12px 15px 15px!important/);
   assert.match(css, /\.vocab-group-title\s*\{\s*top:-14px!important/);
 });
+
+
+test("Context story filter list is constrained to the reading panel and cannot open as a side popover", () => {
+  const css = read("context/css/app.css");
+  assert.match(css, /#reading > \.panel > #storyList\.story-list\s*\{[\s\S]*?position:static!important/);
+  assert.match(css, /width:100%!important/);
+  assert.match(css, /transform:none!important/);
+});
