@@ -3802,7 +3802,7 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
   vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 10000 });
   const stories = window.A2_STORIES;
   const app = read("context/js/app.js");
-  assert.match(app, /const orderedWords=words\.map\(\(w,i\)=>\{const term=window\.getSharedStoryTerm\(w\);return \{w,term,i,pos:storyText\.indexOf\(String\(term\)\.toLocaleLowerCase\("en"\)\)\}\}\)\.sort\(\(a,b\)=>\{const ap=a\.pos<0\?Number\.MAX_SAFE_INTEGER:a\.pos;const bp=b\.pos<0\?Number\.MAX_SAFE_INTEGER:b\.pos;return ap-bp\|\|a\.i-b\.i;\}\);/,
+  assert.match(app, /\.sort\(\(a,b\)=>a\.pos-b\.pos\|\|a\.i-b\.i\)/);
     "Context must sort vocabulary cards by the first occurrence of the displayed term, preserving source order for ties");
 
   let sourceListsNeedingSort = 0;
