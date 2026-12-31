@@ -75,7 +75,7 @@ test("Context story options expand directly under the selector across the full r
   const desktop = fs.readFileSync(path.join(__dirname, "../context/css/stories-desktop.css"), "utf8");
   assert.match(css, /\.story-list\s*\{[\s\S]*?width:100%/);
   assert.match(desktop, /#storyList\s*\{[\s\S]*?grid-column:\s*1\s*\/\s*-1/);
-  assert.match(desktop, /#storyPosition\s*\{[\s\S]*?grid-column:\s*1\s*\/\s*-1/);
+  assert.match(desktop, /body\.context-page #storyPosition,[\s\S]*?grid-column:\s*1\s*\/\s*-1/);
 });
 
 test("Context Key Words legend sits on the upper border without excess top padding", () => {
