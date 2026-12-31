@@ -369,3 +369,23 @@ body.context-page > .module-shell{overflow-anchor:none!important;scroll-behavior
   margin:0!important;
   line-height:1.25!important;
 }
+
+
+/* Story filter options must expand inside the reading panel, never as a side popover. */
+#reading > .panel > #storyList.story-list{
+  position:static!important;
+  inset:auto!important;
+  float:none!important;
+  clear:both!important;
+  display:grid;
+  grid-column:1 / -1;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  transform:none!important;
+  margin:6px 0 12px!important;
+  box-sizing:border-box!important;
+  justify-self:stretch!important;
+  align-self:stretch!important;
+}
+#reading > .panel > #storyList.story-list[hidden]{display:none!important}
