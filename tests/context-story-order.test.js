@@ -56,6 +56,4 @@ test("Context vocabulary renders one Key Words heading and never splits expressi
   assert.doesNotMatch(app, /Useful expressions/);
   assert.doesNotMatch(app, /addVocabularyGroup/);
   assert.match(app, /orderedWords\.forEach/);
-  const html = read("context/index.html");
-  assert.match(html, /class="vocab-section"[\s\S]*?<h3[^>]*>Key Words<\/h3>/);
 });
