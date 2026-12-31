@@ -46,7 +46,7 @@ test("first Context story Key Words are selective, unique, and ordered by first 
   const text = first.text.toLowerCase();
   const positions = first.words.map(item => text.indexOf(item[0].toLowerCase()));
   assert.ok(positions.every(position => position >= 0));
-  assert.deepEqual(positions, [...positions].sort((a,b) => a-b));
+  assert.equal(positions.join(","), [...positions].sort((a,b) => a-b).join(","));
   assert.equal(new Set(first.words.map(item => item[0].toLowerCase())).size, first.words.length);
 });
 
