@@ -120,9 +120,15 @@ function renderStory(){
  try{
   const words=Array.isArray(l.words)?l.words:[];
   const storyText=String(l.text||"").toLocaleLowerCase("en-US");
+  const storyTokens=Array.from(storyText.matchAll(/[a-z0-9]+(?:'[a-z]+)?/g));
   const orderedWords=words.map((w,i)=>{
    const term=String(window.getSharedStoryTerm(w)||"").trim().replace(/\s+/g," ");
-   return {w,term,i,pos:term?storyText.indexOf(term.toLocaleLowerCase("en-US")):-1};
+   const phraseTokens=term.toLocaleLowerCase("en-US").match(/[a-z0-9]+(?:'[a-z]+)?/g)||[];
+   let pos=-1;
+   for(let start=0;phraseTokens.length&&start<=storyTokens.length-phraseTokens.length;start++){
+    if(phraseTokens.every((token,offset)=>storyTokens[start+offset][0]===token)){pos=storyTokens[start].index;break;}
+   }
+   return {w,term,i,pos};
   }).filter(item=>item.term&&item.pos>=0)
     .sort((a,b)=>a.pos-b.pos||a.i-b.i);
   if(orderedWords.length){
