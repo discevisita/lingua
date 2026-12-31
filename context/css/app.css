@@ -346,3 +346,26 @@ body.context-page > .module-shell{overflow-anchor:none!important;scroll-behavior
   font-weight:750;
 }
 .vocab-section .vocab-word:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+
+/* Final Context spacing and inline story-picker layout refinements. */
+#storyFocus:empty{display:none!important}
+#readTitle{margin-top:0!important;margin-bottom:6px!important}
+#readText.reading{margin-top:0!important}
+.story-picker{margin-bottom:0!important}
+.story-list{
+  position:relative;
+  z-index:3;
+  width:100%;
+  margin:0 0 12px!important;
+}
+.vocab-section{
+  padding:12px 15px 15px!important;
+  margin-top:18px!important;
+}
+.vocab-section .vocab-group-title{
+  top:-14px!important;
+  left:14px!important;
+  margin:0!important;
+  line-height:1.25!important;
+}

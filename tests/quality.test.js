@@ -228,7 +228,7 @@ test("Pathway example translations and first-tap speech controls work", () => {
   assert.ok(app.includes("window.speechSynthesis.speak(utterance)"));
   assert.ok(app.includes("window.LINGUA_SPEECH.speak(utterance)"));
   assert.ok((/lingua-platform-v\d+/).test(sw));
-  assert.match(sw, /const CACHE='lingua-platform-v438'/);
+  assert.match(sw, /const CACHE='lingua-platform-v439'/);
   assert.ok(sw.includes("./pathway/js/lesson-data.js?v=12"), "service worker must cache the same PATHWAY lesson-data version as the page");
   assert.ok(sw.includes("./pathway/js/lesson-engine.js?v=6"), "service worker must cache the current PATHWAY lesson engine");
   assert.ok(sw.includes("./pathway/css/app-current.css?v=42"));
@@ -1973,7 +1973,7 @@ test("Lexis removes the complete word-filter panel and keeps frequency-ranked se
   assert.doesNotMatch(css, /\.filter-panel/);
   assert.match(css, /\.word-search-input/);
   assert.match(sw, /lingua-platform-v\d+/);
-  assert.match(sw, /lingua-platform-v438/);
+  assert.match(sw, /lingua-platform-v439/);
   assert.match(sw, /\.\/lexis\/css\/app\.css\?v=34/);
   assert.match(sw, /\.\/lexis\/js\/app\.js\?v=61/);
 });
@@ -2108,7 +2108,7 @@ test("Lexis words page keeps a single search field and frequency ordering withou
   assert.match(app,/frequencySource==='SUBTLEX-US'/);
   assert.match(app,/const rows=base\.map\(\(c,i\)=>\(\{c,i\}\)\);/);
   assert.match(css,/\.word-search-input/);
-  assert.match(sw,/lingua-platform-v438/);
+  assert.match(sw,/lingua-platform-v439/);
   assert.match(sw,/\.\/lexis\/css\/app\.css\?v=34/);
   assert.match(sw,/\.\/lexis\/js\/app\.js\?v=61/);
 });
@@ -4566,5 +4566,5 @@ test("Lexis word deck renders without a removed pronoun filter and hides the emp
  assert.doesNotMatch(app, /\$\('pronounTypeFilter'\)\.addEventListener/);
  assert.match(app, /picker\.style\.display=deck==='words'\?'none':'block'/);
  assert.match(html, /app\.js\?v=61/);
- assert.match(read("sw.js"), /lingua-platform-v438/);
+ assert.match(read("sw.js"), /lingua-platform-v439/);
 });

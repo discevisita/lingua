@@ -19,7 +19,22 @@
     padding: clamp(22px, 2vw, 32px) !important;
   }
 
-  body.context-page #storyPicker,
+  body.context-page #storyPosition,
+  body.context-page #storyList {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    max-width: none;
+  }
+
+  body.context-page #storyList {
+    margin: 0 0 12px;
+  }
+
+  body.context-page .story-picker {
+    margin: 0;
+  }
+
   body.context-page .story-top-navigation {
     grid-column: 1 / -1;
     width: 100%;
