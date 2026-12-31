@@ -122,19 +122,7 @@ function renderStory(){
   const storyText=String(l.text||"").toLocaleLowerCase("en-US");
   const orderedWords=words.map((w,i)=>{
    const term=String(window.getSharedStoryTerm(w)||"").trim().replace(/\\s+/g," ");
-   const escaped=term.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\  const words=Array.isArray(l.words)?l.words:[];
-  const storyText=String(l.text||"").toLocaleLowerCase("en");
-  const orderedWords=words.map((w,i)=>{const term=window.getSharedStoryTerm(w);return {w,term,i,pos:storyText.indexOf(String(term).toLocaleLowerCase("en"))}}).sort((a,b)=>{const ap=a.pos<0?Number.MAX_SAFE_INTEGER:a.pos;const bp=b.pos<0?Number.MAX_SAFE_INTEGER:b.pos;return ap-bp||a.i-b.i;});
-  const addVocabularyGroup=(label,items)=>{
-   if(!items.length)return;
-   const heading=document.createElement("h3");heading.className="vocab-group-title";heading.textContent=label;vocab.append(heading);
-   items.forEach(({w,term})=>{const b=document.createElement("button");b.type="button";b.className="word vocab-word";b.setAttribute("aria-label",term+" ifadesini İngilizce dinle");const a=document.createElement("b");a.textContent=term;const m=document.createElement("span");m.textContent=window.getSharedStoryMeaning(w);b.append(a,m);b.onclick=()=>speakVocabWord(term);vocab.append(b)});
-  };
-  addVocabularyGroup("Useful expressions",orderedWords.filter(item=>String(item.term).trim().includes(" ")));
-  addVocabularyGroup("Key words",orderedWords.filter(item=>!String(item.term).trim().includes(" ")));
-  if(!words.length)vocab.textContent="Bu hikâyenin kelime listesi yüklenemedi.";");
-   const match=escaped?new RegExp("(?<![a-z])"+escaped+"(?![a-z])","i").exec(storyText):null;
-   return {w,term,i,pos:match?match.index:-1};
+   return {w,term,i,pos:term?storyText.indexOf(term.toLocaleLowerCase("en-US")):-1};
   }).filter(item=>item.term&&item.pos>=0)
     .sort((a,b)=>a.pos-b.pos||a.i-b.i);
   orderedWords.forEach(({w,term})=>{
