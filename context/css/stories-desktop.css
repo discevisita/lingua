@@ -19,8 +19,8 @@
     padding: clamp(22px, 2vw, 32px) !important;
   }
 
-  body.context-page #storyPicker,
-  body.context-page .story-top-navigation {
+  body.context-page #storyPosition,\n  body.context-page #storyList,
+  body.context-page #storyList {\n    grid-column: 1 / -1;\n    grid-row: auto;\n    width: 100%;\n    max-width: none;\n    margin: 0 0 12px;\n  }\n\n  body.context-page .story-picker {\n    grid-column: 1 / -1;\n    grid-row: auto;\n    width: 100%;\n    margin: 0;\n  }\n\n  body.context-page .story-top-navigation {
     grid-column: 1 / -1;
     width: 100%;
     max-width: none;
