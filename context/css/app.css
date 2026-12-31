@@ -307,3 +307,39 @@ body.context-page > .module-shell{overflow-anchor:none!important;scroll-behavior
 @media(max-width:540px){
   .vocab-section .vocab{grid-template-columns:1fr}
 }
+
+
+/* Key Words title interrupts the upper-left border; vocabulary stays in tappable audio cards. */
+.vocab-section .vocab-group-title{
+  grid-column:1 / -1;
+  justify-self:start;
+  display:table;
+  margin:-31px 0 12px!important;
+  padding:0 9px;
+  background:#1a2435;
+  color:#f5f7ff;
+  font-size:19px;
+  font-weight:800;
+  line-height:1.35;
+}
+.vocab-section .vocab-word{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  min-height:88px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#222f46;
+  text-align:left;
+}
+.vocab-section .vocab-word b{font-size:17px;line-height:1.3}
+.vocab-section .vocab-word span{display:block}
+.vocab-section .vocab-word .vocab-audio{
+  margin-top:3px;
+  color:#c4d0f5;
+  font-size:12px;
+  font-weight:750;
+}
+.vocab-section .vocab-word:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
