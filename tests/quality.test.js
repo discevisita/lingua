@@ -254,8 +254,9 @@ test("shared broadcast-inspired teaching method is integrated without changing m
   assert.match(pathway, /buildNaturalLessonExplanation/);
   assert.match(lexis, /LINGUA_TEACHING\.cardPrompt/);
   assert.match(context, /LINGUA_TEACHING\.storyPrompt/);
-  assert.match(context, /Useful expressions/);
-  assert.match(context, /Key words/);
+  assert.match(context, /heading\.textContent="Key Words"/);
+  assert.match(context, /vocab-audio/);
+  assert.match(context, /speakVocabWord\(term\)/);
   for (const html of [pathwayHtml, lexisHtml, contextHtml]) {
     assert.ok(html.includes("../shared/core/teaching-method.js?v=2"));
   }
