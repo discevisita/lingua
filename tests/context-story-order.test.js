@@ -32,3 +32,30 @@ test("Context app migrates saved story indexes when CEFR ordering changes", () =
     assert.ok(app.includes('"'+key+'"'), key + " indexes must be migrated");
   }
 });
+
+
+test("first Context story Key Words are selective, unique, and ordered by first appearance", () => {
+  const window = { LINGUA_DATA: { registerCollection(name, items) { this.collection = items; } } };
+  vm.runInNewContext(read("context/stories.js"), { window }, { timeout: 5000 });
+  const first = window.LINGUA_DATA.collection[0];
+  assert.deepEqual(Array.from(first.words, item => item[0]), [
+    "heading to", "in a hurry", "got on", "by mistake", "realized",
+    "wrong direction", "get off", "next stop", "at least"
+  ]);
+  assert.ok(!first.words.some(item => item[0] === "city museum"));
+  const text = first.text.toLowerCase();
+  const positions = first.words.map(item => text.indexOf(item[0].toLowerCase()));
+  assert.ok(positions.every(position => position >= 0));
+  assert.deepEqual(positions, [...positions].sort((a,b) => a-b));
+  assert.equal(new Set(first.words.map(item => item[0].toLowerCase())).size, first.words.length);
+});
+
+test("Context vocabulary renders one Key Words heading and never splits expressions into groups", () => {
+  const app = read("context/js/app.js");
+  assert.match(app, /heading\.textContent="Key Words"/);
+  assert.doesNotMatch(app, /Useful expressions/);
+  assert.doesNotMatch(app, /addVocabularyGroup/);
+  assert.match(app, /orderedWords\.forEach/);
+  const html = read("context/index.html");
+  assert.match(html, /class="vocab-section"[\s\S]*?<h3[^>]*>Key Words<\/h3>/);
+});
