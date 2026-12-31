@@ -137,7 +137,7 @@ function renderStory(){
    b.title=term+" — İngilizce telaffuzu dinle";
    const a=document.createElement("b");a.textContent=term;
    const m=document.createElement("span");m.textContent=window.getSharedStoryMeaning(w);
-   const audio=document.createElement("span");audio.className="vocab-audio";audio.textContent="🔊 Listen";
+   const audio=document.createElement("span");audio.className="vocab-audio";audio.textContent="🔊";audio.setAttribute("aria-hidden","true");
    b.append(a,m,audio);b.onclick=()=>speakVocabWord(term);vocab.append(b);
   });
   if(!orderedWords.length)vocab.textContent="Bu hikâyenin kelime listesi yüklenemedi.";
