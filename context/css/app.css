@@ -278,3 +278,32 @@ body.context-page > .module-shell{overflow-anchor:none!important;scroll-behavior
  border-color:var(--line)!important;
  box-shadow:none!important;
 }
+
+
+/* One unified Key Words window; title sits on the upper-left border. */
+.vocab-section{
+  margin-top:18px!important;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px 15px 15px;
+  position:relative;
+}
+.vocab-section h3{
+  display:table;
+  margin:-31px 0 12px!important;
+  padding:0 9px;
+  background:#1a2435;
+  color:#f5f7ff;
+  font-size:19px;
+  font-weight:800;
+  line-height:1.35;
+}
+.vocab-section .vocab{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin:0!important;
+}
+@media(max-width:540px){
+  .vocab-section .vocab{grid-template-columns:1fr}
+}
