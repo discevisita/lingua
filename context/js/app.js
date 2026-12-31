@@ -121,7 +121,7 @@ function renderStory(){
   const words=Array.isArray(l.words)?l.words:[];
   const storyText=String(l.text||"").toLocaleLowerCase("en-US");
   const orderedWords=words.map((w,i)=>{
-   const term=String(window.getSharedStoryTerm(w)||"").trim().replace(/\\s+/g," ");
+   const term=String(window.getSharedStoryTerm(w)||"").trim().replace(/\s+/g," ");
    return {w,term,i,pos:term?storyText.indexOf(term.toLocaleLowerCase("en-US")):-1};
   }).filter(item=>item.term&&item.pos>=0)
     .sort((a,b)=>a.pos-b.pos||a.i-b.i);
