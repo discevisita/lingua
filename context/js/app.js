@@ -125,12 +125,20 @@ function renderStory(){
    return {w,term,i,pos:term?storyText.indexOf(term.toLocaleLowerCase("en-US")):-1};
   }).filter(item=>item.term&&item.pos>=0)
     .sort((a,b)=>a.pos-b.pos||a.i-b.i);
+  if(orderedWords.length){
+   const heading=document.createElement("h3");
+   heading.className="vocab-group-title";
+   heading.textContent="Key Words";
+   vocab.append(heading);
+  }
   orderedWords.forEach(({w,term})=>{
    const b=document.createElement("button");b.type="button";b.className="word vocab-word";
    b.setAttribute("aria-label",term+" ifadesini İngilizce dinle");
+   b.title=term+" — İngilizce telaffuzu dinle";
    const a=document.createElement("b");a.textContent=term;
    const m=document.createElement("span");m.textContent=window.getSharedStoryMeaning(w);
-   b.append(a,m);b.onclick=()=>speakVocabWord(term);vocab.append(b);
+   const audio=document.createElement("span");audio.className="vocab-audio";audio.textContent="🔊 Listen";
+   b.append(a,m,audio);b.onclick=()=>speakVocabWord(term);vocab.append(b);
   });
   if(!orderedWords.length)vocab.textContent="Bu hikâyenin kelime listesi yüklenemedi.";
  }catch(error){console.error("Kelime listesi çizilemedi:",error);vocab.textContent="Kelime listesi yüklenirken hata oluştu."}
