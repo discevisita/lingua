@@ -3803,7 +3803,6 @@ test("Context vocabulary cards follow each story's first-appearance order", () =
   const stories = window.A2_STORIES;
   const app = read("context/js/app.js");
   assert.match(app, /\.sort\(\(a,b\)=>a\.pos-b\.pos\|\|a\.i-b\.i\)/);
-    "Context must sort vocabulary cards by the first occurrence of the displayed term, preserving source order for ties");
 
   let sourceListsNeedingSort = 0;
   let checkedCards = 0;
