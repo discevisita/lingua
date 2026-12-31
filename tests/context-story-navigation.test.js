@@ -61,3 +61,25 @@ test("Previous and Next controls still navigate and reset the page to the story 
   assert.match(source, /\$\("nextRead"\)\.onclick=\(\)=>navigateStory\(1\)/);
   assert.match(source, /panel\.scrollIntoView\(\{block:"start",behavior:"auto"\}\)/);
 });
+
+
+test("Context empty focus text does not leave a blank gap above the story", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../context/css/app.css"), "utf8");
+  assert.match(css, /#storyFocus:empty\s*\{\s*display:none!important\s*\}/);
+  assert.match(css, /#readTitle\s*\{[^}]*margin-top:0!important/);
+  assert.match(css, /#readText\.reading\s*\{\s*margin-top:0!important/);
+});
+
+test("Context story options expand directly under the selector across the full row", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../context/css/app.css"), "utf8");
+  const desktop = fs.readFileSync(path.join(__dirname, "../context/css/stories-desktop.css"), "utf8");
+  assert.match(css, /\.story-list\s*\{[\s\S]*?width:100%/);
+  assert.match(desktop, /#storyList\s*\{[\s\S]*?grid-column:\s*1\s*\/\s*-1/);
+  assert.match(desktop, /#storyPosition\s*\{[\s\S]*?grid-column:\s*1\s*\/\s*-1/);
+});
+
+test("Context Key Words legend sits on the upper border without excess top padding", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../context/css/app.css"), "utf8");
+  assert.match(css, /\.vocab-section\s*\{\s*padding:12px 15px 15px!important/);
+  assert.match(css, /\.vocab-group-title\s*\{\s*top:-14px!important/);
+});
